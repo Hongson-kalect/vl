@@ -31,7 +31,7 @@
   // ---------- giao tranh nhiều hiệp ----------
   // o: { loai:'am_sat'|'danh'|'sinh_tu'|'tuan', mai:true nếu X phục kích, chet:true nếu ý định là giết, nen: id hợp đồng, node }
   NHO.gt = (X, Y, o) => {
-    o = o || {}; o.X = X; const node = o.node || Y.node, hp = { [X.id]: 1 - 0.08 * Math.min(4, X.bt || 0), [Y.id]: 1 - 0.08 * Math.min(4, Y.bt || 0) }, sm = p => Math.max(0.1, XH.sm(p) * (window.TRAN ? TRAN.hsNpc(p, { trongGt: true }) / TRAN.hsNpc(p) : 1) * (0.8 + 0.4 * rb('sm', p.id, o.nen || 0)));
+    o = o || {}; o.X = X; const node = o.node || Y.node, hp = { [X.id]: window.ATG ? 1 : 1 - 0.08 * Math.min(4, X.bt || 0), [Y.id]: window.ATG ? 1 : 1 - 0.08 * Math.min(4, Y.bt || 0) }, /* ATG (5.0): sức đã gồm thương thế; sát thương mỗi hiệp chia theo sức^CF.gt, lấy mốc sức Y để khỏi tràn số */ gY = window.ATG ? ATG.suc(Y) : 1, sm = p => window.ATG ? Math.pow(ATG.suc(p) / gY, ATG.CF.gt) : Math.max(0.1, XH.sm(p) * (window.TRAN ? TRAN.hsNpc(p, { trongGt: true }) / TRAN.hsNpc(p) : 1) * (0.8 + 0.4 * rb('sm', p.id, o.nen || 0)));
     if (window.UL) UL.ghi(X, Y); const sx = sm(X), sy = sm(Y), log = []; let ket = null, chay = null, hiep = 0;
     // cứu gục của cải mệnh, pháp bảo NPC (TRAN.cuuGuc): chỉ khi trận có ý giết
     const yGiet = o.chet || o.loai === 'sinh_tu' || o.loai === 'am_sat', daCuu = o.daCuu = { [X.id]: {}, [Y.id]: {} };
@@ -43,7 +43,7 @@
       if (yGiet && window.TRAN) for (const F of [X, Y]) if (hp[F.id] <= 0) { const c = TRAN.cuuGuc(F, daCuu[F.id]); if (c) { hp[F.id] = c; log.push(LOI.t('tran.npc.dung_day', { ten: F.ten })); dem('dung_day'); } }
       if (hp[X.id] <= 0 || hp[Y.id] <= 0) { ket = hp[X.id] <= 0 && hp[Y.id] <= 0 ? (hp[X.id] > hp[Y.id] ? 'X' : 'Y') : hp[Y.id] <= 0 ? 'X' : 'Y'; break; }
       // quyết định giữa trận: bên máu dưới 45 %
-      for (const F of [X, Y]) { if (ket || hp[F.id] >= 0.45) continue; const O = doi(F), v = vat(F), thua = Math.max(0, sc(O) / sc(F) - 1);
+      for (const F of [X, Y]) { if (ket || hp[F.id] >= 0.45) continue; const O = doi(F), v = vat(F), thua = Math.max(0, (window.ATG ? Math.pow(sc(O) / sc(F), 1 / ATG.CF.gt) : sc(O) / sc(F)) - 1);
         const R = { tiep: 0.3 + 0.9 * tg(F, 'dung_cam', 'tan_bao', 'hieu_thang') + (o.nen && F === Y ? 0 : 0) + (F === X && o.nen ? 0.5 * tg(F, 'trung_thanh', 'tham') : 0),
           chay: 0.15 + 0.9 * tg(F, 'so_hai', 'nhat_gan', 'tinh_mat') + 0.7 * thua - 0.6 * tg(F, 'dung_cam', 'hieu_thang') - (hp[F.id] < 0.2 ? 0.4 : 0),
           thuoc: v.thuoc > 0 && hp[F.id] < 0.4 ? 0.5 + 0.6 * (0.45 - hp[F.id]) : 0,
@@ -224,7 +224,7 @@
     if (S1.tp === 'quan_lai' || S1.tp === 'quan_nhan') return -9;
     const mon = bd(S1, C), ot = mon && (mon.n || 0) >= CF.on.tra ? CF.on.nang * mon.n / 100 : 0;   // N10d: mang ơn chủ thì nặng lòng nhận
     const a = bd(S1, T); if (a && a.a >= 45) return -9; if (S1.k && S1.k === T.k && S1.tp !== 'sat_thu') return -9; const c = bd(S1, C); if (c && c.h >= 40) return -9;
-    const sS = XH.sm(S1), sT = XH.sm(T), P = cl(0.5 + 0.6 * (sS - sT) / (sS + sT) + (hd.loai === 'am_sat' ? 0.1 : 0.15), 0.05, 0.95);
+    const sS = XH.sm(S1), sT = XH.sm(T), P = window.ATG ? ATG.pNghi(S1, T, { mai: true }) : cl(0.5 + 0.6 * (sS - sT) / (sS + sT) + (hd.loai === 'am_sat' ? 0.1 : 0.15), 0.05, 0.95);
     const lg = Math.max(1, luong(S1)), val = (hd.thu.bac + vatGia(hd.thu.vat, hd.u) + (hd.thu.on ? 0.8 * hd.u : 0)) / lg;
     const luat = CF.luat[hd.loai] * (XH.coQuan(T.node) ? 1 : 0.4);
     const ng = (window.NKH && NKH.nhuCau(S1).ngheo) || 0;   // A6: túng thì nhận việc dễ hơn
@@ -239,13 +239,13 @@
     const co = (nhan, cach) => { const thu = lapThu(C, price, cach, luong(T)); return { cach, nhan, thu }; };
     // tự làm
     // (U1+) tự tay: không tốn thù lao, đi tới nơi đích nếu khác nút; rủi ro pháp luật nhẹ hơn thuê (thuê còn lộ chủ); người nóng / hiếu thắng / ta ác thích tự tay, nhất là báo thù
-    if (C.node === T.node || hop(C.node, T.node) <= CF.hopMax) cands.push({ cach: 'tu', score: cl(0.5 + 0.7 * (sC - sT) / (sC + sT), 0.05, 0.95) * 1.0 - (loai === 'am_sat' ? 0.3 : 0.15) * (XH.coQuan(T.node) ? 1 : 0.4) - 0.1 - 0.1 * hop(C.node, T.node) / 3 + 0.3 * tg(C, 'ta_ac', 'tan_bao', 'dung_cam', 'hieu_thang') + (ctx.ly === 'bao_thu' ? 0.15 : 0) });
+    if (C.node === T.node || hop(C.node, T.node) <= CF.hopMax) cands.push({ cach: 'tu', score: (window.ATG ? ATG.pNghi(C, T, { mai: loai === 'am_sat' }) : cl(0.5 + 0.7 * (sC - sT) / (sC + sT), 0.05, 0.95)) * 1.0 - (loai === 'am_sat' ? 0.3 : 0.15) * (XH.coQuan(T.node) ? 1 : 0.4) - 0.1 - 0.1 * hop(C.node, T.node) / 3 + 0.3 * tg(C, 'ta_ac', 'tan_bao', 'dung_cam', 'hieu_thang') + (ctx.ly === 'bao_thu' ? 0.15 : 0) });
     // trực tiếp (bạn bè / đồng minh) và trả phí (có nghề)
     let nbd = 0;
     for (const q of NPCS) { if (q === C || q === T || q.chet || q.vo || nbd > 60) continue; const o = bd(C, q), thân = o && NHO.than(C, q), nghe = CF.nghe[q.tp] && tg(q, 'tham', 'co_hoi', 'ta_ac') >= 0.3, biet = (o && o.f > 0) || hop(C.node, q.node) <= 1;
       if (!(thân || (nghe && biet)) || hop(C.node, q.node) > CF.hopMax) continue; nbd++;
       const cach = thân ? 'tt' : 'phi', c = co(q, cach), hd0 = { chu: C.id, tieu: T.id, loai, thu: c.thu, u: luong(T) }, d = diemNhan(q, hd0); if (d < CF.nhanNg - 0.15) continue;
-      const sQ = XH.sm(q), P = cl(0.5 + 0.6 * (sQ - sT) / (sQ + sT) + 0.1, 0.05, 0.95), pn = cl(0.5 + d, 0.1, 0.95);
+      const sQ = XH.sm(q), P = window.ATG ? ATG.pNghi(q, T, { mai: true }) : cl(0.5 + 0.6 * (sQ - sT) / (sQ + sT) + 0.1, 0.05, 0.95), pn = cl(0.5 + d, 0.1, 0.95);
       cands.push({ cach, nhan: q, thu: c.thu, score: P * pn * 1.0 - thuGia(c.thu, luong(T)) / Math.max(100, (C.bac || 0)) * 0.6 - 0.15 * hop(C.node, q.node) / 3 - 0.15 }); }
     // treo bảng
     const bs = bang(loai).filter(n => hop(C.node, n) <= CF.hopMax).sort((a, b) => hop(C.node, a) - hop(C.node, b));

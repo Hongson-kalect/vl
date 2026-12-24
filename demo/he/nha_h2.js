@@ -343,7 +343,7 @@
     if (sg / Math.max(1, sa_) < CF.boViec.nguong - CF.boViec.gan * Math.max(w.hieu_thang || 0, w.trong_nghia || 0, w.chinh_truc || 0)) {
       thoi(h, 'vien'); (h.choT || (h.choT = {})).vien = TH.idx() + CF.choThue; dem('vien_bo'); baoTin(h, node, `${g.ten} thấy ${ai} quá mạnh, bỏ luôn việc hộ viện ở ${nha_}.`); return false;
     }
-    if (sg * (0.6 + 0.8 * rb('vd1', g.id, A.id || ai)) > sa_ * (0.6 + 0.8 * rb('vd2', A.id || ai, g.id))) {
+    if (window.ATG && NPCS[A.id] === A ? rb('vd1', g.id, A.id) < ATG.p(g, A) : sg * (0.6 + 0.8 * rb('vd1', g.id, A.id || ai)) > sa_ * (0.6 + 0.8 * rb('vd2', A.id || ai, g.id))) {
       if (NPCS[A.id] === A) A.bt = Math.max(A.bt || 0, 3); dem('vien_thang'); baoTin(h, node, `${g.ten}, hộ viện ${nha_}, đánh lui ${ai}.`); return true; }
     g.bt = Math.max(g.bt || 0, 3); dem('vien_thua'); baoTin(h, node, `${g.ten} giao đấu với ${ai} ở ${nha_} và bị đánh bại.`); return false;
   };

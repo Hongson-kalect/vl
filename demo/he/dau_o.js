@@ -27,7 +27,7 @@
   };
   // ----- NPC -----
   CN.dangKyHD('san_dau_o', { nhu: 'kiem_bac', loi: ['lay_duoc', 'muon_thu'], hai: ['viec_nguy', 'do_duong'], nhieu: c => CN.L(c.a) * KB.CF.nhieu });
-  const pThang = (doi, o) => { const s = doi.reduce((a, q) => a + XH.sm(q), 0), b = suc(o); return Math.max(0.05, Math.min(0.95, s * s / (s * s + b * b))); };
+  const pThang = (doi, o) => { if (window.ATG) return ATG.pThu(doi, suc(o)); const s = doi.reduce((a, q) => a + XH.sm(q), 0), b = suc(o); return Math.max(0.05, Math.min(0.95, s * s / (s * s + b * b))); };
   const ranh = p => song(p) && !(p.bt > 0) && !((p.giam || 0) > S.ngay) && p.sanT !== idx() && p.chu == null && !(window.NKH && NKH.hoan && NKH.hoan(p));
   DAUO.can = (p, o) => {
     const L = CN.L(p), doi = [p].concat(DOISAN.ru(p, o.dan, idx())), P = pThang(doi, o), k = p.node === o.nut ? 0 : 1;

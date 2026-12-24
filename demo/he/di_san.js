@@ -108,10 +108,12 @@
   // ----- đánh thật (so sức) -----
   const quai = nac => XH.sm({ id: -1, nac, pv: {}, tag_w: {}, tinh: [] });
   const nacDai = d => (window.DOISAN && DOISAN.nacQuai) ? DOISAN.nacQuai(d) : (d - 1) * 4 + 2;
-  D.quai = quai; const danh = D.danh = (doi, b, pChet, kh) => {
-    const s = doi.reduce((a, q) => a + XH.sm(q), 0), P = Math.max(0.05, Math.min(0.95, s * s / (s * s + b * b)));
+  // khả năng thắng: lúc cân nhắc và lúc đánh thật cùng một số (ai_thang.js; ?atg=0: s² / (s² + b²))
+  const pThang = D.pThang = (doi, b, li) => { if (window.ATG && !doi.includes(S)) return ATG.pThu(doi, b, li); const s = doi.reduce((a, q) => a + XH.sm(q), 0), q = li > 0 ? b * s / (s + li) : b; return Math.max(0.05, Math.min(0.95, s * s / (s * s + q * q))); };
+  D.quai = quai; const danh = D.danh = (doi, b, pChet, kh, li) => {   // li: toán lính đi cùng (thu_hoan.js)
+    const P = pThang(doi, b, li);
     const yeu = doi.slice().sort((x, y) => XH.sm(x) - XH.sm(y))[0], thang = rb('danh', kh) < P;
-    if (thang) { if (rb('xay', kh) > P) { yeu.bt = Math.max(yeu.bt || 0, CF.thuong); dem('bi_thuong'); } return true; }   // thắng chật vật thì vẫn có người bị thương
+    if (thang) { if (window.ATG ? ATG.xay(P, rb('xay', kh)) : rb('xay', kh) > P) { yeu.bt = Math.max(yeu.bt || 0, CF.thuong); dem('bi_thuong'); } return true; }   // thắng chật vật thì vẫn có người bị thương
     if (rb('chet', kh) < pChet && window.KT && KT.choChet && !(window.TRAN && TRAN.cuuGuc(yeu, {}) && (dem('cuu_guc'), 1))) { KT.choChet(yeu, 'yeu_thu'); dem('chet'); } else { yeu.bt = Math.max(yeu.bt || 0, CF.thuong); dem('bi_thuong'); }
     dem('thua'); return false;
   };
@@ -138,10 +140,10 @@
     bot(n, c, ha); xeThit(doi, '', c.thit * ha); return true;
   };
   // ước lượng để cân nhắc (kiem_bac.js), cùng công thức với lúc đánh thật: gap = khả năng gặp, thang = khả năng hạ, bt / chet = khi thua
-  const uocDanh = (ai, b) => { const s = XH.sm(ai), P = Math.max(0.05, Math.min(0.95, s * s / (s * s + b * b))); return P; }, tb = b => (b[0] + b[1]) / 2;
+  const uocDanh = (ai, b) => pThang([ai], b), tb = b => (b[0] + b[1]) / 2;
   D.uocThu = (ai, n, c) => c.du ? { gap: D.ti(n, c), thang: uocDanh(ai, quai(c.nac) * c.hs * (1 + CF.bayHs * (tb(c.bay) - 1))), bt: 1 - CF.chetDu, chet: CF.chetDu, thit: c.thit } : { gap: D.ti(n, c), thang: D.P(ai, c), bt: 0, chet: 0, thit: c.thit };
   D.uoc = (ai, n, id) => { if (laDaThu(id)) return D.uocThu(ai, n, conDaThu(id)); const l = loaiCua((TN.nl[id] || {}).t); return l ? { gap: tiYt(n, l), thang: uocDanh(ai, quai(nacYt(n, l)) * (1 + CF.bayHs * (tb(BAY_YT[l] || [1, 1]) - 1))), bt: 1 - CF.chetYt, chet: CF.chetYt } : { gap: 0, thang: 0, bt: 0, chet: 0 }; };
-  D.uocDoi = (doi, n, l) => { const s = doi.reduce((a, q) => a + XH.sm(q), 0), b = quai(nacYt(n, l)) * (1 + CF.bayHs * (tb(BAY_YT[l] || [1, 1]) - 1)); return { gap: tiYt(n, l), thang: Math.max(0.05, Math.min(0.95, s * s / (s * s + b * b))), bt: 1 - CF.chetYt, chet: CF.chetYt }; };   // cả đội
+  D.uocDoi = (doi, n, l) => { const b = quai(nacYt(n, l)) * (1 + CF.bayHs * (tb(BAY_YT[l] || [1, 1]) - 1)); return { gap: tiYt(n, l), thang: pThang(doi, b), bt: 1 - CF.chetYt, chet: CF.chetYt }; };   // cả đội
   const thoSan = p => NGHE_THIT.test(p.cv || '');
   const matCong = p => { if (p.nhin || p.thatNghiep || thoSan(p)) return; p.banHai = TH.idx() + 1; dem('mat_tu'); };
   const chon = (p, duDuoc) => { let tot = null; for (const c of D.conO(p.node)) { if (c.du && !duDuoc) continue; const t = D.ti(p.node, c); if (t <= 0.05) continue; const v = t * c.thit * (c.du ? 0.7 : D.P(p, c)); if (!tot || v > tot.v) tot = { c, v }; } return tot && tot.c; };
