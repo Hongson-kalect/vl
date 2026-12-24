@@ -180,6 +180,24 @@ Tổng: 34 xuống 30 trên máy tính, và bỏ được các lần dò, cuộn
 | Vật phẩm có «Tất cả» rồi mới chia mục | «Tất cả» đứng đầu và mở sẵn |
 | Nhân vật trong trận thu nhỏ bớt | Cao 1,7 thay 2,5 (nhỏ đi khoảng 1/3), có nút so với cỡ cũ |
 
+**Bản 3 — chỗ đặt trên màn gốc [ND 2026-12-24], thay cột năm biểu tượng và thanh trên của bản 2**
+
+| Góc | Có gì |
+|---|---|
+| Phải trên | Chân dung tròn, tên, cảnh giới, ba thanh (khí huyết, tinh lực, tu vi), bạc. **Bấm chân dung mới mở menu Nhân vật** (Tổng quan, Quan hệ, Tiếng tăm, Nhà) |
+| Dưới chân dung | Hàng nút tròn nhỏ, mỗi nút một menu riêng: Hành trang, Công pháp, Tu hành, **Sổ thiên cơ**, **Nhiệm vụ**. Chấm đỏ là có cái mới |
+| Trái trên | Bản đồ nhỏ (bấm để qua lại phố và bản đồ ô), nút Tuỳ chọn, nút Bản đồ |
+| Phải dưới | Toạ độ, tên nơi, tháng; nút Sang tháng ngay trên |
+| Trái | Ngăn thông tin, chỉ khi đã mở |
+
+Nhiệm vụ là nút mới, chỉ gom việc đã có (mục tiêu Thiên Cơ, việc đã nhận, nợ), không thêm cơ chế. Bản đồ nhỏ giữ lại, trái với §3.2 ghi bỏ.
+
+**Địa điểm chiếm nhiều ô [ND]:** trong mẫu thôn 2×2, trấn 3×3, thành 5×4 (tạm); có tường bao, cổng, nhà bên trong. Bước vào ô nào của cụm cũng là tới nơi [Claude]. Mã hiện nay một nơi một ô, nên khi làm phải: xếp cụm không đè nhau, không đè sông và đường của nơi khác; giữ nguyên giờ đi giữa các nơi; ổ thú, điểm tài nguyên đang nằm trên ô bị chiếm thì dời.
+
+**Tham khảo** (xem ảnh chụp, không chép hình):
+- *Quỷ Cốc Bát Hoang:* bản đồ kẻ ô, vùng nhìn thấy sáng, ngoài tầm xám; thông tin nằm ở góc, giữa màn trống; bấm mới mở bảng lớn kiểu cuộn giấy; đường sẽ đi vẽ thành vạch vàng. Mẫu đã lấy phần sáng và xám; vạch đường đi nên lấy khi làm bản đồ.
+- *Võ Lâm Truyền Kỳ 1 Mobile:* chân dung và thanh ở một góc, bản đồ nhỏ có toạ độ ở góc đối diện, nút kĩ năng tròn ở phải dưới.
+
 **Kéo theo [Claude, chờ duyệt]:**
 - Bản đồ ô vẽ bằng three.js như trận, **không dùng Pixi**; bước 4.6 đổi theo. Three.js phải kèm trong game, không tải từ mạng.
 - Câu 3 (danh sách Việc ở phố chính) và câu 4 (hình phố) ở §9 coi như đã trả lời theo bảng trên. Số lần chạm ở §3.4 phải đếm lại: làm một việc trong nhà là 2 chạm (nơi → việc).
