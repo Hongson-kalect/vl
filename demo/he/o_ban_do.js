@@ -86,6 +86,7 @@
     for (let i = 0; i < D.w * D.h; i++) { const d = OBD.xa(P, i); if (tot && d >= tot[0]) continue; if (O2N.has(i) || O2C.has(i) || nuocSau(i) || (OBD.tranh && OBD.tranh(i))) continue; tot = [d, i]; }
     return tot && tot[1];
   };
+  OBD.choNut = choNut;
   const moDuong = (s, den) => {   // con đường rẻ nhất theo địa hình; không qua nơi khác, không đi trùng bước của đường có sẵn (để giờ của đường cũ không đổi); nước sâu chỉ khi không còn lối
     const N = D.w * D.h, d = new Float64Array(N).fill(Infinity), tr = new Int32Array(N).fill(-1), xong = new Uint8Array(N), H = [[0, s]]; d[s] = 0;
     while (H.length) {

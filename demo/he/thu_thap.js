@@ -22,6 +22,7 @@
   // mỏ: còn lại / trữ lượng. Hồi chậm 9% trữ lượng mỗi tháng (tạm, để mỏ không chết hẳn trong ván); mỏ mới sinh do mô phỏng NPC (x09), chưa nối vào game.
   const moCon = p => { const t = ST(); const m = t.mo[p.id] || (t.mo[p.id] = { c: p.tl, ngay: S.ngay }); if (S.ngay > m.ngay) { m.c = Math.min(p.tl, m.c + p.tl * CFT.moHoi * thangCach(m.ngay)); m.ngay = S.ngay; } return m.c / p.tl; };
   const moLay = (p, n) => { const m = ST().mo[p.id]; if (m) m.c = Math.max(0, m.c - n * 20); };   // 1 đơn vị người chơi = 20 đơn vị trữ lượng (tạm)
+  TH.con = p => { if (p.l !== 'mo') return 1 - ap(p.id); const m = ((S.tn || {}).mo || {})[p.id]; return m ? Math.min(1, m.c / p.tl + CFT.moHoi * thangCach(m.ngay)) : 1; };   // còn bao nhiêu phần (0–1), chỉ xem, không ghi gì
   const phu = (z, p) => Math.max(0, 1 - Math.hypot(z.x - p.x, z.y - p.y) / (p.r * 1.5));
   TH.gan = (loai, z, tamXa) => DIEM().filter(p => loai.includes(p.l)).map(p => ({ p, d: Math.hypot(z.x - p.x, z.y - p.y) })).filter(o => o.d <= (tamXa || 60)).sort((a, b) => a.d - b.d);
 
@@ -88,6 +89,6 @@
   them({ k: 'tn_hoi_san_vat', ok: d => ddRe(d, /(quan_tro|tuu_lau|quay_tin)/), label: 'Hỏi thăm sản vật quanh vùng', gio: 0.5, cd: true, tip: 'Biết vùng dược / bãi thú / mỏ gần nhất và hướng đi (không tốn bạc)',
     run: () => { const z = NODE[S.node], ds = []; ['vung_duoc', 'bai_thu', 'mo', 'dia_bao'].forEach(l => { const g = TH.gan([l], z, 60)[0]; if (g) ds.push({ l, g }); });
       if (!ds.length) return log('Hỏi mãi: quanh đây chẳng ai biết chỗ nào có sản vật đáng kể.', 'm');
-      ds.forEach(o => { const p = o.g.p, top = p.nl.slice().sort((a, b) => b[1] - a[1]).slice(0, 2).map(t => NL[t[0]] && NL[t[0]].t).filter(Boolean).join(', '), nn = NODE[p.n];
+      ds.forEach(o => { const p = o.g.p; if (window.OCH) OCH.nghe('tn:' + p.id);   /* 4.4: hiện trên bản đồ ô */ const top = p.nl.slice().sort((a, b) => b[1] - a[1]).slice(0, 2).map(t => NL[t[0]] && NL[t[0]].t).filter(Boolean).join(', '), nn = NODE[p.n];
         themTin({ t: `${TEN_LOAI[o.l][0].toUpperCase() + TEN_LOAI[o.l].slice(1)} gần nhất: quanh ${nn ? nn.ten : p.n}, hướng ${HUONG(p.x - z.x, p.y - z.y)}, cách khoảng ${Math.round(o.g.d)} (có ${top}).`, nguon: 'hoi_san_vat' }); }); log('Hỏi thăm được vài chỗ có sản vật; xem trong tin tức.', 'a'); } });
 })();
