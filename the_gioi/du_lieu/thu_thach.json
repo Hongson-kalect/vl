@@ -27,6 +27,39 @@
       "nac": [[5, {}], [6, { "giay": 9000, "chang": [1300, 2100] }], [7, { "giay": 10000, "chang": [1200, 1900] }], [11, { "giay": 10000, "chang": [1100, 1800] }],
         [13, { "bien": "xung", "giay": 10000, "chang": [1100, 1800], "xung": 3, "luc": 0.35 }], [15, { "bien": "xung", "rong": 0.29, "giay": 12000, "chang": [1000, 1700], "xung": 5, "luc": 0.4 }]],
       "pq": { "giay": 12000 }
+    },
+    "M4": {
+      "goc": { "luoi": 5, "giay": 15000, "moi_cap": 14, "phu_kin": 30, "xoa": 5, "goi": [0.9, 1.1] },
+      "pq": { "luoi": 6, "giay": 18000 },
+      "mau": { "5": [
+        "ed894 327 cb61 05afghi jonmlk",
+        "a50 16bgfklm hcd inoje9 43278",
+        "afkl gbc7650 1234 9ejo nmhid8",
+        "49ejon mlkfa5 016bg hc72 38di",
+        "4389e dijon mlkfa 5016bgh c72",
+        "8dc76ba 5012 349e jonihg fklm",
+        "4327610 5abc dihg fklm noje98",
+        "650 127cd8 349ejo nihgb afklm",
+        "2105af klmno jihc de94387 6bg",
+        "mhino je94321 05678d cbg lkfa",
+        "ihc76 bgl mnojed 894321 05afk",
+        "894321 0567chid ejonm lgb afk"],
+      "6": [
+        "lrxwq pvuoijdc601 78234 5bhntzys mga9fek",
+        "32106cd789f ga45b hntzysm lrxwvuoi jpqke",
+        "lkedjp qrstzyxwv uoic6017 8239fg mnhba45",
+        "45ba9328 ed7106c iouvpjkq wxrsy ztnhgmlf",
+        "gabhnmstz yxwqrl f98ekjpv uoicd7 6012345",
+        "ga43982 1067dcijpo uvwxr qkeflms yztnhb5",
+        "7djpqklmgf e89a4 32106cio uvwxrsy ztnhb5",
+        "8ef9ab 54321067 dciouvwx yztn hgmsrlkjpq"] },
+      "mau_thu": { "5": [
+        "cbaf klghmn oje943 2105 678di",
+        "876b glkfa50 12349 ejon mhcdi"] }
+    },
+    "M5": {
+      "goc": { "giay": 15000, "bay": 1500, "tap": 10, "chum": 2, "lanh": 14, "truot": 5 },
+      "nac": [[16, {}], [17, { "tap": 12 }], [18, { "tap": 14 }]]
     }
   }
 }
