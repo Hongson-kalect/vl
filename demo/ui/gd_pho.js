@@ -112,11 +112,14 @@
   const hangNg = p => `<button class="ng" data-ng="${p.id}">${mat(p)}<span><b>${esc(p.ten)}</b><small>${esc(p.cv || '')}</small></span><i data-qh="${vien([p])}">${p.hc ? '♥ ' + p.hc : ''}</i></button>`;
   function bang(q) {
     const G = (nho(KG)[S.node] || []).includes(q.id), qy = q.ho ? null : ddQuyen(q.d), V = q.ho || !qy.ok ? [] : NUTHD.loc(viec(q.d));
-    return `<div class="bang${q.so ? ' co-dai' : ''}"><button class="x" data-x="1" aria-label="Đóng">✕</button><h3>${esc(q.ten)}</h3>` +
+    const ghim = q.ho ? '' : `<button class="ghim${G ? ' on' : ''}" data-ghim="1" aria-pressed="${G}" aria-label="${G ? 'Bỏ ghim' : 'Ghim'}" title="${G ? 'Bỏ ghim' : 'Ghim'}"><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 2v6l3 3v2h-5v5l-1 1-1-1v-5H6v-2l3-3V5z"/></svg></button>`;
+    // việc đã ở ngay trên bảng nên không cần «Vào trong»; chỉ giữ khi bảng không có việc nào, hoặc mục tiêu đang chỉ nơi này
+    const vao = !q.ho && !q.khoa && (!V.length || q.moi);
+    return `<div class="bang${q.so ? ' co-dai' : ''}"><div class="dau"><h3>${esc(q.ten)}</h3>${ghim}<button class="x" data-x="1" aria-label="Đóng">✕</button></div>` +
       (q.ho ? '<p>Nhà của võ giả trong nút. Chưa ghé được nhà; gặp người khi họ ra ngoài.</p>' : qy.ok ? '' : `<p class="khoa">${esc(qy.lyDo.join('; '))}</p>`) +
       (V.length ? '<div class="hdn-luoi">' + V.map((m, i) => NUTHD.html(m, i, V, 'data-v')).join('') + '</div>' : '') +
       (q.so || q.ho ? '' : '<p class="mo">Lúc này không có ai.</p>') +
-      (q.ho ? '' : `<div class="duoi"><button class="vao" data-vao="1"${q.khoa ? ' disabled' : ''}>${q.khoa ? 'Chưa vào được' : 'Vào trong'}</button><button data-ghim="1">${G ? 'Bỏ ghim' : 'Ghim'}</button></div>`) + '</div>';
+      (vao ? '<div class="duoi"><button class="vao" data-vao="1">Vào trong</button></div>' : '') + '</div>';
   }
   // người ở nơi vừa bấm: dải chân dung trên đầu màn; bấm một người là tới nói chuyện
   const dai = q => `<div class="dai" aria-label="Người ở đây">${q.ng.map(p => `<button data-ng="${p.id}" data-qh="${vien([p])}" title="${esc(p.ten + (p.cv ? ' · ' + p.cv : ''))}">${mat(p)}<b>${esc(p.ten)}</b>${p.hc ? `<u>♥${p.hc}</u>` : ''}</button>`).join('')}</div>`;
@@ -186,5 +189,5 @@
   const ve0 = U.canh.ve;
   U.canh.ve = function () { const r = ve0.apply(this, arguments); try { lam(); } catch (e) { console.error('gd_pho', e); E.hidden = true; document.documentElement.classList.remove('gdpho'); } return r; };
   addEventListener('resize', () => setTimeout(() => lam(), 120));
-  window.GDPHO = { ve: () => lam(true), tab: t => { tab = t; trang = 0; chon = null; ve(); }, chon: id => { chon = id; ve(); }, gom, tabCua, hinh };
+  window.GDPHO = { mo: () => E.hidden ? null : chon, ve: () => lam(true), tab: t => { tab = t; trang = 0; chon = null; ve(); }, chon: id => { chon = id; ve(); }, gom, tabCua, hinh };
 })();

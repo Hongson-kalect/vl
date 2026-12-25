@@ -1598,3 +1598,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - ✅ Nhân vật 3D: ghi `tools/thu/goc3d/KINH-NGHIEM.md`, viết lại `BAN-GIAO.md` (bản dài cũ thành `NHAT-KY.md`), thêm trang đo `thu_tran_3d/do_dong_tac.html` (2026-12-25). Người dùng: «đã khá hơn nhiều».
 - ✅ Bàn giao giao diện màn chính (2026-12-25): `BAN-GIAO-GIAO-DIEN.md` mục đầu.
 - 2026-12-26: giao diện: bấm một nơi có dải người trên đầu, việc thành nút có khung (ui/nut_hd.js), bỏ chú thích và «Sang tháng» trong bảng việc.
+- 2026-12-26: giao diện: bảng địa điểm bỏ khung bọc, nút thấp + tên ngắn, ghim thành dấu cạnh tên nơi, bỏ «Vào trong» khi đã có việc, tên người nhỏ và mờ hơn.

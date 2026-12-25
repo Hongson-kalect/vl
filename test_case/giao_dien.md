@@ -144,3 +144,8 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 | D6 | Ở nhà mình bấm «Sang tháng» góc phải dưới | Sang tháng, hồi thêm như «Nghỉ ở nhà» | ✅ |
 
 Đổi theo: «Nghỉ trọ» (trừ tiền phòng) không còn bấm được ở quán trọ; nút góc phải dưới sang tháng không thu tiền phòng (như trước đây khi bấm nút đó).
+| D7 | Bảng địa điểm bản gọn | Không khung bọc; tên nơi là thẻ nhỏ, cạnh là dấu ghim (bấm thì đỏ) và ✕; nút thấp, chữ ngắn; tên người nhỏ, nền mờ; hàng tab ẩn khi bảng mở | ✅ 812×375, ◐ 1280×800 (trước khi làm tối nền) |
+| D8 | Nơi có việc | Không có «Vào trong»; bấm việc thì đi vào nơi đó rồi làm | ✅ |
+| D9 | Nơi không có việc nào, hoặc nơi có dấu «!» | Vẫn có «Vào trong» | ⬜ |
+| D10 | Mở bảng «Nhà của bạn» rồi bấm «Sang tháng» góc phải dưới | Về nhà rồi sang tháng, được hồi thêm | ✅ |
+
