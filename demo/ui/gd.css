@@ -399,3 +399,7 @@ html.gd #start>*{align-self:center}html.gd #start .row{justify-content:center}
   html.gd #u-khung #u-hoi .hop>.tags,html.gd #u-khung #u-hoi .hop>.tags .tag,html.gd #u-khung #u-hoi .hop>.rl{font-size:13px}
   html.gd #u-khung #u-hoi .hop>.chon .u-btn,html.gd #u-khung #u-hoi .hop>.chon summary{min-height:40px;font-size:13.5px}
 }
+/* «Hành động» ở góc dưới phải; «Ra bản đồ» bỏ, «Ra phố» (trong nhà) đứng bên trái nó */
+html.gd #u-khung #u-hd{left:auto;right:10px;bottom:10px;transform:none}
+html.gd #u-khung #u-ra{right:150px}
+html.gd #u-khung #u-ra.ve-bd{display:none!important}

@@ -94,7 +94,7 @@
   const viTri = el => { const r = el.getBoundingClientRect(), k = kh().getBoundingClientRect(); const u = U.kui || U.k; return [(r.left + r.width / 2 - k.left) / u, (r.top - k.top) / u]; };
   const kh = () => U.el.khung;
   document.addEventListener('pointerdown', e => { if (U.st.pop && !e.target.closest('#u-pop') && !e.target.closest('.u-vat') && !e.target.closest('#u-hd') && !e.target.closest('.u-them')) C.dongPop(); }, true);
-  U.el.hd.textContent = '✦ Hành động ở đây';
+  U.el.hd.textContent = '✦ Hành động';
   U.el.hd.onclick = () => { const cc = cauCanh(), [x] = [W0 / 2]; const tit = cc.cur ? cc.cur.ten : cc.n.ten; C.pop(x, H0 - 66, tit, menuHd(cc.cur, null)); };
 
   // ---------- kéo / mũi tên / tab ----------

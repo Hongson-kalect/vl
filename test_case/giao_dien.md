@@ -72,3 +72,4 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 | P13 | Bấm một nơi | Bảng mở giữa màn, nền mờ, bấm ra ngoài thì đóng | ✅ mở; ⬜ bấm ra ngoài |
 | P14 | Đổi tab ở cả 210 nút của toàn game | Không lỗi JS, đủ nơi | ✅ quét tự động |
 | P15 | Chân dung người chơi góc dưới trái | Hiện từ ngực trở lên | ✅ 812×375, 1280×800 |
+| P16 | Nút dưới phải | Ở phố chỉ còn «✦ Hành động»; trong nhà có thêm «⟵ Ra phố» bên trái; ra bản đồ bằng icon hoặc bản đồ nhỏ | ✅ 812×375 |
