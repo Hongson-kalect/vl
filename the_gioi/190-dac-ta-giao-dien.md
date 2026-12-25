@@ -177,12 +177,31 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
+### 4.0a20 Bản 24: trang trí và hiệu ứng (2026-12-25, chờ người dùng xem)
+
+Bốn mảng, mỗi mảng một file, tắt để so bằng `&tt=0`. Không lớp nào phủ lên UI; hoạt ảnh tắt khi máy đặt giảm chuyển động.
+
+- `tt_canh.js`: nền trôi chậm hơn nhà khi vuốt, bóng đất, nhà nảy + vạch nhấn khi chọn, khói ở lò rèn, đèn lồng lay, vật trôi khác nhau theo tab.
+- `tt_khung.js`: tab có vệt son, biển tên treo dây, bảng nơi chốn bung từ nhà vừa bấm, thanh chỉ số có vệt mất/hồi + viền son khi dưới 25 %, tờ lịch lật trong nút sang tháng.
+- `tt_menu.js`: nền chân dung theo tính chất (chính / ma / dân, đang xếp tay), phần trống của mỗi tab thành khung tranh dùng lại dữ liệu có sẵn, màu phẩm, bong bóng thoại + chữ hiện dần.
+- `tt_trong.js` + `tools/anh/t314_nen_trong.py`: 9 nền trong nhà, 26 hình vật cho bản đồ và trận, chữ hiệu ứng trong trận.
+- Số giả chỉ để xem phản hồi: chỉ số đổi khi sang tháng, mức đổi hảo cảm trong trò chuyện. Không phải cơ chế.
+- Khi vào game: `mau_2d.js` phải trỏ thẳng sang hình mới (mẫu đang ghi đè lệnh vẽ canvas, không mang sang); tính chất người lấy từ dữ liệu.
+
+### 4.0a19 Bản 23: chân dung ghép lớp theo nét truyện tranh (2026-12-25)
+
+- **Chốt của người dùng:** NPC rất nhiều nên chân dung phải ghép từ lớp See-through, không vẽ liền từng người. Bộ 29 hình liền (`cd2`) chỉ để so (`&cd=2`).
+- Hình ghép trước hiệu ứng bản mộc vốn đã là nét truyện. `tools/anh/t313_net_truyen_lop.py` chỉ chỉnh màu **từng điểm** (`tong`), nên áp cho từng lớp trước hay cả hình sau khi ghép đều như nhau (đo lệch trung bình 0,06/255): xử lí kho lớp một lần rồi ghép tự do. Viền mực quanh người (`vien`) làm sau cùng.
+- Đã thử lọc mảng phẳng kiểu poster: hỏng, bệt và lem.
+- Kho nữ bỏ (`"bo": true` trong `tags.json`, không xoá ảnh): áo và tóc tn14, áo tn06, tóc tn05.
+- Vẽ bù 8 người có mặt khác hẳn nhau và tuổi trung niên: nm32–nm37, tn43, tn44 (`D:/AI/thu-see-through/ve_them3.py`), tách bằng `chay_loat.py`.
+
 ### 4.0a18 Bản 22: một kiểu khung truyện tranh, font, icon, chân dung mới (2026-12-25, chờ người dùng duyệt)
 
 Người dùng báo: nút lạc quẻ với cảnh, avatar và hiệu ứng cũ, viền menu + cỡ + bố cục menu không hợp game, cần chọn font.
 
 - **Font (Claude khuyên, chờ chốt):** Alegreya cho chữ lớn (tên nơi, tiêu đề, tab, nút góc), Alegreya Sans cho chữ nhỏ và số, số kiểu thẳng hàng. Đã kiểm ở kho Google Fonts: giấy phép OFL, có bộ dấu tiếng Việt. So năm cặp bằng `&ft=1..5`. Mẫu đang tải font từ Google; vào game thì phải đóng gói file font (chưa tải).
-- **Khung chung:** nét mực 2–3 px, bóng cứng lệch góc, giấy phẳng có chấm in, một màu son, nút nghiêng 7 độ. Bỏ viền cọ, vệt mực, gỗ nâu của bản 8–9.
+- **Khung chung:** nét mực 2–3 px, bóng cứng lệch góc, giấy phẳng có chấm in, một màu son, nút nghiêng 7 độ (người dùng chốt font và khung 2026-12-25). Bỏ viền cọ, vệt mực, gỗ nâu của bản 8–9.
 - **Icon:** 83 hình cùng nét với nhà cửa, `demo/xem/truyen/ic_*.webp`, vẽ bằng `tools/anh/t312_icon_truyen.py`. Dùng cho nút góc, tab menu, mọi chỉ số, hành, binh khí, nghề, hành động với người, việc ở nơi chốn, món đồ (bỏ emoji). Khí huyết là giọt máu; tim đỏ giữ cho hảo cảm. Icon của việc đang dò theo chữ (`ICV`), vào game thì mỗi việc tự khai.
 - **Chân dung:** vẽ lại 29 người, `demo/xem/cd2/`, nền tia thay giấy cũ. Đây là hình liền, chưa phải bộ ghép lớp: nhân vật đổi áo, đổi tóc thì cần cách khác.
 - **Người chơi:** ô tranh có tia, người nhô khỏi ô; ba thanh có icon, số nằm trong thanh; bạc có icon.
