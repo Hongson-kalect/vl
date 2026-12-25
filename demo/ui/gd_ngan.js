@@ -88,6 +88,7 @@
   }
   GDN.ho = (hangNut, chiTiet) => {
     const p = pct(), t = dangTab(), rieng = t === 'qh' || t === 'nha';
+    if (rieng) { const d = document.createElement('div'); d.innerHTML = chiTiet; return `<div class="gd-nd gd-rong"><div class="gd-than gd-ct2">${d.lastElementChild ? d.lastElementChild.innerHTML : chiTiet}</div></div>`; }
     if (t === 'cs') return `<div class="gd-nd gd-rong"><div class="gd-than">${chiSo()}</div></div>`;
     const the = `<aside class="gd-the"><div class="cd">${S.hero && window.cdFull ? cdFull(S.hero) : ''}</div><b>${esc(window.CG ? CG.dai(S.nac) : 'Cảnh giới')}</b><small>${esc(window.CG ? CG.ten(S.nac) : 'nấc ' + S.nac)}</small>${p == null ? '' : `<s class="gd-pct"><i style="width:${p}%"></i><em>${p}%</em></s>`}</aside>`;
     let than;

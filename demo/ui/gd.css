@@ -365,3 +365,13 @@ html.gd #u-khung #u-hoi:has(.gd-san) .cd:not(.gd-san .cd){display:none}
 .gd-san figure.di::after{border-color:#b0412e;background:#b0412e22}
 html.gd #u-khung #u-hoi:has(.gd-san) .hop .log{max-height:34vh!important;font-size:12px}
 html.gd #u-khung #u-hoi:has(.gd-san) .hop .u-btn,html.gd #u-khung #u-hoi:has(.gd-san) .hop .btn{min-height:34px;padding:2px 10px;font-size:12.5px}
+/* ========== các ngăn còn lại: cùng cỡ chữ, cỡ nút với hồ sơ ========== */
+@media (max-height:500px){
+  html.gd #u-khung #u-ngan .nt{font-size:12px}
+  html.gd #u-khung #u-ngan .nt :is(p,.m,.o3,.qty,li,label,span:not(.tag)){font-size:12px}
+  html.gd #u-khung #u-ngan .nt .o3 b,html.gd #u-khung #u-ngan .nt .qty b{font-size:12.5px}
+  html.gd #u-khung #u-ngan .nt h3,html.gd #u-khung #u-ngan .nt h4{font:700 13px/19px Alegreya,serif;margin:7px 0 4px}
+  html.gd #u-khung #u-ngan .nt :is(.u-btn,.btn,select){min-height:30px;padding:2px 10px;font-size:12px}
+  html.gd #u-khung #u-ngan .nt small{font-size:10.5px}
+  html.gd #u-khung #u-ngan .gd-than.gd-ct2>*:first-child{padding-right:44px}
+}
