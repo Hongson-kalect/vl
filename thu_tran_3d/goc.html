@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { napXbot, napNV, vien } from './goc_nv.js';
 import { DONG } from './goc_dong.js';
-import { donKhung, donDai } from './goc_don.js'; import { khung2, dai2 } from './goc_2d.js'; import { vetKiem } from './goc_vet.js';
+import { donKhung, donDai } from './goc_don.js'; import { khung2, dai2 } from './goc_2d.js'; import { ganKiem } from './goc_kiem.js';
 /* Xem nhân vật ghép lớp (goc_nv.js) tập động tác (goc_dong.js). ?kieu=tripo|cu|c&dt=chay&co=nho&vien=0&quay=0&ao=0&toc=bui|dai|0 */
 const q = new URLSearchParams(location.search), R = new THREE.WebGLRenderer({ antialias: true }); document.body.append(R.domElement);
 const S = new THREE.Scene(); S.background = new THREE.Color(0xe9e2cf); S.fog = new THREE.Fog(0xe9e2cf, 14, 30); const cam = new THREE.PerspectiveCamera(30, 1, .1, 100);
@@ -22,9 +22,7 @@ const bong = []; const { X, clips } = await napXbot(); S.add(X); const KC = cuT 
 const NV = await Promise.all((KC ? [['nam', 0]] : [['nam', -.55], ['nu', .55]]).map(([ai, x]) => napNV({ ai, x, nguyen: kieu === 'tripo', than: f('goc', ai, ''), ao: kieu === 'tripo' ? null : f('vo_phuc', ai, q.get('ao') === '0' ? '0' : ''), toc: kieu === 'tripo' ? null : f('toc', ai, tocQ) })));
 for (const n of NV) { S.add(n.g); const b = new THREE.Mesh(new THREE.CircleGeometry(.34, 28), new THREE.MeshBasicMaterial({ color: 0x5a4a2c, transparent: true, opacity: .28, depthWrite: false })); b.rotation.x = -Math.PI / 2; b.position.y = .004; S.add(b); bong.push(b); }
 const FT = {}; await Promise.all(Object.values(DONG).filter(d => d.that).map(async d => { FT[d.that] = await (await fetch(`dong_that/${d.that}.json`)).json(); }));
-// kiếm tạm: chuôi nằm ngang lòng bàn tay phải, mũi về phía ngón cái
-for (const n of NV) { const k = new THREE.Group(), th = (r, l, y, m, dep = 1) => { const e = new THREE.Mesh(new THREE.CylinderGeometry(r[0], r[1], l, 8), new THREE.MeshLambertMaterial({ color: m })); e.position.y = y; e.scale.z = dep; k.add(e); }; th([.012, .012], .17, 0, 0x3a2418); th([.03, .03], .02, .095, 0x8a6a2c, .5); th([.004, .017], .78, .495, 0xc9d2d8, .3); th([.017, .014], .025, -.095, 0x8a6a2c);
-  const t = n.truc.Right, i0 = n.R0.RightHand.clone().invert(), d = n.P0.RightHandMiddle1.distanceTo(n.P0.RightHand); k.position.copy(t.d.clone().multiplyScalar(d * .92).addScaledVector(t.long, .030).applyQuaternion(i0)); n.xoayKiem = g => { const y = t.cai.clone().multiplyScalar(Math.sin(g)).addScaledVector(t.d, Math.cos(g)).normalize(), z = new THREE.Vector3().crossVectors(t.d, y).normalize(); k.quaternion.copy(i0.clone().multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3().crossVectors(y, z), y, z)))); }; n.xoayKiem(1.107); n.B.RightHand.add(k); n.kiem = k; n.vet = vetKiem(S, k); }
+for (const n of NV) ganKiem(S, n);
 const M = new THREE.AnimationMixer(X), H = {}; for (const c of clips) H[c.name] = M.clipAction(c);
 let dt0 = q.get('dt') || 'dung', t = 0, cu = null, tCu = 9, nho = q.get('co') === 'nho', quay = q.get('quay') !== '0', goc = +(q.get('goc') || .35), nhip = +(q.get('nhip') || 1), quayPhim = false, xa = 13, macAo = q.get('ao') !== '0', toc = tocQ;
 const chup = () => NV.map(n => { const a = []; n.g.traverse(o => { if (o.isBone && !n.TD.some(e => e.o === o)) a.push([o, o.quaternion.clone(), o.position.clone()]); }); return a; });

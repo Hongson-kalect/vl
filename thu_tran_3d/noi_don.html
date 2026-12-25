@@ -1,0 +1,53 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Bấm nút nối đòn</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#e9e2cf;font:15px/1.35 "Segoe UI",system-ui,sans-serif;color:#2a2016;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;position:fixed;inset:0}
+button{font:inherit;color:#2a2016;background:#fbf4e2;border:1.5px solid #2a2016;cursor:pointer;touch-action:manipulation}
+button.on{background:#2a2016;color:#fbf4e2}
+#tren{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));display:flex;gap:6px;flex-wrap:wrap}
+#tren button{padding:8px 12px;min-height:40px}
+#duoi{position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto}
+#tt{display:flex;flex-wrap:wrap;gap:4px 14px;min-height:24px;margin:0 2px 8px;font-size:15px}
+#don{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#don button{min-height:60px;font-size:17px;font-weight:600;transition:transform .06s}
+#don button:active{transform:scale(.97)}
+#don button.dang{background:#8c2f1f;border-color:#8c2f1f;color:#fff}
+#don button.cho{box-shadow:inset 0 0 0 3px #8c2f1f}
+#don small{font-weight:400;font-size:13px;opacity:.75;display:block}
+@media (hover:none){#don small{display:none}}
+@media (min-width:700px){#don{grid-template-columns:repeat(4,1fr)}}
+#tai{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:#e9e2cf;font-size:17px}
+</style>
+<div id="tren"></div><div id="duoi"><div id="tt"></div><div id="don"></div></div><div id="tai">Đang tải nhân vật…</div>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script type="module">
+/* Bản thử bấm nút nối đòn: bấm đòn nào lúc nào cũng được, nhân vật nối thẳng từ chỗ kiếm đang dừng (dienDon trong goc_2d.js). Phím 1-4, kéo để xoay máy quay. Chưa có đối thủ, máu, sát thương. */
+import * as THREE from 'three';
+import { napNV, vien } from './goc_nv.js'; import { dienDon, DON_NOI, HAI } from './goc_2d.js'; import { ganKiem } from './goc_kiem.js';
+const $ = i => document.getElementById(i), tai = $('tai'); try {
+const R = new THREE.WebGLRenderer({ antialias: true }); document.body.prepend(R.domElement); R.setPixelRatio(Math.min(devicePixelRatio, 2));
+const S = new THREE.Scene(); S.background = new THREE.Color(0xe9e2cf); S.fog = new THREE.Fog(0xe9e2cf, 14, 30); const cam = new THREE.PerspectiveCamera(30, 1, .1, 100);
+S.add(new THREE.HemisphereLight(0xf2f4ff, 0x8a86a8, 1.9)); const D = new THREE.DirectionalLight(0xfff1dc, 2.1); D.position.set(2.5, 4, 4); S.add(D);
+const gc = document.createElement('canvas'); gc.width = gc.height = 256; { const x = gc.getContext('2d'); x.fillStyle = '#cdbf9f'; x.fillRect(0, 0, 256, 256); x.strokeStyle = '#b7a884'; x.lineWidth = 3; x.strokeRect(0, 0, 256, 256); x.fillStyle = 'rgba(120,100,60,.10)'; for (let i = 0; i < 60; i++) x.fillRect((i * 71) % 250, (i * 113) % 250, 5, 2); }
+const gt = new THREE.CanvasTexture(gc); gt.wrapS = gt.wrapT = THREE.RepeatWrapping; gt.repeat.set(60, 60); gt.anisotropy = 8; gt.colorSpace = THREE.SRGBColorSpace; const nen = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshBasicMaterial({ map: gt })); nen.rotation.x = -Math.PI / 2; S.add(nen);
+const bong = new THREE.Mesh(new THREE.CircleGeometry(.34, 28), new THREE.MeshBasicMaterial({ color: 0x5a4a2c, transparent: true, opacity: .28, depthWrite: false })); bong.rotation.x = -Math.PI / 2; S.add(bong);
+const NV = await Promise.all(['nam', 'nu'].map(ai => napNV({ ai, x: 0, nguyen: true, than: `nv/goc_${ai}.glb` }))); vien.forEach(v => v.visible = false);
+for (const n of NV) { S.add(n.g); ganKiem(S, n); n.dien = dienDon(n.ai); }
+let ai = 0, nhip = 1, goc = -1.15, nz = 0; const n = () => NV[ai];
+const chon = i => { ai = i; NV.forEach((m, j) => { m.g.visible = j === i; m.vet.hien(j === i); m.vet.xoa(); }); nz = new THREE.Vector3().setFromMatrixPosition(n().B.Hips.matrixWorld).z || 0; };
+const nut = (cha, chu, f) => { const b = document.createElement('button'); b.innerHTML = chu; f && b.addEventListener('click', () => f(b)); cha.append(b); return b; };
+const bNam = nut($('tren'), 'Nam', () => doiAi(0)), bNu = nut($('tren'), 'Nữ', () => doiAi(1)), doiAi = i => { chon(i); bNam.className = i ? '' : 'on'; bNu.className = i ? 'on' : ''; };
+const NH = [[1, 'Tốc độ 1×'], [.5, '½'], [.25, '¼']], bNh = NH.map(([v, c]) => nut($('tren'), c, () => { nhip = v; bNh.forEach((b, i) => b.className = NH[i][0] === v ? 'on' : ''); })); bNh[0].className = 'on';
+const ten = k => HAI[k].ten, bam = k => n().dien.bam(k), bDon = DON_NOI.map((k, i) => { const b = nut($('don'), `${ten(k)}<small>phím ${i + 1}</small>`); b.addEventListener('pointerdown', e => { e.preventDefault(); bam(k); }); b.addEventListener('click', e => { if (!e.detail) bam(k); }); return b; });   // nhận ngay lúc chạm, không đợi nhấc ngón; click không có detail = bấm bằng Enter
+addEventListener('keydown', e => { const i = '1234'.indexOf(e.key); if (i >= 0 && !e.repeat) bam(DON_NOI[i]); });
+let keo = null; R.domElement.addEventListener('pointerdown', e => { keo = e.clientX; R.domElement.setPointerCapture(e.pointerId); }); R.domElement.addEventListener('pointermove', e => { if (keo !== null) { goc -= (e.clientX - keo) * .008; keo = e.clientX; } }); for (const s of ['pointerup', 'pointercancel']) R.domElement.addEventListener(s, () => keo = null);
+let chuCu = ''; function chuTT() { const d = n().dien, c = `<span>Đang đánh: <b>${d.dang ? ten(d.dang) : 'đứng thủ'}</b></span>` + (d.cho.length ? `<span>Chờ: <b>${d.cho.map(ten).join(', ')}</b></span>` : ''); if (c !== chuCu) { $('tt').innerHTML = chuCu = c; bDon.forEach((b, i) => b.className = d.dang === DON_NOI[i] ? 'dang' : d.cho.includes(DON_NOI[i]) ? 'cho' : ''); } }
+const co = () => { R.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }; addEventListener('resize', co); co();
+function ve(d) { const m = n(); m.dien.buoc(d); if (d > 0) for (let j = 5; j >= 0; j--) { const k = m.dien.khung(m, d * j / 6); m.giai(k); m.vet.ghi(j ? 0 : 1, d / 6, k.bat); } else m.giai(m.dien.khung(m)); if (d > 0) m.vai(d);
+  const h = new THREE.Vector3().setFromMatrixPosition(m.B.Hips.matrixWorld); bong.position.set(h.x, .004, h.z); nz += (h.z - nz) * (1 - Math.exp(-d / nhip * 6)); nen.position.z = Math.round(nz);   // nền ô 1 m dời theo nên đi mãi không hết
+  const r = 5.4 * Math.max(1, .8 / cam.aspect); cam.position.set(Math.sin(goc) * r, 1.45, nz + Math.cos(goc) * r); cam.lookAt(0, innerWidth < 700 ? .62 : .8, nz); S.fog.near = r + 9; S.fog.far = r + 24; R.render(S, cam); chuTT(); }
+doiAi(0); tai.remove(); window.THU = { NV, dung: false, ve, bam, doiAi }; let t0 = performance.now(); (function vong(t) { if (!THU.dung) ve(Math.max(0, Math.min(.05, ((t || t0) - t0) / 1000)) * nhip); t0 = t || t0; requestAnimationFrame(vong); })();
+} catch (e) { tai.textContent = 'Không tải được nhân vật: ' + e.message + '. Thử tải lại trang.'; throw e; }
+</script></html>

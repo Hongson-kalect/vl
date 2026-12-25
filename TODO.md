@@ -1551,3 +1551,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: Nhân vật 3D: Nhảy bổ xuống đạt, Nhảy chém lên tạm đạt; dựng lại Lướt chém (dồn chân trước, phi thân, xa gấp đôi); chờ góp ý. Nối đòn 3D từ các vị trí kiếm khác nhau: chưa làm, chờ người dùng chọn.
 - 2026-12-25: Nhân vật 3D: Lướt chém đáp và chém bằng chân trái rồi chân phải mới bước lên; nối đòn 3D từ vị trí kiếm khác nhau (`NOI`, `CUA` trong `goc_2d.js`), ba chuỗi thử; chờ góp ý.
 - 2026-12-25: nhãn số người theo kiểu chấm bản đồ, số người góc trên bọc nền, chân dung tan mép.
+- 2026-12-25: Nhân vật 3D: bản thử bấm nút nối đòn `thu_tran_3d/noi_don.html` (bấm bất kỳ lúc nào, xếp chờ 2 đòn), kèm `gop_trang.py` gộp một file cho điện thoại; chờ góp ý.

@@ -90,17 +90,29 @@ const giay3 = (id, ai, g) => { const { r, h } = bang(id), x = kep(g / h, 0, r.le
 const huongKiem = k => { const { v, song, goc } = k.tay.Right, d = v.clone().normalize(), c = song.clone().addScaledVector(d, -song.dot(d)).normalize(); return d.multiplyScalar(Math.cos(goc * RAD)).addScaledVector(c, Math.sin(goc * RAD)); };
 export const lich = (id, ai) => NOI[id] ? lichNoi(id, ai).map(s => [s.id, +s.bd.toFixed(2), +s.tron.toFixed(2), Math.round(s.xa || 0), +s.z.toFixed(2)]) : 0;
 const LICH = {};
-function lichNoi(id, ai) {   // [{ id, t0: giây 3D của đòn lúc bắt đầu, bd: lúc bắt đầu trên trục chung, tron: thời gian trộn vào, z: dời tới }]
-  if (LICH[id + ai]) return LICH[id + ai]; const C = NOI[id].chuoi, r = [], nv = { ai }; let bd = 0, z = 0;
-  C.forEach((k, i) => { if (!i) { r.push({ id: k, t0: 0, bd: 0, tron: 0, z: 0 }); return; } const T = r[i - 1], ra = giay3(T.id, ai, CUA[T.id][1]), vao = giay3(k, ai, CUA[k][0]), a = khung2(T.id, nv, ra), b = khung2(k, nv, vao), ch = CUA[T.id][2];
-    const xa = huongKiem(a).angleTo(huongKiem(b)) / RAD, tron = .13 + .13 * kep(xa / 180, 0, 1);   // kiếm càng xa chỗ cần tới thì nhịp đưa kiếm càng dài
-    bd = T.bd + ra - T.t0; z += a.chan[ch].p.z - b.chan[ch].p.z; r.push({ id: k, t0: vao - tron, bd, tron, z, xa, a, b, za: T.z }); });
+// một chỗ nối: rời đòn T ở giây 3D u (tính trong đòn T) để vào đòn k
+// { id, t0: giây 3D của đòn lúc bắt đầu, bd: lúc bắt đầu trên trục chung, tron: thời gian trộn vào, z: dời tới, xa: góc kiếm phải đi, a, b: khung hai đầu }
+function moiNoi(T, k, ai, u) { const nv = { ai }, vao = giay3(k, ai, CUA[k][0]), a = khung2(T.id, nv, u), b = khung2(k, nv, vao), ch = CUA[T.id][2], xa = huongKiem(a).angleTo(huongKiem(b)) / RAD, tron = .13 + .13 * kep(xa / 180, 0, 1);   // kiếm càng xa chỗ cần tới thì nhịp đưa kiếm càng dài
+  return { id: k, t0: vao - tron, bd: T.bd + u - T.t0, tron, z: T.z + a.chan[ch].p.z - b.chan[ch].p.z, xa, a, b }; }
+function lichNoi(id, ai) {
+  if (LICH[id + ai]) return LICH[id + ai]; const C = NOI[id].chuoi, r = [{ id: C[0], t0: 0, bd: 0, tron: 0, z: 0 }];
+  for (const k of C.slice(1)) { const T = r[r.length - 1]; r.push(moiNoi(T, k, ai, giay3(T.id, ai, CUA[T.id][1]))); }
   const c = r[r.length - 1]; r.dai = c.bd + dai2(c.id, ai) - c.t0; return LICH[id + ai] = r;
+}
+// ---- nối theo nút bấm: bam(đòn) lúc nào cũng được. Đang đánh thì xếp chờ tới lúc đánh xong; đang thu về thì rời ngay; đứng thủ thì đánh từ đầu
+export const DON_NOI = Object.keys(CUA);
+export function dienDon(ai, toiDa = 2) {
+  const S = [], cho = []; let t = 0; const cuoi = () => S[S.length - 1], u = () => cuoi().t0 + t - cuoi().bd, het = () => !S.length || u() >= bang(cuoi().id).dai * KIEU[ai].nhip;
+  function vao() { if (!cho.length) return; if (het()) { let z = 0; if (S.length) { const T = cuoi(), a = khung2(T.id, { ai }, 1e3), b = khung2(cho[0], { ai }, 0); z = T.z + a.chan.Right.p.z - b.chan.Right.p.z; } S.push({ id: cho.shift(), t0: 0, bd: t, tron: 0, z }); }
+    else { const ra = giay3(cuoi().id, ai, CUA[cuoi().id][1]), x = u(); if (x < ra) return; S.push(moiNoi(cuoi(), cho.shift(), ai, x)); } if (S.length > 4) S.shift(); }
+  return { bam(k) { if (cho.length >= toiDa) cho.pop(); cho.push(k); }, buoc(d) { t += d; vao(); }, xoaCho() { cho.length = 0; }, cho, get dang() { return het() ? null : cuoi().id; }, get noi() { return S.length && cuoi().tron && t - cuoi().bd < cuoi().tron ? cuoi() : null; }, get t() { return t; },
+    khung: (nv, lui = 0) => { if (S.length && t - lui >= S[0].bd) return khungChuoi(S, nv, t - lui); const k = khung2(DON_NOI[0], nv, 0); if (S.length) doi(k, S[0].z); k.tay.Right.vong = true; k.bat = 0; return k; } };
 }
 const doi = (k, z) => { k.hong.z += z; for (const s in k.chan) k.chan[s].p.z += z; return k; };
 const quay = (a, b, w) => { const A = a.clone().normalize(), B = b.clone().normalize(); return A.applyQuaternion(new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(A, B), w)); };
-function khungNoi(id, nv, t) {
-  const S = lichNoi(id, nv.ai); let i = S.length - 1; while (i && t < S[i].bd) i--; const s = S[i], x = t - s.bd, kh = (o, u) => { const k = doi(khung2(o.id, nv, Math.max(0, u)), o.z); k.tay.Right.vong = true; return k; }, b = kh(s, s.t0 + x); if (x >= s.tron) return b;
+const khungNoi = (id, nv, t) => khungChuoi(lichNoi(id, nv.ai), nv, t);
+function khungChuoi(S, nv, t) {
+  let i = S.length - 1; while (i && t < S[i].bd) i--; const s = S[i], x = t - s.bd, kh = (o, u) => { const k = doi(khung2(o.id, nv, Math.max(0, u)), o.z); k.tay.Right.vong = true; return k; }, b = kh(s, s.t0 + x); if (x >= s.tron) return b;
   const T = S[i - 1], a = kh(T, T.t0 + t - T.bd), w = em(x / s.tron), wt = em(x / s.tron * 1.08 - .08), r = { ...b, chan: {}, tay: {} };   // thân đi trước, tay theo sau
   r.hong = a.hong.clone().lerp(b.hong, w); for (const q of ['qh', 'qn', 'qd']) r[q] = a[q].clone().slerp(b[q], w);
   for (const c of ['Left', 'Right']) { const A = a.tay[c], B = b.tay[c], o = r.tay[c] = { u: quay(A.u, B.u, wt), v: quay(A.v, B.v, wt), l: A.l.clone().lerp(B.l, wt) }; if (A.song) { o.song = quay(A.song, B.song, wt); o.goc = A.goc + (B.goc - A.goc) * wt; o.vong = true; }
