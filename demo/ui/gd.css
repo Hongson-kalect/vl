@@ -203,3 +203,8 @@ html.gd #start button:not(.chr){min-height:44px}
   html.gd #start .chr>:first-child{height:96px!important;width:96px!important;margin:0 auto;overflow:hidden}
 }
 html.gd #start .m{color:#5a4a38!important}
+html.gd #u-nk{transition:opacity .6s}
+@media(max-height:500px){html.gd #u-nk.gd-mo{opacity:0;pointer-events:none}}
+/* ---------- A7: trò nhỏ trên nền giấy (khung nằm ngoài #u-khung) ---------- */
+html.gd #u-tro{background:var(--giay-nga)!important;color:var(--muc)!important}
+html.gd #u-khung .u-btn.son{background:var(--son)!important;color:#fff6e6!important;border-color:var(--son)}

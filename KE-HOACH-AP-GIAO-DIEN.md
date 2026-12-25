@@ -17,13 +17,13 @@ Nguồn: mẫu đã duyệt `demo/xem/mau_giao_dien.html` (mở không tham số
 |---|---|---|---|---|
 | A0 | Khung màn chính, giấy ngà | `gd.js`, `gd.css` | Nút, chỉ số, «Sang tháng» đúng chỗ; bot không lỗi | ✅ chờ người dùng xem |
 | A1 | Khung theo điểm ảnh thật, hai cỡ (điện thoại, máy tính); bỏ co giãn 1280×720 | `khung.js`, `gd.js`, `the.css` | Đ1–Đ3 ở khung và nút | ✅ `gd.js`, `gd.css`; chờ người dùng xem. Phần trong cảnh (tên nhà, mũi tên) vẫn co giãn, thuộc A2 |
-| A2 | Phố chính và trong nhà: nhãn số người viền xanh/đỏ, mảng tab, hộp hành động, nhật ký | `canh.js`, `hub.js`, `noi_canh.js` | K1–K4; nút không đè nhà | ◐ chữ cảnh, chấm số viền, tab, nhật ký. Chưa: ca K1–K4; nhà còn nằm dưới hai cột nút |
-| A3 | Hộp thoại | `hoi_thoai.js` | Chọn được mọi nhánh ở cả hai cỡ | ◐ cất HUD, nút ≥ 44. Chưa thử hết nhánh |
-| A4 | Hồ sơ, túi đồ, kĩ năng, cửa hàng | `ngan_keo.js`, `he_ui.js` | K7; mua, đeo, vận chạy được | ◐ ô trang bị có icon, hai cột, hồ sơ gọn. Chưa làm bố cục hồ sơ / túi như mẫu; cửa hàng chưa xem |
-| A5 | Bản đồ: chấm số viền xanh/đỏ, chân dung nhỏ, lùi góc nhìn | `ban_do_o.js`, `ban_do_moi.js` | Địa danh không nằm dưới thanh chỉ số | ◐ phủ màn, chân dung nhỏ, chú giải thu. Chưa lùi góc nhìn; game không có chấm số người trên bản đồ |
-| A6 | Trận: nền giấy, vòng dưới chân, bảng đáy | `tran_ui.js` | Trận chạy hết, xem lại đúng | ◐ nền giấy, nút. Chưa có hình người và vòng dưới chân (màn trận của game chỉ có chữ) |
-| A7 | Màn đầu, sổ, mô phỏng, trò nhỏ | `ngan_keo.js`, `thu_thach_ui.js`, `start.js` | K8–K10 | ◐ màn đầu; sổ, mô phỏng đo đạt. Chưa xem trò nhỏ |
-| A8 | Thử điện thoại thật, tai thỏ, nút Quay lại; rồi xoá đường cũ | — | Đ1–Đ4 trên máy thật | ⬜ |
+| A2 | Phố chính và trong nhà: nhãn số người viền xanh/đỏ, mảng tab, hộp hành động, nhật ký | `canh.js`, `hub.js`, `noi_canh.js` | K1–K4; nút không đè nhà | ✅ chờ xem |
+| A3 | Hộp thoại | `hoi_thoai.js` | Chọn được mọi nhánh ở cả hai cỡ | ✅ chờ xem |
+| A4 | Hồ sơ, túi đồ, kĩ năng, cửa hàng | `ngan_keo.js`, `he_ui.js` | K7; mua, đeo, vận chạy được | ✅ lưới túi, ngăn phủ màn (`gd_ngan.js`); hồ sơ còn là chữ; chờ xem |
+| A5 | Bản đồ: chấm số viền xanh/đỏ, chân dung nhỏ, lùi góc nhìn | `ban_do_o.js`, `ban_do_moi.js` | Địa danh không nằm dưới thanh chỉ số | ✅ chờ xem |
+| A6 | Trận: nền giấy, vòng dưới chân, bảng đáy | `tran_ui.js` | Trận chạy hết, xem lại đúng | ◐ chưa có hình người và vòng dưới chân (cần quyết) |
+| A7 | Màn đầu, sổ, mô phỏng, trò nhỏ | `ngan_keo.js`, `thu_thach_ui.js`, `start.js` | K8–K10 | ✅ chờ xem |
+| A8 | Thử điện thoại thật, tai thỏ, nút Quay lại; rồi xoá đường cũ | — | Đ1–Đ4 trên máy thật | ⬜ cần điện thoại thật của bạn |
 
 A1 phải xong trước A2–A7, vì làm màn trên khung co giãn thì phải làm lại. Đây là chỗ khác `190` §10: đặc tả chia theo chức năng (U1–U9), bảng này chia theo màn đã duyệt trên mẫu; phần đổi luật hoặc đường đi của U2, U3, U6, U7 (danh sách Việc, năm nút, trò nhỏ mới) **chưa gộp vào đây**, cần người dùng quyết riêng.
 
@@ -42,3 +42,5 @@ Màu nấc 3; bỏ khung quanh nút hai bên, chỉ số, tên nhà; chữ khôn
 
 - Đám vừa có người quen vừa có thù: đề xuất viền đỏ.
 - Nút tạm dừng, «Bỏ chạy» trong trận và dòng mục tiêu đang theo: là thứ mới, chưa duyệt.
+
+Ghi chú, góp ý và chỗ cần quyết: `GHI-CHU-GIAO-DIEN.md`.

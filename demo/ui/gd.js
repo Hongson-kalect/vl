@@ -4,13 +4,14 @@
   'use strict';
   const U = window.UI;
   if (!window.UI_MOI || !U || /[?&]gd=cu(&|$)/.test(location.search)) return;
+  if (typeof MutationObserver === 'undefined' || !U.el || !U.el.khung || !U.el.khung.style.setProperty) return;     // bộ chạy test không có DOM thật
   document.documentElement.classList.add('gd');
   const kh = U.el.khung, E = id => { const e = document.createElement('div'); e.id = id; kh.appendChild(e); return e; };
   // A1: khung bằng đúng màn (điểm ảnh thật); chỉ lớp cảnh còn là sân khấu 1280×720 co giãn. U.k = cỡ sân, U.kui = cỡ lớp giao diện
   const san = document.createElement('div'); san.id = 'u-san'; kh.insertBefore(san, kh.firstChild);
   [U.el.canh, document.getElementById('u-khu'), kh.querySelector('.u-vien')].forEach(e => { if (e) san.appendChild(e); });
   function fit() {
-    const w = innerWidth, h = innerHeight, k = Math.min(w / 1280, h / 720);
+    const w = innerWidth, h = innerHeight, k = Math.min((w - 148) / 1280, h / 720);     // chừa lề cho hai cột nút
     kh.style.transform = 'none'; kh.classList.remove('nho'); kh.classList.toggle('thap', h <= 500);
     san.style.transform = `translate(${(w - 1280 * k) / 2}px,${(h - 720 * k) / 2}px) scale(${k})`;
     U.k = k; U.kui = 1;
@@ -33,6 +34,12 @@
     const t = d.textContent.trim(), m = O_TB.find(x => x[0].test(t));
     d.dataset.o = m ? m[1] : ''; if (m && /—|trống|mở ở/.test(t)) d.classList.add('gd-trong');
   })).observe(kh, { childList: true, subtree: true });
+  let hen = 0, cuoi = '';
+  const nk = U.el.nk;
+  new MutationObserver(() => {
+    if (nk.textContent === cuoi) return; cuoi = nk.textContent;
+    nk.classList.remove('gd-mo'); clearTimeout(hen); hen = setTimeout(() => nk.classList.add('gd-mo'), 6000);
+  }).observe(nk, { childList: true });
   addEventListener('resize', fit); fit();     // đăng ký sau khung.js nên chạy sau, đè lại
   const trai = E('gd-trai'), phai = E('gd-phai'), chi = E('gd-chi');
   const sang = document.createElement('button'); sang.id = 'gd-sang'; kh.appendChild(sang);

@@ -135,6 +135,20 @@
     { ma: 'mb_doi', nhom: 'Màu của bản công pháp (4.4g)', ten: 'Đổi sang bản tốt hơn', lam: ['Ngăn Bí tịch đang mở. Cuốn đầu tiên bạn đã học, đang có bản trắng: bấm nút «Đổi sang bản…».', 'Mở ngăn Kĩ năng (K) xem lại môn đó.'], mong: ['Mỗi cuốn ghi phẩm và màu của bản đang bày. Cùng phẩm thì bản màu cao đắt hơn.', 'Đổi xong mất đúng số bạc ghi trên nút; tầng và phần trăm giữ nguyên, uy lực tăng một chút.'],
       dung() { nac(9, 0); S.bac = 20000; UI.st.cpc = { chi: 'pho_bien' }; const k = KN.hang().filter(k => k.nguon === 'pho_bien' && ['ha', 'trung'].includes(k.pham) && !k.gioi && (k.so_tang || 1) > 3 && MB.hang(k) >= 1).sort((a, b) => MB.hang(b) - MB.hang(a))[0]; S.kn = { [k.id]: { tang: 2, td: 40, m: 0 } }; S.kn_van = [k.id]; S.kn_hoc = {}; C.mb = k.id; }, mo() { UI.st.cpc = { chi: 'pho_bien' }; if (UI.st.ngan !== 'cpc') UI.mo('cpc'); },
       kiem: () => !!window.MB && !!C.mb && MB.nut(KN.get(C.mb)).includes('data-mb') && !KN.chanMua() },
+    { ma: 'gd_tui', nhom: 'Giao diện mới', ten: 'Túi đồ và hồ sơ có đồ',
+      lam: ['Ở túi: bấm từng ô, đổi mục lọc, cầm kiếm rồi tháo, dùng thuốc.', 'Cột trái: sang Nhân vật, Quan hệ, Công pháp, Nhật ký.'],
+      mong: ['Ô chọn viền đỏ, dưới lưới hiện tên món và nút đúng.', 'Nút ✕ đóng ngăn; trên điện thoại chữ đọc được.'],
+      dung() { nac(4, 30); ['Kiếm sắt', 'Thuốc cầm máu', 'Kim sáng dược đan'].forEach((t, i) => cho(t, undefined, i + 1)); },
+      mo() { UI.mo('tui'); }, kiem: () => Object.keys(S.tui).length >= 3 },
+    { ma: 'gd_pho', nhom: 'Giao diện mới', ten: 'Số người trên nhà có viền đỏ / xanh',
+      lam: ['Ra phố chính, nhìn chấm số trên hai nhà.', 'Vào từng nhà xem đúng là có người thù / người quen.'],
+      mong: ['Nhà có người thù ≥ 50: viền đỏ; có người quen ≥ 20: viền xanh; còn lại không viền.'],
+      dung() { nac(4, 30); const o = {}; NPCS.filter(p => song(p) && p.node === S.node).forEach(p => { const d = NenAPI.nutKey && p.node; const l = (DATA.dia_diem[d] || { dia_diem: [] }).dia_diem.find(x => NenAPI.npcAt(x.id).includes(p)); if (l) (o[l.id] || (o[l.id] = [])).push(p); });
+        const ds = Object.values(o); if (ds[0]) ds[0][0].th = 60; if (ds[1]) ds[1][0].hc = 40; S.dd = 'hub'; }, kiem: () => NPCS.some(p => p.th >= 50 && p.node === S.node) },
+    { ma: 'gd_tran', nhom: 'Giao diện mới', ten: 'Màn trận trên giao diện mới',
+      lam: ['Đổi ×1 / ×2 / ×4, bấm «Xem ngay kết quả», rồi «Tiếp tục».'],
+      mong: ['Chân dung và nút hai bên ẩn; nút đủ to; không lỗi.'],
+      dung() { nac(4, 30); const ev = [...TOAN_ID.values()].find(e => (e.buoc || []).some(b => b.loai === 'chien_dau')); S.dang = { id: ev.id, buoc: ev.buoc.findIndex(b => b.loai === 'chien_dau'), bat: battle(1, 'kẻ địch', null, { loai: 'nguoi' }) }; }, kiem: () => !!(S.dang && S.dang.bat) }
   ];
   C.tim = ma => C.DS.find(x => x.ma === ma);
   C.dung = ma => {   // dựng cảnh trên ván mới; trả true nếu đúng tình huống

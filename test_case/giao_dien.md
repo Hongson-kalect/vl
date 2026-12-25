@@ -1,27 +1,36 @@
-# Giao diện mới (đợt 1) — test case
+# Giao diện mới (điện thoại và máy tính)
 
-Cách chạy: cấu hình `demo` cổng 8810, `index.html?dd=1`; thêm `&gd=cu` để xem giao diện cũ.
+## Cách chạy
+- Mở preview `demo` (cổng 8810): `index.html?dd=1`. Bản cũ để so: thêm `&gd=cu`.
+- Cảnh dựng sẵn (mở `thu.html`, nhóm «Giao diện mới»): `gd_tui`, `gd_pho`, `gd_tran`.
+- Thử cỡ điện thoại 812×375 hoặc 800×360 (nằm ngang), và 1280×800.
 
-| Làm gì | Mong đợi | Đã kiểm |
-|---|---|---|
-| Vào ván, ra phố (812×375 và 1280×800) | Cột trái Tuỳ chọn, Bản đồ; cột phải Nhân vật, Túi đồ, Kĩ năng, Thiên cơ, Mô phỏng; chân dung, khí huyết, tinh lực, bạc sát đáy | ✅ |
-| Bấm «Sang tháng» | Sang tháng như nút ✦ cũ; đang có sự kiện thì mờ | ✅ |
-| Bấm Nhân vật, Túi đồ | Ngăn mở, cột phải và «Sang tháng» ẩn | ✅ |
-| Bấm Bản đồ, Tuỳ chọn, Kĩ năng, Thiên cơ, Mô phỏng | Mở đúng ngăn | ⬜ |
-| Bot `?bot=7&kieu=khon&ngay=60&buoc=1200&tre=1` | Không lỗi JS | ✅ |
-| 812×375: phố, hồ sơ, bảng hành động: chữ giao diện ≥ 11 px thật, nút ≥ 44 px | Đạt (không tính phần trong cảnh) | ✅ |
-| 812×375 mở bảng «Hành động ở đây» | Bảng nằm trọn trong màn, cuộn được | ✅ |
-| Mở «Bản đồ ô» | Phủ đúng màn; chân dung và chỉ số ẩn | ◐ |
-| `&gd=cu` | Khung cũ co giãn như trước, không lỗi | ✅ |
-| 812×375, 800×360: phố, nhà, 6 ngăn: chữ ≥ 11 px thật | Đạt | ✅ |
-| Phố: trong một nhà có người thù ≥ 50 / quen ≥ 20 (số tạm) | Chấm số viền đỏ / xanh lá | ◐ mới thấy trường hợp xanh |
-| Mở hộp thoại, hộp chặn cổng | Ẩn chân dung, nút hai bên, «Sang tháng» | ✅ |
-| Mở «Túi» | Ô trang bị hai cột, có icon; ô trống icon mờ | ✅ |
-| Bản đồ ô trên điện thoại | Phủ màn, chân dung nhỏ cùng chỉ số trên thanh | ✅ |
-| Trận (dựng bằng lệnh) | Bảng trận đọc được, nút to | ◐ chưa bấm ×1/×2/×4 |
-| Màn đầu 812×375 | Thấy cả ba thẻ và «Bắt đầu» | ✅ |
-| Bot 7, 60 ngày; `&gd=cu` | Không lỗi JS | ✅ |
+## Ca thử (✅ Claude đã thử trên máy tính giả lập cỡ màn · ◐ một phần · ⬜ chưa)
 
-Đã biết: nút hai bên đè lên nhà ở phố; nhật ký góc che một phần cảnh; thẻ nhiệm vụ và chip «Đang có sự kiện» chưa theo kiểu mới; bên trong các ngăn mới đổi màu, chưa đổi bố cục.
+| # | Làm gì | Mong đợi | Kiểm |
+|---|---|---|---|
+| 1 | Màn đầu ở 812×375 | Giấy ngà; thấy ba thẻ xuất thân và «Bắt đầu» | ✅ |
+| 2 | Phố chính | Tên nhà đọc được; hai cột nút không đè lên cảnh; «Sang tháng» góc phải trên | ✅ |
+| 3 | Phố, điện thoại, chờ 6 giây | Nhật ký góc mờ hẳn; có dòng mới thì hiện lại | ✅ |
+| 4 | Cảnh `gd_pho` | Nhà có người thù: chấm số viền đỏ; có người quen: viền xanh | ◐ thấy đỏ và xanh ở hai ván khác nhau |
+| 5 | Bấm một người, chọn các nhánh | Ẩn chân dung và nút hai bên; nút cao ≥ 44 px; cuộn được | ◐ chưa đi hết nhánh |
+| 6 | Vào nơi bị chặn cổng | Hộp chặn đọc được chữ trên nút đỏ | ✅ |
+| 7 | Mở Nhân vật | Ngăn phủ cả màn; cột mục trái; chân dung bên trái; hàng «Mặc đồ ẩn thân» ghim đáy | ✅ |
+| 8 | Bấm lần lượt chín mục cột trái | Đúng nội dung, mục đang xem tô đậm; ✕ đóng | ◐ đã xem Nhân vật, Túi, Công pháp, Tuỳ chọn |
+| 9 | Cảnh `gd_tui`: bấm ô, đổi mục lọc | Ô chọn viền đỏ; dưới lưới hiện tên và nút đúng món | ◐ đã xem hiển thị, chưa bấm đổi mục |
+| 10 | Cầm kiếm → tháo; dùng thuốc | Làm được như bản cũ, lưới cập nhật | ⬜ |
+| 11 | Trân Bảo Các: mua thú cưỡi | Mua được; trong ngăn đọc được | ◐ đã xem, chưa mua |
+| 12 | Công pháp khi đã học; «Chuẩn bị trận» | Nút đỏ đọc được chữ; vận / tắt như cũ | ⬜ |
+| 13 | Bản đồ ô | Phủ đúng màn; chân dung nhỏ và chỉ số ở thanh trên; chú giải thu | ✅ |
+| 14 | Bản đồ lớn | Phủ cả màn; kéo, phóng như cũ | ◐ |
+| 15 | Cảnh `gd_tran` | Bảng trận đọc được; ×1/×2/×4, «Xem ngay», «Tiếp tục» chạy | ◐ chưa bấm |
+| 16 | Trò nhỏ «Thử tay» | Nền giấy; khung nằm gọn trong màn | ◐ mới mở M1 |
+| 17 | Lưu, tải, «Ván mới» trong Tuỳ chọn | Như bản cũ | ⬜ |
+| 18 | `&gd=cu` | Khung cũ co giãn như trước | ✅ |
+| 19 | Bot 7, 60 ngày; `node tools/test/ca.js canh_thu '?dd=1' 0` | Không lỗi JS; mọi cảnh đạt | ✅ |
+| 20 | Điện thoại thật: tai thỏ, nút Quay lại, chạm bằng ngón | Không bị khuất, bấm trúng | ⬜ (A8) |
 
-Chưa làm: trận, bản đồ, nhãn số người, hồ sơ và túi đồ theo mẫu; thử điện thoại thật.
+## Đã biết
+- Ở màn rộng 16:10 có dải giấy trên và dưới cảnh.
+- Ô vật phẩm dùng icon theo **nhóm** (vũ khí, thuốc, liệu, sách, khác), chưa có icon riêng từng món; «Kiếm sắt» ra icon hòm nếu game không xếp nó vào vũ khí.
+- Thẻ nhiệm vụ trên phố vẫn che một phần cảnh cho tới khi bấm «–».

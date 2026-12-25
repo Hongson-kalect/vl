@@ -3,6 +3,7 @@
 Phiên mới đọc file này trước, rồi `the_gioi/190-dac-ta-giao-dien.md` mục §4.0a21–§4.0a23 (mới nhất, đè các mục cũ hơn). Kế hoạch chung vẫn ở `KE-HOACH-HOM-NAY-2026-12-25.md`.
 
 ## Việc kế tiếp
+[2026-12-25] A0–A7 đã làm, chờ người dùng xem: đọc `GHI-CHU-GIAO-DIEN.md`, `test_case/giao_dien.md`. Còn A8 (máy thật) và các góp ý chưa quyết.
 **Quy trình và bảng tiến độ: `KE-HOACH-AP-GIAO-DIEN.md`** (đọc trước).
 1. Người dùng đã duyệt mẫu và cho vào game. **Đợt 1 xong** (`demo/ui/gd.js`, `gd.css`; `?gd=cu` về cũ; `test_case/giao_dien.md`).
 2. Đợt kế (chờ người dùng xem đợt 1): hồ sơ và túi đồ theo bố cục mẫu; phố chính (nhãn số người viền xanh/đỏ, bỏ chỗ nút đè nhà); bản đồ; trận. **A1 xong, A2–A7 làm được phần màu và cỡ** (bảng tiến độ ở `KE-HOACH-AP-GIAO-DIEN.md`); còn bố cục hồ sơ / túi như mẫu, góc nhìn bản đồ, trò nhỏ, thử máy thật.
