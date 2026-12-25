@@ -177,7 +177,21 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
-### 4.0a7 Bản 11: nơi chốn là danh sách mặt tiền, bốn kiểu sắp xếp (2026-12-25, chờ người dùng chọn)
+### 4.0a8 Bản 12: khung A chia theo tab chức năng, có dạng rút gọn (2026-12-25, chờ người dùng xem)
+
+Người dùng: «Theo khung A nhưng chia theo tab chức năng… đi trong nút không mất tâm lực… mỗi tab đều có thể kéo vuốt, phóng to nhỏ, hoặc thêm tab gần đây»; «có thể làm cả C toggle như hình thức rút gọn». Thay kiểu A–D của bản 11 (mã cũ ở commit `2db68761`).
+
+- **Vì sao chia theo chức năng:** đổi khu không tốn tinh lực (`demo/dd/khu.js`), nên phường nào không ảnh hưởng quyết định. Tên phường chỉ còn là một dòng trong mô tả.
+- **Năm tab, thứ tự cố định ở mọi nút:** Lối tắt (có việc, nhà bạn, đã ghim, vừa ghé) · Khu phố (mua bán; rèn, thuốc; ăn ở, nghe chuyện; luyện võ, tĩnh tâm) · Quan phủ & thế lực (hai nhóm) · Nhà dân (mỗi hộ một căn, mặt người trong nhà, người đi vắng thì mờ, người quen xếp trước) · Đất đai (lô thật trên lưới 14 × 7 ô: ruộng, bãi hái, mỏ, nghĩa địa, lô trống có giá). Số đỏ trên tab là số nơi có việc.
+- **Số nơi thật (210 nút, phân nhóm thô; giữa / cao nhất):** thôn đất 4/7, phố 4/5, hành chính 2/2; trấn 1/3, 6/8, 5/7; thành 2/4, 8/13, 10/15. Nhà riêng của hộ chưa tính, nhiều nhất trong các tab.
+- **Kéo, phóng:** mở tab ra là vừa màn (riêng Nhà dân ở cỡ đọc được, kéo để xem thêm). Chuột kéo, lăn để phóng; điện thoại một ngón kéo, hai ngón phóng; nút −, +, «Vừa màn». Phóng từ 145 % thì hiện thêm việc làm được dưới mỗi nơi. Vuốt không đổi tab, để khỏi nhầm.
+- **Bấm một nơi:** bảng chi tiết bên phải (việc, người ở đó, ghim, vào trong); cảnh tự dịch sang trái nếu bảng che nơi vừa bấm. Esc hoặc bấm chỗ trống thì đóng.
+- **Rút gọn:** nút gạt cạnh các tab (và nút danh sách góc trái) đổi sang danh sách + chi tiết, giữ nguyên tab.
+- Mã: `demo/xem/mau_khu.js`; hình thêm `dan1–5, mo, nghia, hai` (`t305`). Mở thẳng: `?che=pho|thanh&tab=tat|pho|quan|dan|dat&gon=1`.
+- Đã xem 1280×800, 1920×1080, 812×375 (giả lập, hai ngón giả lập), không lỗi console. Chưa thử điện thoại thật, chưa nối vào game.
+- Còn phải bàn: giá, lưới lô và việc ở nhà dân trong mẫu là số giả; hỏi mua ruộng, thắp hương, rình trộm chưa chắc đã có cơ chế, kiểm trước khi đưa vào game.
+
+### 4.0a7 Bản 11: nơi chốn là danh sách mặt tiền, bốn kiểu sắp xếp (2026-12-25; người dùng chọn A, đổi sang tab chức năng, xem 4.0a8)
 
 Người dùng: «thử làm theo kiểu liệt kê đi. chia khu ra, khi bấm vào thì hiển thị list theo dạng chính diện. trực quan hóa nếu được, kiểu nhà thợ rèn thì hiện cái đe, nhà đan sư thì hiện cái lò, icon nhỏ nhỏ thôi», kèm hình các khung to nhỏ; sau đó «tự nghĩ vài phương án sắp xếp, hiển thị khác đảm bảo UI UX».
 

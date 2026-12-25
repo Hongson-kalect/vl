@@ -1,89 +1,103 @@
-/* Màn nơi chốn của bản mẫu (the_gioi/190 §4.0 bản 11): mặt tiền nhìn thẳng + món đồ nghề, bốn kiểu sắp xếp để chọn. Hình: xem/mat_tien (tools/anh/t305). Dữ liệu giả.
-   A khung to nhỏ theo khu · B một dãy phố kéo ngang · C danh sách + chi tiết · D cả nơi trên một màn */
+/* Màn nơi chốn của bản mẫu (the_gioi/190 §4.0 bản 12): năm tab theo chức năng, mỗi tab kéo và phóng to nhỏ được; nút gạt sang dạng rút gọn (danh sách + chi tiết).
+   Hình mặt tiền: xem/mat_tien (tools/anh/t305). Dữ liệu giả, không nối luật game. */
 (function () {
-  const M = window.CANH, U = 'xem/mat_tien/', NHOM = ['Mua bán, tiền bạc', 'Rèn, thuốc, đan', 'Luyện võ, đọc sách', 'Ăn ở, nghe tin', 'Quan phủ, thế lực'];
-  // tên nơi: hình, món đồ, cao (px ở khổ 1280×800), nhóm việc, một câu
-  const T = {}; `Đình làng:dinh:huong:122:4:Nơi dân làng họp và thắp hương
-Nhà trưởng thôn:truong:an:128:4:Bảng việc, thuế, chuyện kiện cáo
-Y quán:yq:thuoc:116:1:Chữa thương, sắc thuốc
-Tiệm rèn:ren:de:134:1:Rèn và sửa binh khí
-Quán trọ:tro:ruou:158:3:Ăn, nghỉ, nghe chuyện khách qua đường
-Chợ làng:cho:can:92:0:Lương thực, đồ lặt vặt, tin đồn
-Võ quán:vq:kiem:104:2:Tập võ, tỉ thí
-Nhà dân:tranh:bep:104:3:Vài nhà quen biết nhau
-Tiền trang:tien:tien:132:0:Vay, gửi, trả nợ
-Ruộng thuốc:ruong:cay:78:1:Hái thuốc thuê
-Nhà của bạn:nha:giuong:108:3:Nghỉ, tu hành, cất đồ
-Bãi đất trống:trong:moc:62:3:Mua nền dựng nhà
-Hoàng thành:cung:ngai:172:4:Không phận sự miễn vào
-Tàng thư các:tang:sach:190:2:Sách công pháp, phải có người dẫn
-Nha môn:nha_mon:trong_da:138:4:Kiện cáo, treo thưởng
-Phủ Triệu gia:trieu:quat:128:4:Thế gia, tuyển môn khách
-Phủ Lâm gia:lam:quat:136:4:Dòng dõi học trò
-Doanh trại:trai:co:112:4:Lính canh, mộ quân
-Đại Dực thương hội:hoi:hom:168:0:Hàng quý, thuê hộ tống
-Đấu giá hội:gia:bua:140:0:Mỗi tháng một phiên
-Vạn Bảo tiền trang:van_bao:tien:158:0:Gửi bạc, đổi ngân phiếu
-Thông Bảo tiền trang:thong_bao:tien:138:0:Cho vay lãi nhẹ hơn
-Chợ đông:cho_dong:can:96:0:Lương thực, vải vóc
-Chợ tây:cho_tay:can:92:0:Hàng phương xa
-Trạm ngựa:ngua:ngua:98:0:Mua ngựa, đi đường dài
-Thanh lâu:lau:dan_ty:172:3:Đàn hát, tin tức của nhà giàu
-Kim Long tửu lâu:kim_long:ga:160:3:Tiệc lớn, gặp người có máu mặt
-Trà quán:tra:tra:112:3:Ngồi nghe chuyện, ít tốn
-Sòng bạc:bac:xuc:126:0:Được ăn cả, ngã về không
-Vọng Nguyệt trọ:nguyet:giuong:158:3:Phòng tốt, yên tĩnh
-Nhà trọ rẻ:re:giuong:108:3:Chỗ ngủ cho người ít bạc
-Thần Binh phường:binh:de:146:1:Rèn binh khí phẩm cao
-Hồi Xuân y quán:hoi_xuan:thuoc:148:1:Chữa thương nặng
-Đan phường:dan:lo:172:1:Luyện đan, bán đan
-Bách Thảo đường:thao:cay:126:1:Mua bán dược liệu
-Chợ dược:cho_duoc:cay:112:1:Dược liệu tươi, giá lên xuống
-Lò rèn họ Tôn:ton:de:120:1:Rèn rẻ, sửa đồ nhanh
-Vườn dược quan:vuon:cay:90:1:Hái thuốc thuê cho quan
-Kiếm Các:kiem_cac:kiem:228:2:Luyện kiếm, thử kiếm
-Thiết Quyền võ quán:thiet_quyen:cong:126:2:Tập quyền, tỉ thí
-Chùa Vân Cư:chua:huong:142:2:Tĩnh tâm, chữa nội thương
-Trấn Viễn tiêu cục:tieu:co:116:2:Nhận hộ tống, tuyển tiêu sư
-Ngõ dân:ngo:bep:108:3:Người làm thuê, thợ nhỏ
-Xóm bến:ben:ca:112:3:Dân chài, khách đò
-Hắc thị:hac:mat_na:118:0:Đồ không rõ gốc gác
-Ruộng ngoại thành:ruong2:cuoc:80:3:Làm thuê mùa vụ`.split('\n').forEach(l => { const a = l.split(':'); T[a[0]] = { h: a[1], d: a[2], cao: +a[3], n: +a[4], c: a[5] }; });
-  const tra = t => { const a = T[t]; if (M.che !== 'thanh') return a; return t === 'Nhà của bạn' ? { ...a, h: 'nha2', cao: 130 } : t === 'Bãi đất trống' ? { ...a, h: 'trong2', cao: 56 } : a; };
-  const KIEU = window.KHU_KIEU = { a: 'Khung theo khu', b: 'Dãy phố', c: 'Danh sách', d: 'Cả nơi một màn' };
-  const ti = h => window.MT[h][0] / window.MT[h][1], hinh = (a, cao) => `<img class="mt" src="${U + a.h}.webp" alt="" style="height:${Math.round(cao)}px;width:${Math.round(cao * ti(a.h))}px" draggable="false">`, mon = a => `<img class="do" src="${U}d_${a.d}.webp" alt="" draggable="false">`;
-  let chon = null, theo = 0, cuon = 0;
-  window.KHU = function (K, E) {   // K: ngữ cảnh từ mau_menu (người, vào nơi, đổi khu)
-    const C = M.CUM[M.che].man, thanh = M.che === 'thanh', kieu = M.kieu, thap = innerHeight < 500, W = innerWidth / K.z, H = innerHeight / K.z;
-    const L = C.flatMap((m, i) => m.ds.map(d => { const o = K.CA.filter(p => p.nha === d[0] && !p.ngoai); return { i, t: d[0], a: tra(d[0]), o, moi: !!d[2] || o.some(p => p.viec) }; }));
-    const dau = q => q.moi ? '<q title="Có việc">!</q>' : '', ten = q => `<span class="ten">${mon(q.a)}<span><b>${q.t}${dau(q)}</b><s>${q.o.length ? q.o.length + ' người' : 'vắng'}</s></span></span>`;
-    const the = (q, cao, rong) => `<button class="noi1${q.a.cao < 70 ? ' lun' : ''}" data-t="${q.t}" title="${q.a.c}" ${rong ? `style="width:${Math.round(rong)}px"` : ''}><span class="nen1">${hinh(q.a, cao)}</span>${ten(q)}</button>`;
-    const viecKhu = i => K.CA.filter(p => p.man === i && p.viec).length + C[i].ds.filter(d => d[2]).length, tab = on => thanh ? `<div class="kv">${kieu === 'a' ? '<button data-o="">◂ Toàn thành</button>' : ''}${C.map((m, i) => `<button data-o="${i}" class="${i === on ? 'on' : ''}">${m.ten}${viecKhu(i) ? `<i>${viecKhu(i)}</i>` : ''}</button>`).join('')}</div>` : '';
-    E.className = 'k' + kieu + (thanh ? ' co_khu' : ''); E.style.display = kieu === 'a' && M.o == null ? 'none' : ''; if (E.style.display) return;
-    const bam = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.o != null) { const o = b.dataset.o === '' ? null : +b.dataset.o; return kieu === 'b' && o != null ? toi(o) : K.dung(M.che, o); } if (b.dataset.t) { const q = L.find(q => q.t === b.dataset.t); if (kieu === 'c' && !b.dataset.vao) { chon = q.t; return veC(); } if (kieu === 'b') K.sang(q.i); return K.vao(q.t); } if (b.dataset.p) return K.gapNg(K.CA[b.dataset.p]); if (b.dataset.theo) { theo = +b.dataset.theo; veC(); } };
-    E.onclick = bam; let toi = () => {}; E.onwheel = null;
+  const M = window.CANH, U = 'xem/mat_tien/', TAB = [['tat', 'Lối tắt'], ['pho', 'Khu phố'], ['quan', 'Quan phủ & thế lực'], ['dan', 'Nhà dân'], ['dat', 'Đất đai']];
+  // nhóm trong tab; nơi nào không ghi ở đây thì thuộc «Mua bán»
+  const NHOM = {}; Object.entries({ 'pho|Mua bán': 'Chợ làng,Tiền trang,Đại Dực thương hội,Đấu giá hội,Vạn Bảo tiền trang,Thông Bảo tiền trang,Chợ đông,Chợ tây,Trạm ngựa,Hắc thị', 'pho|Rèn, thuốc': 'Tiệm rèn,Y quán,Thần Binh phường,Hồi Xuân y quán,Đan phường,Bách Thảo đường,Chợ dược,Lò rèn họ Tôn', 'pho|Ăn ở, nghe chuyện': 'Quán trọ,Thanh lâu,Kim Long tửu lâu,Trà quán,Sòng bạc,Vọng Nguyệt trọ,Nhà trọ rẻ', 'pho|Luyện võ, tĩnh tâm': 'Võ quán,Kiếm Các,Thiết Quyền võ quán,Chùa Vân Cư', 'quan|Quan phủ, việc chung': 'Đình làng,Nhà trưởng thôn,Hoàng thành,Tàng thư các,Nha môn,Doanh trại', 'quan|Thế lực': 'Phủ Triệu gia,Phủ Lâm gia,Trấn Viễn tiêu cục', 'dan|Nhà bạn': 'Nhà của bạn', 'dat|': 'Ruộng thuốc,Bãi đất trống,Vườn dược quan,Ruộng ngoại thành' }).forEach(([k, v]) => v.split(',').forEach(t => { NHOM[t] = k.split('|'); }));
+  // đất đai: lô thật trên lưới 14 × 7 ô: tên, x, y, rộng, sâu, kiểu, ghi dưới tên, việc
+  const DAT = { pho: ['Ruộng thuốc:0:0:4:3:thuoc:của làng', 'Ruộng họ Lương:4:0:4:3:lua:Lương Thế', 'Bãi hái phía đông:8:0:3:3:hai:ai cũng vào được', 'Mỏ khoáng nhỏ:11:0:3:3:mo:của làng', 'Lô trống số 1:0:4:2:2:trong:60 bạc', 'Lô trống số 2:2:4:2:2:trong:60 bạc', 'Ruộng họ Tôn:4:4:3:3:lua:Tôn Khang', 'Lô trống số 3:7:4:3:2:trong:90 bạc', 'Nghĩa địa:11:4:3:3:nghia:của làng'], thanh: ['Ruộng ngoại thành:0:0:5:3:lua:của quan', 'Vườn dược quan:5:0:4:3:thuoc:của quan', 'Bãi hái ven sông:9:0:3:3:hai:ai cũng vào được', 'Lô trống Phường Dân:0:4:2:2:trong:180 bạc', 'Lô trống Phường Chợ:2:4:2:2:trong:420 bạc', 'Lô lớn Bách Nghệ:4:4:3:3:trong:650 bạc', 'Mỏ đá ngoại thành:8:4:3:3:mo:Thần Binh phường', 'Nghĩa trang:12:0:2:3:nghia:của quan'] };
+  const KD = { thuoc: ['ruong', 'cay', 'Trồng dược liệu', [['Hái thuốc thuê', '+25 bạc'], ['Mua dược', ''], ['Hái trộm', 'dễ bị bắt']]], lua: ['ruong2', 'cuoc', 'Trồng lúa', [['Làm thuê mùa vụ', '+15 bạc'], ['Hỏi mua ruộng', '']]], hai: ['hai', 'cay', 'Dược liệu mọc hoang', [['Hái lượm', '1 giờ tinh lực']]], mo: ['mo', 'de', 'Quặng lộ thiên', [['Đào thuê', '+30 bạc'], ['Mua quặng', '']]], nghia: ['nghia', 'huong', 'Mồ mả người đã khuất', [['Thắp hương', ''], ['Canh đêm thuê', '+20 bạc']]], trong: ['trong', 'moc', 'Dựng được nhà hoặc xưởng', [['Mua lô này', ''], ['Xem dựng được gì', '']]] };
+  // tên nơi: hình, món đồ, cao (px khi phóng 1), một câu
+  const T = {}; `Đình làng:dinh:huong:122:Nơi dân làng họp và thắp hương
+Nhà trưởng thôn:truong:an:128:Bảng việc, thuế, chuyện kiện cáo
+Y quán:yq:thuoc:116:Chữa thương, sắc thuốc
+Tiệm rèn:ren:de:134:Rèn và sửa binh khí
+Quán trọ:tro:ruou:158:Ăn, nghỉ, nghe chuyện khách qua đường
+Chợ làng:cho:can:92:Lương thực, đồ lặt vặt, tin đồn
+Võ quán:vq:kiem:104:Tập võ, tỉ thí
+Tiền trang:tien:tien:132:Vay, gửi, trả nợ
+Ruộng thuốc:ruong:cay:78:Hái thuốc thuê
+Nhà của bạn:nha:giuong:108:Nghỉ, tu hành, cất đồ
+Bãi đất trống:trong:moc:62:Mua nền dựng nhà
+Hoàng thành:cung:ngai:172:Không phận sự miễn vào
+Tàng thư các:tang:sach:190:Sách công pháp, phải có người dẫn
+Nha môn:nha_mon:trong_da:138:Kiện cáo, treo thưởng
+Phủ Triệu gia:trieu:quat:128:Thế gia, tuyển môn khách
+Phủ Lâm gia:lam:quat:136:Dòng dõi học trò
+Doanh trại:trai:co:112:Lính canh, mộ quân
+Đại Dực thương hội:hoi:hom:168:Hàng quý, thuê hộ tống
+Đấu giá hội:gia:bua:140:Mỗi tháng một phiên
+Vạn Bảo tiền trang:van_bao:tien:158:Gửi bạc, đổi ngân phiếu
+Thông Bảo tiền trang:thong_bao:tien:138:Cho vay lãi nhẹ hơn
+Chợ đông:cho_dong:can:96:Lương thực, vải vóc
+Chợ tây:cho_tay:can:92:Hàng phương xa
+Trạm ngựa:ngua:ngua:98:Mua ngựa, đi đường dài
+Thanh lâu:lau:dan_ty:172:Đàn hát, tin tức của nhà giàu
+Kim Long tửu lâu:kim_long:ga:160:Tiệc lớn, gặp người có máu mặt
+Trà quán:tra:tra:112:Ngồi nghe chuyện, ít tốn
+Sòng bạc:bac:xuc:126:Được ăn cả, ngã về không
+Vọng Nguyệt trọ:nguyet:giuong:158:Phòng tốt, yên tĩnh
+Nhà trọ rẻ:re:giuong:108:Chỗ ngủ cho người ít bạc
+Thần Binh phường:binh:de:146:Rèn binh khí phẩm cao
+Hồi Xuân y quán:hoi_xuan:thuoc:148:Chữa thương nặng
+Đan phường:dan:lo:172:Luyện đan, bán đan
+Bách Thảo đường:thao:cay:126:Mua bán dược liệu
+Chợ dược:cho_duoc:cay:112:Dược liệu tươi, giá lên xuống
+Lò rèn họ Tôn:ton:de:120:Rèn rẻ, sửa đồ nhanh
+Vườn dược quan:vuon:cay:90:Hái thuốc thuê cho quan
+Kiếm Các:kiem_cac:kiem:228:Luyện kiếm, thử kiếm
+Thiết Quyền võ quán:thiet_quyen:cong:126:Tập quyền, tỉ thí
+Chùa Vân Cư:chua:huong:142:Tĩnh tâm, chữa nội thương
+Trấn Viễn tiêu cục:tieu:co:116:Nhận hộ tống, tuyển tiêu sư
+Hắc thị:hac:mat_na:118:Đồ không rõ gốc gác
+Ruộng ngoại thành:ruong2:cuoc:80:Làm thuê mùa vụ`.split('\n').forEach(l => { const a = l.split(':'); T[a[0]] = { h: a[1], d: a[2], cao: +a[3], c: a[4] }; });
+  const ti = h => window.MT[h][0] / window.MT[h][1], hinh = (h, cao) => `<img class="mt" src="${U + h}.webp" alt="" style="height:${Math.round(cao)}px;width:${Math.round(cao * ti(h))}px" draggable="false">`;
+  const mm = p => `<i class="mm${p.ngoai || p.nha !== p.nr ? ' vang' : ''}" style="background-image:url(xem/cd/${p.cd}.webp)"></i>`, dauMon = q => q.nha ? `<span class="mms">${q.o.slice(0, 3).map(mm).join('')}</span>` : `<img class="do" src="${U}d_${q.d}.webp" alt="" draggable="false">`;
+  let tab = 'tat', gon = false, chon = null, K = null, E = null, L = []; const NHIN = {}, GHIM = { pho: ['Tiệm rèn'], thanh: ['Đan phường', 'Chợ dược'] }, GAN = { pho: ['Quán trọ', 'Chợ làng', 'Y quán'], thanh: ['Trà quán', 'Chợ đông', 'Kiếm Các'] };
+  const thap = () => innerHeight < 500, dem = q => q.dat ? q.phu : q.nha ? (n => n ? n + ' ở nhà' : 'đi vắng')(q.o.filter(p => p.nha === p.nr && !p.ngoai).length) : q.o.length ? q.o.length + ' người' : 'vắng';
 
-    if (kieu === 'a') {   // xếp 1–3 hàng, chọn cách cho hình to nhất mà vẫn vừa màn; khung to nhỏ và cao thấp khác nhau
-      E.innerHTML = tab(M.o) + '<div class="ka1"></div>'; const V = E.lastChild, D = L.filter(q => q.i === M.o), w = V.clientWidth, h = V.clientHeight, NH = thap ? 34 : 50, G = thap ? 8 : 22, MIN = thap ? 92 : 128, rong = (q, s) => Math.max(MIN, q.a.cao * s * ti(q.a.h));
-      const vua = (R, s) => R.every(r => r.reduce((t, q) => t + rong(q, s) + G, 0) <= w) && R.reduce((t, r) => t + Math.max(...r.map(q => q.a.cao)) * s + NH + (thap ? 2 : 16), 0) <= h; let tot = [0, [D]];
-      const thu = R => { let a = .2, b = 1.45; if (!vua(R, a)) return; for (let i = 0; i < 14; i++) { const m = (a + b) / 2; vua(R, m) ? a = m : b = m; } const dem = R.map(r => r.length), d = a * (1 - .5 * (Math.max(...dem) - Math.min(...dem)) / D.length); if (d > (tot[2] || 0) + .02) tot = [a, R, d]; }; thu([D]); for (let i = 1; i < D.length; i++) { thu([D.slice(0, i), D.slice(i)]); for (let j = i + 1; j < D.length; j++) thu([D.slice(0, i), D.slice(i, j), D.slice(j)]); }
-      const s = tot[0] || .3; V.innerHTML = tot[1].map((r, k) => `<div class="hang">${r.map((q, i) => the(q, q.a.cao * s, rong(q, s)).replace('class="noi1', `class="noi1 l${k < tot[1].length - 1 ? i % 3 : 0}`)).join('')}</div>`).join(''); return;
-    }
-    if (kieu === 'b') {   // một phố dài, mọi nhà đứng chung một vạch đất; nhãn khu dính theo, kéo hoặc lăn chuột để đi
-      const cao = (thap ? H * .42 : Math.min(300, H * .4)) / 172; E.innerHTML = tab(M.o || 0) + `<div class="kb1"><div class="pho1">${C.map((m, i) => `<section data-i="${i}">${thanh ? `<h4>${m.ten}</h4>` : ''}<div class="hang">${L.filter(q => q.i === i).map(q => the(q, Math.min(q.a.cao, 190) * cao)).join('')}</div></section>`).join('')}</div></div>`;
-      const V = E.lastChild, S = [...V.querySelectorAll('section')], dat = i => { if (i === M.o) return; K.sang(i); E.querySelectorAll('.kv button').forEach(b => b.classList.toggle('on', +b.dataset.o === i)); }; toi = i => { V.scrollLeft = S[i].offsetLeft - 20; dat(i); }; if (M.o) toi(M.o); else V.scrollLeft = cuon;
-      V.onscroll = () => { cuon = V.scrollLeft; if (!thanh) return; const x = V.scrollLeft + V.clientWidth * .3, i = Math.max(0, S.findLastIndex(s => s.offsetLeft <= x)); dat(i); };
-      V.onwheel = e => { V.scrollLeft += e.deltaY || e.deltaX; e.preventDefault(); }; let k = null, da = 0; V.onpointerdown = e => { if (e.pointerType === 'mouse') { k = [e.clientX, V.scrollLeft]; da = 0; } }; V.onpointermove = e => { if (!k) return; if (!(e.buttons & 1)) { k = null; return; } const d = (e.clientX - k[0]) / K.z; if (Math.abs(d) > 5) da = 1; V.scrollLeft = k[1] - d; }; V.onpointerup = () => { k = null; }; V.addEventListener('click', e => { if (da) { e.stopPropagation(); da = 0; } }, true); return;
-    }
-    if (kieu === 'd') {   // mọi nơi cùng lúc, gom theo khu (thành) hoặc theo nhóm việc (thôn); một lần bấm là vào
-      const N = thanh ? C.map((m, i) => [m.ten, L.filter(q => q.i === i)]) : NHOM.map((t, i) => [t, L.filter(q => q.a.n === i)]).filter(g => g[1].length); E.innerHTML = `<div class="kd1">${N.map(([t, D]) => `<section><h4>${t}<s>${D.reduce((a, q) => a + q.o.length, 0)} người</s></h4><div class="hang">${D.map(q => { const c = Math.min(thanh ? 66 : 92, q.a.cao * (thanh ? .5 : .66)), r = thanh ? 104 : 150; return the(q, Math.min(c, r / ti(q.a.h))); }).join('')}</div></section>`).join('')}</div>`; return;
-    }
-    // C: bên trái mọi nơi (theo khu hoặc theo việc cần làm), bên phải nơi đang chọn: hình, việc làm được ngay, người ở đó
-    function veC() {
-      const o = E.querySelector('.kc2'), giu = o ? o.scrollTop : 0, N = theo || !thanh ? NHOM.map((t, i) => [t, L.filter(q => q.a.n === i)]).filter(g => g[1].length) : C.map((m, i) => [m.ten, L.filter(q => q.i === i)]), q = L.find(q => q.t === chon) || L[0]; chon = q.t;
-      E.innerHTML = `<div class="kc1">${thanh ? `<div class="tab2"><button data-theo="0" class="${theo ? '' : 'on'}">Theo khu</button><button data-theo="1" class="${theo ? 'on' : ''}">Theo việc</button></div>` : ''}<div class="kc2">${N.map(([t, D]) => `<h4>${t}</h4>${D.map(p => `<button class="dong1${p === q ? ' on' : ''}" data-t="${p.t}">${mon(p.a)}<b>${p.t}</b>${p.moi ? '<q>!</q>' : ''}<s>${p.o.length || ''}</s></button>`).join('')}`).join('')}</div></div>
-<div class="kc3"><div class="tren"><div class="nen1">${hinh(q.a, Math.min(thap ? 96 : 230, (thap ? 170 : 380) / ti(q.a.h)))}</div><div class="chu"><h2>${q.t}</h2><p>${thanh ? C[q.i].ten + '. ' : ''}${q.a.c}.</p><div class="viec">${K.viec(q.t).map(v => `<button class="v"${v[2] ? ' disabled' : ''}>${v[0]}<i>${v[1]}</i></button>`).join('')}</div></div></div><div class="duoi1"><div class="ng1">${q.o.length ? [...q.o].sort((a, b) => !!b.viec - !!a.viec || b.hc - a.hc).slice(0, thap ? 5 : 7).map(p => K.the(p, K.CA.indexOf(p))).join('') : '<em>Không có ai ở đây.</em>'}</div><button class="vao1" data-vao="1" data-t="${q.t}">Vào trong</button></div></div>`; E.querySelector('.kc2').scrollTop = giu; const b = E.querySelector('.dong1.on'); if (!o && b) b.scrollIntoView({ block: 'nearest' });
-    }
-    veC();
-  };
+  function gom() {   // mọi nơi của nút này, chung một dạng cho cả khung lẫn danh sách
+    const thanh = M.che === 'thanh', C = M.CUM[M.che].man, D = DAT[M.che]; L = [];
+    C.forEach((m, i) => m.ds.forEach(([t, , moi]) => { const [tb, g] = NHOM[t] || ['pho', 'Mua bán'], a = T[t]; if (tb === 'dat') return; const o = K.CA.filter(p => p.nha === t && !p.ngoai), nb = t === 'Nhà của bạn'; L.push({ t, tab: tb, g, h: nb && thanh ? 'nha2' : a.h, cao: nb && thanh ? 130 : a.cao, d: a.d, c: (thanh ? m.ten + '. ' : '') + a.c, o, moi: !!moi || o.some(p => p.viec), viec: K.viec(t), vao: 1 }); }));
+    K.GIA.forEach((n, i) => { const q = n.o.some(p => !p.la), h = thanh ? ['dan4', 'dan2', 'dan5', 'dan4', 'dan3'][i * 7 % 5] : ['dan1', 'dan2', 'dan3', 'tranh', 'dan1'][i * 3 % 5]; L.push({ t: n.t, tab: 'dan', g: q ? 'Người quen' : 'Người lạ', q, h, cao: h === 'dan4' ? 118 : h === 'dan3' ? 84 : 94, nha: 1, o: n.o, c: `${n.o.length} người ở. ` + (q ? 'Có người quen biết bạn' : 'Bạn chưa quen ai trong nhà'), moi: n.o.some(p => p.viec && p.nha === p.nr), viec: [['Ghé thăm', ''], ['Xin ở nhờ', q ? '' : 'chưa đủ thân', q ? 0 : 1], ['Rình trộm', 'mất danh tiếng nếu lộ']], hc: Math.max(...n.o.map(p => p.hc)) }); });
+    D.forEach(s => { const [t, X, Y, w, s2, k, phu] = s.split(':'), a = KD[k]; L.push({ t, tab: 'dat', g: k === 'trong' ? 'Lô trống' : 'Đang có chủ và đất chung', lo: [+X, +Y, +w, +s2], k, dat: 1, h: a[0], d: a[1], cao: 74, phu, o: [], c: `${a[2]}. Rộng ${w} × ${s2} ô, ${k === 'trong' ? 'giá ' : ''}${phu}`, viec: a[3].map((v, i) => k === 'trong' && !i ? [v[0], phu] : v) }); });
+  }
+  function cuaTab(t) {   // các mục của một tab, đã xếp nhóm
+    if (t === 'dan') return [...L.filter(q => q.tab === t && !q.nha), ...L.filter(q => q.nha).sort((a, b) => b.q - a.q || !!b.moi - !!a.moi || b.hc - a.hc)];
+    if (t === 'dat') return L.filter(q => q.dat).sort((a, b) => (a.k === 'trong') - (b.k === 'trong'));
+    if (t !== 'tat') { const G = [...new Set(Object.values(NHOM).filter(a => a[0] === t).map(a => a[1]))]; return G.flatMap(g => L.filter(q => q.tab === t && q.g === g)); }
+    const da = new Set(), R = [], them = (g, ds) => ds.forEach(q => { if (q && !da.has(q.t)) { da.add(q.t); R.push({ ...q, g }); } }), tim = t => L.find(q => q.t === t); them('Có việc', L.filter(q => q.moi)); them('Nhà bạn', [tim('Nhà của bạn')]); them('Đã ghim', GHIM[M.che].map(tim)); them('Vừa ghé', GAN[M.che].map(tim)); return R;
+  }
+  const the = (q, s, dau) => `<button class="noi1${q.t === chon ? ' on' : ''}" data-t="${q.t}" style="width:${Math.round(rong(q, s))}px">${dau ? `<span class="nhom1">${q.g}</span>` : ''}<span class="nen1">${hinh(q.h, q.cao * s)}</span><span class="ten${q.nha ? ' tn' : ''}">${q.nha ? '' : dauMon(q)}${q.moi ? '<q title="Có việc">!</q>' : ''}<span><b>${q.t}</b><s>${q.nha ? dauMon(q) : ''}${dem(q)}</s></span></span><em class="gan">${[...(q.nha ? [] : [dem(q)]), ...q.viec.filter(v => !v[2]).slice(0, q.nha ? 2 : 1).map(v => v[0])].join(' · ')}</em></button>`;
+  const rong = (q, s) => Math.max(thap() ? (q.nha ? 118 : 88) : q.nha ? 142 : 122, q.cao * s * ti(q.h));
+
+  // xếp thành hàng: tìm cỡ hình lớn nhất mà vẫn vừa màn, rồi chia đều các hàng; nhỏ quá mức đọc được thì giữ cỡ đó và để kéo
+  function xep(D, w, h) {
+    const G = thap() ? 8 : 20, NH = (thap() ? 36 : D.some(q => q.nha) ? 54 : 48) + (thap() ? 17 : 26), GN = thap() ? 14 : 30, hang = (s, W) => { const R = [[]]; let x = 0; for (const q of D) { const r = R[R.length - 1], d = r.length ? (r[r.length - 1].g === q.g ? G : G + GN) : 0, a = rong(q, s); if (r.length && x + d + a > W) { R.push([q]); x = a; } else { r.push(q); x += d + a; } } return R; }, cao = (R, s) => R.reduce((t, r) => t + Math.max(...r.map(q => q.cao)) * s + NH + 6, 0);
+    const vua = s => { const R = hang(s, w); return Math.max(...D.map(q => rong(q, s))) <= w && cao(R, s) <= h; }; let a = thap() ? .4 : .56, b = 1.45; if (vua(a)) for (let i = 0; i < 14; i++) { const m = (a + b) / 2; vua(m) ? a = m : b = m; }
+    const n = hang(a, w).length; let p = w * .3, q = w; for (let i = 0; i < 12; i++) { const m = (p + q) / 2; hang(a, m).length <= n ? q = m : p = m; } const R = hang(a, q); return { R, s: a, h: Math.max(h, cao(R, a)) };
+  }
+  function veKhung() {
+    const V = E.querySelector('.nhin'), I = V.firstChild, w = V.clientWidth, h = V.clientHeight, D = cuaTab(tab); let H = h;
+    if (tab === 'dat') { const o = Math.min(w / 14, h / 7), x0 = (w - o * 14) / 2, y0 = (h - o * 7) / 2; I.innerHTML = `<div class="duong1" style="left:${x0 - o}px;width:${o * 16}px;top:${y0 + o * 3 + 3}px;height:${o - 6}px"><span>đường chính</span></div>` + D.map(q => { const [X, Y, r, s] = q.lo, c = Math.min(s * o * .5, r * o * .82 / ti(q.h)); return `<button class="lo1 l_${q.k}${q.t === chon ? ' on' : ''}" data-t="${q.t}" style="left:${x0 + X * o + 2}px;top:${y0 + Y * o + 2}px;width:${r * o - 4}px;height:${s * o - 4}px">${q.k === 'trong' ? '' : hinh(q.h, c)}<b>${q.t}</b><s>${q.phu}</s><em class="gan">${r} × ${s} ô · ${q.viec[0][0]}</em></button>`; }).join(''); }
+    else { const r = xep(D, w, h - 4); H = r.h; let g = null; I.innerHTML = r.R.map(a => { let c = null; return `<div class="hang">${a.map(q => { const d = q.g !== c; c = q.g; return the(q, r.s, d).replace('noi1', d && a[0] !== q ? 'noi1 dn' : 'noi1'); }).join('')}</div>`; }).join(''); }
+    I.style.width = w + 'px'; I.style.height = H + 'px'; I.className = 'canh1' + (tab === 'dat' ? ' ke' : '');
+    const kh = M.che + tab, MIN = Math.min(1, h / H), K0 = tab === 'dan' ? 1 : Math.max(MIN, thap() ? .78 : .7), N = NHIN[kh] = NHIN[kh] || { x: 0, y: 0, k: K0 }, MAX = 2.6; let lx = 0;   // lx: né sang trái khi bảng chi tiết che nơi đang chọn
+    const dat = () => { N.k = Math.max(MIN, Math.min(MAX, N.k)); const W1 = w * N.k, H1 = H * N.k; N.x = W1 <= w ? (w - W1) / 2 : Math.max(w - W1, Math.min(0, N.x)); N.y = H1 <= h ? (h - H1) / 2 : Math.max(h - H1, Math.min(0, N.y)); I.style.transform = `translate(${N.x + lx}px,${N.y}px) scale(${N.k})`; I.classList.toggle('gan1', N.k >= 1.45); E.querySelector('[data-p="-"]').disabled = N.k <= MIN + .01; E.querySelector('[data-p="+"]').disabled = N.k >= MAX - .01; E.querySelector('.tl').textContent = Math.round(N.k * 100) + '%'; };
+    const phong = (k, X = w / 2, Y = h / 2) => { const c = Math.max(MIN, Math.min(MAX, k)); N.x = X - (X - N.x) * c / N.k; N.y = Y - (Y - N.y) * c / N.k; N.k = c; dat(); }, diem = e => { const r = V.getBoundingClientRect(); return [(e.clientX - r.left) / K.z - lx, (e.clientY - r.top) / K.z]; };
+    V.onwheel = e => { e.preventDefault(); phong(N.k * (e.deltaY > 0 ? 1 / 1.15 : 1.15), ...diem(e)); }; E.querySelector('.ph1').onclick = e => { const p = e.target.dataset.p; if (p === '0') { N.k = K0; N.x = N.y = 0; dat(); } else if (p) phong(N.k * (p === '+' ? 1.35 : 1 / 1.35)); };
+    // một ngón hoặc chuột: kéo; hai ngón: phóng. Kéo quá 6 px thì lần nhả đó không tính là bấm
+    const P = new Map(); let da = 0, d0 = 0; V.onpointerdown = e => { if (e.button) return; P.set(e.pointerId, diem(e)); da = P.size > 1 ? 1 : 0; d0 = 0; }; V.onpointermove = e => { const c = P.get(e.pointerId); if (!c) return; if (e.pointerType === 'mouse' && !(e.buttons & 1)) { P.delete(e.pointerId); return; } const m = diem(e); if (P.size > 1) { const k = [...P.keys()].find(i => i !== e.pointerId), b = P.get(k), d = Math.hypot(m[0] - b[0], m[1] - b[1]); if (d0) phong(N.k * d / d0, (m[0] + b[0]) / 2, (m[1] + b[1]) / 2); d0 = d; P.set(e.pointerId, m); return; } if (!da && Math.hypot(m[0] - c[0], m[1] - c[1]) < 6) return; if (!da) { da = 1; V.setPointerCapture(e.pointerId); V.classList.add('dk'); } N.x += m[0] - c[0]; N.y += m[1] - c[1]; P.set(e.pointerId, m); dat(); };
+    V.onpointerup = V.onpointercancel = e => { P.delete(e.pointerId); d0 = 0; V.classList.remove('dk'); if (da) setTimeout(() => { da = 0; }, 0); }; V.onclickcapture = null; V.addEventListener('click', e => { if (da) { e.stopPropagation(); e.preventDefault(); } }, true); dat(); const B = E.querySelector('.bang'), c = B && I.querySelector('.on'); if (c) { const a = c.getBoundingClientRect(), b = B.getBoundingClientRect(); lx = Math.min(0, (b.left - a.right) / K.z - 14); dat(); }
+  }
+  const chiTiet = q => { const gh = GHIM[M.che].includes(q.t), t = thap(); return `<div class="ct"><div class="ct1"><div class="nen1">${hinh(q.h, Math.min(t ? 74 : gon ? 200 : 150, (t ? 130 : gon ? 330 : 290) / ti(q.h)))}</div><div class="ct2"><h2>${q.t}${q.moi ? ' <q>!</q>' : ''}</h2><p>${q.c}.</p></div></div><div class="viec">${q.viec.map(v => `<button class="v"${v[2] ? ' disabled' : ''}>${v[0]}<i>${v[1]}</i></button>`).join('')}</div>${q.dat ? '' : `<div class="ng1">${q.o.length ? [...q.o].sort((a, b) => !!b.viec - !!a.viec || b.hc - a.hc).slice(0, gon ? (t ? 5 : 7) : 4).map(p => K.the(p, K.CA.indexOf(p))).join('') + (q.o.length > (gon ? 7 : 4) ? `<em>+${q.o.length - (gon ? 7 : 4)}</em>` : '') : '<em>Không có ai ở đây.</em>'}</div>`}<div class="ct3"><button class="ghim${gh ? ' on' : ''}" data-ghim="${q.t}">${gh ? '★ Đã ghim' : '☆ Ghim'}</button>${q.vao ? `<button class="vao1" data-vao="${q.t}">Vào trong</button>` : ''}</div></div>`; };
+  function ve() {
+    const viec = t => cuaTab(t).filter(q => q.moi).length, D = cuaTab(tab); let q = L.find(q => q.t === chon); if (gon && !(q && D.some(a => a.t === chon))) { q = D[0]; chon = q.t; }
+    const cu = E.querySelector('.kc2'), giu = cu ? cu.scrollTop : 0; E.className = gon ? 'rg' : 'kg'; E.style.display = '';
+    E.innerHTML = `<div class="kv">${TAB.map(([k, t]) => `<button data-tab1="${k}" class="${k === tab ? 'on' : ''}">${t}${viec(k) ? `<i>${viec(k)}</i>` : ''}</button>`).join('')}<span class="gat"><button data-gon="0" class="${gon ? '' : 'on'}" title="Khung mặt tiền">▦</button><button data-gon="1" class="${gon ? 'on' : ''}" title="Rút gọn thành danh sách">☰</button></span></div>` + (gon ? `<div class="than1"><div class="kc2">${D.map((p, i) => (!i || D[i - 1].g !== p.g ? `<h4>${p.g}</h4>` : '') + `<button class="dong1${p.t === chon ? ' on' : ''}" data-t="${p.t}">${dauMon(p)}<b>${p.t}</b>${p.moi ? '<q>!</q>' : ''}<s>${dem(p)}</s></button>`).join('')}</div>${chiTiet(q)}</div>` : `<div class="nhin"><div class="canh1"></div></div><div class="ph1"><button data-p="-" aria-label="Thu nhỏ">−</button><span class="tl"></span><button data-p="+" aria-label="Phóng to">+</button><button data-p="0">Vừa màn</button></div>${q ? `<div class="bang">${chiTiet(q)}<button class="dg3" aria-label="Đóng">✕</button></div>` : ''}`);
+    if (gon) { const s = E.querySelector('.kc2'); s.scrollTop = giu; const b = s.querySelector('.on'); if (b) b.scrollIntoView({ block: 'nearest' }); } else veKhung();
+  }
+  const KHU = window.KHU = (k, e) => { K = k; E = e; gom(); if (!L.some(q => q.t === chon)) chon = null; ve();
+    E.onclick = e => { const b = e.target.closest('button'), d = b && b.dataset; if (!b) { if (chon && !gon && !e.target.closest('.bang')) { chon = null; ve(); } return; } if (d.tab1) { tab = d.tab1; if (!gon) chon = null; const c = E.querySelector('.kc2'); if (c) c.scrollTop = 0; return ve(); } if (d.gon) { gon = d.gon === '1'; if (!gon) chon = null; return ve(); } if (d.t) { chon = d.t; return ve(); } if (b.classList.contains('dg3')) return KHU.dong(); if (d.ghim) { const G = GHIM[M.che], i = G.indexOf(d.ghim); i < 0 ? G.push(d.ghim) : G.splice(i, 1); return ve(); } if (d.vao) { GAN[M.che] = [d.vao, ...GAN[M.che].filter(t => t !== d.vao)].slice(0, 5); if (!gon) chon = null; ve(); return K.vao(d.vao); } if (d.p && b.classList.contains('ngm')) K.gapNg(K.CA[d.p]); }; };
+  KHU.dong = () => { if (gon || !chon || !M.CUM[M.che]) return false; chon = null; ve(); return true; }; KHU.gat = () => { gon = !gon; if (!gon) chon = null; ve(); }; KHU.dat = (t, g) => { if (TAB.some(a => a[0] === t)) tab = t; gon = !!g; }; KHU.tt = () => `&tab=${tab}${gon ? '&gon=1' : ''}`;
 })();
