@@ -1540,3 +1540,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: Nhân vật 3D: làm lại ba đòn kiếm theo góp ý (cổ tay cứng, nhát tay, vùng chém hẹp): kiếm lăn trong tay, cổ tay quất trễ, cung chém 200–330 độ (`goc_don.js`, `cam()` trong `goc_nv.js`); chờ góp ý.
 - 2026-12-25: mẫu giao diện: chữ không nền thêm viền 1 px sắc (trắng; số trên thanh máu viền tối), không nhoè.
 - 2026-12-25: Nhân vật 3D: gắn chuỗi đòn kiếm CC0 của Quaternius (`ual_*`, đổi bằng `tools/thu/goc3d/ual_doc.py`), so với ba đòn tự dựng; chờ người dùng chọn.
+- 2026-12-25: mẫu giao diện: số thông báo trên chân dung chuyển sang nút Nhân vật; đang giao 2 Sonnet nhận xét.
