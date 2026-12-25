@@ -1,5 +1,6 @@
 /* Màn nơi chốn của bản mẫu (the_gioi/190 §4.0 bản 22): năm tab theo chức năng, mỗi tab kéo và phóng to nhỏ được; nút gạt sang dạng rút gọn (danh sách + chi tiết).
    Hình: xem/truyen (tools/anh/t308). Dữ liệu giả, không nối luật game. */
+window.CDM = /[?&]cd=2/.test(location.search) ? 'cd2' : 'cd3';      // chân dung: cd3 = ghép lớp + t313 (chính); cd2 = hình vẽ liền, để so
 window.ICT = (k, c = '') => `<img class="ict ${c}" src="xem/truyen/ic_${k}.webp" alt="" draggable="false">`;
 // icon của từng việc ở nơi chốn, dò theo chữ trong tên việc (mẫu; khi vào game thì mỗi việc tự khai icon)
 window.ICV = t => ([['luyện đan|thuê lò', 'luyen_dan'], ['chữa|sắc thuốc', 'y_thuat'], ['mua đan', 'dan'], ['thuốc', 'thuoc'], ['dược', 'ha_thu_o'], ['lương thực|uống trà', 'luong'], ['ăn', 'an'], ['trọ|nghỉ', 'ngu'], ['nợ|bạc|vốn|thuế|cược', 'bac'], ['tin|chuyện|đàn', 'noi'], ['tỉ thí', 'ti_thi'], ['tập|đầu quân', 'quyen'], ['binh khí', 'kiem'], ['rèn', 'ren_duc'], ['tu hành', 'tu_hanh'], ['ngựa', 'thu_cuoi'], ['nhà|nền', 'nha_tien'], ['đồ|hàng|bán', 'tui_do'], ['việc', 'nhiem_vu']].find(a => new RegExp(a[0], 'i').test(t)) || [0, 'vao'])[1];
@@ -60,7 +61,7 @@ Ruộng ngoại thành:ruong2:cuoc:80:Làm thuê mùa vụ`.split('\n').forEach(
   // bộ hình: truyện tranh (xem/truyen, tools/anh/t308, người dùng chọn 2026-12-25); «cu» = màu nước, chỉ giữ để so
   let kieu = 'truyen'; const KK = { truyen: 'Truyện tranh', cu: 'Màu nước (cũ)' }, U = () => kieu === 'cu' ? 'xem/mat_tien/' : 'xem/truyen/', HV = () => kieu === 'cu' ? 'xem/net/hv_' : U(), co = h => (kieu === 'cu' ? window.MT : window.TT)[h] || [1, 1];
   const ti = h => co(h)[0] / co(h)[1], hinh = (h, cao) => `<img class="mt" src="${U()}${h}.webp" alt="" style="height:${Math.round(cao)}px;width:${Math.round(cao * ti(h))}px" draggable="false">`;
-  const mm = p => `<i class="mm${p.ngoai || p.nha !== p.nr ? ' vang' : ''}" style="background-image:url(xem/cd2/${p.cd}.webp)"></i>`, dauMon = q => q.nha ? `<span class="mms">${q.o.slice(0, 3).map(mm).join('')}</span>` : `<img class="do" src="${U()}d_${q.d}.webp" alt="" draggable="false">`;
+  const mm = p => `<i class="mm${p.ngoai || p.nha !== p.nr ? ' vang' : ''}" style="background-image:url(xem/${window.CDM}/${p.cd}.webp)"></i>`, dauMon = q => q.nha ? `<span class="mms">${q.o.slice(0, 3).map(mm).join('')}</span>` : `<img class="do" src="${U()}d_${q.d}.webp" alt="" draggable="false">`;
   let tab = 'tat', gon = false, chon = null, K = null, E = null, L = []; const NHIN = {}, GHIM = { pho: ['Tiệm rèn'], thanh: ['Đan phường', 'Chợ dược'] }, GAN = { pho: ['Quán trọ', 'Chợ làng', 'Y quán'], thanh: ['Trà quán', 'Chợ đông', 'Kiếm Các'] };
   const thap = () => innerHeight < 500, dem = q => q.dat || q.kn ? q.phu : q.nha ? (n => n ? n + ' ở nhà' : 'đi vắng')(q.o.filter(p => p.nha === p.nr && !p.ngoai).length) : q.o.length ? q.o.length + ' người' : 'vắng';
 
