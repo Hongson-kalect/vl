@@ -1,11 +1,11 @@
-# Bàn giao: mẫu giao diện mới (2026-12-25, bản 28)
+# Bàn giao: mẫu giao diện mới (2026-12-25, bản 29)
 
 Phiên mới đọc file này trước, rồi `the_gioi/190-dac-ta-giao-dien.md` mục §4.0a21–§4.0a23 (mới nhất, đè các mục cũ hơn). Kế hoạch chung vẫn ở `KE-HOACH-HOM-NAY-2026-12-25.md`.
 
 ## Việc kế tiếp
-1. **Rà mẫu bằng plugin «Game UI Design»** (người dùng đã đồng ý cài; plugin chỉ nạp ở phiên mới). Skill: `game-ui-design`, `game-hud`, `game-shop-and-inventory`. Phần kết nối Subframe là tùy chọn, không cần. Bản 28 mới rà bằng `frontend-design`, chưa rà bằng plugin này. Skill gợi ý ngược điều người dùng đã chốt bên dưới thì theo người dùng.
-2. **Chờ người dùng trả lời:** sáu nút icon hai bên màn hình chỉ hiện tên khi rê chuột, điện thoại không biết nút nào là gì. Thêm tên nhỏ dưới nút, hay giữ icon không chữ?
-3. **Chưa xem sau khi đổi màu bản 28:** màn trận, bản đồ, trong nhà. Chưa thử điện thoại thật.
+1. **Chờ người dùng xem bản 29** (`190` §4.0a24, đã rà bằng plugin Game UI Design; Subframe không dùng).
+2. **Chờ người dùng chọn:** nút góc giữ icon không chữ hay thêm tên nhỏ dưới nút (đã gửi hình so 5A/5B).
+3. Chưa thử điện thoại thật. Trận, bản đồ, trong nhà đã xem trên giả lập 812×375.
 4. Mẫu **chưa vào game**. Chờ người dùng duyệt (dòng D09 trong `the_gioi/CAN-VIET-DAC-TA.md`) mới đưa vào.
 
 ## Người dùng đã chốt

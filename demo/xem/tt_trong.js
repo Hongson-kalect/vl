@@ -66,7 +66,7 @@
   x.fillRect = function (a, b, w, h) {
     if (canh()) { const f = this.fillStyle; if (f === NM.noi) return;      // ô nền vuông sau thành trấn: lộ góc, bỏ
       if (f instanceof CanvasPattern) { const p = matDat(M.che), g = f; p.setTransform(new DOMMatrix().scale(1 / M.nhin.z)); this.fillStyle = p; P.fillRect.call(this, a, b, w, h); this.fillStyle = g; return; }
-      if (h === .07) { if (w > 2 || (M.trumVe && f !== NM.nen)) { M.trumVe = f === NM.nen; return; } if (f === NM.nen) { this.fillStyle = '#1d1610'; P.fillRect.call(this, a - .05, b - .1, w + .1, .22); this.fillStyle = '#d9c8a2'; P.fillRect.call(this, a, b - .05, w, .12); this.fillStyle = f; return; } this.fillStyle = f === '#6f9a57' ? '#5fa83c' : '#d8402c'; P.fillRect.call(this, a, b - .05, w, .12); this.fillStyle = f; return; } }
+      if (h === .07) { if (f === '#6f9a57' && this.nen) { const [na, nb, nw] = this.nen, cx = na + nw / 2; M.trumVe = false; this.fillStyle = '#1d1610'; P.fillRect.call(this, na - .08, nb - .19, nw + .16, .3); this.fillStyle = '#d9c8a2'; P.fillRect.call(this, na, nb - .11, nw, .14); this.fillStyle = '#4f9a3a'; P.fillRect.call(this, a, nb - .11, w, .14); this.fillStyle = '#1d1610'; this.beginPath(); this.moveTo(cx - .2, nb - .52); this.lineTo(cx + .2, nb - .52); this.lineTo(cx, nb - .25); this.fill(); this.fillStyle = f; return; } if (f === NM.nen) this.nen = [a, b, w]; if (w > 2 || (M.trumVe && f !== NM.nen)) { M.trumVe = f === NM.nen; return; } if (f === NM.nen) { this.fillStyle = '#1d1610'; P.fillRect.call(this, a - .05, b - .1, w + .1, .22); this.fillStyle = '#d9c8a2'; P.fillRect.call(this, a, b - .05, w, .12); this.fillStyle = f; return; } this.fillStyle = f === '#6f9a57' ? '#5fa83c' : '#d8402c'; P.fillRect.call(this, a, b - .05, w, .12); this.fillStyle = f; return; } }
     P.fillRect.call(this, a, b, w, h);
   };
   const NET = Object.fromEntries([['#7f9aa055', '#5d7478', 1.16], ['#9db7bb', '#7cc4dc', 1.12], ['#b9cccb', '#b4e2ec', .34], ['#8d7b5a66', '#8a7652', .3], ['#dccdaa', '#f4dba0', .25], ['#a8321f', '#c2341f']].map(a => [mau(a[0]), a]));   // màu cũ -> màu mới, bề rộng mới (ô): sông và đường có viền mực
@@ -74,8 +74,8 @@
   const CHU = '700 13.5px "Alegreya Sans",sans-serif'; for (const k of ['fillText', 'strokeText']) x[k] = function (...a) { if (canh()) this.font = CHU; return P[k].apply(this, a); };
 
   // ---- trận: thanh dưới và thanh con trùm dùng khung chung; đánh trúng thì nổ chữ ngắn cạnh người, không phủ màn hình ----
-  const th = (k, a, b, m) => `<div class="cs">${ic(k)}<span class="th"><i style="width:${a / b * 100}%;background:${m}"></i><s>${a}/${b}</s></span></div>`, mon = (k, n) => k ? `<div class="k">${ic(k)}<small>${n}</small></div>` : '<div class="k trong_o"></div>', chieu = (k, t) => `<button class="k t" title="${t}" aria-label="${t}">${ic(k)}<u></u></button>`;
-  TRAN.innerHTML = `<div>${th('khi_huyet', 276, 383, '#d8402c')}<div class="nh2">${mon('thuoc', 3)}${mon('dan', 2)}${mon()}${mon()}</div></div><div>${th('noi_luc', 113, 149, '#3f86c4')}<div class="nh2">${chieu('hoa', 'Hoả chưởng')}${chieu('phong', 'Toàn phong kiếm')}${chieu('loi', 'Lôi trảm')}${chieu('ne_tranh', 'Né')}</div></div>`;
+  const th = (k, a, b, m) => `<div class="cs">${ic(k)}<span class="th"><i style="width:${a / b * 100}%;background:${m}"></i><s>${a}/${b}</s></span></div>`, mon = (k, n) => k ? `<div class="k">${ic(k)}<small>${n}</small></div>` : '<div class="k trong_o"></div>', chieu = (k, t) => `<button class="k t" title="${t}" aria-label="${t}">${ic(k)}<em>${t}</em><u></u><i></i></button>`, HP = +new URLSearchParams(location.search).get('hp') || 276, NGUY = HP < 383 / 4;
+  TRAN.innerHTML = `<div class="${NGUY ? 'nguy' : ''}">${NGUY ? '<b class="bao1">Máu thấp: uống thuốc</b>' : ''}${th('khi_huyet', HP, 383, '#d8402c')}<div class="nh2">${mon('thuoc', 3)}${mon('dan', 2)}${mon()}${mon()}</div></div><div>${th('noi_luc', 113, 149, '#3f86c4')}<div class="nh2">${chieu('hoa', 'Hoả chưởng')}${chieu('phong', 'Toàn phong kiếm')}${chieu('loi', 'Lôi trảm')}${chieu('ne_tranh', 'Né')}</div></div>`;
   $('#boss').innerHTML = '<b class="bten">Lang Vương</b><span class="th"><i style="width:78.6%;background:#c2341f"></i><s>1474/1875</s></span>';
   const FX = tao('tt_fx'); FX.style.display = 'none'; document.body.append(FX); let hen = 0;
   const no = (chu, X, Y) => {   // chùm vạch tốc độ quanh chữ, 0,6 giây
@@ -83,7 +83,7 @@
     const e = tao('tt_no', `<svg viewBox="-80 -60 160 120"><path d="${g}" fill="#1d1610"/><text y="10">${chu}</text></svg>`); e.style.left = (X - v.x) * v.z + innerWidth / 2 + 'px'; e.style.top = (Y - v.y) * D * v.z + innerHeight / 2 + 'px'; FX.append(e); setTimeout(() => e.remove(), 700);
   };
   const nhip = () => { clearTimeout(hen); if (M.che !== 'tran') return; hen = setTimeout(() => { no('Chém!', 10.6, 6.9); nhip(); }, 4200); };
-  TRAN.onclick = e => { const b = e.target.closest('.k.t'); if (!b || b.classList.contains('hoi')) return; b.classList.add('hoi'); setTimeout(() => b.classList.remove('hoi'), 3000); no({ 'Né': 'Vút!', 'Hoả chưởng': 'Bùng!', 'Lôi trảm': 'Đoàng!' }[b.title] || 'Xoẹt!', b.title === 'Né' ? 8.2 : 10.8, 6.9); nhip(); };
+  TRAN.onclick = e => { const b = e.target.closest('.k.t'); if (!b || b.classList.contains('hoi')) return; b.classList.add('hoi'); const d = b.querySelector('i'); let g = 3; d.textContent = g; const dem = setInterval(() => { d.textContent = --g || ''; if (!g) { clearInterval(dem); b.classList.remove('hoi'); } }, 1000); no({ 'Né': 'Vút!', 'Hoả chưởng': 'Bùng!', 'Lôi trảm': 'Đoàng!' }[b.title] || 'Xoẹt!', b.title === 'Né' ? 8.2 : 10.8, 6.9); nhip(); };
 
   // ---- vào bản đồ, vào trận ----
   let cu = null; const ghim = tao('tt_ghim', '<i></i>');

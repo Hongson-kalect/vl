@@ -102,3 +102,19 @@
 #ic button::after,#tuy button::after,#thang#thang::after{content:""!important;display:block!important;position:absolute!important;inset:-4px -7px!important;width:auto!important;height:auto!important;background:none!important;border:0!important;transform:none!important;pointer-events:auto!important}#thang#thang::after{inset:-7px -5px!important}#thang#thang::before{display:none}.kho .tab button{min-height:32px}#khu .gat button,#khu .ph1 button{min-height:34px}.hop .x::before,#khu .dg3::before{content:"";position:absolute;inset:-8px}#khu .mt3::before{content:"";position:absolute;inset:-12px 0}.mo3::before{content:"";position:absolute;inset:-5px 0}.kho .tab button::before,#ds2 .dau button::before{content:"";position:absolute;inset:-6px 0}
 #khu .kv button{padding-top:9px;padding-bottom:9px}.hop footer button{min-height:32px}#noi .nu button{min-height:38px}#noi .hs{padding:9px 0;margin:-9px 0}
 #thang span span,#thang small{font-size:11px!important}#khu .so1,#khu .kv i,#nv .cs .th s,.ten1 .th s{font-size:11px!important}.cs1 i,.the1 em{font-size:11.5px}}
+/* bản 29: rà theo plugin Game UI Design (game-ui-design, game-hud, game-shop-and-inventory) */
+/* túi: phẩm đếm được bằng chấm, không chỉ bằng màu; món đang đeo có nhãn */
+.luoi .o::after,.deo .o::after{position:absolute;left:3px;top:-1px;font-size:14px;font-weight:700;line-height:12px;letter-spacing:-.5px;color:var(--d,#6f6754);pointer-events:none}.luoi .o.p0::after,.deo .o.p0::after{content:"•"}.luoi .o.p1::after,.deo .o.p1::after{content:"••"}.luoi .o.p2::after{content:"•••"}.luoi .o.p3::after{content:"••••"}.luoi .o.p4::after{content:"•••••"}
+.o .dd{position:absolute;left:0;bottom:2px;font-size:11px;line-height:13px;text-decoration:none;background:#2a3837;color:#eff1eb;padding:0 4px;border-radius:0 4px 4px 0}.bat .hon{color:#2f6b34;white-space:nowrap}
+/* thiếu bạc */
+.thieu{text-decoration:none;color:var(--son);font-weight:600}
+.loch button:nth-child(2) s.kh{background:none;color:inherit}
+/* trận: tên dưới chiêu (điện thoại không rê được), số giây hồi, máu thấp */
+#tran .k.t em{font-style:normal;font-size:11px;line-height:1.05;font-weight:600;color:var(--muc);text-align:center}#tran .k.t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:58px;height:58px}#tran .k{width:52px;height:52px}#tran .k.t .ict{width:24px;height:24px;transform:none}#tran .k.t i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:22px;font-weight:700;color:#fff;text-shadow:0 0 4px #000,0 0 2px #000;pointer-events:none}#tran .k u{border-radius:5px}
+#tran .nguy{position:relative}#tran .nguy .th{box-shadow:0 0 0 2px var(--son);animation:nguy .9s ease-in-out infinite alternate}#tran .bao1{display:block;font-size:13px;color:var(--son);margin-bottom:3px}@keyframes nguy{to{box-shadow:0 0 0 4px #a63a2833}}
+@media(max-height:500px){
+/* điện thoại: hai cụm ở hai góc cho ngón cái, giữa màn để trống; chừa góc bo và tai thỏ */
+#tran{left:0;right:0;transform:none;justify-content:space-between;align-items:flex-end;background:none!important;border:0!important;padding:0 max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));pointer-events:none}
+#tran>div{pointer-events:auto;background:#eff1ebeb;border:1px solid var(--nhat);border-radius:10px;padding:6px 8px 8px;box-shadow:var(--b2)}
+#tran .nh2{gap:8px}#tran .k .ict{width:28px;height:28px}#tran .k.t .ict{width:22px;height:22px}
+.loch button{min-height:30px}#nguoi .ngm .cdp,#nguoi .them{height:90px}#trong .giua{top:57%}}
