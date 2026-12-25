@@ -1583,3 +1583,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 
 - 2026-12-25: giao diện: menu lớn «Hệ thống» (Thiên cơ, Mô phỏng), chữ không chân và nhỏ hơn, thanh chỉ số mảnh, bạc trên dòng tháng, nút trở lại ✕, số người dạng biểu tượng.
 - 2026-12-25: nhân vật 3D: vai chuyển động theo tay, hết gãy da ở vai (`goc_vai.js`); trang xem động tác thêm nút Áo và Xương; chờ người dùng xem lại.
+- 2026-12-25: nhân vật 3D: từng ngón tay ôm đúng chuôi kiếm (`goc_tay.js`), chế độ Xương hiện cả ngón; chờ người dùng xem lại.
+- ✅ Giao diện đợt 6 (2026-12-25): một menu có tab «Hệ thống», mọi mục cùng khung; nút kiểu game; bạc bên trái tháng; ✕ tròn đậm; công trình đổ bóng. Chân dung: mũ theo thân phận, người già / đứng đầu dùng ảnh nguyên, bỏ nm32–nm34 khỏi ghép.

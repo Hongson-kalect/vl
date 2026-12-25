@@ -106,7 +106,13 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 | # | Làm gì | Mong đợi | Kiểm |
 |---|---|---|---|
 | P34 | Góc phải trên | ✕ và ô (biểu tượng người + số) cùng bề ngang | ✅ ảnh trước khi canh bề ngang; ⬜ sau |
-| P35 | «Hệ thống» | Mở menu lớn có cột «Thiên cơ», «Mô phỏng» | ✅ |
-| P36 | Chạm chân dung | Cột: Nhân vật, Chỉ số, Quan hệ, Nhà tiền, Túi đồ, Công pháp | ✅ |
-| P37 | Góc phải dưới | Bạc trên dòng tháng; thanh mảnh, biểu tượng nhỏ cùng dòng số | ✅ 812×375, 1280×800 |
+| P35 | «Hệ thống» | Mở đúng menu nhân vật, chọn sẵn mục «Hệ thống»; trong đó 2 tab «Thiên cơ», «Mô phỏng» | ✅ 812×375, 1280×720 |
+| P36 | Chạm chân dung | Một cột 8 mục: Nhân vật, Chỉ số, Quan hệ, Nhà tiền, Túi đồ, Công pháp, Hệ thống, Tuỳ chọn | ✅ |
+| P37 | Góc phải dưới | Bạc cùng dòng, bên trái tháng năm; «Sang tháng» và «Hành động» cùng một kiểu nút | ✅ 812×375, 1280×720 |
 | P38 | Toàn giao diện | Chữ không chân, nhỏ hơn đợt trước | ✅ phố, menu lớn; ⬜ trận, trò nhỏ |
+| P39 | Đổi qua 8 mục của menu | Màn rộng: cùng một cửa sổ 960×560; màn thấp: cùng phủ màn | ✅ đo 1280×720; 812×375 xem 2 mục |
+| P40 | Nút trong menu (Nhà tiền, túi đồ) | Bo ít, lề hẹp, cao 28px | ✅ |
+| P41 | ✕ góc phải, trong menu | Tròn, viền đậm, nhỏ hơn trước | ✅ |
+| P42 | Trong phố | Công trình đổ bóng, nền tối hơn một chút | ✅ xem ảnh |
+| P43 | Người già (tuổi «lao»), bang chủ, quan văn, tướng quân | Dùng ảnh nguyên đúng tuổi, không ghép lớp | ✅ bảng 32 người; ⬜ gặp trong ván dài |
+| P44 | Người thường | Mũ, khăn chỉ đội trên đúng thân phận của người vẽ (lông thú = thợ săn, …); không còn mặt nm32–nm34 | ✅ bảng 32 người (lần đầu lỗi mũ thợ săn trên thương nhân, đã sửa, chưa xem lại ảnh) |

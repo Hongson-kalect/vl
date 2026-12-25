@@ -24,8 +24,16 @@
     const la = String(p.id) === 'nv' || String(p.id) === 'xnv' || p.hero;
     if (la && !p.cdSeed) { const m = HERO[g]; return { g, ao: m, toc: m, mat: m, eyes: m, may: m, mui: m, mieng: m, ct: [] }; }
     const can = (la ? 'binh_dan vo_nhan thu_cong' : TP[role] || 'binh_dan').split(' ');
+    // người già, người đứng đầu: ảnh nguyên (chốt 2026-12-05), không ghép lớp
+    const gia = p.tuoi === 'lao', dau = !la && /^(bang_chu|quan_van|tuong_quan)$/.test(role);
+    if (gia || dau) {
+      const NG = L.nguyen || {}, hop = k => NG[k].vai.includes(role) || NG[k].tp.some(t => can.includes(t)), tuoi = k => gia ? NG[k].tuoi === 'lao' : NG[k].tuoi !== 'tre';
+      let ds = Object.keys(NG).filter(k => tuoi(k) && hop(k));
+      if (!ds.length && gia) ds = Object.keys(NG).filter(k => tuoi(k) && NG[k].tp.includes('binh_dan'));      // không có ảnh đúng vai thì dùng người già thường dân
+      if (ds.length) return { g, nguyen: mot(ds), ct: [] };
+    }
     let ao = L.ao.filter(k => (L.tp[k] || []).some(t => can.includes(t))); if (!ao.length) ao = L.ao.filter(k => (L.tp[k] || []).includes('binh_dan'));
-    const hoi = HOI.test(cv) || role === 'hoa_thuong' || role === 'ni_co', s = { g, ao: mot(ao), toc: hoi ? null : mot(L.toc), mat: mot(L.mat), eyes: mot(L.mat), may: mot(L.mat), mui: mot(L.mat), mieng: mot(L.mat), ct: [] };
+    const hoi = HOI.test(cv) || role === 'hoa_thuong' || role === 'ni_co', s = { g, ao: mot(ao), toc: hoi ? null : mot(L.toc.filter(k => !(L.tt || {})[k] || L.tt[k].some(t => can.includes(t)))), mat: mot(L.mat), eyes: mot(L.mat), may: mot(L.mat), mui: mot(L.mat), mieng: mot(L.mat), ct: [] };
     const co = k => L.ct.includes(k), them = k => co(k) && s.ct.push(k);
     if (g === 'nam') {
       if (p.tuoi === 'lao') them('rau_bac'); else if (r() < 0.3) them(mot(['rau_ria', 'rau_lom_chom', 'rau_quai', 'rau_hoa_ram', 'rau_ba_chom']));
@@ -38,6 +46,7 @@
   const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   const co = (x, im, k) => x.drawImage(im, (W / 2) * (1 - k), 0, W * k, H);          // co ngang quanh trục mặt
   async function ghep(s) {
+    if (s.nguyen) return vien(await tai(`${s.g}/nguyen/${s.nguyen}`));
     const L = CD[s.g], ma = { trang_phuc: s.ao, toc_sau: s.toc, toc_ben: s.toc, toc_truoc: s.toc, khuon_mat: s.mat, mat: s.eyes, may: s.may, mui: s.mui, mieng: s.mieng };
     const k = s.toc ? Math.max(1 - CAP_KEP, Math.min(1 + CAP_KEP, L.dau[s.mat] / L.dau[s.toc])) : 1;
     const lop = await Promise.all(THU.map(p => ma[p] ? tai(`${s.g}/${p}/${ma[p]}`) : null)), ct = await Promise.all(s.ct.map(c => tai(`${s.g}/chi_tiet/${c}`)));
@@ -52,7 +61,10 @@
       }
       if (p.startsWith('toc')) co(x, im, k); else x.drawImage(im, 0, 0, W, H);
     });
-    // một nét mực quanh người (t313.vien)
+    return vien(c);
+  }
+  // một nét mực quanh người (t313.vien)
+  function vien(c) {
     const bong = mk(W, H), b = bong.getContext('2d'); b.drawImage(c, 0, 0); b.globalCompositeOperation = 'source-in'; b.fillStyle = '#1d1610'; b.fillRect(0, 0, W, H);
     const ra = mk(W, H), o = ra.getContext('2d'); [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(d => o.drawImage(bong, d[0], d[1])); o.drawImage(c, 0, 0);
     return ra;

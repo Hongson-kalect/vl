@@ -107,3 +107,9 @@ html.gdpho-bang #u-tc,html.gdpho-bang #u-hd{display:none!important}
 /* «Người» cùng bề ngang với nút ✕ */
 #gdpho .nguoi{width:46px}
 @media(max-height:500px){#gdpho .nguoi{width:40px;gap:3px}}
+/* lần 6: nền phố tối nhẹ, công trình có bóng; ô người gọn */
+#gdpho{box-shadow:inset 0 0 0 100vmax #2a1c0a26}
+#gdpho .noi img{filter:drop-shadow(0 7px 6px #1d120688) drop-shadow(0 1px 1px #1d1206aa)}
+#gdpho .noi.khoa img{filter:grayscale(1) drop-shadow(0 7px 6px #1d120677)}
+#gdpho .nguoi{top:50px;width:auto;min-width:36px;height:24px;padding:0 8px;border-radius:12px;border:1px solid #2a201688}
+@media(max-height:500px){#gdpho .nguoi{top:46px;width:auto;min-width:32px;height:22px;padding:0 6px;font-size:12px}}

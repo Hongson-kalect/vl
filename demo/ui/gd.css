@@ -301,7 +301,7 @@ html.gd .gd-cs .gd-oc b{font-size:10.5px;white-space:nowrap}
 html.gd .gd-cs .gd-oc small{font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:clip}
 /* màn rộng: cửa sổ nổi như mẫu */
 @media (min-width:1000px) and (min-height:560px){
-  html.gd #u-khung #u-ngan[data-k=hs] .hop{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:min(860px,92%);height:min(544px,90%);border-radius:10px;overflow:hidden;box-shadow:0 12px 40px #0006}
+  html.gd #u-khung #u-ngan[data-k] .hop{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:min(960px,94%);max-width:none;height:min(560px,92%);border:2px solid #6b5631;border-radius:6px;overflow:hidden;box-shadow:0 12px 40px #0006}
   html.gd #u-ngan[data-k=hs] .nt{grid-template-columns:200px minmax(0,1fr)}
   html.gd .gd-the .cd{height:390px!important}
   .gd-cs .gd-oc{padding:2px 0}
@@ -480,7 +480,38 @@ html.gd #gd-chi .th{height:5px;border-radius:3px}
 #gd-sang .bac{flex-basis:100%;display:flex;justify-content:flex-end;align-items:center;gap:3px;font:700 12px/1.2 'Alegreya Sans',sans-serif;font-style:normal;color:var(--muc);text-shadow:var(--vien)}
 #gd-sang .bac img{width:12px;height:12px;object-fit:contain}
 @media(max-height:500px){html.gd #gd-chi .th{height:4px}#gd-sang .bac{font-size:11px}#gd-sang .bac img{width:11px;height:11px}}
+/* Lần 6: menu nào cũng cùng một khung (màn rộng: cửa sổ nổi; màn nhỏ: phủ màn); một kiểu nút kiểu game (bo ít, lề hẹp); bạc trái dòng tháng; ✕ tròn nhỏ */
+html.gd #u-khung #u-ngan[data-k] .nt{max-width:1080px}
+html.gd #u-khung #u-ngan .nt .u-btn,html.gd #u-khung #u-ngan .nt select,html.gd #u-khung #u-pop .u-btn{
+  min-height:28px;min-width:0;padding:2px 10px;margin:2px 2px 2px 0;border:1px solid #6b5631;border-radius:3px;background:linear-gradient(#f3e9cd,#dccca3);color:#2a2016!important;box-shadow:inset 0 0 0 1px #fff8,0 1px 1px #0003;font-weight:700;width:auto}
+html.gd #u-khung #u-ngan .nt .u-btn.son,html.gd #u-khung #u-pop .u-btn.son{background:linear-gradient(#345d58,#213f3c);color:#f4eedd!important;border-color:#16302d}
+html.gd #u-khung #u-ngan .nt .u-btn:disabled{opacity:.45}
+html.gd #u-khung #u-ngan .mp-h{border-radius:3px;padding:4px 8px;min-height:0}
+html.gd #u-khung #u-ngan .mp-h b{font-size:12px}html.gd #u-khung #u-ngan .mp-h :is(small,em){font-size:10.5px}
+html.gd #u-khung #u-ngan .mph{gap:4px}
+html.gd #u-khung #u-ngan .the{gap:0;margin:0 0 4px;border-bottom:1px solid #6b563155}
+html.gd #u-khung #u-ngan .the span{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:2px 10px;margin:0;color:var(--muc)}
+html.gd #u-khung #u-ngan .the span.on{border-bottom-color:var(--son);color:var(--son);font-weight:700;background:none}
+html.gd .gd-the,html.gd #u-ngan .gd-o>.qty,html.gd #u-ngan .nt .row,html.gd #u-ngan .nt .card{border-radius:3px}
+html.gd #u-khung #u-ngan .gd-phu{grid-column:1/-1;display:flex;gap:0;margin:0 0 6px;border-bottom:1px solid #6b5631}
+html.gd #u-khung #u-ngan .gd-phu button{border:1px solid #6b563177;border-bottom:0;border-radius:3px 3px 0 0;margin:0 3px 0 0;background:#e6dabb;box-shadow:none;padding:3px 16px}
+html.gd #u-khung #u-ngan .gd-phu button.on{background:linear-gradient(#345d58,#213f3c);color:#f4eedd!important}
+/* nút ngoài màn: «Hành động», «Sang tháng» cùng một kiểu */
+html.gd #u-khung #u-hd,html.gd #u-khung #gd-sang button{min-height:28px;height:28px;padding:0 12px;border-radius:4px;border:1px solid #16302d;background:linear-gradient(#345d58,#213f3c);color:#f4eedd!important;font:700 12px/26px 'Alegreya Sans',sans-serif;box-shadow:inset 0 0 0 1px #fff2,0 2px 4px #0005}
+/* ✕ tròn, đậm; ô số người gọn bên dưới */
+html.gd #u-khung #u-ra,html.gd #u-khung #u-ra.thoat{width:36px;min-width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;border:2px solid #2a2016;background:#f7f1e0;color:#2a2016!important;font-size:18px;font-weight:900;line-height:32px;box-shadow:0 2px 4px #0004}
+html.gd #u-khung #u-ngan .nd button{width:34px;height:34px;min-width:34px;min-height:34px;border:2px solid #2a2016;font-weight:900}
+/* bạc cùng dòng, bên trái tháng năm */
+#gd-sang{flex-wrap:nowrap}
+#gd-sang .bac{flex-basis:auto}
+@media(max-height:500px){html.gd #u-khung #u-hd,html.gd #u-khung #gd-sang button{min-height:26px;height:26px;line-height:24px;padding:0 10px;font-size:11px}
+  html.gd #u-khung #u-ra,html.gd #u-khung #u-ra.thoat{width:32px;min-width:32px;height:32px;min-height:32px;line-height:28px;font-size:15px}}
 /* hộp sự kiện không chân dung (.nho): giữa đáy màn; trước đây bị lệch ra ngoài mép trái */
 html.gd #u-hoi.nho .hop:not(:has(.gd-san)){left:50%;right:auto;transform:translateX(-50%)}
 html.gd #sm_mini .t{display:none}
 html.gd .gd-ray button{flex:1 1 0;max-height:56px}
+/* đầu túi đồ: chừa chỗ cho ✕, nút lọc và nút con thấp */
+html.gd #u-ngan .gd-loc{padding-right:40px;align-items:center;gap:2px}
+html.gd #u-khung #u-ngan .gd-loc button,html.gd #u-khung #u-ngan .gd-phu button{height:28px;min-height:28px;min-width:44px;border-radius:3px}
+html.gd #u-khung #u-ngan .gd-phu button{border-radius:3px 3px 0 0}
+@media(max-height:500px){html.gd #u-ngan .gd-tl .cd{height:200px}html.gd #u-ngan .gd-tl .cd img{width:100%;height:100%;object-fit:cover;object-position:top}}
