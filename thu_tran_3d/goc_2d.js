@@ -50,6 +50,37 @@ const LUC = {
   kd_quet_giua: { vong: true, phat: [.27, .42], nhanh: .72, nen: .08, day: 1.5, nghieng: 6, nghiengTay: [74, .06, .22, .66, .92], da: [
     [.22, .14, { dx: -14, dy: 26, sp: 8, hd: -5, xoay: -.3 }],                                               // vặn hẳn người ra sau, hạ hông
     [.47, .15, { dy: 16, au: -24, af: -32, xoay: .3 }]] },                                                   // quét hết sang trái
+  // ---- đợt 10 đòn (2026-12-25)
+  kd_bo: { vong: true, phat: [.27, .45], nhanh: .60, nen: .08, day: 1.7, nghieng: 5, lang: [.50, 9], nghiengTay: [-9, .06, .22, .66, .86], da: [
+    [.21, .13, { dx: -12, dy: 34, sp: -11, hd: 6, au: -8, af: -12, xoay: -.2 }],                             // ưỡn ngực, kiếm sau gáy
+    [.49, .13, { dx: 20, dy: 58, sp: 15, xoay: .15 }]] },                                                     // cả thân đổ theo kiếm
+  kd_hat: { vong: true, phat: [.28, .43], nhanh: .62, nen: .08, day: 1.7, nghieng: 6, nghiengTay: [14, .06, .22, .64, .86], da: [
+    [.20, .13, { dx: -20, dy: 34, sp: 8, xoay: -.35, au: 42, af: 64, sw: 18 }],                              // hạ thấp, kiếm giấu sau hông
+    [.50, .14, { dy: -14, sp: -9, hd: 5, xoay: .3, au: -46, af: -32, sw: 18, na: 10 }]] },                   // vươn hết người theo kiếm
+  kd_cheo_len: { vong: true, k: suaTay('kd_cheo_len', { .075: [130, 90, -40], .15: [158, 136, -12], .23: [172, 158, -12], .29: [150, 130, -12], .335: [88, 52, -14], .38: [16, -10, -14], .45: [-40, -64, -18], .52: [-56, -84, -22], .58: [-54, -82, -30] }),
+    phat: [.26, .43], nhanh: .60, nen: .08, day: 1.6, nghieng: 9, nghiengTay: [44, .06, .22, .64, .88], da: [
+    [.21, .13, { dx: -20, dy: 42, sp: 8, hd: -4 }],                                                          // vặn, hạ hông bên phải
+    [.50, .14, { dy: -18, sp: -8, hd: 4, na: 8 }]] },                                                         // mở ngực, kiếm lên quá vai trái
+  kd_dam_cao: { phat: [.22, .32], nhanh: .62, nen: .08, day: 1.3, nghieng: 5, tudo: [.36, .32, 98, 48], da: [
+    [.20, .12, { dx: -26, dy: 34, xoay: -.25 }], [.36, .11, { dy: -8, au: -13, af: -13, xoay: .2 }]] },      // đâm chếch lên ngang mặt
+  kd_dam_thap: { phat: [.25, .38], nhanh: .42, nen: .08, day: 1.3, nghieng: 5, tudo: [.36, .32, 98, 48], da: [[.22, .13, { dx: -26, dy: 10, xoay: -.2 }]] },
+  // 2D cầm ngược kiếm; 3D giữ cầm xuôi: khuỷu giơ cao, mũi chúc xuống sẵn, rồi cả người dồn xuống
+  kd_dam_cam: { k: suaTay('kd_dam_cam', { .09: [62, -4, -50], .14: [12, -4, -34], .25: [-70, 34, -10], .31: [-92, 42, -8], .4: [-80, 45, -8], .47: [18, 47, -8], .52: [32, 48, -8], .64: [32, 48, -8], .8: [56, 20, -40] }),
+    phat: [.38, .49], nhanh: .44, nen: .09, day: 1.4, nghieng: 5, tudo: [.36, .32, 98, 48], lang: [.52, 9], da: [
+    [.30, .14, { dx: -22, dy: -6, sp: -8, hd: 4, na: 14 }], [.55, .16, { dy: -78, sp: -8 }]] },
+  kd_quet_cao: { vong: true, k: suaTay('kd_quet_cao', { .31: [104, 60, -14], .37: [6, -10, -10], .43: [-30, -44, -10], .5: [-44, -60, -12], .64: [-38, -56, -20], .76: [48, -14, -50] }),
+    phat: [.27, .41], nhanh: .68, nen: .08, day: 1.5, nghieng: 6, nghiengTay: [76, .06, .22, .68, .94], cao: [.30, .08, .24, .66, .86], da: [[.22, .14, { dx: -12, dy: 20, xoay: -.25 }]] },
+  kd_quet_thap: { vong: true, k: suaTay('kd_quet_thap', { .16: [170, 160, -10], .24: [184, 180, -10], .31: [188, 185, -10], .38: [110, 70, -14], .45: [8, -8, -10], .51: [-28, -40, -10], .6: [-40, -52, -12], .74: [-30, -44, -20], .89: [70, 5, -50] }),
+    phat: [.34, .49], nhanh: .68, nen: .09, day: 1.5, nghieng: 4, nghiengTay: [78, .06, .24, .78, 1.04], cao: [-.62, .10, .28, .76, 1.0], da: [[.30, .14, { dx: -10, dy: 14 }]] },
+  // xoay trọn vòng ngược chiều kim đồng hồ (nhìn từ trên): trụ chân phải, chân trái bước vòng ra trước; trụ chân trái, chân phải bước vòng ra trước; tay kiếm kéo sau tới cuối vòng mới quét
+  kd_xoay: { vong: true, k: suaTay('kd_xoay', { .7: [6, -8, -10], .77: [-26, -40, -10], .85: [-36, -52, -14], 1: [-34, -50, -20] }),
+    phat: [.63, .76], nhanh: .72, nen: .03, ghi: [[.25, .05, .03]], day: 1.5, nghieng: 6, nghiengTay: [76, .08, .24, 1.0, 1.24], da: [[.68, .2, { dy: 10 }]],
+    vongNguoi: { Q: [[0, 0], [.26, 0], [.36, 95], [.46, 190], [.56, 285], [.64, 342], [.72, 360], [1.3, 360]],
+      hong: [[0, 0, 0], [.26, 0, -.06], [.36, -.04, .26], [.46, .0, .54], [.56, .03, .86], [.66, 0, 1.13], [.76, 0, 1.25], [1.0, 0, 1.24], [1.3, 0, 1.09]],
+      Right: [[0, -.152, 0, .473, -8, 0], [.28, -.152, 0, .473, 0, 8], [.37, -.152, 0, .473, 95, 28], [.46, -.152, 0, .473, 178, 34], [.55, -.62, .12, .90, 275, 30], [.645, -.152, 0, 1.563, 350, 0], [1.3, -.152, 0, 1.563, 352, 0]],
+      Left: [[0, .249, 0, -.19, 48, 0], [.27, .249, 0, -.19, 50, 24], [.365, -.46, .12, .12, 130, 30], [.455, .249, 0, .90, 222, 6], [.55, .249, 0, .90, 310, 26], [.65, .249, 0, .90, 385, 26], [.77, .249, 0, .90, 400, 20], [1.0, .249, 0, .90, 400, 20], [1.3, .249, 0, .90, 408, 0]] } },
+  kd_dam_khong: { phat: [.46, .56], nhanh: .54, nen: .08, day: 1.5, nghieng: 6, lang: [.66, 14], tudo: [.42, .36, 96, 46], da: [
+    [.17, .14, { dx: -26, dy: 44, sp: 12, hd: -8, na: 18 }], [.40, .14, { sp: -10, hd: 6, xoay: -.1 }]] },     // nén sâu rồi bật; ưỡn, rút kiếm trên không
 };
 for (const id in LUC) if (LUC[id].k && HAI[id]) HAI[id] = { ...HAI[id], k: LUC[id].k, moc: LUC[id].moc || HAI[id].moc };   // đòn đặt khung riêng
 const EM = { thang: t => t, muot: em, vao: t => t ** 3, ra: t => 1 - (1 - t) ** 3 };
@@ -83,15 +114,23 @@ export function khung2(id, nv, t) {
   const tay = { Right: { u: tia(p.au, -.26 + .34 * vuon), v: tia(c.af, .06 + .06 * vuon), l: V3(0, 0, 1), song: tia(c.af - 90, 0), goc: kep(-s.sw, 8, 120), vong: L.vong },
     Left: { u: tia(l.bu, .34 + .10 * lui(l.bu)), v: tia(lb.bf, .42 * lui(lb.bf)), l: V3(-.8, -.4, .2) } };
   if (L.nghiengTay) { const [d, a, b, x, y] = L.nghiengTay, w = d * RAD * em((g - a) / (b - a)) * (1 - em((g - x) / (y - x))), Z = V3(0, 0, 1); for (const i of ['u', 'v', 'song']) tay.Right[i].applyAxisAngle(Z, -w); }
+  if (L.cao) { const [d, a, b, x, y] = L.cao, w = d * em((g - a) / (b - a)) * (1 - em((g - x) / (y - x))); for (const i of ['u', 'v']) { tay.Right[i].y += w; tay.Right[i].normalize(); } }   // cao: nâng (+) / hạ (-) cả đường quét
   let trai = 48 - 26 * em(p.na / 30); if (L.quayTrai) { const [d, a, b, x, y] = L.quayTrai; trai += (d - trai) * em((g - a) / (b - a)) * (1 - em((g - x) / (y - x))); }   // quayTrai: chân trái đứng trước thì mũi chân hướng tới
-  return { hong, qh, qn, qd, tay, vay: 1, bat: p.vet > .02 || (g > (L.phat || [9])[0] && g < (D.moc || [0, 0])[1]) ? 1 : 0, na: { Right: .85, Left: .3 },
+  const ra = { hong, qh, qn, qd, tay, vay: 1, bat: p.vet > .02 || (g > (L.phat || [9])[0] && g < (D.moc || [0, 0])[1]) ? 1 : 0, na: { Right: .85, Left: .3 },
     chan: { Left: chan(p.nx, p.ny, p.na, 1, trai, p.nt), Right: chan(p.xx, p.xy, p.xa, -1, -8, p.xt) } };
+  if (L.vongNguoi) xoayNguoi(L.vongNguoi, g, ra, B); return ra;
 }
+// xoay cả người quanh trục đứng: Q = góc theo giây 2D; hong [x, z], hai chân [x, cao, z của MŨI bàn chân, hướng mũi chân, nhấc gót] đặt trong khung mặt đất (không xoay theo Q nên chân trụ đứng yên)
+const khoa = (K, t) => { const n = K.length; if (t <= K[0][0]) return K[0].slice(1); if (t >= K[n - 1][0]) return K[n - 1].slice(1); let i = 1; while (t > K[i][0]) i++; const h = K[i][0] - K[i - 1][0], u = (t - K[i - 1][0]) / h, d = (a, b, q) => (K[b][q] - K[a][q]) / (K[b][0] - K[a][0]), m = (j, q) => { if (j < 1 || j > n - 2) return 0; const x = d(j - 1, j, q), y = d(j, j + 1, q); return x * y <= 0 ? 0 : Math.sign(x) * Math.min(Math.abs(x + y) / 2, 3 * Math.abs(x), 3 * Math.abs(y)); };
+  return K[i].slice(1).map((v, j) => { const q = j + 1, a = K[i - 1][q]; return (2 * u ** 3 - 3 * u * u + 1) * a + (u ** 3 - 2 * u * u + u) * h * m(i - 1, q) + (3 * u * u - 2 * u ** 3) * v + (u ** 3 - u * u) * h * m(i, q); }); };
+function xoayNguoi(X, g, r, B) { const w = khoa(X.Q, g)[0] * RAD, q = new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), w), [x, z] = khoa(X.hong, g); r.hong.x += x; r.hong.z = z * B; for (const i of ['qh', 'qn']) r[i].premultiply(q);
+  for (const s of ['Left', 'Right']) { for (const i of ['u', 'v', 'l', 'song']) r.tay[s][i]?.applyQuaternion(q); const [a, b, c, y, n] = khoa(X[s], g), h = y * RAD, e = n * RAD; r.chan[s] = { p: V3(a - .16 * Math.sin(h), Math.max(b, Math.sin(e) * .16), (c - .16 * Math.cos(h)) * B), yaw: Math.atan2(Math.sin(h), Math.cos(h)), chuc: e, goi: V3(Math.sin(h), 0, Math.cos(h)).lerp(V3(0, 0, 1).applyQuaternion(r.qh), .5) }; } }
 // ---- nối đòn: từ cuối đòn trước đi thẳng vào thế lấy đà của đòn sau, không về thế thủ
 // CUA[id] = [vào: giây 2D lúc đã vào thế nén, ra: giây 2D lúc đánh xong (hai chân đã chạm đất), chân nào giữ nguyên chỗ khi nối tiếp]
-const CUA = { kd_dam_giua: [.19, .47, 'Right'], kd_nhay_bo: [.12, .75, 'Right'], kd_nhay_hat: [.18, .90, 'Right'], kd_luot_chem: [.22, .86, 'Left'], kd_cheo_xuong: [.235, .56, 'Right'], kd_quet_giua: [.245, .54, 'Right'] };
+const CUA = { kd_dam_giua: [.19, .47, 'Right'], kd_nhay_bo: [.12, .75, 'Right'], kd_nhay_hat: [.18, .90, 'Right'], kd_luot_chem: [.22, .86, 'Left'], kd_cheo_xuong: [.235, .56, 'Right'], kd_quet_giua: [.245, .54, 'Right'],
+  kd_bo: [.225, .56, 'Right'], kd_hat: [.23, .58, 'Right'], kd_cheo_len: [.225, .60, 'Right'], kd_dam_cao: [.20, .46, 'Right'], kd_dam_thap: [.22, .54, 'Right'], kd_dam_cam: [.30, .66, 'Right'], kd_quet_cao: [.235, .66, 'Right'], kd_quet_thap: [.30, .76, 'Right'], kd_xoay: [.22, 1.0, 'Right'], kd_dam_khong: [.16, .74, 'Right'] };
 // ngắt trên không: đòn nhảy RỜI được trong khoảng [từ, tới] giây 2D (đã đánh xong, còn ở cao); đòn VÀO được trên không thì cắt đoạn đầu, bắt đầu từ [giây 2D vào, giây 2D chân chạm đất]
-const KHONG_RA = { kd_nhay_hat: [.50, .70] }, KHONG_VAO = { kd_nhay_bo: [.44, .60], kd_cheo_xuong: [.25, .43], kd_quet_giua: [.18, .38], kd_dam_giua: [.15, .34] };
+const KHONG_RA = { kd_nhay_hat: [.50, .70] }, KHONG_VAO = { kd_nhay_bo: [.44, .60], kd_cheo_xuong: [.25, .43], kd_quet_giua: [.18, .38], kd_dam_giua: [.15, .34], kd_bo: [.24, .40], kd_dam_khong: [.42, .63] };
 export const NOI = {
   noi_1: { ten: 'Nối: nhảy bổ, nhảy chém lên, lướt chém', chuoi: ['kd_nhay_bo', 'kd_nhay_hat', 'kd_luot_chem'] },
   noi_2: { ten: 'Nối: đâm giữa, nhảy bổ, lướt chém', chuoi: ['kd_dam_giua', 'kd_nhay_bo', 'kd_luot_chem'] },
@@ -109,8 +148,8 @@ export const lich = (id, ai) => NOI[id] ? lichNoi(id, ai).map(s => [s.id, +s.bd.
 const LICH = {};
 // một chỗ nối: rời đòn T ở giây 3D u (tính trong đòn T) để vào đòn k
 // { id, t0: giây 3D của đòn lúc bắt đầu, bd: lúc bắt đầu trên trục chung, tron: thời gian trộn vào, z: dời tới, xa: góc kiếm phải đi, a, b: khung hai đầu }
-function moiNoi(T, k, ai, u) { const nv = { ai }, vao = giay3(k, ai, CUA[k][0]), a = khung2(T.id, nv, u), b = khung2(k, nv, vao), ch = CUA[T.id][2], xa = huongKiem(a).angleTo(huongKiem(b)) / RAD, U = a.tay.Right.u, N = b.tay.Right.u, nang = N.y / N.length() > .4 && U.angleTo(N) > 100 * RAD, tron = .13 + .13 * kep(xa / 180, 0, 1) + (nang ? .05 : 0);   // kiếm càng xa chỗ cần tới thì nhịp đưa kiếm càng dài
-  return { id: k, t0: vao - tron, bd: T.bd + u - T.t0, tron, z: T.z + a.chan[ch].p.z - b.chan[ch].p.z, xa, a, b, nang }; }
+function moiNoi(T, k, ai, u) { const nv = { ai }, vao = giay3(k, ai, CUA[k][0]), a = khung2(T.id, nv, u), b = khung2(k, nv, vao), ch = CUA[T.id][2], xa = huongKiem(a).angleTo(huongKiem(b)) / RAD, tr = .13 + .13 * kep(xa / 180, 0, 1), qua = duongTay(T, u, k, vao, nv, tr), tron = tr + (qua ? .05 : 0);   // kiếm càng xa chỗ cần tới thì nhịp đưa kiếm càng dài
+  return { id: k, t0: vao - tron, bd: T.bd + u - T.t0, tron, z: T.z + a.chan[ch].p.z - b.chan[ch].p.z, xa, a, b, qua }; }
 // như moiNoi nhưng đang trên không: nối theo hông, độ cao còn dư rơi dần về 0 đúng lúc đòn mới chạm đất (giữ vận tốc rơi sẵn có)
 function moiNoiKhong(T, k, ai, u) { const nv = { ai }, t0 = giay3(k, ai, KHONG_VAO[k][0]), a = khung2(T.id, nv, u), a1 = khung2(T.id, nv, u + .02), b = khung2(k, nv, t0), xa = huongKiem(a).angleTo(huongKiem(b)) / RAD, h0 = Math.max(0, a.hong.y - b.hong.y), v0 = (a1.hong.y - a.hong.y) / .02;
   const roi = Math.max(giay3(k, ai, KHONG_VAO[k][1]) - t0, .17), tron = Math.min(.15, .09 + .07 * kep(xa / 180, 0, 1));
@@ -133,15 +172,20 @@ export function dienDon(ai, toiDa = 2) {
 }
 const doi = (k, z) => { k.hong.z += z; for (const s in k.chan) k.chan[s].p.z += z; return k; };
 const quay = (a, b, w) => { const A = a.clone().normalize(), B = b.clone().normalize(); return A.applyQuaternion(new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(A, B), w)); };
+// chọn đường đưa tay kiếm A -> B: thẳng, vòng qua trước mặt (QUA) hay hạ qua bên hông (QUA_HA); lấy đường mà nhịp xoay mạnh nhất của kiếm là nhỏ nhất, vì hai hướng gần đối nhau thì đi thẳng làm kiếm lật
+function duongTay(T, u, k, vao, nv, tr) { const N = 32, L = []; for (let i = 0; i <= N; i++) { const x = tr * i / N; L.push([khung2(T.id, nv, u + x).tay.Right, khung2(k, nv, Math.max(0, vao - tr + x)).tay.Right, em(i / N * 1.08 - .08)]); }
+  let tot = null, nho = 1e9; for (const [m, he] of [[null, 1], [QUA, 1.2], [QUA_HA, 1.2], [QUA_NGANG, 1.2]]) { let mx = 0, thap = 0, t0; for (const [A, B, w] of L) { const d = q => m ? quayQua(A[q], m[q], B[q], w) : quay(A[q], B[q], w), v = d('v'), g = (A.goc + (B.goc - A.goc) * w + (m?.goc || 0) * Math.sin(Math.PI * w)) * RAD, n = d('song'); n.addScaledVector(v, -n.dot(v)).normalize(); const h = v.multiplyScalar(Math.cos(g)).addScaledVector(n, Math.sin(g)); if (t0) mx = Math.max(mx, h.angleTo(t0)); thap += Math.max(0, -.70 - h.y) / 3; t0 = h; } mx += thap; if (mx * he < nho) { nho = mx * he; tot = m; } } return tot; }
 const khungNoi = (id, nv, t) => khungChuoi(lichNoi(id, nv.ai), nv, t);
+// QUA_NGANG: như QUA_HA nhưng kiếm chĩa ngang sang phải cho mũi khỏi chạm đất
+// QUA_HA: vào thế kiếm giấu thấp phía sau thì hạ tay vòng qua bên hông phải (gần nửa vòng cũng nhập nhằng như trên)
 // tay phải đi từ dưới lên quá đầu (gần nửa vòng): nâng qua phía trước mặt, nếu không thì hướng vòng nhập nhằng và kiếm lật
-const QUA = { u: V3(0, -.1, 1).normalize(), v: V3(0, .57, .82), song: V3(0, .82, -.57) }, quayQua = (a, m, b, w) => quay(quay(a, m, w), quay(m, b, w), w);
+const QUA = { u: V3(0, -.1, 1).normalize(), v: V3(0, .57, .82), song: V3(0, .82, -.57) }, QUA_HA = { u: V3(-.35, -.93, .1).normalize(), v: V3(-.3, -.95, .1).normalize(), song: V3(0, .1, .99) }, QUA_NGANG = { u: QUA_HA.u, v: V3(-.45, -.85, .25).normalize(), song: V3(-.8, .35, .5).normalize(), goc: 48 }, quayQua = (a, m, b, w) => quay(quay(a, m, w), quay(m, b, w), w);
 // đòn dưới đất mà đánh từ trên không (khong) thì đáp xuống phải lún
 function khungChuoi(S, nv, t) {
   let i = S.length - 1; while (i && t < S[i].bd) i--; const s = S[i], x = t - s.bd, kh = (o, u) => { const k = doi(khung2(o.id, nv, Math.max(0, u)), o.z); k.tay.Right.vong = true; const c = o.khong ? o.cao(t - o.bd) : 0; if (c) { k.hong.y += c; for (const q in k.chan) { k.chan[q].p.y += c; k.chan[q].chuc += kep(c * 1.4, 0, .5); } } else if (o.khong && o.id !== 'kd_nhay_bo') { const y = t - o.bd - o.roi; if (y < .5) k.hong.y -= o.lun * Math.exp(-y * 9) * Math.sin(Math.min(y * 13, Math.PI)); } return k; }, b = kh(s, s.t0 + x); if (x >= s.tron) return b;
   const T = S[i - 1], a = kh(T, T.t0 + t - T.bd), w = em(x / s.tron), wt = em(x / s.tron * 1.08 - .08), r = { ...b, chan: {}, tay: {} };   // thân đi trước, tay theo sau
   r.hong = a.hong.clone().lerp(b.hong, w); for (const q of ['qh', 'qn', 'qd']) r[q] = a[q].clone().slerp(b[q], w);
-  for (const c of ['Left', 'Right']) { const A = a.tay[c], B = b.tay[c], di = q => s.nang && c === 'Right' ? quayQua(A[q], QUA[q], B[q], wt) : quay(A[q], B[q], wt), o = r.tay[c] = { u: di('u'), v: di('v'), l: A.l.clone().lerp(B.l, wt) }; if (A.song) { o.song = di('song'); o.goc = A.goc + (B.goc - A.goc) * wt; o.vong = true; }
+  for (const c of ['Left', 'Right']) { const A = a.tay[c], B = b.tay[c], di = q => s.qua && c === 'Right' ? quayQua(A[q], s.qua[q], B[q], wt) : quay(A[q], B[q], wt), o = r.tay[c] = { u: di('u'), v: di('v'), l: A.l.clone().lerp(B.l, wt) }; if (A.song) { o.song = di('song'); o.goc = A.goc + (B.goc - A.goc) * wt + (c === 'Right' && s.qua?.goc || 0) * Math.sin(Math.PI * wt); o.vong = true; }
     // chân: đi từ chỗ đứng cuối đòn trước tới chỗ đứng đầu đòn sau; xa hơn 3 cm thì nhấc lên bước, không kéo lê
     if (s.khong) { const P = a.chan[c], N = b.chan[c], e = em(x / s.tron); r.chan[c] = { p: P.p.clone().lerp(N.p, e), yaw: P.yaw + (N.yaw - P.yaw) * e, chuc: P.chuc + (N.chuc - P.chuc) * e, goi: P.goi.clone().lerp(N.goi, e) }; continue; }
     const P = s.a.chan[c], N = s.b.chan[c], p0 = P.p.clone(); p0.z += T.z; const p1 = N.p.clone(); p1.z += s.z; const cach = Math.hypot(p1.x - p0.x, p1.z - p0.z), e = em(x / s.tron), tr = (m, n) => m + (n - m) * e; const p = p0.clone().lerp(p1, e); p.y += Math.sin(Math.PI * e) * kep((cach - .03) * .35, 0, .13);
