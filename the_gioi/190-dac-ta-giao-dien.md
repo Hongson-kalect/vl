@@ -177,7 +177,19 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
-### 4.0a8 Bản 12: khung A chia theo tab chức năng, có dạng rút gọn (2026-12-25, chờ người dùng xem)
+### 4.0a9 Bản 13: tab Ngoại vi, tab Nhà võ giả (2026-12-25, chờ người dùng xem)
+
+Người dùng: «thêm tab ngoại vi»; «không lẽ cho npc đi trộm mà người chơi lại không thể, nhưng chắc cho nhà của Võ giả với nhau thôi»; «mình nhớ có giới hạn số ô đất có thể thuê của từng vùng»; «Đất đai có thể để vào ngoại vi bên cảnh bờ sông, các bờ bãi». Thay hai tab Nhà dân và Đất đai của bản 12.
+
+- **Ngoại vi:** một tranh cảnh ngoài thôn / ngoài thành có sông; ruộng, bãi hái, mỏ, nghĩa địa, bến đò (thành là bến tàu), bãi cát ven sông đứng đúng chỗ trên tranh. Kéo, phóng, bảng chi tiết, dạng rút gọn như các tab khác.
+- **Nhà võ giả:** chỉ nhà có người luyện võ mới ghé, xin ở nhờ, lẻn vào trộm được. Dân thường không có nhà để bấm, chỉ tính vào số dân. Dòng «Lẻn vào trộm» ghi rõ có người ở nhà hay đang vắng.
+- **Giới hạn nền nhà lấy đúng game** (`demo/he/nha_cua.js` `CF.nen`): thôn 8, trấn 20, thành 40; thế gia, chợ đen, căn cứ 8. Thuế đất mỗi tháng thôn 5 / trấn 15 / thành 30 bạc (`the_gioi/132`). Tab ghi «Nền nhà 6/8 đã có chủ», nền trống và nhà bỏ trống nằm cuối để mua. Giá nền trong mẫu 3600 bạc theo `NHA.gia()`; số hộ và nhà bỏ trống là giả.
+- **Chưa tìm thấy giới hạn riêng cho ruộng đất:** giới hạn hiện có là cho nền nhà, và nền là mua rồi đóng thuế đất hằng tháng.
+- **Khi đưa vào game phải làm thêm:** người chơi hiện CHƯA trộm nhà NPC được (`XH.trom` chỉ được gọi từ NPC, qua `DEN.tromNha`). Cần cho người chơi dùng chung luật đó, chỉ với nhà võ giả; NPC đi trộm cũng cần soát xem có nhắm nhà dân thường không.
+- Hình thêm: `ben_do, ben_tau, bai_cat`, hai tranh nền `canh_thon, canh_thanh` (`t305 --canh`, `--canh_chon`).
+- Đã xem 1280×800, 1920×1080, 812×375 (giả lập); bấm thử hết mọi nơi trong 5 tab × thôn và thành × hai dạng, không lỗi console, không thiếu hình. Chưa thử điện thoại thật.
+
+### 4.0a8 Bản 12: khung A chia theo tab chức năng, có dạng rút gọn (2026-12-25; người dùng đổi hai tab cuối, xem 4.0a9)
 
 Người dùng: «Theo khung A nhưng chia theo tab chức năng… đi trong nút không mất tâm lực… mỗi tab đều có thể kéo vuốt, phóng to nhỏ, hoặc thêm tab gần đây»; «có thể làm cả C toggle như hình thức rút gọn». Thay kiểu A–D của bản 11 (mã cũ ở commit `2db68761`).
 

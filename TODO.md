@@ -1501,3 +1501,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-24: 190 bản 10: phố mới, mỗi màn một đường rộng tối đa 7 nơi, thôn 2 màn, thành 6 phường qua tranh toàn thành; bỏ vật trang trí thừa; cây xanh, mái chàm, đất trơn (t303, t304).
 - 2026-12-25: 190 bản 11: nơi chốn bày bằng mặt tiền nhìn thẳng + món đồ nghề (t305, 48 + 29 hình), bốn kiểu sắp xếp A–D trong `demo/xem/mau_giao_dien.html` (`?kieu=`), chờ người dùng chọn; chưa vào game.
 - 2026-12-25: 190 bản 12 (§4.0a8): khung mặt tiền chia năm tab chức năng, kéo + phóng, bảng chi tiết, nút gạt sang danh sách rút gọn; chờ người dùng xem, chưa vào game.
+- 2026-12-25: 190 bản 13 (§4.0a9): tab Ngoại vi có cảnh bờ sông (gộp Đất đai), tab Nhà võ giả kèm giới hạn nền nhà thật 8/20/40; chờ người dùng xem. Khi vào game: cho người chơi trộm nhà võ giả bằng luật NPC (nay chưa có).
