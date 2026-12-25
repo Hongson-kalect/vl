@@ -177,6 +177,11 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
+### 4.0a22 Bản 26: chỉnh theo người dùng (2026-12-25)
+
+- Menu trái: icon nằm ngang hàng với tên (cột 112 px, điện thoại 87 px). Mọi icon nhỏ đi khoảng 20 %.
+- Hình nhân vật lớn trở lại góc trái dưới, không khung, đứng cạnh thanh chỉ số; bấm vào vẫn mở menu. Thay ô chân dung nhỏ của bản 25.
+
 ### 4.0a21 Bản 25: giao diện nhẹ (2026-12-25, chờ người dùng xem)
 
 Người dùng chê bản 22–24: trẻ con, menu trái dày, nền nhân vật như game thiếu nhi, quá nhiều chi tiết tranh chú ý, lạm dụng chấm nền. **Mục này thay phần khung của 4.0a18 và phần lớn trang trí của 4.0a20.** Kiểu mới ở `demo/xem/nhe.css`, nạp sau cùng.
