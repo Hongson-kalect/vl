@@ -1546,3 +1546,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: đã sửa nhóm A của mẫu giao diện (sua_a.css/js; bản cũ: &cu=1), chờ người dùng so.
 - 2026-12-25: Nhân vật 3D: Đâm giữa ghìm tay sau; Nhảy bổ xuống nén sâu, vung tay lấy đà, thân ưỡn và tay mềm hơn (`goc_2d.js`); chờ góp ý.
 - 2026-12-25: thanh chỉ số về cỡ cũ, hạ sát mép; làm nhóm B giao diện (sua_b.css; bỏ xem: &cu=b), chờ người dùng xem.
+- 2026-12-25: Nhân vật 3D: Đâm giữa được duyệt; ghìm tay sau ở Nhảy bổ xuống và thành mặc định mọi đòn; thêm Nhảy chém lên, Lướt chém (từ 2D), sửa kiếm lật lúc thu ra sau; chờ góp ý.

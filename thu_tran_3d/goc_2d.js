@@ -9,6 +9,9 @@ const J = await (await fetch('dong_that/don_2d.json')).json(), { DUNG, THE } = J
 const TRE = { hong: .034, nguc: .018, bap: 0, cang: -.008, kiem: -.016, tudo: -.030 };   // giây 2D, sớm + / trễ -
 // phat: [bắt đầu bung, hết bung] giây 2D; nhanh: rút đoạn đó còn mấy phần; nen: thời gian ghì lại trước khi bung; ghi: chỗ ghì thêm [giây, bao lâu, nửa rộng]
 // da: [giữa lúc chỉnh, nửa rộng, { khoá 2D: cộng thêm }]; day: nhân độ trễ nối đuôi giữa các khớp; nghieng: vai nghiêng theo độ vặn; tudo: tay trái giữ mấy phần biên độ quanh [bắp, cẳng]; lang: lún rồi lắng sau khi chạm [giây, độ lún px]
+// vong: kiếm quét sát đất lúc thu thì lượn ra ngoài hông
+// nghiengTay: [độ, bắt đầu vào, vào hẳn, bắt đầu ra, ra hẳn]: ngả mặt phẳng vung của tay kiếm sang phải (0 = bổ dọc, 90 = quét ngang), vì 2D ép mọi đường kiếm vào một mặt phẳng
+const TUDO = [.40, .34, 96, 50];   // tay trái: mặc định cho mọi đòn (góp ý 2 lần: tay sau đừng vung quá)
 const LUC = {
   kd_dam_giua: { phat: [.24, .37], nhanh: .62, nen: .07, day: 1.3, nghieng: 5, tudo: [.36, .32, 98, 48], da: [[.24, .13, { dx: -34, dy: 26, xoay: -.45 }]] },
   kd_nhay_bo: { phat: [.49, .63], nhanh: .72, nen: .06, ghi: [[.15, .11, .03]], day: 2, nghieng: 10, lang: [.655, 20], da: [
@@ -16,6 +19,12 @@ const LUC = {
     [.285, .09, { sp: -8, bu: -44, bf: -34 }],                                                              // bật: hai tay kéo người lên
     [.46, .14, { sp: -13, hd: 8, xoay: -.55, af: -16, ny: -62, na: 26, nx: -22, xy: -44, xx: -14 }],          // trên không: ưỡn cánh cung, co chân
     [.68, .10, { sp: 9, dy: 14 }]] },                                                                        // gập người theo kiếm
+  kd_nhay_hat: { vong: true, phat: [.25, .42], nhanh: .72, nen: .10, day: 1.7, nghieng: 9, lang: [.80, 12], nghiengTay: [26, .08, .2, .6, .85], da: [
+    [.20, .13, { dx: -26, dy: 58, sp: 12, hd: -10, xoay: -.45, na: 20 }],                                    // nén, kiếm giấu sau hông
+    [.50, .15, { sp: -13, hd: 6, xoay: .3, ny: -58, na: 22, nx: -34, au: -10, af: -14 }]] },                 // bật hết người theo kiếm, chân sau đá ra
+  kd_luot_chem: { vong: true, phat: [.25, .43], nhanh: .72, nen: .09, day: 1.5, nghieng: 7, nghiengTay: [66, .06, .2, .74, .94], da: [
+    [.20, .14, { dx: -30, dy: 22, sp: 8, hd: -4, xoay: -.35 }],                                              // rút người về chân sau
+    [.52, .17, { au: -30, af: -38, xoay: .3 }]] },                                                           // kiếm đi quá sang trái
 };
 const EM = { thang: t => t, muot: em, vao: t => t ** 3, ra: t => 1 - (1 - t) ** 3 };
 const day = o => ({ ...(Object.keys(o).every(k => k === 'gx') ? DUNG : THE), ...o });
@@ -37,15 +46,16 @@ export function khung2(id, nv, t) {
   const D = HAI[id], L = LUC[id] || {}, K = KIEU[nv.ai], g = giay2(id, nv.ai, t), k = D.k;
   // lấy mẫu quanh giây cần để hết góc gãy ở mốc 'thang', cộng phần nén thêm
   const lay = tre => { const r = {}, s0 = g + tre, W = [[-.012, .25], [0, .5], [.012, .25]]; for (const [d, w] of W) { const p = tai(k, s0 + d); for (const q in p) r[q] = (r[q] || 0) + p[q] * w; } for (const [c, w, o] of L.da || []) { const m = Math.max(0, 1 - ((s0 - c) / w) ** 2) ** 2; for (const q in o) r[q] += o[q] * m; }
-    if (L.lang && s0 > L.lang[0]) { const x = s0 - L.lang[0], m = Math.exp(-x * 9) * Math.sin(x * 26); r.dy += L.lang[1] * m; r.sp += L.lang[1] * .22 * m; r.af += L.lang[1] * .3 * m; } if (L.tudo) { const [a, b, ga, gb] = L.tudo; r.bu = ga + (r.bu - ga) * a; r.bf = gb + (r.bf - gb) * b; } return r; };
+    if (L.lang && s0 > L.lang[0]) { const x = s0 - L.lang[0], m = Math.exp(-x * 9) * Math.sin(x * 26); r.dy += L.lang[1] * m; r.sp += L.lang[1] * .22 * m; r.af += L.lang[1] * .3 * m; } { const [a, b, ga, gb] = L.tudo || TUDO; r.bu = ga + (r.bu - ga) * a; r.bf = gb + (r.bf - gb) * b; } return r; };
   const z = L.day || 1, p = lay(0), h = lay(TRE.hong * z), n = lay(TRE.nguc * z), c = lay(TRE.cang * z), s = lay(TRE.kiem * z), l = lay(TRE.tudo * z), lb = lay(TRE.tudo * z - .014 * z), dau = lay(-.012 * z), ng = L.nghieng || 3, B = K.buoc;
   const yh = 12 + 30 * h.xoay, yn = 8 + 50 * n.xoay, qh = eul(h.than + h.sp * .25, yh, ng * .45 * h.xoay), qn = eul(n.than + n.sp, yn, -ng * n.xoay), qd = eul(kep(dau.than + dau.sp + dau.hd, -14, 22), kep(yn * .15, -10, 10), 0);
   const hong = V3(.02 * h.xoay, (1148 - 655 - p.dy - p.gy) / PX, (p.dx + p.gx) / PX * B), dat = -p.gy / PX;
   const chan = (x, y, na, sg, yaw, nt) => { const got = na * RAD, z = V3(sg * .13, 0, (x + p.gx - 640) / PX * B); z.y = Math.max((1148 - y) / PX + dat, Math.sin(Math.max(0, got)) * .16); const w = yaw * RAD; return { p: z, yaw: w, chuc: got, goi: V3(Math.sin(w), 0, Math.cos(w)).lerp(V3(0, 0, 1).applyQuaternion(qh), .35).add(V3(sg * .12, 0, 0)) }; };
   const tia = (a, ngang) => V3(ngang, -Math.sin(a * RAD) * Math.sqrt(1 - ngang * ngang), Math.cos(a * RAD) * Math.sqrt(1 - ngang * ngang)), lui = a => -Math.cos(a * RAD);   // góc 2D (0 trước, 90 xuống) -> hướng 3D, ngang = thành phần trái (+)
   const vuon = Math.max(0, Math.cos(p.au * RAD) * Math.cos(c.af * RAD)) * (Math.cos(p.au * RAD) > 0 ? 1 : 0);   // tay kiếm vươn ra trước tới đâu: càng vươn càng về đường giữa
-  const tay = { Right: { u: tia(p.au, -.26 + .34 * vuon), v: tia(c.af, .06 + .06 * vuon), l: V3(0, 0, 1), song: tia(c.af - 90, 0), goc: kep(-s.sw, 8, 120) },
+  const tay = { Right: { u: tia(p.au, -.26 + .34 * vuon), v: tia(c.af, .06 + .06 * vuon), l: V3(0, 0, 1), song: tia(c.af - 90, 0), goc: kep(-s.sw, 8, 120), vong: L.vong },
     Left: { u: tia(l.bu, .34 + .10 * lui(l.bu)), v: tia(lb.bf, .42 * lui(lb.bf)), l: V3(-.8, -.4, .2) } };
+  if (L.nghiengTay) { const [d, a, b, x, y] = L.nghiengTay, w = d * RAD * em((g - a) / (b - a)) * (1 - em((g - x) / (y - x))), Z = V3(0, 0, 1); for (const i of ['u', 'v', 'song']) tay.Right[i].applyAxisAngle(Z, -w); }
   return { hong, qh, qn, qd, tay, vay: 1, bat: p.vet > .02 || (g > (L.phat || [9])[0] && g < (D.moc || [0, 0])[1]) ? 1 : 0, na: { Right: .85, Left: .3 },
     chan: { Left: chan(p.nx, p.ny, p.na, 1, 48 - 26 * em(p.na / 30) + 10 * h.xoay * (1 - em(p.na / 10)) * 0, p.nt), Right: chan(p.xx, p.xy, p.xa, -1, -8, p.xt) } };
 }
