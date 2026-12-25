@@ -48,10 +48,11 @@
   // ---------- hồ sơ dạng ô ----------
   const pct = () => { if (!window.TUH || !S.th || !S.th.tien) return null; const t = TUH.thanhNac(S.nac); if (!t || !t.length) return null; return Math.round(t.reduce((a, k) => a + Math.min(100, S.th.tien[k] || 0), 0) / t.length); };
   const o = (icon, gt, nhan, tip) => `<div class="gd-oc"${tip ? ` title="${esc(tip)}"` : ''}><img src="${ic(icon)}" alt=""><span><b>${gt}</b><small>${nhan}</small></span></div>`;
-  const thanh = (nhan, k, mau) => `<div class="gd-th"><span>${nhan}</span><s><i style="width:${Math.round(100 * Math.min(1, (k === 'khi_huyet' ? S.hp : S.tam) / mx(k)))}%;background:${mau}"></i></s><em>${Math.floor(k === 'khi_huyet' ? S.hp : S.tam)}/${mx(k)}</em></div>`;
-  GDN.ho = (hangNut, chiTiet) => {
-    const p = pct(), tv = Object.keys(S.thanh_vien || {}).filter(k => S.thanh_vien[k]);
-    const la = [];
+  const TAB = [['tq', 'Tổng quan'], ['cs', 'Chỉ số'], ['canh_gioi', 'Cảnh giới'], ['dau_an', 'Dấu ấn'], ['danh', 'Danh tiếng'], ['gp', 'Gia phả']];
+  const dangTab = () => { const h = U.st.tabHs; return h === 'chi_so' || h === 'tu_chat' ? (U.st.gdHs || 'tq') : h; };
+  const nhomO = (ten, ds, cot) => ds.length ? `<section style="--cot:${cot}"><h4>${ten}</h4><div>${ds.join('')}</div></section>` : '';
+  function tongQuan() {
+    const tv = Object.keys(S.thanh_vien || {}).filter(k => S.thanh_vien[k]), la = [];
     if (window.TP) la.push(o('ic_nguoi', esc(TP.ds().map(TP.ten).join(', ') || '—'), 'Thân phận'));
     la.push(o('ic_quyen', tv.length ? esc(tv.map(k => (DATA.thu_the_luc[k] || {}).ten || k).join(', ')) : 'Chưa theo ai', 'Thế lực'));
     if (S.dv && window.DV) la.push(o('ic_sach', esc(DV.nhan(S.dv.tong)), 'Danh tiếng · ' + Math.round(S.dv.tong)));
@@ -60,18 +61,43 @@
       const dt = MD.dt(); la.push(o('ic_tim', `${Math.round(dt)}/${MD.CF.dt.goc}, ${esc(MD.nhanDt(dt))}`, `Đạo tâm · tu ×${MD.f(dt).toFixed(2)}`, `đột phá ×${MD.dpHs(dt).toFixed(2)}`));
     }
     if (window.CY) la.push(o('ic_khi_van', esc(CY.TEN[CY.eff()]), 'Thể hiện'));
-    const tag = S.thuong.map(t => `<span class="tag bad">${TT.nhan(t)}</span>`).join('') + S.buff.map(b => `<span class="tag ${b.ti_le > 0 ? 'hero' : 'bad'}">${STATN[b.chi_so]} ${b.ti_le > 0 ? '+' : ''}${Math.round(b.ti_le * 100)}% (${b.het - S.ngay}n)</span>`).join('');
+    const tag = S.thuong.map(t => `<span class="tag bad">${TT.nhan(t)}</span>`).join('') + S.buff.map(b => `<span class="tag ${b.ti_le > 0 ? 'hero' : 'bad'}">${STATN[b.chi_so]} ${b.ti_le > 0 ? '+' : ''}${Math.round(b.ti_le * 100)}% (${b.luot})</span>`).join('');
     // dòng phụ của danh vọng (tiếng xấu, sát khí, thai kỳ…) và lời đồn: giữ nguyên chữ của hệ, bỏ dòng danh vọng đã thành ô
     const tam = document.createElement('div'); tam.innerHTML = (window.DV ? DV.html() : '') + (window.TIM ? TIM.html() : '');
     const dong = [...tam.querySelectorAll('.m')].map(x => x.textContent.trim()).filter(t => t && !/^danh vọng/.test(t));
-    const cs = window.CS && S.cs && CS.dam() ? (() => { const bk = CS.chinhBK(); return [['STR', 'Sức mạnh', 'ic_suc_manh'], ['AGI', 'Thân pháp', 'ic_than_phap'], ['VIT', 'Thể chất', 'ic_the_chat'], ['END', 'Bền bỉ', 'ic_ben_bi'], ['PER', 'Cảm giác', 'ic_cam_giac'], ['SPR', 'Tinh thần', 'ic_tinh_than']].map(x => o(x[2], Math.floor(S.cs[x[0]]), x[1])).join(''); })() : '';
-    const them = [o('ic_tan_cong', Math.round(atk()), 'Công'), o('ic_giap_tam', Math.round(def()), 'Thủ'), o('ic_khi_van', S.khi_van, 'Khí vận'), o('ic_khi_huyet', Math.floor(S.hp) + '/' + mx('khi_huyet'), 'Khí huyết'), o('ic_tinh_luc', Math.floor(S.tam) + '/' + mx('tam_luc'), 'Tinh lực')].join('');
-    return `<aside class="gd-the"><div class="cd">${S.hero && window.cdFull ? cdFull(S.hero) : ''}</div><b>${esc(S.vai || 'Nhân vật')}</b><small>${window.CG ? CG.nhan(S.nac) : 'nấc ' + S.nac}</small>${p == null ? '' : `<s class="gd-pct"><i style="width:${p}%"></i><em>${p}%</em></s>`}</aside>
-      <div class="gd-nd"><h4>Ta là ai</h4><div class="gd-luoi3">${la.join('')}</div>
-      <h4>Trạng thái</h4><div>${tag || '<span class="m">Không có thương tích, không có hiệu ứng.</span>'}</div>${dong.map(t => `<p class="gd-dong">${esc(t)}</p>`).join('')}
-      <h4>Căn bản</h4><div class="gd-luoi3">${cs}${them}</div><div class="gd-ct2">${chiTiet}</div>${hangNut}</div>`;
+    return `<div class="gd-tq"><section><h4>${esc(S.ten || S.vai || 'Nhân vật')}</h4><div class="gd-luoi3">${la.join('')}</div></section>
+      <section><h4>Trạng thái</h4><div>${tag || '<span class="m">Không có thương tích, không có hiệu ứng.</span>'}</div>${dong.map(t => `<p class="gd-dong">${esc(t)}</p>`).join('')}</section></div>`;
+  }
+  const HANH = { kim: 'ic_kim', moc: 'ic_moc', thuy: 'ic_thuy', hoa: 'ic_hoa', tho: 'ic_tho', phong: 'ic_phong', loi: 'ic_loi', bang: 'ic_bang' };
+  const BKI = k => 'ic_' + k;
+  function chiSo() {
+    NV.dam(); const c = NV.chiSo(), so = v => Math.round(v), cg = [];
+    const can = window.CS && S.cs && CS.dam() ? [['STR', 'Sức mạnh', 'ic_suc_manh'], ['AGI', 'Thân pháp', 'ic_than_phap'], ['VIT', 'Thể chất', 'ic_the_chat'], ['END', 'Bền bỉ', 'ic_ben_bi'], ['PER', 'Cảm giác', 'ic_cam_giac'], ['SPR', 'Tinh thần', 'ic_tinh_than']].map(x => o(x[2], Math.floor(S.cs[x[0]]), x[1])) : [];
+    const chien = [o('ic_khi_huyet', Math.floor(S.hp) + '/' + mx('khi_huyet'), 'Khí huyết'), o('ic_noi_luc', NV.max('noi_cong'), 'Nội lực'), o('ic_tan_cong', so(atk()), 'Tấn công'), o('ic_phong_ngu', so(def()), 'Phòng ngự'),
+      o('ic_toc_do', so(c.toc_do), 'Tốc độ'), o('ic_hoi_tam', so(c.hoi_tam), 'Hội tâm'), o('ic_chinh_xac', so(c.chinh_xac), 'Chính xác'), o('ic_ne_tranh', so(c.ne_tranh), 'Né tránh')];
+    const th = window.KN ? KN.thucHai() : null, ngo = window.TUH ? TUH.ngo() : S.ngo;
+    const tu = [o('ic_tinh_luc', Math.floor(S.tam) + '/' + mx('tam_luc'), 'Tinh lực')];
+    if (ngo != null) tu.push(o('ic_ngo_tinh', ngo >= 75 ? 'thiên kiêu' : ngo >= 55 ? 'khá' : ngo >= 35 ? 'thường' : 'kém', 'Ngộ tính · ' + ngo));
+    tu.push(o('ic_khi_van', S.khi_van, 'Khí vận'));
+    if (th) tu.push(o('ic_thuc_hai', th.dung + '/' + th.max, 'Thức hải'));
+    if (window.TM) tu.push(o('ic_linh_giac', TM.co() ? TM.lg() : 'chưa mở', 'Linh giác'));
+    tu.push(o('ic_sat_khi', Math.round(S.sk || 0), 'Sát khí'));
+    const nghe = window.NGHE ? [['y', 'Y thuật', 'ic_y_thuat'], ['dan', 'Luyện đan', 'ic_luyen_dan'], ['ren', 'Rèn đúc', 'ic_ren_duc']].map(x => { const b = NGHE.bac(S, x[0]); return o(x[2], b ? 'bậc ' + b : 'chưa', x[1]); }) : [];
+    const tc = (k, icon) => o(icon, S.tc[k], NV.TEN_TC[k] || k, 'tư chất, trần ' + NV.tran());
+    return `<div class="gd-cs">${nhomO('Căn bản', can, 3)}${nhomO('Chiến đấu', chien, 4)}${nhomO('Tu hành', tu, 3)}${nhomO('Nghề', nghe, 3)}${nhomO('Hành', NV.NT.map(k => tc(k, HANH[k] || 'ic_an')), NV.NT.length)}${nhomO('Binh khí', NV.BK.map(k => tc(k, BKI(k))), 7)}</div>`;
+  }
+  GDN.ho = (hangNut, chiTiet) => {
+    const p = pct(), t = dangTab(), rieng = t === 'qh' || t === 'nha';
+    const the = `<aside class="gd-the"><div class="cd">${S.hero && window.cdFull ? cdFull(S.hero) : ''}</div><b>${esc(window.CG ? CG.dai(S.nac) : 'Cảnh giới')}</b><small>${esc(window.CG ? CG.ten(S.nac) : 'nấc ' + S.nac)}</small>${p == null ? '' : `<s class="gd-pct"><i style="width:${p}%"></i><em>${p}%</em></s>`}</aside>`;
+    let than;
+    if (t === 'tq') than = tongQuan();
+    else if (t === 'cs') than = chiSo();
+    else { const d = document.createElement('div'); d.innerHTML = chiTiet; than = `<div class="gd-ct2">${d.lastElementChild ? d.lastElementChild.innerHTML : chiTiet}</div>`; }
+    const tabs = rieng ? '' : `<div class="gd-tabs">${TAB.map(x => `<button class="${x[0] === t ? 'on' : ''}" ${x[0] === 'tq' || x[0] === 'cs' ? `data-gd="${x[0]}"` : `data-hs="${x[0]}"`}>${x[1]}</button>`).join('')}</div>`;
+    return `${the}<div class="gd-nd">${tabs}<div class="gd-than">${than}</div>${t === 'tq' || t === 'cs' ? hangNut : ''}</div>`;
   };
   function ganHs(nt) {
+    nt.querySelectorAll('[data-gd]').forEach(b => b.onclick = () => { U.st.gdHs = b.dataset.gd; U.st.tabHs = 'chi_so'; U.ngan.ve(); nt.scrollTop = 0; });
     const hang = nt.querySelector('#b_at') && nt.querySelector('#b_at').closest('.row'); if (!hang || hang.querySelector('.gd-chon')) return;
     const them = (nhan, ds, dang, chon) => { const s = document.createElement('select'); s.className = 'gd-chon'; s.setAttribute('aria-label', nhan); s.innerHTML = ds.map(x => `<option value="${x[0]}"${x[0] === dang ? ' selected' : ''}>${esc(nhan === 'Tu' ? 'Tu: ' + x[1] : x[1])}</option>`).join(''); s.onchange = () => chon(s.value); hang.appendChild(s); };
     if (window.CS && window.NV && S.cs && CS.dam()) them('Tu', ['quyen', 'gay', 'kiem', 'dao', 'thuong', 'chuy', 'doan'].map(k => [k, NV.TEN_TC[k] || k]), CS.chinhBK(), k => { CS.chon(k); U.ngan.ve(); });

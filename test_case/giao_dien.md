@@ -15,8 +15,9 @@
 | 4 | Cảnh `gd_pho` | Nhà có người thù: chấm số viền đỏ; có người quen: viền xanh | ◐ thấy đỏ và xanh ở hai ván khác nhau |
 | 5 | Bấm một người, chọn các nhánh | Ẩn chân dung và nút hai bên; nút cao ≥ 44 px; cuộn được | ◐ chưa đi hết nhánh |
 | 6 | Vào nơi bị chặn cổng | Hộp chặn đọc được chữ trên nút đỏ | ✅ |
-| 7 | Mở Nhân vật | Ngăn phủ cả màn; thẻ chân dung (tên, cảnh giới, %, máu, lực); ô «Ta là ai», «Trạng thái», «Căn bản» có icon; hàng nút ghim đáy, một dòng | ✅ |
-| 7b | Ở hồ sơ: đổi Thể hiện, mặc / bỏ đồ ẩn thân, đổi thế lực, đổi tab chi tiết | Làm được như bản cũ, ô cập nhật | ✅ |
+| 7 | Mở Nhân vật | Thẻ chân dung: dải cảnh giới, rồi tên nấc, %. Tab Tổng quan: tên nhân vật, ô thông tin, Trạng thái; không cuộn (812×375, 800×360, 1280×800) | ✅ |
+| 7a | Tab Chỉ số | Căn bản, Chiến đấu, Tu hành, Nghề, Hành, Binh khí; không cuộn, không cắt chữ | ✅ ở ván mới; số dài về sau ⬜ |
+| 7b | Đổi tab (Dấu ấn, Gia phả, Đạo tu; Cảnh giới và Danh tiếng khi đã mở), đổi thể hiện, binh khí, ẩn thân, thế lực | Làm được như bản cũ; hai tab mở dần chưa thử | ◐ |
 | 7c | Hồ sơ khi đang bị thương, có hiệu ứng, có tiếng xấu / sát khí / thai kỳ / lời đồn | Thẻ màu và dòng ghi ở «Trạng thái» | ⬜ |
 | 8 | Bấm lần lượt chín mục cột trái | Đúng nội dung, mục đang xem tô đậm; ✕ đóng | ◐ đã xem Nhân vật, Túi, Công pháp, Tuỳ chọn |
 | 9 | Cảnh `gd_tui`: bấm ô, đổi mục lọc | Ô chọn viền đỏ; dưới lưới hiện tên và nút đúng món | ◐ đã xem hiển thị, chưa bấm đổi mục |

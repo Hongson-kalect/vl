@@ -15,14 +15,14 @@ Test case: `test_case/giao_dien.md`. Tiến độ: `KE-HOACH-AP-GIAO-DIEN.md` §
 Game nạp Alegreya từ Google Fonts như mẫu; mất mạng thì dùng phông dự phòng và chữ rộng hơn. Trước khi phát hành cần để file phông trong game (phải tải về, mình sẽ hỏi trước).
 
 ## Khác mẫu
-- Hồ sơ: đã chia ô như mẫu. Ô «Tính cách», «Định hướng» ở mẫu không có vì nhân vật của game không có hai dữ liệu đó; thay bằng Thân phận, Đạo tâm, Công, Thủ, Khí vận. Phần «Quan hệ & dấu ấn» bên dưới vẫn như cũ.
+- Hồ sơ: tab Tổng quan (tên, ô thông tin, Trạng thái) và Chỉ số (sáu nhóm), các mục chi tiết cũ thành tab bên cạnh. Số là số thật của game: «Sát khí» thay «Sát nghiệp» của mẫu; hành có thêm Âm, Quang, Vô hệ (chưa có icon riêng); «Đoản binh», «Chùy» theo tên trong game.
 - Trận: game chỉ có hai thanh và dòng diễn biến, chưa có hình người nên chưa có vòng dưới chân.
 - Bản đồ: game không có chấm số người theo nơi như mẫu, nên phần viền ở bản đồ không áp.
 - «Danh sách» ở phố, thiết kế năm nút, trò nhỏ mới (`190` §10 U2, U3, U6, U7): đổi cách chơi, chưa làm.
 
 ## Góp ý thay đổi (chưa làm, chờ bạn)
 1. **Thẻ nhiệm vụ** trên điện thoại nên thu sẵn thành một dải một dòng; hiện nó che gần một phần tư cảnh.
-2. **Hồ sơ**: phần «Chỉ số gốc» trong tab chi tiết giờ lặp với ô «Căn bản»; nên bỏ bảng cũ hoặc chỉ giữ phần chọn binh khí chủ tu.
+2. **Icon** cho ba hành Âm, Quang, Vô hệ còn là icon tạm.
 3. **Tin nổi** giữa màn che bảng trận và lộ kết quả trước khi diễn biến chạy xong; nên hoãn tin kết quả tới lúc trận hết.
 4. **Icon từng món** (ít nhất vũ khí, đan, dược liệu) để lưới túi khỏi phải đọc chữ.
 5. **Trận** nên có hai hình người đứng đối nhau (dùng chân dung sẵn có) rồi mới tới vòng dưới chân; đây là thêm mới nên mình chưa làm.
