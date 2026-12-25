@@ -1,0 +1,30 @@
+/* Quyền cước tay không (3D). Cả người lấy từ người thật (dong_that/quyen.json, làm bằng tools/thu/goc3d/quyen_doc.py), ở đây chỉ trộn vào / ra thế thủ tay không và ghép tay không cho nhóm đi, ngã.
+   QUYEN[id]: ten, T: dài (giây), vao: lúc đã lấy đà xong (nối đòn vào từ đây), cham: lúc chạm, ra: lúc rời được sang đòn khác, tru: chân trụ */
+import * as THREE from 'three';
+import { banF } from './goc_nga.js';
+const V3 = (...a) => new THREE.Vector3(...a), Q = (...a) => new THREE.Quaternion(...a), RAD = Math.PI / 180, kep = (x, a, b) => Math.min(b, Math.max(a, x)), em = x => (x = kep(x, 0, 1), x * x * (3 - 2 * x)), SS = ['Left', 'Right'], gan = (a, b, w) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * w;
+const { fps, dt: KHO } = await (await fetch('dong_that/quyen.json')).json();
+const KEY = {
+  q_dam_truoc: ['Đấm thẳng tay trước', 'dam_truoc'], q_dam_sau: ['Đấm thẳng tay sau', 'dam_sau'], q_dam_bung: ['Đấm bụng', 'dam_bung'], q_moc_truoc: ['Móc tay trước', 'moc_truoc'], q_moc_sau: ['Móc tay sau', 'moc_sau'], q_moc_len: ['Móc hất lên', 'moc_len'],
+  q_da_truoc: ['Đá thẳng', 'da_truoc'], q_dap: ['Đạp đẩy', 'dap'], q_da_ngang: ['Đá ngang', 'da_ngang'], q_da_vong_than: ['Đá vòng thân', 'da_vong_than'], q_da_vong: ['Đá vòng cao', 'da_vong'], q_da_che: ['Đá chẻ', 'da_che'], q_da_liem: ['Đá lưỡi liềm', 'da_liem'], q_da_kep: ['Đá kép', 'da_kep'], q_xoay_dap: ['Xoay lưng đạp', 'xoay_dap'], q_xoay_liem: ['Xoay lưng đá liềm', 'xoay_liem'], q_da_no: ['Cúi người đá móc', 'da_no'],
+  q_do_cao: ['Đỡ tay không', 'do_cao'], q_ne_trai: ['Nghiêng né trái', 'ne_trai'], q_ne_phai: ['Nghiêng né phải', 'ne_phai'],
+};
+export const QUYEN = {}; for (const id in KEY) { const [ten, k] = KEY[id], F = KHO[k], Tc = (F.n - 1) / fps; QUYEN[id] = { ten, F, Tc, T: Tc + .10, vao: Math.max(.04, F.moc[0] - .02), cham: F.moc[1], ra: Math.max(F.moc[1] + .10, Tc - .10), tru: F.chi === 'RightFoot' ? 'Left' : 'Right' }; }
+// thế thủ tay không: trung bình khung đầu của mọi đòn (người nghiêng 45 độ, chân phải trước, hai nắm đấm trước mặt)
+export function thuQuyen(B) { const r = { hong: V3(0, .925, 0), qh: Q(-.04, .373, .007, .927).normalize(), qn: Q(-.008, .364, -.037, .93).normalize(), qd: Q(.149, .027, -.023, .988).normalize(), chan: {}, tay: { Left: { u: V3(.419, -.815, .401).normalize(), v: V3(-.159, .549, .82).normalize(), l: V3(-.975, .035, -.218) }, Right: { u: V3(-.301, -.79, .535).normalize(), v: V3(.396, .394, .829).normalize(), l: V3(.91, .033, -.412) } }, na: { Right: 1, Left: 1 }, vay: 1, bat: 0, dat: 1, nam: 0, tk: 1 };
+  for (const [s, x, z, y] of [['Left', .10, -.29, 51], ['Right', -.15, .345, 31]]) r.chan[s] = { p: V3(x, 0, z * B), yaw: y * RAD, chuc: 0, goi: V3(Math.sin(y * RAD), 0, Math.cos(y * RAD)) }; return r; }
+function doc(F, t, B) { const f = kep(t * fps, 0, F.n - 1.001), i = Math.floor(f), e = f - i, l3 = a => { const j = i * 3; return V3(a[j] + (a[j + 3] - a[j]) * e, a[j + 1] + (a[j + 4] - a[j + 1]) * e, a[j + 2] + (a[j + 5] - a[j + 2]) * e); }, l4 = a => Q().fromArray(a, i * 4).normalize().slerp(Q().fromArray(a, i * 4 + 4).normalize(), e), l1 = a => a[i] + (a[i + 1] - a[i]) * e;
+  const r = { hong: l3(F.h), qh: l4(F.qh), qn: l4(F.qn), qd: l4(F.qd), chan: {}, tay: {} }; r.hong.x *= B; r.hong.z *= B; for (const s of SS) { const C = F[s], p = l3(C.p); p.x *= B; p.z *= B; r.chan[s] = { p, yaw: gan(C.y[i], C.y[i + 1], e), chuc: l1(C.c), goi: l3(C.g).normalize(), F: l4(C.F), dat: l1(C.dat) }; r.tay[s] = { u: l3(C.u).normalize(), v: l3(C.v).normalize(), l: l3(C.l).normalize() }; } return r; }
+const doi = (k, x, z) => { for (const p of [k.hong, k.chan.Left.p, k.chan.Right.p]) { p.x += x; p.z += z; } return k; };
+const quay = (a, b, w) => { const A = a.clone().normalize(), C = b.clone().normalize(); return A.applyQuaternion(Q().slerp(Q().setFromUnitVectors(A, C), w)); };
+const ngon = c => Q().setFromEuler(new THREE.Euler(-kep(c.chuc, 0, .9) * c.dat, 0, 0));   // nhấc gót lúc còn chạm đất: ngón nằm phẳng
+export function khungQuyen(id, ai, t) {
+  const D = QUYEN[id], F = D.F, B = ai === 'nu' ? .95 : 1; t = kep(t / B, 0, D.T); const k = doc(F, t, B), dau = doc(F, 0, B), cuoi = doc(F, D.Tc, B), g0 = thuQuyen(B), g1 = thuQuyen(B), n = D.tru;
+  const x0 = g0.chan[n].p.x - dau.chan[n].p.x, z0 = g0.chan[n].p.z - dau.chan[n].p.z; for (const q of [k, cuoi]) doi(q, x0, z0); doi(g1, cuoi.chan[n].p.x - g1.chan[n].p.x, cuoi.chan[n].p.z - g1.chan[n].p.z);
+  const w0 = 1 - em(t / .15), w1 = em((t - (D.T - .26)) / .26), w = Math.max(w0, w1), G = w1 > 0 ? g1 : g0, r = { hong: k.hong.clone().lerp(G.hong, w), chan: {}, tay: {}, na: { Right: 1, Left: 1 }, vay: 1, bat: 0, dat: 1, nam: 0, tk: 1 }; for (const q of ['qh', 'qn', 'qd']) r[q] = k[q].clone().slerp(G[q], w);
+  for (const s of SS) { const a = k.chan[s], b = G.chan[s], xa = w1 > 0 ? Math.hypot(cuoi.chan[s].p.x - b.p.x, cuoi.chan[s].p.z - b.p.z) : 0, p = a.p.clone().lerp(b.p, w); if (w0 > 0 && !w1) { const d = dau.chan[s].p, x = Math.hypot(d.x + x0 - b.p.x, d.z + z0 - b.p.z); p.y += Math.sin(Math.PI * w0) * kep((x - .06) * .5, 0, .07); } if (w1 > 0) p.y += Math.sin(Math.PI * w1) * kep((xa - .03) * .5, 0, .08); const f = a.F.clone().slerp(banF(b), w), ft = a.F.clone().multiply(ngon(a)).slerp(banF(b), w); r.chan[s] = { p, yaw: gan(a.yaw, b.yaw, w), chuc: a.chuc * (1 - w), goi: a.goi.clone().lerp(b.goi, w), F: f, Ft: ft, theo: 0 };
+    r.tay[s] = { u: quay(k.tay[s].u, G.tay[s].u, w), v: quay(k.tay[s].v, G.tay[s].v, w), l: k.tay[s].l.clone().lerp(G.tay[s].l, w) }; }
+  return r;
+}
+// khung của nhóm trúng đòn, ngã khi tay không: bỏ kiếm; w = phần đã về thế thủ tay không (chân giữ nguyên chỗ)
+export function boKiem(k, w) { const R = k.tay.Right; delete R.song; delete R.vong; R.l = V3(.8, -.3, .1); k.na = { Right: .9, Left: Math.max(.5, k.na?.Left || 0) }; k.bat = 0; k.tk = 1; if (w > 0) { const G = thuQuyen(1); for (const q of ['qh', 'qn', 'qd']) k[q] = k[q].clone().slerp(G[q], w); for (const s of SS) { const T = k.tay[s]; k.tay[s] = T.u && T.v ? { u: quay(T.u, G.tay[s].u, w), v: quay(T.v, G.tay[s].v, w), l: (T.l || G.tay[s].l).clone().lerp(G.tay[s].l, w) } : T; k.na[s] += (1 - k.na[s]) * w; } } return k; }

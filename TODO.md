@@ -1572,3 +1572,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: phố mới: chân dung người chơi hiện nửa thân, ổ khoá trên nơi chưa vào được, bảng địa điểm ra giữa màn; quét 210 nút không lỗi.
 - 2026-12-25: bỏ nút «Ra bản đồ», nút «✦ Hành động» xuống góc dưới phải.
 - 2026-12-25: chân dung người chơi đủ hai vai (t315 xuất khung rộng hơn), «Sang tháng» + máu ở đáy cạnh nhân vật, nút trở lại góc trên phải, bản đồ nhỏ chỉ còn ở màn bản đồ.
+- 2026-12-25: nhân vật 3D: thêm 20 đòn quyền cước tay không từ người thật (nay 65 động tác); bỏ đòn kiếm, đá bay của trang Human Studio; chờ người dùng nhận xét dồn. Còn thiếu: chỏ, gối, chưởng, nhảy đấm.

@@ -44,8 +44,8 @@ export const DONG = {
   ual_c: { ten: 'Đòn C (gói)', that: 'ual_c', na: .85, kiem: 1, vet: 1 },
   ual_lao: { ten: 'Lao chém (gói)', that: 'ual_lao', na: .85, kiem: 1, vet: 1 },
   // chuyển từ kho đòn 2D (goc_2d.js; thêm đòn: tools/thu/goc3d/lay_2d.py)
-  ...Object.fromEntries(Object.entries(NOI).map(([k, d]) => ['h_' + k, { ten: d.ten, hai: k, kiem: 1 }])),
-  ...Object.fromEntries(Object.entries(HAI).map(([k, d]) => ['h_' + k, { ten: d.ten + ' (2D)', hai: k, kiem: 1 }])),
+  ...Object.fromEntries(Object.entries(NOI).map(([k, d]) => ['h_' + k, { ten: d.ten, hai: k, kiem: /_q/.test(k) ? 0 : 1 }])),
+  ...Object.fromEntries(Object.entries(HAI).map(([k, d]) => ['h_' + k, { ten: d.ten + (d.quyen ? '' : ' (2D)'), hai: k, kiem: d.quyen ? 0 : 1 }])),
   // đòn kiếm tự đặt thế, chỉ giữ để so (goc_don.js)
   ...Object.fromEntries(Object.entries(DON).map(([k, d]) => ['don_' + k, { ten: d.ten, don: d, kiem: 1 }])),
 };

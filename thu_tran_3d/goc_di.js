@@ -23,15 +23,17 @@ const thuB = B => { const o = { hong: V3(0, DUNG.y, 0), qh: eul(DUNG.hp, DUNG.hy
 function doc(F, t, B) { const f = kep(t * fps, 0, F.n - 1.001), i = Math.floor(f), e = f - i, l3 = a => { const j = i * 3; return V3(a[j] + (a[j + 3] - a[j]) * e, a[j + 1] + (a[j + 4] - a[j + 1]) * e, a[j + 2] + (a[j + 5] - a[j + 2]) * e); }, l4 = a => Q().fromArray(a, i * 4).normalize().slerp(Q().fromArray(a, i * 4 + 4).normalize(), e), l1 = a => a[i] + (a[i + 1] - a[i]) * e;
   const r = { hong: l3(F.h), qh: l4(F.qh), qn: l4(F.qn), qd: l4(F.qd), chan: {}, tay: {} }; r.hong.x *= B; r.hong.z *= B; for (const s of SS) { const C = F[s], p = l3(C.p); p.x *= B; p.z *= B; r.chan[s] = { p, yaw: l1(C.y), chuc: l1(C.c), goi: l3(C.g) }; r.tay[s] = { u: l3(C.u).normalize(), v: l3(C.v).normalize() }; } return r; }
 const doi = (k, x, z) => { for (const p of [k.hong, k.chan.Left.p, k.chan.Right.p]) { p.x += x; p.z += z; } return k; };
-export function khungDi(id, ai, t) {
+// thu: hàm dựng thế thủ khác (tay không), không có thì thế thủ cầm kiếm
+export function khungDi(id, ai, t, thu) {
   const D = KEY[id], F = D.F, B = ai === 'nu' ? .95 : 1, m = (a, b, w) => a + (b - a) * w; t = kep(t / B, 0, D.T);
-  const k = doc(F, t, B), dau = doc(F, 0, B), cuoi = doc(F, D.Tc, B), g0 = thuB(B), g1 = thuB(B), n = D.neo, c = SS.find(s => s !== D.dua);
+  const k = doc(F, t, B), dau = doc(F, 0, B), cuoi = doc(F, D.Tc, B), g0 = (thu || thuB)(B), g1 = (thu || thuB)(B), n = D.neo, c = SS.find(s => s !== D.dua);
   const x0 = g0.chan[n].p.x - dau.chan[n].p.x, z0 = g0.chan[n].p.z - dau.chan[n].p.z; for (const q of [k, cuoi]) doi(q, x0, z0); doi(g1, cuoi.chan[c].p.x - g1.chan[c].p.x, cuoi.chan[c].p.z - g1.chan[c].p.z);
   const w0 = 1 - em(t / D.vao), w1 = em((t - (D.T - D.ra)) / D.ra), w = Math.max(w0, w1), G = w1 > 0 ? g1 : g0;   // w: phần thế thủ
   const r = { hong: k.hong.clone().lerp(G.hong, w), chan: {}, tay: {}, na: { Right: .85, Left: .28 }, vay: 1, bat: 0, dat: 1, nam: 0 }; for (const q of ['qh', 'qn', 'qd']) r[q] = k[q].clone().slerp(G[q], q === 'qd' && D.tay === 'thu' ? Math.max(w, .65) : w);
   for (const s of SS) { const a = k.chan[s], b = G.chan[s], xa = w1 > 0 ? Math.hypot(cuoi.chan[s].p.x - b.p.x, cuoi.chan[s].p.z - b.p.z) : 0, p = a.p.clone().lerp(b.p, w); if (!w1 && s !== n) p.y += Math.sin(Math.PI * em(t / D.vao)) * .04; if (w1 > 0) p.y += Math.sin(Math.PI * w1) * kep((xa - .02) * .5, 0, .10); r.chan[s] = { p, yaw: b.yaw + Math.atan2(Math.sin(a.yaw - b.yaw), Math.cos(a.yaw - b.yaw)) * (1 - w), chuc: m(a.chuc, b.chuc, w) + (w1 > 0 ? Math.sin(Math.PI * w1) * kep(xa, 0, .35) : 0), goi: a.goi.clone().normalize().lerp(b.goi.clone().normalize(), w) }; }
   // tay cầm kiếm: đưa trước khi chân trái đưa trước, cẳng trễ hơn bắp
   const pha = tr => { const e = doc(F, Math.max(0, t - tr), 1).chan; return kep((e.Left.p.z - e.Right.p.z) / .9, -1, 1); }, T = TAY[D.tay], S = TAY.thu, wt0 = 1 - em(t / (D.vao + .12)), wt = Math.max(wt0, em((t - (D.T - D.ra - .06)) / (D.ra + .06))), g = q => m(T[q], S[q], wt), u = g('u') - T.vu * pha(.03) * (1 - wt), v = g('v') - T.vv * pha(.07) * (1 - wt);
+  if (thu) { const lac = D.tay === 'keo' ? .75 : D.tay === 'duoi' ? .55 : .2, e = lac * (1 - wt), qq = (a, b, x) => a.clone().applyQuaternion(Q().slerp(Q().setFromUnitVectors(a, b), x)); for (const s of SS) { const A = G.tay[s], M = k.tay[s]; r.tay[s] = { u: qq(A.u, M.u, e), v: qq(A.v, M.v, e), l: A.l.clone() }; } r.na = { Right: 1, Left: 1 }; r.tk = 1; return r; }   // tay không: hai tay đung đưa quanh thế thủ
   r.tay.Right = { u: tia(u, g('ux')), v: tia(v, g('vx')), l: V3(0, 0, 1), song: tia(v - 90, 0), goc: g('goc'), vong: true };
   const tr = D.trai * (1 - w), M = k.tay.Left, U = tia(DUNG.b, DUNG.bx), V = tia(DUNG.f, DUNG.fx), q = (a, b, e) => a.clone().applyQuaternion(Q().slerp(Q().setFromUnitVectors(a, b), e)); r.tay.Left = { u: q(U.normalize(), M.u, tr), v: q(V.normalize(), M.v, tr), l: V3(-.8, -.4, .2) }; return r;
 }
