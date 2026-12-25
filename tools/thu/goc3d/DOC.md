@@ -39,3 +39,23 @@ B -b tai/tnam.blend -P lam_toc.py -- nam tai/ao/nam_toc_gon.glb ../../anh/figure
 rồi chép `.glb` sang `thu_tran_3d/nv/`. Bẫy đã gặp: đọc xương Blender sau khi vào chế độ sửa khung xương là đọc nhầm bộ nhớ, phải chép toạ độ ra trước.
 
 Ảnh mẫu và lưới thô chỉ có trên máy này (`tools/anh/figure_lib/`, `tai/` không vào git); các file `.glb` đã dựng xong thì có trong git.
+
+## Hướng C: ít mặt, mảng phẳng (2026-12-25, đang dùng)
+
+Không quét từ ảnh, không ảnh màu, không Hunyuan3D. Áo quần, đầu, tóc dựng bằng số trong Python, màu ghi theo từng mặt (`COLOR_0`). Thân gốc Tripo chỉ còn dùng cho **bàn tay** (giảm mặt) và khung xương.
+
+- `c_chung.py`: lớp `Luoi` (đỉnh, mặt, màu, trọng số), ống nhiều cạnh `tron` + `ong`, bảng màu `MAU`, xuất GLB.
+- `lam_c.py`: thân áo, nẹp cổ, tay, băng tay, quần, giày, vạt dài xẻ giữa (bốn xương `Vat*`), đai và dải buông.
+- `lam_c_dau.py`: mặt theo hàng điểm `H` (nửa mặt soi gương), mắt mày miệng là mảng dán, tai, cổ, tay; tóc búi và tóc dài (xương `Toc1..4`).
+- `tools/anh/t314_mau_c.py`: ảnh mẫu để nhìn theo khi nặn.
+
+Dựng lại (trong thư mục này, `B` = Blender 5.3), rồi chép vào `thu_tran_3d/nv/`:
+```
+B -b tai/tnam.blend -P lam_c.py -- nam tai/c/vo_phuc_c_nam.glb
+B -b tai/tnam.blend -P lam_c_dau.py -- nam tai/c/goc_c_nam.glb tai/c/toc_c_nam_bui.glb tai/c/toc_c_nam_dai.glb
+```
+Đổi màu áo theo thế lực: sửa `MAU`, hoặc nhân màu lúc chạy.
+
+## Nguồn động tác dùng được (tra 2026-12-25, chưa tải)
+
+Human Studio Community (github.com/buicongnguyen/human-studio-community): nhân vật và áo của họ KHÔNG cho dùng thương mại; nhưng ghi rõ nguồn chuyển động quay từ người thật: Ohio State Open Motion Project (25 đòn đấm đá, CC BY 3.0, phải ghi tên) và CMU Mocap (kiếm: 02_07, 02_08, 02_09; dùng trong sản phẩm được, không bán lại bản ghi). Lấy từ kho gốc và đọc lại giấy phép gốc trước khi dùng.

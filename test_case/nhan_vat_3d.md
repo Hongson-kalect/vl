@@ -10,5 +10,16 @@
 | Bật tắt Áo | thân hiện đủ, mặc lại không hở | ◐ |
 | Mở trên điện thoại | mượt | ⬜ |
 
-**Lỗi đã biết:** lúc chân vọt lên trong cú đá, vạt trước bị đùi che một phần; nhìn thật gần thì viền cổ áo nữ hơi sờn.
+**Bộ hướng C (nam, mặc định khi mở `goc.html`):**
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Sáu động tác, tóc dài | vạt mở theo chân, quần áo không hở da | ✅ ảnh gần và cỡ trong trận, hai góc |
+| Tóc búi gọn | đứng, đá, xuống tấn không hở da đầu | ✅ nhìn từ sau |
+| Bấm tắt Áo | bộ C chưa có thân dưới áo: chỉ còn đầu và tay | ⬜ chưa làm thân |
+| `?kieu=cu` | mở lại bộ tả thực, bảng trên | ✅ thủ thế, đá cao |
+
+**Lỗi đã biết của bộ C:** hai mẩu áo xanh nhỏ lộ ở chân cổ khi nhìn gần.
+
+**Lỗi đã biết (bộ cũ):** lúc chân vọt lên trong cú đá, vạt trước bị đùi che một phần; nhìn thật gần thì viền cổ áo nữ hơi sờn.
 **Chưa làm:** cầm kiếm, ghép vào trận.

@@ -1521,3 +1521,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: 190 bản 26 (§4.0a22): menu trái icon ngang hàng tên, icon nhỏ 20 %, hình nhân vật lớn trở lại góc trái dưới.
 - 2026-12-25: 190 bản 27: menu trái thoáng hơn, icon trang nhân vật thu về cỡ chữ.
 - 2026-12-25: 190 bản 28 (§4.0a23): rà theo skill frontend-design; màu giấy lạnh + mực, chữ ≥ 11 px, vùng bấm rộng hơn. Còn: tên cho nút tròn trên điện thoại.
+- 2026-12-25: Nhân vật 3D: bộ tả thực bị chê, chốt hướng C (ít mặt, mảng phẳng); dựng xong nam (thân, võ phục, 2 kiểu tóc, ~3.200 mặt), chờ duyệt rồi mới làm nữ và kiếm.

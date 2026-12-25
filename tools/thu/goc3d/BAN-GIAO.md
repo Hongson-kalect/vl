@@ -2,6 +2,7 @@
 
 ## Đã có
 - **Nhân vật ghép lớp:** thân + tóc + áo, thay được lúc chạy, bám cùng bộ xương. `thu_tran_3d/nv/`: `goc_{nam,nu}.glb` (thân, 40 xương: 24 xương thân + bốn ngón và ngón cái mỗi bàn tay hai đốt), `vo_phuc_{nam,nu}.glb` (võ phục, ~9.000 mặt), `toc_{nam,nu}_{bui,dai}.glb` (búi gọn; dài: nam nửa búi xoã lưng, nữ đuôi ngựa).
+- **Bộ hướng C:** `nv/{goc,vo_phuc}_c_nam.glb`, `nv/toc_c_nam_{bui,dai}.glb`; mã `c_chung.py`, `lam_c.py` (áo quần), `lam_c_dau.py` (đầu, tay, tóc). `goc.html` mở bộ này; bộ tả thực cũ: `goc.html?kieu=cu`.
 - **Mã:** `thu_tran_3d/goc_nv.js` (nạp, thay lớp, giấu phần thân bị áo che, đặt tay chân bằng IK, vạt áo + đuôi tóc có quán tính), `goc_dong.js` (động tác theo khoá thế), `goc.html` (trang xem, preview `tran3d` 8813).
 - **Động tác:** đứng, thủ thế, đá cao, xuống tấn + đấm (tự dựng); đi, chạy (chép Mixamo của Xbot, bớt lắc hông, bàn chân đặt bằng IK, nền trôi đúng tốc độ chân).
 - Cách làm lại: `DOC.md`. Quay video dọc: chạy nền `python tools/thu/ghi_video.py <thư mục khung MỚI> <ra.mp4> 720:1280` (script xoá mọi file trong thư mục khung), rồi `GOC.phim(kịch bản, số giây)`. Bảng ảnh kiểm: `GOC.bang(file, [[động tác, giây]], [góc])` (cần máy nhận ảnh ở cổng 8898).
@@ -24,6 +25,6 @@
 - Động tác phát lực dứt khoát, nhanh; tay đối diện tự do, cổ tay nghỉ thẳng (memory `feedback-dong-tac-*`; `the_gioi/115`–`117`).
 
 ## Việc tiếp
-1. ✅ Phối tóc và áo (2026-12-25), kỹ thuật chạy được nhưng người dùng chê hình **rất tệ** (mặt như ảnh chụp, áo trơn, cộc, quần lem). Đang chờ chọn hướng tạo hình: A tả thực nhiều lớp vải, B cách điệu khối lớn, C ít mặt mảng phẳng (`tools/anh/t313_huong_nv3d.py`). Chốt hướng rồi dựng lại, chưa làm kiếm.
+1. Phối tóc và áo: bộ tả thực đầu tiên bị chê xấu, người dùng **chốt hướng C (ít mặt, mảng phẳng)** 2026-12-25. Đã dựng xong NAM hướng C (thân + võ phục + 2 kiểu tóc, ~3.200 mặt, không ảnh màu), đã gửi ảnh, **chờ duyệt**. Duyệt rồi thì dựng NỮ (`lam.sh nu`: số đo nữ có sẵn trong mã nhưng chưa chạy lần nào).
 2. Cầm kiếm đánh thử: gắn kiếm vào tay phải, 2–3 đòn đơn lấy từ kho đòn đã có. Xong khi có video đòn đánh, tay nắm đúng chuôi, đòn dứt khoát và nhanh. Ngón tay đã có xương riêng; `the(P)` nhận khoá thế, cần thêm hướng lưỡi kiếm.
 3. Sau cả hai: thử đưa vào trận 3D, đo số khung hình trên điện thoại.
