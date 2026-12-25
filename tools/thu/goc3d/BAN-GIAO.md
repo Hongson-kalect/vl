@@ -67,6 +67,8 @@
      - Tay không hay cầm kiếm: `S[i].q` trong `dienDon` / `lichNoi` (`laQuyen`): bấm quyền cước là cất kiếm, bấm đòn kiếm là có lại, nhóm đi và ngã giữ theo đòn trước. `khung2(id, nv, t, q)`; thế thủ tay không ở `thuQuyen`; nhóm ngã khi tay không qua `boKiem`.
      - Đẩy lên trang claude.ai nhớ kèm `goc_quyen.js`, `dong_that/quyen.json`.
    - **Trang phục thử «Trường bào xẻ vạt»** (2026-12-25, nam và nữ, người dùng chưa duyệt): đọc `trang_phuc/THIET-KE.md` (6 kiểu, cách may trong Blender, lỗi còn lại, cách ghép `macTP`). Vải chạy thật ở `thu_tran_3d/tp_vai.js`, xem ở `tp_xem.html`. Chưa ghép vào trang xem động tác.
+   - **Khớp vai** (2026-12-25, người dùng góp ý «tay không nối với vai»): `thu_tran_3d/goc_vai.js`. Hai lỗi cũ: xương đòn chỉ nhích tối đa 18 độ; bắp tay xoắn tới 170-180 độ ngay tại khớp vai nên da vặn như giấy gói kẹo. Nay `xuongDon` cho vai nhấc tới 32 độ và đưa trước, sau theo tay (số ở `VAI`); ba xương phụ mỗi bên (`VaiH`, `VaiT0`, `VaiT1`) trải độ xoắn dọc bắp tay; `chiaDa` tính lại trọng số lúc nạp cho cả da lẫn áo, không phải xuất lại GLB. Áo may sau này chỉ cần trọng số `Arm`, `Shoulder` như thường.
+   - Trang xem có nút **Áo** (`macTP`) và **Xương** (`goc_xuong.js`; xương đòn, bắp tay tô đỏ).
    - **Cổ khi xoay người** (2026-12-25, người dùng góp ý): trước đây `kd_xoay` giữ đầu nhìn địch cả vòng nên cổ vặn 170 độ. Nay `dauXoay` (goc_2d.js): đầu giữ nhìn địch tới khi lệch ngực khoảng 60 độ rồi quay vượt lên bắt lại địch; `giai` (goc_nv.js) chặn đầu lệch ngực tối đa 82 độ ở mọi động tác.
    - Áo trường bào đã may lại cho vừa người: `trang_phuc/THIET-KE.md` mục 8.
    - Quay 60 khung/giây: thêm `60` cuối lệnh `ghi_video.py` và tham số thứ ba của `GOC.phim`.

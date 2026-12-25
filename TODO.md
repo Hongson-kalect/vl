@@ -1582,3 +1582,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: giao diện: bỏ cột phải, thêm «Hệ thống» dưới nhật ký, tên nơi góc trái dưới, nút thoát ✕, chân dung nhỏ một nửa, số máu ngoài thanh.
 
 - 2026-12-25: giao diện: menu lớn «Hệ thống» (Thiên cơ, Mô phỏng), chữ không chân và nhỏ hơn, thanh chỉ số mảnh, bạc trên dòng tháng, nút trở lại ✕, số người dạng biểu tượng.
+- 2026-12-25: nhân vật 3D: vai chuyển động theo tay, hết gãy da ở vai (`goc_vai.js`); trang xem động tác thêm nút Áo và Xương; chờ người dùng xem lại.

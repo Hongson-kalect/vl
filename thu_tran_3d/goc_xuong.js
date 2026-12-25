@@ -1,0 +1,9 @@
+/* Hiện bộ xương đè lên nhân vật (để soi động tác): mỗi đốt một thanh hình thoi, khớp là chấm tròn; xương đòn và bắp tay tô đỏ. Da áo mờ đi khi bật. */
+import * as THREE from 'three';
+const DOT = [['Hips', 'Spine'], ['Spine', 'Spine1'], ['Spine1', 'Spine2'], ['Spine2', 'Neck'], ['Neck', 'Head']]; for (const s of ['Left', 'Right']) DOT.push(['Spine2', s + 'Shoulder'], [s + 'Shoulder', s + 'Arm', 1], [s + 'Arm', s + 'ForeArm', 1], [s + 'ForeArm', s + 'Hand'], [s + 'Hand', s + 'HandMiddle1'], ['Hips', s + 'UpLeg'], [s + 'UpLeg', s + 'Leg'], [s + 'Leg', s + 'Foot'], [s + 'Foot', s + 'ToeBase']);
+export function ganXuong(S, n) {
+  const g = new THREE.Group(), vl = m => new THREE.MeshBasicMaterial({ color: m, depthTest: false, depthWrite: false, transparent: true, fog: false }), M = [vl(0x1d4e6b), vl(0xa8321f), vl(0xfff6dc)], hx = new THREE.OctahedronGeometry(1), hc = new THREE.SphereGeometry(.013, 10, 8), Y = new THREE.Vector3(0, 1, 0), a = new THREE.Vector3(), b = new THREE.Vector3(); let bat = false;
+  const D = DOT.map(([p, c, d]) => { const t = new THREE.Mesh(hx, M[d || 0]), k = new THREE.Mesh(hc, M[2]); t.renderOrder = 50; k.renderOrder = 51; g.add(t, k); t.frustumCulled = k.frustumCulled = false; return { t, k, p: n.B[p], c: n.B[c] }; }); g.visible = false; S.add(g);
+  const mo = v => { const L = new Set(); n.g.traverse(o => { if (o.isMesh && !o.vien) L.add(o.material); }); if (n.tp) L.add(n.tp.vl); for (const m of L) { m.transparent = v; m.opacity = v ? .38 : 1; m.needsUpdate = true; } };
+  n.xuong = { dat(v) { bat = v; mo(v); }, ve() { g.visible = bat && n.g.visible; if (g.visible) for (const { t, k, p, c } of D) { a.setFromMatrixPosition(p.matrixWorld); b.setFromMatrixPosition(c.matrixWorld); const l = a.distanceTo(b), r = Math.min(.018, l * .13); t.position.copy(a).lerp(b, .5); t.scale.set(r, l / 2, r); t.quaternion.setFromUnitVectors(Y, b.sub(a).normalize()); k.position.setFromMatrixPosition(c.matrixWorld); } } }; return n.xuong;
+}

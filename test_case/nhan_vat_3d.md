@@ -44,6 +44,8 @@
 | Nối đòn: xen quyền cước với kiếm, chạy, ngã | bấm quyền cước thì kiếm biến mất, bấm đòn kiếm thì hiện lại; chạy, ngã giữ theo đòn trước | ✅ trên trang ở cỡ 375x812 |
 | Áo trường bào xẻ vạt (`tp_xem.html`, nữ thêm `?ai=nu`) | áo vừa người, vai và eo rõ; vạt rũ, bay theo đòn, không nổ, đùi không lòi | ◐ đã may lại theo góp ý; nam và nữ: 80 động tác và chuỗi không văng, không lún đất; video 8 động tác mỗi người; sau khi xoay vạt tự về chỗ; đầu đai còn quăn ở vài khung; ⬜ chưa đo điện thoại, người dùng chưa xem lại |
 | Xoay người chém | đầu xoay theo thân, không vặn cổ | ✅ đầu lệch ngực tối đa 61 độ (trước 170); mọi động tác tối đa 82 |
+| Vai khi vung tay (mọi đòn giơ tay cao: Nhảy bổ xuống, Bổ sát đất, Lùi chém) | vai nhấc và đưa theo tay, da nối liền, không gãy mép ở vai | ◐ so trước và sau nam, nữ, có áo và không áo; 80 động tác và chuỗi không lỗi số; ở vài khung tay vung rất nhanh da bắp tay còn lật xoắn trong một khung; người dùng chưa xem lại |
+| Trang xem: nút Áo, Xương | bật tắt được, đổi nam nữ vẫn giữ, áo của người đang ẩn không hiện | ✅ khổ điện thoại 390x800 |
 | Tay trái ở mọi đòn chuyển từ 2D | không vung mạnh | ✅ 8-9 m/s cả bốn đòn (nhảy bổ trước đó 23) |
 | Chuỗi 3 đòn: gót chân sau lúc kết đòn 3 (giây 1,5-2,1) | mũi chân chống đất, gót hướng lên, không lật ra trước | ✅ xem hai góc |
 | Chuỗi 3 đòn, Đòn A, B, C, Lao chém (gói) | hất lên, quét thấp, xoay người bổ xuống; tay nắm chuôi, kiếm không xuyên đất, máy quay đi theo | ✅ ảnh chuỗi (nam), lao chém (nữ); mũi kiếm 62–86 m/s, thấp nhất cách đất 4 cm; ⬜ A, B, C lẻ chỉ đo số, chưa xem hình; ◐ lao chém lướt chân trên đất |
