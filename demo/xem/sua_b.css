@@ -13,3 +13,12 @@
 .hop footer .chinh .ict,.hop footer .danh .ict{filter:grayscale(1) brightness(2.2) contrast(.9)!important}
 /* trận: dải núi mờ ở mép trên */
 body.man-tran::before{content:"";position:fixed;left:0;right:0;top:0;height:120px;z-index:1;pointer-events:none;background:url(truyen/trong_v_nui2.webp) 8% 0/auto 110px no-repeat,url(truyen/trong_v_nui3.webp) 38% 0/auto 80px no-repeat,url(truyen/trong_v_nui2.webp) 72% 0/auto 90px no-repeat,url(truyen/trong_v_nui3.webp) 98% 0/auto 100px no-repeat;filter:grayscale(1) sepia(.3);opacity:.2;mix-blend-mode:multiply;-webkit-mask:linear-gradient(#000 45%,#0000);mask:linear-gradient(#000 45%,#0000)}
+/* nhãn số người trên nhà: cùng luật chấm bản đồ (chỉ số, nhỏ, mờ); xanh lá = có người quen, đỏ = có kẻ thù (dữ liệu giả theo tên nhà) */
+#khu .noi1 .so1.cham{min-width:17px;height:17px;box-sizing:border-box;padding:0 3px!important;border-radius:9px!important;background:#2a221999!important;border:1px solid #e9dcbc99!important;box-shadow:none!important;font:700 10px/15px Cambria,serif!important;color:#f4eedd!important;text-align:center}
+#khu .noi1 .so1.cham::before{display:none!important}
+#khu .noi1:is([data-t="Quán trọ"],[data-t="Nhà trưởng thôn"]) .so1.cham{border:2px solid #3f8f3a!important;line-height:13px!important}
+#khu .noi1[data-t="Chợ làng"] .so1.cham{border:2px solid #c0291a!important;line-height:13px!important}
+/* số người ở góc trên: bọc nền */
+#nguoi.nut .mo3{background:var(--giay-nga)!important;border:1px solid #2a221955!important;border-radius:9px!important;box-shadow:0 1px 3px #0000002e!important;padding:2px 9px!important}
+/* chân dung: tan mép hai bên và đáy, hết cạnh cắt thẳng */
+#mat::before{-webkit-mask:linear-gradient(90deg,#0000,#000 16%,#000 76%,#0000),linear-gradient(#000 70%,#0000 99%)!important;-webkit-mask-composite:source-in!important;mask:linear-gradient(90deg,#0000,#000 16%,#000 76%,#0000),linear-gradient(#000 70%,#0000 99%)!important;mask-composite:intersect!important}

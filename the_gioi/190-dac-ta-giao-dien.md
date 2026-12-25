@@ -197,6 +197,8 @@ Người dùng: khung đã khá ổn, còn lại là hình ảnh và tiểu ti�
 
 **Duyệt [ND 2026-12-25]:** nhận nhóm B, trừ bản đồ: giữ chấm số (không dùng cờ), nhỏ và mờ hơn; đám có người quen viền **xanh lá**, có kẻ thù viền **đỏ** (mẫu dùng dữ liệu giả; khi vào game cần chốt ưu tiên khi đám có cả hai). Nút hành động trong hồ sơ thấp 30 px, chữ nhỏ, viền mảnh mờ (dưới mức 44 px dễ bấm, người dùng chọn).
 
+**[ND 2026-12-25]:** nhãn số người trên nhà dùng chung luật chấm bản đồ (chỉ số, nhỏ, mờ, viền xanh / đỏ), không áp phần vẽ hình người; số người ở góc trên bọc nền; chân dung tan mép hai bên và đáy.
+
 ### 4.0a25 Bản 30 [ND 2026-12-25]: thu gọn (thắng §4.0a24 và các mục cũ ở chỗ này)
 
 - Nút góc ghi tên **bên trong nút** (đóng mục «chưa xử lý» ở §4.0a24).
