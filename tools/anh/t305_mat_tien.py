@@ -84,10 +84,22 @@ if '--ve' in a:
         (w, h, p) = (512, 512, D[k[2:]] + KD) if k[:2] == 'd_' and k[2:] in D else (N[k][0], N[k][1], (N[k][2][1:] + KD) if N[k][2][0] == '#' else N[k][2] + KN)
         comfy.gen(p, w // 32 * 32, h // 32 * 32, seed=30500 + hat, steps=6).convert('RGB').save(f'{W}/{k}.png')
 C = {'canh_thon': "wide horizontal view of quiet countryside by a river, broad calm pale river winding along the lower part, sandy banks and reeds, empty gentle grass terraces above the river, one low grey rocky hill at the far right, distant misty mountains at the top", 'canh_thanh': "wide horizontal view outside an ancient chinese city, long grey city wall with one gate tower far in the background, broad calm pale river along the lower part, sandy banks, wide empty flat grass land between the wall and the river, low rocky hill at the far right"}
+# nền của từng tab: cảnh xa, nhạt, để trống nhiều vì các mặt tiền đứng đè lên
+N = {'nen_thon_tat': "distant view of a small quiet riverside village nestled among misty hills, tiny thatched roofs far away", 'nen_thon_pho': "a wide empty dirt village market lane seen straight on, low earthen walls and a few bare bamboo poles far in the background, misty hills behind", 'nen_thon_quan': "a quiet village communal yard with one big old banyan tree at the far left edge, low brick wall in the distance, misty hills behind", 'nen_thon_dan': "a quiet village hamlet with bamboo hedges and low wattle fences in the distance, one bamboo grove at the far right edge, misty hills behind",
+ 'nen_thanh_tat': "distant skyline of a large ancient chinese walled city, many tiny grey roofs and one pagoda far away in mist", 'nen_thanh_pho': "a wide empty stone paved street of an ancient chinese city seen straight on, a faint row of distant grey roofs and cloth banners far away in mist", 'nen_thanh_quan': "a vast empty stone paved palace square, a faint distant long palace wall and gate roofs in mist, one stone lion at the far left edge", 'nen_thanh_dan': "a quiet residential alley district of an ancient chinese city, faint distant white walls with grey tiled tops in mist, one willow tree at the far right edge"}
+if '--nen' in a:
+    import comfy
+    for k, p in N.items():
+        for i in (1, 2): comfy.gen("very wide horizontal background painting, " + p + ", chinese ink wash with light watercolor, very pale, low contrast, scenery only in the upper part, lower two thirds nearly empty pale ground, large empty areas, no people, no text, no seal", 1600, 736, seed=30700 + i, steps=6).convert('RGB').save(f'{W}/../{k}{i}.png')
 if '--canh' in a:   # --canh vẽ 3 bản mỗi cảnh; --canh_chon <cảnh> <số> xuất
     import comfy
     for k, p in C.items():
         for i in (1, 2, 3): comfy.gen(p + ", chinese ink outline with light watercolor wash, soft muted green and beige, very few details, large empty areas, no buildings in the foreground, no people, no boats, no text, no seal", 1600, 736, seed=30600 + i, steps=6).convert('RGB').save(f'{W}/../{k}{i}.png')
+if '--nen_xuat' in a:   # pha về màu giấy của khung, nét đậm nhất chỉ còn khoảng 1/5 để chữ và nhà đứng trên vẫn rõ
+    import numpy as np
+    for k, f in {'nen_thon_tat': 'nen_thon_tat2', 'nen_thon_pho': 'nen_thon_pho2', 'nen_thon_quan': 'nen_thon_quan2', 'nen_thon_dan': 'nen_thon_dan1', 'nen_thon_dat': 'canh_thon1', 'nen_thanh_tat': 'nen_thanh_tat2', 'nen_thanh_pho': 'nen_thanh_pho1', 'nen_thanh_quan': 'nen_thanh_quan1', 'nen_thanh_dan': 'nen_thanh_dan2', 'nen_thanh_dat': 'canh_thanh2'}.items():
+        m = np.asarray(Image.open(f'{W}/../{f}.png').convert('RGB')).astype(float); g = np.clip(m / np.percentile(m, 80, axis=(0, 1)), 0, 1); t = 1 - g; t = .24 * (1 - np.exp(-t * 2.6))
+        Image.fromarray((np.array([239, 231, 211]) * (1 - t)).astype('uint8')).save(f'{R}/{k}.webp', quality=82)
 if '--canh_chon' in a:
     k, i = a[a.index('--canh_chon') + 1:][:2]; m = Image.open(f'{W}/../{k}{i}.png').convert('RGB'); m.save(f'{R}/{k}.webp', quality=80)
 def tach(m):    # nền trắng nối với mép -> trong suốt; giữ mảng trắng bên trong hình

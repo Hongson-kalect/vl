@@ -177,7 +177,22 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
-### 4.0a9 Bản 13: tab Ngoại vi, tab Nhà võ giả (2026-12-25, chờ người dùng xem)
+### 4.0a10 Bản 14: nền cho mọi tab, hàng nhân vật thành nút «Người» (2026-12-25, chờ người dùng xem)
+
+Người dùng: «bờ sông là 1 nút tương tự 1 địa điểm bình thường, hình sông kia có thể để thành nền ảnh… bổ sung nền cho các tab khác»; «mấy khung nhân vật chiếm diện tích thế nhỉ? đưa cho các sonnet ko context phản biện».
+
+- **Bờ sông** là một nơi trong tab Ngoại vi (thôn: câu cá, qua sông, luyện võ trên cát; thành có thêm Bến tàu). Ngoại vi bày hàng như mọi tab.
+- **Nền:** mỗi tab một tranh riêng, thôn và thành khác nhau (10 tranh, `mat_tien/nen_*.webp`, `t305 --nen`, `--nen_xuat`). Pha về màu giấy, nét đậm nhất còn khoảng 1/5, đứng yên khi kéo và phóng cảnh.
+- **Ba Sonnet không biết ngữ cảnh** (người chơi mới, nhà thiết kế giao diện, người soát điện thoại; chỉ xem 5 ảnh bản 13). Cả ba: hàng nhân vật (918×98, khoảng 9 % màn máy tính, cao 78/375 trên điện thoại) lấy quá chỗ, mặt na ná nhau, không tên. Hai người muốn cất vào ngăn phải ở mọi cỡ; một người muốn cất trên điện thoại, máy tính thì giữ và cho thu gọn.
+- **Đã làm theo:**
+  - Nút «Người 30» góc phải trên, số đỏ là số người có việc; máy tính có thêm tối đa ba mặt đang có việc, bấm là gặp. Bấm nút mở ngăn phải: có tên, lọc (tất cả, có việc, quen, ngoài phố), xếp theo hảo cảm / cảnh giới / tên, ô tìm không cần dấu. Vào trong một nơi thì vẫn là hàng người ở đó.
+  - Tab lên sát đỉnh; vùng nơi chốn cao thêm khoảng 100 px trên máy tính, 72 px trên điện thoại.
+  - Mở bảng chi tiết thì cảnh xếp lại vào phần còn trống, không bị che hay cắt (điện thoại chỉ dời cảnh).
+  - Nhãn nhóm chỉ ghi một lần, ưu tiên giữ một nhóm trên cùng hàng; bỏ số đỏ ở Lối tắt vì cộng trùng; điện thoại mở ở cỡ chữ đọc được, bỏ nút − +, còn «Vừa màn».
+- **Phản biện nêu, chưa làm, cần người dùng quyết:** ghi rõ mỗi việc tốn bao nhiêu tinh lực; tách bạc khỏi ngày tháng; thêm chữ cho các nút tròn; thu nhỏ chân dung của mình; bỏ bản đồ nhỏ vì trùng nút bản đồ; dời «Sang tháng» sang góc phải dưới và hỏi lại khi còn nhiều tinh lực.
+- Đã xem 1280×800, 1920×1080, 812×375 (giả lập); bấm hết mọi nơi, ngăn người (lọc, tìm, Esc, bấm ra ngoài), hồ sơ, vào trong rồi ra; không lỗi console, không thiếu hình. Chưa thử điện thoại thật.
+
+### 4.0a9 Bản 13: tab Ngoại vi, tab Nhà võ giả (2026-12-25; người dùng sửa cách bày Ngoại vi, xem 4.0a10)
 
 Người dùng: «thêm tab ngoại vi»; «không lẽ cho npc đi trộm mà người chơi lại không thể, nhưng chắc cho nhà của Võ giả với nhau thôi»; «mình nhớ có giới hạn số ô đất có thể thuê của từng vùng»; «Đất đai có thể để vào ngoại vi bên cảnh bờ sông, các bờ bãi». Thay hai tab Nhà dân và Đất đai của bản 12.
 
