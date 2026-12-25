@@ -4,22 +4,25 @@
   const U = window.UI;
   if (!window.UI_MOI || !U || !document.documentElement.classList.contains('gd')) return;
   const GDN = window.GDN = {}, esc = U.esc, ic = n => `xem/truyen/${n}.webp`;
-  const MUC = [
-    ['Nhân vật', 'ic_nhan_vat', 'hs', 'chi_so'], ['Chỉ số', 'ic_suc_manh', 'hs', 'cs'], ['Quan hệ', 'ic_quan_he', 'hs', 'qh'], ['Nhà, tiền', 'ic_nha_tien', 'hs', 'nha'],
-    ['Túi đồ', 'ic_tui_do', 'tui'], ['Công pháp', 'ic_cong_phap', 'kn'],
-    ['Nhật ký', 'ic_nhat_ky', 'so', 'nk'], ['Đạo tu', 'ic_nhiem_vu', 'so', 'dao_tu'], ['Mô phỏng', 'ic_mo_phong', 'mp'], ['Tuỳ chọn', 'ic_cai_dat', 'menu']];
-  const dang = () => { const k = U.st.ngan; return MUC.findIndex(m => m[2] === k && (k === 'hs' ? m[3] === (['qh', 'nha'].includes(U.st.tabHs) ? U.st.tabHs : dangTab() === 'cs' ? 'cs' : 'chi_so') : k === 'so' ? m[3] === (U.st.tabSo === 'dao_tu' ? 'dao_tu' : 'nk') : true)); };
+  // hai menu lớn cùng khuôn: nhân vật (chạm chân dung) và hệ thống (nút «Hệ thống»); «Tuỳ chọn» đứng riêng
+  const NHOM_MUC = {
+    nv: [['Nhân vật', 'ic_nhan_vat', 'hs', 'chi_so'], ['Chỉ số', 'ic_suc_manh', 'hs', 'cs'], ['Quan hệ', 'ic_quan_he', 'hs', 'qh'], ['Nhà, tiền', 'ic_nha_tien', 'hs', 'nha'], ['Túi đồ', 'ic_tui_do', 'tui'], ['Công pháp', 'ic_cong_phap', 'kn']],
+    ht: [['Thiên cơ', 'ic_nhat_ky', 'so'], ['Mô phỏng', 'ic_mo_phong', 'mp']],
+    tc: [['Tuỳ chọn', 'ic_cai_dat', 'menu']] };
+  const nhomMuc = k => k === 'so' || k === 'mp' ? 'ht' : k === 'menu' ? 'tc' : 'nv';
+  const dang = () => { const k = U.st.ngan; return NHOM_MUC[nhomMuc(k)].findIndex(m => m[2] === k && (k !== 'hs' || m[3] === (['qh', 'nha'].includes(U.st.tabHs) ? U.st.tabHs : dangTab() === 'cs' ? 'cs' : 'chi_so'))); };
 
   function ray() {
     const hop = U.el.ngan.querySelector('.hop'); if (!hop) return;
-    let r = hop.querySelector('.gd-ray');
+    let r = hop.querySelector('.gd-ray'); const g = nhomMuc(U.st.ngan), MUC = NHOM_MUC[g];
+    if (r && r.dataset.g !== g) { r.remove(); r = null; }
     if (!r) {
-      r = document.createElement('nav'); r.className = 'gd-ray';
+      r = document.createElement('nav'); r.className = 'gd-ray'; r.dataset.g = g;
       r.innerHTML = MUC.map((m, i) => `<button data-muc="${i}"><img src="${ic(m[1])}" alt="">${m[0]}</button>`).join('');
       hop.appendChild(r);
       r.onclick = e => {
         const b = e.target.closest('[data-muc]'); if (!b) return; const m = MUC[+b.dataset.muc];
-        if (m[2] === 'hs') { U.st.gdHs = m[3] === 'cs' ? 'cs' : 'tq'; U.st.tabHs = m[3] === 'cs' ? 'chi_so' : m[3]; } if (m[2] === 'so') U.st.tabSo = m[3];
+        if (m[2] === 'hs') { U.st.gdHs = m[3] === 'cs' ? 'cs' : 'tq'; U.st.tabHs = m[3] === 'cs' ? 'chi_so' : m[3]; } 
         if (U.st.ngan === m[2]) U.ngan.ve(); else U.mo(m[2]);
         const nt = U.el.ngan.querySelector('.nt'); if (nt) nt.scrollTop = 0;
       };

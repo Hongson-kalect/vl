@@ -1580,3 +1580,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: nhân vật 3D: may lại trường bào cho vừa người (đai lên eo, vai rõ, vải nặng hơn), sửa cổ vặn 170 độ ở Xoay người chém; chờ người dùng xem lại.
 
 - 2026-12-25: giao diện: bỏ cột phải, thêm «Hệ thống» dưới nhật ký, tên nơi góc trái dưới, nút thoát ✕, chân dung nhỏ một nửa, số máu ngoài thanh.
+
+- 2026-12-25: giao diện: menu lớn «Hệ thống» (Thiên cơ, Mô phỏng), chữ không chân và nhỏ hơn, thanh chỉ số mảnh, bạc trên dòng tháng, nút trở lại ✕, số người dạng biểu tượng.

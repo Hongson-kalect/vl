@@ -100,3 +100,13 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 | P31 | Trong nơi chốn | Nút thoát là ✕ | ✅ |
 | P32 | Góc phải dưới | Chân dung nhỏ một nửa; số máu, tinh lực nằm trên thanh, thanh mảnh | ✅ 812×375, 1280×800 |
 | P33 | Túi đồ | Chạm chân dung → cột trái «Túi đồ» | ⬜ |
+
+Đợt lần 5:
+
+| # | Làm gì | Mong đợi | Kiểm |
+|---|---|---|---|
+| P34 | Góc phải trên | ✕ và ô (biểu tượng người + số) cùng bề ngang | ✅ ảnh trước khi canh bề ngang; ⬜ sau |
+| P35 | «Hệ thống» | Mở menu lớn có cột «Thiên cơ», «Mô phỏng» | ✅ |
+| P36 | Chạm chân dung | Cột: Nhân vật, Chỉ số, Quan hệ, Nhà tiền, Túi đồ, Công pháp | ✅ |
+| P37 | Góc phải dưới | Bạc trên dòng tháng; thanh mảnh, biểu tượng nhỏ cùng dòng số | ✅ 812×375, 1280×800 |
+| P38 | Toàn giao diện | Chữ không chân, nhỏ hơn đợt trước | ✅ phố, menu lớn; ⬜ trận, trò nhỏ |
