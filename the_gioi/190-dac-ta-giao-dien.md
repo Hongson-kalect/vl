@@ -177,6 +177,10 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
+### 4.0a26 Bản 31 [ND 2026-12-25]: thử phương án đen trắng (chờ người dùng so)
+
+Người dùng: khung đã khá ổn, còn lại là hình ảnh và tiểu tiết; muốn thử giao diện đen trắng là chính, hình vẫn có màu nhưng nhạt. Bật bằng `&dt=1` (`demo/xem/den_trang.css`), không có `dt` thì vẫn là bản 30. Nhà, nền, chân dung, icon còn khoảng 20–30 % màu; khung trắng viền mực; mục đang chọn và nút chính nền đen; đỏ son trầm chỉ cho báo việc, tấn công, khí huyết.
+
 ### 4.0a25 Bản 30 [ND 2026-12-25]: thu gọn (thắng §4.0a24 và các mục cũ ở chỗ này)
 
 - Nút góc ghi tên **bên trong nút** (đóng mục «chưa xử lý» ở §4.0a24).

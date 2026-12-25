@@ -1,0 +1,21 @@
+/* 190 bản 31 (thử): đen trắng làm chính, hình vẫn còn màu nhạt. Bật bằng &dt=1, nạp sau nhe.css; không sửa bản 30. */
+:root{--muc:#121212;--gy:#fbfbf9;--gd:#ebebe8;--son:#9a3027;--nhat:#12121266;--phu:#444;--bo:5px;--mo:saturate(.22) contrast(1.08) brightness(1.03)}
+/* hình: còn khoảng một phần tư màu */
+#khu .noi1 .mt{filter:var(--mo)!important}#khu .canh2{filter:var(--mo)!important}.nc .nc2{filter:saturate(.22) contrast(1.3) brightness(.94)!important}#khu .noi1:hover .mt,#khu .noi1.on .mt{filter:saturate(.7) contrast(1.08) drop-shadow(0 0 4px #12121288)!important}
+#c,#nho,#trong .nen{filter:var(--mo)!important}.cdp,.mm,.mm1,.mv,#mat::before,#noi .m,.hinh2,.mac{filter:saturate(.3) contrast(1.06)}
+.ict{filter:saturate(.18) contrast(1.15)}
+/* khung: trắng, viền mực */
+.hop,#ds2,.bat,.bang,#khu .bang,#trong .giua,#noi,#tran>div{border-color:var(--muc)!important}
+#ic button,#tuy button,#thang#thang,.mo3,#nv .so,#khu .noi1 .ten,.ph1,#khu .gat,#nguoi:not(.nut),#khu .kv>button,.nh,.nh.duoi,#tran>div,#toado{background:var(--gy)!important;border:1px solid var(--muc)!important;box-shadow:0 2px 0 #12121233!important}
+#nv .so{border-left:0!important}#khu .noi1 .ten{box-shadow:0 2px 0 #12121233!important}
+/* đang chọn và nút chính: đảo thành nền đen chữ trắng */
+#khu .kv>button.on,#khu .noi1:hover .ten,#khu .noi1.on .ten,#khu .gat button.on,.tab button.on,#ds2 .dau button.on,#cho button.on{background:var(--muc)!important;color:#fff!important}
+#khu .kv>button.on::after{display:none}#khu .noi1:hover .ten b,#khu .noi1.on .ten b{color:#fff}
+.hop footer .chinh,#trong .giua .ra{background:var(--muc)!important;color:#fff!important}
+.hop nav{background:var(--gd)}.hop nav button.on,.hop nav button.on:not(.to){background:var(--muc)!important;color:#fff!important;box-shadow:none!important}.hop nav button.on .ict{filter:invert(1) grayscale(1) brightness(1.6)}
+.hop footer button,#noi .nu button,.bat .nu button,#trong .giua button{border-color:var(--muc)!important;background:#fff!important}
+.hop footer .chinh,#trong .giua button.ra{background:var(--muc)!important}.hop footer .danh,#khu .vao1,.bat .nu button.c{background:var(--son)!important;color:#fff!important}
+#khu .so1::before,#khu .so1.v0::before{background:#121212d0}.ten1,.deo{background:var(--gd)}.o .dd{background:var(--muc)}
+.ngm u,.ngm u.mo,#nguoi .ngm u{background:#12121288!important}
+/* thanh: màu trầm, chỉ đủ phân biệt */
+#nv .cs:nth-of-type(1) .th i,#tran .nh2~i,#tran>div:first-child .th i,#boss .th i{background:#8c3a32!important;filter:none!important}#nv .cs:nth-of-type(2) .th i{background:#84764f!important}#nv .cs:nth-of-type(3) .th i,#tran>div:last-child .th i{background:#4f6472!important}
