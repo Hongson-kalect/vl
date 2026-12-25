@@ -90,3 +90,13 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 | P26 | Góc trái trên | Khung nhật ký chữ 8px, «Tuỳ chọn» bên phải nó; không còn nút «Bản đồ» (phím M vẫn mở) | ✅; ⬜ thẻ mục tiêu (bản ?dd=1) |
 | P27 | Góc phải trên | Nút trở lại + «Người» cao bằng bản đồ nhỏ; mở bản đồ thì bản đồ nhỏ «✕ Trở lại» thế vào đó, không còn nút ✕ | ✅ |
 | P28 | Trong nơi chốn | Cảnh phủ kín màn, không mũi tên hai bên; tên nơi neo bên phải | ✅; ⬜ nơi có nhiều tab (thanh tab trên cùng) |
+
+Đợt lần 4 (thay P21, P26 phần nút, P28 phần tên):
+
+| # | Làm gì | Mong đợi | Kiểm |
+|---|---|---|---|
+| P29 | Cột trái dưới nhật ký | «Hệ thống» (mở Thiên cơ, Mô phỏng) rồi «Tuỳ chọn»; không còn cột phải | ✅ mở Thiên cơ; ⬜ Mô phỏng |
+| P30 | Góc trái dưới | Tên nơi đang đứng (nơi nhỏ hoặc tên nút), «Hành động» ở trên | ✅ |
+| P31 | Trong nơi chốn | Nút thoát là ✕ | ✅ |
+| P32 | Góc phải dưới | Chân dung nhỏ một nửa; số máu, tinh lực nằm trên thanh, thanh mảnh | ✅ 812×375, 1280×800 |
+| P33 | Túi đồ | Chạm chân dung → cột trái «Túi đồ» | ⬜ |

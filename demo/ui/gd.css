@@ -440,6 +440,36 @@ html.gd #sm_mini::after{content:"✕ Trở lại";position:absolute;left:0;right
   #gd-sang span{font-size:13px}
   #gd-sang button{font-size:12px;min-height:26px;padding:0 11px}
 }
+/* Lần 4: cột «Hệ thống» + «Tuỳ chọn» dưới nhật ký; tên nơi góc trái dưới, «Hành động» trên nó; chân dung nhỏ một nửa; số máu ngoài thanh */
+html.gd #gd-phai{display:none}
+html.gd #gd-trai{left:6px;top:66px}
+html.gd #u-khung #u-tc{left:86px;top:66px;width:200px}
+html.gd #u-khung #u-top .ten{display:none}
+#gd-noi{position:absolute;left:12px;bottom:12px;z-index:34;font:800 19px Alegreya,serif;color:var(--muc);text-shadow:var(--vien),0 0 4px #f7f1e0;max-width:320px;pointer-events:none}
+html.gd #u-khung #u-hd{bottom:46px}
+html.gd #u-khung #u-ra.thoat{width:46px;min-width:46px;font-size:20px}
+html.gd #gd-chi{right:-8px}
+html.gd #gd-chi .mat{width:160px;height:140px}
+html.gd #gd-chi .so{margin-right:-8px;gap:12px;align-items:flex-end}
+html.gd #gd-chi .cs{align-items:flex-end}
+html.gd #gd-chi .cs img{margin-bottom:-3px}
+html.gd #gd-chi .cot{display:flex;flex-direction:column;align-items:center;line-height:1.2}
+html.gd #gd-chi .cot s{position:static;text-decoration:none;font-size:11px;line-height:13px;color:var(--muc);text-shadow:var(--vien)}
+html.gd #gd-chi .th{height:8px;width:110px}
+#gd-sang{right:152px;bottom:34px}
+html.gd #u-khung:is(.co-odo,:has(#u-bando.mo),:has(#u-hoi.mo),:has(#u-ngan.mo),:has(#u-cong.mo),:has(#u-duong.mo),:has(#u-gap.mo),:has(#u-cm.mo),:has(#u-tht.mo)) #gd-noi{display:none}
+@media(max-height:500px){
+  html.gd #gd-trai{left:6px;top:56px}
+  html.gd #u-khung #u-tc{left:74px;top:56px;width:150px}
+  #gd-noi{left:10px;bottom:8px;font-size:14px}
+  html.gd #u-khung #u-hd{bottom:32px}
+  html.gd #u-khung #u-ra.thoat{width:40px;min-width:40px;font-size:17px}
+  html.gd #gd-chi{right:-6px}
+  html.gd #gd-chi .mat{width:96px;height:84px}
+  html.gd #gd-chi .so{margin-right:-4px;gap:8px}
+  html.gd #gd-chi .th{width:80px;height:6px}
+  #gd-sang{right:92px;bottom:30px}
+}
 /* hộp sự kiện không chân dung (.nho): giữa đáy màn; trước đây bị lệch ra ngoài mép trái */
 html.gd #u-hoi.nho .hop:not(:has(.gd-san)){left:50%;right:auto;transform:translateX(-50%)}
 html.gd #sm_mini .t{display:none}

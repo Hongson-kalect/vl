@@ -1578,3 +1578,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 
 - 2026-12-25: đổi hai góc dưới, khung sự kiện chữ 8px góc trái trên, bỏ nút Bản đồ, «Người» dưới nút trở lại, cảnh trong nơi chốn phủ kín màn.
 - 2026-12-25: nhân vật 3D: may lại trường bào cho vừa người (đai lên eo, vai rõ, vải nặng hơn), sửa cổ vặn 170 độ ở Xoay người chém; chờ người dùng xem lại.
+
+- 2026-12-25: giao diện: bỏ cột phải, thêm «Hệ thống» dưới nhật ký, tên nơi góc trái dưới, nút thoát ✕, chân dung nhỏ một nửa, số máu ngoài thanh.

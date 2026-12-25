@@ -69,7 +69,7 @@
   const bac = q => q.khoa ? Math.min(2, bac0(q)) : bac0(q);      // nơi đang khoá không chiếm giữa
   const bac0 = q => q.h === 'cung' ? 9 : q.id.startsWith('nha_rieng') ? 1 : LON.test(q.h) ? 3 : q.ho ? q.quen ? 2 : 1 : BE.test(q.h) ? 1 : 2;
   function xepO(D, w, h, ne, laDan) {
-    const t = thap(), rg = !t && h > 660, SO = t ? [1, 2, 2] : rg ? [2, 4, 4] : [2, 3, 3], NH = t ? 30 : 46, G = t ? 10 : 18, le = t ? 160 : 250;
+    const t = thap(), rg = !t && h > 660, SO = t ? [1, 2, 2] : rg ? [2, 4, 4] : [2, 3, 3], NH = t ? 30 : 46, G = t ? 10 : 18, le = t ? 130 : 200;
     let X = D.map((q, i) => ({ q, i, b: bac(q) })).sort((a, b) => b.b - a.b || a.i - b.i); const dong = X.length > 12, P = [], dai = A => A.reduce((s, o) => s + o.w + G, 0);
     const dung = (nM, nS, s, dau) => {
       const A = [...X], coL = A[0].b > 2 || (dau && A[0].b > 1 && !laDan), L3 = []; while (coL && L3.length < SO[0] && A.length && A[0].b > 1) L3.push(A.shift());

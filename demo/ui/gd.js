@@ -45,20 +45,25 @@
   const trai = E('gd-trai'), phai = E('gd-phai'), chi = E('gd-chi');
   const sang = document.createElement('div'); sang.id = 'gd-sang'; kh.appendChild(sang);      // một dòng: tháng, năm + nút nhỏ
   const nut = (k, ic, ten) => `<button data-u="${k}" title="${ten}"><img src="xem/truyen/ic_${ic}.webp" alt="" draggable="false"><em>${ten}</em></button>`;
-  trai.innerHTML = nut('menu', 'cai_dat', 'Tuỳ chọn') ;      // bản đồ mở bằng nút góc phải trên / bản đồ nhỏ / phím M
-  phai.innerHTML = nut('tui', 'tui_do', 'Túi đồ') + nut('so', 'thien_co', 'Thiên cơ') + nut('mp', 'mo_phong', 'Mô phỏng');
-  trai.onclick = phai.onclick = e => { const b = e.target.closest('[data-u]'); if (b) { U.mo(b.dataset.u); ve(); } };
+  // cột trái, dưới nhật ký: «Hệ thống» (Thiên cơ, Mô phỏng) rồi «Tuỳ chọn». Túi đồ, hồ sơ: chạm chân dung.
+  trai.innerHTML = nut('ht', 'thien_co', 'Hệ thống') + nut('menu', 'cai_dat', 'Tuỳ chọn');
+  const noi = E('gd-noi');     // tên nơi đang đứng, góc trái dưới
+  trai.onclick = phai.onclick = e => { const b = e.target.closest('[data-u]'); if (!b) return;
+    if (b.dataset.u !== 'ht') { U.mo(b.dataset.u); ve(); return; }
+    U.canh.pop(0, 0, 'Hệ thống', [{ label: 'Thiên cơ', tip: 'Sổ thiên cơ: tin tức, việc đang chờ', run: () => { U.mo('so'); ve(); } }, { label: 'Mô phỏng', tip: 'Thử trước một quãng đời', run: () => { U.mo('mp'); ve(); } }], b); };
+  const tenNoi = () => { const k = ddKhu(), d = S.dd !== 'hub' && k && k.dia_diem.find(x => x.id === S.dd); return d ? d.ten : (NODE[S.node] || {}).ten || ''; };
   sang.onclick = e => { if (e.target.closest('button') && !S.dang) nghi(1); };
   chi.onclick = () => U.mo('hs');
   let matCu = null;
   chi.innerHTML = '<div class="mat"></div><div class="so"></div>';
-  const thanh = (ic, con, toi, mau, ten) => `<span class="cs" title="${ten}"><img src="xem/truyen/ic_${ic}.webp" alt=""><span class="th"><i style="width:${Math.max(0, Math.min(100, 100 * con / toi))}%;background:${mau}"></i><s>${Math.round(con)}/${Math.round(toi)}</s></span></span>`;
+  const thanh = (ic, con, toi, mau, ten) => `<span class="cs" title="${ten}"><img src="xem/truyen/ic_${ic}.webp" alt=""><span class="cot"><s>${Math.round(con)}/${Math.round(toi)}</s><span class="th"><i style="width:${Math.max(0, Math.min(100, 100 * con / toi))}%;background:${mau}"></i></span></span></span>`;
   function ve() {
     if (typeof S === 'undefined' || !S || !S.hero) return;
     const hp = S.hp / mx('khi_huyet');
     chi.lastChild.innerHTML = thanh('khi_huyet', S.hp, mx('khi_huyet'), hp < .35 ? '#c0291a' : '#a8402c', 'Khí huyết') + thanh('tinh_luc', S.tam, mx('tam_luc'), '#b98a2c', 'Tinh lực') + `<span class="bac"><img src="xem/truyen/ic_bac.webp" alt="">${S.bac}</span>`;
     const mat = window.cdFull ? (window.Ghep2 ? cdFull(S.hero).replace('data-k="full"', 'data-k="than"') : cdFull(S.hero)) : '';
     if (mat !== matCu) { matCu = mat; chi.firstChild.innerHTML = mat; }     // chân dung chỉ dựng lại khi đổi người, đỡ nháy
+    const tn = tenNoi(); if (noi.textContent !== tn) noi.textContent = tn;
     const lich = `<span>${TH.tenLich().replace(/Năm (\d+) · tháng (\d+)/, 'Tháng $2 năm $1')}</span><button${S.dang ? ' disabled' : ''}>Sang tháng</button>`;
     if (sang.innerHTML !== lich) sang.innerHTML = lich;
     phai.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.u === U.st.ngan));

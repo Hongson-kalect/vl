@@ -97,3 +97,8 @@ html.gdpho-bang #u-tc,html.gdpho-bang #u-hd{display:none!important}
   #gdpho .tabs{left:250px;right:98px;top:6px}
   #gdpho .mt{bottom:56px}
 }
+/* lần 4: tên nút đã ở góc trái dưới; hàng tab bắt đầu ngay sau khung nhật ký */
+#gdpho .noi-o{display:none}
+#gdpho .tabs{left:266px}
+#gdpho .mt{bottom:26px}
+@media(max-height:500px){#gdpho .tabs{left:188px}#gdpho .mt{bottom:56px}}

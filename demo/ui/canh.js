@@ -95,7 +95,7 @@
   const kh = () => U.el.khung;
   document.addEventListener('pointerdown', e => { if (U.st.pop && !e.target.closest('#u-pop') && !e.target.closest('.u-vat') && !e.target.closest('#u-hd') && !e.target.closest('.u-them')) C.dongPop(); }, true);
   U.el.hd.textContent = '✦ Hành động';
-  U.el.hd.onclick = () => { const cc = cauCanh(), gd = document.documentElement.classList.contains('gd'); const tit = cc.cur ? cc.cur.ten : cc.n.ten; C.pop(gd ? 0 : W0 / 2, gd ? kh().clientHeight - 50 : H0 - 66, tit, menuHd(cc.cur, null)); };
+  U.el.hd.onclick = () => { const cc = cauCanh(), gd = document.documentElement.classList.contains('gd'); const tit = cc.cur ? cc.cur.ten : cc.n.ten; C.pop(gd ? 0 : W0 / 2, gd ? kh().clientHeight - 86 : H0 - 66, tit, menuHd(cc.cur, null)); };
 
   // ---------- kéo / mũi tên / tab ----------
   C.W = () => W0 * (C.Z || 1); C.min = () => -(C.W() - W0);
