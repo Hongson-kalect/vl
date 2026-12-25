@@ -1555,3 +1555,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: Nhân vật 3D: thêm Chém chéo xuống, Quét ngang lưng (6 đòn, nối được 36 cặp), sửa kiếm lật khi nối vào đòn giơ quá đầu; chờ góp ý.
 - 2026-12-25: áp giao diện mới vào game, đợt 1 (demo/ui/gd.js, gd.css; ?gd=cu về cũ); bot 60 ngày không lỗi.
 - 2026-12-25: viết KE-HOACH-AP-GIAO-DIEN.md (quy trình áp giao diện, bước A0–A8).
+- 2026-12-25: A1 giao diện: khung đúng cỡ màn cho điện thoại và máy tính (gd.js/gd.css, canh.js, ban_do_o.js); bot 60 ngày không lỗi.

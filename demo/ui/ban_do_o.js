@@ -32,7 +32,7 @@
   const lop = el.querySelector('.l'), cv = el.querySelector('canvas'), cn = el.querySelector('.cn'), tt = el.querySelector('.tt'), hcg = el.querySelector('.cg');
   let W = 0, H = 0, dpr = 1;
   const co = () => CF.co[muc];
-  const dat = () => { const k = U.k || 1, w = Math.round(1280 * k), h = Math.round((720 - 46) * k), r = Math.min(2, window.devicePixelRatio || 1); lop.style.transform = `scale(${1 / k})`; lop.style.width = w + 'px'; lop.classList.toggle('thap', h < 460); lop.style.height = h + 'px'; if (w !== W || h !== H || r !== dpr) { W = w; H = h; dpr = r; cv.width = w * r; cv.height = h * r; cv.style.width = w + 'px'; cv.style.height = h + 'px'; } };
+  const dat = () => { const k = U.kui || U.k || 1, kh = U.el.khung, w = Math.round(kh.clientWidth * k), h = Math.round((kh.clientHeight - 46) * k), r = Math.min(2, window.devicePixelRatio || 1); lop.style.transform = `scale(${1 / k})`; lop.style.width = w + 'px'; lop.classList.toggle('thap', h < 460); lop.style.height = h + 'px'; if (w !== W || h !== H || r !== dpr) { W = w; H = h; dpr = r; cv.width = w * r; cv.height = h * r; cv.style.width = w + 'px'; cv.style.height = h + 'px'; } };
 
   // ---------- vẽ ----------
   const X = i => W / 2 + (OBD.cot(i) + 0.5 - cam.x) * co(), Y = i => H / 2 + (OBD.hang(i) + 0.5 - cam.y) * co();

@@ -6,6 +6,16 @@
   if (!window.UI_MOI || !U || /[?&]gd=cu(&|$)/.test(location.search)) return;
   document.documentElement.classList.add('gd');
   const kh = U.el.khung, E = id => { const e = document.createElement('div'); e.id = id; kh.appendChild(e); return e; };
+  // A1: khung bằng đúng màn (điểm ảnh thật); chỉ lớp cảnh còn là sân khấu 1280×720 co giãn. U.k = cỡ sân, U.kui = cỡ lớp giao diện
+  const san = document.createElement('div'); san.id = 'u-san'; kh.insertBefore(san, kh.firstChild);
+  [U.el.canh, document.getElementById('u-khu'), kh.querySelector('.u-vien')].forEach(e => { if (e) san.appendChild(e); });
+  function fit() {
+    const w = innerWidth, h = innerHeight, k = Math.min(w / 1280, h / 720);
+    kh.style.transform = 'none'; kh.classList.remove('nho'); kh.classList.toggle('thap', h <= 500);
+    san.style.transform = `translate(${(w - 1280 * k) / 2}px,${(h - 720 * k) / 2}px) scale(${k})`;
+    U.k = k; U.kui = 1;
+  }
+  addEventListener('resize', fit); fit();     // đăng ký sau khung.js nên chạy sau, đè lại
   const trai = E('gd-trai'), phai = E('gd-phai'), chi = E('gd-chi');
   const sang = document.createElement('button'); sang.id = 'gd-sang'; kh.appendChild(sang);
   const nut = (k, ic, ten) => `<button data-u="${k}" title="${ten}"><img src="xem/truyen/ic_${ic}.webp" alt="" draggable="false"><em>${ten}</em></button>`;

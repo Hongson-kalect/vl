@@ -86,11 +86,11 @@
     const btn = (m, i) => `<button class="u-btn${m.son ? ' son' : ''}" data-i="${i}" ${m.off ? 'disabled' : ''}>${m.moi ? `<b class="u-moi">${esc(LOI.t('thi.moi'))}</b> ` : ''}${esc(m.label)}${m.gio ? `<i>${window.TH ? TH.nhan(m.gio) : m.gio + ' giờ'}</i>` : ''}${m.off ? `<small>${esc(m.off)}</small>` : m.tip ? `<small>${esc(m.tip)}</small>` : ''}</button>`;
     const co = items.map((m, i) => [m, i]).filter(([m]) => m.nhom !== 'dieu_kien' && m.nhom !== 'cuoi'), dk = items.map((m, i) => [m, i]).filter(([m]) => m.nhom === 'dieu_kien');   // 2 nhóm hiển thị: cơ bản / có điều kiện (the_gioi/85)
     p.innerHTML = `<button class="x" aria-label="Đóng">✕</button><h4>${esc(tit)}</h4>${items.dong1 ? `<div class="m u-nd" style="color:#7a6648">${esc(items.dong1)}</div>` : ''}` + (items.length ? co.map(([m, i]) => btn(m, i)).join('') + (dk.length ? `<div class="u-nhom">Cần điều kiện</div>` + dk.map(([m, i]) => btn(m, i)).join('') : '') + items.map((m, i) => m.nhom === 'cuoi' ? btn(m, i) : '').join('') : '<div class="m" style="color:#7a6648">Không có việc gì làm được ở đây lúc này.</div>');
-    p.classList.add('mo'); const w = p.offsetWidth, h = p.offsetHeight; p.style.left = Math.max(10, Math.min(W0 - w - 10, x - w / 2)) + 'px'; let top = y - h - 8; if (el && top < 54) { const r = el.getBoundingClientRect(), k = kh().getBoundingClientRect(); top = (r.bottom - k.top) / U.k + 8; } p.style.top = Math.max(54, Math.min(H0 - h - 70, top)) + 'px';
+    p.classList.add('mo'); const w = p.offsetWidth, h = p.offsetHeight; p.style.left = Math.max(10, Math.min(kh().clientWidth - w - 10, x - w / 2)) + 'px'; let top = y - h - 8; if (el && top < 54) { const r = el.getBoundingClientRect(), k = kh().getBoundingClientRect(); top = (r.bottom - k.top) / (U.kui || U.k) + 8; } p.style.top = Math.max(54, Math.min(kh().clientHeight - h - 70, top)) + 'px';
     if (el) el.classList.add('mo');
     p.querySelector('.x').onclick = C.dongPop; p.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const m = items[+b.dataset.i]; C.dongPop(); m.run(); });
   };
-  const viTri = el => { const r = el.getBoundingClientRect(), k = kh().getBoundingClientRect(); return [(r.left + r.width / 2 - k.left) / U.k, (r.top - k.top) / U.k]; };
+  const viTri = el => { const r = el.getBoundingClientRect(), k = kh().getBoundingClientRect(); const u = U.kui || U.k; return [(r.left + r.width / 2 - k.left) / u, (r.top - k.top) / u]; };
   const kh = () => U.el.khung;
   document.addEventListener('pointerdown', e => { if (U.st.pop && !e.target.closest('#u-pop') && !e.target.closest('.u-vat') && !e.target.closest('#u-hd') && !e.target.closest('.u-them')) C.dongPop(); }, true);
   U.el.hd.textContent = '✦ Hành động ở đây';

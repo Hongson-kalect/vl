@@ -16,7 +16,7 @@ Nguồn: mẫu đã duyệt `demo/xem/mau_giao_dien.html` (mở không tham số
 | Bước | Nội dung | File chính | Đạt khi | Tình trạng |
 |---|---|---|---|---|
 | A0 | Khung màn chính, giấy ngà | `gd.js`, `gd.css` | Nút, chỉ số, «Sang tháng» đúng chỗ; bot không lỗi | ✅ chờ người dùng xem |
-| A1 | Khung theo điểm ảnh thật, hai cỡ (điện thoại, máy tính); bỏ co giãn 1280×720 | `khung.js`, `gd.js`, `the.css` | Đ1–Đ3 ở khung và nút | ⬜ |
+| A1 | Khung theo điểm ảnh thật, hai cỡ (điện thoại, máy tính); bỏ co giãn 1280×720 | `khung.js`, `gd.js`, `the.css` | Đ1–Đ3 ở khung và nút | ✅ `gd.js`, `gd.css`; chờ người dùng xem. Phần trong cảnh (tên nhà, mũi tên) vẫn co giãn, thuộc A2 |
 | A2 | Phố chính và trong nhà: nhãn số người viền xanh/đỏ, mảng tab, hộp hành động, nhật ký | `canh.js`, `hub.js`, `noi_canh.js` | K1–K4; nút không đè nhà | ⬜ |
 | A3 | Hộp thoại | `hoi_thoai.js` | Chọn được mọi nhánh ở cả hai cỡ | ⬜ |
 | A4 | Hồ sơ, túi đồ, kĩ năng, cửa hàng | `ngan_keo.js`, `he_ui.js` | K7; mua, đeo, vận chạy được | ⬜ |
