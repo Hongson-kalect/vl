@@ -177,7 +177,18 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
-### 4.0a11 Bản 15: bảy phong cách nhà để chọn, trang trí tab bản đồ, «Sang tháng» lên trên (2026-12-25, chờ người dùng chọn)
+### 4.0a12 Bản 16: trọn bộ kiểu truyện tranh (2026-12-25, chờ người dùng xem)
+
+Người dùng: «kiểu truyện tranh trông khá ổn. thử bổ sung nền, trang trí xoay quanh loại đó».
+
+- **Một bộ hình cùng nét** (`tools/anh/t308_truyen_tranh.py` → `demo/xem/truyen/`, 4,4 MB, 107 hình): 57 nơi chốn thôn và thành, 30 món đồ nghề, 10 tranh nền (mỗi tab một cảnh, thôn và thành khác nhau), 5 cành góc, 5 biểu tượng tab. Vẽ bằng Krea 2.
+- **Nền** có màu thật, phủ sương màu giấy 30–46 % để nhà và chữ nổi lên; chữ tên có quầng sáng.
+- **Nhãn nhóm** («Mua bán», «Rèn, thuốc»…) thành ô chú thích nghiêng viền mực kiểu khung truyện; dưới chân nhà là bóng mềm thay nét gạch.
+- **Lời tả chia ba mức**: nhà ngói thường, nơi có màu mái riêng, nơi mộc (nhà tranh, lều, chuồng ngựa); dùng chung một câu thì nhà tranh bị kéo thành nhà ngói. Từ «camera», «photograph» trong lời tả làm hình ra ảnh chụp.
+- Hàng «Kiểu hình» trong mẫu còn «Màu nước (cũ)» để so; sáu kiểu thử ở bản 15 giữ trong `demo/xem/kieu_nha/`, không nạp nữa.
+- Đã xem 1280×800, 1920×1080, 812×375 (giả lập), năm tab × thôn/thành: đủ hình, bảng chi tiết và ngăn người chạy.
+
+### 4.0a11 Bản 15: bảy phong cách nhà để chọn, trang trí tab bản đồ, «Sang tháng» lên trên (2026-12-25; người dùng chọn truyện tranh, xem 4.0a12)
 
 Người dùng: «đẩy nút sang tháng lên trên, vẽ lại mấy tòa nhà theo nhiều phong cách, từ cổ trang, anime, chân thực, phác họa… hiện tại nhìn vẫn đang khá xấu, kiểu trung cổ thì cũng không nên cổ quá»; «nút sang tháng đang chiếm quá nhiều trọng tâm chú ý»; «ý mình là trang trí các tab bản đồ».
 

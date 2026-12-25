@@ -1504,3 +1504,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: 190 bản 13 (§4.0a9): tab Ngoại vi có cảnh bờ sông (gộp Đất đai), tab Nhà võ giả kèm giới hạn nền nhà thật 8/20/40; chờ người dùng xem. Khi vào game: cho người chơi trộm nhà võ giả bằng luật NPC (nay chưa có).
 - 2026-12-25: 190 bản 14 (§4.0a10): bờ sông thành một nơi, mỗi tab có tranh nền, hàng nhân vật thu thành nút «Người» + ngăn phải theo phản biện của ba Sonnet; chờ người dùng xem.
 - 2026-12-25: 190 bản 15 (§4.0a11): bảy phong cách nhà (sáu nơi) đổi trong mẫu, trang trí tab bản đồ, «Sang tháng» lên trên và dịu lại; chờ người dùng chọn phong cách rồi vẽ đủ bộ.
+- 2026-12-25: 190 bản 16 (§4.0a12): trọn bộ 107 hình truyện tranh cho màn nơi chốn; chờ người dùng xem.
+- 2026-12-25: thân gốc 3D nam, nữ (Tripo dựng lưới, Blender tô màu + xương), xem `thu_tran_3d/goc.html`, cách làm `tools/thu/goc3d/DOC.md`; còn: phối tóc, áo, cầm vũ khí, giấy phép Tripo.
