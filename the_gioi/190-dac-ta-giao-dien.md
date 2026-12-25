@@ -177,7 +177,14 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
-### 4.0a15 Bản 19: ô theo trang, chỉ vuốt sang phải (2026-12-25, chờ người dùng xem)
+### 4.0a16 Bản 20: khung tràn ngang, dải mũi tên mảnh (2026-12-25; người dùng ĐÃ CHỐT kiểu ô lớn ở giữa)
+
+- **Chốt:** màn nơi chốn dùng kiểu «ô lớn ở giữa» chia trang (4.0a15). Kiểu ba hàng chỉ còn để so (`&kx=hang`), đã bỏ khỏi thanh xem mẫu.
+- Cảnh chiếm hết chiều ngang màn hình, trôi tới sát mép khi vuốt (trước đây bị cắt ở lề trái).
+- Mũi tên thành dải mảnh dưới cảnh, mờ, không nổi bật: `← 4 nơi ————  ———— 8 nơi →`. Bên nào hết nơi thì ẩn bên đó.
+- Màn máy tính rộng (tỉ lệ phóng trên 1,16): hình trong khung nhỏ lại tương ứng để thêm chỗ, cột giữa 2 ô, kế 4 ô, ngoài 5 ô, thêm cột hai bên. 1920×1080: Khu phố thành lớn 23 nơi vừa một màn, Nhà võ giả 26 + 14. Phần này Claude tự cân, người dùng chưa xem trên máy tính.
+
+### 4.0a15 Bản 19: ô theo trang, chỉ vuốt sang phải (2026-12-25; đã chốt, xem 4.0a16)
 
 Người dùng góp ý bản 18: một màn thì ổn, nhưng khi phải cuộn thì người chơi tìm bên trái rồi lại tìm bên phải; xếp giảm dần từ trái sang phải thì dễ dùng mà xấu; «Nhà của bạn» không phải nơi đặc biệt, để bé.
 

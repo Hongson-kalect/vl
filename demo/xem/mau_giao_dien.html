@@ -1,5 +1,5 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<base href="../"><title>Mẫu giao diện (D09, bản 19)</title>
+<base href="../"><title>Mẫu giao diện (D09, bản 20)</title>
 <!-- Bản mẫu bố cục cho the_gioi/190 §4.0, không nối với luật game; dữ liệu là giả. Cảnh: mau_2d.js. Menu lớn: mau_menu.js. -->
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#1d1812;font:13px/1.35 "Noto Serif",Cambria,"Times New Roman",serif;color:#2a2016;user-select:none}
@@ -176,14 +176,15 @@
 /* bản 17: tối đa 3 hàng + vuốt ngang; tên trong khung chú thích; số người giữa hình */
 .canh1 .hang{gap:30px}.canh1.truot{transition:transform .26s ease-out}#khu .noi1 .ten{display:inline-block;height:auto;margin-top:9px;background:#fbf4e2;border:1.5px solid #2a2016;box-shadow:2px 2px 0 #2a2016cc;padding:2px 12px 3px;transform:skewX(-8deg);white-space:nowrap;text-shadow:none}#khu .noi1 .ten b{font-size:14.5px;transform:skewX(8deg)}#khu .noi1:hover .ten,#khu .noi1.on .ten{background:#2a2016}#khu .noi1:hover .ten b,#khu .noi1.on .ten b{color:#fbf4e2}#khu .noi1 .ten q{left:-10px;top:-11px;transform:skewX(8deg)}
 .so1{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;text-decoration:none;white-space:nowrap;background:#1d1610d9;color:#fff6e0;font-size:13.5px;font-weight:600;line-height:1;padding:5px 10px 6px;border-radius:14px;box-shadow:0 0 0 1px #fff6e066}.so1.v0{background:#fbf4e2d9;color:#4f3f2c;box-shadow:0 0 0 1px #2a201655;font-weight:400}
-#khu .mt3{position:absolute;top:50%;width:34px;height:58px;background:#fbf4e2;border:1.5px solid #2a2016;box-shadow:2px 2px 0 #2a2016cc;font-size:26px;line-height:1;z-index:2;display:none}.tr1{left:62px}.ph3{right:58px}.nhin.con-t~.tr1,.nhin.con-p~.ph3{display:block!important}.gan{top:calc(100% + 3px)}
-.nhin{margin-right:-60px}.nhin.con-t{-webkit-mask:linear-gradient(90deg,#0000,#000 34px);mask:linear-gradient(90deg,#0000,#000 34px)}
-@media(max-height:500px){.canh1 .hang{gap:14px}.canh1 .hang:first-child{padding-left:64px}.nhin{margin-right:-50px}#khu .noi1 .ten{margin-top:5px;padding:1px 8px 2px}#khu .noi1 .ten b{font-size:11.5px}.so1{font-size:11px;padding:3px 7px 4px}#khu .mt3{width:26px;height:44px;font-size:20px}.tr1{left:46px}.ph3{right:46px}}
+.gan{top:calc(100% + 3px)}
+.nhin{margin-right:-60px}
+@media(max-height:500px){.canh1 .hang{gap:14px}.canh1 .hang:first-child{padding-left:64px}.nhin{margin-right:-50px}#khu .noi1 .ten{margin-top:5px;padding:1px 8px 2px}#khu .noi1 .ten b{font-size:11.5px}.so1{font-size:11px;padding:3px 7px 4px}}
 /* bản 18: kiểu ô, nơi lớn ở giữa */.canh1.cot1{flex-direction:row;justify-content:center;align-items:stretch}.cot2{display:flex;flex-direction:column;justify-content:space-evenly;flex:none}#khu .cot2.b0 .ten b{font-size:17px}#khu .cot2.b0 .so1{font-size:15px}#khu .cot2.b2 .ten b{font-size:13px}.cot2.b2 .so1{font-size:12px;padding:4px 8px 5px}
 @media(max-height:500px){#khu .cot2.b0 .ten b{font-size:13px}#khu .cot2.b0 .so1{font-size:12px}#khu .cot2.b2 .ten b{font-size:10.5px}.cot2.b2 .so1{font-size:10px;padding:2px 6px 3px}#khu .cot2 .noi1 .ten{margin-top:4px}}
-/* bản 19: chia trang */.canh1.cot1{justify-content:flex-start}.trang1{display:flex;justify-content:center;flex:none;box-sizing:border-box}#khu .mt3 i{display:block;font:600 11.5px/1.1 inherit;font-family:inherit;font-size:11.5px;font-style:normal;margin-top:3px;white-space:nowrap}#khu .mt3{width:46px}
-#khu .mt3{top:auto;bottom:62px;width:auto;height:31px;font-size:20px;padding:0 10px 3px;align-items:center;gap:7px;box-shadow:2px 2px 0 #2a2016cc}#khu .mt3 i{margin:3px 0 0;font-size:13.5px;font-weight:600}#khu .mt3.ph3{right:362px;left:auto;background:#2a2016;color:#fbf4e2}#khu .mt3.tr1{right:502px;left:auto}.nhin.con-t~.tr1,.nhin.con-p~.ph3{display:flex!important}
-@media(max-height:500px){#khu .mt3{bottom:6px;height:26px;font-size:17px}#khu .mt3 i{font-size:12px}#khu .mt3.ph3{right:84px}#khu .mt3.tr1{right:208px}}
+/* bản 19: chia trang */.canh1.cot1{justify-content:flex-start}.trang1{display:flex;justify-content:center;flex:none;box-sizing:border-box}
+/* bản 20: khung tràn hết chiều ngang; dải mũi tên mảnh bên dưới */.nhin{overflow:visible;clip-path:inset(-4px -100vw 0)}
+.luot{flex:none;height:22px;display:flex;gap:26px;margin:0 -46px 0 -4px}#khu .luot .mt3{flex:1;display:flex;align-items:center;gap:9px;padding:0;font-size:13px;color:#4f3f2c;opacity:.72;visibility:hidden}#khu .luot .mt3:hover{opacity:1;color:#9e2c1e}.luot u{flex:1;border-top:1px solid;opacity:.5}.luot i{font-style:normal}.luot b{font-weight:400;font-size:16px;line-height:1}.nhin.con-t~.luot .tr1,.nhin.con-p~.luot .ph3{visibility:visible!important}
+@media(max-height:500px){.luot{height:17px;margin:0 -36px 0 18px}#khu .luot .mt3{font-size:11.5px}.luot b{font-size:14px}}
 </style>
 <canvas id="c"></canvas><div id="nhan"></div>
 <canvas id="nho" width="264" height="176"></canvas><div id="tuy"></div>
