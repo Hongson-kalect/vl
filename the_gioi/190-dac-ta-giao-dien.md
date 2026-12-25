@@ -195,6 +195,8 @@ Người dùng: khung đã khá ổn, còn lại là hình ảnh và tiểu ti�
 
 **Nhóm B:** nền trận giấy ngà, mảng mực loang, cỏ nét bút, dải núi mờ; hồ sơ, túi đồ, hộp trong nhà, bảng trận nền giấy ngà, núi mờ ở góc; icon nút hành động thành nét mực một màu; chấm số bản đồ thành cờ son. Nằm ở `demo/xem/sua_b.css` cùng cờ `SUA_B` trong `mau_2d.js`, `tt_trong.js`. **Xem không có B:** `&cu=b`; không có cả A lẫn B: `&cu=1`. **Chờ người dùng xem.**
 
+**Duyệt [ND 2026-12-25]:** nhận nhóm B, trừ bản đồ: giữ chấm số (không dùng cờ), nhỏ và mờ hơn; đám có người quen viền **xanh lá**, có kẻ thù viền **đỏ** (mẫu dùng dữ liệu giả; khi vào game cần chốt ưu tiên khi đám có cả hai). Nút hành động trong hồ sơ thấp 30 px, chữ nhỏ, viền mảnh mờ (dưới mức 44 px dễ bấm, người dùng chọn).
+
 ### 4.0a25 Bản 30 [ND 2026-12-25]: thu gọn (thắng §4.0a24 và các mục cũ ở chỗ này)
 
 - Nút góc ghi tên **bên trong nút** (đóng mục «chưa xử lý» ở §4.0a24).

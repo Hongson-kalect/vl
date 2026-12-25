@@ -4,7 +4,9 @@
 /* trong nhà: phủ mờ nền để nút hai bên và hộp nổi lên */
 #trong .giua{box-shadow:0 0 0 100vmax #f4f0e466!important}
 /* hồ sơ: nút cao hơn, «Tấn công» tách riêng, nút đóng to hơn */
-.hop footer button{min-height:44px}
+/* người dùng: nút thấp, chữ nhỏ, viền mảnh và mờ */
+.hop footer button{min-height:0;height:30px;font-size:11px!important;border:1px solid #2a221933!important;padding:2px 3px!important}
+.hop footer .ict{width:13px!important;height:13px!important}
 .hop footer button.danh{margin-left:18px}
 .hop .x{width:40px!important;height:40px!important;right:4px!important;top:4px!important;font-size:16px}
 /* bản đồ: chân dung nhỏ lại */

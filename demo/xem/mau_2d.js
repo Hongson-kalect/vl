@@ -33,7 +33,7 @@
     for (const m of vat) if (!m.lo) { const r = Math.hypot(m.x - 7.5, m.y - 8.5); m.mo = r < 4.4 ? .62 : r < 5.4 ? .4 : .2; }
     N('kiem.nam.dung_im', 7.5, 8.95, 1.3, 'Bạn', { ta: 1 });
     // người ở ô khác: có người thân thì vẽ người cảnh giới cao nhất trong số đó, còn lại chỉ ghi số người
-    for (const [a, b, n, than] of [[5, 7, 3, ['tay_khong.nu', 'Lục Tử Lan', 0]], [9, 7, 6], [10, 8, 1], [6, 10, 2], [8, 6, 4], [4, 9, 1]]) { if (than) { N(than[0] + '.dung_im', a + .5, b + .9, 1.15, than[1], { npc: than[2] }); if (n > 1) M.tron.push([a + .92, b + .3, '+' + (n - 1)]); } else M.tron.push([a + .5, b + .55, n]); }
+    QUEN[(5 + .92) + ',' + (7 + .3)] = 'ban'; QUEN[(9 + .5) + ',' + (7 + .55)] = 'ban'; QUEN[(8 + .5) + ',' + (6 + .55)] = 'thu'; for (const [a, b, n, than] of [[5, 7, 3, ['tay_khong.nu', 'Lục Tử Lan', 0]], [9, 7, 6], [10, 8, 1], [6, 10, 2], [8, 6, 4], [4, 9, 1]]) { if (than) { N(than[0] + '.dung_im', a + .5, b + .9, 1.15, than[1], { npc: than[2] }); if (n > 1) M.tron.push([a + .92, b + .3, '+' + (n - 1)]); } else M.tron.push([a + .5, b + .55, n]); }
     phu = () => { x.save(); const X = 7.5, Y = 8.5 * DEP, r = 4.7; x.beginPath(); x.rect(-20, -20, W + 40, H + 40); x.moveTo(X + r, Y); x.ellipse(X, Y, r, r * DEP, 0, 0, 7, true); x.fillStyle = '#4a50482e'; x.filter = 'blur(' + Math.round(M.nhin.z * .3) + 'px)'; x.fill('evenodd'); x.restore(); };
   }
 
@@ -49,8 +49,9 @@
   // hình người tạm tới khi có nhân vật mới: người lạ áo nâu nhạt, khách giang hồ áo sẫm, người quen giữ màu; tô một lần rồi giữ lại
   const TONG = ['', 'grayscale(1) sepia(.55) brightness(1.18)', 'grayscale(.85) brightness(.62)'], MAUNG = new Map(), hinhNg = (i, t) => { if (!t || !i.naturalWidth) return i; const k = i.src + t; if (!MAUNG.has(k)) { const c = document.createElement('canvas'), h = Math.min(420, i.naturalHeight); c.height = h; c.width = Math.round(h * i.naturalWidth / i.naturalHeight); const g = c.getContext('2d'); g.filter = TONG[t]; g.drawImage(i, 0, 0, c.width, h); MAUNG.set(k, c); } return MAUNG.get(k); };
   const LUOI = {}, mauDat = (k, s) => { const im = anh(k); if (!im.complete || !im.naturalWidth) return k === 'dat_tran' ? '#8f9f98' : '#c4ccb2'; const p = LUOI[k] || (LUOI[k] = x.createPattern(im, 'repeat')); p.setTransform(new DOMMatrix().scale(s)); return p; };
-  // cờ son nhỏ thay chấm số (nhóm B)
-  const coSo = (a, b, n) => { x.save(); x.translate(a, b); x.fillStyle = '#1d161055'; x.beginPath(); x.ellipse(-8, 13, 7, 2.5, 0, 0, 7); x.fill(); x.strokeStyle = '#3a2c1c'; x.lineWidth = 2; x.lineCap = 'round'; x.beginPath(); x.moveTo(-9, 13); x.lineTo(-9, -15); x.stroke(); x.beginPath(); x.moveTo(-8, -14); x.quadraticCurveTo(3, -17, 14, -13); x.lineTo(9, -6); x.lineTo(14, 1); x.quadraticCurveTo(3, -2, -8, 2); x.closePath(); x.fillStyle = '#a23a2a'; x.fill(); x.lineWidth = 1; x.strokeStyle = '#4a1a12'; x.stroke(); x.fillStyle = '#fbf2dc'; x.font = '700 11px Cambria,serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(n), 1, -6); x.restore(); };
+  // chấm số trên bản đồ (người dùng): giữ số, nhỏ và mờ hơn; QUEN = quan hệ trong đám (dữ liệu giả của mẫu)
+  const QUEN = {}, VIEN = { ban: '#3f8f3a', thu: '#c0291a' };
+  const chamSo = (a, b, n, qh) => { const r = typeof n === 'string' ? 7 : 8.5; x.save(); x.beginPath(); x.arc(a, b, r, 0, 7); x.fillStyle = '#2a221999'; x.fill(); x.lineWidth = qh ? 2.2 : 1; x.strokeStyle = VIEN[qh] || '#e9dcbc99'; x.stroke(); x.fillStyle = '#f4eedd'; x.font = '700 10px Cambria,serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(n), a, b + .5); x.restore(); };
   function ve() {
     const d = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight, v = M.nhin; if (C.width !== Math.round(W * d) || C.height !== Math.round(H * d)) { C.width = Math.round(W * d); C.height = Math.round(H * d); }
     if (chay) chay((performance.now() - t0) / 1000); x.setTransform(d, 0, 0, d, 0, 0); x.fillStyle = '#c4ccb2'; x.fillRect(0, 0, W, H); if (!nen) return; x.setTransform(d * v.z, 0, 0, d * v.z, d * (W / 2 - v.x * v.z), d * (H / 2 - v.y * DEP * v.z));
@@ -59,7 +60,7 @@
       if (m.mau) { const r = Math.min(w, 2.6) * .8; x.fillStyle = '#0008'; x.fillRect(X - r / 2, Y - h - .16, r, .07); x.fillStyle = m.ta ? '#6f9a57' : '#b8463a'; x.fillRect(X - r / 2, Y - h - .16, r * m.mau, .07); } }
     if (phu) phu(); x.setTransform(d, 0, 0, d, 0, 0); const S = (X, Y) => [(X - v.x) * v.z + W / 2, (Y - v.y) * DEP * v.z + H / 2];
     x.textAlign = 'center'; x.font = '12px Cambria,"Times New Roman",serif'; for (const m of vat) if (m.ten && m.box && M.che !== 'tran' && (!M.L || m.ta || m === M.re)) { const [a, b] = S(m.x, m.box[1] / DEP); x.lineWidth = 3; x.strokeStyle = '#f4eeddcc'; x.strokeText(m.ten, a, b - 3); x.fillStyle = m.ta ? '#a8321f' : '#2a2016'; x.fillText(m.ten, a, b - 3); }
-    for (const [X, Y, n] of M.tron) { const [a, b] = S(X, Y), r = typeof n === 'string' ? 9 : 12; if (window.SUA_B) { coSo(a, b, n); continue; } x.beginPath(); x.arc(a, b, r, 0, 7); x.fillStyle = '#2a2219dd'; x.fill(); x.lineWidth = 1.2; x.strokeStyle = '#e9dcbc'; x.stroke(); x.fillStyle = '#f4eedd'; x.fillText(n, a, b + 4); }
+    for (const [X, Y, n] of M.tron) { const [a, b] = S(X, Y), r = typeof n === 'string' ? 9 : 12; if (window.SUA_B) { chamSo(a, b, n, QUEN[X + ',' + Y]); continue; } x.beginPath(); x.arc(a, b, r, 0, 7); x.fillStyle = '#2a2219dd'; x.fill(); x.lineWidth = 1.2; x.strokeStyle = '#e9dcbc'; x.stroke(); x.fillStyle = '#f4eedd'; x.fillText(n, a, b + 4); }
     document.getElementById('nhan').classList.toggle('xa', false);
     if (M.khung) M.khung(); for (const n of M.nhan) if (n.e) { const [a, b] = S(...(n.dat ? n.dat() : [n.x, n.y])); n.e.style.left = a + 'px'; n.e.style.top = b + 'px'; }
   }
