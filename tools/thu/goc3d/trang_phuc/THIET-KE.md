@@ -78,3 +78,12 @@ Màu theo thế lực: hiện phải nướng lại (75 giây). Khi có nhiều 
 3. Nằm ngửa: để vạt đổ tự nhiên, hay giữ vạt phủ trên đùi.
 
 Ghi chú: file nam may trước khi sửa một ngưỡng ở eo (`may.py`, 0,28 m thành 0,212 m; lỗi chỉ thấy ở nữ). Chạy lại `./chay.sh nam` sẽ ra bản hơi khác bản trong ảnh.
+
+## 8. Sửa theo góp ý (2026-12-25, chiều)
+Người dùng: «vai đang có vấn đề, áo quá to so với nhân vật». Đo ra:
+- Đai nằm ở hông trên chứ không ở eo (nữ: nửa rộng thân 148 mm so với eo 113 mm), cộng các lớp thành 175 mm. Nay đai ở eo (`zd`), nửa rộng khoảng 140 mm.
+- Vỏ áo cách thân 16-38 mm, bước làm mượt lấp hõm nách nên tay dính vào sườn, vai mất hình. Nay cách 8,5-20 mm; `keo_vao` kéo vải về sát ở chỗ lõm.
+- Vạt: bớt xoè; hạt ghim theo xương `Spine` (eo) thay cho hông; vải nặng hơn (`NANG`, `CAN`, `TRAN` trong `tp_vai.js`); khoảng cách với đùi chỉ nới khi chân co (`k.co`); đầu đai mỗi khung tìm lại chỗ vạt dưới nó (`timLai`).
+- Sau khi xoay người, vạt trước từng mắc bên đùi và không tự về. `goKet`: chỉ khi vừa xoay (`vuaXoay` > 1,3 rad), hạt lệch ngang quá 11 cm lúc chân đã yên thì tạm bỏ va chạm đùi và trượt về chỗ. Không gỡ ở thế tấn, vì chân dang rộng cũng lệch như vậy.
+- Còn xấu: đầu đai quăn ở vài khung (rõ nhất ở nữ lúc ngã ngửa), vạt còn hở một phần đùi ngay sau cú xoay.
+- Nằm ngửa: vạt nay phủ đùi (nữ còn lộ một phần quần). **Bài học khi may bộ sau: luôn đo `do_rong.py` (lớp nào rộng hơn thân bao nhiêu) và chụp cạnh thân trần trước khi báo đạt.**

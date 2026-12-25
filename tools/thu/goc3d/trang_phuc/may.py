@@ -27,6 +27,11 @@ def day_ra(co, cay_, d, lan=1):   # điểm nào lọt vào trong (hoặc sát h
         s = (Vector(p) - h).dot(n)
         if s < d[i]: co[i] = np.array(h + n * d[i])
     return co
+def keo_vao(co, cay_, d):   # điểm nào xa thân quá d thì kéo sát lại: giữ hõm nách, thắt lưng, không để vải bắc cầu giữa tay và sườn
+    for i, p in enumerate(co):
+        h, n, _, _ = cay_.find_nearest(Vector(p)); v = Vector(p) - h; l = v.length
+        if v.dot(n) > 0 and l > d[i]: co[i] = np.array(h + v * (d[i] / l))
+    return co
 def muot(o, co, lan, he=.5):
     E = np.array([e.vertices[:] for e in o.data.edges]); n = len(co); dem = np.bincount(E.ravel(), minlength=n)[:, None]
     for _ in range(lan):
@@ -41,12 +46,14 @@ def cat_mep(bm, cat):   # bỏ các ô nằm quá mặt cắt, kéo mép còn l�
             m2 = [(v, sum((e.other_vert(v).co for e in v.link_edges if e.is_boundary), Vector()) / max(1, sum(e.is_boundary for e in v.link_edges))) for v in mep if sum(e.is_boundary for e in v.link_edges) == 2]
             for v, c in m2: v.co = v.co.lerp(c, .5); v.co -= h * (v.co - p).dot(h)
         for v in {e.other_vert(v) for v in mep for e in v.link_edges} - set(mep): v.co = v.co.lerp(sum((e.other_vert(v).co for e in v.link_edges), Vector()) / len(v.link_edges), .5)
-def vo(ten, off, cat, giu, canh, voxel=.008, lan=14, sat=.006):
+def vo(ten, off, cat, giu, canh, voxel=.008, lan=14, sat=.006, om=0):
     """vỏ rộng quanh thân: off(co) = độ rộng tại từng điểm; cat = [(điểm, hướng bỏ đi, lọc mặt)], giu = lọc mặt giữ lại sau khi cắt"""
     o = TH.copy(); o.data = TH.data.copy(); o.modifiers.clear(); o.parent = None; o.name = ten; o.vertex_groups.clear(); SC.collection.objects.link(o); o.data.materials.clear()
     co = lay(o); n = np.array([v.normal[:] for v in o.data.vertices]); dat(o, co + n * off(co)[:, None]); chon(o)
     o.data.remesh_voxel_size = voxel; bpy.ops.object.voxel_remesh(); co = lay(o)
     for _ in range(3): co = muot(o, co, lan); co = day_ra(co, THAN, sat + .55 * np.maximum(off(co) - sat, 0))
+    if om:
+        for _ in range(3): co = day_ra(muot(o, keo_vao(co, THAN, om * off(co) + .002), 3), THAN, sat + .4 * np.maximum(off(co) - sat, 0))
     dat(o, muot(o, co, 2)); chon(o); dt = sum(p.area for p in o.data.polygons)   # chia lại ô vuông đều khi còn kín, rồi mới cắt
     bpy.ops.object.quadriflow_remesh(use_mesh_symmetry=False, use_preserve_sharp=False, use_preserve_boundary=False, mode='FACES', target_faces=int(dt / (canh * canh)))
     if len(o.data.polygons) > 1.6 * dt / canh ** 2: raise SystemExit('LỖI: QuadriFlow không chạy được cho ' + ten + ', đổi cỡ voxel')
@@ -82,8 +89,8 @@ sm = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
 def tay(co):   # vị trí dọc tay: 0 vai, 1 khuỷu, 2 cổ tay
     a, b, c = X['LeftArm'][0], X['LeftForeArm'][0], X['LeftHand'][0]; p = co * [1, 1, 1]; p[:, 0] = np.abs(p[:, 0]); u = (b - a) / np.linalg.norm(b - a); v = (c - b) / np.linalg.norm(c - b)
     t1 = (p - a) @ u / np.linalg.norm(b - a); t2 = 1 + (p - b) @ v / np.linalg.norm(c - b); return np.where(t2 > 1, t2, np.minimum(t1, 1)) * (p[:, 0] > a[0] - .06)
-def bao_loi(pts):   # -> hàm bán kính theo góc của bao lồi quanh tâm
-    P = pts[:, :2]; C = np.array([0, (P[:, 1].min() + P[:, 1].max()) / 2]); T = np.linspace(-np.pi, np.pi, 181)[:-1]; D = np.stack([np.cos(T), np.sin(T)], 1); H = ((P - C) @ D.T).max(0); R = np.array([min(H[k] / max(1e-6, D[k] @ d) for k in range(180) if D[k] @ d > .15) for d in D])
+def bao_loi(pts, C=None):   # -> hàm bán kính theo góc của bao lồi quanh tâm
+    P = pts[:, :2]; C = C if C is not None else np.array([0, (P[:, 1].min() + P[:, 1].max()) / 2]); T = np.linspace(-np.pi, np.pi, 181)[:-1]; D = np.stack([np.cos(T), np.sin(T)], 1); H = ((P - C) @ D.T).max(0); R = np.array([min(H[k] / max(1e-6, D[k] @ d) for k in range(180) if D[k] @ d > .15) for d in D])
     return C, lambda g: np.interp((g + np.pi) % (2 * np.pi) - np.pi, np.append(T, np.pi), np.append(R, R[0]))
 COT = lay(TH); COT = COT[(np.abs(COT[:, 0]) < .24 * k_)]; lat_ = lambda z, d=.02, c=None: bao_loi((COT if c is None else c)[np.abs((COT if c is None else c)[:, 2] - z) < d])
 BO = {}
@@ -94,22 +101,22 @@ def og(co): return .009 + .004 * sm((co[:, 2] - zb + .10) / .10) + .005 * sm((.1
 g = vo('giay', og, [((0, 0, zb), (0, .10, 1), lambda c: True)], lambda c: c.z < zb + .06, .019, .007, 9, .010)
 c = lay(g); z = c[:, 2]; tb = np.array([X['LeftFoot'][0] * [1, 0, 0] + [.012, -.035, 0]]) * np.where(c[:, :1] > 0, 1, -1); r = (c - tb) * [1, 1, 0]; c += r / np.linalg.norm(r, axis=1, keepdims=True) * (.005 * sm((.034 - z) / .008))[:, None]; c[:, 2] = np.where(z < .016, .0, z)   # đế phẳng, nhô ra 5 mm
 dat(g, c); trai_uv(g); BO['giay'] = (g, chia(g, 1))
+zd = X['Spine'][0][2] + (.040 if AI == 'nam' else .062)   # mép dưới thân áo; đai nằm ở eo thật (chỗ thắt nhất), không ở hông
 # ==== quần: ống rộng, chùng trên miệng giày
 zq = zb - .045
-def oq(co): z = co[:, 2]; return .014 + .016 * sm((HONG - .02 - z) / .12) + .014 * sm((GOI + .10 - z) / .16)
-q = vo('quan', oq, [((0, 0, zq), (0, 0, -1), lambda c: True), ((0, 0, HONG + .125 * k_), (0, 0, 1), lambda c: True)], lambda c: zq - .01 < c.z < HONG + .13 and abs(c.x) < .34, .024, .009, 16)
+def oq(co): z = co[:, 2]; return .007 + .011 * sm((HONG + .03 - z) / .12) + .012 * sm((GOI + .10 - z) / .16)
+q = vo('quan', oq, [((0, 0, zq), (0, 0, -1), lambda c: True), ((0, 0, zd + .045), (0, 0, 1), lambda c: abs(c.x) < .24)], lambda c: zq - .01 < c.z < zd + .05 and abs(c.x) < .24, .024, .008, 10, .005, 1.7)
 c = lay(q); z = c[:, 2]; tam = np.array([X['LeftLeg'][0] + (X['LeftFoot'][0] - X['LeftLeg'][0]) * ((GOI - a) / (GOI - X['LeftFoot'][0][2])) for a in z]); tam[:, 0] *= np.sign(c[:, 0]); s = sm((zq + .055 - z) / .055)[:, None]   # gấu túm vào giày
 r = c - tam; r[:, 2] = 0; L = np.linalg.norm(r, axis=1, keepdims=True); c = c * (1 - s) + (tam + r / L * np.minimum(L, .058) + [0, 0, 0]) * s; c[:, 2] = z; c = np.where(s > .02, day_ra(c.copy(), THAN, .021), c); dat(q, c); trai_uv(q); h = chia(q); c = lay(h); z = c[:, 2]
-rup(h, np.maximum(sm((z - HONG - .06) / .05), sm((zq + .035 - z) / .02)), 40, .06, 9., 22, mem=sm((z - zq - .035) / .05) * sm((HONG + .07 - z) / .05)); gon(q, h); BO['quan'] = (q, h)
+rup(h, np.maximum(sm((z - HONG - .06) / .05), sm((zq + .035 - z) / .02)), 40, .05, 9., 22, mem=sm((z - zq - .035) / .05) * sm((HONG + .07 - z) / .05)); gon(q, h); BO['quan'] = (q, h)
 # ==== thân áo + tay
-zd = X['Spine'][0][2] - .015   # dưới đai
 tx = X['LeftForeArm'][0]; tu = X['LeftHand'][0] - tx; ta = tx + tu * .46; tu /= np.linalg.norm(tu)
-def oa(co): t = tay(co); return .016 + .004 * sm((1.32 - co[:, 2]) / .15) + .014 * sm((t - .15) / .5) + .008 * sm((t - .9) / .3)
+def oa(co): t = tay(co); return .0085 + .007 * sm((t - .20) / .5) + .005 * sm((t - .9) / .3)
 zc = CO_ + .010; cx = .064 * k_; V0 = np.array([cx, zc]); V1 = np.array([0, CO_ - (.118 if AI == 'nam' else .070) * k_]); V2 = np.array([-.128 * k_, zd + .03])   # mép giao lĩnh: cổ -> giữa ngực -> eo phải
 cg = [((0, 0, zd), (0, 0, -1), lambda c: abs(c.x) < .30), ((0, X['Neck'][0][1], zc), (0, -.36, 1), lambda c: abs(c.x) < .14 and c.z > CO_ - .06)]
 for sg in (1, -1):
     cg.append((tuple(ta * [sg, 1, 1]), tuple(tu * [sg, 1, 1]), lambda c, sg=sg: c.x * sg > .30))
-a = vo('ao', oa, cg, lambda c: zd - .02 < c.z < CO_ + .09 and (abs(c.x) > .30 or c.z > zd), .020, .008, 16)
+a = vo('ao', oa, cg, lambda c: zd - .02 < c.z < CO_ + .09 and (abs(c.x) > .30 or c.z > zd), .018, .007, 7, .006, 1.6)
 bm = bmesh.new(); bm.from_mesh(a.data); yc = X['Neck'][0][1] - .005; dg_ = V0 - V1   # khoét chữ V: ô nào nằm trên cả hai mép thì bỏ, mép còn lại kéo về đúng đường
 bo = [f for f in bm.faces if (lambda p: p.y < yc and abs(p.x) < .09 and p.z > V1[1] + abs(p.x) * dg_[1] / dg_[0])(f.calc_center_median())]; mep = {v for f in bo for v in f.verts}; xoa(bm, bo)
 for v in mep:
@@ -126,7 +133,7 @@ gh = np.maximum(sm((zd + .070 - c[:, 2]) / .015) * (np.abs(c[:, 0]) < .3), vien 
 def bz(t): return (1 - t) ** 2 * V1 + 2 * t * (1 - t) * (V1 + (V1 - V0) * .55) + t * t * V2
 DN = [np.array([[sg * q_[0], q_[1]] for q_ in ([V0 + (V1 - V0) * t for t in np.linspace(0, 1, 12)] + ([bz(t) for t in np.linspace(0, 1, 20)] if sg > 0 else []))]) for sg in (1, -1)]
 kc = np.min([np.linalg.norm(c[:, None, [0, 2]] - D_[None], axis=2).min(1) for D_ in DN], 0); kc = np.where(c[:, 1] < yc, kc, np.maximum(0, zc + .02 - c[:, 2])); gh = np.maximum(gh, sm((.066 - kc) / .018) * (np.abs(c[:, 0]) < .2))
-rup(h, gh, 45, .06, 9., 22, mem=1 - sm(np.maximum(gh, sm((d2_ + .055) / .03)) * 1.5)); gon(a, h); 
+rup(h, gh, 45, .045, 9., 22, mem=(1 - sm(np.maximum(gh, sm((d2_ + .055) / .03)) * 1.5)) * (.35 + .65 * sm((t - .2) / .3))); gon(a, h); 
 c = lay(h); z = c[:, 2]; m_ = (np.abs(c[:, 0]) < .212 * k_) & (z < zd + .075); C, R = lat_(zd + .03, .04); p = c[:, :2] - C; L = np.linalg.norm(p, axis=1); k = np.minimum(1, (R(np.arctan2(p[:, 1], p[:, 0])) + .008 + .02 * sm((z - zd - .045) / .03)) / L); c[m_, :2] = (C + p * k[:, None])[m_]
 for i in np.where(d2_ > -.034)[0]:   # đầu tay áo nằm gọn trong bao tay
     H, n_, _, _ = THAN.find_nearest(Vector(c[i])); s_ = (Vector(c[i]) - H).dot(n_); c[i] = np.array(H + n_ * min(s_, .0065 + .010 * float(sm((-.022 - d2_[i]) / .012))))
@@ -143,8 +150,8 @@ def phang(o, h):   # hướng mặt: tâm vật thể ở trong
 L_ = np.linalg.norm(X['LeftHand'][0] - tx); bt = vo('bao', lambda c: .010 + .009 * sm((1.45 - tay(c)) / .1), [x for sg in (1, -1) for x in ((tuple((tx + tu * L_ * .37) * [sg, 1, 1]), tuple(-tu * [sg, 1, 1]), lambda c, sg=sg: c.x * sg > .30), (tuple((tx + tu * L_ * .95) * [sg, 1, 1]), tuple(tu * [sg, 1, 1]), lambda c, sg=sg: c.x * sg > .30))], lambda c: abs(c.x) > .36, .016, .007, 6, .007)
 trai_uv(bt); BO['bao'] = (bt, chia(bt, 1))
 # ==== đai: ba vòng quấn, hơi trễ phía trước
-z0, z1 = zd - .026, zd + .070; pts = np.concatenate([lay(h), lay(BO['quan'][1])]); pts = pts[(np.abs(pts[:, 0]) < .26) & (pts[:, 2] > z0 - .02) & (pts[:, 2] < z1 + .005)]; C, R = bao_loi(pts); N = 56; hang = [(0, -.004), (.02, .006), (.17, .0085), (.31, .007), (.335, .004), (.36, .009), (.52, .011), (.66, .009), (.685, .005), (.71, .009), (.85, .0085), (.98, .006), (1, -.004)]
-def dai_diem(g, u, r): return np.array([C[0] + math.cos(g) * (R(g) + r), C[1] + math.sin(g) * (R(g) + r), z0 + (z1 - z0) * u - .012 * max(0, -math.sin(g)) + (.0035 * math.sin(g * 2 + u * 5) if 0 < u < 1 else 0)])
+z0, z1 = zd - .026, zd + .070; pts = np.concatenate([lay(h), lay(BO['quan'][1])]); pts = pts[(np.abs(pts[:, 0]) < .205 * k_) & (pts[:, 2] > z0 - .02) & (pts[:, 2] < z1 + .005)]; C, R = bao_loi(pts); zm = (z0 + z1) / 2; _, Rd = bao_loi(pts[pts[:, 2] < zm], C); _, Rt = bao_loi(pts[pts[:, 2] > zm - .005], C); N = 56; hang = [(0, -.004), (.02, .006), (.17, .0085), (.31, .007), (.335, .004), (.36, .009), (.52, .011), (.66, .009), (.685, .005), (.71, .009), (.85, .0085), (.98, .006), (1, -.004)]
+def dai_diem(g, u, r): R = lambda a: Rd(a) * (1 - u) + Rt(a) * u; return np.array([C[0] + math.cos(g) * (R(g) + r), C[1] + math.sin(g) * (R(g) + r), z0 + (z1 - z0) * u - .012 * max(0, -math.sin(g)) + (.0035 * math.sin(g * 2 + u * 5) if 0 < u < 1 else 0)])
 G = [[dai_diem(j / N * 2 * math.pi, u, r) for j in range(N + 1)] for u, r in hang]; d = dam('dai', G); BO['dai'] = (d, chia(d, 2)); vach(BO['dai'][1], .004)
 # nút buộc + hai đầu đai
 gx = -1.20; nut = dai_diem(gx, .5, .020); e1 = np.array([-math.sin(gx), math.cos(gx), 0]); e3 = np.array([math.cos(gx), math.sin(gx), 0])
@@ -156,13 +163,13 @@ nu_ = dam('nut', G); BO['nut'] = (nu_, chia(nu_, 2))
 zt = zd + .015; zg = GOI - .035; NC, NH = 36, 16; qm = lay(BO['quan'][1]); rng = np.random.default_rng(3)
 Zs = np.linspace(zt, zg, NH + 1); BL = [bao_loi(np.concatenate([pts] if z > zd - .02 else [qm[np.abs(qm[:, 2] - z) < .03]])) for z in Zs]; T_ = np.linspace(-np.pi, np.pi, 361); RR = np.zeros((NH + 1, 361)); CC = np.array([b[0][1] for b in BL]); CC = np.linspace(CC[:4].mean(), CC[-4:].mean(), NH + 1)
 for i, (C_, f) in enumerate(BL):   # rủ thẳng xuống từ hông, xoè dần
-    r = f(T_) + .012; x = np.maximum(r * np.cos(T_), -9); RR[i] = r if i == 0 else np.maximum(r, RR[i - 1] + (Zs[i - 1] - Zs[i]) * (.13 + .06 * np.abs(np.sin(T_))))
+    r = f(T_) + .009; x = np.maximum(r * np.cos(T_), -9); RR[i] = r if i == 0 else np.maximum(r, RR[i - 1] + (Zs[i - 1] - Zs[i]) * (.06 + .04 * np.abs(np.sin(T_))))
 def vat(ten, g0, g1, them, hat):
     G = np.zeros((NH + 1, NC + 1, 3)); ph = rng.uniform(0, 6.28, 3)
     for i in range(NH + 1):
         v = i / NH
         for j in range(NC + 1):
-            u = j / NC; g = g0 + (g1 - g0) * u; r = np.interp((g + np.pi) % (2 * np.pi) - np.pi, T_, RR[i]) + them * min(1, v * 6) + 0; nep = (.55 * math.sin(u * 2 * math.pi * 3.3 + ph[0]) + .45 * math.sin(u * 2 * math.pi * 5.2 + ph[1])); r += nep * .020 * sm((v - .06) / .7); G[i, j] = [math.cos(g) * r, CC[i] + math.sin(g) * r, Zs[i]]
+            u = j / NC; g = g0 + (g1 - g0) * u; r = np.interp((g + np.pi) % (2 * np.pi) - np.pi, T_, RR[i]) + them * min(1, v * 6) + 0; nep = (.55 * math.sin(u * 2 * math.pi * 3.3 + ph[0]) + .45 * math.sin(u * 2 * math.pi * 5.2 + ph[1])); r += nep * .015 * sm((v - .06) / .7); G[i, j] = [math.cos(g) * r, CC[i] + math.sin(g) * r, Zs[i]]
     o = dam(ten, G); h = chia(o, 2); z = lay(h)[:, 2]; gv = np.zeros(len(z)); a = h.data.attributes['_GV'].data; gv = np.array([q.value for q in a])
     rup(h, sm((1.05 - gv) / .5), 45, .02, 20., 25, luc=.3)
     if ten == 'vtruoc':   # chỗ hai vạt chồng nhau bên hông: vạt trước nằm ngoài
@@ -172,7 +179,7 @@ def vat(ten, g0, g1, them, hat):
             if m_.any(): k = max(r[i], rb[m_].max() + .005) / r[i]; c[i, 0] *= k; c[i, 1] = CC.mean() + (c[i, 1] - CC.mean()) * k
         dat(h, muot(h, c, 2))
     gon(o, h); BO[ten] = (o, h); return h
-c0 = math.radians(7); hs = vat('vsau', -c0, math.pi + c0, .0, 1); ht = vat('vtruoc', math.pi - c0, 2 * math.pi + c0, .010, 2)
+c0 = math.radians(7); hs = vat('vsau', -c0, math.pi + c0, .0, 1); ht = vat('vtruoc', math.pi - c0, 2 * math.pi + c0, .007, 2)
 # hai đầu đai buông trên vạt trước
 TT = cay(ht)
 for k, (dx, dai_, xien) in enumerate(((.010, .40, .10), (-.012, .33, -.16))):
