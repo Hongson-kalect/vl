@@ -181,6 +181,8 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 
 Người dùng: khung đã khá ổn, còn lại là hình ảnh và tiểu tiết; muốn thử giao diện đen trắng là chính, hình vẫn có màu nhưng nhạt. Bật bằng `&dt=1` (`demo/xem/den_trang.css`), không có `dt` thì vẫn là bản 30. Nhà, nền, chân dung, icon còn khoảng 20–30 % màu; khung trắng viền mực; mục đang chọn và nút chính nền đen; đỏ son trầm chỉ cho báo việc, tấn công, khí huyết.
 
+**Lượt 2 [ND 2026-12-25]:** đen trắng theo mức: cảnh và nhà nhạt nhất, chân dung và điểm nhấn (khí huyết, tinh lực, nội lực, đỏ son) giữ nhiều màu hơn. Nút góc, «người», «Sang tháng» bỏ nền và viền (chữ có quầng trắng); hàng tab chỉ tô tab đang xem.
+
 ### 4.0a25 Bản 30 [ND 2026-12-25]: thu gọn (thắng §4.0a24 và các mục cũ ở chỗ này)
 
 - Nút góc ghi tên **bên trong nút** (đóng mục «chưa xử lý» ở §4.0a24).

@@ -1529,3 +1529,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: Nhân vật 3D: viết lại đá cao, xuống tấn (lỗi ở động tác, không phải xương chân); sửa xương ngón cái tay trái nữ, thêm đốt ngón thứ ba.
 - 2026-12-25: mẫu giao diện: thêm phương án đen trắng (`&dt=1`, demo/xem/den_trang.css, 190 §4.0a26). Chờ người dùng chọn.
 - 2026-12-25: tách lớp xong sáu nam nm32–nm37, đổi chéo khớp. Còn: râu và nếp nhăn bị làm mịn ở v11, nhãn cho nhóm nam.
+- 2026-12-25: bản đen trắng lượt 2: người và điểm nhấn nhiều màu hơn, nút góc không nền, tab chỉ tô mục đang xem.

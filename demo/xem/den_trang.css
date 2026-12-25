@@ -19,3 +19,16 @@
 .ngm u,.ngm u.mo,#nguoi .ngm u{background:#12121288!important}
 /* thanh: màu trầm, chỉ đủ phân biệt */
 #nv .cs:nth-of-type(1) .th i,#tran .nh2~i,#tran>div:first-child .th i,#boss .th i{background:#8c3a32!important;filter:none!important}#nv .cs:nth-of-type(2) .th i{background:#84764f!important}#nv .cs:nth-of-type(3) .th i,#tran>div:last-child .th i{background:#4f6472!important}
+/* lượt 2 (người dùng): người và điểm nhấn giữ nhiều màu hơn cảnh; nút góc bỏ nền, viền; hàng tab chỉ tô tab đang xem */
+.cdp,.mm,.mm1,.mv,#mat::before,#noi .m,.hinh2,.mac{filter:saturate(.68) contrast(1.04)}
+:root{--son:#b23a2a}
+#nv .cs:nth-of-type(1) .th i,#tran>div:first-child .th i,#boss .th i{background:#bd3f2e!important}#nv .cs:nth-of-type(2) .th i{background:#bd9136!important}#nv .cs:nth-of-type(3) .th i,#tran>div:last-child .th i{background:#3f78a8!important}
+#nv .ict,#thang img,#tran .ict,.buff u,.o{filter:saturate(.7)}#c{filter:saturate(.4) contrast(1.1) brightness(1.02)!important}
+#ic button,#tuy button,#thang#thang,.mo3{background:none!important;border:0!important;box-shadow:none!important}
+#ic button .ict,#tuy button .ict{filter:saturate(.5) contrast(1.15) drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff)}
+#ic em,#tuy em,#thang b,#thang #gio,.mo3>*{text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 5px #fff,0 0 8px #fff}.mo3 q{text-shadow:none}
+#khu .kv>button:not(.on){background:none!important;border-color:#0000!important;box-shadow:none!important;text-shadow:0 0 3px #fff,0 0 6px #fff}
+/* chữ nút không nền cần quầng trắng đậm; cành hoa góc phải nhạt đi để không tranh với chữ */
+#ic em,#tuy em,#thang b,#thang #gio,.mo3 s,.mo3 span{text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff,0 0 8px #fff,0 0 10px #fff}#thang #gio{color:#222!important}
+#khu .canh2{opacity:.3!important}
+#thang#thang{background:radial-gradient(closest-side,#ffffffe6 45%,#fff0)!important}
