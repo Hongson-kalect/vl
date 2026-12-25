@@ -132,3 +132,5 @@
 #nv .so{height:24px;bottom:6px}#nv .cs .th{height:9px}#nv .cs .th s{font-size:9px!important;line-height:9px}#nv .cs .ict{width:13px;height:13px}
 #tran .th{height:9px}#tran .th s{font-size:9px!important;line-height:9px}#boss .th{height:10px}#boss .th s{font-size:9px!important;line-height:7px}#tran .cs .ict{width:14px;height:14px}
 .ngm u,.ngm u.mo,#nguoi .ngm u{font-size:8.5px!important}}
+/* điện thoại: «Vừa màn» chỉ hiện khi đã phóng to, thu nhỏ */
+@media(max-height:500px){.ph1:not(.da-phong){display:none!important}}

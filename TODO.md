@@ -1533,3 +1533,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: Nhân vật 3D: gắn động tác quay từ người thật (4 đòn Ohio State, 2 đoạn kiếm CMU) lên nam, nữ để so với bản tự dựng; gắn kiếm tạm vào tay phải.
 - 2026-12-25: bản đen trắng lượt 3: nút Sang tháng nổi bật, tên công trình bỏ nền, bỏ đường kẻ dưới tab.
 - 2026-12-25: bản đen trắng lượt 4: nút «Vừa màn» và thanh chỉ số bỏ nền, viền.
+- 2026-12-25: Nhân vật 3D: ba đòn kiếm đơn (bổ, hất chéo, quét trả) từ bản quay người thật CMU, chỉnh theo 12 nguyên tắc hoạt hình (`thu_tran_3d/goc_don.js`), thêm vệt kiếm; chờ góp ý.
+- 2026-12-25: «Vừa màn» chỉ hiện khi phóng; thêm bốn nấc màu &dt=1…4, chờ người dùng chọn.

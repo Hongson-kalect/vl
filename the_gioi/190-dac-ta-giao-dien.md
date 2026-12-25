@@ -185,6 +185,8 @@ Người dùng: khung đã khá ổn, còn lại là hình ảnh và tiểu ti�
 
 **Lượt 3 [ND 2026-12-25]:** «Sang tháng» thành nút nền đen chữ trắng (thay cho «nút sang tháng không thành trọng tâm» ở bản đen trắng); tên công trình bỏ nền; bỏ đường kẻ dưới hàng tab.
 
+**Lượt 5 [ND 2026-12-25]:** «Vừa màn» trên điện thoại chỉ hiện khi đã phóng to, thu nhỏ. Trả màu dần theo bốn nấc `&dt=1`…`&dt=4` (nấc 4 gần đủ màu, «Sang tháng» nền đỏ son); giữ nguyên bố cục và việc bỏ nền. **Chờ người dùng chọn nấc.**
+
 ### 4.0a25 Bản 30 [ND 2026-12-25]: thu gọn (thắng §4.0a24 và các mục cũ ở chỗ này)
 
 - Nút góc ghi tên **bên trong nút** (đóng mục «chưa xử lý» ở §4.0a24).

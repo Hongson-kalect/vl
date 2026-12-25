@@ -3,7 +3,7 @@
 Phiên mới đọc file này trước, rồi `the_gioi/190-dac-ta-giao-dien.md` mục §4.0a21–§4.0a23 (mới nhất, đè các mục cũ hơn). Kế hoạch chung vẫn ở `KE-HOACH-HOM-NAY-2026-12-25.md`.
 
 ## Việc kế tiếp
-1. **Chờ người dùng chọn: màu như bản 30, hay đen trắng** (`&dt=1`, `190` §4.0a26).
+1. **Chờ người dùng chọn: màu như bản 30, hay đen trắng; nấc nào** (`&dt=1`…`4`, `190` §4.0a26).
 2. Chưa thử điện thoại thật.
 3. Mẫu **chưa vào game**. Chờ người dùng duyệt (dòng D09 trong `the_gioi/CAN-VIET-DAC-TA.md`) mới đưa vào.
 

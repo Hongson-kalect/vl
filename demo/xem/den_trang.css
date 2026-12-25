@@ -40,3 +40,31 @@
 /* lượt 4 (người dùng): «Vừa màn» và thanh chỉ số bỏ nền, viền */
 .ph1,#nv .so{background:none!important;border:0!important;box-shadow:none!important}
 .ph1 button,#nv .so .bac,#nv .so b,#nv .so small{text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff,0 0 8px #fff,0 0 10px #fff}#nv .so .ict{filter:saturate(.7) drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff)}#nv .cs .th{box-shadow:0 0 0 1px #fff,0 0 5px 1px #fff}
+/* bốn nấc trả màu (người dùng): &dt=1 đen trắng … &dt=4 gần đủ màu. Sinh theo bảng cảnh / người / icon / nền đang chọn / nút sang tháng. */
+html[data-nac="2"]{--mo:saturate(0.45) contrast(1.06) brightness(1.02);--son:#a53829}
+html[data-nac="2"] .nc .nc2{filter:saturate(0.45) contrast(1.22) brightness(0.955)!important}
+html[data-nac="2"] #c{filter:saturate(0.45) contrast(1.06)!important}
+html[data-nac="2"] :is(.cdp,.mm,.mm1,.mv,#mat::before,#noi .m,.hinh2,.mac),html[data-nac="2"] #mat::before{filter:saturate(0.82)}
+html[data-nac="2"] .ict{filter:saturate(0.5)}
+html[data-nac="2"] #ic button .ict,html[data-nac="2"] #tuy button .ict{filter:saturate(0.5) drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff)}
+html[data-nac="2"] :is(#nv .ict,#thang img,#tran .ict,.buff u,.o){filter:saturate(0.70)}
+html[data-nac="2"] :is(#khu .kv>button.on,#khu .noi1:hover .ten,#khu .noi1.on .ten,.tab button.on,#ds2 .dau button.on,.hop nav button.on:not(.to)),html[data-nac="2"] :is(.hop footer .chinh,#trong .giua button.ra){background:#14211f!important}
+html[data-nac="2"] #thang#thang{background:#14211f!important}
+html[data-nac="3"]{--mo:saturate(0.68) contrast(1.06) brightness(1.02);--son:#ab3827}
+html[data-nac="3"] .nc .nc2{filter:saturate(0.68) contrast(1.14) brightness(0.970)!important}
+html[data-nac="3"] #c{filter:saturate(0.68) contrast(1.06)!important}
+html[data-nac="3"] :is(.cdp,.mm,.mm1,.mv,#mat::before,#noi .m,.hinh2,.mac),html[data-nac="3"] #mat::before{filter:saturate(0.92)}
+html[data-nac="3"] .ict{filter:saturate(0.75)}
+html[data-nac="3"] #ic button .ict,html[data-nac="3"] #tuy button .ict{filter:saturate(0.75) drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff)}
+html[data-nac="3"] :is(#nv .ict,#thang img,#tran .ict,.buff u,.o){filter:saturate(0.95)}
+html[data-nac="3"] :is(#khu .kv>button.on,#khu .noi1:hover .ten,#khu .noi1.on .ten,.tab button.on,#ds2 .dau button.on,.hop nav button.on:not(.to)),html[data-nac="3"] :is(.hop footer .chinh,#trong .giua button.ra){background:#24403e!important}
+html[data-nac="3"] #thang#thang{background:#24403e!important}
+html[data-nac="4"]{--mo:saturate(0.9) contrast(1.06) brightness(1.02);--son:#b23524}
+html[data-nac="4"] .nc .nc2{filter:saturate(0.9) contrast(1.06) brightness(0.985)!important}
+html[data-nac="4"] #c{filter:saturate(0.9) contrast(1.06)!important}
+html[data-nac="4"] :is(.cdp,.mm,.mm1,.mv,#mat::before,#noi .m,.hinh2,.mac),html[data-nac="4"] #mat::before{filter:saturate(1.0)}
+html[data-nac="4"] .ict{filter:saturate(1.0)}
+html[data-nac="4"] #ic button .ict,html[data-nac="4"] #tuy button .ict{filter:saturate(1.0) drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff)}
+html[data-nac="4"] :is(#nv .ict,#thang img,#tran .ict,.buff u,.o){filter:saturate(1.00)}
+html[data-nac="4"] :is(#khu .kv>button.on,#khu .noi1:hover .ten,#khu .noi1.on .ten,.tab button.on,#ds2 .dau button.on,.hop nav button.on:not(.to)),html[data-nac="4"] :is(.hop footer .chinh,#trong .giua button.ra){background:#2a4f4c!important}
+html[data-nac="4"] #thang#thang{background:#a83a26!important}
