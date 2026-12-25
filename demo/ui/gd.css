@@ -225,3 +225,57 @@ html.gd #u-ngan[data-k=hs] .nt>.gd-nd{grid-column:2}
 html.gd #u-ngan .gd-nd .row:has(#b_at){flex-wrap:nowrap;overflow-x:auto}
 html.gd #u-ngan .gd-nd .row:has(#b_at)>*{flex:0 0 auto;white-space:nowrap}
 html.gd #u-khung #u-ngan .gd-nd .row:has(#b_at) .u-btn,html.gd #u-khung #u-ngan #s_tv{min-height:32px;padding:2px 8px;font-size:12px}
+
+/* ========== Cỡ chữ và khoảng cách theo mẫu (đo ở 812×375) ========== */
+html.gd,html.gd body,html.gd #u-khung,html.gd #u-khung button,html.gd #u-khung select{font-family:"Alegreya Sans","Palatino Linotype","Noto Serif",serif}
+html.gd #u-khung .gd-ray button,html.gd #u-khung .gd-nd h4,html.gd .gd-the>b,html.gd #u-khung #u-top .ten{font-family:Alegreya,"Noto Serif",serif}
+html.gd #u-khung #u-ngan .hop{padding-left:105px}
+html.gd #u-ngan .gd-ray{width:105px}
+html.gd #u-ngan .gd-ray button{font-size:11.5px;gap:7px;padding:0 0 0 13px}
+.gd-ray img{width:16px;height:16px}
+html.gd #u-ngan[data-k=hs] .nt,html.gd #u-ngan[data-k=tui] .nt{grid-template-columns:165px minmax(0,1fr);column-gap:18px;padding:15px 15px 0;max-width:none;font-size:12px}
+html.gd #u-ngan .nd{right:4px;top:4px}
+html.gd #u-khung #u-ngan .nd button{width:40px;height:40px;min-width:40px;min-height:40px}
+.gd-the{gap:2px;padding-bottom:9px}
+.gd-the .cd{height:min(240px,62vh)!important}
+.gd-the>b{font-size:15px;padding:5px 11px 0}.gd-the>small{font-size:12px;padding:0 11px}
+.gd-pct{position:relative;display:block;height:11px;margin:4px 11px 0;border:1px solid #12121255;border-radius:6px;overflow:hidden;text-decoration:none;background:#1f292822}
+.gd-pct i{display:block;height:100%;background:#b0412e}.gd-pct em{position:absolute;inset:0;font:normal 10px/9px "Alegreya Sans",sans-serif;text-align:center}
+html.gd #u-khung #u-ngan .gd-nd h4{margin:5px 0 4px;font-size:13px;line-height:19px;letter-spacing:0;padding-bottom:2px}
+html.gd #u-khung #u-ngan .gd-nd h4:first-child{margin-top:2px;padding-right:36px}
+.gd-luoi3{gap:4px 10px}
+.gd-oc{min-height:29px;gap:7px}
+.gd-oc img{width:14px;height:14px}
+.gd-oc b{font-size:12.5px;font-weight:700}.gd-oc small{font-size:11.5px}
+.gd-oc span{line-height:1.15}
+.gd-dong{font-size:12px}
+html.gd #u-ngan .gd-nd .tag{font-size:11.5px}
+/* hàng đáy: các ô đều nhau, hết bề ngang phần nội dung */
+html.gd #u-ngan .gd-nd .row:has(#b_at){gap:6px;overflow:visible;padding:6px 0;margin:8px 0 0}
+html.gd #u-ngan .gd-nd .row:has(#b_at)>:is([data-the],.m){display:none}
+html.gd #u-ngan .gd-nd .row:has(#b_at)>:is(button,select){flex:1 1 0;min-width:0}
+html.gd #u-khung #u-ngan .gd-nd .row:has(#b_at) :is(.u-btn,select){height:30px;min-height:30px;font-size:11px;font-family:Alegreya,serif;background:#fbf7ea;border:1px solid #2a221944;border-radius:6px;color:var(--muc);text-align:center}
+/* núi mờ góc phải dưới như mẫu */
+html.gd #u-ngan :is([data-k],.hop) .nt{position:relative;z-index:1}
+html.gd #u-ngan .hop::after{content:"";position:absolute;right:0;bottom:44px;width:300px;height:170px;background:url(../xem/truyen/trong_v_nui2.webp) right bottom/contain no-repeat;opacity:.2;pointer-events:none;mix-blend-mode:multiply}
+/* túi cùng cỡ */
+.gd-tl .cd{height:130px}
+html.gd .gd-loc button{font-size:12px;min-height:30px}
+.gd-vat em{font-size:11px}
+html.gd #u-khung #u-ngan .hop .gd-ray button{min-height:0;height:auto}
+html.gd #u-ngan :is(.gd-ray,.nt){scrollbar-width:none}
+html.gd #u-ngan .hop::after{opacity:.13;filter:grayscale(1) sepia(.35)}
+/* túi như mẫu: chân dung cao, ô trang bị và ô đồ chỉ có icon */
+html.gd #u-khung .gd-loc button.on{color:#f4eedd!important}
+.gd-tl .cd{height:min(230px,60vh)}
+html.gd .gd-o{gap:5px 8px}
+html.gd #u-ngan .gd-o>.qty[data-o]:not([data-o=""]){height:44px;justify-content:center;font-size:0;padding:0}
+html.gd #u-ngan .gd-o>.qty>span{display:none}
+html.gd .gd-o .qty::before{border:0;background-color:transparent}
+html.gd #u-ngan .gd-o>.qty:has(.u-btn)::before{flex-basis:24px;width:24px;height:24px;background-size:20px 20px}
+html.gd #u-khung #u-ngan .gd-o .u-btn{min-height:0;height:16px;font-size:10px;line-height:14px;border:0;background:none}
+.gd-luoi{grid-template-columns:repeat(auto-fill,44px);gap:6px}
+html.gd .gd-vat{height:44px}
+.gd-vat img{margin-top:0;width:26px;height:26px}
+.gd-vat em{display:none}
+.gd-ct{font-size:12.5px}

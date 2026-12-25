@@ -32,7 +32,7 @@
   const O_TB = [[/^Vũ khí/, 'kiem'], [/^Thú cưỡi/, 'ngua'], [/^Nhẫn/, 'nhan'], [/^Pháp bảo/, 'phap_bao'], [/^◆ Bạc/, 'bac']];
   new MutationObserver(() => kh.querySelectorAll('#u-ngan .qty:not([data-o])').forEach(d => {
     const t = d.textContent.trim(), m = O_TB.find(x => x[0].test(t));
-    d.dataset.o = m ? m[1] : ''; if (m && /—|trống|mở ở/.test(t)) d.classList.add('gd-trong');
+    d.dataset.o = m ? m[1] : ''; if (m) d.title = t; if (m && /—|trống|mở ở/.test(t)) d.classList.add('gd-trong');
   })).observe(kh, { childList: true, subtree: true });
   let hen = 0, cuoi = '';
   const nk = U.el.nk;

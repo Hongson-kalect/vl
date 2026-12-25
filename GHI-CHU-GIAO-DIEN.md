@@ -11,6 +11,9 @@ Test case: `test_case/giao_dien.md`. Tiến độ: `KE-HOACH-AP-GIAO-DIEN.md` §
 | Cột mục trong ngăn | Chín mục; bỏ «Tu hành» riêng như mẫu vì game đặt nó trong «Đạo tu» | Gom hoặc đổi tên |
 | Nút trong ngăn | Thấp 30 px theo ý bạn ở mẫu | |
 
+## Phông chữ
+Game nạp Alegreya từ Google Fonts như mẫu; mất mạng thì dùng phông dự phòng và chữ rộng hơn. Trước khi phát hành cần để file phông trong game (phải tải về, mình sẽ hỏi trước).
+
 ## Khác mẫu
 - Hồ sơ: đã chia ô như mẫu. Ô «Tính cách», «Định hướng» ở mẫu không có vì nhân vật của game không có hai dữ liệu đó; thay bằng Thân phận, Đạo tâm, Công, Thủ, Khí vận. Phần «Quan hệ & dấu ấn» bên dưới vẫn như cũ.
 - Trận: game chỉ có hai thanh và dòng diễn biến, chưa có hình người nên chưa có vòng dưới chân.
