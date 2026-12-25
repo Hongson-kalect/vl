@@ -10,15 +10,22 @@ const tho = (P, t, k = 1) => { const s = Math.sin(t * 2.1) * k, r = structuredCl
 export const DUNG = { h: [0, -.012, 0], hr: [0, 0, 0], th: [1, 0, 0], da: [0, 0, 0], ct: { p: [.115, 0, .02], y: 12, g: [.1, 1] }, cp: { p: [-.115, 0, -.02], y: 12, g: [-.1, 1] }, tt: { d: [.20, -1, .05], l: .965, k: [.45, 0, -1], v: -35, g: 4, n: 0, na: .12 }, tp: { d: [-.20, -1, .05], l: .965, k: [-.45, 0, -1], v: 35, g: 4, n: 0, na: .12 } };
 // thủ thế tay không: chân trái trước, người nghiêng, tay trái đưa trước, tay phải che ngực
 export const THU = { h: [0, -.075, 0], hr: [2, -32, 0], th: [4, -6, 0], da: [0, 0, 0], ct: { p: [.10, 0, .24], y: 4, g: [.12, 1] }, cp: { p: [-.13, 0, -.24], y: 48, g: [-.75, .8] }, tt: { d: [.05, -.12, 1], l: .74, k: [.35, -1, -.2], v: 0, g: 0, n: 0, na: .35 }, tp: { d: [.35, -.42, .75], l: .55, k: [-.5, -1, -.2], v: 0, g: 0, n: 0, na: 1 } };
-const TAN = { h: [0, -.30, 0], hr: [0, 0, 0], th: [2, 0, 0], da: [0, 0, 0], ct: { p: [.37, 0, .02], y: 32, g: [.62, 1] }, cp: { p: [-.37, 0, .02], y: 32, g: [-.62, 1] }, tt: { d: [.05, -.45, .5], l: .42, k: [.6, -.5, -1], v: 0, g: 0, n: 0, na: 1 }, tp: { d: [-.05, -.45, .5], l: .42, k: [-.6, -.5, -1], v: 0, g: 0, n: 0, na: 1 } };
-const TANT = pha(TAN, { h: [0, -.305, .02], th: [3, 22, 0], tp: { d: [.12, -.02, 1], l: .985, k: [-.6, -1, 0], v: -75 } }), TANP = pha(TAN, { h: [0, -.305, .02], th: [3, -22, 0], tt: { d: [-.12, -.02, 1], l: .985, k: [.6, -1, 0], v: 75 } });
-const DUNG_THU = pha(THU, {}), CO = pha(THU, { h: [.05, -.05, .10], hr: [-4, 8, 0], th: [2, 6, 0], ct: { p: [.08, 0, .20], y: 30, g: [.25, 1] }, cp: { p: [-.10, .62, .30], y: 0, g: [-.1, 1], c: 50 }, tt: { d: [.25, -.35, .8], l: .6 }, tp: { d: [-.25, -.7, .3], l: .62, na: 1 } });
-const DA = pha(CO, { h: [.05, -.02, .13], hr: [-16, 20, 0], th: [-6, 8, 0], da: [2, 0, 0], ct: { p: [.08, 0, .19], y: 48, g: [.4, 1] }, cp: { p: [-.03, 1.28, .86], y: 0, g: [0, .3, 1], c: -55 }, tt: { d: [.5, -.3, .5], l: .62 }, tp: { d: [-.55, -.75, -.25], l: .8, na: .8 } });
+// xuống tấn: bật nhẹ mở hai chân, hạ hông; nắm tay thu ngang hông ngửa lên, đấm thì xoay úp
+const NAMT = { d: [.04, -1, .22], l: .56, k: [.12, .1, -1], v: -95, g: 0, n: 0, na: 1 }, NAMP = { d: [-.04, -1, .22], l: .56, k: [-.12, .1, -1], v: 95, g: 0, n: 0, na: 1 };
+const TAN = { h: [0, -.31, -.03], hr: [6, 0, 0], th: [-2, 0, 0], da: [0, 0, 0], ct: { p: [.38, 0, .0], y: 30, g: [.72, 1] }, cp: { p: [-.38, 0, .0], y: 30, g: [-.72, 1] }, tt: NAMT, tp: NAMP };
+const NHUN = pha(DUNG, { h: [0, -.10, -.01], hr: [8, 0, 0], ct: { g: [.35, 1] }, cp: { g: [-.35, 1] }, tt: NAMT, tp: NAMP });
+const BAT = pha(NHUN, { h: [0, -.02, 0], hr: [2, 0, 0], ct: { p: [.27, .07, .0], y: 24, c: 18, g: [.6, 1] }, cp: { p: [-.27, .07, .0], y: 24, c: 18, g: [-.6, 1] } }), LUN = pha(TAN, { h: [0, -.36, -.035], hr: [9, 0, 0] });
+const TANT = pha(TAN, { h: [.02, -.325, .0], hr: [5, 14, 0], th: [2, 22, 0], tp: { d: [-.52, -.03, .86], l: .97, k: [-.5, -1, 0], v: -75 }, tt: { d: [.06, -1, .08], l: .54 } }), TANP = pha(TAN, { h: [-.02, -.325, .0], hr: [5, -14, 0], th: [2, -22, 0], tt: { d: [.52, -.03, .86], l: .97, k: [.5, -1, 0], v: 75 }, tp: { d: [-.06, -1, .08], l: .54 } });
+// đá cao: co gối sát ngực -> bật cẳng chân -> thu gối -> hạ. Chân đá đi theo góc khớp; tay trái giữ thế che, tay phải kéo xuống lấy thăng bằng
+const TD = pha(THU, { cp: { w: 0 } }), DAY = pha(TD, { h: [.04, -.07, .10], hr: [4, -18, 0], cp: { p: [-.12, .05, -.22], c: 40, y: 20 } });
+const CO = pha(THU, { h: [.09, -.035, .20], hr: [-6, 4, 0], th: [8, -2, 0], da: [2, 0, 0], ct: { p: [.10, 0, .24], y: 28, g: [.35, 1] }, cp: { p: [-.10, .40, .2], y: 0, c: 10, g: [-.1, 1], w: 1, k: { n: 104, x: 6, g: 118, b: 25 } }, tt: { d: [-.05, -.25, 1], l: .62, k: [.4, -1, -.2], na: 1 }, tp: { d: [-.30, -.75, .55], l: .62, k: [-.5, -.3, -1], na: 1 } });
+const DA = pha(CO, { h: [.09, -.015, .25], hr: [-22, 12, 0], th: [4, 4, 0], da: [4, 0, 0], ct: { y: 45, g: [.5, 1] }, cp: { k: { n: 122, x: 2, g: 6, b: 45 } }, tt: { d: [.10, -.30, 1], l: .58 }, tp: { d: [-.35, -1, -.15], l: .80, k: [-.4, 0, -1] } });
+const THUC = pha(CO, { h: [.09, -.035, .22], hr: [-10, 4, 0], cp: { k: { n: 104, x: 5, g: 105, b: 25 } } }), HA = pha(TD, { h: [.05, -.07, .12], hr: [2, -14, 0], cp: { p: [-.12, .07, -.12], c: 25, y: 25, w: 0 } });
 export const DONG = {
   dung: { ten: 'Đứng', the: t => tho(DUNG, t) },
   thu: { ten: 'Thủ thế', the: t => tho(THU, t * 1.25, 1.4) },
   di: { ten: 'Đi', clip: 'walk', toc: 1.36, mocap: ai => ai === 'nam' ? { lac: .45, rong: 1.0, hop: .035 } : { lac: .75, rong: 1, hop: .018 } },
   chay: { ten: 'Chạy', clip: 'run', toc: 3.1, mocap: ai => ai === 'nam' ? { lac: .55, hop: .03 } : { lac: .75, hop: .015 } },
-  da: { ten: 'Đá cao', the: t => chuoi([[0, THU], [.35, THU], [.50, CO, 'da'], [.60, DA, 'nhanh'], [.72, DA], [.90, CO, 'em'], [1.15, THU, 'em'], [1.6, THU]], t, 1) },
-  tan: { ten: 'Xuống tấn', the: t => t < .35 ? chuoi([[0, DUNG], [.35, TAN, 'nhanh']], t) : chuoi([[0, TAN], [.55, TAN], [.65, TANT, 'nhanh'], [1.0, TANT], [1.1, TANP, 'nhanh'], [1.5, TANP], [1.75, TAN, 'em']], t - .35, 1) },
+  da: { ten: 'Đá cao', the: t => chuoi([[0, TD], [.40, TD], [.50, DAY, 'em'], [.63, CO, 'deu'], [.72, DA, 'nhanh'], [.78, DA], [.90, THUC, 'em'], [1.06, HA, 'deu'], [1.18, TD, 'nhanh'], [1.8, TD]], t, 1) },
+  tan: { ten: 'Xuống tấn', the: t => t < .62 ? chuoi([[0, DUNG], [.14, NHUN, 'em'], [.24, BAT, 'nhanh'], [.36, LUN, 'da'], [.62, TAN, 'em']], t) : tho(chuoi([[0, TAN], [.50, TAN], [.60, TANT, 'nhanh'], [1.05, TANT], [1.15, TANP, 'nhanh'], [1.6, TANP], [1.85, TAN, 'em']], t - .62, 1), t, .6) },
 };

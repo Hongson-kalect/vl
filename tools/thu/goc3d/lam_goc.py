@@ -89,7 +89,8 @@ def ngon_tay(sg, h, d):   # tách bốn ngón + ngón cái theo mảng liền �
     ds = next(q for q in ([v for v in mang(c) if len(v) > 9 and t[v].max() > .14 * k] for c in np.arange(.105, .158, .002) * k) if len(q) == 4); ra = {}
     for n, v in zip(('Index', 'Middle', 'Ring', 'Pinky'), ds):
         tv = t[v]; L_ = tv.max() - tv.min(); dau = co[v][tv > tv.max() - L_ * .3].mean(0); goc_ = co[v][tv < tv.min() + L_ * .35].mean(0); u = (dau - goc_) / np.linalg.norm(dau - goc_); dau = dau + u * (tv.max() - (dau - h) @ d); l = {'Index': .084, 'Middle': .092, 'Ring': .086, 'Pinky': .070}[n] * k; a = dau - u * l; ra[n] = (a, a + u * l * .47, dau)
-    v = min(mang(.066 * k), key=lambda v: r[v, 1].mean()); tv = r[v] @ np.array([0, -1., 0]); L_ = np.ptp(t[v]); dau = co[v][t[v] > t[v].max() - L_ * .35].mean(0); goc_ = co[v][t[v] < t[v].min() + L_ * .35].mean(0); u = (dau - goc_) / np.linalg.norm(dau - goc_); ra['Thumb'] = (dau - u * .058 * k, dau - u * .028 * k, dau + u * .004); print('NGON', sg, {n: np.round((q[2] - q[0]), 3).tolist() for n, q in ra.items()}); return ra
+    # ngón cái: mảng nằm phía trước và KHÔNG chạm tới đầu bốn ngón kia (trước đây lấy nhầm ngón giữa ở tay trái nữ)
+    v = next(min(q, key=lambda v: r[v, 1].mean()) for q in ([v for v in mang(c) if t[v].max() < .150 * k and r[v, 1].mean() < -.03 * k] for c in [.066 * k] + list(np.arange(.05, .10, .003) * k)) if q); tv = r[v] @ np.array([0, -1., 0]); L_ = np.ptp(t[v]); dau = co[v][t[v] > t[v].max() - L_ * .35].mean(0); goc_ = co[v][t[v] < t[v].min() + L_ * .35].mean(0); u = (dau - goc_) / np.linalg.norm(dau - goc_); ra['Thumb'] = (dau - u * .058 * k, dau - u * .028 * k, dau + u * .004); print('NGON', sg, {n: np.round((q[2] - q[0]), 3).tolist() for n, q in ra.items()}); return ra
 ar = bpy.data.armatures.new('Armature'); ao = bpy.data.objects.new('Armature', ar); bpy.context.scene.collection.objects.link(ao); bpy.context.view_layer.objects.active = ao; bpy.ops.object.mode_set(mode='EDIT')
 def xg(n, a, b, cha=None):
     e = ar.edit_bones.new('mixamorig' + n); e.head = a; e.tail = b
@@ -101,7 +102,7 @@ for s, S in ((1, 'Left'), (-1, 'Right')):
     p = {n: P(n, s, .02 if n[:2] in ('Fi', 'Th') else .05) for n in ('Sh0', 'Arm', 'ForeArm', 'Hand', 'Fi1', 'Fi2', 'Fi3', 'Th1', 'Th2', 'UpLeg', 'Leg', 'Foot')}
     xg(S + 'Shoulder', p['Sh0'], p['Arm'], 'Spine2'); xg(S + 'Arm', p['Arm'], p['ForeArm'], S + 'Shoulder'); xg(S + 'ForeArm', p['ForeArm'], p['Hand'], S + 'Arm'); xg(S + 'Hand', p['Hand'], p['Fi1'], S + 'ForeArm')
     d_ = p['Fi3'] - p['Hand']; NG[S] = ngon_tay(s, np.array(p['Hand']), np.array(d_) / d_.length)
-    for n, (a, b, c) in NG[S].items(): xg(f'{S}Hand{n}1', Vector(a), Vector(b), S + 'Hand'); xg(f'{S}Hand{n}2', Vector(b), Vector(c), f'{S}Hand{n}1')
+    for n, (a, b, c) in NG[S].items(): xg(f'{S}Hand{n}1', Vector(a), Vector(b), S + 'Hand'); m_ = b + (c - b) * (1 if n == 'Thumb' else .54); xg(f'{S}Hand{n}2', Vector(b), Vector(m_), f'{S}Hand{n}1'); n == 'Thumb' or xg(f'{S}Hand{n}3', Vector(m_), Vector(c), f'{S}Hand{n}2')   # ngón cái hai đốt, bốn ngón kia ba đốt để nắm kín
     f = p['Foot']; ban = co[(co[:, 2] < .05 * CAO) & (np.sign(co[:, 0]) == s)]; mui = ban[:, 1].min(); gan = f.y + (mui - f.y) * .62; tx_ = ban[ban[:, 1] < mui + .06][:, 0].mean()
     xg(S + 'UpLeg', p['UpLeg'], p['Leg'], 'Hips'); xg(S + 'Leg', p['Leg'], f, S + 'UpLeg'); b1 = Vector((f.x + (tx_ - f.x) * .62, gan, .022)); xg(S + 'Foot', f, b1, S + 'Leg'); xg(S + 'ToeBase', b1, Vector((tx_, mui, .018)), S + 'Foot')
 bpy.ops.object.mode_set(mode='OBJECT'); bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); ao.select_set(True); bpy.context.view_layer.objects.active = ao
@@ -135,7 +136,7 @@ for S in ('Left', 'Right'):
                 elif i in w: ob.vertex_groups[i].remove([v.index])
 sm = lambda x: (lambda y: y * y * (3 - 2 * y))(min(1, max(0, x)))
 for sg, S in ((1, 'Left'), (-1, 'Right')):   # ngón tay: mỗi điểm theo đúng một ngón gần nhất
-    h = np.array(B_[S + 'Hand'].head_local); d = NG[S]['Middle'][2] - h; d /= np.linalg.norm(d); cua = [gx[S + 'Hand']] + [gx[f'{S}Hand{n}{i}'] for n in NG[S] for i in (1, 2)]; dem = {n: 0 for n in NG[S]}
+    h = np.array(B_[S + 'Hand'].head_local); d = NG[S]['Middle'][2] - h; d /= np.linalg.norm(d); cua = [gx[S + 'Hand']] + [gx[f'{S}Hand{n}{i}'] for n in NG[S] for i in ((1, 2) if n == 'Thumb' else (1, 2, 3))]; dem = {n: 0 for n in NG[S]}
     for v in me.vertices:
         c = np.array(v.co); r = c - h; t = r @ d
         if t < .025 or np.linalg.norm(r) > .25 or np.sign(c[0]) != sg: continue
@@ -143,11 +144,11 @@ for sg, S in ((1, 'Left'), (-1, 'Right')):   # ngón tay: mỗi điểm theo đ�
         for n, (a, b, e) in NG[S].items(): u = (e - a) / np.linalg.norm(e - a); k = (c - a) @ u; co_[n] = (np.linalg.norm(c - a - u * min(k, np.linalg.norm(e - a))), k, (b - a) @ u)
         n = min(co_, key=lambda q: co_[q][0] + (max(0, -co_[q][1]) * .6)); kc, k, l1 = co_[n]
         if n == 'Thumb' and kc > .026: n = min((q for q in co_ if q != 'Thumb'), key=lambda q: co_[q][0]); kc, k, l1 = co_[n]
-        r_ = .016 if n == 'Thumb' else .011; w1 = sm(k / r_ + .5); w2 = sm((k - l1) / .012 + .5); W_ = {'': 1 - w1, n + '1': w1 * (1 - w2), n + '2': w1 * w2}; dem[n] += w1 > .5
+        r_ = .016 if n == 'Thumb' else .011; w1 = sm(k / r_ + .5); w2 = sm((k - l1) / .012 + .5); l2 = np.linalg.norm(NG[S][n][2] - NG[S][n][1]) * .54; w3 = 0 if n == 'Thumb' else sm((k - l1 - l2) / .009 + .5); W_ = {'': 1 - w1, n + '1': w1 * (1 - w2), n + '2': w1 * w2 * (1 - w3), n + '3': w1 * w2 * w3}; dem[n] += w1 > .5
         for q in cua: ob.vertex_groups[q].remove([v.index])
         t0 = sum(q.weight for q in v.groups); f = 1 if t > .04 else 1 / (1 + t0)
         for q, w in W_.items():
-            if w > .001: ob.vertex_groups[gx[S + 'Hand' + q]].add([v.index], w * f, 'REPLACE')
+            if w > .001: ob.vertex_groups[gx[S + 'Hand' + q]].add([v.index], float(w * f), 'REPLACE')
         if t > .04: [ob.vertex_groups[q.group].remove([v.index]) for q in list(v.groups) if q.group not in cua]
     print('ngón', S, dem)
 bpy.ops.object.vertex_group_normalize_all(lock_active=False); at = me.attributes.new('_ID', 'FLOAT', 'POINT'); at.data.foreach_set('value', np.arange(len(me.vertices), dtype=np.float32))   # số thứ tự điểm: áo, tóc dùng để giấu phần thân bị che

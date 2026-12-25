@@ -15,6 +15,9 @@
 | Làm gì | Mong đợi | Đã kiểm |
 |---|---|---|
 | Sáu động tác, nam và nữ | màu như Tripo, không áo tóc thêm | ✅ |
+| Đá cao | co gối, bật cẳng, thu gối rồi mới hạ; tay giữ thế | ✅ ảnh chín thời điểm, hai góc (nam) |
+| Xuống tấn | chân bật mở, không trượt; nắm tay thu hông, đấm thẳng trước mặt | ✅ ảnh, nam và nữ |
+| Nắm tay | không rách lưới, ngón gập vào lòng | ✅ tay trái nam, nữ; ◐ nắm chưa thật kín khi soi gần |
 | Xoay quanh nữ | hai tay đồng màu da, không còn đường đen | ✅ sáu góc mỗi tay |
 
 **Bộ hướng C (nam, `?kieu=c`, đã ngừng):**

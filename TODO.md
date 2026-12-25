@@ -1526,3 +1526,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: mẫu giao diện bản 29 (190 §4.0a24) rà bằng plugin Game UI Design: trận hai góc, hồi chiêu, máu thấp, chấm bậc + «đeo», thiếu bạc. Chờ chọn tên nút góc.
 - 2026-12-25: Nhân vật 3D: chốt tạm dùng bản Tripo nguyên màu cho nam, nữ; xoá đường đen ở hai tay nữ (`va_tay_nu.py`); `goc.html` mặc định mở bản này.
 - 2026-12-25: mẫu giao diện bản 30 (190 §4.0a25): tên trong nút góc, thanh máu mỏng, bản đồ nhỏ thu lại, tab có nền, icon túi nhỏ, bỏ lọc hàng người. Chờ người dùng xem.
+- 2026-12-25: Nhân vật 3D: viết lại đá cao, xuống tấn (lỗi ở động tác, không phải xương chân); sửa xương ngón cái tay trái nữ, thêm đốt ngón thứ ba.

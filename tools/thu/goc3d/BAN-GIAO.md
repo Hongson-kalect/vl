@@ -30,5 +30,7 @@
    - Đưa thẳng ảnh mẫu C (cả người mặc đồ) cho máy dựng một khối: sát mẫu hơn hẳn (`ca_nguoi.py`, ảnh `tai/nam_ca_nguoi.jpg`). Chưa gắn xương; tóc, áo dính liền thân. Tripo làm việc tương tự tốn 30 điểm / người, **chưa được phép tiêu**. Đang chờ người dùng chọn.
    - **Người dùng chốt (2026-12-25): tạm dùng BẢN TRIPO nguyên màu**, không áo tóc tự làm. Hình bị chê là do phần tự tô, tự nắn, không phải bản Tripo. `goc.html` mặc định mở bản này (`?kieu=cu` áo tóc tả thực, `?kieu=c` nặn tay, đã bỏ).
    - Đã xoá đường đen ở hai tay nữ: `va_tay_nu.py` → `nu_mau_sua.jpg` (ảnh gốc `nu_mau.jpg` giữ nguyên). Dựng lại nữ thì dùng `nu_mau_sua.jpg`.
+   - **Đá cao, xuống tấn bị chê (2026-12-25): xương tay chân ổn, lỗi ở động tác.** Bẻ riêng từng khớp hông, gối đều đẹp. Đã viết lại: chân đá đi theo góc khớp (`cp.w`, `cp.k` trong `goc_dong.js`), tấn bật nhẹ mở chân thay vì trượt. Lỗi xương thật chỉ có ở bàn tay: ngón cái tay trái nữ bị đặt vào ngón giữa (đã sửa trong `lam_goc.py`); bốn ngón nay ba đốt để nắm kín.
+   - Bộ xương nay 50 xương (thêm đốt thứ ba cho 8 ngón).
 2. Cầm kiếm đánh thử: gắn kiếm vào tay phải, 2–3 đòn đơn lấy từ kho đòn đã có. Xong khi có video đòn đánh, tay nắm đúng chuôi, đòn dứt khoát và nhanh. Ngón tay đã có xương riêng; `the(P)` nhận khoá thế, cần thêm hướng lưỡi kiếm.
 3. Sau cả hai: thử đưa vào trận 3D, đo số khung hình trên điện thoại.
