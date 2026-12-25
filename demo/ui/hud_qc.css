@@ -87,3 +87,21 @@ html.qc #u-khung #qc-tt .xau button{background:#7a2318e6;border-color:#e58a7a;co
 html.qc #u-top .u-chip.tt{display:none}
 @media(max-height:500px){html.qc #qc-tt{bottom:56px}html.qc #u-khung #qc-tt button{font-size:10px;line-height:16px;padding:0 6px}}
 @media(min-width:1500px) and (min-height:760px){html.qc #qc-tt{bottom:80px}html.qc #u-khung #qc-tt button{font-size:13px;line-height:21px}}
+/* ô bạc đủ rộng cho số lớn; nút phải nhỏ hơn 10%; Tuỳ chọn đứng cạnh Nhật ký; tên nơi xuống dưới hai nút */
+html.qc #u-khung #gd-sang .bac{min-width:58px;justify-content:center}
+html.qc #u-khung #qc-tt button[hidden]{display:none}
+html.qc :is(#qc-hang,#qc-to){--n:43px}
+html.qc #qc-to{bottom:74px}
+html.qc #gd-trai{left:calc(var(--n) + 22px);right:auto;top:6px}
+html.qc #u-khung #gd-trai button{width:var(--n);min-width:0;padding:0;margin:0;gap:1px}
+html.qc #u-khung #gd-trai img{box-sizing:border-box;width:var(--n);height:var(--n);padding:8px;border-radius:50%;border:2px solid #b7a77c;background:radial-gradient(circle at 40% 35%,#f4ecd6,#c9bb95 70%,#9d8e68);box-shadow:0 0 0 2px #221e18,0 3px 6px #0006}
+html.qc #u-khung #gd-trai em{font:700 11px/13px 'Alegreya Sans',sans-serif;color:#fdf8ea;text-shadow:0 0 2px #000,0 1px 2px #000,0 0 3px #000}
+html.qc #gd-noi{left:8px;top:calc(var(--n) + 24px)}
+html.qc #u-khung #u-nk{top:calc(var(--n) + 46px)}
+@media(max-height:500px){html.qc :is(#qc-hang,#qc-to){--n:36px}html.qc #qc-to{bottom:62px}html.qc #u-khung #gd-sang .bac{min-width:52px}html.qc #u-khung #gd-trai img{padding:7px}html.qc #u-khung #gd-trai em{font-size:10px;line-height:12px}}
+@media(min-width:1500px) and (min-height:760px){html.qc :is(#qc-hang,#qc-to){--n:58px}html.qc #qc-to{bottom:96px}html.qc #u-khung #gd-sang .bac{min-width:72px}html.qc #u-khung #gd-trai img{padding:12px}html.qc #u-khung #gd-trai em{font-size:13px;line-height:16px}}
+/* chữ dưới nút phải dưới nhỏ theo biểu tượng */
+html.qc :is(#qc-hang,#qc-to) em{font-size:10px;line-height:12px}
+@media(max-height:500px){html.qc :is(#qc-hang,#qc-to) em{font-size:9px;line-height:11px}}
+@media(min-width:1500px) and (min-height:760px){html.qc :is(#qc-hang,#qc-to) em{font-size:11.5px;line-height:14px}}
+@media(max-height:500px){html.qc #qc-hang{gap:11px}}

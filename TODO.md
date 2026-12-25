@@ -1592,3 +1592,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - ✅ Giao diện đợt 9 (2026-12-25): chân dung từ ngực, ló khỏi vòng; bạc + tháng một hàng; ảnh ✕ / người (`t312 --ve --xuat thoat mot_nguoi`); nút phải bớt màu.
 - ✅ Nhân vật 3D: sửa theo 42 ghi chú trên trang xem (2026-12-25): nắm đấm, 9 đòn kiếm, đi / chạy, ngã / dậy, 5 đòn đấm đá; bỏ Áp nhanh, Lùi gấp; ghi chú tự về kho của trang. Chờ người dùng xem lại.
 - ✅ Buff / debuff hai hàng cạnh chân dung (2026-12-25).
+- ✅ Màn chính (2026-12-25): hàng buff không quá ô tháng, ô bạc rộng sẵn, Tuỳ chọn cạnh Nhật ký, nút + chữ phải dưới nhỏ 10%.

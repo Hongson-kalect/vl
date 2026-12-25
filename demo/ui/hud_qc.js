@@ -34,10 +34,26 @@
     if (S.tac_nghen && S.tac_nghen.ngay > 0) xau.push([`Tắc kinh mạch ${soThang(S.tac_nghen.ngay)}th`, 'Tắc nghẽn kinh mạch']);
     (S.buff || []).forEach(b => { const v = Math.round(b.ti_le * 100), c = `${STATN[b.chi_so] || b.chi_so} ${v > 0 ? '+' : ''}${v}%`; (v < 0 ? xau : tot).push([`${c} ${thang(b.het)}th`, `${c}, còn ${thang(b.het)} tháng`]); });
     if (S.tag.includes('an_than')) tot.push(['Ẩn thân', 'Đang ẩn thân: khó bị nhận ra, chỉ số chiến đấu −20%']);
-    const n = kh.classList.contains('thap') ? 2 : 3;     // màn thấp: hai nhãn mỗi hàng, khỏi che công trình
-    const hang = (ds, k) => ds.length ? `<div class="${k}">${ds.slice(0, n).map(x => `<button title="${x[1]}">${x[0]}</button>`).join('')}${ds.length > n ? `<button title="${ds.slice(n).map(x => x[0]).join(', ')}">+${ds.length - n}</button>` : ''}</div>` : '';
-    const h = hang(tot, 'tot') + hang(xau, 'xau'); if (bang.innerHTML !== h) bang.innerHTML = h;
+    const hang = (ds, k) => ds.length ? `<div class="${k}">${ds.map(x => `<button title="${x[1]}">${x[0]}</button>`).join('')}</div>` : '';
+    const h = hang(tot, 'tot') + hang(xau, 'xau'); if (h !== cuoiTT) { cuoiTT = h; bang.innerHTML = h; }
+    vuaKhit();
   }
+  // mỗi hàng không dài quá mép phải ô tháng năm: thừa thì gộp «+N»
+  let cuoiTT = '';
+  function vuaKhit() {
+    const lich = document.querySelector('#gd-sang span'); if (!lich || !bang.offsetParent) return;
+    const het = lich.getBoundingClientRect().right;
+    bang.querySelectorAll('div').forEach(d => {
+      const ds = [...d.querySelectorAll('button:not(.them)')]; let them = d.querySelector('.them'); ds.forEach(x => x.hidden = false); if (them) them.remove(); them = null;
+      const an = [];
+      while (d.lastElementChild && [...d.children].filter(x => !x.hidden).pop().getBoundingClientRect().right > het) {
+        const x = ds.filter(v => !v.hidden).pop(); if (!x) break; x.hidden = true; an.unshift(x.textContent);
+        if (!them) { them = document.createElement('button'); them.className = 'them'; d.appendChild(them); }
+        them.textContent = '+' + an.length; them.title = an.join(', ');
+      }
+    });
+  }
+  addEventListener('resize', () => setTimeout(vuaKhit, 50));
   bang.onclick = e => { if (e.target.closest('button')) U.mo('hs'); };
   const ve0 = U.ve; U.ve = function () {
     ve0.apply(this, arguments); if (typeof S === 'undefined' || !S || !S.hero) return;

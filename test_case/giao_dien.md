@@ -129,3 +129,4 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 | P55 | Dải người, mục bên trái, «Tương tác» | Đổi người, đổi mục; «Tương tác» về hộp nói chuyện | ✅ |
 | P56 | Màn chính | Chân dung từ ngực trở lên, đầu ló khỏi vòng; bạc và tháng năm một hàng, chữ mảnh; ✕ và biểu tượng người là ảnh vẽ; biểu tượng nút phải nhạt màu hơn | ✅ 812×375, 1920×958 |
 | P57 | Có buff, thương tích | Hai hàng cạnh chân dung: xanh (lợi), đỏ (hại), kèm số tháng còn; quá nhiều thì «+N»; chạm mở hồ sơ; nhãn thương tích không còn ở góc phải trên | ✅ thử bằng cách gán tay buff / thương; ⬜ chạm mở hồ sơ |
+| P58 | Nhiều trạng thái, bạc lớn | Mỗi hàng buff / debuff không dài quá mép phải ô tháng năm (thừa gộp «+N»); ô bạc rộng sẵn; Tuỳ chọn cạnh Nhật ký; nút và chữ phải dưới nhỏ 10% | ✅ 812×375, 1920×958, bạc 123456 |
