@@ -1588,3 +1588,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - ✅ Chân dung tăng ni (2026-12-25): ni cô đội mũ ni + tăng bào; còn mở: ảnh ni cô già (tn41) thừa tóc sau mũ.
 - 2026-12-25: nhân vật 3D: kiếm hết xiên qua ngực, đùi ở các đòn (`goc_tranh.js`, đo bằng `do_xien.html`); trang xem thêm nút Cận tay.
 - ✅ Giao diện đợt 7 (2026-12-25): khung vàng góc phải, chân dung +10%, thêm thanh Nội lực, số to hơn, bỏ mùa trong ngoặc, nhật ký 9px, bỏ ghi «Đi trong khu», ✕ và ô số người to hơn.
+- ✅ Giao diện đợt 8 (2026-12-25): bố cục nút tròn (`?hud=cu` về cũ) + màn xem người có «Thuộc tính» bật riêng. Chưa: chỉ số số của NPC (game chưa có luật lộ).

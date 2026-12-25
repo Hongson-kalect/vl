@@ -121,3 +121,9 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 | P47 | Ba thanh | Khí huyết, Nội lực, Tâm lực cùng một dòng, số to hơn; ngày tháng không còn mùa trong ngoặc | ✅ |
 | P48 | Đi giữa địa điểm trong nút | Nhật ký (chữ 9px) không ghi dòng «Đi trong khu» | ✅ vào khách điếm |
 | P49 | Góc phải trên | ✕ và ô số người to hơn | ✅ |
+| P50 | Màn chính (cảnh `gd_xem_nguoi`) | Chân dung tròn + tên, tháng, bạc, ba thanh ở trái dưới; năm nút tròn và hai nút to ở phải dưới; bánh răng cạnh ✕. Thay cho P46 (khung vàng chỉ còn ở `?hud=cu`) | ✅ 812×375, 1920×958 |
+| P51 | «Hành động», «Công pháp», «Túi đồ», «Quan hệ», «Hệ thống», «Mô phỏng», «Sang tháng» | Mở đúng màn / sang đúng tháng | ✅ (Công pháp, Hệ thống chưa bấm) |
+| P52 | Nút Nhật ký | Bấm thì ghim / cất; dòng mới tự hiện 5 giây | ⬜ |
+| P53 | «Xem» trong hộp nói chuyện | Màn xem người; chưa quen thì cảnh giới, công pháp «chưa rõ» | ✅ 812×375 |
+| P54 | «Thuộc tính» | Bật bảng riêng, «Đóng» hoặc bấm ngoài thì tắt | ✅ bật; ⬜ đóng |
+| P55 | Dải người, mục bên trái, «Tương tác» | Đổi người, đổi mục; «Tương tác» về hộp nói chuyện | ⬜ |

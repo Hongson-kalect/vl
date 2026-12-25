@@ -1,0 +1,44 @@
+/* màn xem người (xem_nguoi.js): nền mực tối, chữ ngà */
+#u-nguoi{position:absolute;inset:0;z-index:60;display:none;flex-direction:column;gap:8px;padding:8px 14px;box-sizing:border-box;color:#eee6d2;background:radial-gradient(ellipse at 40% 45%,#3a3630,#141210);font-size:13px}
+#u-nguoi.mo{display:flex}
+#u-nguoi button{font:inherit;color:inherit;cursor:pointer;margin:0;min-height:0;min-width:0;text-shadow:none}
+#u-nguoi .xn-x{position:absolute;left:12px;top:12px;width:44px;height:44px;border-radius:50%;border:2px solid #c9b57e;background:#23201c;color:#f0dc9a;font-size:22px;font-weight:900;padding:0;z-index:3}
+#u-nguoi .xn-dai{display:flex;gap:6px;justify-content:safe center;margin:0 56px;overflow-x:auto;flex:0 0 auto}
+#u-nguoi .xn-dai button{flex:0 0 76px;padding:0;border:2px solid #6d6450;border-radius:4px;background:#d9d2c2;overflow:hidden;display:flex;flex-direction:column}
+#u-nguoi .xn-dai button.quen{border-color:#5a9a4a}#u-nguoi .xn-dai button.thu{border-color:#c0392b}
+#u-nguoi .xn-dai button.on{border-color:#f0c860;box-shadow:0 0 8px #f0c86099}
+#u-nguoi .xn-dai .cd{display:block;width:100%;height:76px;overflow:hidden}
+#u-nguoi .xn-dai .cd *,#u-nguoi .xn-hinh .cd *{width:100%!important;height:100%!important;object-fit:cover;object-position:top;display:block}
+#u-nguoi .xn-dai b{display:block;background:#1d1a16;color:#eee6d2;font-size:11px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+#u-nguoi .xn-than{flex:1;min-height:0;display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1.3fr);gap:16px;width:100%;max-width:1100px;margin:0 auto}
+#u-nguoi nav{display:flex;flex-direction:column;gap:8px;justify-content:center}
+#u-nguoi nav button{height:36px;border:1px solid #6d6450;border-radius:3px;background:linear-gradient(#e9e2cf,#c9c0a8);color:#2a2016;font-weight:700}
+#u-nguoi nav button.on{background:linear-gradient(#4a443a,#23201c);color:#f0dc9a;border-color:#f0c860}
+#u-nguoi .xn-hinh{display:flex;flex-direction:column;align-items:center;min-height:0;gap:4px}
+#u-nguoi .xn-hinh .cd{display:block;flex:1;min-height:0;width:100%;max-width:380px}
+#u-nguoi .xn-hinh .cd *{object-fit:contain!important;object-position:bottom!important}
+#u-nguoi .xn-hc{position:relative;width:80%;max-width:300px;height:6px;background:#0008;border:1px solid #6d6450;flex:0 0 auto}
+#u-nguoi .xn-hc i{position:absolute;top:0;bottom:0}
+#u-nguoi .xn-tin{overflow:auto;min-height:0;padding:4px 2px;align-self:center;max-height:100%}
+#u-nguoi h4{margin:0 0 6px;padding:2px 14px;font-size:13px;color:#2a1d08;background:linear-gradient(90deg,#f0d27a,#f0d27a00);border-radius:3px}
+#u-nguoi .xn-h{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:3px 0;border-bottom:1px solid #ffffff14}
+#u-nguoi .xn-h em{font-style:normal;text-align:right;color:#b5aa8c}
+#u-nguoi .xn-h button{background:none;border:0;border-bottom:1px dotted #f0dc9a;color:#f0dc9a;padding:0}
+#u-nguoi .xn-the{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+#u-nguoi .tag{background:#4a443a;color:#f4eedd;border:1px solid #8a7c5c;border-radius:3px;padding:1px 8px;font-size:12px}
+#u-nguoi .m{color:#b5aa8c}
+#u-nguoi .xn-chan{display:flex;justify-content:flex-end;gap:10px;flex:0 0 auto}
+#u-nguoi .xn-nut{height:34px;padding:0 20px;border-radius:17px;border:2px solid #c9b57e;background:linear-gradient(#3a352d,#1d1a16);color:#f4eedd;font-weight:700}
+#u-nguoi .xn-pop{position:absolute;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;z-index:4}
+#u-nguoi .xn-hop{width:min(420px,92%);max-height:92%;overflow:auto;background:#24211d;border:2px solid #c9b57e;border-radius:6px;padding:12px 16px}
+#u-nguoi .xn-hop .xn-nut{display:block;margin:10px auto 0}
+#u-hoi .dau [data-xem]{min-height:26px;height:26px;padding:0 12px;margin-left:8px;align-self:center}
+@media(max-height:500px){
+  #u-nguoi{gap:4px;padding:4px 10px;font-size:12px}
+  #u-nguoi .xn-x{width:38px;height:38px;font-size:19px;left:8px;top:6px}
+  #u-nguoi .xn-dai button{flex-basis:56px}#u-nguoi .xn-dai .cd{height:48px}#u-nguoi .xn-dai b{font-size:10px;line-height:13px}
+  #u-nguoi .xn-than{grid-template-columns:100px minmax(0,1fr) minmax(0,1.3fr);gap:10px}
+  #u-nguoi nav button{height:32px}
+  #u-nguoi .xn-h{padding:1px 0;grid-template-columns:76px minmax(0,1fr)}
+  #u-nguoi .xn-nut{height:30px}
+}

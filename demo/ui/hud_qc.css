@@ -1,0 +1,63 @@
+/* bố cục nút tròn (hud_qc.js). --p = cỡ chân dung, --n = cỡ nút */
+#qc-hang,#qc-to,#qc-ten,#qc-sach{display:none}
+html.qc #u-khung{--p:104px;--n:48px}
+html.qc #qc-hang,html.qc #qc-to,html.qc #qc-sach{position:absolute;z-index:37;display:flex;gap:10px;align-items:flex-end}
+html.qc #qc-hang{right:10px;bottom:6px}
+html.qc #qc-to{right:12px;bottom:calc(var(--n) + 30px);gap:12px}
+html.qc #qc-sach{left:8px;top:6px}
+html.qc #u-khung :is(#qc-hang,#qc-to,#qc-sach) button{display:flex;flex-direction:column;align-items:center;gap:1px;width:auto;min-width:var(--n);min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;cursor:pointer}
+html.qc :is(#qc-hang,#qc-to,#qc-sach) span{display:flex;align-items:center;justify-content:center;width:var(--n);height:var(--n);border-radius:50%;border:2px solid #b7a77c;background:radial-gradient(circle at 40% 35%,#f4ecd6,#c9bb95 70%,#9d8e68);box-shadow:0 0 0 2px #221e18,0 3px 6px #0006}
+html.qc :is(#qc-hang,#qc-to,#qc-sach) img{width:62%;height:62%;object-fit:contain}
+html.qc :is(#qc-hang,#qc-to,#qc-sach) em{font:700 11px/13px 'Alegreya Sans',sans-serif;font-style:normal;color:#fdf8ea;white-space:nowrap;text-shadow:0 0 2px #000,0 1px 2px #000,0 0 3px #000}
+html.qc #u-khung #qc-to button{min-width:calc(var(--n) + 10px)}
+html.qc #qc-to span{width:calc(var(--n) + 10px);height:calc(var(--n) + 10px);border-color:#e0c36a}
+html.qc #qc-to button:disabled{opacity:.45}
+/* khối nhân vật trái dưới */
+html.qc #gd-chi{left:6px;right:auto;bottom:6px;flex-direction:row;align-items:flex-end}
+html.qc #gd-chi .nen{display:none}
+html.qc #gd-chi .mat{width:var(--p);height:var(--p);border-radius:50%;overflow:hidden;border:3px solid #b7a77c;box-shadow:0 0 0 2px #221e18,0 3px 8px #0007;background:radial-gradient(circle at 50% 30%,#f4e6bd,#c9a95f);-webkit-mask:none;mask:none;position:relative;z-index:1}
+html.qc #gd-chi .mat>*{width:100%;height:100%!important;object-fit:cover;object-position:top}
+html.qc #gd-chi .mat img,html.qc #gd-chi .mat canvas{width:100%;height:100%;object-fit:cover;object-position:top}
+html.qc #gd-chi .so{margin:0 0 4px -14px;padding:4px 12px 4px 22px;gap:10px;background:#1d1a16d9;border:1px solid #b7a77c;border-radius:0 14px 14px 0}
+html.qc #gd-chi .cot s{color:#f4eedd;font-size:12px}
+html.qc #gd-chi .th{width:80px;background:#0008;border-color:#0000}
+html.qc #qc-ten{display:block;position:absolute;z-index:38;left:6px;bottom:2px;width:var(--p);text-align:center;font:700 12px/17px 'Alegreya Sans',sans-serif;color:#f4eedd;background:#1d1a16e6;border:1px solid #b7a77c;border-radius:9px;white-space:nowrap;overflow:hidden;pointer-events:none}
+/* ngày tháng, bạc: nằm trên ba thanh */
+html.qc #gd-sang{display:contents}
+html.qc #gd-sang button{display:none!important}
+html.qc #gd-sang :is(span,.bac){position:absolute;z-index:36;left:calc(var(--p) + 14px);width:auto;font:700 12px/20px 'Alegreya Sans',sans-serif;color:#f4eedd;text-shadow:none;background:#1d1a16d9;border:1px solid #b7a77c;border-radius:11px;padding:0 12px;white-space:nowrap}
+html.qc #gd-sang span{bottom:66px}
+html.qc #gd-sang .bac{bottom:40px;display:flex;align-items:center;gap:4px}
+/* góc phải trên: ✕ rồi bánh răng */
+html.qc #gd-trai{left:auto;right:64px;top:8px;display:flex;flex-direction:row}
+html.qc #gd-trai [data-u="ht"]{display:none}
+/* tên nơi và nhật ký góc trái trên */
+html.qc #gd-noi{left:calc(var(--n) + 20px);top:10px;bottom:auto;right:auto}
+html.qc #u-khung #u-hd{opacity:0;pointer-events:none;left:auto;right:calc(var(--n) * 4 + 50px);bottom:calc(var(--n) + 26px)}
+html.qc #u-khung #u-nk{left:8px;top:calc(var(--n) + 26px);width:270px;height:auto;max-height:120px;display:none}
+html.qc #u-khung:is(.qc-nk,.qc-loe) #u-nk{display:block}
+/* ẩn theo cùng các màn che như khối nhân vật */
+html.qc #u-khung:has(#u-ngan.mo,#u-bando.mo,#u-hoi.mo,#u-nguoi.mo,#u-cong.mo,#u-duong.mo,#u-gap.mo,#u-cm.mo,#u-tht.mo) :is(#qc-hang,#qc-to,#qc-ten,#qc-sach){display:none}
+html.qc #u-khung:has(#u-bando.mo) #gd-sang{display:none}
+html.qc #u-khung.co-odo :is(#qc-hang,#qc-to,#qc-ten){display:none}
+@media(max-height:500px){
+  html.qc #u-khung{--p:78px;--n:40px}
+  html.qc #qc-hang,html.qc #qc-to{gap:7px}
+  html.qc :is(#qc-hang,#qc-to,#qc-sach) em{font-size:10px;line-height:12px}
+  html.qc #qc-to{bottom:calc(var(--n) + 26px)}
+  html.qc #gd-chi .so{margin-left:-12px;padding:2px 8px 2px 18px;gap:7px}
+  html.qc #gd-chi .th{width:58px}
+  html.qc #gd-sang :is(span,.bac){font-size:11px;line-height:18px;padding:0 9px}
+  html.qc #gd-sang span{bottom:54px}html.qc #gd-sang .bac{bottom:32px}
+  html.qc #qc-ten{font-size:11px;line-height:15px}
+  html.qc #u-khung #u-nk{width:210px;max-height:90px}
+}
+@media(min-width:1500px) and (min-height:760px){
+  html.qc #u-khung{--p:140px;--n:64px}
+  html.qc :is(#qc-hang,#qc-to,#qc-sach) em{font-size:13px;line-height:16px}
+  html.qc #qc-to{bottom:calc(var(--n) + 36px)}
+  html.qc #gd-chi .th{width:104px}
+  html.qc #gd-chi .cot s{font-size:13px}
+  html.qc #gd-sang span{bottom:80px}html.qc #gd-sang .bac{bottom:52px}
+  html.qc #qc-ten{font-size:13px;line-height:19px}
+}
