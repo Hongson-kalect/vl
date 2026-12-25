@@ -50,3 +50,21 @@ Game nạp Alegreya từ Google Fonts như mẫu; mất mạng thì dùng phông
 
 ## Chưa kiểm
 Điện thoại thật; đeo / tháo / mua / dùng qua giao diện mới; lưu, tải; phần lớn trò nhỏ.
+
+## Đợt 2: phố theo mẫu (2026-12-25)
+Sửa sai của đợt 1: đợt đó chỉ sơn lại màn cũ. Đợt này thay bố cục theo `190` §4.0a8…a21 và thay luôn chân dung.
+
+Khác mẫu, tự quyết:
+- Tên nút ghi cạnh các tab (máy tính); mẫu không ghi.
+- Chưa làm phóng to / thu nhỏ cảnh và dạng danh sách rút gọn.
+- Trang trí động của bản 24 (khói, lá rơi) chưa đưa vào.
+- Nút «Hành động ở đây» vẫn giữ cho việc của phố (không thuộc nhà nào).
+
+Chỗ game không có như mẫu:
+- Ván mới chưa hộ NPC nào có nhà, nên tab Nhà võ giả chỉ có «Nhà của bạn», «Nhà dân». Người chơi chưa ghé, chưa mua được từ màn này.
+- Dấu «!» chỉ đánh nơi mục tiêu đang nhắc.
+- Chỗ chọn tông da ở màn đầu đã ẩn (bộ lớp mới một tông). Nam chưa có `tags.json`, thân phận áo gắn tạm trong `t315`. Người già dùng mặt trung niên thêm râu bạc.
+- Hình vẽ bù (`t316`): «Nhà lao» trông như nhà thường.
+- Hình nhỏ người đứng trong nhà vẫn là kiểu cũ (không mặt).
+
+Việc kế: bảng trong nhà theo cùng kiểu (hiện vào trong vẫn là cảnh cũ), rồi đồ vật (hình `d_*`), bản đồ.

@@ -1,0 +1,67 @@
+/* Bộ ghép chân dung mới: lớp See-through nét truyện tranh (demo/chan_dung2, xuất bằng tools/anh/t315). Thay ghep.js ở phần VẼ; `?cd=cu` về bộ cũ.
+   Chọn lớp cố định theo người (id + hạt ván), không ghi vào bản lưu; giới, tuổi, chức vụ lấy như cũ (npc_cd.js).
+   Lớp mới chỉ có một tông da: nhuộm riêng lớp mặt làm lệch màu mũi, miệng, tay, nên chưa dùng lựa chọn tông da.
+   Ghep2.chon(p) -> bộ mã lớp · Ghep2.ve(p, 'bust'|'full') -> Promise<canvas> */
+(function () {
+  const CD = window.CD2; if (!CD || !window.NpcCD || /[?&]cd=cu/.test(location.search)) return;
+  const W = 528, H = 720, CAP_KEP = 0.15;                 // khung lớp; giới hạn co tóc theo cỡ đầu (chung.py)
+  const DUONG = 196;                                       // trên dòng này đầu trọc bị kẹp theo người cho tóc
+  const THU = ['toc_sau', 'trang_phuc', 'toc_ben', 'khuon_mat', 'mui', 'mieng', 'mat', 'may', 'toc_truoc'];
+  const TP = {                                             // chức vụ (cv_role) -> thân phận trang phục; tạm
+    hoa_thuong: 'tang_nhan', ni_co: 'tang_nhan', tho_thu_cong: 'thu_cong', tho_may: 'thu_cong', y_su: 'y_gia', ky_nhan: 'giang_ho vo_danh', sat_thu: 'sat_thu',
+    quan_vo: 'quan_nhan vo_nhan', binh_linh: 'quan_nhan vo_nhan', tuong_quan: 'quan_nhan vo_nhan', thi_ve: 'quan_nhan vo_nhan', cam_y_ve: 'quan_nhan sat_thu vo_nhan',
+    thuong_nhan: 'thuong_nhan', chu_quan: 'thuong_nhan', phu_ho: 'phu_quy', quan_van: 'quan_lai nho_si', quan_lai: 'quan_lai', thai_giam: 'quan_lai', hoang_toc: 'hoang_toc phu_quy',
+    giao_do: 'ma_dao', tieu_su: 'vo_nhan giang_ho', vo_si: 'vo_nhan', hiep_khach: 'giang_ho lang_nhan', do_de: 'vo_nhan', bo_toc: 'tho_san', du_muc: 'tho_san', tho_san: 'tho_san',
+    dao_si: 'dao_si', son_tac: 'son_tac', dau_muc: 'son_tac', tay_sai: 'son_tac lang_nhan', bang_chu: 'giang_ho vo_nhan', ho_phap: 'vo_nhan giang_ho', doc_su: 'doc_su nho_si',
+    thuy_tac: 'hai_tac', thuy_thu: 'thuyen_nhan', ngu_dan: 'thuyen_nhan binh_dan', thu_sinh: 'nho_si', phu: 'binh_dan', dan_thuong: 'binh_dan', tieu_nhi: 'binh_dan', bang_chung: 'khat_cai lang_nhan', khat_cai: 'khat_cai'
+  };
+  const HOI = /hòa thượng|tăng|sa di|hành giả|phương trượng|trụ trì|ni cô|thủ tọa|hoạt phật/i;
+  const HERO = { nam: 'nm05', nu: 'tn12' };
+  function chon(p) {
+    const r = NpcCD.mkRng(NpcCD.strHash(p.id) ^ Math.imul((window.NPC_SEED || 1) + (p.cdSeed || 0) * 7919, 2246822519));
+    if (!p.gioi) NpcCD.gan(p);
+    const g = p.gioi === 'nu' ? 'nu' : 'nam', L = CD[g], mot = a => a[Math.floor(r() * a.length)], cv = p.cv || '', role = NpcCD.roleOf(cv);
+    const la = String(p.id) === 'nv' || String(p.id) === 'xnv' || p.hero;
+    if (la && !p.cdSeed) { const m = HERO[g]; return { g, ao: m, toc: m, mat: m, eyes: m, may: m, mui: m, mieng: m, ct: [] }; }
+    const can = (la ? 'binh_dan vo_nhan thu_cong' : TP[role] || 'binh_dan').split(' ');
+    let ao = L.ao.filter(k => (L.tp[k] || []).some(t => can.includes(t))); if (!ao.length) ao = L.ao.filter(k => (L.tp[k] || []).includes('binh_dan'));
+    const hoi = HOI.test(cv) || role === 'hoa_thuong' || role === 'ni_co', s = { g, ao: mot(ao), toc: hoi ? null : mot(L.toc), mat: mot(L.mat), eyes: mot(L.mat), may: mot(L.mat), mui: mot(L.mat), mieng: mot(L.mat), ct: [] };
+    const co = k => L.ct.includes(k), them = k => co(k) && s.ct.push(k);
+    if (g === 'nam') {
+      if (p.tuoi === 'lao') them('rau_bac'); else if (r() < 0.3) them(mot(['rau_ria', 'rau_lom_chom', 'rau_quai', 'rau_hoa_ram', 'rau_ba_chom']));
+      if (/son_tac|sat_thu|giao_do|vo_si|quan_vo|tay_sai|dau_muc/.test(role) && r() < 0.3) them(mot(['seo_ma', 'seo_may', 'seo_mui']));
+    } else if (r() < 0.35) them(mot(['tai_ngoc', 'tai_trai', 'tai_tua', 'tai_vang']));
+    return s;
+  }
+  const anh = new Map();
+  const tai = p => { if (!anh.has(p)) anh.set(p, new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = 'chan_dung2/' + p + '.webp'; })); return anh.get(p); };
+  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const co = (x, im, k) => x.drawImage(im, (W / 2) * (1 - k), 0, W * k, H);          // co ngang quanh trục mặt
+  async function ghep(s) {
+    const L = CD[s.g], ma = { trang_phuc: s.ao, toc_sau: s.toc, toc_ben: s.toc, toc_truoc: s.toc, khuon_mat: s.mat, mat: s.eyes, may: s.may, mui: s.mui, mieng: s.mieng };
+    const k = s.toc ? Math.max(1 - CAP_KEP, Math.min(1 + CAP_KEP, L.dau[s.mat] / L.dau[s.toc])) : 1;
+    const lop = await Promise.all(THU.map(p => ma[p] ? tai(`${s.g}/${p}/${ma[p]}`) : null)), ct = await Promise.all(s.ct.map(c => tai(`${s.g}/chi_tiet/${c}`)));
+    const trum = s.toc && s.toc !== s.mat ? await tai(`${s.g}/khuon_mat/${s.toc}`) : null;
+    const c = mk(W, H), x = c.getContext('2d');
+    THU.forEach((p, i) => {
+      if (p === 'toc_truoc') ct.forEach(a => a && x.drawImage(a, 0, 0, W, H));
+      let im = lop[i]; if (!im) return;
+      if (p === 'khuon_mat' && trum) {                        // đầu trọc kẹp theo người cho tóc (phần trên đầu)
+        const m = mk(W, H), y = m.getContext('2d'), n = mk(W, H), z = n.getContext('2d'); y.drawImage(im, 0, 0, W, H);
+        co(z, trum, k); z.clearRect(0, DUONG, W, H - DUONG); z.fillRect(0, DUONG, W, H - DUONG); y.globalCompositeOperation = 'destination-in'; y.drawImage(n, 0, 0); im = m;
+      }
+      if (p.startsWith('toc')) co(x, im, k); else x.drawImage(im, 0, 0, W, H);
+    });
+    // một nét mực quanh người (t313.vien)
+    const bong = mk(W, H), b = bong.getContext('2d'); b.drawImage(c, 0, 0); b.globalCompositeOperation = 'source-in'; b.fillStyle = '#1d1610'; b.fillRect(0, 0, W, H);
+    const ra = mk(W, H), o = ra.getContext('2d'); [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(d => o.drawImage(bong, d[0], d[1])); o.drawImage(c, 0, 0);
+    return ra;
+  }
+  const KHUNG = { bust: [88, 40, 352, 470, 210], full: [0, 0, W, H, 396] };      // x, y, rộng, cao, bề rộng xuất
+  async function ve(p, kieu) {
+    const s = chon(p), goc = await ghep(s), [x, y, w, h, ra] = KHUNG[kieu] || KHUNG.bust;
+    const c = mk(ra, Math.round(ra * h / w)), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(goc, x, y, w, h, 0, 0, c.width, c.height); return c;
+  }
+  document.head.insertAdjacentHTML('beforeend', '<style>[data-da]{display:none!important}</style>');   // nút tông da của màn đầu: bộ mới chưa có
+  window.Ghep2 = { chon, ve };
+})();

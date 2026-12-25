@@ -1568,3 +1568,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: nhân vật 3D thêm 10 động tác trúng đòn, ngã, đứng dậy (`goc_nga.js`), trang xem động tác nay 36; chờ người dùng nhận xét.
 - 2026-12-25: áp giao diện đợt tự duyệt (phố, nói chuyện, bản đồ, trận, các ngăn, màn đầu); note ở GHI-CHU-GIAO-DIEN.md.
 - 2026-12-25: nhân vật 3D: thêm 9 động tác đi, chạy, lùi, bước ngang cầm kiếm (nay 45), đang chạy bấm đòn là vào đòn luôn; chờ người dùng nhận xét dồn. Trang phục đang do subagent thiết kế.
+- 2026-12-25: giao diện đợt 2: phố theo mẫu (ui/gd_pho.js), chân dung lớp mới (ghep2.js, t315), vẽ bù 19 hình nơi chốn (t316); chờ người dùng xem.

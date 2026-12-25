@@ -74,6 +74,7 @@
       if (sp['@tutri'].ok()) out.push({ label: sp['@tutri'].label, gio: TT.gioTu(), tip: sp['@tutri'].tip, off: '', run: sp['@tutri'].run }); }
     return out;
   }
+  C.viec = cur => menuHd(cur, null);                      // việc ở một nơi (phố giao diện mới, ui/gd_pho.js)
   const vatCoHd = (v, cur) => menuHd(cur, v).length > 0;
 
   // ---------- popup nhỏ ----------

@@ -47,7 +47,7 @@
   async function fill(el) {
     if (el.dataset.ok || !window.Ghep) return; el.dataset.ok = '1'; const id = el.dataset.cd, k = el.dataset.k || 'bust', npc = extra[id] || (typeof NPCS !== 'undefined' && NPCS.find(p => String(p.id) === id)); if (!npc) return;
     const cd = npc.cd || gan(npc), key = id + '|' + JSON.stringify(cd.spec) + '|' + k; let u = url.get(key);
-    if (!u) { const cv = await Ghep.chanDung(cd.spec, k, k === 'full' ? 300 : 180); u = cv.toDataURL('image/webp', 0.9); url.set(key, u); }
+    if (!u) { const cv = window.Ghep2 ? await Ghep2.ve(npc, k) : await Ghep.chanDung(cd.spec, k, k === 'full' ? 300 : 180); u = cv.toDataURL('image/webp', 0.9); url.set(key, u); }
     el.innerHTML = `<img src="${u}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block">`;
   }
   const scan = root => (root.querySelectorAll ? root.querySelectorAll('.cdp:not([data-ok])') : []).forEach(fill);

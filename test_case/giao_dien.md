@@ -52,3 +52,19 @@
 | T8 | Màn đầu 812×375 | Không cuộn | ✅ |
 | T9 | Trò nhỏ tĩnh toạ | Nền giấy, chơi được | ◐ chỉ xem hiển thị |
 
+## Đợt 2: phố theo mẫu + chân dung mới (2026-12-25)
+Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, `?gd=cu`.
+
+| # | Làm gì | Mong đợi | Kiểm |
+|---|---|---|---|
+| P1 | Vào ván, ra phố | Năm tab, mặt tiền, số người trên nhà; nút hai bên như cũ | ✅ 812×375, 1280×800 |
+| P2 | Đổi tab ở cả 29 nút bản Đại Dực | Không lỗi JS, không thiếu hình | ✅ quét tự động |
+| P3 | Bấm Chợ làng → «Mua Thuốc cầm máu» | Đi tới chợ, trừ bạc, mua được | ✅ |
+| P4 | Mọi việc khác trong bảng (làm thuê, rèn, nghe ngóng…) | Như bấm «Hành động ở đây» trong nhà | ⬜ |
+| P5 | «Người» → chọn một người | Mở hộp nói chuyện | ✅ người đang ở phố; ◐ người trong nhà |
+| P6 | Ghim / bỏ ghim, tab Lối tắt | Nơi ghim, nơi vừa ghé, nhà bạn, nơi mục tiêu nhắc | ⬜ |
+| P7 | Vuốt ngang khi «N nơi →» | Sang trang | ◐ mới bấm nút, chưa vuốt ngón |
+| P8 | Nhà võ giả có hộ | Bảng ghi người trong nhà | ✅ (dựng hộ giả; ván mới chưa có hộ nào) |
+| P9 | Chân dung NPC, nhân vật chính, nút đổi mặt ở màn đầu | Mặt mới, cố định theo người | ✅ hiển thị; ⬜ nút đổi mặt |
+| P10 | Bot 7, 60 ngày; bộ cảnh thử | Không lỗi JS; mọi cảnh đạt | ✅ |
+| P11 | Điện thoại thật | Bấm, vuốt được | ⬜ |

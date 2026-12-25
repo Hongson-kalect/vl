@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), GOC = path.join(__dirname, '..
 const soat = () => {
   const md = fs.readFileSync(path.join(GOC, 'CO-CHE-GAME.md'), 'utf8'), html = fs.readFileSync(path.join(GOC, 'demo/index.html'), 'utf8'), loi = [];
   // dữ liệu và danh sách ảnh sinh tự động: không phải cơ chế
-  const BO = /(^|\/)(data|data_he|data_loi|data_hd_dd|hinh_dong|index|index2|goi|cv_role)\.js$/;
+  const BO = /(^|\/)(data|data_he|data_loi|data_hd_dd|hinh_dong|index|index2|goi|cv_role|chan_dung2\/d)\.js$/;
   const nap = [...new Set([...html.matchAll(/([\w./-]+\.js)/g)].map(m => m[1]))].filter(f => fs.existsSync(path.join(GOC, 'demo', f)));
   const ten = new Set(nap.map(f => path.basename(f))), co = new Set([...md.matchAll(/`([\w-]+\.js)`/g)].map(m => m[1]));
   nap.forEach(f => { if (!BO.test(f) && !co.has(path.basename(f))) loi.push('game nạp demo/' + f + ' nhưng CO-CHE-GAME.md chưa nhắc tới'); });

@@ -145,6 +145,10 @@
       mong: ['Nhà có người thù ≥ 50: viền đỏ; có người quen ≥ 20: viền xanh; còn lại không viền.'],
       dung() { nac(4, 30); const o = {}; NPCS.filter(p => song(p) && p.node === S.node).forEach(p => { const d = NenAPI.nutKey && p.node; const l = (DATA.dia_diem[d] || { dia_diem: [] }).dia_diem.find(x => NenAPI.npcAt(x.id).includes(p)); if (l) (o[l.id] || (o[l.id] = [])).push(p); });
         const ds = Object.values(o); if (ds[0]) ds[0][0].th = 60; if (ds[1]) ds[1][0].hc = 40; S.dd = 'hub'; }, kiem: () => NPCS.some(p => p.th >= 50 && p.node === S.node) },
+    { ma: 'gd_pho_moi', nhom: 'Giao diện mới', ten: 'Phố theo mẫu: năm tab, bảng việc, người',
+      lam: ['Đổi qua năm tab ở trên; vuốt ngang nếu có «N nơi →».', 'Bấm Chợ làng: bảng việc bên phải; bấm một việc (tự đi tới rồi làm).', 'Bấm «Người» ở trên, chọn một người để nói chuyện; ghim một nơi rồi xem tab Lối tắt.'],
+      mong: ['Nơi lớn ở giữa, có số người; không phải vào từng nhà mới thấy việc.', 'Việc làm đúng như khi vào nhà bấm «Hành động ở đây».', '`?pho=cu` về phố cũ.'],
+      dung() { nac(4, 30); S.bac = 500; S.dd = 'hub'; }, kiem: () => S.dd === 'hub' && ddKhu().dia_diem.filter(ddLo).length > 3 },
     { ma: 'gd_tran', nhom: 'Giao diện mới', ten: 'Màn trận trên giao diện mới',
       lam: ['Đổi ×1 / ×2 / ×4, bấm «Xem ngay kết quả», rồi «Tiếp tục».'],
       mong: ['Chân dung và nút hai bên ẩn; nút đủ to; không lỗi.'],
