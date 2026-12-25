@@ -1,7 +1,7 @@
 /* Động tác cho goc_nv.js. Có `clip` = chép Mixamo; có `the(t, ai)` = tự dựng bằng khoá thế (tay chân đặt IK). `toc` = tốc độ đi (m/s, để nền trôi khớp chân).
    Khoá: [giây, thế, kiểu]; kiểu tới khoá đó: 'nhanh' = vọt sớm rồi giảm đều (phát lực), 'em' = êm hai đầu, 'da' = chậm rồi nhanh dần (lấy đà). */
 import { DON } from './goc_don.js';
-import { HAI } from './goc_2d.js';
+import { HAI, NOI } from './goc_2d.js';
 const EM = { em: x => x * x * (3 - 2 * x), nhanh: x => 1 - (1 - x) ** 2.4, da: x => x ** 1.6, deu: x => x };
 const tron = (a, b, k) => { if (typeof a === 'number') return a + (b - a) * k; if (Array.isArray(a)) return a.map((v, i) => tron(v, b[i], k)); const o = {}; for (const i in a) o[i] = i in b ? (i === 'd' ? cung(a[i], b[i], k) : tron(a[i], b[i], k)) : a[i]; for (const i in b) if (!(i in o)) o[i] = b[i]; return o; };
 function cung(a, b, k) { const la = Math.hypot(...a), lb = Math.hypot(...b), u = a.map(v => v / la), v = b.map(x => x / lb), c = Math.min(1, Math.max(-1, u[0] * v[0] + u[1] * v[1] + u[2] * v[2])), g = Math.acos(c); if (g < .01) return v; const s = Math.sin(g), p = Math.sin((1 - k) * g) / s, r = Math.sin(k * g) / s; return u.map((x, i) => x * p + v[i] * r); }   // hướng tay đi theo cung tròn quanh vai
@@ -44,6 +44,7 @@ export const DONG = {
   ual_c: { ten: 'Đòn C (gói)', that: 'ual_c', na: .85, kiem: 1, vet: 1 },
   ual_lao: { ten: 'Lao chém (gói)', that: 'ual_lao', na: .85, kiem: 1, vet: 1 },
   // chuyển từ kho đòn 2D (goc_2d.js; thêm đòn: tools/thu/goc3d/lay_2d.py)
+  ...Object.fromEntries(Object.entries(NOI).map(([k, d]) => ['h_' + k, { ten: d.ten, hai: k, kiem: 1 }])),
   ...Object.fromEntries(Object.entries(HAI).map(([k, d]) => ['h_' + k, { ten: d.ten + ' (2D)', hai: k, kiem: 1 }])),
   // đòn kiếm tự đặt thế, chỉ giữ để so (goc_don.js)
   ...Object.fromEntries(Object.entries(DON).map(([k, d]) => ['don_' + k, { ten: d.ten, don: d, kiem: 1 }])),
