@@ -1,64 +1,49 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thân gốc 3D: nam, nữ</title>
+<title>Nhân vật 3D: thân, tóc, áo</title>
 <style>body{margin:0;overflow:hidden;background:#e9e2cf;font:14px/1.4 "Segoe UI",sans-serif;color:#2a2016}canvas{display:block}#b{position:fixed;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:5px;max-width:calc(100% - 20px)}#b button{font:inherit;border:1.5px solid #2a2016;background:#fbf4e2;color:#2a2016;padding:3px 10px;cursor:pointer}#b button.on{background:#2a2016;color:#fbf4e2}#b i{width:8px}</style>
 <div id="b"></div>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
 <script type="module">
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-/* Xem thân gốc (tools/thu/goc3d/lam_goc.py) tập động tác Mixamo của Xbot. ?dt=run&co=nho&vien=0&quay=0 */
-const q = new URLSearchParams(location.search), R = new THREE.WebGLRenderer({ antialias: true }); R.setPixelRatio(Math.min(devicePixelRatio, 2)); document.body.append(R.domElement);
-const S = new THREE.Scene(); S.background = new THREE.Color(0xe9e2cf); const cam = new THREE.PerspectiveCamera(30, 1, .1, 100);
-S.add(new THREE.HemisphereLight(0xffffff, 0xb8a98c, 1.7)); const D = new THREE.DirectionalLight(0xfff1d8, 2.2); D.position.set(2.5, 4, 4); S.add(D);
-const nen = new THREE.Mesh(new THREE.CircleGeometry(3.2, 48), new THREE.MeshLambertMaterial({ color: 0xcdbf9f })); nen.rotation.x = -Math.PI / 2; S.add(nen);
-const buoc = new THREE.DataTexture(new Uint8Array([120, 120, 120, 255, 205, 205, 205, 255, 255, 255, 255, 255]), 3, 1); buoc.minFilter = buoc.magFilter = THREE.NearestFilter; buoc.needsUpdate = true;
-const L = new GLTFLoader(), ten = o => o.name.replace(/[:\s]/g, ''), W = o => o.getWorldQuaternion(new THREE.Quaternion()), V = o => o.getWorldPosition(new THREE.Vector3());
-const xb = await L.loadAsync('vrm/Xbot.glb'), X = xb.scene; X.visible = false; S.add(X); X.updateMatrixWorld(true); const xB = {}; X.traverse(o => { if (o.isBone) xB[ten(o)] = o; }); const xH0 = V(xB.mixamorigHips);
-const TT = { Arm: 'ForeArm', ForeArm: 'Hand', Hand: 'HandMiddle1', UpLeg: 'Leg', Leg: 'Foot' }, vien = [];
-async function nap(f, x) {
-  const g = (await L.loadAsync(f)).scene, B = {}, them = []; S.add(g); g.updateMatrixWorld(true); g.traverse(o => { if (o.isBone) B[ten(o)] = o; if (o.isSkinnedMesh) them.push(o); });
-  for (const m of them) {
-    m.frustumCulled = false; m.material = new THREE.MeshToonMaterial({ map: m.material.map, gradientMap: buoc });
-    const ink = new THREE.MeshBasicMaterial({ color: 0x1d1610, side: THREE.BackSide }); ink.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = position + normal * .0055;'); };
-    const v = new THREE.SkinnedMesh(m.geometry, ink); v.bind(m.skeleton, m.bindMatrix); v.frustumCulled = false; m.parent.add(v); vien.push(v);
-  }
-  // thân gốc đứng chữ A, Xbot đứng chữ T: xoay tay chân cho cùng hướng với Xbot rồi mới lấy làm mốc
-  for (const s of ['Left', 'Right']) for (const k in TT) { const a = B['mixamorig' + s + k], b = B['mixamorig' + s + TT[k]], c = xB['mixamorig' + s + k], d = xB['mixamorig' + s + TT[k]]; if (!a || !b || !c || !d) continue;
-    const u = V(b).sub(V(a)).normalize(), w = V(d).sub(V(c)).normalize(), t = new THREE.Quaternion().setFromUnitVectors(u, w).multiply(W(a)); a.quaternion.copy(W(a.parent).invert().multiply(t)); a.updateMatrixWorld(true); }
-  const cap = []; g.traverse(o => { const n = ten(o); if (o.isBone && xB[n]) cap.push({ T: o, X: xB[n], s: W(xB[n]).invert(), r: W(o) }); });
-  const h = B.mixamorigHips, h0 = V(h), k = h0.y / xH0.y, goc0 = [], day0 = V(B.mixamorigLeftToeBase).y, co0 = V(B.mixamorigLeftFoot).y; g.traverse(o => { if (o.isBone) goc0.push([o, o.quaternion.clone()]); });
-  return { g, B, anh() { return goc0.map(([o]) => [o, o.quaternion.clone(), o.position.clone()]); }, tron(cu, k) { for (const [o, z, p] of cu) { o.quaternion.copy(z.clone().slerp(o.quaternion, k)); o.position.copy(p.clone().lerp(o.position, k)); } g.updateMatrixWorld(true); }, the(d) {   // thế tĩnh để thử độ co giãn: hướng của từng xương trong không gian (x = trái nhân vật, y = lên, z = trước mặt)
-      for (const [o, z] of goc0) o.quaternion.copy(z); h.position.copy(h.parent.worldToLocal(new THREE.Vector3(h0.x + x, h0.y, 0))); g.updateMatrixWorld(true);
-      for (const n of ['Spine', 'LeftArm', 'LeftForeArm', 'LeftHand', 'RightArm', 'RightForeArm', 'RightHand', 'LeftUpLeg', 'LeftLeg', 'LeftFoot', 'RightUpLeg', 'RightLeg', 'RightFoot']) { if (!d[n]) continue; const a = B['mixamorig' + n], c = a.children.find(e => e.isBone && !/Thumb/.test(e.name)), u = V(c).sub(V(a)).normalize(), t = new THREE.Quaternion().setFromUnitVectors(u, new THREE.Vector3(...d[n]).normalize()).multiply(W(a)); a.quaternion.copy(W(a.parent).invert().multiply(t)); a.updateMatrixWorld(true); }
-      const day = Math.min(V(B.mixamorigLeftToeBase).y - day0, V(B.mixamorigRightToeBase).y - day0, V(B.mixamorigLeftFoot).y - co0, V(B.mixamorigRightFoot).y - co0); h.position.copy(h.parent.worldToLocal(V(h).add(new THREE.Vector3(0, -day, 0)))); g.updateMatrixWorld(true);   // chân thấp nhất chạm đất
-      if (d.nam) for (const s of ['Left', 'Right']) { const m = B['mixamorig' + s + 'Hand'], n1 = B['mixamorig' + s + 'HandMiddle1'], n2 = B['mixamorig' + s + 'HandMiddle2'], c = B['mixamorig' + s + 'HandThumb1'], dai = V(n1).sub(V(m)).normalize(), cai = V(c).sub(V(m)); cai.addScaledVector(dai, -cai.dot(dai)).normalize(); const truc = cai.multiplyScalar(s === 'Left' ? -1 : 1); for (const [o, g2] of [[n1, 1.35], [n2, 1.5]]) { const t = new THREE.Quaternion().setFromAxisAngle(truc, g2).multiply(W(o)); o.quaternion.copy(W(o.parent).invert().multiply(t)); o.updateMatrixWorld(true); } }
-    }, chep() { for (const c of cap) { const t = W(c.X).multiply(c.s).multiply(c.r); c.T.quaternion.copy(W(c.T.parent).invert().multiply(t)); c.T.updateMatrixWorld(true); }
-    const p = V(xB.mixamorigHips).sub(xH0).multiplyScalar(k).add(h0); p.x = p.x + x; p.z = 0; h.position.copy(h.parent.worldToLocal(p)); g.updateMatrixWorld(true); } };
-}
-const CU = /[?&]cu=1/.test(location.search) ? '_cu' : '';   // ?cu=1: màu tự chiếu bằng Blender, để so với màu Tripo
-const NV = [await nap(`nv/goc_nam${CU}.glb`, -.55), await nap(`nv/goc_nu${CU}.glb`, .55)];
-const M = new THREE.AnimationMixer(X), H = {}; for (const c of xb.animations) H[c.name] = M.clipAction(c); let nay = null, nho = q.get('co') === 'nho', quay = q.get('quay') !== '0', goc = +(q.get('goc') || .35);
-const b = document.getElementById('b'), nut = (t, f) => { const e = document.createElement('button'); e.textContent = t; e.onclick = () => { f(e); }; b.append(e); return e; };
-const TEN = { idle: 'Đứng', walk: 'Đi', run: 'Chạy', agree: 'Gật', headShake: 'Lắc đầu', sad_pose: 'Buồn', sneak_pose: 'Rón rén' }, nk = {};
-const THE = { 'Bổ kiếm': { nam: 1, Spine: [0, 1, -.1], RightArm: [-.25, 1, .1], RightForeArm: [.1, .5, -.8], RightHand: [.1, .3, -1], LeftArm: [.2, .8, .5], LeftForeArm: [-.5, .6, -.3], LeftHand: [-.4, .5, -.6], LeftUpLeg: [.25, -.8, .6], LeftLeg: [.05, -1, -.15], RightUpLeg: [-.3, -.9, -.35], RightLeg: [-.1, -.9, -.5], LeftFoot: [.1, -.35, 1], RightFoot: [-.3, -.5, 1] },
-  'Đá cao': { nam: 1, Spine: [.15, 1, -.25], RightUpLeg: [-.2, .35, 1], RightLeg: [-.15, .5, 1], LeftUpLeg: [.1, -1, .15], LeftLeg: [0, -1, -.15], LeftArm: [.7, -.3, .5], LeftForeArm: [-.4, .6, .8], RightArm: [-.8, -.5, -.3], RightForeArm: [-.4, -.3, .8] },
-  'Xuống tấn': { nam: 1, Spine: [0, 1, .08], LeftUpLeg: [.85, -.42, .4], LeftLeg: [.05, -1, -.12], RightUpLeg: [-.85, -.42, .4], RightLeg: [-.05, -1, -.12], LeftFoot: [.35, -.28, 1], RightFoot: [-.35, -.28, 1], LeftArm: [.25, -.35, 1], LeftForeArm: [-.05, .05, 1], LeftHand: [-.05, .05, 1], RightArm: [-.45, -.7, -.55], RightForeArm: [.05, .1, 1], RightHand: [.05, .1, 1] } };
-let the = null, cu = null, tCu = 0; const choi = k => { cu = NV.map(n => n.anh()); tCu = 0; if (THE[k]) { the = THE[k]; for (const i in nk) nk[i].className = i === k ? 'on' : ''; return; } the = null;  const a = H[k]; if (!a) return; if (nay && nay !== a) nay.fadeOut(.2); a.reset().fadeIn(.2).play(); nay = a; for (const i in nk) nk[i].className = i === k ? 'on' : ''; };
-for (const k in H) nk[k] = nut(TEN[k] || k, () => choi(k)); for (const k in THE) nk[k] = nut(k, () => choi(k)); b.append(document.createElement('i'));
-nut('Cỡ trong trận', e => { nho = !nho; e.className = nho ? 'on' : ''; }).className = nho ? 'on' : ''; nut('Viền mực', e => { const o = !vien[0].visible; vien.forEach(v => v.visible = o); e.className = o ? 'on' : ''; }).className = 'on'; nut('Xoay', e => { quay = !quay; e.className = quay ? 'on' : ''; }).className = quay ? 'on' : '';
-if (q.get('vien') === '0') vien.forEach(v => v.visible = false); choi(q.get('dt') || 'idle');
-let quayPhim = false, xa = 16;
-function ve(dt) { M.update(dt); X.updateMatrixWorld(true); NV.forEach(n => the ? n.the(the) : n.chep()); if (cu) { tCu += dt; const t = Math.min(1, tCu / .32), e = 1 - (1 - t) ** 3; NV.forEach((n, i) => n.tron(cu[i], e)); if (t >= 1) cu = null; } if (quay) goc += dt * .5; const w = quayPhim ? 720 : innerWidth, h = quayPhim ? 1280 : innerHeight; R.setPixelRatio(quayPhim ? 1 : Math.min(devicePixelRatio, 2)); R.setSize(w, h, !quayPhim); cam.aspect = w / h; cam.updateProjectionMatrix(); const d = (nho ? xa : 4.6) * Math.max(1, .95 / cam.aspect); cam.position.set(Math.sin(goc) * d, nho ? 5 : 1.5, Math.cos(goc) * d); cam.lookAt(0, .88, 0); R.render(S, cam); }
-let t0 = performance.now(); (function vong(t) { if (!quayPhim) ve(Math.min(.05, ((t || t0) - t0) / 1000)); t0 = t || t0; requestAnimationFrame(vong); })();
-// quay video dọc: chạy tools/thu/ghi_video.py <thư mục tạm> <ra.mp4> 720:1280 trước, rồi GOC.phim()
-async function phim() {
-  const KB = [[0, 'idle', 'Đứng'], [6.5, 'walk', 'Đi'], [10.5, 'run', 'Chạy'], [14.5, 'Xuống tấn', 'Xuống tấn'], [16.5, 'Bổ kiếm', 'Giơ kiếm (tay không)'], [18.5, 'Đá cao', 'Đá cao'], [20.5, 'idle', 'Đứng'], [21.5, 'run', 'Cỡ nhỏ như trong trận']];
-  quayPhim = true; quay = false; nho = false; xa = 8.5; const c = document.createElement('canvas'); c.width = 720; c.height = 1280; const x = c.getContext('2d'); let kb = 0, chu = ''; window.GHI = { i: 0, xong: false, loi: null };
-  try { for (let i = 0; i < 26 * 30; i++) { const t = i / 30; while (kb < KB.length && KB[kb][0] <= t) { choi(KB[kb][1]); if (!i) cu = null; chu = KB[kb++][2]; } nho = t >= 21.5;
-    goc = t < 6.5 ? .35 + t / 6.5 * Math.PI * 2 : t < 14.5 ? .35 + Math.sin((t - 6.5) / 8 * Math.PI * 2) * 1.1 : t < 21.5 ? .5 : .5 + (t - 21.5) * .45;
-    ve(1 / 30); x.drawImage(R.domElement, 0, 0); x.font = '600 34px "Segoe UI",sans-serif'; const w = x.measureText(chu).width + 44; x.fillStyle = '#fbf4e2'; x.strokeStyle = '#2a2016'; x.lineWidth = 3; x.fillRect(360 - w / 2, 1120, w, 62); x.strokeRect(360 - w / 2, 1120, w, 62); x.fillStyle = '#2a2016'; x.textAlign = 'center'; x.fillText(chu, 360, 1163);
-    const b = await new Promise(q => c.toBlob(q, 'image/jpeg', .93)); await fetch('http://127.0.0.1:8899/f?i=' + i, { method: 'POST', body: b }); GHI.i = i; }
-    await fetch('http://127.0.0.1:8899/xong', { method: 'POST' }); GHI.xong = true; } catch (e) { GHI.loi = String(e); } quayPhim = false;
-}
-window.GOC = { phim, THE, ve, choi, NV, H, dat(g, k) { goc = g; quay = false; if (k !== undefined) nho = k; }, luc(k, s) { choi(k); M.stopAllAction(); H[k].reset().play(); M.setTime(s); ve(0); } };
+import { napXbot, napNV, vien } from './goc_nv.js';
+import { DONG } from './goc_dong.js';
+/* Xem nhân vật ghép lớp (goc_nv.js) tập động tác (goc_dong.js). ?dt=chay&co=nho&vien=0&quay=0&ao=0&toc=bui|dai|0 */
+const q = new URLSearchParams(location.search), R = new THREE.WebGLRenderer({ antialias: true }); document.body.append(R.domElement);
+const S = new THREE.Scene(); S.background = new THREE.Color(0xe9e2cf); S.fog = new THREE.Fog(0xe9e2cf, 14, 30); const cam = new THREE.PerspectiveCamera(30, 1, .1, 100);
+S.add(new THREE.HemisphereLight(0xffffff, 0xb8a98c, 1.9)); const D = new THREE.DirectionalLight(0xfff1d8, 2.1); D.position.set(2.5, 4, 4); S.add(D);
+// nền gạch: trôi theo tốc độ đi, chạy để thấy chân bám đất
+const gc = document.createElement('canvas'); gc.width = gc.height = 256; { const x = gc.getContext('2d'); x.fillStyle = '#cdbf9f'; x.fillRect(0, 0, 256, 256); x.strokeStyle = '#b7a884'; x.lineWidth = 3; x.strokeRect(0, 0, 256, 256); x.fillStyle = 'rgba(120,100,60,.10)'; for (let i = 0; i < 60; i++) x.fillRect((i * 71) % 250, (i * 113) % 250, 5, 2); }
+const gt = new THREE.CanvasTexture(gc); gt.wrapS = gt.wrapT = THREE.RepeatWrapping; gt.repeat.set(36, 36); gt.anisotropy = 8; gt.colorSpace = THREE.SRGBColorSpace; const nen = new THREE.Mesh(new THREE.PlaneGeometry(36, 36), new THREE.MeshBasicMaterial({ map: gt })); nen.rotation.x = -Math.PI / 2; S.add(nen);
+const bong = []; const { X, clips } = await napXbot(); S.add(X); const f = (l, a, k) => k === '0' ? null : `nv/${l}_${a}${k ? '_' + k : ''}.glb`, tocQ = q.get('toc') || 'dai';
+const NV = await Promise.all([['nam', -.55], ['nu', .55]].map(([ai, x]) => napNV({ ai, x, ao: f('vo_phuc', ai, q.get('ao') === '0' ? '0' : ''), toc: f('toc', ai, tocQ) })));
+for (const n of NV) { S.add(n.g); const b = new THREE.Mesh(new THREE.CircleGeometry(.34, 28), new THREE.MeshBasicMaterial({ color: 0x5a4a2c, transparent: true, opacity: .28, depthWrite: false })); b.rotation.x = -Math.PI / 2; b.position.y = .004; S.add(b); bong.push(b); }
+const M = new THREE.AnimationMixer(X), H = {}; for (const c of clips) H[c.name] = M.clipAction(c);
+let dt0 = q.get('dt') || 'dung', t = 0, cu = null, tCu = 9, nho = q.get('co') === 'nho', quay = q.get('quay') !== '0', goc = +(q.get('goc') || .35), nhip = +(q.get('nhip') || 1), quayPhim = false, xa = 13, macAo = q.get('ao') !== '0', toc = tocQ;
+const chup = () => NV.map(n => { const a = []; n.g.traverse(o => { if (o.isBone && !n.TD.some(e => e.o === o)) a.push([o, o.quaternion.clone(), o.position.clone()]); }); return a; });
+const b = document.getElementById('b'), nut = (c, f) => { const e = document.createElement('button'); e.textContent = c; e.onclick = () => f(e); b.append(e); return e; }, nk = {};
+function choi(k) { cu = chup(); tCu = 0; dt0 = k; t = 0; M.stopAllAction(); if (DONG[k].clip) H[DONG[k].clip].reset().play(); for (const i in nk) nk[i].className = i === k ? 'on' : ''; }
+for (const k in DONG) nk[k] = nut(DONG[k].ten, () => choi(k)); b.append(document.createElement('i'));
+const bat = (e, v) => { e.className = v ? 'on' : ''; };
+bat(nut('Áo', async e => { macAo = !macAo; bat(e, macAo); for (const n of NV) await n.mac('ao', macAo ? f('vo_phuc', n.ai, '') : null); }), macAo);
+nut('Tóc: đổi kiểu', async () => { toc = { dai: 'bui', bui: '0', 0: 'dai' }[toc]; for (const n of NV) await n.mac('toc', f('toc', n.ai, toc)); });
+bat(nut('Cỡ trong trận', e => { nho = !nho; bat(e, nho); }), nho); bat(nut('Viền mực', e => { const o = !vien[0].visible; vien.forEach(v => v.visible = o); bat(e, o); }), 1); bat(nut('Xoay', e => { quay = !quay; bat(e, quay); }), quay); nut('Chậm 1/4', e => { nhip = nhip === 1 ? .25 : 1; bat(e, nhip !== 1); });
+if (q.get('vien') === '0') vien.forEach(v => v.visible = false);
+function ve(d) {
+  const A = DONG[dt0]; t += d; if (A.clip) { M.update(d); X.updateMatrixWorld(true); } gt.offset.y -= (A.toc || 0) * d;   // ô gạch 1 m
+  NV.forEach((n, i) => { if (A.clip) n.mocap(A.mocap ? A.mocap(n.ai) : {}); else n.the(A.the(t, n.ai));
+    if (cu && tCu < .22) { const k = Math.min(1, (tCu + d) / .22), e = 1 - (1 - k) ** 3; for (const [o, z, p] of cu[i]) { o.quaternion.copy(z.clone().slerp(o.quaternion, e)); o.position.copy(p.clone().lerp(o.position, e)); } n.g.updateMatrixWorld(true); }
+    if (d > 0) n.vai(d); const h = new THREE.Vector3().setFromMatrixPosition(n.B.Hips.matrixWorld); bong[i].position.set(h.x, .004, h.z); }); tCu += d;
+  if (quay) goc += d * .5; const w = quayPhim ? 720 : innerWidth, h = quayPhim ? 1280 : innerHeight; R.setPixelRatio(quayPhim ? 1 : Math.min(devicePixelRatio, 2)); R.setSize(w, h, !quayPhim); cam.aspect = w / h; cam.updateProjectionMatrix(); const r = (nho ? xa : 4.8) * Math.max(1, .95 / cam.aspect) * (GOC.gan || 1); S.fog.near = r + 9; S.fog.far = r + 25; cam.position.set((GOC.nx || 0) + Math.sin(goc) * r, nho ? r * .42 : 1.45, Math.cos(goc) * r); cam.lookAt(GOC.nx || 0, GOC.ny || .9, 0); R.render(S, cam); }
+window.GOC = { ve, choi, NV, DONG, S, cam, R, dat(o) { quay = false; if ('goc' in o) goc = o.goc; if ('nho' in o) nho = o.nho; }, dung: false,
+  // bảng kiểm: mỗi ô một thời điểm của một động tác; ds = [[động tác, giây]], gs = các góc nhìn -> gửi ảnh về máy (cổng 8898)
+  async bang(file, ds, gs, o = {}) { const { w = 260, h = 330, ai = [0, 1], cat = 1.9, ny = .92 } = o; GOC.dung = true; const c = document.createElement('canvas'); c.width = w * ds.length; c.height = h * gs.length * ai.length; const x = c.getContext('2d'), C = R.domElement; let r = 0; for (const n of ai) for (const g of gs) { NV.forEach((e, i) => { e.g.visible = i === n; bong[i].visible = i === n; }); GOC.nx = NV[n].x; GOC.ny = ny; let k = 0, truoc = null; for (const [d, s] of ds) { GOC.dat({ goc: g, nho: false }); if (truoc !== d) { choi(d); cu = null; NV.forEach(e => e.datLaiVai()); truoc = d; if (DONG[d].clip) for (let i = 0; i < 30; i++) ve(1 / 30); t = 0; if (DONG[d].clip) { M.setTime(0); } } while (t < s - 1e-4) ve(Math.min(1 / 60, s - t)); ve(0); const q_ = C.height / (2 * 4.8 * Math.max(1, .95 / cam.aspect) * Math.tan(Math.PI / 12)), H_ = cat * q_, W_ = H_ * w / h; x.drawImage(C, C.width / 2 - W_ / 2, C.height / 2 - H_ / 2, W_, H_, k * w, r * h, w, h); k++; } r++; }
+    NV.forEach((e, i) => { e.g.visible = bong[i].visible = true; }); GOC.nx = GOC.ny = 0; const bl = await new Promise(z => c.toBlob(z, 'image/jpeg', .9)); await fetch('http://127.0.0.1:8898/f?i=' + file, { method: 'POST', body: bl }); GOC.dung = false; return bl.size; } };
+choi(dt0 in DONG ? dt0 : 'dung'); cu = null; let t0 = performance.now(); (function vong(n) { if (!quayPhim && !GOC.dung) ve(Math.min(.05, ((n || t0) - t0) / 1000) * nhip); t0 = n || t0; requestAnimationFrame(vong); })();
+// quay video dọc: chạy tools/thu/ghi_video.py <thư mục khung mới> <ra.mp4> 720:1280, rồi GOC.phim(kịch bản)
+GOC.phim = async (KB, dai) => {   // KB: [[giây, động tác | null, chữ, {goc, xoay, nho, ao, toc, nhip, gan}]]
+  GOC.dung = true; quayPhim = true; quay = false; const c = document.createElement('canvas'); c.width = 720; c.height = 1280; const x = c.getContext('2d'); let kb = 0, chu = '', o = {}, nh = 1; window.GHI = { i: 0, xong: false, loi: null }; let tb = 0;
+  try { for (let i = 0; i < dai * 30; i++) { const s = i / 30; while (kb < KB.length && KB[kb][0] <= s) { const [g, k, ch, op] = KB[kb++]; if (k) { choi(k); if (!i) cu = null; } chu = ch; o = { ...o, ...op }; tb = g; nho = !!o.nho; if (op && 'goc' in op) goc = op.goc; if (op && 'nhip' in op) nh = op.nhip; for (const n of NV) { if (op && 'ao' in op) await n.mac('ao', op.ao ? f('vo_phuc', n.ai, '') : null); if (op && 'toc' in op) await n.mac('toc', f('toc', n.ai, op.toc)); } }
+      goc += (o.xoay || 0) / 30; GOC.gan = o.gan || 1; ve(nh / 30); x.drawImage(R.domElement, 0, 0); x.font = '600 34px "Segoe UI",sans-serif'; const w = x.measureText(chu).width + 44; x.fillStyle = '#fbf4e2'; x.strokeStyle = '#2a2016'; x.lineWidth = 3; x.fillRect(360 - w / 2, 1120, w, 62); x.strokeRect(360 - w / 2, 1120, w, 62); x.fillStyle = '#2a2016'; x.textAlign = 'center'; x.fillText(chu, 360, 1163);
+      const bl = await new Promise(z => c.toBlob(z, 'image/jpeg', .93)); await fetch('http://127.0.0.1:8899/f?i=' + i, { method: 'POST', body: bl }); GHI.i = i; }
+    await fetch('http://127.0.0.1:8899/xong', { method: 'POST' }); GHI.xong = true; } catch (e) { GHI.loi = String(e); } quayPhim = GOC.dung = false; GOC.gan = 1; };
 </script></html>

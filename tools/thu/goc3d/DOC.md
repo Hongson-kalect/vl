@@ -19,3 +19,23 @@ Lưu ý: thân gốc đứng chữ A, Xbot đứng chữ T; `goc.html` xoay tay 
 - Tripo Texture 2K = 10 điểm mỗi người, xuất FBX kèm ảnh màu được ở gói miễn phí. Lưới, ảnh màu giữ ở `nam.fbx`, `nu.fbx`, `nam_mau.jpg`, `nu_mau.jpg`; chạy `lam_goc.py -- nam nam.fbx ra.glb nam_mau.jpg` (thu còn 1024 px, xương vẫn do Blender).
 - Tripo Rig (20 điểm) đặt xương Mixamo đẹp, có từng ngón tay, nhưng **tải file có xương phải trả phí**; chỉ thử ở bản nam, không làm bản nữ. Còn 100 điểm.
 - So hai cách: `so_sanh_mau.jpg` (trên: tự chiếu bằng Blender; dưới: Tripo); xem trực tiếp bản cũ bằng `goc.html?cu=1`. Tripo sạch hơn ở mặt nghiêng, gáy, lưng; bù lại bóng in sẵn làm lưng và gan bàn chân tối (chưa thử nút «Remove Lighting»).
+
+## Tóc, áo thành lớp riêng (2026-12-25)
+
+Không tốn điểm Tripo: ảnh và lưới đều dựng tại máy bằng ComfyUI (8188).
+
+1. `tools/anh/t310_vo_phuc_3d.py ao|toc nam|nu [hạt] [kiểu]`: klein sửa ngay trên ảnh thân gốc (trước, lưng) nên dáng và khung ảnh trùng thân. Đang dùng hạt 2 cho áo; tóc `gon` (nam), `bui` (nữ).
+2. `tools/anh/t311_hy3d.py ra.glb truoc.png sau.png [giu=1] [luoi=384]`: Hunyuan3D v2 mv → lưới, ~100 giây mỗi cái. `giu=1` cho ảnh cận đầu.
+3. `lam_goc.py`: thêm chia trọng số gọn quanh khuỷu, gối, cổ tay; tách xương từng ngón; ghi thuộc tính `_ID` để áo biết giấu điểm nào của thân. Đổi thân thì phải làm lại áo và tóc.
+4. `lam_ao.py`: căn lưới theo khung ảnh, bỏ da và tóc, giảm mặt, đẩy vải ra ngoài thân, chiếu màu, chép trọng số; vạt áo bỏ bản quét (mép rách) và dựng hai tấm mới bám bốn xương `Vat*`.
+5. `lam_toc.py`: mái + búi từ lưới; đuôi dài tự dựng theo chuỗi xương `Toc1..4`.
+
+Lệnh mẫu (chạy trong thư mục này, `B` = Blender 5.3; `tai/` không theo dõi trong git):
+```
+B -b --factory-startup -P lam_goc.py -- nam nam.fbx tai/tnam.glb nam_mau.jpg
+B -b tai/tnam.blend -P lam_ao.py -- nam tai/ao/nam_ao.glb ../../anh/figure_lib/goc_3d/nam_ao_2_truoc.png ../../anh/figure_lib/goc_3d/nam_ao_2_sau.png tai/ao/vo_phuc_nam.glb
+B -b tai/tnam.blend -P lam_toc.py -- nam tai/ao/nam_toc_gon.glb ../../anh/figure_lib/goc_3d/nam_toc_gon_truoc.png ../../anh/figure_lib/goc_3d/nam_toc_gon_sau.png tai/ao/toc_nam_bui.glb tai/ao/toc_nam_dai.glb
+```
+rồi chép `.glb` sang `thu_tran_3d/nv/`. Bẫy đã gặp: đọc xương Blender sau khi vào chế độ sửa khung xương là đọc nhầm bộ nhớ, phải chép toạ độ ra trước.
+
+Ảnh mẫu và lưới thô chỉ có trên máy này (`tools/anh/figure_lib/`, `tai/` không vào git); các file `.glb` đã dựng xong thì có trong git.
