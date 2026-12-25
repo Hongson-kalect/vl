@@ -1,0 +1,57 @@
+# Kinh nghiệm dựng động tác nhân vật 3D (2026-12-25)
+
+Rút từ góp ý của người dùng và các lỗi đã gặp. Số là số đo thật trên nhân vật này.
+
+## 1. Đòn có lực
+- **Lấy đà phải co khuỷu, vung ra mới thẳng dần, chạm thì thẳng.** Tay thẳng từ đầu là đòn không có lực. Khuỷu lúc lấy đà: quét ngang 45–85°, chém chéo và hất khoảng 40°.
+- Lực đi từ dưới lên: nén chân, ghì một nhịp, rồi hông, ngực, vai, khuỷu, cổ tay, kiếm nối đuôi nhau. Các khớp chạy cùng lúc thì trông cứng.
+- Đoạn bung phải nhanh: tay 30–37 m/s, dưới 25 là chậm. Lấy đà quá lâu cũng bị chê (Chém chéo xuống).
+- Quét ngang vung hết khoảng 270°, dừng ngay trước mặt thì giống đâm. Điểm lấy đà theo đòn: quét cao từ hông trở xuống, quét sát đất không quá thấp.
+- Tay không cầm kiếm đừng vung mạnh (bị nhắc hai lần). Đấm đá thì cả hai tay nắm chặt.
+- Đòn lùi thì giật về ngay, vừa giơ vừa lùi. Đòn lao tới: đạp chân trước, chân kia tiếp đất cùng nhát chém.
+- Đá: co gối trước rồi mới bật ra.
+
+## 2. Tay, vai
+- **Bắp tay xoắn như vắt khăn:** xem hướng khuỷu trước, đừng vá da. Trong `tay3`, góc ngang cẳng tay lớn hơn bắp tay là khuỷu gập ngược, bắp bị lật khoảng 160°. Giữ cẳng ≤ bắp. Khuỷu gần thẳng (dưới 25°) thì hướng gập dễ lật, càng nên co lại. Mức nên giữ: xoắn dưới 90°.
+- Hai mốc hướng gần đối nhau thì kiếm giật: thêm một mốc vòng sang bên.
+- Vai phải nhấc và đưa theo tay (tới 32°); độ xoắn trải dọc bắp tay bằng xương phụ, không dồn vào khớp vai.
+- Cầm kiếm: khép từng đốt ngón tới khi chạm chuôi, đừng dùng một dáng nắm cố định.
+- Xoay người: đầu lệch ngực tối đa 82°, quá thì cổ vặn.
+
+## 3. Chân, đi chạy
+- **Chân khựng, rung: đo dữ liệu gốc trước.** Bản quay người thật có cổ chân nhảy cóc khi bàn chân nhấc quá dốc. Cách nắn trong `goc_di.js`: tính lại từ mũi chân, giữ yên đoạn chạm đất, thay đoạn đưa chân bằng đường cong trơn.
+- **Gối giật dù cổ chân êm:** chân với gần hết tầm nên gối khoá thẳng đột ngột. Hạ hông một chút cho gối còn chùng.
+- Làm mượt đều cả đoạn thì chân trụ trôi. Phải tách đoạn trụ và đoạn đưa.
+- Thước đo: độ giật (mm mỗi khung²). Đi 145 → 12, chạy 349 → 64 ở cổ chân.
+
+## 4. Ngã, dậy
+- Ngã xong nằm hẳn, không tự về thế đứng; trên trang xem có nút «Phát lại».
+- Đòn dậy bắt đầu từ thế nằm, không chèn khung đứng nghiêm.
+- Bật dậy: bay ngang, áp lưng xuống đất rồi bật; không nhún đệm.
+
+## 5. Kiếm xiên người
+- Động tác 2D chỉ có một mặt phẳng, sang 3D là kiếm dễ xuyên ngực, đùi. Sửa tay hay đổi nhịp đòn nào thì đo lại đòn đó **và các chuỗi nối có nó**: miếng né trong `goc_tranh.js` ghi theo giây nên sẽ lệch.
+
+## 6. Quy trình một lượt sửa
+1. Đọc kho ghi chú trên trang (`db_list` `nhan_xet`), không chỉ tin nhắn.
+2. Đo ra số trước khi sửa, tìm gốc lỗi.
+3. Sửa cả nhóm đòn cùng lỗi, không chỉ đòn bị nêu; đòn đã Đạt thì sửa nhẹ.
+4. Xem bảng khung + ảnh gần (`do_dong_tac.html`), cả nam và nữ; đo lại.
+5. Quét kiếm xiên (`do_xien.html`, khoảng 1 phút cho tất cả).
+6. Chạy cả 64 động tác trên trang thật, không lỗi.
+7. Quay video + GIF, cập nhật trang, tài liệu, commit.
+
+Người dùng nhìn chuyển động ra lỗi mà ảnh tĩnh không lộ (rung, khựng), nên hai thứ đó phải **đo**, đừng chỉ xem ảnh. Ghi "đã kiểm" sau khi thử thật.
+
+## 7. Mẹo kỹ thuật
+- Trình duyệt giữ bản cũ: `fetch(f, {cache:'reload'})` mọi file vừa sửa rồi mới `location.reload()`, ở lệnh riêng.
+- Lệnh trong trình duyệt quá khoảng 45 giây thì hết giờ: chạy nền, ghi kết quả vào `window`, đọc sau.
+- Dừng vòng vẽ (`THU.dung = true`) rồi chụp thì khung trống, không phải lỗi.
+- `goc_quyen.js` xuống dòng kiểu CRLF, các `goc_*.js` khác LF: script Python thay chuỗi phải mở với `newline=''`.
+- Quay: chạy nền `python tools/thu/ghi_video.py <thư mục khung MỚI> <ra.mp4> 720:960 30`, rồi `QUAY([...])` trong `do_dong_tac.html`. Script xoá mọi file trong thư mục khung. Đợi script báo xong rồi mới làm GIF; file mp4 có mặt sớm hơn lúc ghi xong. GIF rộng 270, 10 khung/giây là khoảng 9 MB cho một phút.
+- ffmpeg bản này dùng `-fps_mode vfr`, không có `-vsync`.
+- Trang claude.ai: nói "cập nhật", trang riêng tư; không đổi quyền xem.
+
+## 8. Chọn nguồn
+- Hình người tự nặn, tự tô đều bị chê; bản Tripo nguyên màu được dùng.
+- Động tác tự dựng từ số không trông cứng. Dùng người thật hoặc gói CC0 làm gốc, rồi chỉnh theo 12 nguyên tắc hoạt hình. Người thật tập nhẹ thì vẫn phải tăng lực, tăng tốc.

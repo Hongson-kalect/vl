@@ -1,85 +1,52 @@
 # Bàn giao: nhân vật 3D cho trận (2026-12-25)
 
-## Đã có
-- **Nhân vật ghép lớp:** thân + tóc + áo, thay được lúc chạy, bám cùng bộ xương. `thu_tran_3d/nv/`: `goc_{nam,nu}.glb` (thân, 40 xương: 24 xương thân + bốn ngón và ngón cái mỗi bàn tay hai đốt), `vo_phuc_{nam,nu}.glb` (võ phục, ~9.000 mặt), `toc_{nam,nu}_{bui,dai}.glb` (búi gọn; dài: nam nửa búi xoã lưng, nữ đuôi ngựa).
-- **Bộ hướng C:** `nv/{goc,vo_phuc}_c_nam.glb`, `nv/toc_c_nam_{bui,dai}.glb`; mã `c_chung.py`, `lam_c.py` (áo quần), `lam_c_dau.py` (đầu, tay, tóc). `goc.html` mở bộ này; bộ tả thực cũ: `goc.html?kieu=cu`.
-- **Mã:** `thu_tran_3d/goc_nv.js` (nạp, thay lớp, giấu phần thân bị áo che, đặt tay chân bằng IK, vạt áo + đuôi tóc có quán tính), `goc_dong.js` (động tác theo khoá thế), `goc.html` (trang xem, preview `tran3d` 8813).
-- **Động tác:** đứng, thủ thế, đá cao, xuống tấn + đấm (tự dựng); đi, chạy (chép Mixamo của Xbot, bớt lắc hông, bàn chân đặt bằng IK, nền trôi đúng tốc độ chân).
-- Cách làm lại: `DOC.md`. Quay video dọc: chạy nền `python tools/thu/ghi_video.py <thư mục khung MỚI> <ra.mp4> 720:1280` (script xoá mọi file trong thư mục khung), rồi `GOC.phim(kịch bản, số giây)`. Bảng ảnh kiểm: `GOC.bang(file, [[động tác, giây]], [góc])` (cần máy nhận ảnh ở cổng 8898).
+Đọc file này rồi `KINH-NGHIEM.md` trước khi làm. `NHAT-KY.md` là lịch sử dài, chỉ `grep`. `DOC.md` là cách dựng thân, xương, màu. Áo: `trang_phuc/THIET-KE.md`.
 
-## Đã kiểm / chưa kiểm
-- Đã (nhìn từng khung, gần và cỡ trong trận): đứng, thủ thế, đi, chạy, đá cao, xuống tấn; không lộ da qua áo, tay nắm kín, chân bám đất (trôi ≤ 3%), không lỗi console, ~0,5 ms/khung cho hai nhân vật trên máy tính (phần CPU).
-- Chưa: cầm vũ khí, nắm chuôi; nhiều nhân vật cùng lúc; điện thoại thật; ghép vào trận.
+## Đang ở đâu
+- Có một nam, một nữ (Tripo nguyên màu, xương Blender) và **64 động tác** trên trang xem: đòn kiếm, đỡ né, trúng đòn, ngã, dậy, đi, chạy, 20 đòn quyền cước; thêm các chuỗi nối đòn.
+- Người dùng đã xem một lượt (42 ghi chú) và một đợt góp ý nữa, đã sửa cả hai. Nhận xét sau đợt 2: **«Đã khá hơn nhiều»**. Từng đòn sửa đợt 2 chưa được đánh Đạt lại.
+- Mới là bản xem. **Chưa đưa vào game.**
 
-## Hạn chế
-- Đá cao: trong khoảng 0,1 giây chân vọt lên, vạt trước còn bị đùi che một phần.
-- Nhìn thật gần: viền cổ áo nữ hơi sờn, quần có vài vệt tối.
-- Màu Tripo ở thân có bóng in sẵn; áo che gần hết nên ít thấy.
-- **Giấy phép phải kiểm trước khi phát hành:** Tripo gói miễn phí (thân), Hunyuan3D bản cộng đồng của Tencent (áo, tóc), động tác Xbot/Mixamo. Tripo còn 100 điểm, chưa tiêu thêm. Không mua gói hay điểm nếu người dùng chưa bảo.
+## Xem và nhận ghi chú
+- Trên máy: preview `tran3d`, `http://localhost:8813/xem_dong_tac.html`.
+- Từ xa (riêng tư): https://claude.ai/artifact/1KtvLAAPVcP8iBmAsSA6xT, slug `02a36266-d1b0-439f-a5cc-5e847b3d8fbc`. Cập nhật bằng `publish_files`: `index.html` = `xem_dong_tac.html`, các file khác giữ nguyên đường dẫn; lấy `base_version` bằng `get_artifact` ngay trước đó.
+- Ghi chú của người dùng: `db_list`, collection `nhan_xet` (id = id đòn; `d`: dat / sua, `g`: lời, `t`: giờ). **Đọc kho này đầu mỗi lượt**, người dùng hay ghi thêm mà không nhắn.
+- Sửa đòn xong: thêm một dòng `[giờ ms, 'id id …']` vào danh sách `DA_SUA` trong trang để hiện «Đã sửa, xem lại».
+- Không đổi id đòn và khoá `thth_nhan_xet_dong_tac_1`: ghi chú gắn vào đó.
 
-## Ý người dùng đã chốt
-- Thân gốc trước, phối tóc và áo sau; sẽ có nhiều trang phục hở nên phần da phải có hình khối thật.
-- Nhân vật trong trận bé, không cần quá chi tiết.
-- Nhân vật 3D chỉ dùng trong chiến đấu, không cần theo nét 2D (2026-12-25).
-- Tripo dựng lưới và tô màu, xương và phần còn lại làm bằng Blender.
-- Động tác phát lực dứt khoát, nhanh; tay đối diện tự do, cổ tay nghỉ thẳng (memory `feedback-dong-tac-*`; `the_gioi/115`–`117`).
+## File (`thu_tran_3d/`)
+| File | Việc |
+|---|---|
+| `goc_nv.js` | nạp nhân vật, `nv.giai(khung)` đặt xương |
+| `goc_vai.js`, `goc_tay.js` | khớp vai + chia độ xoắn; ngón tay cầm chuôi, nắm đấm, thả lỏng |
+| `goc_2d.js` | đòn kiếm (`HAI` từ 2D, chỉnh ở `LUC`, tay ở `tay3`), nối đòn (`CUA`, `NOI`), `dienDon` |
+| `goc_di.js`, `goc_nga.js`, `goc_quyen.js` | đi chạy lùi; trúng đòn, ngã, dậy; đấm đá |
+| `goc_tranh.js` | miếng né để kiếm không xiên người |
+| `tp_vai.js`, `goc_xuong.js`, `goc_kiem.js`, `goc_vet.js` | áo, hiện xương, kiếm, vệt kiếm |
+| `do_dong_tac.html` | **soi, đo, quay** (bảng khung, cận tay, xoắn, giật chân, trượt) |
+| `do_xien.html`, `do_noi.js` | đo kiếm xiên người; đo nối đòn, tốc độ tay |
+| `goc.html`, `goc_don.js`, `goc_dong.js` | bản thử cũ, giữ để so |
+
+## Còn sót (đã biết)
+- Chạy: chân phải trượt tới 56 mm trong một khung lúc chạm đất (nam).
+- Tiến / lùi thủ thế: gối nam còn nhấp 1–2 khung. Người dùng nói trong game chỉ cần thế thủ gốc cộng di chuyển chân.
+- Kiếm chạm người một khung: `noi_5` nam 49 mm, `noi_9` nam 28, `noi_4` nữ 22, `di_kiem` nữ 8.
+- Áo: người dùng chê to so với người, đã may lại nhưng chưa duyệt; chưa đo lưỡi kiếm với vạt áo. Còn 5 kiểu áo chưa may.
+- Khớp ngón trỏ nữ hơi mẻ khi nhìn gần.
 
 ## Việc tiếp
-1. Phối tóc và áo: bộ tả thực đầu tiên bị chê xấu, người dùng **chốt hướng C (ít mặt, mảng phẳng)** 2026-12-25. Đã dựng xong NAM hướng C (thân + võ phục + 2 kiểu tóc, ~3.200 mặt, không ảnh màu), đã gửi ảnh, **chờ duyệt**. Duyệt rồi thì dựng NỮ (`lam.sh nu`: số đo nữ có sẵn trong mã nhưng chưa chạy lần nào).
-   - **Người dùng chê bộ nam C nặn tay là "nhìn sợ" (2026-12-25).** Bản nặn lại theo số đo (`lam_c.py`, `lam_c_dau.py`, `c_chung.py`, `goc_nv.js`, `goc.html`, GLB C) còn lỗi vệt mặt, bóng nẹp cổ, đã ngừng làm.
-   - Đưa thẳng ảnh mẫu C (cả người mặc đồ) cho máy dựng một khối: sát mẫu hơn hẳn (`ca_nguoi.py`, ảnh `tai/nam_ca_nguoi.jpg`). Chưa gắn xương; tóc, áo dính liền thân. Tripo làm việc tương tự tốn 30 điểm / người, **chưa được phép tiêu**. Đang chờ người dùng chọn.
-   - **Người dùng chốt (2026-12-25): tạm dùng BẢN TRIPO nguyên màu**, không áo tóc tự làm. Hình bị chê là do phần tự tô, tự nắn, không phải bản Tripo. `goc.html` mặc định mở bản này (`?kieu=cu` áo tóc tả thực, `?kieu=c` nặn tay, đã bỏ).
-   - Đã xoá đường đen ở hai tay nữ: `va_tay_nu.py` → `nu_mau_sua.jpg` (ảnh gốc `nu_mau.jpg` giữ nguyên). Dựng lại nữ thì dùng `nu_mau_sua.jpg`.
-   - **Đá cao, xuống tấn bị chê (2026-12-25): xương tay chân ổn, lỗi ở động tác.** Bẻ riêng từng khớp hông, gối đều đẹp. Đã viết lại: chân đá đi theo góc khớp (`cp.w`, `cp.k` trong `goc_dong.js`), tấn bật nhẹ mở chân thay vì trượt. Lỗi xương thật chỉ có ở bàn tay: ngón cái tay trái nữ bị đặt vào ngón giữa (đã sửa trong `lam_goc.py`); bốn ngón nay ba đốt để nắm kín.
-   - Bộ xương nay 50 xương (thêm đốt thứ ba cho 8 ngón).
-   - **Động tác quay từ người thật (2026-12-25):** `bvh_doc.py` đổi BVH thành `thu_tran_3d/dong_that/*.json`, `nv.chep(F, t)` gắn lên người. Đã có: đá trước, đá vòng, đá ngang, đấm thẳng (Ohio State), hai đoạn kiếm (CMU). Nguồn, giấy phép: `thu_tran_3d/dong_that/NGUON.md`. File gốc tải về ở `tai/mocap/` (không commit). Bộ Ohio State phải kèm `Male2_A1_Stand.bvh` làm mốc, thiếu thì gập lưng. Chờ người dùng so với bản tự dựng.
-   - Kiếm tạm đã gắn tay phải (`n.kiem` trong `goc.html`), tay nắm đúng chuôi.
-   - Người dùng muốn đòn dựa trên người thật + 12 nguyên tắc hoạt hình. Bản 1 (thân và tay chép CMU 02_07..09) bị chê: **cổ tay cứng, giống phòng ngự, nhát tay, vùng chém hẹp, tư thế gò bó**. Bản CMU vốn vung nhẹ, tay gập.
-   - Bản 2 (`goc_don.js`): bảy thế chính tự đặt theo cung chém rộng, KHÔNG còn chép CMU. `cam()` trong `goc_nv.js`: kiếm lăn trong lòng bàn tay 42–95 độ + cổ tay bẻ + cẳng tay xoay; kiếm trễ sau tay rồi quất thẳng. Cẳng tay nội suy theo góc xoay (`vanThe`) để kiếm không lật. Ba đòn: chém chéo xuống, hất chéo lên, chém ngang. Đang chờ góp ý.
-   - **Gói Universal Animation Library 2 (Quaternius, CC0), người dùng đồng ý tải 2026-12-25**: nằm ở `tai/ual2` (gitignore), đổi bằng `ual_doc.py` sang `dong_that/ual_{combo,a,b,c,lao}.json`, giữ nguyên hướng bàn tay gốc (`banDat`). Tốt hơn bản 2 rõ: chùng sâu, thân xoay trọn, người tiến tới. Trong gói còn `Sword_Block`, `Hit_Knockback`, `Idle_Shield_*`, `Melee_Hook`, `NinjaJump_*`, `Slide_*` chưa đổi. Máy quay trong `goc.html` đi theo khi người tiến quá 0,55 m.
-   - **Người dùng chốt 2026-12-25: dùng gói CC0 làm gốc**; ba đòn tự dựng (`goc_don.js`) chỉ giữ để so. Lỗi gót chân sau quay 180 độ ở chuỗi 3 đòn: mu bàn chân gập xuống, mũi chỉ ra sau, mã cũ chỉ đọc hướng mũi chân nên lật cả bàn chân; nay chép góc xoay bàn chân gốc (`q.LeftFoot`, `LeftToeBase`...).
-   - **Chuyển 2D sang 3D** (`goc_2d.js`): đọc thẳng động tác 2D, thử với `kd_dam_giua`, `kd_nhay_bo`. Thêm đòn: `python tools/thu/goc3d/lay_2d.py <tên...>` (ghi lại cả danh sách) rồi khai `LUC[tên]` (nén lấy đà, đoạn bung). Góp ý "lấy lực không đủ, các cơ không liên kết, ra đòn chậm": lớp phát lực gồm nén sâu, ghì một nhịp, hông đi trước rồi ngực, tay, kiếm, đoạn bung rút còn 62-72%. `trenDat()` giữ mũi kiếm không cắm đất. Chưa hỗ trợ: xoay người (`xoay_z`), vũ khí khác, hai tay cầm, kéo ngắn kiếm (`ngan`). Đang chờ góp ý.
-   - Góp ý lượt sau "tay sau ở đâm giữa vung quá; nhảy lấy đà chưa đủ, thân và tay cứng": thêm vào `LUC` các khoá `tudo` (ghìm biên độ tay trái), `ghi` (ghì lại lúc nén), `day` (nhân độ trễ nối đuôi), `nghieng` (vai nghiêng), `lang` (lún rồi lắng khi tiếp đất); `da` nay cộng được mọi khoá 2D (hai tay đánh ra sau lúc nén, ưỡn thân và co chân trên không). Đang chờ góp ý.
-   - Đâm giữa **người dùng duyệt 2026-12-25**. "Tay sau vung quá" bị nhắc hai lần nên ghìm tay trái thành mặc định mọi đòn (`TUDO` trong `goc_2d.js`; đòn nào cần khác thì khai `tudo`). Thêm `kd_nhay_hat` (Nhảy chém lên), `kd_luot_chem` (Lướt chém): khoá `nghiengTay` ngả đường kiếm khỏi mặt phẳng dọc của 2D (chéo 26 độ, gần ngang 66 độ); khoá `vong` + `vongDat()` (`goc_nv.js`) cho kiếm lượn ngoài hông khi thu ra sau (trước đó `trenDat` làm kiếm lật 78 độ trong 1/240 giây). `kd_luot_chem` có `ngan` (kéo ngắn kiếm ở 2D), 3D bỏ qua vì không cần. Đang chờ góp ý.
-   - 2026-12-25: Nhảy bổ xuống **đạt**, Nhảy chém lên **tạm đạt**. Lướt chém bị chê ngắn, thiếu lực, lấy lực sai chân: dựng lại bằng khung riêng cho 3D (`phiThan()` + `LUC[..].k` trong `goc_2d.js`, thay khung 2D): cúi, dồn chân trước, đạp chân trước phi thân, chém trên không, bước dài hãm lại; đi xa gấp đôi. Đang chờ góp ý.
-   - Lướt chém sửa theo góp ý: chân phải đạp, chân trái tiếp đất cùng nhát chém (giữ một nhịp), rồi chân phải mới bước lên về thế đứng. Đang chờ góp ý.
-   - **Nối đòn 3D** (cuối `goc_2d.js`): `NOI` khai chuỗi, `CUA[đòn]` = [giây vào, giây ra, chân giữ nguyên chỗ]. Từ giây ra của đòn trước trộn thẳng vào thế lấy đà đòn sau trong 0,14-0,23 giây (kiếm càng xa càng lâu), chân lệch chỗ thì nhấc lên bước. Đòn mới muốn nối được chỉ cần thêm một dòng `CUA`; giây ra phải là lúc hai chân đã chạm đất. Cả chuỗi dùng `vongDat`, trộn lẫn với `trenDat` thì kiếm giật. Ba chuỗi thử: nút "Nối: ...".
-   - **Bản thử bấm nút nối đòn**: `thu_tran_3d/xem_dong_tac.html` (tên cũ `noi_don.html`) (cổng 8813; điện thoại cùng Wi-Fi mở `http://<IP máy>:8813/noi_don.html`). Lõi là `dienDon()` trong `goc_2d.js`: bấm lúc đang đánh thì xếp chờ (tối đa 2), đang thu về thì rời ngay, đứng thủ thì đánh từ đầu. Đòn mới có dòng `CUA` là tự có nút. Bản một file gửi điện thoại: `python tools/thu/goc3d/gop_trang.py ra.html` (three.js vẫn lấy từ mạng). `goc_kiem.js` = kiếm + vệt, dùng chung với `goc.html`. Chưa có đối thủ, trúng đòn, sát thương; chưa đưa vào game.
-   - Thêm `kd_cheo_xuong` (Chém chéo xuống), `kd_quet_giua` (Quét ngang lưng): nay 6 đòn, đủ nút trong `noi_don.html`, thêm chuỗi `noi_4`, `noi_5`. Chém chéo: bản 2D kẹp khuỷu nên cung hẹp, tay chỉ 15 m/s; `suaTay()` đặt lại riêng tay kiếm, giữ chân và thân 2D. Nối vào đòn giơ quá đầu từ thế tay thấp: `QUA` nâng tay qua trước mặt (`nang` trong `moiNoi`), nếu không thì kiếm lật. Đang chờ góp ý. Người dùng hay xem từ xa: gửi video, không chỉ gửi đường dẫn trong mạng nhà.
-   - **Ngắt trên không** (người dùng đề nghị): `KHONG_RA` = khoảng đòn nhảy cho rời (đánh xong, còn ở cao), `KHONG_VAO` = đòn sau cắt đoạn đầu, vào từ giây nào và chạm đất giây nào. Bấm lúc đang bay thì ngắt ngay; bấm muộn hơn thì chờ đáp đất như cũ. Đoạn vào phải còn nhịp lấy đà (vào muộn quá thì đòn thành gạt tay). Mới có Nhảy chém lên rời được; Nhảy bổ đánh khi chạm đất nên không có đoạn bay dư. Chuỗi `noi_6`-`noi_9`. Đang chờ góp ý.
-   - **Trang phục mở đã tìm (2026-12-25, chưa tải):** Sketchfab KHS_Asset, CC-BY: Novice Monk Robe áo d13a6042973c4d0a9214697ef9e6f39f, quần 5bdc4b2fd08a49c6aece763a224c5d55 (tư thế chữ T, 15-17k mặt, chưa có xương), cùng tài khoản có giày, đai, áo váy nữ, giáp; áo bào xanh happy-modeler aee5aa22ffa449a280cceec5cc43031d. Tải phải đăng nhập Sketchfab. Quaternius Modular Outfits CC0 có sẵn xương nhưng kiểu trung cổ châu Âu. CC-BY phải ghi tên tác giả trong game.
-   - **Đợt 10 đòn (2026-12-25, chờ nhận xét một thể):** `kd_bo, kd_hat, kd_cheo_len, kd_dam_cao, kd_dam_thap, kd_dam_cam, kd_quet_cao, kd_quet_thap, kd_xoay, kd_dam_khong`; nay 16 đòn. Khoá mới của `LUC`: `cao` (nâng / hạ cả đường quét), `vongNguoi` (xoay cả người, chân bước vòng, đặt theo MŨI bàn chân để trụ không trượt). Đâm cắm xuống: 2D cầm ngược kiếm, 3D giữ cầm xuôi.
-   - Nối: `duongTay()` thử bốn đường tay (thẳng, `QUA` qua đầu, `QUA_HA` qua hông, `QUA_NGANG` qua hông kiếm chĩa ngang) trên khung thật rồi lấy đường kiếm xoay êm nhất; thêm đòn không phải tự chọn đường nữa. Còn một chỗ hơi gấp: nữ, Chém chéo lên sang Hất lên.
-   - **Trang xem + nhận xét:** `thu_tran_3d/xem_dong_tac.html`; bản xem từ xa trên claude.ai (riêng tư): https://claude.ai/artifact/1KtvLAAPVcP8iBmAsSA6xT, cập nhật bằng `publish_files` với slug `02a36266-d1b0-439f-a5cc-5e847b3d8fbc` (index.html = trang này, kèm goc_nv, goc_2d, goc_kiem, goc_vet, dong_that/don_2d.json, nv/goc_*.glb). Nhận xét lưu trong máy người xem, bấm "Chép nhận xét" để gửi lại. Đòn thêm vào `CUA` là tự hiện.
-   - **Đợt 3 (2026-12-25, chờ nhận xét):** `kd_bo_dat, kd_thuc_chuoi, kd_lui_chem, kd_gat, do_` (Đỡ)`, ne` (Né lùi, khung riêng `neLui`)`, kn_luot, kn_hup, kn_nga, kn_nhay`; nay 26 động tác. Không chuyển: `kd_nen_dau, kd_nen_ca` (nện của vũ khí nặng: để cho chùy, côn), `kn_vong_dau, kn_thu_hong, kn_ha_keo, kn_xoay_da` (nhịp nối 2D: 3D đã có `duongTay` lo). Bật nhảy cũng nối đòn trên không được (`KHONG_RA.kn_nhay`).
-   - **Đo:** `thu_tran_3d/do_noi.js`, chạy trong tab `goc.html`: `doDon(GOC)` (từng động tác: tốc độ tay, trượt chân, mũi kiếm) và `doHet(GOC)` (mọi cặp nối, ~90 giây, đọc `window.KQ_DO`). Thêm động tác xong thì chạy cả hai. Tay đánh dưới ~25 m/s là chậm: siết `nhanh`.
-   - **Nhóm trúng đòn, ngã, đứng dậy** (2026-12-25, 10 động tác, tổng 36; người dùng chưa nhận xét): `thu_tran_3d/goc_nga.js`, không đọc khung 2D mà đặt khung 3D bằng đường cong từng kênh (bảng kênh ở đầu file; `KEY`). `tr_van`, `tr_day` lấy từ đoạn quay sẵn CC0 `dong_that/ual_van.json`, `ual_day.json`. Gục ngã đổ sấp, khác 2D (quỵ rồi ngửa).
-     - `goc_nv.js`: khung có `dat:1` thì thân, bàn tay, bàn chân tự dừng ở mặt đất (`thapNhat`, đo đỉnh lưới thật); `nam` 0..1 là mức nằm. Đòn kiếm không có `dat` nên không đổi.
-     - `dienDon`: trúng đòn, ngã cắt ngang mọi thứ và xoá hàng chờ; đang nằm mà bấm đòn thì tự dậy trước; bấm kiểu dậy lúc đứng thì tự ngã trước (`DAY_TU`, `NGA_RA`).
-     - Đo: `do_noi.js` `doNga(GOC, ds)` (lún đất, trượt chân), `doChuoi(GOC, [[giây, đòn]...], dài)` (giật khi bị cắt ngang), `doHet` nay mặc định bỏ đòn ngã.
-     - Đẩy lên trang claude.ai nhớ kèm `goc_nga.js` và hai json trên.
-   - **Nhóm đi, chạy, lùi cầm kiếm** (2026-12-25, 9 động tác, tổng 45; người dùng chưa nhận xét): `thu_tran_3d/goc_di.js`. Chân, hông, thân từ người thật (Ohio State, CC BY 3.0) ghép bằng `di_doc.py` ra `dong_that/di_kiem.json`: đoạn vào + vòng lặp + đoạn ra, chỗ ghép tự tìm khung giống nhau, mũi chân chạm đất thì ghim. Tay cầm kiếm đặt trong `TAY`: `duoi` (đi), `keo` (chạy, kéo kiếm sau), `thu` (giữ thế thủ).
-     - `DI[id].lap`, `buoc`: đoạn lặp và quãng đi mỗi vòng, để game giữ nút thì đi mãi. Trong `dienDon`, bấm lại đúng nút đang đi là đi thêm một vòng (tối đa chờ 3).
-     - Đang đi, chạy mà bấm đòn: rời được ngay sau 0,1 giây, nối theo hông có trượt theo trớn (`moiNoi`), vào thẳng thế lấy đà (`san`), kiếm vòng lên từ sau vai (`QUA_SAU`). Đoạn nối nay có cả `x` (bước ngang).
-     - Đẩy lên trang claude.ai nhớ kèm `goc_di.js`, `dong_that/di_kiem.json`.
-   - **Nhóm quyền cước tay không** (2026-12-25, 20 đòn, tổng 65; người dùng chưa nhận xét): `thu_tran_3d/goc_quyen.js`, dữ liệu `dong_that/quyen.json` làm bằng `quyen_doc.py` từ bản gốc Ohio State có sẵn trong `tai/mocap/osu` (chính là nguồn các đòn đấm đá của trang Human Studio người dùng gửi). Cả người theo người thật; `MUC` chọn file, tay hay chân ra đòn, lật trái phải khi người thật đứng chân trái trước, xoay đòn thẳng về phía địch, nhịp lấy đà / bung / thu.
-     - Bỏ của trang đó: các đòn kiếm (người dùng bảo bỏ), ba đòn đá bay (gãy dáng, bản gốc CMU chưa tải), Vung lưng nắm đấm (yếu, khó đọc). Còn thiếu so với bản 2D: chỏ, thúc gối, chưởng, nhảy đấm bổ, đấm đất, lướt đấm.
-     - Tay không hay cầm kiếm: `S[i].q` trong `dienDon` / `lichNoi` (`laQuyen`): bấm quyền cước là cất kiếm, bấm đòn kiếm là có lại, nhóm đi và ngã giữ theo đòn trước. `khung2(id, nv, t, q)`; thế thủ tay không ở `thuQuyen`; nhóm ngã khi tay không qua `boKiem`.
-     - Đẩy lên trang claude.ai nhớ kèm `goc_quyen.js`, `dong_that/quyen.json`.
-   - **Trang phục thử «Trường bào xẻ vạt»** (2026-12-25, nam và nữ, người dùng chưa duyệt): đọc `trang_phuc/THIET-KE.md` (6 kiểu, cách may trong Blender, lỗi còn lại, cách ghép `macTP`). Vải chạy thật ở `thu_tran_3d/tp_vai.js`, xem ở `tp_xem.html`. Chưa ghép vào trang xem động tác.
-   - **Tay cầm kiếm** (2026-12-25, người dùng góp ý «tay cầm kiếm không cầm kiếm»): `thu_tran_3d/goc_tay.js`. Trước đây mọi đòn dùng một góc nắm cố định, ngón lơ lửng quanh chuôi. Nay `lamNam` cho từng đốt ngón khép tới khi chạm chuôi, ngón cái vắt lên ngón trỏ và ngón giữa; giải sẵn 7 góc chuôi lúc nạp, lúc chạy nội suy. Mỗi ngón ba đốt (đốt ngoài ngón cái, `Thumb3`, thêm lúc nạp). Chuôi lăn trong lòng bàn tay 58-95 độ (trước 42-95, quá dọc nên ngón út không với tới), cổ tay bẻ bù tới 44 độ; hướng lưỡi lệch so với cũ tối đa 4 độ. Đổi vũ khí chuôi to nhỏ khác thì sửa `CHUOI.day`.
-   - **Kiếm né thân** (2026-12-25, người dùng góp ý «đòn đâm xiên qua người»): đòn chuyển từ 2D chỉ có một mặt phẳng nên lưỡi kiếm từng xuyên ngực, đùi ở 16 động tác. `thu_tran_3d/goc_tranh.js` giữ bảng miếng chỉnh (mở khuỷu, xoay cẳng đúng đoạn đó); `khung2` tự áp, chuỗi nối dùng chung. Thêm hay sửa đòn thì mở `thu_tran_3d/do_xien.html`, gọi `CUM(đòn)` xem chỗ xiên, `TIM(đòn, từ, tới)` để máy tìm miếng rồi ghi vào bảng. Chưa đo lưỡi kiếm với vạt áo.
-   - **Sửa theo 42 ghi chú trên trang xem** (2026-12-25). Ghi chú nay tự lưu vào kho `db` của trang (`nhan_xet/<id đòn>` = {ten, d, g, t}), đọc bằng `db_list`; đòn vừa sửa khai trong `DA_SUA` + `LUC_SUA` (`xem_dong_tac.html`) thì hiện «Đã sửa, xem lại».
-     - Bàn tay: `lamTay` trong `goc_tay.js` (k 0 thả lỏng .. 1 nắm đấm, bảng `LONG` / `DAM`, ngón cái tự tìm chỗ đè lên hai ngón). Tay không không bao giờ dùng dáng ôm chuôi.
-     - Đòn kiếm: `LUC[..].tay3` = tay kiếm đặt thẳng trong không gian (bắp, cẳng, lưỡi: góc ngang + cao), dùng cho quét ngang lưng (gần 280 độ), quét cao, quét thấp, đâm cắm, lùi chém, xoay chém. `lay` = rút ngắn đoạn lấy đà (chém chéo). Hai hướng gần đối nhau thì thêm mốc vòng sang bên, nếu không kiếm giật. Lướt chém đổi tên «Bước lên chém» (id giữ `kd_luot_chem`).
-     - Đi, chạy: dữ liệu gốc quay loạn hướng mũi chân lúc nhấc gót; `goc_di.js` chỉ tin hướng lúc bàn chân phẳng rồi nối êm. Tiến / Lùi thủ thế: `giu` = nửa trên giữ thế thủ. «Chạy lùi» cũ thành «Đi lùi» (`lui_nhanh`), thêm `chay_lui`. Bỏ `bat_tien`, `bat_lui`.
-     - Ngã, dậy: ngã xong nằm yên; đòn dậy bắt đầu từ thế nằm (`dienDon().dat`). Lộn ngửa bật lùi một bước trước. Đứng dậy bớt đoạn đứng thẳng ở cuối.
-     - Đấm, đá: `NHIP` (đổi nhịp lấy đà / ra đòn) và `THEM` (vặn hông, kéo tay, duỗi hết tầm, co gối) trong `goc_quyen.js`. Đấm thẳng tay trước đổi tên «Đấm nhẹ tay trước».
-   - **Khớp vai** (2026-12-25, người dùng góp ý «tay không nối với vai»): `thu_tran_3d/goc_vai.js`. Hai lỗi cũ: xương đòn chỉ nhích tối đa 18 độ; bắp tay xoắn tới 170-180 độ ngay tại khớp vai nên da vặn như giấy gói kẹo. Nay `xuongDon` cho vai nhấc tới 32 độ và đưa trước, sau theo tay (số ở `VAI`); ba xương phụ mỗi bên (`VaiH`, `VaiT0`, `VaiT1`) trải độ xoắn dọc bắp tay; `chiaDa` tính lại trọng số lúc nạp cho cả da lẫn áo, không phải xuất lại GLB. Áo may sau này chỉ cần trọng số `Arm`, `Shoulder` như thường.
-   - Trang xem có nút **Áo** (`macTP`) và **Xương** (`goc_xuong.js`; xương đòn, bắp tay tô đỏ).
-   - **Cổ khi xoay người** (2026-12-25, người dùng góp ý): trước đây `kd_xoay` giữ đầu nhìn địch cả vòng nên cổ vặn 170 độ. Nay `dauXoay` (goc_2d.js): đầu giữ nhìn địch tới khi lệch ngực khoảng 60 độ rồi quay vượt lên bắt lại địch; `giai` (goc_nv.js) chặn đầu lệch ngực tối đa 82 độ ở mọi động tác.
-   - Áo trường bào đã may lại cho vừa người: `trang_phuc/THIET-KE.md` mục 8.
-   - Quay 60 khung/giây: thêm `60` cuối lệnh `ghi_video.py` và tham số thứ ba của `GOC.phim`.
-2. Cầm kiếm đánh thử: gắn kiếm vào tay phải, 2–3 đòn đơn lấy từ kho đòn đã có. Xong khi có video đòn đánh, tay nắm đúng chuôi, đòn dứt khoát và nhanh. Ngón tay đã có xương riêng; `the(P)` nhận khoá thế, cần thêm hướng lưỡi kiếm.
-3. Sau cả hai: thử đưa vào trận 3D, đo số khung hình trên điện thoại.
-   - **Sửa đợt 2 (2026-12-25), nguyên tắc người dùng chốt: lấy đà phải CO khuỷu, vung ra mới thẳng dần; tay thẳng từ đầu là đòn không có lực.** Trong `tay3` (`goc_2d.js`) giữ góc ngang cẳng tay ≤ góc ngang bắp tay, nếu ngược lại thì khuỷu gập ngược và bắp tay bị vặn khoảng 160 độ. Chân đi, chạy: `goc_di.js` làm sạch dữ liệu lúc nạp (giữ chân trụ, `duaChan` nắn đường chân đưa, hạ hông `F.ha` khi chân sắp duỗi hết). Bay ngửa bật dậy (`tr_lon`) = bay ngang áp lưng + nửa sau của `tr_bat`. Trang xem: ngã xong nằm hẳn, nút «Phát lại». Lùi chém rút còn khoảng 2/3 thời gian. Chờ người dùng xem lại.
+1. Chờ góp ý từng đòn của đợt 2, sửa theo kho ghi chú.
+2. Áo: người dùng chưa chọn hướng; hỏi khi tới lượt.
+3. Quyền cước còn thiếu so với 2D: chỏ, gối, chưởng, nhảy đấm bổ, đấm đất, lướt đấm. Rồi vũ khí khác.
+4. Đưa vào trận 3D và đo trên điện thoại thật: **chỉ khi người dùng bảo.**
+
+## Người dùng đã chốt
+- 3D chỉ dùng trong chiến đấu, không cần theo nét 2D. Nhân vật trong trận bé, không cần quá chi tiết.
+- Dùng bản Tripo nguyên màu, không tự nặn hay tô lại.
+- Làm nhiều động tác rồi nhận xét dồn trên trang xem.
+- Tripo còn 100 điểm: hỏi trước khi tiêu, không mua gói hay điểm. Tải file mới cũng hỏi.
+- Không sửa màn 2D (`demo/xem/`), phiên khác đang làm.
+- Mỗi việc xong: gửi video kèm GIF, cập nhật trang, tài liệu, `TODO.md`, commit và push, rồi dừng chờ góp ý. Chỉ commit file mình đổi.
+
+## Giấy phép phải kiểm trước khi phát hành
+Tripo gói miễn phí (thân); Universal Animation Library 2 (CC0); Ohio State mocap (CC BY 3.0, phải ghi tên). Nguồn: `thu_tran_3d/dong_that/NGUON.md`.

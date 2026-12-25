@@ -1595,3 +1595,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - ✅ Màn chính (2026-12-25): hàng buff không quá ô tháng, ô bạc rộng sẵn, Tuỳ chọn cạnh Nhật ký, nút + chữ phải dưới nhỏ 10%.
 - ✅ Nhân vật 3D, sửa đợt 2 (2026-12-25): đòn chém co khuỷu lấy đà rồi duỗi dần, hết xoắn bắp tay; đi, chạy hết khựng chân; ngã nằm hẳn + nút Phát lại; bay ngửa áp lưng rồi bật dậy; lùi chém nhanh hơn. Chờ người dùng xem lại.
 - ✅ Màn chính (2026-12-25): tên nơi cạnh Tuỳ chọn, 2 nút góc trái cỡ nút Hành động, tab khu vực giữa màn gọn lại.
+- ✅ Nhân vật 3D: ghi `tools/thu/goc3d/KINH-NGHIEM.md`, viết lại `BAN-GIAO.md` (bản dài cũ thành `NHAT-KY.md`), thêm trang đo `thu_tran_3d/do_dong_tac.html` (2026-12-25). Người dùng: «đã khá hơn nhiều».
