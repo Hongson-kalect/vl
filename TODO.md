@@ -1542,3 +1542,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: Nhân vật 3D: gắn chuỗi đòn kiếm CC0 của Quaternius (`ual_*`, đổi bằng `tools/thu/goc3d/ual_doc.py`), so với ba đòn tự dựng; chờ người dùng chọn.
 - 2026-12-25: mẫu giao diện: số thông báo trên chân dung chuyển sang nút Nhân vật; đang giao 2 Sonnet nhận xét.
 - 2026-12-25: 2 Sonnet nhận xét mẫu giao diện, chờ người dùng chọn: (A) bản đồ HUD đè tên, trong nhà nút chìm/«Danh sách» bị che, số trên thanh quá nhỏ, nút hồ sơ thấp + «Tấn công» sát, trận khó tìm mình; (B) nền trận thủy mặc, giấy ngà cho hồ sơ/túi/hộp, icon mực thay emoji; (C) tạm dừng/bỏ chạy, dòng mục tiêu.
+- 2026-12-25: Nhân vật 3D: chốt gói CC0 làm gốc, sửa gót chân sau bị lật ở chuỗi 3 đòn; bộ chuyển động tác 2D sang 3D (`thu_tran_3d/goc_2d.js`) thử với Đâm giữa, Nhảy bổ xuống, thêm lớp phát lực; chờ góp ý.

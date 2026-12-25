@@ -20,6 +20,8 @@
 | Nắm tay | không rách lưới, ngón gập vào lòng | ✅ tay trái nam, nữ; ◐ nắm chưa thật kín khi soi gần |
 | Bấm các nút «(thật)» | thân thẳng, chân không trượt, đòn hướng ra trước | ✅ ảnh; ◐ mỗi động tác mới soi kỹ ở một trong hai người |
 | Kiếm 1, Kiếm 2 | tay phải nắm đúng chuôi, kiếm theo tay | ✅ soi gần bốn góc, nam và nữ |
+| Đâm giữa (2D), Nhảy bổ xuống (2D) | dáng khớp bản 2D cùng thời điểm; nén rồi bung; tay phải cầm kiếm, chân phải bước | ✅ so 8 thời điểm mỗi đòn với `xem_bo.html`; tay 29-36 m/s (gói CC0 30-37); mũi kiếm thấp nhất cách đất 1 cm |
+| Chuỗi 3 đòn: gót chân sau lúc kết đòn 3 (giây 1,5-2,1) | mũi chân chống đất, gót hướng lên, không lật ra trước | ✅ xem hai góc |
 | Chuỗi 3 đòn, Đòn A, B, C, Lao chém (gói) | hất lên, quét thấp, xoay người bổ xuống; tay nắm chuôi, kiếm không xuyên đất, máy quay đi theo | ✅ ảnh chuỗi (nam), lao chém (nữ); mũi kiếm 62–86 m/s, thấp nhất cách đất 4 cm; ⬜ A, B, C lẻ chỉ đo số, chưa xem hình; ◐ lao chém lướt chân trên đất |
 | Chém chéo xuống, Hất chéo lên, Chém ngang | lấy đà mở vai, bước dài, kiếm trễ sau tay rồi quất thẳng, quét rộng qua người, thu về thủ; kiếm không lật lúc lấy đà | ✅ ảnh nhiều thời điểm nam và nữ; lưỡi quay 202–328° mỗi đòn; mũi kiếm nhanh nhất 35–43 m/s ở 0,41–0,47 s; cẳng tay xoay tối đa 142°; chân trên đất xê dịch 6–17 cm mỗi vòng |
 | Xoay quanh nữ | hai tay đồng màu da, không còn đường đen | ✅ sáu góc mỗi tay |

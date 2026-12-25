@@ -43,12 +43,12 @@ T0 = the(dong('A_TPose')[0], 0); mui = T0('ball_l')[0] - T0('foot_l')[0] + T0('b
 trai = xoay(R, T0('thigh_l')[0] - T0('thigh_r')[0]); assert trai[0] > 0, 'trái phải bị lật'
 dai = sum(np.linalg.norm(T0(a)[0] - T0(c)[0]) for a, c in (('thigh_l', 'calf_l'), ('calf_l', 'foot_l'))); y0 = T0('foot_l')[0][1]
 K, het = dong(sys.argv[3]); fps = int(sys.argv[4]) if len(sys.argv) > 4 else 60; n = int(het * fps + 1e-6) + 1; f0 = the(K, 0); go = (f0('thigh_l')[0] + f0('thigh_r')[0]) / 2; go[1] = y0
-v = {k: [] for k in KH}; q = {k: [] for k in ('hong', 'nguc', 'dau', 'LeftHand', 'RightHand')}; tay = {s: {'d': [], 'cai': []} for s in ('Left', 'Right')}
+v = {k: [] for k in KH}; q = {k: [] for k in ('hong', 'nguc', 'dau', 'LeftHand', 'RightHand', 'LeftFoot', 'RightFoot', 'LeftToeBase', 'RightToeBase')}; tay = {s: {'d': [], 'cai': []} for s in ('Left', 'Right')}
 tron = lambda a, k=4: [round(float(x), k) for x in a]
 for i in range(n):
     f = the(K, i / fps)
     for k, c in KH.items(): v[k] += tron(xoay(R, f(c)[0] - go) / dai)
-    for k, c in (('hong', 'pelvis'), ('nguc', 'spine_03'), ('dau', 'Head'), ('LeftHand', 'hand_l'), ('RightHand', 'hand_r')): q[k] += tron(nhan(nhan(R, nhan(f(c)[1], nguoc(T0(c)[1]))), nguoc(R)), 5)
+    for k, c in (('hong', 'pelvis'), ('nguc', 'spine_03'), ('dau', 'Head'), ('LeftHand', 'hand_l'), ('RightHand', 'hand_r'), ('LeftFoot', 'foot_l'), ('RightFoot', 'foot_r'), ('LeftToeBase', 'ball_l'), ('RightToeBase', 'ball_r')): q[k] += tron(nhan(nhan(R, nhan(f(c)[1], nguoc(T0(c)[1]))), nguoc(R)), 5)
     for s, h in (('Left', '_l'), ('Right', '_r')):
         d = f('middle_01' + h)[0] - f('hand' + h)[0]; d /= np.linalg.norm(d); c = f('index_01' + h)[0] - f('pinky_01' + h)[0]; c -= d * (c @ d); c /= np.linalg.norm(c); tay[s]['d'] += tron(xoay(R, d)); tay[s]['cai'] += tron(xoay(R, c))
 json.dump({'n': n, 'fps': fps, 'v': v, 'q': q, 'tay': tay, 'mui': {s: tron(xoay(R, T0('ball' + h)[0] - T0('foot' + h)[0])) for s, h in (('Left', '_l'), ('Right', '_r'))}}, open(sys.argv[2], 'w'), separators=(',', ':'))
