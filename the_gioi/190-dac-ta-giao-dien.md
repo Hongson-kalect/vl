@@ -189,6 +189,8 @@ Người dùng: khung đã khá ổn, còn lại là hình ảnh và tiểu ti�
 
 **Chốt [ND 2026-12-25]:** **nấc màu 3** là mặc định của mẫu (không cần `&dt`; `&dt=0` xem bản 30, `&dt=1|2|4` để so). Bỏ quầng trắng dưới chữ. Các thanh máu, tinh lực, nội lực chỉ viền đen mảnh 1 px.
 
+**Sửa nhóm A [ND 2026-12-25]** (từ nhận xét của hai Sonnet): số trên thanh 11 px, thanh cao 13 px; trong nhà phủ mờ nền; nút hồ sơ cao 44 px, «Tấn công» tách riêng, nút đóng 40 px; bản đồ điện thoại lùi máy quay, chân dung 78×100; trận có vòng vàng dưới chân mình. Nằm ở `demo/xem/sua_a.css`, `sua_a.js`. **Bản cũ:** thêm `&cu=1` (hoặc commit `ef168cde`).
+
 ### 4.0a25 Bản 30 [ND 2026-12-25]: thu gọn (thắng §4.0a24 và các mục cũ ở chỗ này)
 
 - Nút góc ghi tên **bên trong nút** (đóng mục «chưa xử lý» ở §4.0a24).
