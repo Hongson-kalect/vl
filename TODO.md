@@ -1593,3 +1593,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - ✅ Nhân vật 3D: sửa theo 42 ghi chú trên trang xem (2026-12-25): nắm đấm, 9 đòn kiếm, đi / chạy, ngã / dậy, 5 đòn đấm đá; bỏ Áp nhanh, Lùi gấp; ghi chú tự về kho của trang. Chờ người dùng xem lại.
 - ✅ Buff / debuff hai hàng cạnh chân dung (2026-12-25).
 - ✅ Màn chính (2026-12-25): hàng buff không quá ô tháng, ô bạc rộng sẵn, Tuỳ chọn cạnh Nhật ký, nút + chữ phải dưới nhỏ 10%.
+- ✅ Nhân vật 3D, sửa đợt 2 (2026-12-25): đòn chém co khuỷu lấy đà rồi duỗi dần, hết xoắn bắp tay; đi, chạy hết khựng chân; ngã nằm hẳn + nút Phát lại; bay ngửa áp lưng rồi bật dậy; lùi chém nhanh hơn. Chờ người dùng xem lại.
+- ✅ Màn chính (2026-12-25): tên nơi cạnh Tuỳ chọn, 2 nút góc trái cỡ nút Hành động, tab khu vực giữa màn gọn lại.
