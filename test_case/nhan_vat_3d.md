@@ -22,7 +22,7 @@
 | Kiếm 1, Kiếm 2 | tay phải nắm đúng chuôi, kiếm theo tay | ✅ soi gần bốn góc, nam và nữ |
 | Đâm giữa (2D), Nhảy bổ xuống (2D) | theo dáng 2D; đâm: tay trái chỉ thu về cạnh hông; nhảy: thu thấp vung hai tay ra sau, bật, ưỡn trên không, bổ xuống cổ tay quất sau cùng, tiếp đất lún rồi lắng | ✅ ảnh nam và nữ, hai góc; tay kiếm 28-36 m/s, tay trái lúc đâm 6-7 m/s; hông hạ còn 0,54-0,58 m lúc nén; mũi kiếm cách đất 1-2 cm |
 | Nhảy chém lên (2D) | kiếm thu ra sau lượn ngoài hông, không lật, không cắm đất; hất chéo từ dưới lên khi bật nhảy | ✅ ảnh nam và nữ, hai góc; mũi kiếm 82-83 m/s đúng lúc ra đòn; người dùng: tạm đạt |
-| Lướt chém (khung riêng 3D) | cúi, dồn chân trước (phải), đạp phi thân; chân trái tiếp đất cùng nhát chém, giữ một nhịp; chân phải bước lên về thế đứng | ✅ ảnh nam hai góc, số đo nam và nữ: tay 41-42 m/s, mũi kiếm cách đất 3-4 cm |
+| Bước lên chém (tên cũ Lướt chém, khung riêng 3D) | cúi, dồn chân trước (phải), đạp phi thân; chân trái tiếp đất cùng nhát chém, giữ một nhịp; chân phải bước lên về thế đứng | ✅ ảnh nam hai góc, số đo nam và nữ: tay 41-42 m/s, mũi kiếm cách đất 3-4 cm |
 | Chém chéo xuống (2D), Quét ngang lưng (2D) | chéo: giơ quá vai phải, bổ xuống hông trái, người gập theo; quét: vặn ra sau, quét ngang hết sang trái | ✅ ảnh hai góc; tay 35 và 37-38 m/s |
 | Bốn nút "Trên không: ..." hoặc bấm Nhảy chém lên rồi bấm Nhảy bổ / Chém chéo / Quét ngang / Đâm giữa khi còn bay | bỏ đoạn đáp đất của đòn trước, lấy đà ngay trên không, đánh lúc rơi, đáp thì lún; bấm muộn (đã gần đất) thì đáp xong mới đánh | ✅ 64 lượt nam, nữ: không lật kiếm, chân không lún đất |
 | 10 đòn mới: Bổ dọc, Hất lên, Chém chéo lên, Đâm cao, Đâm thấp, Đâm cắm xuống, Quét ngang cao, Quét sát đất, Xoay người chém, Đâm từ trên không | lấy đà rõ, đánh nhanh, tay sau thu nhẹ; xoay người: chân trụ đứng yên, chân kia bước vòng; đâm trên không: đâm lúc còn bay | ◐ ảnh từng khung + đo; chờ người dùng nhận xét |
@@ -36,7 +36,7 @@
 | 10 động tác trúng đòn, ngã, đứng dậy (từng động tác) | người không lún đất, chân trụ không lê, nằm sát đất | ✅ đo nam, nữ: lún nhiều nhất 3 cm (đùi nam lúc nằm sấp); trượt nhiều nhất 0,31 ở Lộn ngửa (nam), 0,26 Choáng (nam); ảnh ngang nam, ảnh chéo 4 động tác nữ |
 | Nối đòn: đang đánh hoặc đang trên không thì bấm trúng đòn, ngã | cắt ngang ngay, không giật | ✅ đo từ Bổ dọc và Bật nhảy, 7 kiểu; ⬜ chưa soi ảnh chỗ cắt ngang |
 | Nối đòn: đang nằm bấm Đâm giữa; đang đứng bấm Bật dậy | tự dậy rồi đâm; tự ngã rồi bật dậy | ✅ |
-| 9 động tác đi, chạy, lùi, bước ngang (37–45) | chân trụ không lê, không lún đất, kiếm không cắm đất | ✅ đo nam, nữ: trượt ≤ 0,13, riêng Chạy lùi 0,26 (nam), 0,16 (nữ) lúc dừng; ảnh ngang cả 9 (nam), ảnh chéo và trước 5 động tác (nữ) |
+| 8 động tác đi, chạy, lùi, bước ngang (37–44) | chân trụ không lê, không lún đất, kiếm không cắm đất | ✅ đo nam, nữ: trượt ≤ 0,13, riêng Chạy lùi 0,26 (nam), 0,16 (nữ) lúc dừng; ảnh ngang cả 9 (nam), ảnh chéo và trước 5 động tác (nữ) |
 | Nối đòn: bấm Chạy nhiều lần rồi bấm đòn, bước ngang, ngã, lùi | chạy thêm vòng, rời ngay sang đòn, bước ngang máy quay đi theo, đang nằm bấm lùi thì tự dậy trước | ✅ trên trang ở cỡ 375x812 |
 | Đang đi, chạy, lùi thì vào đòn bất kỳ | kiếm vòng từ sau lên, không lật, không giật | ✅ đo 630 lượt giữa vòng đi và 126 lượt chạy vào đòn ở 3 thời điểm: kiếm lật nhiều nhất 29° mỗi khung đo; bàn chân còn trượt tới 0,20; ảnh trong tờ khung video 3 chuỗi; ⬜ chưa soi từng cặp |
 | 20 đòn quyền cước (46–65) | tay không, nắm đấm; chân trụ không lê, không lún đất; đòn hướng về địch | ✅ đo nam, nữ: lún ≤ 0,5 cm, trượt ≤ 0,15, riêng Đá vòng thân 0,22 (nam) lúc thu; ảnh ngang cả 20 (nam), ảnh chéo 2 đòn (nữ) |
@@ -67,3 +67,15 @@
 
 **Lỗi đã biết (bộ cũ):** lúc chân vọt lên trong cú đá, vạt trước bị đùi che một phần; nhìn thật gần thì viền cổ áo nữ hơi sờn.
 **Chưa làm:** cầm kiếm, ghép vào trận.
+
+## Sửa theo ghi chú trên trang xem (2026-12-25)
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Mọi đòn đấm đá | hai tay nắm chặt; tay trái lúc cầm kiếm thả lỏng tự nhiên | ✅ ảnh gần nam, nữ |
+| Quét lưng, cao, thấp | tay thẳng, vung hết sang trái; quét cao lấy đà dưới hông, quét thấp lấy đà ngang hông | ✅ ảnh hai góc |
+| Đâm cắm, lùi chém, xoay chém, chém chéo, bổ dọc | khuỷu dang ngang, mũi cắm xuống; không giật; lấy đà chém chéo ngắn hơn | ✅ ảnh; đo kiếm giật |
+| Đi, chạy, lùi | gót chân không rung; tiến / lùi thủ thế chỉ chân bước | ✅ đo nam: mũi chân đổi tối đa 7,6 độ / khung |
+| Ngã ngửa, đứng dậy, bật dậy | ngã xong nằm yên; dậy bắt đầu từ thế nằm | ✅ chạy trang thật |
+| Kiếm xiên người, toàn bộ | không xiên | ✅ quét nam, nữ; còn noi_9 nam 28 mm, đi nữ 10 mm, mỗi cái 1 khung |
+| Người dùng xem lại | | ⬜ |

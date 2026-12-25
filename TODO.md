@@ -1590,3 +1590,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - ✅ Giao diện đợt 7 (2026-12-25): khung vàng góc phải, chân dung +10%, thêm thanh Nội lực, số to hơn, bỏ mùa trong ngoặc, nhật ký 9px, bỏ ghi «Đi trong khu», ✕ và ô số người to hơn.
 - ✅ Giao diện đợt 8 (2026-12-25): bố cục nút tròn (`?hud=cu` về cũ) + màn xem người có «Thuộc tính» bật riêng. Chưa: chỉ số số của NPC (game chưa có luật lộ).
 - ✅ Giao diện đợt 9 (2026-12-25): chân dung từ ngực, ló khỏi vòng; bạc + tháng một hàng; ảnh ✕ / người (`t312 --ve --xuat thoat mot_nguoi`); nút phải bớt màu.
+- ✅ Nhân vật 3D: sửa theo 42 ghi chú trên trang xem (2026-12-25): nắm đấm, 9 đòn kiếm, đi / chạy, ngã / dậy, 5 đòn đấm đá; bỏ Áp nhanh, Lùi gấp; ghi chú tự về kho của trang. Chờ người dùng xem lại.

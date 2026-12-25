@@ -16,6 +16,9 @@ const SAP = z => ({ x: 0, z, y: -.05, hp: 90, np: 90, dp: 78, hy: 0, ny: 0, dw: 
 const NGUA_ = z => ({ x: 0, z, y: -.05, hp: -90, np: -88, dp: -84, hy: 0, ny: 0, dw: 0, rz: z + .97, ry: 0, rx: -.18, rp: -60, ra: -20, lz: z + .97, ly: 0, lx: .13, lp: -60, la: 20, rw: 0, lw: 0, u: 6, ux: -.45, v: 4, vx: -.15, goc: 50, ph: 1, b: 6, bx: .5, f: 4, fx: .1, nam: 1 });
 const L360 = z => dungO(z, { hp: -353.5, np: -349, dp: -357 });
 
+// Lộn ngửa: bật lùi một bước thấp, chạm đất, rồi mới ngả lưng lộn (đẩy các mốc cũ lùi lại LON giây, dZ)
+const LON = .20, dZ = -.36, LON_K = L => [[0, DUNG], [.07, { y: .80, np: 20, dp: 6, u: 100, v: 40, b: 100, f: 40, rp: 0, lp: 14 }], [.14, { z: -.16, y: .88, np: 4, hp: 2, dp: -6, rp: 22, rz: .30, ry: 0, lz: -.40, ly: .07, lp: 14 }], [.22, { z: -.32, y: .84, np: -4, dp: -10, rz: .06, ry: .08, rp: 16, lz: -.62, ly: .02, lp: 10, u: 84, v: 12, b: 78, f: 4 }], [.28, { z: -.38, y: .74, rz: -.03, ry: 0, rp: 2, lz: -.62, ly: 0, lp: 6 }],
+  ...L.filter(([t]) => t >= .2).map(([t, o]) => { const p = { ...o }; for (const q of ['z', 'rz', 'lz']) if (q in p) p[q] += dZ; return [t + LON, p]; })];
 const KEY = {
   tr_nhe: { ten: 'Trúng đòn nhẹ', k: [[0, DUNG],
     [.05, { z: -.05, y: .925, hp: 0, np: -15, dp: 2, ny: 20, u: 80, v: 12, b: 72, f: 2, lz: -.31, ly: .01, lp: 14 }],
@@ -54,7 +57,7 @@ const KEY = {
     [.55, { z: -1.06, y: .60, hp: -212, np: -168, dp: -112, rd: -196, rg: 92, ld: -206, lg: 96, u: -110, v: -150, b: -110, f: -150 }],
     [.66, { z: -1.32, y: .60, hp: -290, np: -270, dp: -262, rz: -1.085, lz: -1.697, rw: 1, lw: 1, rd: -282, rg: 104, ld: -268, lg: 100, u: -230, v: -260, b: -230, f: -260, nam: .5 }],
     [.74, { z: -1.40, y: .44, hp: -330, np: -318, dp: -330, rw: 0, lw: 0, rz: -1.085, ry: 0, rp: 6, lz: -1.697, ly: 0, lp: 30, la: 48, ra: -8, u: -262, v: -320, ux: -.3, b: -262, f: -318, bx: .36, ph: 0, nam: 0 }],
-    [.86, { y: .52, z: -1.40, hp: -336, np: -326, dp: -350 }], [1.2, { ...L360(-1.40), u: -258, v: -330, b: -259.5, f: -331.3 }]], ra: .80 },
+    [.86, { y: .52, z: -1.40, hp: -336, np: -326, dp: -350 }], [1.2, { ...L360(-1.40), u: -258, v: -330, b: -259.5, f: -331.3 }]], ra: 1.0 },
   tr_bat: { ten: 'Bật dậy', tu: 'ngua', k: [[0, NGUA_(0)],
     [.20, { y: .16, z: -.04, hp: -124, np: -84, dp: -58, rw: 1, lw: 1, rd: -122, rg: 58, ld: -116, lg: 64, rp: -30, lp: -30, u: -30, v: -80, ux: -.5, b: -30, f: -80, bx: .5, nam: 1 }],
     [.30, { y: .22, z: -.05, hp: -132, np: -86, dp: -56, rd: -134, ld: -128, rg: 62, lg: 68, u: -60, v: -100, b: -60, f: -100 }],
@@ -67,9 +70,10 @@ const KEY = {
     [.34, { np: 46, dp: 22, y: .34, z: -.02, hp: 66, u: 78, v: 88, b: 76, f: 92, ux: -.3, bx: .34, rz: -.62, ry: .12, rp: 70, lz: -.86, ly: .10, lp: 62, nam: .4, ph: .6 }],
     [.48, { np: 48, dp: 14, y: .48, z: .02, hp: 46, rz: .20, ry: .06, rp: 20, ra: -8, rx: -.13, lz: -.70, lp: 60, la: 30, lx: .13, u: 84, v: 70, b: 80, f: 92, nam: 0, ph: 0 }],
     [.56, { rz: .315, ry: 0, rp: 0, lz: -.62 }], [.68, { y: .66, z: .06, hp: 26, np: 40, dp: 6, u: 96, v: 40, goc: 60, b: 98, f: 50, lz: -.50, ly: .07, lp: 34 }], [.80, { lz: -.297, ly: 0, lp: 8, y: .80, z: .03, np: 26 }], [1.05, dungO(0)]], ra: .72 },
-  tr_day: { ten: 'Đứng dậy', tu: 'ngua', clip: 'ual_day', T: 1.92, ve: 1.30, ra: 1.68 },
+  tr_day: { ten: 'Đứng dậy', tu: 'ngua', clip: 'ual_day', T: 1.70, ve: 1.0, ra: 1.22 },
 };
 
+KEY.tr_lon.k = LON_K(KEY.tr_lon.k);
 // ---- đường cong từng kênh (không vọt quá mốc)
 const DC = {}; for (const id in KEY) if (KEY[id].k) { const C = DC[id] = {}; for (const [t, o] of KEY[id].k) for (const q in o) (C[q] ||= []).push([t, o[q]]); KEY[id].T = KEY[id].k.at(-1)[0]; for (const q in DUNG) if (!C[q]) C[q] = [[0, DUNG[q]]]; }
 function doc(K, t) { const n = K.length; if (t <= K[0][0]) return K[0][1]; if (t >= K[n - 1][0]) return K[n - 1][1]; let i = 1; while (t > K[i][0]) i++; const h = K[i][0] - K[i - 1][0], u = (t - K[i - 1][0]) / h, d = j => (K[j + 1][1] - K[j][1]) / (K[j + 1][0] - K[j][0]), m = j => { if (j < 1 || j > n - 2) return 0; const a = d(j - 1), b = d(j); return a * b <= 0 ? 0 : Math.sign(a) * Math.min(Math.abs(a + b) / 2, 3 * Math.abs(a), 3 * Math.abs(b)); };
