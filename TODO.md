@@ -1586,3 +1586,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: nhân vật 3D: từng ngón tay ôm đúng chuôi kiếm (`goc_tay.js`), chế độ Xương hiện cả ngón; chờ người dùng xem lại.
 - ✅ Giao diện đợt 6 (2026-12-25): một menu có tab «Hệ thống», mọi mục cùng khung; nút kiểu game; bạc bên trái tháng; ✕ tròn đậm; công trình đổ bóng. Chân dung: mũ theo thân phận, người già / đứng đầu dùng ảnh nguyên, bỏ nm32–nm34 khỏi ghép.
 - ✅ Chân dung tăng ni (2026-12-25): ni cô đội mũ ni + tăng bào; còn mở: ảnh ni cô già (tn41) thừa tóc sau mũ.
+- 2026-12-25: nhân vật 3D: kiếm hết xiên qua ngực, đùi ở các đòn (`goc_tranh.js`, đo bằng `do_xien.html`); trang xem thêm nút Cận tay.

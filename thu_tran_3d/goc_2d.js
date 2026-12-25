@@ -3,7 +3,7 @@
    Tay kiếm + chân trước (cx, vẽ gần người xem) = bên PHẢI. Độ dài chân 2D = 539 px.
    Lớp phát lực (2D cho mọi khớp chạy cùng lúc nên đứng riêng sẽ rời rạc): LUC[id] = nén sâu lúc lấy đà, dừng nén một nhịp, rút ngắn đoạn ra đòn; TRE = hông đi trước, rồi ngực, bắp tay, cẳng tay, kiếm. */
 import * as THREE from 'three'; import { NGA, DAY_TU, NGA_RA, khungNga, banF, banFt } from './goc_nga.js';
-import { DI, khungDi } from './goc_di.js'; import { QUYEN, khungQuyen, thuQuyen, boKiem } from './goc_quyen.js';
+import { tranh } from './goc_tranh.js'; import { DI, khungDi } from './goc_di.js'; import { QUYEN, khungQuyen, thuQuyen, boKiem } from './goc_quyen.js';
 const V3 = (...a) => new THREE.Vector3(...a), RAD = Math.PI / 180, kep = (x, a, b) => Math.min(b, Math.max(a, x)), em = x => (x = kep(x, 0, 1), x * x * (3 - 2 * x)), PX = 539;
 const eul = (a, b, c) => new THREE.Quaternion().setFromEuler(new THREE.Euler(a * RAD, b * RAD, c * RAD, 'YXZ'));
 const J = await (await fetch('dong_that/don_2d.json')).json(), { DUNG, THE } = J; export const HAI = J.DONG;
@@ -125,7 +125,8 @@ const BANG = {}; function bang(id) { if (BANG[id]) return BANG[id]; const D = HA
 const KIEU = { nam: { nhip: 1, buoc: 1 }, nu: { nhip: .95, buoc: .95 } };
 export const dai2 = (id, ai) => NOI[id] ? lichNoi(id, ai).dai : (bang(id).dai + .45) * KIEU[ai].nhip;
 export function giay2(id, ai, t) { const { r, h } = bang(id); t /= KIEU[ai].nhip; if (t >= r[r.length - 1]) return (r.length - 1) * h; let a = 0, b = r.length - 1; while (b - a > 1) { const m = (a + b) >> 1; r[m] <= t ? a = m : b = m; } return (a + (t - r[a]) / (r[b] - r[a])) * h; }
-export function khung2(id, nv, t, q) {   // q: tay không
+export const khung2 = (id, nv, t, q) => q || QUYEN[id] ? khungGoc(id, nv, t, q) : tranh(id, t / KIEU[nv.ai].nhip, khungGoc(id, nv, t, q));   // q: tay không; tranh: kiếm né thân
+function khungGoc(id, nv, t, q) {
   if (QUYEN[id]) return khungQuyen(id, nv.ai, t); if (q && NGA[id]) return boKiem(khungNga(id, nv.ai, t), NGA[id].nam ? 0 : em((t / KIEU[nv.ai].nhip - NGA[id].ra) / .35)); if (q && DI[id]) return khungDi(id, nv.ai, t, thuQuyen);
   if (NOI[id]) return khungNoi(id, nv, t); if (NGA[id]) return khungNga(id, nv.ai, t); if (DI[id]) return khungDi(id, nv.ai, t);
   const D = HAI[id], L = LUC[id] || {}, K = KIEU[nv.ai], g = giay2(id, nv.ai, t), k = D.k;

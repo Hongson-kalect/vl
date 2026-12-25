@@ -3,7 +3,7 @@ import base64, json, os, re, sys
 G = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'thu_tran_3d'); doc = lambda f: open(os.path.join(G, f), encoding='utf-8').read()
 b64 = lambda f: base64.b64encode(open(os.path.join(G, f), 'rb').read()).decode()
 def ten(s): return re.sub(r"from '\./((?:goc|tp)_\w+)\.js'", r"from '\1'", s)
-MA = ['goc_vai', 'goc_nv', 'tp_vai', 'goc_xuong', 'goc_nga', 'goc_di', 'goc_quyen', 'goc_2d', 'goc_kiem', 'goc_vet']; ban_do = {}
+MA = ['goc_vai', 'goc_tay', 'goc_nv', 'tp_vai', 'goc_xuong', 'goc_nga', 'goc_di', 'goc_quyen', 'goc_tranh', 'goc_2d', 'goc_kiem', 'goc_vet']; ban_do = {}
 for m in MA:
     s = ten(doc(m + '.js'))
     if m == 'goc_2d': c = "await (await fetch('dong_that/don_2d.json')).json()"; assert s.count(c) == 1; s = s.replace(c, json.dumps(json.loads(doc('dong_that/don_2d.json')), ensure_ascii=False))

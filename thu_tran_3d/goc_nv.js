@@ -2,6 +2,7 @@
    napXbot() -> kho động tác Mixamo; napNV({ai, ao, toc}) -> nhân vật; nv.mocap() chép Xbot, nv.the(P) đặt theo thế (tay chân đặt bằng IK), nv.vai(dt) chạy vạt áo + đuôi tóc. */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { themNgonCai, lamNam, CHUOI } from './goc_tay.js';
 import { themXuong, chiaDa, xuongDon, lamVai } from './goc_vai.js';
 const L = new GLTFLoader(), V3 = (...a) => new THREE.Vector3(...a), Q = () => new THREE.Quaternion(), ten = o => o.name.replace(/[:\s]/g, '').replace('mixamorig', '');
 const W = o => o.getWorldQuaternion(Q()), V = o => o.getWorldPosition(V3()), M4 = new THREE.Matrix4(), RAD = Math.PI / 180, kep = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -19,7 +20,7 @@ export async function napXbot() {
 }
 export async function napNV({ ai = 'nam', ao = null, toc = null, x = 0, than: tep = `nv/goc_${ai}.glb`, nguyen = false }) {
   const g = new THREE.Group(); g.position.x = 0; const than = (await L.loadAsync(tep)).scene; g.add(than); g.updateMatrixWorld(true);
-  const B = {}, Lop = {}, luoi = []; than.traverse(o => { if (o.isBone) B[ten(o)] = o; if (o.isSkinnedMesh) luoi.push(o); }); themXuong(B); for (const m of luoi) chiaDa(m, B);
+  const B = {}, Lop = {}, luoi = []; than.traverse(o => { if (o.isBone) B[ten(o)] = o; if (o.isSkinnedMesh) luoi.push(o); }); themNgonCai(B, luoi, ai); themXuong(B); for (const m of luoi) chiaDa(m, B);
   const son = (m, vai) => { m.frustumCulled = false; const mau = !!m.geometry.getAttribute('color'); if (mau && !m.geometry.getAttribute('nem')) phapEm(m.geometry); m.material = nguyen ? new THREE.MeshLambertMaterial({ map: m.material.map }) : new THREE.MeshToonMaterial({ map: m.material.map, vertexColors: mau, gradientMap: mau ? BAC : BUOC, side: vai ? THREE.DoubleSide : THREE.FrontSide }); if (m.material.map) m.material.map.anisotropy = 4;
     const ink = new THREE.MeshBasicMaterial({ color: 0x1d1610, side: THREE.BackSide, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 12 }); ink.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', mau ? 'vec3 transformed = position + nem * .0028;' : 'vec3 transformed = position + normal * .0045;'); if (mau) s.vertexShader = 'attribute vec3 nem;\n' + s.vertexShader; }; const v = new THREE.SkinnedMesh(m.geometry, ink); v.bind(m.skeleton, m.bindMatrix); v.frustumCulled = false; m.parent.add(v); vien.push(v); v.vien = true; if (nguyen) v.visible = false; if (mau) { v.visible = false; m.castShadow = m.receiveShadow = true; } return v; };
   for (const m of luoi) son(m, false); const goc = luoi.map(m => [m, m.geometry.index.clone()]), TD = [];   // TD: xương thêm (vạt, đuôi tóc)
@@ -32,6 +33,7 @@ export async function napNV({ ai = 'nam', ao = null, toc = null, x = 0, than: te
       const o = []; for (const m of ms) { const k = new THREE.SkinnedMesh(m.geometry, m.material); k.bind(new THREE.Skeleton(m.skeleton.bones.map(b => moi[ten(b)] || B[ten(b)]), m.skeleton.boneInverses), m.bindMatrix); chiaDa(k, B); luoi[0].parent.add(k); o.push(k, son(k, true)); }
       Lop[cho] = { o, b: them.slice(0, 0).concat(them.filter(c => !them.includes(c.parent))), che: new Set(che), file }; dungVai(cho); }
     const an = new Set(); for (const k in Lop) Lop[k].che.forEach(i => an.add(i));
+    for (const [m] of goc) { const id = m.geometry.getAttribute('_id'), I = m.geometry.getAttribute('skinIndex'), G = m.geometry.getAttribute('skinWeight'), H = m.skeleton.bones.map(b => /Hand$/.test(ten(b))); if (id && an.size) for (let i = 0; i < id.count; i++) { let w = 0; for (let j = 0; j < 4; j++) if (H[I.getComponent(i, j)]) w += G.getComponent(i, j); if (w > .01) an.delete(Math.round(id.getX(i))); } }   // da quanh cổ tay luôn hiện: cổ tay bẻ mạnh thì không hở khe cạnh băng tay
     for (const [m, ix] of goc) { const id = m.geometry.getAttribute('_id'), r = []; if (!id) continue; for (let i = 0; i < ix.count; i += 3) { const a = ix.getX(i), b = ix.getX(i + 1), c = ix.getX(i + 2); if (!(an.has(Math.round(id.getX(a))) && an.has(Math.round(id.getX(b))) && an.has(Math.round(id.getX(c))))) r.push(a, b, c); } m.geometry.setIndex(r); m.geometry.index.needsUpdate = true; for (const e of m.parent.children) if (e.vien && e.geometry === m.geometry) e.geometry = m.geometry; }
   }
   // ---- mốc nghỉ
@@ -54,12 +56,14 @@ export async function napNV({ ai = 'nam', ao = null, toc = null, x = 0, than: te
       DAT(B[`${s}Hand${n}1`], qh.clone().multiply(xoe).multiply(X(ax, g1 * a)).multiply(R0[`${s}Hand${n}1`])); DAT(B[`${s}Hand${n}2`], qh.clone().multiply(xoe).multiply(X(ax, g1 * a + g2 * b)).multiply(R0[`${s}Hand${n}2`])); if (B[`${s}Hand${n}3`]) DAT(B[`${s}Hand${n}3`], qh.clone().multiply(xoe).multiply(X(ax, g1 * a + g2 * b * 1.62)).multiply(R0[`${s}Hand${n}3`])); }
     const u = huong(s + 'HandThumb1', s + 'HandThumb2'), h = (d, l, c) => V3().addScaledVector(t.d, d).addScaledVector(t.long, l).addScaledVector(t.cai, c).normalize(), m = Math.max(k, gc * .25);   // ngón cái: buông thì hơi khép, nắm thì gập vào lòng rồi vắt ngang ngoài các ngón
     for (const [n, dich] of [[1, h(.55, .80, -.05)], [2, h(.35, .10, -.93)]]) DAT(B[`${s}HandThumb${n}`], qh.clone().multiply(Q().slerp(Q().setFromUnitVectors(u, dich), m)).multiply(R0[`${s}HandThumb${n}`])); }
+  // nắm chuôi kiếm: k = 0 mở .. 1 ôm kín (goc_tay.js); góc chuôi lấy theo nv.lanKiem
+  let NAM = null; const namKiem = (s, k) => { NAM ||= lamNam(s, ai, P0, R0, truc[s]); const qh = W(B[s + 'Hand']).multiply(R0[s + 'Hand'].clone().invert()), T = NAM.lay(nv.lanKiem ?? 1.2); for (const n of ['Index1', 'Index2', 'Index3', 'Middle1', 'Middle2', 'Middle3', 'Ring1', 'Ring2', 'Ring3', 'Pinky1', 'Pinky2', 'Pinky3', 'Thumb1', 'Thumb2', 'Thumb3']) { const b = B[s + 'Hand' + n], d = qh.clone().multiply(T[n]).multiply(R0[s + 'Hand' + n]); DAT(b, k < 1 ? W(b).slerp(d, k) : d); } nv.nam = NAM; };
   // xoay bàn tay: cẳng tay chịu nửa phần vặn để cổ tay không thắt lại
   function ban(s, van, gap, nghieng) { const f = B[s + 'ForeArm'], h = B[s + 'Hand'], d = V(h).sub(V(f)).normalize(); DAT(f, Q().setFromAxisAngle(d, van * .5).multiply(W(f))); const nen = W(f).multiply(CO[s].ban), k = nen.clone().multiply(R0[s + 'Hand'].clone().invert()), cai = truc[s].cai.clone().applyQuaternion(k), ld = truc[s].long.clone().applyQuaternion(k); DAT(h, Q().setFromAxisAngle(d, van * .5).multiply(Q().setFromAxisAngle(cai, gap)).multiply(Q().setFromAxisAngle(ld, nghieng)).multiply(nen)); }
-  // cầm kiếm: song = phía ngón cái (sống kiếm), goc = góc giữa lưỡi và cẳng tay. Kiếm lăn trong lòng bàn tay 42..95 độ, phần còn lại cổ tay bẻ (tối đa 32 độ), cẳng tay xoay chịu 60%
+  // cầm kiếm: song = phía ngón cái (sống kiếm), goc = góc giữa lưỡi và cẳng tay. Kiếm lăn trong lòng bàn tay 58..95 độ, phần còn lại cổ tay bẻ (CHUOI trong goc_tay.js), cẳng tay xoay chịu 60%
   function cam(s, song, goc, vanCo) {
     const f = B[s + 'ForeArm'], h = B[s + 'Hand'], t = truc[s], d = V(h).sub(V(f)).normalize(), cu = t.cai.clone().applyQuaternion(W(f).multiply(CO[s].ban).multiply(R0[s + 'Hand'].clone().invert())); cu.addScaledVector(d, -cu.dot(d)).normalize(); if (vanCo !== undefined) song = cu.clone().applyAxisAngle(d, vanCo);   // vanCo: độ xoay cẳng tay cho sẵn (rad), thay cho song
-    const c = song.clone().addScaledVector(d, -song.dot(d)).normalize(), lan = kep(goc, 42 * RAD, 95 * RAD), be = kep(goc - lan, -32 * RAD, 32 * RAD), nhon = d.clone().multiplyScalar(Math.cos(be)).addScaledVector(c, Math.sin(be)), cai = c.clone().multiplyScalar(Math.cos(be)).addScaledVector(d, -Math.sin(be));
+    const c = song.clone().addScaledVector(d, -song.dot(d)).normalize(), lan = kep(goc, CHUOI.lan[0] * RAD, CHUOI.lan[1] * RAD), be = kep(goc - lan, CHUOI.be[0] * RAD, CHUOI.be[1] * RAD), nhon = d.clone().multiplyScalar(Math.cos(be)).addScaledVector(c, Math.sin(be)), cai = c.clone().multiplyScalar(Math.cos(be)).addScaledVector(d, -Math.sin(be));
     const khung = (x, y) => Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, V3().crossVectors(x, y))), xoay = khung(nhon, cai).multiply(khung(t.d, t.cai).invert()), van = Math.atan2(V3().crossVectors(cu, c).dot(d), cu.dot(c));
     DAT(f, Q().setFromAxisAngle(d, van * .6).multiply(W(f))); DAT(h, xoay.multiply(R0[s + 'Hand'])); nv.do = { van: van / RAD, be: be / RAD, lan: lan / RAD }; if (nv.xoayKiem) nv.xoayKiem(lan);
   }
@@ -82,7 +86,7 @@ export async function napNV({ ai = 'nam', ao = null, toc = null, x = 0, than: te
     CHAM = Object.entries(tot).map(([n, o]) => [B[n], [...new Set(o.map(e => e[1]))].map(v => B[n].worldToLocal(v.clone())), n]); for (const [b, q, p] of cu) { b.quaternion.copy(q); b.position.copy(p); } }
   function thapNhat(loc) { if (!CHAM) { const gp = g.position.clone(); layCham(); g.position.copy(gp); } g.updateMatrixWorld(true); let y = 9; const v = V3(); for (const [b, ds, n] of CHAM) if (loc(n)) for (const p of ds) y = Math.min(y, b.localToWorld(v.copy(p)).y); return y; }   // loc: chọn xương
   function namDat() { const l = Math.max(0, .004 - thapNhat(n => THAN.includes(n))); if (l) { B.Hips.position.copy(B.Hips.parent.worldToLocal(V(B.Hips).add(V3(0, l, 0)))); g.updateMatrixWorld(true); } return l; }
-  const nv = { g, B, truc, CO, P0, R0, Lop, TD, ai, mac, nghi, khopVai, x, cao: P0.Head.y, daiChan,
+  const nv = { g, B, truc, CO, P0, R0, Lop, TD, ai, mac, nghi, khopVai, namKiem, x, cao: P0.Head.y, daiChan,
     // ---- chép Mixamo: thân chép hướng (bớt lắc hông), chân đặt bằng IK theo cổ chân mẫu nên đế luôn bám đất, tay chép hướng từng đốt
     mocap({ lac = 1, rong = 1, hop = 0, tay = 1 } = {}) {
       const k = daiChan / X.dai, dl = n => W(xB[n]).multiply(xR[n].clone().invert()), bot = (q, a) => Q().slerp(q, a); g.position.set(x, 0, 0); g.quaternion.identity(); g.updateMatrixWorld(true);
@@ -119,7 +123,7 @@ export async function napNV({ ai = 'nam', ao = null, toc = null, x = 0, than: te
         if (T.bd) { banDat(s, T.bd, T.bcai); const na = r.na[s]; ngon(s, .35 + na * 1.25, .4 + na * 1.4, .25 + na * .5); return; }
         ban(s, van, 0, sg * (r.vay?.[s] || 0) * RAD); const na = r.na[s]; ngon(s, .35 + na * 1.25, .4 + na * 1.4, .25 + na * .5); };
       for (const s of SS) { tayDat(s); if (r.dat) for (let i = 0; i < 3; i++) { const y = thapNhat(n => n.startsWith(s + 'Hand')); if (y > -.003) break; nangTay[s] += .001 - y; tayDat(s); } }
-      khopVai.dat(); g.updateMatrixWorld(true);
+      if (nv.kiem?.visible) namKiem('Right', 1); khopVai.dat(); g.updateMatrixWorld(true);
     },
     // ---- thế đặt tay: P = { h:[x,y,z] dời hông (m), hr:[cúi,xoay,nghiêng] độ, th:[..] thân so với hông, da:[..] đầu so với thế nhìn trước,
     //   ct/cp:{ p:[x,y,z] cổ chân so với đất dưới hông (m), y: mũi chân xoay ngoài độ, c: chúc độ, g:[x,z] hướng gối, m: gập mũi, w: 0..1 đi theo góc khớp k:{ n: nâng đùi, x: dạng, g: gập gối, b: duỗi mũi } độ }, tt/tp:{ d:[x,y,z] hướng vai → bàn tay trong khung ngực, l: 0..1 duỗi, k:[..] hướng khuỷu, v,g,n: vặn/gập/nghiêng cổ tay độ, na: 0 mở..1 nắm } }

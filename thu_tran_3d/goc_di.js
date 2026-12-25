@@ -6,7 +6,7 @@ const V3 = (...a) => new THREE.Vector3(...a), Q = () => new THREE.Quaternion(), 
 const eul = (a, b, c) => Q().setFromEuler(new THREE.Euler(a * RAD, b * RAD, c * RAD, 'YXZ')), tia = (a, n) => { const m = Math.sqrt(Math.max(0, 1 - n * n)); return V3(n, -Math.sin(a * RAD) * m, Math.cos(a * RAD) * m); };
 const { fps, dt: KHO } = await (await fetch('dong_that/di_kiem.json')).json();
 // tay phải: u bắp, v cẳng (góc 2D: 0 trước, 90 xuống, 180 sau), ux vx phần ngang, goc kiếm so với cẳng; vung: đung đưa theo chân trái
-const TAY = { duoi: { u: 108, v: 74, ux: -.22, vx: .02, goc: 72, vu: 9, vv: 13 }, keo: { u: 116, v: 145, ux: -.34, vx: -.22, goc: 12, vu: 11, vv: 6 }, thu: { u: DUNG.u, v: DUNG.v, ux: DUNG.ux, vx: DUNG.vx, goc: DUNG.goc, vu: 4, vv: 5 } };
+const TAY = { duoi: { u: 108, v: 74, ux: -.38, vx: .02, goc: 72, vu: 9, vv: 13 }, keo: { u: 116, v: 145, ux: -.34, vx: -.22, goc: 12, vu: 11, vv: 6 }, thu: { u: DUNG.u, v: DUNG.v, ux: DUNG.ux, vx: DUNG.vx, goc: DUNG.goc, vu: 4, vv: 5 } };
 const KEY = {
   di_kiem: { ten: 'Đi', doan: 'di', tay: 'duoi', neo: 'Right', dua: 'Left', vao: .30, ra: .34, trai: 1 },
   chay_kiem: { ten: 'Chạy', doan: 'chay', tay: 'keo', neo: 'Left', dua: 'Left', vao: .16, ra: .40, trai: 1 },
