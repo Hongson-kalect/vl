@@ -30,8 +30,9 @@ Phiên mới đọc file này trước, rồi `the_gioi/190-dac-ta-giao-dien.md`
 
 ## Tách lớp 8 nhân vật mới
 - **Nữ tn43, tn44: xong**, đổi chéo áo/tóc/mặt khớp. tn43 bị mô hình dính mũi vào mặt, đã cắt bằng `D:/AI/thu-see-through/cat_mui.py`.
-- **Nam nm32–nm37: đang chạy nền ở phiên cũ**, log `D:/AI/thu-see-through/log_1225_nam.txt`. Có dòng `XONG` là đủ. `LỖI ở bước sua_lop.py` do thiếu `mui/<mã>.png` thì làm như tn43: `cat_mui.py`, rồi chạy tiếp `sua_lop.py` và `kiem_lop.py v11` với `TN_RA=D:/Code/Game/tools/anh/thieu_nam TN_TIEN=nm TN_CHUAN=chuan_nam.json`; `sua_lop.py` chạy khoảng 5 phút nên để nền.
-- **Phiên cũ lo nốt phần nam** (ghép thử, thêm nhãn vào `tags.json`, commit, gửi hình). Phiên mới không đụng `tools/anh/thieu_nam/`, trừ khi người dùng bảo.
+- **Nam nm32–nm37: xong**, đổi chéo áo/tóc/mặt khớp. Vá tay trong `v11` (chạy lại `sua_lop.py` cho nhóm nam sẽ mất, phải vá lại): khe mũ và vết cắt khăn sau gáy của nm32, mảnh da dưới khăn đầu của nm36.
+- Bản cuối `v11` làm mịn da nên râu quai nón của nm34 và nếp nhăn của nm33, tn43 nhạt đi nhiều. Muốn giữ thì cần lớp râu, nếp nhăn riêng (chưa làm, chờ người dùng quyết).
+- Nhóm nam chưa có `tags.json` như nhóm nữ. Tám người mới chưa dùng trong mẫu giao diện.
 - Bản lưu lớp trước khi tách: `D:/AI/thu-see-through/sao_luu/truoc_tach_1225/`.
 
 ## Không đụng, không commit
