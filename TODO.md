@@ -1508,3 +1508,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: thân gốc 3D nam, nữ (Tripo dựng lưới, Blender tô màu + xương), xem `thu_tran_3d/goc.html`, cách làm `tools/thu/goc3d/DOC.md`; còn: phối tóc, áo, cầm vũ khí, giấy phép Tripo.
 - 2026-12-25: 190 bản 17 (§4.0a13): màn nơi chốn tối đa 3 hàng + vuốt ngang, tên trong khung, số người giữa hình; chờ người dùng xem.
 - 2026-12-25: 190 bản 17 thêm ba bậc cỡ nơi chốn (lớn cho thế lực, quan phủ, nơi có quy mô).
+- 2026-12-25: thân gốc 3D dùng màu Tripo (10 điểm mỗi người), xương vẫn Blender vì Tripo thu phí tải xương; so sánh ở `tools/thu/goc3d/so_sanh_mau.jpg`.

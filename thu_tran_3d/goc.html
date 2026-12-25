@@ -35,7 +35,8 @@ async function nap(f, x) {
     }, chep() { for (const c of cap) { const t = W(c.X).multiply(c.s).multiply(c.r); c.T.quaternion.copy(W(c.T.parent).invert().multiply(t)); c.T.updateMatrixWorld(true); }
     const p = V(xB.mixamorigHips).sub(xH0).multiplyScalar(k).add(h0); p.x = p.x + x; p.z = 0; h.position.copy(h.parent.worldToLocal(p)); g.updateMatrixWorld(true); } };
 }
-const NV = [await nap('nv/goc_nam.glb', -.55), await nap('nv/goc_nu.glb', .55)];
+const CU = /[?&]cu=1/.test(location.search) ? '_cu' : '';   // ?cu=1: màu tự chiếu bằng Blender, để so với màu Tripo
+const NV = [await nap(`nv/goc_nam${CU}.glb`, -.55), await nap(`nv/goc_nu${CU}.glb`, .55)];
 const M = new THREE.AnimationMixer(X), H = {}; for (const c of xb.animations) H[c.name] = M.clipAction(c); let nay = null, nho = q.get('co') === 'nho', quay = q.get('quay') !== '0', goc = +(q.get('goc') || .35);
 const b = document.getElementById('b'), nut = (t, f) => { const e = document.createElement('button'); e.textContent = t; e.onclick = () => { f(e); }; b.append(e); return e; };
 const TEN = { idle: 'Đứng', walk: 'Đi', run: 'Chạy', agree: 'Gật', headShake: 'Lắc đầu', sad_pose: 'Buồn', sneak_pose: 'Rón rén' }, nk = {};

@@ -10,6 +10,12 @@ Người dùng: nam cởi trần, nữ đồ bơi liền thân, quần soóc, t�
 | | nam | nữ |
 |---|---|---|
 | mặt (tứ giác) | 8.104 | 7.874 |
-| file GLB | 766 KB | 698 KB |
+| file GLB (màu Tripo) | 876 KB | 821 KB |
 
 Lưu ý: thân gốc đứng chữ A, Xbot đứng chữ T; `goc.html` xoay tay chân cho khớp rồi mới chép động tác. Chưa kiểm: cầm vũ khí thật, nắm tay sát chuôi, chạy trong trận có nhiều người. Giấy phép: chưa xác nhận gói miễn phí của Tripo cho dùng thương mại; phải kiểm trước khi phát hành (hoặc dựng lại bằng gói trả phí).
+
+## Màu do Tripo tô (2026-12-25, đang dùng)
+
+- Tripo Texture 2K = 10 điểm mỗi người, xuất FBX kèm ảnh màu được ở gói miễn phí. Lưới, ảnh màu giữ ở `nam.fbx`, `nu.fbx`, `nam_mau.jpg`, `nu_mau.jpg`; chạy `lam_goc.py -- nam nam.fbx ra.glb nam_mau.jpg` (thu còn 1024 px, xương vẫn do Blender).
+- Tripo Rig (20 điểm) đặt xương Mixamo đẹp, có từng ngón tay, nhưng **tải file có xương phải trả phí**; chỉ thử ở bản nam, không làm bản nữ. Còn 100 điểm.
+- So hai cách: `so_sanh_mau.jpg` (trên: tự chiếu bằng Blender; dưới: Tripo); xem trực tiếp bản cũ bằng `goc.html?cu=1`. Tripo sạch hơn ở mặt nghiêng, gáy, lưng; bù lại bóng in sẵn làm lưng và gan bàn chân tối (chưa thử nút «Remove Lighting»).
