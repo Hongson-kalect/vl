@@ -1575,3 +1575,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: nhân vật 3D: thêm 20 đòn quyền cước tay không từ người thật (nay 65 động tác); bỏ đòn kiếm, đá bay của trang Human Studio; chờ người dùng nhận xét dồn. Còn thiếu: chỏ, gối, chưởng, nhảy đấm.
 - 2026-12-25: trang phục 3D: thiết kế 6 kiểu, may thử «Trường bào xẻ vạt» nam nữ có vải chạy thật (`tools/thu/goc3d/trang_phuc/THIET-KE.md`, `thu_tran_3d/tp_xem.html`); chờ người dùng duyệt trước khi may tiếp.
 - 2026-12-25: xếp lại khung: cột trái trên, menu phải ba nút, thời gian một dòng, chân dung lớn hơn; sửa hộp sự kiện bị lệch trái trên điện thoại.
+
+- 2026-12-25: đổi hai góc dưới, khung sự kiện chữ 8px góc trái trên, bỏ nút Bản đồ, «Người» dưới nút trở lại, cảnh trong nơi chốn phủ kín màn.

@@ -95,7 +95,7 @@
   const kh = () => U.el.khung;
   document.addEventListener('pointerdown', e => { if (U.st.pop && !e.target.closest('#u-pop') && !e.target.closest('.u-vat') && !e.target.closest('#u-hd') && !e.target.closest('.u-them')) C.dongPop(); }, true);
   U.el.hd.textContent = '✦ Hành động';
-  U.el.hd.onclick = () => { const cc = cauCanh(), [x] = [W0 / 2]; const tit = cc.cur ? cc.cur.ten : cc.n.ten; C.pop(x, H0 - 66, tit, menuHd(cc.cur, null)); };
+  U.el.hd.onclick = () => { const cc = cauCanh(), gd = document.documentElement.classList.contains('gd'); const tit = cc.cur ? cc.cur.ten : cc.n.ten; C.pop(gd ? 0 : W0 / 2, gd ? kh().clientHeight - 50 : H0 - 66, tit, menuHd(cc.cur, null)); };
 
   // ---------- kéo / mũi tên / tab ----------
   C.W = () => W0 * (C.Z || 1); C.min = () => -(C.W() - W0);
@@ -152,7 +152,7 @@
     document.querySelectorAll('.u-npc').forEach(e => e.classList.toggle('on', +e.dataset.np === S.npc));
     U.el.hd.style.display = cc.kind === 'hub' && !cc.k.dia_diem.length && false ? 'none' : '';
     if (sig === C.sig) return; C.sig = sig;
-    const doi = key !== C.key; C.key = key; C.Z = trong ? ZIN : 1; const Wp = W0 * C.Z, Hp = H0 * C.Z; C.oy = trong ? -(Hp - H0) * 0.5 : 0;
+    const doi = key !== C.key; C.key = key; C.Z = trong && !document.documentElement.classList.contains('gd') ? ZIN : 1; const Wp = W0 * C.Z, Hp = H0 * C.Z; C.oy = trong ? -(Hp - H0) * 0.5 : 0;
     const bg = cc.src ? `background-image:url('${cc.src}')` : 'background:linear-gradient(#e9dfc8,#cbbd9a)';
     host.innerHTML = `<div class="u-pano${trong ? ' keo' : ''}${doi ? ' u-vao' : ''}" style="width:${Wp}px;height:${Hp}px;${bg}">${cc.kind === 'hub' || cc.kind === 'vy' ? hubHtml(cc) : ''}${vh.h}${npcHtml(ps, cc, trong)}</div>` +
       (trong ? '<button class="u-mt tr" aria-label="Sang trái">❮</button><button class="u-mt ph" aria-label="Sang phải">❯</button>' : '');

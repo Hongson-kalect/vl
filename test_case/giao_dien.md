@@ -81,3 +81,12 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 | P22 | «Tháng M năm N» + «Sang tháng» | Một dòng; bấm nút thì sang tháng; đang có sự kiện thì nút mờ | ✅ |
 | P23 | Sự kiện không có chân dung (vd «Thức ăn ôi») | Hộp nằm giữa đáy màn, không lệch ra ngoài mép | ✅ 812×375 |
 | P24 | Phố sau khi chừa góc | Nơi chốn nằm giữa, không đè chân dung | ✅ thôn, Hoàng Thành |
+
+Đợt xếp góc lần 3 (thay P18, P20 cũ):
+
+| # | Làm gì | Mong đợi | Kiểm |
+|---|---|---|---|
+| P25 | Góc dưới | Chân dung, tháng năm, máu bên phải; «Hành động» bên trái, bảng việc mở bên trái | ✅ 812×375, 1280×800 |
+| P26 | Góc trái trên | Khung nhật ký chữ 8px, «Tuỳ chọn» bên phải nó; không còn nút «Bản đồ» (phím M vẫn mở) | ✅; ⬜ thẻ mục tiêu (bản ?dd=1) |
+| P27 | Góc phải trên | Nút trở lại + «Người» cao bằng bản đồ nhỏ; mở bản đồ thì bản đồ nhỏ «✕ Trở lại» thế vào đó, không còn nút ✕ | ✅ |
+| P28 | Trong nơi chốn | Cảnh phủ kín màn, không mũi tên hai bên; tên nơi neo bên phải | ✅; ⬜ nơi có nhiều tab (thanh tab trên cùng) |

@@ -11,9 +11,10 @@
   const san = document.createElement('div'); san.id = 'u-san'; kh.insertBefore(san, kh.firstChild);
   [U.el.canh, document.getElementById('u-khu'), kh.querySelector('.u-vien')].forEach(e => { if (e) san.appendChild(e); });
   function fit() {
-    const w = innerWidth, h = innerHeight, k = Math.min((w - 148) / 1280, h / 720);     // chừa lề cho hai cột nút
+    const w = innerWidth, h = innerHeight, k = Math.max(w / 1280, h / 720), ty = (h - 720 * k) * 0.75;
     kh.style.transform = 'none'; kh.classList.remove('nho'); kh.classList.toggle('thap', h <= 500);
-    san.style.transform = `translate(${(w - 1280 * k) / 2}px,${(h - 720 * k) / 2}px) scale(${k})`;
+    san.style.transform = `translate(${(w - 1280 * k) / 2}px,${ty}px) scale(${k})`;
+    kh.style.setProperty('--cat', (-ty / k) + 'px');     // phần bị xén phía trên, để thanh tab trong nơi chốn không khuất
     U.k = k; U.kui = 1;
     kh.style.setProperty('--nk', Math.max(1, 0.95 / k).toFixed(2));     // chữ trên cảnh phóng ngược để còn đọc được trên điện thoại
   }
@@ -44,7 +45,7 @@
   const trai = E('gd-trai'), phai = E('gd-phai'), chi = E('gd-chi');
   const sang = document.createElement('div'); sang.id = 'gd-sang'; kh.appendChild(sang);      // một dòng: tháng, năm + nút nhỏ
   const nut = (k, ic, ten) => `<button data-u="${k}" title="${ten}"><img src="xem/truyen/ic_${ic}.webp" alt="" draggable="false"><em>${ten}</em></button>`;
-  trai.innerHTML = nut('menu', 'cai_dat', 'Tuỳ chọn') + nut('bd', 'ban_do', 'Bản đồ');
+  trai.innerHTML = nut('menu', 'cai_dat', 'Tuỳ chọn') ;      // bản đồ mở bằng nút góc phải trên / bản đồ nhỏ / phím M
   phai.innerHTML = nut('tui', 'tui_do', 'Túi đồ') + nut('so', 'thien_co', 'Thiên cơ') + nut('mp', 'mo_phong', 'Mô phỏng');
   trai.onclick = phai.onclick = e => { const b = e.target.closest('[data-u]'); if (b) { U.mo(b.dataset.u); ve(); } };
   sang.onclick = e => { if (e.target.closest('button') && !S.dang) nghi(1); };
@@ -61,7 +62,7 @@
     const lich = `<span>${TH.tenLich().replace(/Năm (\d+) · tháng (\d+)/, 'Tháng $2 năm $1')}</span><button${S.dang ? ' disabled' : ''}>Sang tháng</button>`;
     if (sang.innerHTML !== lich) sang.innerHTML = lich;
     phai.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.u === U.st.ngan));
-    trai.querySelector('[data-u="bd"]').classList.toggle('on', !!U.st.bando);
+    
   }
   const ve0 = U.ve; U.ve = function () { ve0.apply(this, arguments); try { ve(); } catch (e) { console.error('gd', e); } };
   const top0 = U.veTop; U.veTop = function () { top0.apply(this, arguments); ve(); };

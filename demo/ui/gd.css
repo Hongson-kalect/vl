@@ -211,7 +211,6 @@ html.gd #start button:not(.chr){min-height:44px}
 }
 html.gd #start .m{color:#5a4a38!important}
 html.gd #u-nk{transition:opacity .6s}
-@media(max-height:500px){html.gd #u-nk.gd-mo{opacity:0;pointer-events:none}}
 /* ---------- A7: trò nhỏ trên nền giấy (khung nằm ngoài #u-khung) ---------- */
 html.gd #u-tro{background:var(--giay-nga)!important;color:var(--muc)!important}
 html.gd #u-khung .u-btn.son{background:var(--son)!important;color:#fff6e6!important;border-color:var(--son)}
@@ -395,31 +394,52 @@ html.gd #start>*{align-self:center}html.gd #start .row{justify-content:center}
   html.gd #u-khung #u-hoi .hop>.tags,html.gd #u-khung #u-hoi .hop>.tags .tag,html.gd #u-khung #u-hoi .hop>.rl{font-size:13px}
   html.gd #u-khung #u-hoi .hop>.chon .u-btn,html.gd #u-khung #u-hoi .hop>.chon summary{min-height:40px;font-size:13.5px}
 }
-/* Khung: cột trái trên (Tuỳ chọn, Bản đồ, Người), menu phải ba nút, nút trở lại nhỏ góc phải trên,
-   đáy trái: chân dung lớn, cạnh đó một dòng tháng năm + nút «Sang tháng», dưới là máu, tinh lực; «Hành động» góc phải dưới */
-html.gd #gd-trai{left:6px;top:6px}
-html.gd #u-khung #u-hd{left:auto;right:10px;bottom:10px;transform:none}
-html.gd #u-khung #u-ra{left:auto;right:8px;top:8px;bottom:auto;z-index:36;min-height:32px;height:32px;padding:0 11px;font-size:13px}
-html.gd #gd-chi{left:-16px}
+/* Khung (2026-12-25, lần 3):
+   trái trên: khung sự kiện (nhật ký, thẻ mục tiêu) chữ 8px, «Tuỳ chọn» bên phải;  phải trên: nút trở lại + «Người» (cao bằng bản đồ nhỏ);
+   phải dưới: chân dung, tháng năm, máu;  trái dưới: «Hành động» (chừa chỗ nút di chuyển khi ra ngoài) */
+html.gd #u-khung{--goc:84px}
+html.gd #u-khung #u-nk{left:6px;top:6px;width:250px;height:54px;overflow:hidden;padding:4px 7px;font-size:8px;line-height:1.35;z-index:36}
+html.gd #u-khung #u-nk p{margin:1px 0;opacity:1!important}
+html.gd #u-khung #u-tc{left:6px;right:auto;top:66px;width:250px}
+html.gd #u-khung #u-tc,html.gd #u-khung #u-tc *{font-size:8px!important;line-height:1.3}
+html.gd #u-khung #u-tc.gon{max-width:250px}
+html.gd #gd-trai{left:262px;top:6px}
+html.gd #u-khung #u-ra{left:auto;right:8px;top:8px;bottom:auto;z-index:36;width:96px;min-height:46px;height:46px;padding:0;font-size:13px;justify-content:center;border-radius:12px}
+html.gd #gd-phai{top:112px}
+html.gd #u-khung #u-hd{left:10px;right:auto;bottom:10px;transform:none}
+html.gd #gd-chi{left:auto;right:-16px;flex-direction:row-reverse}
 html.gd #gd-chi .mat{width:320px;height:280px;-webkit-mask:none;mask:none}
 html.gd #gd-chi .mat>*{height:100%!important}
-html.gd #gd-chi .so{margin-left:-22px}
-#gd-sang{position:absolute;left:284px;bottom:28px;z-index:36;display:flex;align-items:center;gap:10px}
+html.gd #gd-chi .so{margin-right:-22px}
+#gd-sang{position:absolute;right:284px;bottom:28px;z-index:36;display:flex;align-items:center;gap:10px}
 #gd-sang span{font:700 16px Alegreya,serif;color:var(--muc);text-shadow:var(--vien);white-space:nowrap}
 #gd-sang button{border:0;border-radius:14px;background:var(--luc);color:#f4eedd!important;font:700 13px Alegreya,serif;padding:0 14px;min-height:28px;white-space:nowrap;box-shadow:0 1px 4px #0004}
 #gd-sang button:disabled{opacity:.5}
-/* bản đồ nhỏ: chỉ hiện khi đang ở ngoài bản đồ */
+/* tên nơi chốn neo bên phải; thanh tab trong nơi chốn nằm trong phần còn thấy */
+html.gd #u-top{padding-left:0}
+html.gd #u-khung #u-top .ten{position:absolute;right:116px;top:14px}
+html.gd #u-canh .u-tabc{top:calc(var(--cat,0px) + 36px + 14px * var(--nk,1))}
+/* bản đồ nhỏ: chỉ khi ở ngoài bản đồ, đúng chỗ và đúng cỡ khối «trở lại + Người»; thay nút ✕ */
 html.gd #sm_mini{display:none!important}
-html.gd #u-khung:is(.co-odo,:has(#u-bando.mo)) #sm_mini{display:block!important;left:auto;top:auto;right:10px;bottom:10px;z-index:41}
+html.gd #u-khung:is(.co-odo,:has(#u-bando.mo)) #sm_mini{display:block!important;left:auto;bottom:auto;right:8px;top:8px;width:96px;height:96px;z-index:41}
+html.gd #u-khung:has(#sm_mini) #u-bando.mo .dong{display:none}
+html.gd #sm_mini::after{content:"✕ Trở lại";position:absolute;left:0;right:0;bottom:0;font:700 11px/16px 'Alegreya Sans',sans-serif;text-align:center;background:#f7f1e0e6;color:var(--muc)}
 @media(max-height:500px){
-  html.gd #gd-trai{top:6px}
-  html.gd #u-khung #u-ra{min-height:30px;height:30px;font-size:12px;padding:0 9px}
-  html.gd #gd-chi{left:-14px}
-  html.gd #gd-chi .mat{width:206px;height:180px}
-  html.gd #gd-chi .so{margin-left:-14px}
-  #gd-sang{left:180px;bottom:24px;gap:8px}
+  html.gd #u-khung #u-nk{left:6px;width:172px;height:46px;font-size:8px}
+  html.gd #u-khung #u-tc{left:6px;top:56px;width:172px}
+  html.gd #gd-trai{left:180px;top:4px}
+  html.gd #u-khung #u-ra{width:84px;min-height:40px;height:40px;font-size:12px;padding:0}
+  html.gd #gd-phai{top:96px}
+  html.gd #gd-phai button{min-height:38px}
+  html.gd #u-khung #u-top .ten{right:100px;top:12px;font-size:13px}
+  html.gd #u-khung:is(.co-odo,:has(#u-bando.mo)) #sm_mini{width:84px;height:84px}
+  html.gd #gd-chi{right:-14px}
+  html.gd #gd-chi .mat{width:190px;height:166px}
+  html.gd #gd-chi .so{margin-right:-14px}
+  #gd-sang{right:164px;bottom:24px;gap:8px}
   #gd-sang span{font-size:13px}
   #gd-sang button{font-size:12px;min-height:26px;padding:0 11px}
 }
 /* hộp sự kiện không chân dung (.nho): giữa đáy màn; trước đây bị lệch ra ngoài mép trái */
 html.gd #u-hoi.nho .hop:not(:has(.gd-san)){left:50%;right:auto;transform:translateX(-50%)}
+html.gd #sm_mini .t{display:none}

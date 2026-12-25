@@ -1,7 +1,7 @@
 /* Phố theo mẫu (ui/gd_pho.js). Nằm trên cảnh, dưới các nút HUD (z 35), thẻ mục tiêu (12), hộp thoại (20). */
 #gdpho{position:absolute;inset:0;z-index:5;overflow:hidden;background:#e9dfc8 50% 0/cover no-repeat;font-family:'Alegreya Sans',sans-serif;color:#2a2016;user-select:none}
 #gdpho[hidden]{display:none}
-html.gdpho #u-nk,html.gdpho #u-san,html.gdpho #u-top .ten{visibility:hidden}
+html.gdpho #u-san,html.gdpho #u-top .ten{visibility:hidden}
 html.gdpho-bang #u-tc,html.gdpho-bang #u-hd{display:none!important}
 #gdpho button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 #gdpho .tabs{position:absolute;left:196px;right:330px;top:14px;display:flex;align-items:center;white-space:nowrap;overflow-x:auto;scrollbar-width:none;z-index:2}
@@ -86,4 +86,14 @@ html.gdpho-bang #u-tc,html.gdpho-bang #u-hd{display:none!important}
 @media(max-height:500px){
   #gdpho .nguoi{left:8px;right:auto;top:104px;width:62px;padding:4px 0;font-size:12px}
   #gdpho .tabs{left:78px;right:128px;top:6px}
+}
+/* lần 3: «Người» dưới nút trở lại; tên nút neo bên phải hàng tab; mũi trang giữa đáy */
+#gdpho .nguoi{left:auto;right:8px;top:58px;width:96px;height:46px;padding:0;border-radius:12px}
+#gdpho .tabs{left:342px;right:116px;top:8px}
+#gdpho .noi-o{order:9;margin:0 0 0 auto;padding-left:14px}
+#gdpho .mt.tr{left:calc(50% - 130px);right:auto}#gdpho .mt.ph{right:auto;left:calc(50% + 50px)}
+@media(max-height:500px){
+  #gdpho .nguoi{right:8px;left:auto;top:52px;width:84px;height:40px;padding:0;font-size:13px}
+  #gdpho .tabs{left:250px;right:98px;top:6px}
+  #gdpho .mt{bottom:56px}
 }
