@@ -13,6 +13,14 @@ Cách chạy: cấu hình `demo` cổng 8810, `index.html?dd=1`; thêm `&gd=cu` 
 | 812×375 mở bảng «Hành động ở đây» | Bảng nằm trọn trong màn, cuộn được | ✅ |
 | Mở «Bản đồ ô» | Phủ đúng màn; chân dung và chỉ số ẩn | ◐ |
 | `&gd=cu` | Khung cũ co giãn như trước, không lỗi | ✅ |
+| 812×375, 800×360: phố, nhà, 6 ngăn: chữ ≥ 11 px thật | Đạt | ✅ |
+| Phố: trong một nhà có người thù ≥ 50 / quen ≥ 20 (số tạm) | Chấm số viền đỏ / xanh lá | ◐ mới thấy trường hợp xanh |
+| Mở hộp thoại, hộp chặn cổng | Ẩn chân dung, nút hai bên, «Sang tháng» | ✅ |
+| Mở «Túi» | Ô trang bị hai cột, có icon; ô trống icon mờ | ✅ |
+| Bản đồ ô trên điện thoại | Phủ màn, chân dung nhỏ cùng chỉ số trên thanh | ✅ |
+| Trận (dựng bằng lệnh) | Bảng trận đọc được, nút to | ◐ chưa bấm ×1/×2/×4 |
+| Màn đầu 812×375 | Thấy cả ba thẻ và «Bắt đầu» | ✅ |
+| Bot 7, 60 ngày; `&gd=cu` | Không lỗi JS | ✅ |
 
 Đã biết: nút hai bên đè lên nhà ở phố; nhật ký góc che một phần cảnh; thẻ nhiệm vụ và chip «Đang có sự kiện» chưa theo kiểu mới; bên trong các ngăn mới đổi màu, chưa đổi bố cục.
 

@@ -1557,3 +1557,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: viết KE-HOACH-AP-GIAO-DIEN.md (quy trình áp giao diện, bước A0–A8).
 - 2026-12-25: A1 giao diện: khung đúng cỡ màn cho điện thoại và máy tính (gd.js/gd.css, canh.js, ban_do_o.js); bot 60 ngày không lỗi.
 - 2026-12-25: Nhân vật 3D: ngắt đòn trên không (nhảy chém lên rồi bổ, chéo, quét, đâm luôn); tìm được áo quần võ tăng CC-BY, chờ tải về thử; chờ góp ý.
+- 2026-12-25: áp giao diện A2–A7 phần màu và cỡ (gd.js/gd.css, ban_do_moi.js); còn bố cục hồ sơ/túi, trò nhỏ, máy thật.

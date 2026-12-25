@@ -5,7 +5,7 @@ Phiên mới đọc file này trước, rồi `the_gioi/190-dac-ta-giao-dien.md`
 ## Việc kế tiếp
 **Quy trình và bảng tiến độ: `KE-HOACH-AP-GIAO-DIEN.md`** (đọc trước).
 1. Người dùng đã duyệt mẫu và cho vào game. **Đợt 1 xong** (`demo/ui/gd.js`, `gd.css`; `?gd=cu` về cũ; `test_case/giao_dien.md`).
-2. Đợt kế (chờ người dùng xem đợt 1): hồ sơ và túi đồ theo bố cục mẫu; phố chính (nhãn số người viền xanh/đỏ, bỏ chỗ nút đè nhà); bản đồ; trận. **A1 xong** (khung đúng cỡ màn, chỉ lớp cảnh còn co giãn); kế là A2.
+2. Đợt kế (chờ người dùng xem đợt 1): hồ sơ và túi đồ theo bố cục mẫu; phố chính (nhãn số người viền xanh/đỏ, bỏ chỗ nút đè nhà); bản đồ; trận. **A1 xong, A2–A7 làm được phần màu và cỡ** (bảng tiến độ ở `KE-HOACH-AP-GIAO-DIEN.md`); còn bố cục hồ sơ / túi như mẫu, góc nhìn bản đồ, trò nhỏ, thử máy thật.
 3. Mẫu: `demo/xem/mau_giao_dien.html` (`&cu=1` bỏ sửa nhóm A, B; `&cu=b` bỏ B). Chưa thử điện thoại thật.
 
 ## Người dùng đã chốt

@@ -160,3 +160,16 @@ html.gd #u-khung #u-hoi .hop .btn{min-height:44px;min-width:56px}
 @media(max-height:500px){html.gd #u-hoi #tr_log{max-height:96px!important}}
 html.gd #u-khung:has(#u-hoi.mo) #u-top .chips{display:none}
 html.gd #u-khung:has(#u-hoi.mo,#u-ngan.mo) #u-toast{left:auto;right:8px;top:auto;bottom:8px;transform:none;width:260px;font-size:12px;opacity:.92}
+/* ---------- A7: màn đầu trên giấy; điện thoại thấy cả thẻ lẫn nút ---------- */
+html.gd #start{background:var(--giay-nga);color:var(--muc);overflow:auto;justify-content:safe center}
+html.gd #start h1{color:var(--son)}html.gd #start p{color:#5a4a38}
+html.gd #start button:not(.chr){min-height:44px}
+@media(max-height:500px){
+  html.gd #start{gap:6px;padding:6px}
+  html.gd #start h1{font-size:20px}html.gd #start p{font-size:12px}
+  html.gd #start .cards{gap:8px;flex-wrap:nowrap}
+  html.gd #start .chr{width:220px;padding:6px 8px;font-size:11px;line-height:1.3}
+  html.gd #start .chr>:first-child{height:96px!important;width:96px!important;margin:0 auto;overflow:hidden}
+}
+html.gd #u-khung #u-ngan .nt .u-btn{min-height:34px}
+html.gd #start .m{color:#5a4a38!important}
