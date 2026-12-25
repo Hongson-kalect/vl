@@ -152,3 +152,11 @@ html.gd #u-khung.co-odo #gd-chi .mat>*{height:96px!important}
 html.gd #u-khung.co-odo #gd-chi .so{padding:0;order:-1}
 html.gd #u-khung #u-bando .bd{width:100vw;height:100vh;height:100dvh;border-radius:0}
 html.gd #u-khung #u-odo button{min-width:44px;min-height:44px}
+/* ---------- A6: màn trận trong hộp thoại ---------- */
+html.gd #u-hoi .hop :is(.bat,#tr_log){background:#fbf7ea99;border:1px solid #2a221933;border-radius:8px}
+html.gd #u-hoi .hop .bat{padding:6px 10px}
+html.gd #u-khung #u-hoi .hop .row:has(#bt_tiep){position:sticky;bottom:0;background:#f4eeddf2;padding:6px 0;margin:0;display:flex;flex-wrap:wrap;gap:6px;z-index:2}
+html.gd #u-khung #u-hoi .hop .btn{min-height:44px;min-width:56px}
+@media(max-height:500px){html.gd #u-hoi #tr_log{max-height:96px!important}}
+html.gd #u-khung:has(#u-hoi.mo) #u-top .chips{display:none}
+html.gd #u-khung:has(#u-hoi.mo,#u-ngan.mo) #u-toast{left:auto;right:8px;top:auto;bottom:8px;transform:none;width:260px;font-size:12px;opacity:.92}
