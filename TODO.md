@@ -1564,3 +1564,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: hồ sơ, túi chỉnh theo số đo của mẫu (phông Alegreya, cỡ chữ, ô chỉ icon, hàng nút đáy).
 - 2026-12-25: Nhân vật 3D: thêm lô 10 động tác (Bổ đất, Thúc chuôi, Lùi chém, Gạt, Đỡ, Né lùi, Lướt áp sát, Hụp né, Ngả người né, Bật nhảy), nay 26; script đo `thu_tran_3d/do_noi.js`; trang xem đã cập nhật, chờ nhận xét.
 - 2026-12-25: hồ sơ tách tab Tổng quan / Chỉ số, cửa sổ nổi màn rộng.
+- 2026-12-25: Chỉ số thành mục riêng ở cột trái.

@@ -15,7 +15,7 @@ Test case: `test_case/giao_dien.md`. Tiến độ: `KE-HOACH-AP-GIAO-DIEN.md` §
 Game nạp Alegreya từ Google Fonts như mẫu; mất mạng thì dùng phông dự phòng và chữ rộng hơn. Trước khi phát hành cần để file phông trong game (phải tải về, mình sẽ hỏi trước).
 
 ## Khác mẫu
-- Hồ sơ: tab Tổng quan (tên, ô thông tin, Trạng thái) và Chỉ số (sáu nhóm), các mục chi tiết cũ thành tab bên cạnh. Số là số thật của game: «Sát khí» thay «Sát nghiệp» của mẫu; hành có thêm Âm, Quang, Vô hệ (chưa có icon riêng); «Đoản binh», «Chùy» theo tên trong game.
+- Hồ sơ: mục Nhân vật (tab Tổng quan và các mục chi tiết cũ) và mục Chỉ số riêng ở cột trái (sáu nhóm). Số là số thật của game: «Sát khí» thay «Sát nghiệp» của mẫu; hành có thêm Âm, Quang, Vô hệ (chưa có icon riêng); «Đoản binh», «Chùy» theo tên trong game.
 - Trận: game chỉ có hai thanh và dòng diễn biến, chưa có hình người nên chưa có vòng dưới chân.
 - Bản đồ: game không có chấm số người theo nơi như mẫu, nên phần viền ở bản đồ không áp.
 - «Danh sách» ở phố, thiết kế năm nút, trò nhỏ mới (`190` §10 U2, U3, U6, U7): đổi cách chơi, chưa làm.

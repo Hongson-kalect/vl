@@ -5,10 +5,10 @@
   if (!window.UI_MOI || !U || !document.documentElement.classList.contains('gd')) return;
   const GDN = window.GDN = {}, esc = U.esc, ic = n => `xem/truyen/${n}.webp`;
   const MUC = [
-    ['Nhân vật', 'ic_nhan_vat', 'hs', 'chi_so'], ['Quan hệ', 'ic_quan_he', 'hs', 'qh'], ['Nhà, tiền', 'ic_nha_tien', 'hs', 'nha'],
+    ['Nhân vật', 'ic_nhan_vat', 'hs', 'chi_so'], ['Chỉ số', 'ic_suc_manh', 'hs', 'cs'], ['Quan hệ', 'ic_quan_he', 'hs', 'qh'], ['Nhà, tiền', 'ic_nha_tien', 'hs', 'nha'],
     ['Túi đồ', 'ic_tui_do', 'tui'], ['Công pháp', 'ic_cong_phap', 'kn'],
     ['Nhật ký', 'ic_nhat_ky', 'so', 'nk'], ['Đạo tu', 'ic_nhiem_vu', 'so', 'dao_tu'], ['Mô phỏng', 'ic_mo_phong', 'mp'], ['Tuỳ chọn', 'ic_cai_dat', 'menu']];
-  const dang = () => { const k = U.st.ngan; return MUC.findIndex(m => m[2] === k && (k === 'hs' ? m[3] === (['qh', 'nha'].includes(U.st.tabHs) ? U.st.tabHs : 'chi_so') : k === 'so' ? m[3] === (U.st.tabSo === 'dao_tu' ? 'dao_tu' : 'nk') : true)); };
+  const dang = () => { const k = U.st.ngan; return MUC.findIndex(m => m[2] === k && (k === 'hs' ? m[3] === (['qh', 'nha'].includes(U.st.tabHs) ? U.st.tabHs : dangTab() === 'cs' ? 'cs' : 'chi_so') : k === 'so' ? m[3] === (U.st.tabSo === 'dao_tu' ? 'dao_tu' : 'nk') : true)); };
 
   function ray() {
     const hop = U.el.ngan.querySelector('.hop'); if (!hop) return;
@@ -19,7 +19,7 @@
       hop.appendChild(r);
       r.onclick = e => {
         const b = e.target.closest('[data-muc]'); if (!b) return; const m = MUC[+b.dataset.muc];
-        if (m[2] === 'hs') U.st.tabHs = m[3]; if (m[2] === 'so') U.st.tabSo = m[3];
+        if (m[2] === 'hs') { U.st.gdHs = m[3] === 'cs' ? 'cs' : 'tq'; U.st.tabHs = m[3] === 'cs' ? 'chi_so' : m[3]; } if (m[2] === 'so') U.st.tabSo = m[3];
         if (U.st.ngan === m[2]) U.ngan.ve(); else U.mo(m[2]);
         const nt = U.el.ngan.querySelector('.nt'); if (nt) nt.scrollTop = 0;
       };
@@ -48,7 +48,7 @@
   // ---------- hồ sơ dạng ô ----------
   const pct = () => { if (!window.TUH || !S.th || !S.th.tien) return null; const t = TUH.thanhNac(S.nac); if (!t || !t.length) return null; return Math.round(t.reduce((a, k) => a + Math.min(100, S.th.tien[k] || 0), 0) / t.length); };
   const o = (icon, gt, nhan, tip) => `<div class="gd-oc"${tip ? ` title="${esc(tip)}"` : ''}><img src="${ic(icon)}" alt=""><span><b>${gt}</b><small>${nhan}</small></span></div>`;
-  const TAB = [['tq', 'Tổng quan'], ['cs', 'Chỉ số'], ['canh_gioi', 'Cảnh giới'], ['dau_an', 'Dấu ấn'], ['danh', 'Danh tiếng'], ['gp', 'Gia phả']];
+  const TAB = [['tq', 'Tổng quan'], ['canh_gioi', 'Cảnh giới'], ['dau_an', 'Dấu ấn'], ['danh', 'Danh tiếng'], ['gp', 'Gia phả']];
   const dangTab = () => { const h = U.st.tabHs; return h === 'chi_so' || h === 'tu_chat' ? (U.st.gdHs || 'tq') : h; };
   const nhomO = (ten, ds, cot) => ds.length ? `<section style="--cot:${cot}"><h4>${ten}</h4><div>${ds.join('')}</div></section>` : '';
   function tongQuan() {
@@ -88,13 +88,13 @@
   }
   GDN.ho = (hangNut, chiTiet) => {
     const p = pct(), t = dangTab(), rieng = t === 'qh' || t === 'nha';
+    if (t === 'cs') return `<div class="gd-nd gd-rong"><div class="gd-than">${chiSo()}</div></div>`;
     const the = `<aside class="gd-the"><div class="cd">${S.hero && window.cdFull ? cdFull(S.hero) : ''}</div><b>${esc(window.CG ? CG.dai(S.nac) : 'Cảnh giới')}</b><small>${esc(window.CG ? CG.ten(S.nac) : 'nấc ' + S.nac)}</small>${p == null ? '' : `<s class="gd-pct"><i style="width:${p}%"></i><em>${p}%</em></s>`}</aside>`;
     let than;
     if (t === 'tq') than = tongQuan();
-    else if (t === 'cs') than = chiSo();
     else { const d = document.createElement('div'); d.innerHTML = chiTiet; than = `<div class="gd-ct2">${d.lastElementChild ? d.lastElementChild.innerHTML : chiTiet}</div>`; }
-    const tabs = rieng ? '' : `<div class="gd-tabs">${TAB.map(x => `<button class="${x[0] === t ? 'on' : ''}" ${x[0] === 'tq' || x[0] === 'cs' ? `data-gd="${x[0]}"` : `data-hs="${x[0]}"`}>${x[1]}</button>`).join('')}</div>`;
-    return `${the}<div class="gd-nd">${tabs}<div class="gd-than">${than}</div>${t === 'tq' || t === 'cs' ? hangNut : ''}</div>`;
+    const tabs = rieng ? '' : `<div class="gd-tabs">${TAB.map(x => `<button class="${x[0] === t ? 'on' : ''}" ${x[0] === 'tq' ? `data-gd="${x[0]}"` : `data-hs="${x[0]}"`}>${x[1]}</button>`).join('')}</div>`;
+    return `${the}<div class="gd-nd">${tabs}<div class="gd-than">${than}</div>${t === 'tq' ? hangNut : ''}</div>`;
   };
   function ganHs(nt) {
     nt.querySelectorAll('[data-gd]').forEach(b => b.onclick = () => { U.st.gdHs = b.dataset.gd; U.st.tabHs = 'chi_so'; U.ngan.ve(); nt.scrollTop = 0; });

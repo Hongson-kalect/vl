@@ -316,3 +316,7 @@ html.gd #u-ngan .gd-tabs>span.on{font-weight:700;border-bottom-color:#b0412e}
   .gd-tq{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);column-gap:20px}
   .gd-tq .gd-luoi3{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* Chỉ số là mục riêng: dùng cả bề ngang */
+html.gd #u-ngan[data-k=hs] .nt>.gd-nd.gd-rong{grid-column:1/-1}
+html.gd #u-ngan .gd-rong .gd-cs>section:nth-child(2) h4{padding-right:44px}
+html.gd #u-khung #u-ngan .hop .gd-ray button{flex:1 1 0;min-height:0}

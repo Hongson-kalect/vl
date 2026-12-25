@@ -16,10 +16,10 @@
 | 5 | Bấm một người, chọn các nhánh | Ẩn chân dung và nút hai bên; nút cao ≥ 44 px; cuộn được | ◐ chưa đi hết nhánh |
 | 6 | Vào nơi bị chặn cổng | Hộp chặn đọc được chữ trên nút đỏ | ✅ |
 | 7 | Mở Nhân vật | Thẻ chân dung: dải cảnh giới, rồi tên nấc, %. Tab Tổng quan: tên nhân vật, ô thông tin, Trạng thái; không cuộn (812×375, 800×360, 1280×800) | ✅ |
-| 7a | Tab Chỉ số | Căn bản, Chiến đấu, Tu hành, Nghề, Hành, Binh khí; không cuộn, không cắt chữ | ✅ ở ván mới; số dài về sau ⬜ |
+| 7a | Cột trái: mục Chỉ số | Trang riêng, không chân dung: Căn bản, Chiến đấu, Tu hành, Nghề, Hành, Binh khí; không cuộn, không cắt chữ | ✅ 812×375 ở ván mới |
 | 7b | Đổi tab (Dấu ấn, Gia phả, Đạo tu; Cảnh giới và Danh tiếng khi đã mở), đổi thể hiện, binh khí, ẩn thân, thế lực | Làm được như bản cũ; hai tab mở dần chưa thử | ◐ |
 | 7c | Hồ sơ khi đang bị thương, có hiệu ứng, có tiếng xấu / sát khí / thai kỳ / lời đồn | Thẻ màu và dòng ghi ở «Trạng thái» | ⬜ |
-| 8 | Bấm lần lượt chín mục cột trái | Đúng nội dung, mục đang xem tô đậm; ✕ đóng | ◐ đã xem Nhân vật, Túi, Công pháp, Tuỳ chọn |
+| 8 | Bấm lần lượt mười mục cột trái | Đúng nội dung, mục đang xem tô đậm; ✕ đóng | ◐ đã xem Nhân vật, Túi, Công pháp, Tuỳ chọn |
 | 9 | Cảnh `gd_tui`: bấm ô, đổi mục lọc | Ô chọn viền đỏ; dưới lưới hiện tên và nút đúng món | ◐ đã xem hiển thị, chưa bấm đổi mục |
 | 10 | Cầm kiếm → tháo; dùng thuốc | Làm được như bản cũ, lưới cập nhật | ⬜ |
 | 11 | Trân Bảo Các: mua thú cưỡi | Mua được; trong ngăn đọc được | ◐ đã xem, chưa mua |
