@@ -37,3 +37,6 @@
 #khu .noi1 .ten{background:none!important;border:0!important;box-shadow:none!important}#khu .noi1 .ten b{text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff,0 0 8px #fff,0 0 10px #fff}
 #khu .noi1:hover .ten,#khu .noi1.on .ten{background:var(--muc)!important}#khu .noi1:hover .ten b,#khu .noi1.on .ten b{text-shadow:none}
 #khu::before,#khu .kv::before,#khu .kv::after{display:none!important}
+/* lượt 4 (người dùng): «Vừa màn» và thanh chỉ số bỏ nền, viền */
+.ph1,#nv .so{background:none!important;border:0!important;box-shadow:none!important}
+.ph1 button,#nv .so .bac,#nv .so b,#nv .so small{text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff,0 0 8px #fff,0 0 10px #fff}#nv .so .ict{filter:saturate(.7) drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff)}#nv .cs .th{box-shadow:0 0 0 1px #fff,0 0 5px 1px #fff}

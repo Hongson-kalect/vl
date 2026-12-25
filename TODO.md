@@ -1532,3 +1532,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: bản đen trắng lượt 2: người và điểm nhấn nhiều màu hơn, nút góc không nền, tab chỉ tô mục đang xem.
 - 2026-12-25: Nhân vật 3D: gắn động tác quay từ người thật (4 đòn Ohio State, 2 đoạn kiếm CMU) lên nam, nữ để so với bản tự dựng; gắn kiếm tạm vào tay phải.
 - 2026-12-25: bản đen trắng lượt 3: nút Sang tháng nổi bật, tên công trình bỏ nền, bỏ đường kẻ dưới tab.
+- 2026-12-25: bản đen trắng lượt 4: nút «Vừa màn» và thanh chỉ số bỏ nền, viền.
