@@ -2,7 +2,27 @@
 
 Phiên mới đọc file này trước, rồi `the_gioi/190-dac-ta-giao-dien.md` mục §4.0a21–§4.0a23 (mới nhất, đè các mục cũ hơn). Kế hoạch chung vẫn ở `KE-HOACH-HOM-NAY-2026-12-25.md`.
 
-## Việc kế tiếp
+## Màn chính trong game (cuối 2026-12-25) — đọc mục này trước
+Người dùng: «nhìn ổn hơn nhiều rồi». Bố cục nút tròn mượn Quỷ Cốc Bát Hoang.
+
+**File:** `demo/ui/hud_qc.js` + `.css` (nút tròn, chân dung, buff, góc trái, tab; `?hud=cu` về bố cục trước) · `demo/ui/xem_nguoi.js` + `.css` (màn xem người) · `demo/ui/gd.js` + `.css`, `gd_ngan.js`, `gd_pho.js` + `.css` (lớp dưới). `?gd=cu` về giao diện cũ.
+
+**Đang có:** trái trên Nhật ký, Tuỳ chọn, tên nơi · giữa trên tab khu vực · phải trên ✕ và số người · trái dưới chân dung từ ngực (đầu ló khỏi vòng), buff / debuff hai hàng, bạc + tháng, ba thanh chỉ số · phải dưới Mô phỏng, Sang tháng, rồi Hành động, Công pháp, Túi đồ, Quan hệ, Hệ thống.
+
+**Còn lại**
+- Chưa thử điện thoại thật; trận và trò nhỏ chưa soát lại sau đổi font / bố cục.
+- Buff / debuff mới thử bằng gán tay `S.buff`, `S.thuong`.
+- Chờ người dùng quyết: «Thuộc tính» trong màn xem người có hiện chỉ số NPC không; sư nam đội gì; có thử 6 dáng trang phục cho hệ ghép lớp không.
+- Lỗi console thấy một lần sau khi nạp đè nhiều lần (`GD.dam is not a function`, `he/tre_nho.js`): chưa tái hiện, chưa tìm.
+
+**Kinh nghiệm**
+- Làm phương án: dựng theo game đi trước rồi chỉnh. Khi sửa tiếp, làm đúng từng chỗ người dùng chỉ, chụp 812×375 và 1920×958 rồi gửi.
+- CSS: đè bằng `html.qc #u-khung …` mới thắng `gd.css`; thêm khối mới ở cuối `hud_qc.css`, có đủ hai `@media` (màn thấp, màn lớn).
+- `border-radius` kèm `999px` làm mọi bán kính bị co, đáy thành vuông: ghi bán kính thật.
+- Sau khi sửa file: `fetch(f,{cache:'reload'})`, `localStorage.clear()`, đổi `?v=`.
+- Chữ trạng thái đã đánh dấu `.u-chip.tt` ở `ui/khung.js` để không hiện hai nơi; loại trạng thái mới thì thêm vào `trangThai()` trong `hud_qc.js`.
+
+## Việc kế tiếp (phần mẫu, trước khi áp vào game)
 [2026-12-25] A0–A7 đã làm, chờ người dùng xem: đọc `GHI-CHU-GIAO-DIEN.md`, `test_case/giao_dien.md`. Còn A8 (máy thật) và các góp ý chưa quyết.
 **Quy trình và bảng tiến độ: `KE-HOACH-AP-GIAO-DIEN.md`** (đọc trước).
 1. Người dùng đã duyệt mẫu và cho vào game. **Đợt 1 xong** (`demo/ui/gd.js`, `gd.css`; `?gd=cu` về cũ; `test_case/giao_dien.md`).
