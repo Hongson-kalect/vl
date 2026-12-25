@@ -7,6 +7,6 @@ export function vetKiem(S, kiem, N = 48) {
   return { m, xoa() { D = []; }, hien(v) { m.visible = v; if (!v) D = []; },
     ghi(cuoi, dt = 1 / 360, bat = 1) {   // gọi mỗi lát nhỏ dt giây; cuoi = 1 thì dựng lại dải
       kiem.updateWorldMatrix(true, false); const a = new THREE.Vector3(0, .34, 0).applyMatrix4(kiem.matrixWorld), b = new THREE.Vector3(0, .885, 0).applyMatrix4(kiem.matrixWorld), l = D[D.length - 1]; D.push({ a, b, v: l ? b.distanceTo(l.b) / dt : 0, t: (l ? l.t : 0) + dt, bat }); if (D.length > N) D.shift(); if (!cuoi) return;
-      const nay = D[D.length - 1].t; for (let i = 0; i < N; i++) { const k = Math.max(0, D.length - 1 - (N - 1 - i)), e = D[k], tuoi = e ? (nay - e.t) / .11 : 1, s = e ? Math.min(1, Math.max(0, (e.v - 5) / 9)) * e.bat * Math.max(0, 1 - tuoi) : 0; if (!e) continue; e.a.toArray(P, i * 6); e.b.toArray(P, i * 6 + 3); M[i * 2] = 0; M[i * 2 + 1] = s * .62; }
+      const nay = D[D.length - 1].t; for (let i = 0; i < N; i++) { const k = Math.max(0, D.length - 1 - (N - 1 - i)), e = D[k], tuoi = e ? (nay - e.t) / .11 : 1, s = e ? Math.min(1, Math.max(0, (e.v - 5) / 9)) * e.bat * Math.max(0, 1 - tuoi) : 0; if (!e) continue; e.a.toArray(P, i * 6); e.b.toArray(P, i * 6 + 3); M[i * 2] = 0; M[i * 2 + 1] = s * .46; }
       g.attributes.position.needsUpdate = g.attributes.mo.needsUpdate = true; } };
 }

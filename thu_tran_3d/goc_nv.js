@@ -55,6 +55,19 @@ export async function napNV({ ai = 'nam', ao = null, toc = null, x = 0, than: te
     for (const [n, dich] of [[1, h(.55, .80, -.05)], [2, h(.35, .10, -.93)]]) DAT(B[`${s}HandThumb${n}`], qh.clone().multiply(Q().slerp(Q().setFromUnitVectors(u, dich), m)).multiply(R0[`${s}HandThumb${n}`])); }
   // xoay bàn tay: cẳng tay chịu nửa phần vặn để cổ tay không thắt lại
   function ban(s, van, gap, nghieng) { const f = B[s + 'ForeArm'], h = B[s + 'Hand'], d = V(h).sub(V(f)).normalize(); DAT(f, Q().setFromAxisAngle(d, van * .5).multiply(W(f))); const nen = W(f).multiply(CO[s].ban), k = nen.clone().multiply(R0[s + 'Hand'].clone().invert()), cai = truc[s].cai.clone().applyQuaternion(k), ld = truc[s].long.clone().applyQuaternion(k); DAT(h, Q().setFromAxisAngle(d, van * .5).multiply(Q().setFromAxisAngle(cai, gap)).multiply(Q().setFromAxisAngle(ld, nghieng)).multiply(nen)); }
+  // cầm kiếm: song = phía ngón cái (sống kiếm), goc = góc giữa lưỡi và cẳng tay. Kiếm lăn trong lòng bàn tay 42..95 độ, phần còn lại cổ tay bẻ (tối đa 32 độ), cẳng tay xoay chịu 60%
+  function cam(s, song, goc, vanCo) {
+    const f = B[s + 'ForeArm'], h = B[s + 'Hand'], t = truc[s], d = V(h).sub(V(f)).normalize(), cu = t.cai.clone().applyQuaternion(W(f).multiply(CO[s].ban).multiply(R0[s + 'Hand'].clone().invert())); cu.addScaledVector(d, -cu.dot(d)).normalize(); if (vanCo !== undefined) song = cu.clone().applyAxisAngle(d, vanCo);   // vanCo: độ xoay cẳng tay cho sẵn (rad), thay cho song
+    const c = song.clone().addScaledVector(d, -song.dot(d)).normalize(), lan = kep(goc, 42 * RAD, 95 * RAD), be = kep(goc - lan, -32 * RAD, 32 * RAD), nhon = d.clone().multiplyScalar(Math.cos(be)).addScaledVector(c, Math.sin(be)), cai = c.clone().multiplyScalar(Math.cos(be)).addScaledVector(d, -Math.sin(be));
+    const khung = (x, y) => Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, V3().crossVectors(x, y))), xoay = khung(nhon, cai).multiply(khung(t.d, t.cai).invert()), van = Math.atan2(V3().crossVectors(cu, c).dot(d), cu.dot(c));
+    DAT(f, Q().setFromAxisAngle(d, van * .6).multiply(W(f))); DAT(h, xoay.multiply(R0[s + 'Hand'])); nv.do = { van: van / RAD, be: be / RAD, lan: lan / RAD }; if (nv.xoayKiem) nv.xoayKiem(lan);
+  }
+  // đặt bàn tay đúng hướng gốc: dd = cổ tay -> gốc ngón giữa, dc = phía ngón cái; cẳng tay xoay chịu 60% phần vặn
+  function banDat(s, dd, dc) {
+    const f = B[s + 'ForeArm'], h = B[s + 'Hand'], t = truc[s], x = dd.clone().normalize(), y = dc.clone().addScaledVector(x, -dc.dot(x)).normalize(), kh = (a, b) => Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(a, b, V3().crossVectors(a, b))), xoay = kh(x, y).multiply(kh(t.d, t.cai).invert());
+    const d = V(h).sub(V(f)).normalize(), nen = W(f).multiply(CO[s].ban).multiply(R0[s + 'Hand'].clone().invert()), lech = xoay.clone().multiply(nen.invert()), van = 2 * Math.atan2(V3(lech.x, lech.y, lech.z).dot(d), lech.w), v = Math.atan2(Math.sin(van), Math.cos(van));
+    DAT(f, Q().setFromAxisAngle(d, v * .6).multiply(W(f))); DAT(h, xoay.multiply(R0[s + 'Hand'])); if (s === 'Right') nv.do = { van: v / RAD };
+  }
   function chanDat(s, dich, cuc, yaw, chuc = 0, nghieng = 0, mui = 0) { const c = CO[s]; haiDot(B[s + 'UpLeg'], B[s + 'Leg'], c.a, c.b, c.dui, c.cang, dich, cuc); const q = Q().setFromEuler(new THREE.Euler(chuc, yaw - c.yaw, nghieng, 'YXZ')); DAT(B[s + 'Foot'], q.clone().multiply(R0[s + 'Foot'])); DAT(B[s + 'ToeBase'], q.multiply(Q().setFromEuler(new THREE.Euler(mui, 0, 0))).multiply(R0[s + 'ToeBase'])); }
   const nv = { g, B, truc, CO, P0, R0, Lop, TD, ai, mac, nghi, x, cao: P0.Head.y, daiChan,
     // ---- chép Mixamo: thân chép hướng (bớt lắc hông), chân đặt bằng IK theo cổ chân mẫu nên đế luôn bám đất, tay chép hướng từng đốt
@@ -73,7 +86,7 @@ export async function napNV({ ai = 'nam', ao = null, toc = null, x = 0, than: te
       const f = kep(t * F.fps, 0, F.n - 1.001), i = Math.floor(f), e = f - i, p = k => { const a = F.v[k], j = i * 3; return V3(a[j] + (a[j + 3] - a[j]) * e, a[j + 1] + (a[j + 4] - a[j + 1]) * e, a[j + 2] + (a[j + 5] - a[j + 2]) * e); }, h = k => { const a = F.q[k], j = i * 4; return Q().fromArray(a, j).normalize().slerp(Q().fromArray(a, j + 4).normalize(), e); };
       const r = { hong: p('LeftUpLeg').add(p('RightUpLeg')).multiplyScalar(.5), qh: h('hong'), qn: h('nguc'), qd: h('dau'), chan: {}, tay: {} };
       for (const s of SS) { const c = p(s + 'Foot'), goi = p(s + 'Leg').sub(p(s + 'UpLeg').add(c).multiplyScalar(.5)), u = p(s + 'ToeBase').sub(c).normalize(), w = V3(...F.mui[s]).normalize(); if (goi.length() < .06) goi.lerp(V3(0, 0, .06).applyQuaternion(r.qh), .6);   // chân gần thẳng: gối chỉ ra trước cho khỏi lật
-        r.chan[s] = { p: c, goi, yaw: Math.hypot(u.x, u.z) > .25 ? Math.atan2(u.x, u.z) : Math.atan2(goi.x, goi.z), chuc: Math.asin(kep(w.y, -1, 1)) - Math.asin(kep(u.y, -1, 1)) }; const a = p(s + 'Arm'), b = p(s + 'ForeArm'); r.tay[s] = { v: p(s + 'Hand').sub(b).normalize(), u: b.sub(a).normalize(), l: V3(0, -1, 0).applyQuaternion(h(s + 'Hand')) }; }
+        r.chan[s] = { p: c, goi, yaw: Math.hypot(u.x, u.z) > .25 ? Math.atan2(u.x, u.z) : Math.atan2(goi.x, goi.z), chuc: Math.asin(kep(w.y, -1, 1)) - Math.asin(kep(u.y, -1, 1)) }; const a = p(s + 'Arm'), b = p(s + 'ForeArm'); r.tay[s] = { v: p(s + 'Hand').sub(b).normalize(), u: b.sub(a).normalize(), l: V3(0, -1, 0).applyQuaternion(h(s + 'Hand')) }; if (F.tay) for (const k of ['d', 'cai']) { const a = F.tay[s][k], j = i * 3; r.tay[s]['b' + k] = V3(a[j] + (a[j + 3] - a[j]) * e, a[j + 1] + (a[j + 4] - a[j + 1]) * e, a[j + 2] + (a[j + 5] - a[j + 2]) * e); } }
       return r;
     },
     chep(F, t, o = {}) { const r = nv.khung(F, t); r.na = { Left: o.na ?? 1, Right: o.na ?? 1 }; nv.giai(r); },
@@ -82,9 +95,11 @@ export async function napNV({ ai = 'nam', ao = null, toc = null, x = 0, than: te
       for (const [n, k] of [['Spine', .33], ['Spine1', .7], ['Spine2', 1]]) DAT(B[n], qh.clone().slerp(qn, k).multiply(R0[n])); DAT(B.Neck, qn.clone().slerp(qd, .5).multiply(R0.Neck)); DAT(B.Head, qd.clone().multiply(R0.Head));
       for (const s of SS) { const c = r.chan[s]; chanDat(s, dat(c.p), c.goi, c.yaw, c.chuc, 0, -Math.max(0, Math.min(.9, c.chuc)) * (r.vay ? 1 : 0)); }
       const nguocN = qn.clone().invert();
-      for (const s of SS) { const sg = s === 'Left' ? 1 : -1, { u, v, l } = r.tay[s], uN = u.clone().applyQuaternion(nguocN); DAT(B[s + 'Shoulder'], qn.clone().multiply(Q().setFromEuler(new THREE.Euler(0, -sg * kep(uN.z, -1, 1) * 12 * RAD, sg * (kep(uN.y, -.3, 1) + .3) * 14 * RAD, 'YXZ'))).multiply(R0[s + 'Shoulder']));
+      for (const s of SS) { const sg = s === 'Left' ? 1 : -1, { u, v, l } = r.tay[s], T = r.tay[s], uN = (T.dich || u).clone().applyQuaternion(nguocN); DAT(B[s + 'Shoulder'], qn.clone().multiply(Q().setFromEuler(new THREE.Euler(0, -sg * kep(uN.z, -1, 1) * 12 * RAD, sg * (kep(uN.y, -.3, 1) + .3) * 14 * RAD, 'YXZ'))).multiply(R0[s + 'Shoulder']));
+        if (T.dich) { const c = CO[s]; haiDot(B[s + 'Arm'], B[s + 'ForeArm'], c.c, c.d, c.bap, c.cam, V(B[s + 'Arm']).addScaledVector(T.dich, (c.c + c.d) * T.l), T.k); if (T.song) cam(s, T.song, T.goc * RAD, T.van); else ban(s, -sg * .5, .05, 0); const na = r.na[s]; ngon(s, .35 + na * 1.25, .4 + na * 1.4, .25 + na * .5); continue; }
         const c = CO[s], tong = u.clone().multiplyScalar(c.c).addScaledVector(v, c.d), cuc = u.clone().multiplyScalar(c.c).addScaledVector(tong, -.5); if (cuc.clone().addScaledVector(tong, -cuc.dot(tong) / tong.lengthSq()).length() < .02) cuc.add(V3(0, -.03, -.02).applyQuaternion(qn)); haiDot(B[s + 'Arm'], B[s + 'ForeArm'], c.c, c.d, c.bap, c.cam, V(B[s + 'Arm']).add(tong), cuc);
         const d = V(B[s + 'Hand']).sub(V(B[s + 'ForeArm'])).normalize(), nay = truc[s].long.clone().applyQuaternion(W(B[s + 'ForeArm']).multiply(c.ban).multiply(R0[s + 'Hand'].clone().invert())), mau = l.clone(); let van = -sg * .5; for (const e of [nay, mau]) e.addScaledVector(d, -e.dot(d)); if (mau.length() > .3) van = kep(Math.atan2(V3().crossVectors(nay, mau).dot(d), nay.dot(mau)), -1.9, 1.9);
+        if (T.bd) { banDat(s, T.bd, T.bcai); const na = r.na[s]; ngon(s, .35 + na * 1.25, .4 + na * 1.4, .25 + na * .5); continue; }
         ban(s, van, 0, sg * (r.vay?.[s] || 0) * RAD); const na = r.na[s]; ngon(s, .35 + na * 1.25, .4 + na * 1.4, .25 + na * .5); }
       g.updateMatrixWorld(true);
     },

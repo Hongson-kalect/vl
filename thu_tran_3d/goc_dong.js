@@ -36,6 +36,12 @@ export const DONG = {
   dam_thang: { ten: 'Đấm thẳng (thật)', that: 'dam_thang', na: 1 },
   kiem_1: { ten: 'Kiếm 1 (thật)', that: 'kiem_1', na: .85, kiem: 1, mau: 1.5 },
   kiem_2: { ten: 'Kiếm 2 (thật)', that: 'kiem_2', na: .85, kiem: 1, mau: 1.5 },
+  // gói Universal Animation Library 2 của Quaternius (CC0), đổi bằng tools/thu/goc3d/ual_doc.py
+  ual_combo: { ten: 'Chuỗi 3 đòn (gói)', that: 'ual_combo', na: .85, kiem: 1, vet: 1 },
+  ual_a: { ten: 'Đòn A (gói)', that: 'ual_a', na: .85, kiem: 1, vet: 1 },
+  ual_b: { ten: 'Đòn B (gói)', that: 'ual_b', na: .85, kiem: 1, vet: 1 },
+  ual_c: { ten: 'Đòn C (gói)', that: 'ual_c', na: .85, kiem: 1, vet: 1 },
+  ual_lao: { ten: 'Lao chém (gói)', that: 'ual_lao', na: .85, kiem: 1, vet: 1 },
   // đòn kiếm đã chỉnh theo 12 nguyên tắc (goc_don.js)
-  ...Object.fromEntries(Object.entries(DON).map(([k, d]) => ['don_' + k, { ten: d.ten, don: d, that: d.that, kiem: 1 }])),
+  ...Object.fromEntries(Object.entries(DON).map(([k, d]) => ['don_' + k, { ten: d.ten, don: d, kiem: 1 }])),
 };
