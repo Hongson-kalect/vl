@@ -1513,3 +1513,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: 190 bản 19 (§4.0a15): ô theo trang, chỉ vuốt sang phải, nhà mình cỡ nhỏ; chờ người dùng xem.
 - 2026-12-25: phần nhân vật 3D tách sang phiên riêng, đọc `tools/thu/goc3d/BAN-GIAO.md`.
 - 2026-12-25: 190 bản 20 (§4.0a16): người dùng CHỐT màn nơi chốn kiểu ô lớn ở giữa, chia trang; khung tràn ngang, dải mũi tên mảnh, màn rộng thêm hàng cột.
+- 2026-12-25: 190 bản 21 (§4.0a17): canh nơi lớn đúng tâm màn hình, hai bên đối xứng, thả tay tự về trang.

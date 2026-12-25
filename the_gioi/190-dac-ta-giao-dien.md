@@ -177,6 +177,14 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
+### 4.0a17 Bản 21: canh đúng tâm màn hình (2026-12-25; người dùng báo tâm lệch sang phải)
+
+- Cột giữa nằm đúng tâm **màn hình**, không phải tâm phần trống bên phải bản đồ nhỏ. Hai bên luôn cùng số cột, từng cặp trái, phải rộng bằng nhau.
+- Hai cột ngoài cùng né bản đồ nhỏ và chân dung bằng cách lùi xuống, co lại; cả hai bên lùi như nhau. Cột ngoài vì vậy tối đa 2 ô ở điện thoại, 3 ở máy tính, 4 ở màn rộng (thay số của 4.0a16).
+- Số nơi lẻ: trang không có nơi lớn thì cột giữa nhận số lẻ; trang có nơi lớn thì tách một cột cho đủ cặp. Chỉ có hai nơi thì canh giữa cả nhóm.
+- Kéo hoặc lăn chuột rồi thả thì cảnh tự về đúng một trang, không dừng lưng chừng.
+- Đã đo 812×375, 1280×800, 1920×1080, 2560×1440, đủ năm tab ở thôn và thành: lệch tâm không quá 2 px, không trang nào tràn.
+
 ### 4.0a16 Bản 20: khung tràn ngang, dải mũi tên mảnh (2026-12-25; người dùng ĐÃ CHỐT kiểu ô lớn ở giữa)
 
 - **Chốt:** màn nơi chốn dùng kiểu «ô lớn ở giữa» chia trang (4.0a15). Kiểu ba hàng chỉ còn để so (`&kx=hang`), đã bỏ khỏi thanh xem mẫu.
