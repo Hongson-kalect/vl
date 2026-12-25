@@ -71,3 +71,11 @@ html[data-nac="4"] #thang#thang{background:#a83a26!important}
 /* người dùng chốt nấc 3: không quầng trắng dưới chữ; thanh máu chỉ viền đen mảnh */
 :is(#ic em,#tuy em,#thang b,#thang #gio,.mo3 s,.mo3 span,#khu .kv>button,#khu .noi1 .ten,#khu .noi1 .ten b,.ph1 button,#nv .so .bac,#nv .so b,#nv .so small){text-shadow:none!important}
 #nv .cs .th,#tran .th,#boss .th,.ten1 .th,.hinh .th{border:1px solid #121212!important;box-shadow:none!important;background:#1f292833!important;box-sizing:border-box}
+/* lượt sau khi chốt: khung thanh mờ hơn; tab gọn, có gạch ngăn; bỏ khung trắng quanh «Sang tháng» và bản đồ nhỏ */
+#nv .cs .th,#tran .th,#boss .th,.ten1 .th,.hinh .th{border-color:#12121259!important}
+#khu .kv{gap:13px}#khu .kv>button,#khu .kv>button.on{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:23px;padding:0 7px!important;line-height:1;border:0!important;box-shadow:none!important}
+#khu .kv>button i{margin-left:0}
+#khu .kv>button::before{content:"";position:absolute;inset:-9px -6px;background:none;transform:none}
+#khu .kv>button:not(:last-of-type)::after{content:""!important;display:block!important;position:absolute;left:auto;right:-7px;top:5px;bottom:5px;width:1px;height:auto;background:#12121255!important;filter:none;transform:none;border-radius:0}
+#thang#thang{box-shadow:none!important}
+#nho{border:0!important;box-shadow:none!important;outline:0}

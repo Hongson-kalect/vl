@@ -1536,3 +1536,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: Nhân vật 3D: ba đòn kiếm đơn (bổ, hất chéo, quét trả) từ bản quay người thật CMU, chỉnh theo 12 nguyên tắc hoạt hình (`thu_tran_3d/goc_don.js`), thêm vệt kiếm; chờ góp ý.
 - 2026-12-25: «Vừa màn» chỉ hiện khi phóng; thêm bốn nấc màu &dt=1…4, chờ người dùng chọn.
 - 2026-12-25: người dùng chốt nấc màu 3 cho mẫu giao diện (mặc định); bỏ quầng trắng, thanh máu viền đen mảnh.
+- 2026-12-25: mẫu giao diện: khung thanh mờ hơn, tab gọn có gạch ngăn (vùng bấm giữ 41 px), bỏ khung trắng quanh Sang tháng và bản đồ nhỏ.
