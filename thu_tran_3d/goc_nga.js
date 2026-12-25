@@ -16,8 +16,11 @@ const SAP = z => ({ x: 0, z, y: -.05, hp: 90, np: 90, dp: 78, hy: 0, ny: 0, dw: 
 const NGUA_ = z => ({ x: 0, z, y: -.05, hp: -90, np: -88, dp: -84, hy: 0, ny: 0, dw: 0, rz: z + .97, ry: 0, rx: -.18, rp: -60, ra: -20, lz: z + .97, ly: 0, lx: .13, lp: -60, la: 20, rw: 0, lw: 0, u: 6, ux: -.45, v: 4, vx: -.15, goc: 50, ph: 1, b: 6, bx: .5, f: 4, fx: .1, nam: 1 });
 const L360 = z => dungO(z, { hp: -353.5, np: -349, dp: -357 });
 
-// Lộn ngửa: bật lùi một bước thấp, chạm đất, rồi mới ngả lưng lộn (đẩy các mốc cũ lùi lại LON giây, dZ)
-const LON = .20, dZ = -.36, LON_K = L => [[0, DUNG], [.07, { y: .80, np: 20, dp: 6, u: 100, v: 40, b: 100, f: 40, rp: 0, lp: 14 }], [.14, { z: -.16, y: .88, np: 4, hp: 2, dp: -6, rp: 22, rz: .30, ry: 0, lz: -.40, ly: .07, lp: 14 }], [.22, { z: -.32, y: .84, np: -4, dp: -10, rz: .06, ry: .08, rp: 16, lz: -.62, ly: .02, lp: 10, u: 84, v: 12, b: 78, f: 4 }], [.28, { z: -.38, y: .74, rz: -.03, ry: 0, rp: 2, lz: -.62, ly: 0, lp: 6 }],
+// Bay ngửa bật dậy: nhún, bật người ra sau bay ngang, áp cả lưng xuống đất, rồi co chân bật dậy bằng nửa sau của tr_bat (dời LON giây, dZ)
+const LON = .34, dZ = -1.0, LON_K = L => [[0, DUNG], [.09, { z: -.03, y: .77, hp: 6, np: 22, dp: 2, hy: 6, ny: 4, u: 112, v: 62, b: 112, f: 62, rp: 4, lp: 16, lz: -.297, nam: 0 }],
+  [.18, { z: -.24, y: .88, hp: -34, np: -30, dp: -10, hy: 0, ny: 0, u: 40, v: 0, ux: -.4, b: 36, f: -6, bx: .42, rz: .33, ry: .04, rp: 24, ra: -8, lz: -.20, ly: .06, lp: 34, la: 30 }],
+  [.29, { z: -.66, y: .60, hp: -72, np: -68, dp: -40, u: 0, v: -20, ux: -.6, vx: -.1, ph: .7, goc: 58, b: 0, f: -20, bx: .62, fx: .1, rz: .26, ry: .66, rp: -24, lz: .16, ly: .54, lp: -16, la: 20, nam: .3 }],
+  [.38, { z: -.94, y: .06, hp: -86, np: -82, dp: -52, u: 12, v: 6, ux: -.7, vx: -.2, ph: 1, goc: 54, b: 12, f: 6, bx: .72, fx: .2, rz: -.08, ry: .50, lz: -.14, ly: .44, nam: 1, rw: 0, lw: 0, rd: -100, rg: 70, ld: -96, lg: 76 }], [.44, { y: .03, z: -.98, rw: .45, lw: .45, dp: -60 }],
   ...L.filter(([t]) => t >= .2).map(([t, o]) => { const p = { ...o }; for (const q of ['z', 'rz', 'lz']) if (q in p) p[q] += dZ; return [t + LON, p]; })];
 const KEY = {
   tr_nhe: { ten: 'Trúng đòn nhẹ', k: [[0, DUNG],
@@ -50,14 +53,7 @@ const KEY = {
     [.40, { z: .60, y: .42, hp: 66, np: 60, dp: 24, u: 62, v: 48, ux: -.4, b: 58, f: 44, bx: .42, rz: .20, ry: .06, rp: 84, lz: -.18, ly: .34, lp: 100, ph: .5, nam: .6 }],
     [.50, { z: .72, y: .12, hp: 84, np: 74, dp: 44, u: 36, v: 20, ux: -.7, b: 32, f: 16, bx: .7, rz: -.02, ry: .34, rp: 110, lz: -.10, ly: .46, nam: 1, ph: 1 }],
     [.58, { ...SAP(.78), y: -.02, dp: 66, dq: 20, rz: -.12, ry: .40, lz: -.10, ly: .34 }], [.66, { y: .04 }], [.74, { y: -.05, dp: 80, ry: .16, rz: -.18, ly: .05, lz: -.15 }], [.82, { ry: .05 }], [.88, { ry: .10 }], [.95, { ry: .05 }], [1.3, SAP(.78)]] },
-  tr_lon: { ten: 'Lộn ngửa bật dậy', k: [[0, DUNG],
-    [.06, { z: -.04, np: -14, dp: -18, hp: 0, u: 84, v: 10, b: 76, f: 0 }], [.20, { z: -.24, y: .50, hp: -20, np: 10, dp: 22, hy: 0, ny: 0, rz: .315, rp: -6, lz: -.20, ly: .03, lp: 20, la: 20, u: 40, v: 10, b: 40, f: 10, nam: .3, rw: 0, lw: 0, rd: 20, rg: 90, ld: 30, lg: 100 }],
-    [.26, { rw: 0, lw: 0 }], [.32, { z: -.45, y: .06, hp: -66, np: -26, dp: 8, nam: 1, rw: .5, lw: .7, rd: -58, rg: 88, ld: -50, lg: 96, rp: -10, rz: .315, lz: -.10, u: 20, v: -10, ph: .6, goc: 60 }],
-    [.44, { z: -.74, y: .34, hp: -146, np: -92, dp: -46, rz: .315, lz: -.10, rw: 1, lw: 1, rd: -122, rg: 74, ld: -112, lg: 82, u: -20, v: -60, ux: -.6, b: -20, f: -60, bx: .6 }],
-    [.55, { z: -1.06, y: .60, hp: -212, np: -168, dp: -112, rd: -196, rg: 92, ld: -206, lg: 96, u: -110, v: -150, b: -110, f: -150 }],
-    [.66, { z: -1.32, y: .60, hp: -290, np: -270, dp: -262, rz: -1.085, lz: -1.697, rw: 1, lw: 1, rd: -282, rg: 104, ld: -268, lg: 100, u: -230, v: -260, b: -230, f: -260, nam: .5 }],
-    [.74, { z: -1.40, y: .44, hp: -330, np: -318, dp: -330, rw: 0, lw: 0, rz: -1.085, ry: 0, rp: 6, lz: -1.697, ly: 0, lp: 30, la: 48, ra: -8, u: -262, v: -320, ux: -.3, b: -262, f: -318, bx: .36, ph: 0, nam: 0 }],
-    [.86, { y: .52, z: -1.40, hp: -336, np: -326, dp: -350 }], [1.2, { ...L360(-1.40), u: -258, v: -330, b: -259.5, f: -331.3 }]], ra: 1.0 },
+  tr_lon: { ten: 'Bay ngửa bật dậy', k: null, ra: 1.10 },
   tr_bat: { ten: 'Bật dậy', tu: 'ngua', k: [[0, NGUA_(0)],
     [.20, { y: .16, z: -.04, hp: -124, np: -84, dp: -58, rw: 1, lw: 1, rd: -122, rg: 58, ld: -116, lg: 64, rp: -30, lp: -30, u: -30, v: -80, ux: -.5, b: -30, f: -80, bx: .5, nam: 1 }],
     [.30, { y: .22, z: -.05, hp: -132, np: -86, dp: -56, rd: -134, ld: -128, rg: 62, lg: 68, u: -60, v: -100, b: -60, f: -100 }],
@@ -73,7 +69,7 @@ const KEY = {
   tr_day: { ten: 'Đứng dậy', tu: 'ngua', clip: 'ual_day', T: 1.70, ve: 1.0, ra: 1.22 },
 };
 
-KEY.tr_lon.k = LON_K(KEY.tr_lon.k);
+KEY.tr_lon.k = LON_K(KEY.tr_bat.k);
 // ---- đường cong từng kênh (không vọt quá mốc)
 const DC = {}; for (const id in KEY) if (KEY[id].k) { const C = DC[id] = {}; for (const [t, o] of KEY[id].k) for (const q in o) (C[q] ||= []).push([t, o[q]]); KEY[id].T = KEY[id].k.at(-1)[0]; for (const q in DUNG) if (!C[q]) C[q] = [[0, DUNG[q]]]; }
 function doc(K, t) { const n = K.length; if (t <= K[0][0]) return K[0][1]; if (t >= K[n - 1][0]) return K[n - 1][1]; let i = 1; while (t > K[i][0]) i++; const h = K[i][0] - K[i - 1][0], u = (t - K[i - 1][0]) / h, d = j => (K[j + 1][1] - K[j][1]) / (K[j + 1][0] - K[j][0]), m = j => { if (j < 1 || j > n - 2) return 0; const a = d(j - 1), b = d(j); return a * b <= 0 ? 0 : Math.sign(a) * Math.min(Math.abs(a + b) / 2, 3 * Math.abs(a), 3 * Math.abs(b)); };

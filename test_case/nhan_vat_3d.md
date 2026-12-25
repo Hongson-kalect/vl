@@ -79,3 +79,17 @@
 | Ngã ngửa, đứng dậy, bật dậy | ngã xong nằm yên; dậy bắt đầu từ thế nằm | ✅ chạy trang thật |
 | Kiếm xiên người, toàn bộ | không xiên | ✅ quét nam, nữ; còn noi_9 nam 28 mm, đi nữ 10 mm, mỗi cái 1 khung |
 | Người dùng xem lại | | ⬜ |
+
+## Sửa đợt 2 theo góp ý (2026-12-25)
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Quét lưng, cao, sát đất, xoay chém | lấy đà co khuỷu 45–87 độ, vung mới thẳng dần, chạm thì thẳng; bắp tay không xoắn | ✅ đo nam: bắp xoắn từ 140–170 độ còn tối đa 91 độ; ảnh gần nam, nữ |
+| Hất kiếm, chéo lên, nhảy hất, lướt chém | cũng co khuỷu lúc lấy đà (khoảng 42 độ, trước 19–26) | ✅ đo nam, ảnh |
+| Lùi chém | vừa giơ kiếm vừa bật lùi, chém xong ở 0,27 giây (trước 0,42) | ✅ ảnh |
+| Đi, chạy | chân đưa đi đều, không khựng, gối không khoá thẳng đột ngột | ✅ đo nam: cổ chân đi giật nhất 145 → 12 mm/khung², chạy 349 → 64; ⬜ chạy: chân phải còn trượt tối đa 56 mm trong 1 khung lúc chạm đất |
+| Tiến / lùi thủ thế | như trên | ◐ gối còn nhấp 1–2 khung ở nam (72, 60 mm/khung²) |
+| Các đòn ngã | ngã xong nằm hẳn, không tự đứng; nút «Phát lại» để xem lại | ✅ chạy trang thật |
+| Bay ngửa bật dậy | bay ngang ra sau, áp lưng xuống đất, rồi bật dậy; không nhún đệm | ✅ ảnh từng khung |
+| Kiếm xiên người, toàn bộ | không xiên | ✅ quét nam, nữ; còn noi_9 nam 28, noi_5 nam 49, noi_4 nữ 22, đi nữ 8 mm, mỗi cái 1 khung |
+| Người dùng xem lại | | ⬜ |
