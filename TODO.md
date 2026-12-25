@@ -1503,3 +1503,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: 190 bản 12 (§4.0a8): khung mặt tiền chia năm tab chức năng, kéo + phóng, bảng chi tiết, nút gạt sang danh sách rút gọn; chờ người dùng xem, chưa vào game.
 - 2026-12-25: 190 bản 13 (§4.0a9): tab Ngoại vi có cảnh bờ sông (gộp Đất đai), tab Nhà võ giả kèm giới hạn nền nhà thật 8/20/40; chờ người dùng xem. Khi vào game: cho người chơi trộm nhà võ giả bằng luật NPC (nay chưa có).
 - 2026-12-25: 190 bản 14 (§4.0a10): bờ sông thành một nơi, mỗi tab có tranh nền, hàng nhân vật thu thành nút «Người» + ngăn phải theo phản biện của ba Sonnet; chờ người dùng xem.
+- 2026-12-25: 190 bản 15 (§4.0a11): bảy phong cách nhà (sáu nơi) đổi trong mẫu, trang trí tab bản đồ, «Sang tháng» lên trên và dịu lại; chờ người dùng chọn phong cách rồi vẽ đủ bộ.

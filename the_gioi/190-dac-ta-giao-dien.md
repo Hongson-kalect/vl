@@ -177,7 +177,17 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
-### 4.0a10 Bản 14: nền cho mọi tab, hàng nhân vật thành nút «Người» (2026-12-25, chờ người dùng xem)
+### 4.0a11 Bản 15: bảy phong cách nhà để chọn, trang trí tab bản đồ, «Sang tháng» lên trên (2026-12-25, chờ người dùng chọn)
+
+Người dùng: «đẩy nút sang tháng lên trên, vẽ lại mấy tòa nhà theo nhiều phong cách, từ cổ trang, anime, chân thực, phác họa… hiện tại nhìn vẫn đang khá xấu, kiểu trung cổ thì cũng không nên cổ quá»; «nút sang tháng đang chiếm quá nhiều trọng tâm chú ý»; «ý mình là trang trí các tab bản đồ».
+
+- **Bảy phong cách, cùng sáu nơi của Khu phố thôn:** cổ trang, anime, chân thực, phác hoạ, game vẽ tay, truyện tranh, phẳng. Đổi ngay trong mẫu ở hàng «Kiểu nhà» góc phải dưới (`&kn=co_trang|anime|thuc|phac|game|truyen|phang`); bảng so `demo/xem/kieu_nha/bang_so.jpg`. Kiến trúc chung: gỗ sáng, tường trắng, ngói xanh xám, đèn ấm trong cửa, còn mới. Vẽ bằng Krea 2, riêng anime bằng Anima (`tools/anh/t306_kieu_nha.py`). Giấy phép cần kiểm lại trước khi phát hành (Krea 2: miễn phí thương mại khi doanh thu dưới 1 triệu USD một năm).
+- **Chưa đồng góc nhìn:** vài hình nhìn chếch chứ chưa chính diện; chọn kiểu xong thì vẽ lại cho cùng góc và vẽ đủ khoảng 60 hình còn lại.
+- **Trang trí tab bản đồ:** mỗi tab có biểu tượng (cuộn bản đồ, đèn lồng, ấn ngọc, song kiếm, núi sông) và một cành ở góc cảnh (mai, dây đèn lồng, tùng, trúc, liễu với én); tab đang mở có hoa văn mây dưới tên, dưới hàng tab là dải hồi văn. Không rải hoa văn sang bảng và khung khác (`t307_hoa_van.py`, `demo/xem/net/hv_*`).
+- **«Sang tháng»** ở góc phải trên, nền giấy viền mảnh, ngày tháng ghi nhỏ bên dưới; hết màu son. Số bạc chuyển về khung chỉ số. Nút gạt ▦/☰ xuống cạnh cụm phóng (điện thoại dùng nút danh sách bên trái).
+- Đã xem 1280×800, 1920×1080, 812×375 (giả lập), đổi đủ bảy kiểu, năm tab, bảng chi tiết, ngăn người, vào trong, bản đồ, trận: không lỗi console, không thiếu hình.
+
+### 4.0a10 Bản 14: nền cho mọi tab, hàng nhân vật thành nút «Người» (2026-12-25; người dùng góp ý tiếp, xem 4.0a11)
 
 Người dùng: «bờ sông là 1 nút tương tự 1 địa điểm bình thường, hình sông kia có thể để thành nền ảnh… bổ sung nền cho các tab khác»; «mấy khung nhân vật chiếm diện tích thế nhỉ? đưa cho các sonnet ko context phản biện».
 
