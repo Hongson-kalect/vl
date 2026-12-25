@@ -18,6 +18,8 @@
 | Đá cao | co gối, bật cẳng, thu gối rồi mới hạ; tay giữ thế | ✅ ảnh chín thời điểm, hai góc (nam) |
 | Xuống tấn | chân bật mở, không trượt; nắm tay thu hông, đấm thẳng trước mặt | ✅ ảnh, nam và nữ |
 | Nắm tay | không rách lưới, ngón gập vào lòng | ✅ tay trái nam, nữ; ◐ nắm chưa thật kín khi soi gần |
+| Bấm các nút «(thật)» | thân thẳng, chân không trượt, đòn hướng ra trước | ✅ ảnh; ◐ mỗi động tác mới soi kỹ ở một trong hai người |
+| Kiếm 1, Kiếm 2 | tay phải nắm đúng chuôi, kiếm theo tay | ✅ soi gần bốn góc, nam và nữ |
 | Xoay quanh nữ | hai tay đồng màu da, không còn đường đen | ✅ sáu góc mỗi tay |
 
 **Bộ hướng C (nam, `?kieu=c`, đã ngừng):**

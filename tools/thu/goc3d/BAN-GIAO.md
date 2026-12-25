@@ -32,5 +32,7 @@
    - Đã xoá đường đen ở hai tay nữ: `va_tay_nu.py` → `nu_mau_sua.jpg` (ảnh gốc `nu_mau.jpg` giữ nguyên). Dựng lại nữ thì dùng `nu_mau_sua.jpg`.
    - **Đá cao, xuống tấn bị chê (2026-12-25): xương tay chân ổn, lỗi ở động tác.** Bẻ riêng từng khớp hông, gối đều đẹp. Đã viết lại: chân đá đi theo góc khớp (`cp.w`, `cp.k` trong `goc_dong.js`), tấn bật nhẹ mở chân thay vì trượt. Lỗi xương thật chỉ có ở bàn tay: ngón cái tay trái nữ bị đặt vào ngón giữa (đã sửa trong `lam_goc.py`); bốn ngón nay ba đốt để nắm kín.
    - Bộ xương nay 50 xương (thêm đốt thứ ba cho 8 ngón).
+   - **Động tác quay từ người thật (2026-12-25):** `bvh_doc.py` đổi BVH thành `thu_tran_3d/dong_that/*.json`, `nv.chep(F, t)` gắn lên người. Đã có: đá trước, đá vòng, đá ngang, đấm thẳng (Ohio State), hai đoạn kiếm (CMU). Nguồn, giấy phép: `thu_tran_3d/dong_that/NGUON.md`. File gốc tải về ở `tai/mocap/` (không commit). Bộ Ohio State phải kèm `Male2_A1_Stand.bvh` làm mốc, thiếu thì gập lưng. Chờ người dùng so với bản tự dựng.
+   - Kiếm tạm đã gắn tay phải (`n.kiem` trong `goc.html`), tay nắm đúng chuôi.
 2. Cầm kiếm đánh thử: gắn kiếm vào tay phải, 2–3 đòn đơn lấy từ kho đòn đã có. Xong khi có video đòn đánh, tay nắm đúng chuôi, đòn dứt khoát và nhanh. Ngón tay đã có xương riêng; `the(P)` nhận khoá thế, cần thêm hướng lưỡi kiếm.
 3. Sau cả hai: thử đưa vào trận 3D, đo số khung hình trên điện thoại.

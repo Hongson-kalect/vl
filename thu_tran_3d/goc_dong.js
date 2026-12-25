@@ -28,4 +28,11 @@ export const DONG = {
   chay: { ten: 'Chạy', clip: 'run', toc: 3.1, mocap: ai => ai === 'nam' ? { lac: .55, hop: .03 } : { lac: .75, hop: .015 } },
   da: { ten: 'Đá cao', the: t => chuoi([[0, TD], [.40, TD], [.50, DAY, 'em'], [.63, CO, 'deu'], [.72, DA, 'nhanh'], [.78, DA], [.90, THUC, 'em'], [1.06, HA, 'deu'], [1.18, TD, 'nhanh'], [1.8, TD]], t, 1) },
   tan: { ten: 'Xuống tấn', the: t => t < .62 ? chuoi([[0, DUNG], [.14, NHUN, 'em'], [.24, BAT, 'nhanh'], [.36, LUN, 'da'], [.62, TAN, 'em']], t) : tho(chuoi([[0, TAN], [.50, TAN], [.60, TANT, 'nhanh'], [1.05, TANT], [1.15, TANP, 'nhanh'], [1.6, TANP], [1.85, TAN, 'em']], t - .62, 1), t, .6) },
+  // `that` = quay từ người thật (dong_that/*.json, nguồn + giấy phép: dong_that/NGUON.md); `mau` = nhân tốc độ
+  da_truoc: { ten: 'Đá trước (thật)', that: 'da_truoc', na: .8 },
+  da_vong: { ten: 'Đá vòng (thật)', that: 'da_vong', na: .8 },
+  da_ngang: { ten: 'Đá ngang (thật)', that: 'da_ngang', na: .8 },
+  dam_thang: { ten: 'Đấm thẳng (thật)', that: 'dam_thang', na: 1 },
+  kiem_1: { ten: 'Kiếm 1 (thật)', that: 'kiem_1', na: .85, kiem: 1, mau: 1.5 },
+  kiem_2: { ten: 'Kiếm 2 (thật)', that: 'kiem_2', na: .85, kiem: 1, mau: 1.5 },
 };

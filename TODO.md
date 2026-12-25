@@ -1530,3 +1530,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: mẫu giao diện: thêm phương án đen trắng (`&dt=1`, demo/xem/den_trang.css, 190 §4.0a26). Chờ người dùng chọn.
 - 2026-12-25: tách lớp xong sáu nam nm32–nm37, đổi chéo khớp. Còn: râu và nếp nhăn bị làm mịn ở v11, nhãn cho nhóm nam.
 - 2026-12-25: bản đen trắng lượt 2: người và điểm nhấn nhiều màu hơn, nút góc không nền, tab chỉ tô mục đang xem.
+- 2026-12-25: Nhân vật 3D: gắn động tác quay từ người thật (4 đòn Ohio State, 2 đoạn kiếm CMU) lên nam, nữ để so với bản tự dựng; gắn kiếm tạm vào tay phải.

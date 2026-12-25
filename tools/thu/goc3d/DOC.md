@@ -58,4 +58,4 @@ B -b tai/tnam.blend -P lam_c_dau.py -- nam tai/c/goc_c_nam.glb tai/c/toc_c_nam_b
 
 ## Nguồn động tác dùng được (tra 2026-12-25, chưa tải)
 
-Human Studio Community (github.com/buicongnguyen/human-studio-community): nhân vật và áo của họ KHÔNG cho dùng thương mại; nhưng ghi rõ nguồn chuyển động quay từ người thật: Ohio State Open Motion Project (25 đòn đấm đá, CC BY 3.0, phải ghi tên) và CMU Mocap (kiếm: 02_07, 02_08, 02_09; dùng trong sản phẩm được, không bán lại bản ghi). Lấy từ kho gốc và đọc lại giấy phép gốc trước khi dùng.
+Human Studio Community (github.com/buicongnguyen/human-studio-community): nhân vật và áo của họ KHÔNG cho dùng thương mại; nhưng ghi rõ nguồn chuyển động quay từ người thật: Ohio State Open Motion Project (25 đòn đấm đá, CC BY 3.0, phải ghi tên) và CMU Mocap (kiếm: 02_07, 02_08, 02_09; dùng trong sản phẩm được, không bán lại bản ghi). Đã lấy và ghi giấy phép ở `thu_tran_3d/dong_that/NGUON.md`.
