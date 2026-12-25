@@ -60,7 +60,7 @@
     return P.drawImage.call(this, i, ...a);
   };
   const o1 = document.createElement('canvas'), dat = {}; o1.width = o1.height = 240;
-  const matDat = k => { if (dat[k]) return dat[k]; const g = o1.getContext('2d'); g.fillStyle = k === 'tran' ? '#cddba0' : '#e3e8bf'; g.fillRect(0, 0, 240, 240); g.fillStyle = k === 'tran' ? '#a9c07a' : '#c9d49c'; for (let a = 0; a < 240; a += 12) for (let b = 0; b < 240; b += 12) { g.beginPath(); g.arc(a + 6, b + 6, 1.1, 0, 7); g.fill(); }
+  const matDat = k => { if (dat[k]) return dat[k]; const g = o1.getContext('2d'); g.fillStyle = k === 'tran' ? '#cddba0' : '#e3e8bf'; g.fillRect(0, 0, 240, 240); g.fillStyle = k === 'tran' ? '#a9c07a' : '#c9d49c'; 
     if (k === 'tran') { g.strokeStyle = '#5f7a3f'; g.lineWidth = 2; g.lineCap = 'round'; for (const [a, b] of [[40, 60], [150, 30], [200, 130], [90, 170], [30, 220]]) for (const d of [-6, 0, 6]) { g.beginPath(); g.moveTo(a + d * .5, b); g.quadraticCurveTo(a + d * .7, b - 6, a + d * 1.3, b - 9 + Math.abs(d) * .5); g.stroke(); } } return dat[k] = x.createPattern(o1, 'repeat'); };
   const NM = { nen: mau('#0008'), noi: mau('#cbb98a55') };
   x.fillRect = function (a, b, w, h) {
@@ -69,7 +69,7 @@
       if (h === .07) { if (w > 2 || (M.trumVe && f !== NM.nen)) { M.trumVe = f === NM.nen; return; } if (f === NM.nen) { this.fillStyle = '#1d1610'; P.fillRect.call(this, a - .05, b - .1, w + .1, .22); this.fillStyle = '#d9c8a2'; P.fillRect.call(this, a, b - .05, w, .12); this.fillStyle = f; return; } this.fillStyle = f === '#6f9a57' ? '#5fa83c' : '#d8402c'; P.fillRect.call(this, a, b - .05, w, .12); this.fillStyle = f; return; } }
     P.fillRect.call(this, a, b, w, h);
   };
-  const NET = Object.fromEntries([['#7f9aa055', '#1d1610', 1.22], ['#9db7bb', '#7cc4dc', 1.12], ['#b9cccb', '#b4e2ec', .34], ['#8d7b5a66', '#1d1610', .34], ['#dccdaa', '#f4dba0', .25], ['#a8321f', '#c2341f']].map(a => [mau(a[0]), a]));   // màu cũ -> màu mới, bề rộng mới (ô): sông và đường có viền mực
+  const NET = Object.fromEntries([['#7f9aa055', '#5d7478', 1.16], ['#9db7bb', '#7cc4dc', 1.12], ['#b9cccb', '#b4e2ec', .34], ['#8d7b5a66', '#8a7652', .3], ['#dccdaa', '#f4dba0', .25], ['#a8321f', '#c2341f']].map(a => [mau(a[0]), a]));   // màu cũ -> màu mới, bề rộng mới (ô): sông và đường có viền mực
   x.stroke = function (...a) { const n = M.che === 'bando' && NET[this.strokeStyle]; if (!n) return P.stroke.apply(this, a); const s = this.strokeStyle, w = this.lineWidth; this.strokeStyle = n[1]; if (n[2]) this.lineWidth = n[2]; P.stroke.apply(this, a); this.strokeStyle = s; this.lineWidth = w; };
   const CHU = '700 13.5px "Alegreya Sans",sans-serif'; for (const k of ['fillText', 'strokeText']) x[k] = function (...a) { if (canh()) this.font = CHU; return P[k].apply(this, a); };
 

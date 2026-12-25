@@ -12,9 +12,9 @@ MUC = np.array([29, 22, 16], np.float32)
 def tong(im):
     """chỉnh màu từng điểm: tối đen hẳn, sáng trong hơn, màu đậm hơn, vải trắng hết ngả vàng"""
     a = np.array(im); al = a[..., 3]; lab = cv2.cvtColor(a[..., :3].astype(np.float32) / 255, cv2.COLOR_RGB2LAB); L = lab[..., 0]
-    L = np.interp(L, [0, 14, 34, 62, 88, 100], [2, 7, 30, 65, 93, 99]); C = lab[..., 1:]; m = np.hypot(C[..., 0], C[..., 1]); k = np.interp(m, [0, 8, 20, 60], [.75, .95, 1.22, 1.1]); lab = np.dstack([L, C * k[..., None]]).astype(np.float32)
+    L = np.interp(L, [0, 14, 34, 62, 88, 100], [2, 7, 30, 65, 93, 99]); C = lab[..., 1:]; m = np.hypot(C[..., 0], C[..., 1]); k = np.interp(m, [0, 8, 20, 60], [.75, .85, .95, .88]); lab = np.dstack([L, C * k[..., None]]).astype(np.float32)
     return Image.fromarray(np.dstack([np.clip(cv2.cvtColor(lab, cv2.COLOR_LAB2RGB), 0, 1) * 255, al]).round().astype(np.uint8), 'RGBA')
-def vien(im, r=4):
+def vien(im, r=1):
     a = np.array(im).astype(np.float32); al = a[..., 3] / 255; ng = cv2.GaussianBlur(cv2.dilate(al, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1,) * 2)), (0, 0), .8); t = cv2.GaussianBlur(cv2.erode(al, np.ones((3, 3))), (0, 0), .7)[..., None]
     return Image.fromarray(np.dstack([MUC * (1 - t) + a[..., :3] * t, np.maximum(ng, al) * 255]).clip(0, 255).astype(np.uint8), 'RGBA')
 def goc(k): return G['ghep'](G['NG'][k]) if k in G['NG'] else G['nguyen'](G['NGUYEN'][k])

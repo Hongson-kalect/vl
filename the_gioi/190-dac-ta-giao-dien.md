@@ -177,6 +177,16 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
+### 4.0a21 Bản 25: giao diện nhẹ (2026-12-25, chờ người dùng xem)
+
+Người dùng chê bản 22–24: trẻ con, menu trái dày, nền nhân vật như game thiếu nhi, quá nhiều chi tiết tranh chú ý, lạm dụng chấm nền. **Mục này thay phần khung của 4.0a18 và phần lớn trang trí của 4.0a20.** Kiểu mới ở `demo/xem/nhe.css`, nạp sau cùng.
+
+- Giấy trơn, viền 1 px nhạt, góc bo 7–10 px, bóng mềm. **Bỏ:** chấm in, tia nắng, nút nghiêng, bóng cứng, nhãn đen nghiêng, hồi văn góc, khung tranh lấp chỗ trống, ánh lướt món đồ, cánh hoa, lá, chim, bong bóng thoại.
+- Nút góc, sang tháng, danh sách người nhỏ đi khoảng 10 %. Tab đang chọn chỉ có gạch chân son; bỏ icon trước tên tab.
+- Menu trái 92 → 66 px (điện thoại 64 → 50 px), nền giấy thay nền đen, mục không chọn nhạt màu. Các ô trong menu bỏ hộp, chỉ còn tiêu đề và một nét kẻ.
+- Nền nhân vật: núi mực nhạt (`cd3/nen_ng.webp`, ma đạo `nen_ma.webp`), hình nhỏ thì nền xám giấy. Chân dung viền mảnh hơn, màu dịu hơn (`t313`). Icon và cảnh giảm độ đậm màu.
+- Giữ: nền trôi khi vuốt, khói lò, thanh chỉ số có vệt mất/hồi, bảng bung ra, vào/ra địa điểm.
+
 ### 4.0a20 Bản 24: trang trí và hiệu ứng (2026-12-25, chờ người dùng xem)
 
 Bốn mảng, mỗi mảng một file, tắt để so bằng `&tt=0`. Không lớp nào phủ lên UI; hoạt ảnh tắt khi máy đặt giảm chuyển động.

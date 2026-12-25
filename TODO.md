@@ -1517,3 +1517,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: Nhân vật 3D việc 1: tóc (2 kiểu mỗi giới) và võ phục thành lớp riêng thay được, bám cùng bộ xương; dựng tại máy, không tốn điểm Tripo; đi, chạy, đá cao, xuống tấn không lộ da. Xem `goc.html` (8813), cách làm `tools/thu/goc3d/DOC.md`. Chờ góp ý rồi mới làm kiếm.
 - 2026-12-25: 190 bản 22 (§4.0a18): khung truyện tranh thống nhất, font Alegreya (chờ chốt), 83 icon + 29 chân dung mới (t312), menu dựng lại kiểu trang truyện chia ô.
 - 2026-12-25: 190 bản 23–24 (§4.0a19–20): chân dung ghép lớp theo nét truyện (t313), trang trí + hiệu ứng bốn mảng (tt_canh/khung/menu/trong), nền trong nhà + hình bản đồ, trận mới (t314). Đang tách lớp 8 người mới.
+- 2026-12-25: 190 bản 25 (§4.0a21): giao diện nhẹ (nhe.css), bỏ chấm in/tia/nút nghiêng/viền dày, menu trái hẹp, nền người núi mực nhạt.
