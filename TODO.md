@@ -1514,3 +1514,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: phần nhân vật 3D tách sang phiên riêng, đọc `tools/thu/goc3d/BAN-GIAO.md`.
 - 2026-12-25: 190 bản 20 (§4.0a16): người dùng CHỐT màn nơi chốn kiểu ô lớn ở giữa, chia trang; khung tràn ngang, dải mũi tên mảnh, màn rộng thêm hàng cột.
 - 2026-12-25: 190 bản 21 (§4.0a17): canh nơi lớn đúng tâm màn hình, hai bên đối xứng, thả tay tự về trang.
+- 2026-12-25: Nhân vật 3D việc 1: tóc (2 kiểu mỗi giới) và võ phục thành lớp riêng thay được, bám cùng bộ xương; dựng tại máy, không tốn điểm Tripo; đi, chạy, đá cao, xuống tấn không lộ da. Xem `goc.html` (8813), cách làm `tools/thu/goc3d/DOC.md`. Chờ góp ý rồi mới làm kiếm.
+- 2026-12-25: 190 bản 22 (§4.0a18): khung truyện tranh thống nhất, font Alegreya (chờ chốt), 83 icon + 29 chân dung mới (t312), menu dựng lại kiểu trang truyện chia ô.

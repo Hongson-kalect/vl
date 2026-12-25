@@ -177,6 +177,19 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
+### 4.0a18 Bản 22: một kiểu khung truyện tranh, font, icon, chân dung mới (2026-12-25, chờ người dùng duyệt)
+
+Người dùng báo: nút lạc quẻ với cảnh, avatar và hiệu ứng cũ, viền menu + cỡ + bố cục menu không hợp game, cần chọn font.
+
+- **Font (Claude khuyên, chờ chốt):** Alegreya cho chữ lớn (tên nơi, tiêu đề, tab, nút góc), Alegreya Sans cho chữ nhỏ và số, số kiểu thẳng hàng. Đã kiểm ở kho Google Fonts: giấy phép OFL, có bộ dấu tiếng Việt. So năm cặp bằng `&ft=1..5`. Mẫu đang tải font từ Google; vào game thì phải đóng gói file font (chưa tải).
+- **Khung chung:** nét mực 2–3 px, bóng cứng lệch góc, giấy phẳng có chấm in, một màu son, nút nghiêng 7 độ. Bỏ viền cọ, vệt mực, gỗ nâu của bản 8–9.
+- **Icon:** 83 hình cùng nét với nhà cửa, `demo/xem/truyen/ic_*.webp`, vẽ bằng `tools/anh/t312_icon_truyen.py`. Dùng cho nút góc, tab menu, mọi chỉ số, hành, binh khí, nghề, hành động với người, việc ở nơi chốn, món đồ (bỏ emoji). Khí huyết là giọt máu; tim đỏ giữ cho hảo cảm. Icon của việc đang dò theo chữ (`ICV`), vào game thì mỗi việc tự khai.
+- **Chân dung:** vẽ lại 29 người, `demo/xem/cd2/`, nền tia thay giấy cũ. Đây là hình liền, chưa phải bộ ghép lớp: nhân vật đổi áo, đổi tóc thì cần cách khác.
+- **Người chơi:** ô tranh có tia, người nhô khỏi ô; ba thanh có icon, số nằm trong thanh; bạc có icon.
+- **Menu:** trang truyện chia ô. Cột icon bên trái, người chiếm trọn một cột, bên phải là các ô có nhãn; chỉ số = icon + số to + tên nhỏ; mục danh sách là thẻ hiện luôn dòng giải thích. Điện thoại thì chiếm cả màn. Ô đeo nằm dưới ngực, không che mặt.
+- **Bố cục nơi chốn:** hai bên chỉ cần đủ cặp cột, mỗi nơi giữ bề rộng tự nhiên (thay ý «rộng bằng nhau» của 4.0a17).
+- Còn lệch kiểu: tranh nền khi vào trong một nơi vẫn là tranh mực cũ; màn trận và bản đồ của mẫu chưa sửa icon.
+
 ### 4.0a17 Bản 21: canh đúng tâm màn hình (2026-12-25; người dùng báo tâm lệch sang phải)
 
 - Cột giữa nằm đúng tâm **màn hình**, không phải tâm phần trống bên phải bản đồ nhỏ. Hai bên luôn cùng số cột, từng cặp trái, phải rộng bằng nhau.
