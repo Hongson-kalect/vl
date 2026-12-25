@@ -1548,3 +1548,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: thanh chỉ số về cỡ cũ, hạ sát mép; làm nhóm B giao diện (sua_b.css; bỏ xem: &cu=b), chờ người dùng xem.
 - 2026-12-25: Nhân vật 3D: Đâm giữa được duyệt; ghìm tay sau ở Nhảy bổ xuống và thành mặc định mọi đòn; thêm Nhảy chém lên, Lướt chém (từ 2D), sửa kiếm lật lúc thu ra sau; chờ góp ý.
 - 2026-12-25: duyệt nhóm B trừ cờ bản đồ: chấm số nhỏ mờ, viền xanh (quen) / đỏ (thù); nút hồ sơ thấp, viền mờ. Mẫu chưa vào game.
+- 2026-12-25: Nhân vật 3D: Nhảy bổ xuống đạt, Nhảy chém lên tạm đạt; dựng lại Lướt chém (dồn chân trước, phi thân, xa gấp đôi); chờ góp ý. Nối đòn 3D từ các vị trí kiếm khác nhau: chưa làm, chờ người dùng chọn.

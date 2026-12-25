@@ -12,6 +12,23 @@ const TRE = { hong: .034, nguc: .018, bap: 0, cang: -.008, kiem: -.016, tudo: -.
 // vong: kiếm quét sát đất lúc thu thì lượn ra ngoài hông
 // nghiengTay: [độ, bắt đầu vào, vào hẳn, bắt đầu ra, ra hẳn]: ngả mặt phẳng vung của tay kiếm sang phải (0 = bổ dọc, 90 = quét ngang), vì 2D ép mọi đường kiếm vào một mặt phẳng
 const TUDO = [.40, .34, 96, 50];   // tay trái: mặc định cho mọi đòn (góp ý 2 lần: tay sau đừng vung quá)
+// Lướt chém đặt khung riêng cho 3D (bản 2D chỉ trượt tới): cúi, dồn trọng tâm lên chân trước, đạp chân trước phi thân, chém trên không, chân sau tiếp đất rồi chân kiếm bước dài hãm lại.
+// [giây, hông tới (px), cao hông, chân phải [tới, cao, nhấc gót], chân trái [..], thân, lưng, đầu, xoay, bắp, cẳng, kiếm]; gx = gy = 0 nên bàn chân đang đạp không trượt
+function phiThan() { return [
+  [0, 0, 506, [170, 0, 0], [-160, 0, 0], 5, 6, -8, 0, 102, 30, -72],
+  [.13, 62, 400, [170, 0, 0], [-160, 0, 16], 16, 20, -24, -.5, 135, 110, -30],
+  [.25, 135, 312, [170, 0, 0], [-160, 0, 36], 24, 30, -36, -.95, 166, 154, -10],
+  [.31, 150, 306, [170, 0, 4], [-150, 6, 42], 25, 30, -36, -1, 168, 158, -10],
+  [.40, 400, 405, [170, 0, 56], [260, 150, 30], 34, 16, -34, -1, 170, 160, -10],
+  [.50, 730, 545, [380, 270, 72], [930, 235, 20], 28, 4, -22, -1, 168, 160, -10],
+  [.555, 905, 520, [580, 265, 66], [1090, 110, 8], 24, 10, -22, -.55, 140, 128, -12],
+  [.61, 1070, 440, [840, 200, 48], [1110, 0, 0], 18, 22, -26, .6, 10, -14, -14],
+  [.65, 1170, 380, [1130, 110, 24], [1110, 0, 12], 14, 28, -26, .92, -14, -40, -16],
+  [.73, 1300, 300, [1500, 0, 0], [1110, 0, 40], 10, 32, -26, 1, -18, -46, -16],
+  [.85, 1322, 288, [1500, 0, 0], [1110, 0, 42], 9, 30, -26, .95, -14, -40, -16],
+  [1.0, 1325, 370, [1500, 0, 0], [1150, 20, 30], 7, 18, -16, .5, 60, 10, -40],
+  [1.24, 1330, 506, [1500, 0, 0], [1170, 0, 0], 5, 6, -8, 0, 102, 30, -72],
+].map(([t, h, cao, R, T, than, sp, hd, xoay, au, af, sw]) => [t, { dx: h, dy: 493 - cao, gx: 0, gy: 0, xx: 640 + R[0], xy: 1148 - R[1], xa: R[2], nx: 640 + T[0], ny: 1148 - T[1], na: T[2], than, sp, hd, xoay, au, af, sw, vet: 0 }, 'tron']); }
 const LUC = {
   kd_dam_giua: { phat: [.24, .37], nhanh: .62, nen: .07, day: 1.3, nghieng: 5, tudo: [.36, .32, 98, 48], da: [[.24, .13, { dx: -34, dy: 26, xoay: -.45 }]] },
   kd_nhay_bo: { phat: [.49, .63], nhanh: .72, nen: .06, ghi: [[.15, .11, .03]], day: 2, nghieng: 10, lang: [.655, 20], da: [
@@ -22,10 +39,9 @@ const LUC = {
   kd_nhay_hat: { vong: true, phat: [.25, .42], nhanh: .72, nen: .10, day: 1.7, nghieng: 9, lang: [.80, 12], nghiengTay: [26, .08, .2, .6, .85], da: [
     [.20, .13, { dx: -26, dy: 58, sp: 12, hd: -10, xoay: -.45, na: 20 }],                                    // nén, kiếm giấu sau hông
     [.50, .15, { sp: -13, hd: 6, xoay: .3, ny: -58, na: 22, nx: -34, au: -10, af: -14 }]] },                 // bật hết người theo kiếm, chân sau đá ra
-  kd_luot_chem: { vong: true, phat: [.25, .43], nhanh: .72, nen: .09, day: 1.5, nghieng: 7, nghiengTay: [66, .06, .2, .74, .94], da: [
-    [.20, .14, { dx: -30, dy: 22, sp: 8, hd: -4, xoay: -.35 }],                                              // rút người về chân sau
-    [.52, .17, { au: -30, af: -38, xoay: .3 }]] },                                                           // kiếm đi quá sang trái
+  kd_luot_chem: { vong: true, phat: [.53, .63], nhanh: .72, nen: .02, ghi: [[.27, .08, .03]], day: 1.6, nghieng: 8, nghiengTay: [66, .06, .22, .98, 1.16], moc: [.27, .84], k: phiThan() },
 };
+for (const id in LUC) if (LUC[id].k && HAI[id]) HAI[id] = { ...HAI[id], k: LUC[id].k, moc: LUC[id].moc };   // đòn đặt khung riêng
 const EM = { thang: t => t, muot: em, vao: t => t ** 3, ra: t => 1 - (1 - t) ** 3 };
 const day = o => ({ ...(Object.keys(o).every(k => k === 'gx') ? DUNG : THE), ...o });
 function tai(k, t) {   // như tai() + cong() trong xuong2_dong.js

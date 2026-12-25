@@ -21,7 +21,8 @@
 | Bấm các nút «(thật)» | thân thẳng, chân không trượt, đòn hướng ra trước | ✅ ảnh; ◐ mỗi động tác mới soi kỹ ở một trong hai người |
 | Kiếm 1, Kiếm 2 | tay phải nắm đúng chuôi, kiếm theo tay | ✅ soi gần bốn góc, nam và nữ |
 | Đâm giữa (2D), Nhảy bổ xuống (2D) | theo dáng 2D; đâm: tay trái chỉ thu về cạnh hông; nhảy: thu thấp vung hai tay ra sau, bật, ưỡn trên không, bổ xuống cổ tay quất sau cùng, tiếp đất lún rồi lắng | ✅ ảnh nam và nữ, hai góc; tay kiếm 28-36 m/s, tay trái lúc đâm 6-7 m/s; hông hạ còn 0,54-0,58 m lúc nén; mũi kiếm cách đất 1-2 cm |
-| Nhảy chém lên (2D), Lướt chém (2D) | kiếm thu ra sau lượn ngoài hông, không lật, không cắm đất; hất chéo từ dưới lên khi bật nhảy; lướt tới chém gần ngang; tay trái chỉ thu nhẹ | ✅ ảnh nam và nữ, hai góc; mũi kiếm nhanh nhất đúng lúc ra đòn (82-113 m/s), cách đất 3-5 cm; tay trái 8-9 m/s; chưa đặt ảnh cạnh bản 2D |
+| Nhảy chém lên (2D) | kiếm thu ra sau lượn ngoài hông, không lật, không cắm đất; hất chéo từ dưới lên khi bật nhảy | ✅ ảnh nam và nữ, hai góc; mũi kiếm 82-83 m/s đúng lúc ra đòn; người dùng: tạm đạt |
+| Lướt chém (khung riêng 3D) | cúi, dồn trọng tâm lên chân trước, đạp chân trước phi thân, chém ngang khi đang rơi, bước dài hãm lại | ✅ ảnh nam hai góc, số đo nam và nữ: tay 42-43, mũi kiếm 111-112 m/s, mũi cách đất 3-4 cm; hông thấp nhất 0,53-0,57 m |
 | Tay trái ở mọi đòn chuyển từ 2D | không vung mạnh | ✅ 8-9 m/s cả bốn đòn (nhảy bổ trước đó 23) |
 | Chuỗi 3 đòn: gót chân sau lúc kết đòn 3 (giây 1,5-2,1) | mũi chân chống đất, gót hướng lên, không lật ra trước | ✅ xem hai góc |
 | Chuỗi 3 đòn, Đòn A, B, C, Lao chém (gói) | hất lên, quét thấp, xoay người bổ xuống; tay nắm chuôi, kiếm không xuyên đất, máy quay đi theo | ✅ ảnh chuỗi (nam), lao chém (nữ); mũi kiếm 62–86 m/s, thấp nhất cách đất 4 cm; ⬜ A, B, C lẻ chỉ đo số, chưa xem hình; ◐ lao chém lướt chân trên đất |
