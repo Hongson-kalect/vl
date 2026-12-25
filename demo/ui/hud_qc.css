@@ -64,7 +64,7 @@ html.qc #u-khung.co-odo :is(#qc-hang,#qc-to,#qc-ten){display:none}
 /* chân dung từ ngực trở lên: vòng tròn nằm sau, người ló ra khỏi vòng ở phía trên */
 html.qc #gd-chi .mat{height:calc(var(--p) * 1.34);border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;display:block}
 html.qc #gd-chi .mat::before{content:'';position:absolute;left:0;bottom:0;width:var(--p);height:var(--p);box-sizing:border-box;border-radius:50%;border:3px solid #b7a77c;box-shadow:0 0 0 2px #221e18,0 3px 8px #0007;background:radial-gradient(circle at 50% 30%,#f4e6bd,#c9a95f)}
-html.qc #gd-chi .mat>*{position:absolute;left:3px;bottom:3px;width:calc(var(--p) - 6px)!important;height:calc(var(--p) * 1.34 - 3px)!important;overflow:hidden;border-radius:0 0 999px 999px / 0 0 calc(var(--p) / 2 - 3px) calc(var(--p) / 2 - 3px)}
+html.qc #gd-chi .mat>*{position:absolute;left:3px;bottom:3px;width:calc(var(--p) - 6px)!important;height:calc(var(--p) * 1.34 - 3px)!important;overflow:hidden;border-radius:0 0 calc(var(--p) / 2 - 3px) calc(var(--p) / 2 - 3px)}
 html.qc #gd-chi .mat img,html.qc #gd-chi .mat canvas{object-fit:cover;object-position:50% 100%}
 /* bạc và tháng năm một hàng, chữ mảnh */
 html.qc #u-khung #gd-sang{display:flex;position:absolute;left:calc(var(--p) + 12px);right:auto;bottom:40px;gap:6px;align-items:center}
