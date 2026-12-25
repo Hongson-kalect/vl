@@ -21,7 +21,7 @@ Nguồn: mẫu đã duyệt `demo/xem/mau_giao_dien.html` (mở không tham số
 | A3 | Hộp thoại | `hoi_thoai.js` | Chọn được mọi nhánh ở cả hai cỡ | ✅ chờ xem |
 | A4 | Hồ sơ, túi đồ, kĩ năng, cửa hàng | `ngan_keo.js`, `he_ui.js` | K7; mua, đeo, vận chạy được | ✅ lưới túi, ngăn phủ màn (`gd_ngan.js`); hồ sơ còn là chữ; chờ xem |
 | A5 | Bản đồ: chấm số viền xanh/đỏ, chân dung nhỏ, lùi góc nhìn | `ban_do_o.js`, `ban_do_moi.js` | Địa danh không nằm dưới thanh chỉ số | ✅ chờ xem |
-| A6 | Trận: nền giấy, vòng dưới chân, bảng đáy | `tran_ui.js` | Trận chạy hết, xem lại đúng | ◐ chưa có hình người và vòng dưới chân (cần quyết) |
+| A6 | Trận: nền giấy, vòng dưới chân, bảng đáy | `tran_ui.js` | Trận chạy hết, xem lại đúng | ✅ hai hình người, vòng dưới chân; chờ xem |
 | A7 | Màn đầu, sổ, mô phỏng, trò nhỏ | `ngan_keo.js`, `thu_thach_ui.js`, `start.js` | K8–K10 | ✅ chờ xem |
 | A8 | Thử điện thoại thật, tai thỏ, nút Quay lại; rồi xoá đường cũ | — | Đ1–Đ4 trên máy thật | ⬜ cần điện thoại thật của bạn |
 

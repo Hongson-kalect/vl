@@ -1566,3 +1566,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: hồ sơ tách tab Tổng quan / Chỉ số, cửa sổ nổi màn rộng.
 - 2026-12-25: Chỉ số thành mục riêng ở cột trái.
 - 2026-12-25: nhân vật 3D thêm 10 động tác trúng đòn, ngã, đứng dậy (`goc_nga.js`), trang xem động tác nay 36; chờ người dùng nhận xét.
+- 2026-12-25: áp giao diện đợt tự duyệt (phố, nói chuyện, bản đồ, trận, các ngăn, màn đầu); note ở GHI-CHU-GIAO-DIEN.md.

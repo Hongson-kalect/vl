@@ -37,3 +37,18 @@
 - Ở màn rộng 16:10 có dải giấy trên và dưới cảnh.
 - Ô vật phẩm dùng icon theo **nhóm** (vũ khí, thuốc, liệu, sách, khác), chưa có icon riêng từng món; «Kiếm sắt» ra icon hòm nếu game không xếp nó vào vũ khí.
 - Thẻ nhiệm vụ trên phố vẫn che một phần cảnh cho tới khi bấm «–».
+
+## Đợt 2026-12-25 (tự duyệt)
+
+| # | Làm gì | Mong đợi | Kiểm |
+|---|---|---|---|
+| T1 | Điện thoại, ở phố | Thẻ mục tiêu một dòng; chạm thì mở, «–» thu lại | ◐ đã xem thu, chưa chạm mở |
+| T2 | Chạm một người | Màn phủ kín: chân dung, tên, thẻ, lời nói, hàng nút đáy; «Khác» mở thêm; ✕ đóng | ✅ 812×375, 1280×800 |
+| T3 | Người tìm tới gây sự, hỏi giá, kết trận (chọn kết liễu / tha) | Cùng bố cục, chọn được | ⬜ |
+| T4 | Ra bản đồ, đổi bản đồ ô ↔ lớn | Nền giấy; thanh máu ở trên không bị che | ✅ 812×375 |
+| T5 | Cảnh `gd_tran` | Hai người, hai vòng; ×1/×2/×4, «Xem ngay», «Tiếp tục» chạy | ✅ xem ngay, tiếp tục; ⬜ đổi tốc độ |
+| T6 | Trận với thú, trận với người có tên, trận trong truy sát | Thú không có hình; người có tên đúng mặt | ⬜ |
+| T7 | Mọi mục cột trái | Chữ và nút cùng cỡ | ◐ ván mới (chưa có công pháp, quan hệ) |
+| T8 | Màn đầu 812×375 | Không cuộn | ✅ |
+| T9 | Trò nhỏ tĩnh toạ | Nền giấy, chơi được | ◐ chỉ xem hiển thị |
+

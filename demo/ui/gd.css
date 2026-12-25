@@ -375,3 +375,27 @@ html.gd #u-khung #u-hoi:has(.gd-san) .hop .u-btn,html.gd #u-khung #u-hoi:has(.gd
   html.gd #u-khung #u-ngan .nt small{font-size:10.5px}
   html.gd #u-khung #u-ngan .gd-than.gd-ct2>*:first-child{padding-right:44px}
 }
+/* ========== màn đầu: vừa một màn điện thoại, cùng phông với mẫu ========== */
+html.gd #start,html.gd #start button,html.gd #start input{font-family:"Alegreya Sans","Palatino Linotype",serif}
+html.gd #start h1,html.gd #start .chr b{font-family:Alegreya,serif;text-shadow:none;letter-spacing:1px}
+html.gd #start .chr{background:#e9e9df;border:1px solid #2a221944;border-radius:10px;box-shadow:none}
+html.gd #start .chr.on{border:2px solid var(--son);box-shadow:none}
+html.gd #start button:not(.chr){background:#fbf7ea;border:1px solid #2a221955;border-radius:6px;color:var(--muc);box-shadow:none}
+html.gd #start #st_go{background:var(--luc);border-color:var(--luc);color:#f4eedd;font-weight:700}
+@media (max-height:500px){
+  html.gd #start{gap:4px;padding:4px 8px}
+  html.gd #start h1{font-size:18px;margin:0}html.gd #start p{display:none}
+  html.gd #start .chr>:first-child{height:80px!important;width:80px!important}
+  html.gd #start button:not(.chr){min-height:34px;height:34px;padding:2px 12px;font-size:12.5px}
+  html.gd #start [data-da]{width:24px;min-width:24px}
+}
+html.gd #start>*{align-self:center}html.gd #start .row{justify-content:center}
+/* màn rộng: chân dung người đang nói to hơn, chữ to hơn */
+@media (min-width:1000px) and (min-height:560px){
+  html.gd #u-khung #u-hoi:has(.hop>.dau) .hop{padding:20px 40px 0 340px;gap:10px}
+  html.gd #u-khung #u-hoi:has(.hop>.dau) .cd{left:30px;top:24px;width:280px;height:min(480px,66vh)}
+  html.gd #u-khung #u-hoi .hop>.dau{left:30px;top:calc(24px + min(480px,66vh));width:280px}
+  html.gd #u-khung #u-hoi .hop>.noi{font-size:16px}
+  html.gd #u-khung #u-hoi .hop>.tags,html.gd #u-khung #u-hoi .hop>.tags .tag,html.gd #u-khung #u-hoi .hop>.rl{font-size:13px}
+  html.gd #u-khung #u-hoi .hop>.chon .u-btn,html.gd #u-khung #u-hoi .hop>.chon summary{min-height:40px;font-size:13.5px}
+}
