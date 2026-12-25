@@ -68,3 +68,7 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 | P9 | Chân dung NPC, nhân vật chính, nút đổi mặt ở màn đầu | Mặt mới, cố định theo người | ✅ hiển thị; ⬜ nút đổi mặt |
 | P10 | Bot 7, 60 ngày; bộ cảnh thử | Không lỗi JS; mọi cảnh đạt | ✅ |
 | P11 | Điện thoại thật | Bấm, vuốt được | ⬜ |
+| P12 | Nơi chưa vào được | Ổ khoá giữa hình; bảng ghi lý do, nút «Chưa vào được» không bấm được | ✅ |
+| P13 | Bấm một nơi | Bảng mở giữa màn, nền mờ, bấm ra ngoài thì đóng | ✅ mở; ⬜ bấm ra ngoài |
+| P14 | Đổi tab ở cả 210 nút của toàn game | Không lỗi JS, đủ nơi | ✅ quét tự động |
+| P15 | Chân dung người chơi góc dưới trái | Hiện từ ngực trở lên | ✅ 812×375, 1280×800 |

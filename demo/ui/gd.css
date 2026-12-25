@@ -30,8 +30,8 @@ html.gd #u-goc{display:none}
 #gd-trai button.on,#gd-phai button.on{background:#2a4a4726}
 /* chân dung và chỉ số */
 #gd-chi{position:absolute;left:0;bottom:0;z-index:34;display:flex;align-items:flex-end;cursor:pointer}
-#gd-chi .mat{width:150px;height:176px;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 80%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 80%,#0000)}
-#gd-chi .mat>*{display:block;width:100%;height:344px!important}
+#gd-chi .mat{width:176px;height:236px;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 80%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 80%,#0000)}
+#gd-chi .mat>*{display:block;width:100%;height:100%!important}
 #gd-chi .so{display:flex;align-items:center;gap:10px;padding:0 0 3px;font-weight:700;color:var(--muc)}
 #gd-chi .cs,#gd-chi .bac{display:flex;align-items:center;gap:4px}
 #gd-chi .so img{width:17px;height:17px;object-fit:contain}
@@ -58,7 +58,7 @@ html.gd #u-nk p.g{color:#2f6a2a}html.gd #u-nk p.b{color:#a02a2a}html.gd #u-nk p.
 @media(max-height:500px){
   #gd-trai{top:112px}#gd-phai{top:58px;gap:0}#gd-trai,#gd-phai{width:64px}
   #gd-trai button,#gd-phai button{min-height:44px}#gd-trai img,#gd-phai img{width:22px;height:22px}#gd-trai em,#gd-phai em{font-size:11px}
-  #gd-chi .mat{width:104px;height:116px}#gd-chi .mat>*{height:228px!important}
+  #gd-chi .mat{width:106px;height:142px}
   #gd-chi .th{width:86px}
   html.gd #sm_mini{width:92px;height:92px}html.gd #sm_mini svg{width:100%;height:100%}html.gd #sm_mini .t{display:none}
   html.gd #u-top{padding-left:108px}

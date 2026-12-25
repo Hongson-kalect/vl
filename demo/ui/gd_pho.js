@@ -102,10 +102,11 @@
   // ---------- khung ----------
   const E = document.createElement('div'); E.id = 'gdpho'; E.hidden = true; document.getElementById('u-khung').appendChild(E);
   let tab = 'pho', chon = null, ds = false, trang = 0, nutCu = '', sig = '', soTrang = 1;
+  const O_KHOA = '<em class="okhoa" aria-label="Chưa vào được"><svg viewBox="0 0 24 24"><path d="M7 10V7.5a5 5 0 0 1 10 0V10" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4.5" y="10" width="15" height="11" rx="2" fill="currentColor"/><circle cx="12" cy="15" r="1.7" fill="#2a2219"/><path d="M12 15.5v2.8" stroke="#2a2219" stroke-width="1.6"/></svg></em>';
   const vien = ng => ng.some(p => (p.th || 0) >= THU) ? 'thu' : ng.some(p => (p.hc || 0) >= QUEN) ? 'quen' : '';
   const the = a => {
     const q = a.q, H = Math.max(34, Math.round(a.H));
-    return `<button class="noi${q.id === chon ? ' on' : ''}${q.khoa ? ' khoa' : ''}" data-t="${esc(q.id)}"><span class="nen"><img src="${HINH}${q.h}.webp" alt="" draggable="false" style="height:${H}px;width:${Math.round(H * ti(q.h))}px">${q.so ? `<u class="so" data-qh="${vien(q.ng)}">${q.so}</u>` : ''}${q.moi ? '<q>!</q>' : ''}</span><b>${esc(q.ten.replace(/^Văn phòng /, ''))}</b></button>`;
+    return `<button class="noi${q.id === chon ? ' on' : ''}${q.khoa ? ' khoa' : ''}" data-t="${esc(q.id)}"><span class="nen"><img src="${HINH}${q.h}.webp" alt="" draggable="false" style="height:${H}px;width:${Math.round(H * ti(q.h))}px">${q.khoa ? O_KHOA : ''}${q.so ? `<u class="so" data-qh="${vien(q.ng)}">${q.so}</u>` : ''}${q.moi ? '<q>!</q>' : ''}</span><b>${esc(q.ten.replace(/^Văn phòng /, ''))}</b></button>`;
   };
   const mat = p => `<span class="mm">${window.cdFull ? `<span class="cdp" data-cd="${p.id}" data-k="bust"></span>` : ''}</span>`;
   const hangNg = p => `<button class="ng" data-ng="${p.id}">${mat(p)}<span><b>${esc(p.ten)}</b><small>${esc(p.cv || '')}</small></span><i data-qh="${vien([p])}">${p.hc ? '♥ ' + p.hc : ''}</i></button>`;
@@ -115,7 +116,7 @@
       (q.ho ? '<p>Nhà của võ giả trong nút. Chưa ghé được nhà; gặp người khi họ ra ngoài.</p>' : qy.ok ? '' : `<p class="khoa">${esc(qy.lyDo.join('; '))}</p>`) +
       (V.length ? '<h4>Việc</h4>' + V.map((m, i) => `<button class="vc" data-v="${i}" ${m.off ? 'disabled' : ''}><b>${esc(m.label)}</b>${m.gio ? `<i>${esc(window.TH && TH.nhan ? TH.nhan(m.gio) : m.gio)}</i>` : ''}${m.off || m.tip ? `<small>${esc(m.off || m.tip)}</small>` : ''}</button>`).join('') : '') +
       (q.so ? `<h4>${q.ho ? 'Người trong nhà' : 'Người ở đây'} · ${q.so}</h4>` + q.ng.map(hangNg).join('') : q.ho ? '' : '<p class="mo">Lúc này không có ai.</p>') +
-      (q.ho ? '' : `<div class="duoi"><button class="vao" data-vao="1">Vào trong</button><button data-ghim="1">${G ? 'Bỏ ghim' : 'Ghim'}</button></div>`) + '</div>';
+      (q.ho ? '' : `<div class="duoi"><button class="vao" data-vao="1"${q.khoa ? ' disabled' : ''}>${q.khoa ? 'Chưa vào được' : 'Vào trong'}</button><button data-ghim="1">${G ? 'Bỏ ghim' : 'Ghim'}</button></div>`) + '</div>';
   }
   const dsNguoi = () => NPCS.filter(p => p.node === S.node && !p.chet).sort((a, b) => (b.hc || 0) - (a.hc || 0));
   function ve() {
@@ -126,11 +127,11 @@
     const nNg = dsNguoi().length;
     E.innerHTML = `<div class="tabs"><span class="noi-o">${esc(n.ten)}</span>${TAB.map(([k, t]) => { const v = cuaTab(L, k), m = v.filter(x => x.moi).length; return `<button data-tab="${k}" class="${k === tab ? 'on' : ''}" ${v.length ? '' : 'disabled'}>${t}${m ? `<i>${m}</i>` : ''}</button>`; }).join('')}</div>` +
       `<button class="nguoi" data-ds="1">Người <b>${nNg}</b></button><div class="nhin"></div><button class="mt tr" data-h="-1"></button><button class="mt ph" data-h="1"></button>` +
-      (q ? bang(q) : '') + (ds ? `<div class="bang ds"><button class="x" data-x="1" aria-label="Đóng">✕</button><h3>Người ở ${esc(n.ten)} · ${nNg}</h3>${dsNguoi().slice(0, 60).map(hangNg).join('')}</div>` : '');
+      (q ? '<div class="mo-nen"></div>' + bang(q).replace('class="bang"', 'class="bang noi-giua"') : '') + (ds ? `<div class="bang ds"><button class="x" data-x="1" aria-label="Đóng">✕</button><h3>Người ở ${esc(n.ten)} · ${nNg}</h3>${dsNguoi().slice(0, 60).map(hangNg).join('')}</div>` : '');
     document.documentElement.classList.toggle('gdpho-bang', !!(q || ds));
     const V = E.querySelector('.nhin'), w = V.clientWidth, h = V.clientHeight;
     if (!D.length) { V.innerHTML = `<p class="trong">${tab === 'tat' ? 'Chưa có lối tắt: ghim một nơi hoặc ghé vài chỗ.' : 'Ở đây không có nơi nào thuộc mục này.'}</p>`; soTrang = 1; muiTen([]); return; }
-    const ne = thap() ? { x: 128, tren: 46, duoi: 52 } : { x: 190, tren: 60, duoi: 170 };
+    const ne = thap() ? { x: 128, tren: 46, duoi: 96 } : { x: 196, tren: 60, duoi: 190 };      // chỗ bản đồ nhỏ và chân dung
     const P = xepO(D, w, h, ne, tab === 'dan'); soTrang = P.length; trang = Math.min(trang, P.length - 1);
     V.innerHTML = `<div class="day">${P.map(p => `<div class="trang" style="width:${w}px;gap:${Math.round(p.g)}px;padding-left:${p.lui}px">${p.C.map(c => `<div class="cot b${c.c}" style="width:${Math.round(c.w)}px${c.ne ? `;padding:${ne.tren}px 0 ${ne.duoi}px` : ''}">${c.ds.map(the).join('')}</div>`).join('')}</div>`).join('')}</div>`;
     muiTen(P.map(p => p.C.reduce((s, c) => s + c.ds.length, 0))); dat(false);
