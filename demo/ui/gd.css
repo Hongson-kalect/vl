@@ -348,3 +348,10 @@ html.gd #u-khung #u-hoi .hop>.chon{order:9;position:sticky;bottom:0;margin:auto 
 html.gd #u-khung #u-hoi .hop>.chon .u-btn,html.gd #u-khung #u-hoi .hop>.chon summary{flex:1 0 auto;min-height:32px;padding:2px 9px;font:12px/1.2 Alegreya,serif;border-radius:6px}
 html.gd #u-khung #u-hoi .hop>.chon small{font:10.5px/1.1 "Alegreya Sans",sans-serif}
 html.gd #u-khung #u-hoi .hop>button.dong{position:absolute;right:4px;top:4px;width:40px;height:40px;min-width:40px;min-height:40px;border-radius:50%;z-index:3}
+/* ========== bản đồ theo mẫu: nền giấy, nút nhỏ ========== */
+html.gd #u-odo{background:#e6ddc6}
+html.gd #u-khung.co-odo::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;background:#f1ebdd;z-index:17}
+html.gd #u-bando .bm-svg rect[mask]{fill:#e6ddc6}
+html.gd #u-khung :is(#u-odo,#u-bando) button{min-width:36px;min-height:34px;padding:2px 9px;font:12.5px Alegreya,serif;color:var(--muc);background:#fbf7eaee;border:1px solid #2a221944;border-radius:6px}
+html.gd #u-khung #u-odo button.son{background:var(--son);color:#f4eedd;border:0}
+html.gd #u-khung #u-odo .tt{background:#fbf7eaf2;border-color:#2a221933;font-size:12.5px}

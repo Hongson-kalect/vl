@@ -7,7 +7,7 @@
   'use strict';
   if (!window.DIO || !window.UI || !UI.el || !UI.bd) return;
   const U = UI, OBD = window.OBD, esc = U.esc, t = (k, b) => LOI.t('o.' + k, b);
-  const BDO = window.BDO = {}, CF = BDO.CF = { co: [20, 30, 40, 54], muc: 2, nhip: 150 };   // cỡ ô (điểm ảnh thật), mức đầu, nhịp tự đi (ms) (tạm)
+  const BDO = window.BDO = {}, CF = BDO.CF = { co: [20, 30, 40, 54], muc: innerHeight <= 500 ? 1 : 2, nhip: 150 };   // cỡ ô (điểm ảnh thật), mức đầu, nhịp tự đi (ms) (tạm)
   const MAU = BDO.MAU = { dong_bang: '#cfd6a0', thao_nguyen: '#b3cc86', rung: '#83ab6c', rung_ram: '#5b8a56', nui: '#a99c86', nui_tuyet: '#e2e8ea', nui_lua: '#a4695a', sa_mac: '#ecd692', hoang_mac: '#d8b985', dam_lay: '#7d9c93', ven_bien: '#e0d3a6', dao: '#cbd2a0', oc_dao: '#9cc27c', bang_nguyen: '#d5e4ea', ho: '#7fb4cc', hai: '#6d9fc0', san_ho: '#7fb0bb' };
   const NUOC = '#5d9cc4', TOI = '#2b2721', DUONG = { bo: ['#7a4a1f', []], thuy: ['#1f5f93', [7, 5]], deo: ['#4d4038', [2, 4]] };
   const DON = { T1: 'thanh', T2: 'thanh', KDB: 'thanh', T3: 'lang', T4: 'lang', VY: 'vy' };
@@ -72,10 +72,10 @@
   const hinh = (g, d, x, y, r) => { g.beginPath(); if (d === 'thanh') g.rect(x - r, y - r, 2 * r, 2 * r); else if (d === 'vy') { g.moveTo(x, y - r * 1.15); g.lineTo(x + r * 1.1, y + r * 0.8); g.lineTo(x - r * 1.1, y + r * 0.8); g.closePath(); } else g.arc(x, y, r, 0, 7); };
   const ve = () => {
     raf = 0; if (!el.classList.contains('mo')) return; if (!cam) veCho(); if (!cam) return;
-    const g = cv.getContext('2d'), s = co(), L = DIO.lop(), o = DIO.o(); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = TOI; g.fillRect(0, 0, W, H);
+    const g = cv.getContext('2d'), s = co(), L = DIO.lop(), o = DIO.o(); g.setTransform(dpr, 0, 0, dpr, 0, 0); const giay = document.documentElement.classList.contains('gd'); g.fillStyle = giay ? '#e6ddc6' : TOI; g.fillRect(0, 0, W, H);
     const c0 = Math.max(0, Math.floor(cam.x - W / 2 / s)), c1 = Math.min(OBD.w - 1, Math.floor(cam.x + W / 2 / s)), h0 = Math.max(0, Math.floor(cam.y - H / 2 / s)), h1 = Math.min(OBD.h - 1, Math.floor(cam.y + H / 2 / s)), ds = [];
     for (let h = h0; h <= h1; h++) for (let c = c0; c <= c1; c++) ds.push(OBD.so(c, h));
-    for (const i of ds) { const x = X(i) - s / 2, y = Y(i) - s / 2; g.fillStyle = L[i] ? diaMau(i) : '#37322a'; g.fillRect(x + 0.5, y + 0.5, s - 1, s - 1); }
+    for (const i of ds) { const x = X(i) - s / 2, y = Y(i) - s / 2; g.fillStyle = L[i] ? diaMau(i) : giay ? '#d8ceb4' : '#37322a'; g.fillRect(x + 0.5, y + 0.5, s - 1, s - 1); }
     // sông, hồ: nối các ô có nước cạnh nhau
     g.strokeStyle = NUOC; g.fillStyle = NUOC; g.lineWidth = s * 0.3; g.lineCap = 'round'; g.beginPath();
     const ho = i => OBD.dia(i).id === 'ho', bo = i => ho(i) || OBD.ke(i).some(ho) /* bờ hồ: mặt hồ đã tô màu, khỏi kẻ */, nc = i => i >= 0 && L[i] && (OBD.dia(i).nuoc || OBD.dia(i).id === 'ho');
