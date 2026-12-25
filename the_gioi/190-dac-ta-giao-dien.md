@@ -199,6 +199,8 @@ Người dùng: khung đã khá ổn, còn lại là hình ảnh và tiểu ti�
 
 **[ND 2026-12-25]:** nhãn số người trên nhà dùng chung luật chấm bản đồ (chỉ số, nhỏ, mờ, viền xanh / đỏ), không áp phần vẽ hình người; số người ở góc trên bọc nền; chân dung tan mép hai bên và đáy.
 
+**Vào game, đợt 1 [2026-12-25]:** `demo/ui/gd.js` + `gd.css`, mặc định bật, `?gd=cu` giữ bản cũ. Mới đổi khung màn chính và màu bảng; vẫn dùng khung 1280×720 co giãn (chưa phải khung hai khuôn của U1). Test: `test_case/giao_dien.md`.
+
 ### 4.0a25 Bản 30 [ND 2026-12-25]: thu gọn (thắng §4.0a24 và các mục cũ ở chỗ này)
 
 - Nút góc ghi tên **bên trong nút** (đóng mục «chưa xử lý» ở §4.0a24).

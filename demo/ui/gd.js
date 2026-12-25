@@ -1,0 +1,33 @@
+/* Giao diện mới, đợt 1 (mẫu demo/xem đã duyệt, the_gioi/190): khung màn chính + màu giấy. Chỉ đổi phần vẽ, không đụng luật.
+   ?gd=cu giữ bản cũ. Số liệu lấy thẳng từ S; nút gọi lại U.mo / nghi như thanh cũ. */
+(function () {
+  'use strict';
+  const U = window.UI;
+  if (!window.UI_MOI || !U || /[?&]gd=cu(&|$)/.test(location.search)) return;
+  document.documentElement.classList.add('gd');
+  const kh = U.el.khung, E = id => { const e = document.createElement('div'); e.id = id; kh.appendChild(e); return e; };
+  const trai = E('gd-trai'), phai = E('gd-phai'), chi = E('gd-chi');
+  const sang = document.createElement('button'); sang.id = 'gd-sang'; kh.appendChild(sang);
+  const nut = (k, ic, ten) => `<button data-u="${k}" title="${ten}"><img src="xem/truyen/ic_${ic}.webp" alt="" draggable="false"><em>${ten}</em></button>`;
+  trai.innerHTML = nut('menu', 'cai_dat', 'Tuỳ chọn') + nut('bd', 'ban_do', 'Bản đồ');
+  phai.innerHTML = nut('hs', 'nhan_vat', 'Nhân vật') + nut('tui', 'tui_do', 'Túi đồ') + nut('kn', 'cong_phap', 'Kĩ năng') + nut('so', 'thien_co', 'Thiên cơ') + nut('mp', 'mo_phong', 'Mô phỏng');
+  trai.onclick = phai.onclick = e => { const b = e.target.closest('[data-u]'); if (b) { U.mo(b.dataset.u); ve(); } };
+  sang.onclick = () => { if (!S.dang) nghi(1); };
+  chi.onclick = () => U.mo('hs');
+  let matCu = null;
+  chi.innerHTML = '<div class="mat"></div><div class="so"></div>';
+  const thanh = (ic, con, toi, mau, ten) => `<span class="cs" title="${ten}"><img src="xem/truyen/ic_${ic}.webp" alt=""><span class="th"><i style="width:${Math.max(0, Math.min(100, 100 * con / toi))}%;background:${mau}"></i><s>${Math.round(con)}/${Math.round(toi)}</s></span></span>`;
+  function ve() {
+    if (typeof S === 'undefined' || !S || !S.hero) return;
+    const hp = S.hp / mx('khi_huyet');
+    chi.lastChild.innerHTML = thanh('khi_huyet', S.hp, mx('khi_huyet'), hp < .35 ? '#c0291a' : '#a8402c', 'Khí huyết') + thanh('tinh_luc', S.tam, mx('tam_luc'), '#b98a2c', 'Tinh lực') + `<span class="bac"><img src="xem/truyen/ic_bac.webp" alt="">${S.bac}</span>`;
+    const mat = window.cdFull ? cdFull(S.hero) : '';
+    if (mat !== matCu) { matCu = mat; chi.firstChild.innerHTML = mat; }     // chân dung chỉ dựng lại khi đổi người, đỡ nháy
+    sang.innerHTML = `<b>Sang tháng</b><small>${TH.tenLich()}</small>`;
+    sang.disabled = !!S.dang;
+    phai.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.u === U.st.ngan));
+    trai.querySelector('[data-u="bd"]').classList.toggle('on', !!U.st.bando);
+  }
+  const ve0 = U.ve; U.ve = function () { ve0.apply(this, arguments); try { ve(); } catch (e) { console.error('gd', e); } };
+  const top0 = U.veTop; U.veTop = function () { top0.apply(this, arguments); ve(); };
+})();
