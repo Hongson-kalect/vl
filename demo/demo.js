@@ -538,7 +538,6 @@ function ddDi(id) {
   const q = ddQuyen(d); if (!q.ok) { log(`Không vào được ${d.ten}: ${q.lyDo.join('; ')}.`, 'b'); render(); return; }
   const h = ddPath(S.dd, id); if (h === null) { log('Không có đường tới đó.', 'b'); return; }
   if (id !== 'hub' && d.quyen_vao.split('|').every(g => g.includes('tra_phi'))) { S.bac -= ddPhi(); log(`Trả ${ddPhi()} bạc để vào ${d.ten}.`, 'm'); }
-  log(`Đi trong khu: ${S.dd === 'hub' ? 'Phố chính' : (k.dia_diem.find(x => x.id === S.dd) || {}).ten} → ${d.ten} (${h.toFixed(2).replace(/\.?0+$/, '')} giờ).`, 'm');
   S.dd = id; /* B0.3: đi giữa địa điểm trong nút không tốn tinh lực */ if (!S.dang && thuTrigger('vao_dia_diem')) log('Sự kiện xảy ra tại ' + d.ten + '.', 'm'); render();
 }
 function ddDoHoi() {

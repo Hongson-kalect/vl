@@ -113,3 +113,6 @@ html.gdpho-bang #u-tc,html.gdpho-bang #u-hd{display:none!important}
 #gdpho .noi.khoa img{filter:grayscale(1) drop-shadow(0 7px 6px #1d120677)}
 #gdpho .nguoi{top:50px;width:auto;min-width:36px;height:24px;padding:0 8px;border-radius:12px;border:1px solid #2a201688}
 @media(max-height:500px){#gdpho .nguoi{top:46px;width:auto;min-width:32px;height:22px;padding:0 6px;font-size:12px}}
+#gdpho .nguoi{top:62px;height:32px;border-radius:16px;min-width:48px;padding:0 11px;font-size:16px}
+#gdpho .nguoi svg{width:17px;height:17px}
+@media(max-height:500px){#gdpho .nguoi{top:54px;height:28px;border-radius:14px;min-width:42px;padding:0 9px;font-size:14px}#gdpho .nguoi svg{width:15px;height:15px}}

@@ -1587,3 +1587,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - ✅ Giao diện đợt 6 (2026-12-25): một menu có tab «Hệ thống», mọi mục cùng khung; nút kiểu game; bạc bên trái tháng; ✕ tròn đậm; công trình đổ bóng. Chân dung: mũ theo thân phận, người già / đứng đầu dùng ảnh nguyên, bỏ nm32–nm34 khỏi ghép.
 - ✅ Chân dung tăng ni (2026-12-25): ni cô đội mũ ni + tăng bào; còn mở: ảnh ni cô già (tn41) thừa tóc sau mũ.
 - 2026-12-25: nhân vật 3D: kiếm hết xiên qua ngực, đùi ở các đòn (`goc_tranh.js`, đo bằng `do_xien.html`); trang xem thêm nút Cận tay.
+- ✅ Giao diện đợt 7 (2026-12-25): khung vàng góc phải, chân dung +10%, thêm thanh Nội lực, số to hơn, bỏ mùa trong ngoặc, nhật ký 9px, bỏ ghi «Đi trong khu», ✕ và ô số người to hơn.

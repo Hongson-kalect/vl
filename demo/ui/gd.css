@@ -515,3 +515,26 @@ html.gd #u-ngan .gd-loc{padding-right:40px;align-items:center;gap:2px}
 html.gd #u-khung #u-ngan .gd-loc button,html.gd #u-khung #u-ngan .gd-phu button{height:28px;min-height:28px;min-width:44px;border-radius:3px}
 html.gd #u-khung #u-ngan .gd-phu button{border-radius:3px 3px 0 0}
 @media(max-height:500px){html.gd #u-ngan .gd-tl .cd{height:200px}html.gd #u-ngan .gd-tl .cd img{width:100%;height:100%;object-fit:cover;object-position:top}}
+/* góc phải dưới: khung vàng hoa văn, nhân vật lớn hơn 10% nằm trên khung; ba thanh số to hơn; nhật ký 9px */
+html.gd #gd-chi{right:2px}
+html.gd #gd-chi .nen{position:absolute;z-index:-1;pointer-events:none;overflow:visible}
+html.gd #gd-chi .mat{width:176px;height:154px}
+html.gd #gd-chi .so{margin-right:-6px;gap:8px;padding-bottom:4px}
+html.gd #gd-chi .cot s{font-size:12.5px;line-height:15px;gap:3px;color:#2a1d08;text-shadow:none}
+html.gd #gd-chi .cot s img{width:11px;height:11px}
+html.gd #gd-chi .th{width:92px;height:6px;background:#3a2a0c33;border-color:#3a2a0c88}
+#gd-sang{right:170px;bottom:36px;gap:8px}
+#gd-sang span,#gd-sang .bac{font-size:12px;color:#2a1d08;text-shadow:none}
+html.gd #u-khung.co-odo #gd-chi .nen,html.gd #u-khung:has(#u-bando.mo) #gd-chi .nen{display:none}
+html.gd #u-khung #u-nk{font-size:9px;height:60px}
+@media(max-height:500px){html.gd #gd-chi{right:2px}
+  html.gd #gd-chi .mat{width:106px;height:92px}
+  html.gd #gd-chi .so{margin-right:-4px;gap:6px;padding-bottom:3px}
+  html.gd #gd-chi .cot s{font-size:11px;line-height:13px}
+  html.gd #gd-chi .th{width:64px;height:5px}
+  #gd-sang{right:102px;bottom:28px}
+  #gd-sang span,#gd-sang .bac{font-size:11px}
+  html.gd #u-khung #u-nk{font-size:9px;height:52px}}
+/* ✕ và ô số người to hơn */
+html.gd #u-khung #u-ra,html.gd #u-khung #u-ra.thoat{width:46px;min-width:46px;height:46px;min-height:46px;font-size:24px;line-height:42px;border-width:2.5px}
+@media(max-height:500px){html.gd #u-khung #u-ra,html.gd #u-khung #u-ra.thoat{width:40px;min-width:40px;height:40px;min-height:40px;font-size:20px;line-height:36px}}

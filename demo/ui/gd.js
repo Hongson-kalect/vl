@@ -54,18 +54,36 @@
   sang.onclick = e => { if (e.target.closest('button') && !S.dang) nghi(1); };
   chi.onclick = () => U.mo('hs');
   let matCu = null;
-  chi.innerHTML = '<div class="mat"></div><div class="so"></div>';
+  chi.innerHTML = '<svg class="nen" aria-hidden="true"></svg><div class="mat"></div><div class="so"></div>';
+  const nen = chi.querySelector('.nen'), matEl = chi.querySelector('.mat'), soEl = chi.querySelector('.so');
+  // khung nền góc phải dưới: ôm dòng bạc + tháng và ba thanh, vươn lên sau lưng nhân vật (người ở lớp trên khung)
+  function veKhung() {
+    const K = kh.getBoundingClientRect(), C = chi.getBoundingClientRect(), M = matEl.getBoundingClientRect(), B = soEl.getBoundingClientRect(), L = sang.getBoundingClientRect();
+    if (!C.width || !B.width) return;
+    const coLich = L.width > 0, x0 = Math.min(B.left, coLich ? L.left : B.left) - 20, yL = (coLich ? L.top : B.top) - 6, yT = M.top + M.height * .2;
+    const w = K.right - x0, h = K.bottom - yT, t = yL - yT, a = Math.max(60, M.left + M.width * .08 - x0), b = Math.max(a + 30, M.left + M.width * .46 - x0);
+    const vien = `M1 ${h} L13 ${t + 12} Q16 ${t} 30 ${t} L${a} ${t} C${a + (b - a) * .7} ${t} ${a + (b - a) * .35} 2 ${b} 2 L${w} 2`, yG = coLich ? L.bottom + 1 - yT : 0;
+    nen.style.cssText = `left:${x0 - C.left}px;top:${yT - C.top}px;width:${w}px;height:${h}px`;
+    nen.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    nen.innerHTML = `<defs><pattern id="gdVan" width="34" height="20" patternUnits="userSpaceOnUse"><path d="M0 20a8.5 8.5 0 0 1 17 0M17 20a8.5 8.5 0 0 1 17 0M4 20a4.5 4.5 0 0 1 9 0M21 20a4.5 4.5 0 0 1 9 0M-8.5 10a8.5 8.5 0 0 1 17 0a8.5 8.5 0 0 1 17 0a8.5 8.5 0 0 1 17 0" fill="none" stroke="#8a6416" stroke-width=".9" opacity=".34"/></pattern>
+      <linearGradient id="gdVang" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3a4"/><stop offset="1" stop-color="#d9b45a"/></linearGradient></defs>
+      <path d="${vien} L${w} ${h} Z" fill="url(#gdVang)"/><path d="${vien} L${w} ${h} Z" fill="url(#gdVan)"/>
+      <path d="${vien}" fill="none" stroke="#4a3412" stroke-width="2"/><path d="${vien}" fill="none" stroke="#fff6d2" stroke-width="1" transform="translate(1.5 3.5)"/>` +
+      (coLich ? `<path d="M22 ${yG} L${Math.max(40, M.left + M.width * .2 - x0)} ${yG}" stroke="#4a3412" stroke-width="1" opacity=".55"/>` : '');
+  }
+  if (typeof ResizeObserver !== 'undefined') { const q = new ResizeObserver(() => veKhung()); [kh, soEl, sang, matEl].forEach(e => q.observe(e)); }
   const thanh = (ic, con, toi, mau, ten) => `<span class="cs" title="${ten}"><span class="cot"><s><img src="xem/truyen/ic_${ic}.webp" alt="">${Math.round(con)}/${Math.round(toi)}</s><span class="th"><i style="width:${Math.max(0, Math.min(100, 100 * con / toi))}%;background:${mau}"></i></span></span></span>`;
   function ve() {
     if (typeof S === 'undefined' || !S || !S.hero) return;
     const hp = S.hp / mx('khi_huyet');
-    chi.lastChild.innerHTML = thanh('khi_huyet', S.hp, mx('khi_huyet'), hp < .35 ? '#c0291a' : '#a8402c', 'Khí huyết') + thanh('tinh_luc', S.tam, mx('tam_luc'), '#b98a2c', 'Tinh lực') + ``;
+    soEl.innerHTML = thanh('khi_huyet', S.hp, mx('khi_huyet'), hp < .35 ? '#c0291a' : '#a8402c', 'Khí huyết') + thanh('noi_luc', S.nc, mx('noi_cong'), '#3f7fb8', 'Nội lực') + thanh('tinh_luc', S.tam, mx('tam_luc'), '#a8741c', 'Tâm lực');
     const mat = window.cdFull ? (window.Ghep2 ? cdFull(S.hero).replace('data-k="full"', 'data-k="than"') : cdFull(S.hero)) : '';
-    if (mat !== matCu) { matCu = mat; chi.firstChild.innerHTML = mat; }     // chân dung chỉ dựng lại khi đổi người, đỡ nháy
+    if (mat !== matCu) { matCu = mat; matEl.innerHTML = mat; }     // chân dung chỉ dựng lại khi đổi người, đỡ nháy
     const tn = tenNoi(); if (noi.textContent !== tn) noi.textContent = tn;
-    const lich = `<em class="bac"><img src="xem/truyen/ic_bac.webp" alt="">${S.bac}</em><span>${TH.tenLich().replace(/Năm (\d+) · tháng (\d+)/, 'Tháng $2 năm $1')}</span><button${S.dang ? ' disabled' : ''}>Sang tháng</button>`;
+    const lich = `<em class="bac"><img src="xem/truyen/ic_bac.webp" alt="">${S.bac}</em><span>${TH.tenLich().replace(/Năm (\d+) · tháng (\d+)/, 'Tháng $2 năm $1').replace(/\s*\(.*?\)/, '')}</span><button${S.dang ? ' disabled' : ''}>Sang tháng</button>`;
     if (sang.innerHTML !== lich) sang.innerHTML = lich;
     phai.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.u === U.st.ngan));
+    veKhung();
     
   }
   const ve0 = U.ve; U.ve = function () { ve0.apply(this, arguments); try { ve(); } catch (e) { console.error('gd', e); } };
