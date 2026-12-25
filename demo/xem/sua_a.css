@@ -1,8 +1,6 @@
 /* Sửa nhóm A (nhận xét giao diện, 2026-12-25). Xem bản trước khi sửa: thêm &cu=1 */
-/* số trên thanh máu lớn hơn */
-#nv .cs .th{height:13px!important}
-#nv .cs s,#tran .th s,#boss .th s{font-size:11px!important;font-weight:700;line-height:13px!important}
-#tran .th,#boss .th{height:13px!important}
+/* người dùng: thanh giữ cỡ cũ, chỉ hạ xuống gần sát mép dưới */
+#nv .so{bottom:1px!important}
 /* trong nhà: phủ mờ nền để nút hai bên và hộp nổi lên */
 #trong .giua{box-shadow:0 0 0 100vmax #f4f0e466!important}
 /* hồ sơ: nút cao hơn, «Tấn công» tách riêng, nút đóng to hơn */

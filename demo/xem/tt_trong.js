@@ -60,8 +60,16 @@
     return P.drawImage.call(this, i, ...a);
   };
   const o1 = document.createElement('canvas'), dat = {}; o1.width = o1.height = 240;
-  const matDat = k => { if (dat[k]) return dat[k]; const g = o1.getContext('2d'); g.fillStyle = k === 'tran' ? '#cddba0' : '#e3e8bf'; g.fillRect(0, 0, 240, 240); g.fillStyle = k === 'tran' ? '#a9c07a' : '#c9d49c'; 
+  const matDat = k => { if (dat[k]) return dat[k]; if (k === 'tran' && window.SUA_B) return dat[k] = x.createPattern(giayMuc(), 'repeat'); const g = o1.getContext('2d'); g.fillStyle = k === 'tran' ? '#cddba0' : '#e3e8bf'; g.fillRect(0, 0, 240, 240); g.fillStyle = k === 'tran' ? '#a9c07a' : '#c9d49c'; 
     if (k === 'tran') { g.strokeStyle = '#5f7a3f'; g.lineWidth = 2; g.lineCap = 'round'; for (const [a, b] of [[40, 60], [150, 30], [200, 130], [90, 170], [30, 220]]) for (const d of [-6, 0, 6]) { g.beginPath(); g.moveTo(a + d * .5, b); g.quadraticCurveTo(a + d * .7, b - 6, a + d * 1.3, b - 9 + Math.abs(d) * .5); g.stroke(); } } return dat[k] = x.createPattern(o1, 'repeat'); };
+  // nền trận thủy mặc (nhóm B): giấy ngà, mảng mực loang, cỏ nét bút; ô 768 px, lặp liền mép
+  const giayMuc = () => { const c = document.createElement('canvas'), S = 768; c.width = c.height = S; const g = c.getContext('2d'); let h = 7; const r = () => (h = (h * 48271) % 2147483647) / 2147483647, lap = f => { for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S]) { g.save(); g.translate(dx, dy); f(); g.restore(); } };
+    g.fillStyle = '#e6e1cc'; g.fillRect(0, 0, S, S);
+    for (let i = 0; i < 34; i++) { const X = r() * S, Y = r() * S, R = 40 + r() * 120, m = i % 3 ? '122,134,104' : '96,100,88'; lap(() => { const q = g.createRadialGradient(X, Y, 0, X, Y, R); q.addColorStop(0, `rgba(${m},${.10 + (i % 4) * .025})`); q.addColorStop(1, `rgba(${m},0)`); g.fillStyle = q; g.beginPath(); g.ellipse(X, Y, R, R * .55, 0, 0, 7); g.fill(); }); }
+    g.lineCap = 'round';
+    for (let i = 0; i < 46; i++) { const X = r() * S, Y = r() * S, cao = 7 + r() * 11, mo = .25 + r() * .3, la = 3 + (r() * 3 | 0), ng = Array.from({ length: la }, () => r() - .5); lap(() => { g.strokeStyle = `rgba(62,72,50,${mo})`; ng.forEach((n, j) => { const d = (j - (la - 1) / 2) * 3; g.lineWidth = 1 + (j % 2) * .8; g.beginPath(); g.moveTo(X + d * .4, Y); g.quadraticCurveTo(X + d, Y - cao * .5, X + d * 1.8 + n * 8, Y - cao * (.7 + Math.abs(n))); g.stroke(); }); }); }
+    for (let i = 0; i < 260; i++) { const X = r() * S, Y = r() * S, R = .6 + r() * 1.6; g.fillStyle = `rgba(60,55,40,${.08 + r() * .18})`; g.beginPath(); g.arc(X, Y, R, 0, 7); g.fill(); }
+    return c; };
   const NM = { nen: mau('#0008'), noi: mau('#cbb98a55') };
   x.fillRect = function (a, b, w, h) {
     if (canh()) { const f = this.fillStyle; if (f === NM.noi) return;      // ô nền vuông sau thành trấn: lộ góc, bỏ

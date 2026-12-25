@@ -2,7 +2,7 @@
 (() => {
   const M = window.CANH; if (!M) return;
   const sua = () => {
-    document.body.classList.toggle('man-bando', M.che === 'bando');
+    document.body.classList.toggle('man-bando', M.che === 'bando'); document.body.classList.toggle('man-tran', M.che === 'tran');
     if (M.che === 'bando' && innerHeight < 500) { M.nhin.z *= .86; M.nhin.y += .25; M.ve(); }
   };
   const dung = M.dung; M.dung = k => { dung(k); sua(); };

@@ -191,6 +191,10 @@ Người dùng: khung đã khá ổn, còn lại là hình ảnh và tiểu ti�
 
 **Sửa nhóm A [ND 2026-12-25]** (từ nhận xét của hai Sonnet): số trên thanh 11 px, thanh cao 13 px; trong nhà phủ mờ nền; nút hồ sơ cao 44 px, «Tấn công» tách riêng, nút đóng 40 px; bản đồ điện thoại lùi máy quay, chân dung 78×100; trận có vòng vàng dưới chân mình. Nằm ở `demo/xem/sua_a.css`, `sua_a.js`. **Bản cũ:** thêm `&cu=1` (hoặc commit `ef168cde`).
 
+**[ND 2026-12-25]:** thanh chỉ số giữ cỡ cũ (bỏ phần làm to), hạ xuống gần sát mép dưới.
+
+**Nhóm B:** nền trận giấy ngà, mảng mực loang, cỏ nét bút, dải núi mờ; hồ sơ, túi đồ, hộp trong nhà, bảng trận nền giấy ngà, núi mờ ở góc; icon nút hành động thành nét mực một màu; chấm số bản đồ thành cờ son. Nằm ở `demo/xem/sua_b.css` cùng cờ `SUA_B` trong `mau_2d.js`, `tt_trong.js`. **Xem không có B:** `&cu=b`; không có cả A lẫn B: `&cu=1`. **Chờ người dùng xem.**
+
 ### 4.0a25 Bản 30 [ND 2026-12-25]: thu gọn (thắng §4.0a24 và các mục cũ ở chỗ này)
 
 - Nút góc ghi tên **bên trong nút** (đóng mục «chưa xử lý» ở §4.0a24).
