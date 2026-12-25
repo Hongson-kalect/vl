@@ -111,13 +111,15 @@
   const mat = p => `<span class="mm">${window.cdFull ? `<span class="cdp" data-cd="${p.id}" data-k="bust"></span>` : ''}</span>`;
   const hangNg = p => `<button class="ng" data-ng="${p.id}">${mat(p)}<span><b>${esc(p.ten)}</b><small>${esc(p.cv || '')}</small></span><i data-qh="${vien([p])}">${p.hc ? '♥ ' + p.hc : ''}</i></button>`;
   function bang(q) {
-    const G = (nho(KG)[S.node] || []).includes(q.id), qy = q.ho ? null : ddQuyen(q.d), V = q.ho || !qy.ok ? [] : viec(q.d);
-    return `<div class="bang"><button class="x" data-x="1" aria-label="Đóng">✕</button><h3>${esc(q.ten)}</h3>` +
+    const G = (nho(KG)[S.node] || []).includes(q.id), qy = q.ho ? null : ddQuyen(q.d), V = q.ho || !qy.ok ? [] : NUTHD.loc(viec(q.d));
+    return `<div class="bang${q.so ? ' co-dai' : ''}"><button class="x" data-x="1" aria-label="Đóng">✕</button><h3>${esc(q.ten)}</h3>` +
       (q.ho ? '<p>Nhà của võ giả trong nút. Chưa ghé được nhà; gặp người khi họ ra ngoài.</p>' : qy.ok ? '' : `<p class="khoa">${esc(qy.lyDo.join('; '))}</p>`) +
-      (V.length ? '<h4>Việc</h4>' + V.map((m, i) => `<button class="vc" data-v="${i}" ${m.off ? 'disabled' : ''}><b>${esc(m.label)}</b>${m.gio ? `<i>${esc(window.TH && TH.nhan ? TH.nhan(m.gio) : m.gio)}</i>` : ''}${m.off || m.tip ? `<small>${esc(m.off || m.tip)}</small>` : ''}</button>`).join('') : '') +
-      (q.so ? `<h4>${q.ho ? 'Người trong nhà' : 'Người ở đây'} · ${q.so}</h4>` + q.ng.map(hangNg).join('') : q.ho ? '' : '<p class="mo">Lúc này không có ai.</p>') +
+      (V.length ? '<div class="hdn-luoi">' + V.map((m, i) => NUTHD.html(m, i, V, 'data-v')).join('') + '</div>' : '') +
+      (q.so || q.ho ? '' : '<p class="mo">Lúc này không có ai.</p>') +
       (q.ho ? '' : `<div class="duoi"><button class="vao" data-vao="1"${q.khoa ? ' disabled' : ''}>${q.khoa ? 'Chưa vào được' : 'Vào trong'}</button><button data-ghim="1">${G ? 'Bỏ ghim' : 'Ghim'}</button></div>`) + '</div>';
   }
+  // người ở nơi vừa bấm: dải chân dung trên đầu màn; bấm một người là tới nói chuyện
+  const dai = q => `<div class="dai" aria-label="Người ở đây">${q.ng.map(p => `<button data-ng="${p.id}" data-qh="${vien([p])}" title="${esc(p.ten + (p.cv ? ' · ' + p.cv : ''))}">${mat(p)}<b>${esc(p.ten)}</b>${p.hc ? `<u>♥${p.hc}</u>` : ''}</button>`).join('')}</div>`;
   const dsNguoi = () => NPCS.filter(p => p.node === S.node && !p.chet).sort((a, b) => (b.hc || 0) - (a.hc || 0));
   function ve() {
     const n = NODE[S.node], L = gom(), co = t => cuaTab(L, t).length;
@@ -127,7 +129,7 @@
     const nNg = dsNguoi().length;
     E.innerHTML = `<div class="tabs"><span class="noi-o">${esc(n.ten)}</span>${TAB.map(([k, t]) => { const v = cuaTab(L, k), m = v.filter(x => x.moi).length; return `<button data-tab="${k}" class="${k === tab ? 'on' : ''}" ${v.length ? '' : 'disabled'}>${t}${m ? `<i>${m}</i>` : ''}</button>`; }).join('')}</div>` +
       `<button class="nguoi" data-ds="1" aria-label="Người ở đây: ${nNg}" title="Người ở đây"><img src="xem/truyen/ic_mot_nguoi.webp" alt=""><b>${nNg}</b></button><div class="nhin"></div><button class="mt tr" data-h="-1"></button><button class="mt ph" data-h="1"></button>` +
-      (q ? '<div class="mo-nen"></div>' + bang(q).replace('class="bang"', 'class="bang noi-giua"') : '') + (ds ? `<div class="bang ds"><button class="x" data-x="1" aria-label="Đóng">✕</button><h3>Người ở ${esc(n.ten)} · ${nNg}</h3>${dsNguoi().slice(0, 60).map(hangNg).join('')}</div>` : '');
+      (q ? '<div class="mo-nen"></div>' + (q.so ? dai(q) : '') + bang(q).replace('class="bang', 'class="bang noi-giua') : '') + (ds ? `<div class="bang ds"><button class="x" data-x="1" aria-label="Đóng">✕</button><h3>Người ở ${esc(n.ten)} · ${nNg}</h3>${dsNguoi().slice(0, 60).map(hangNg).join('')}</div>` : '');
     document.documentElement.classList.toggle('gdpho-bang', !!(q || ds));
     const V = E.querySelector('.nhin'), w = V.clientWidth, h = V.clientHeight;
     if (!D.length) { V.innerHTML = `<p class="trong">${tab === 'tat' ? 'Chưa có lối tắt: ghim một nơi hoặc ghé vài chỗ.' : 'Ở đây không có nơi nào thuộc mục này.'}</p>`; soTrang = 1; muiTen([]); return; }
@@ -149,11 +151,12 @@
   addEventListener('pointerup', e => { if (!keo) return; const dx = e.clientX - keo.x; keo = null; if (Math.abs(dx) > 40) { vuaKeo = performance.now(); sangTrang(dx < 0 ? 1 : -1); } });
   let lan = 0;
   E.addEventListener('wheel', e => { if (!e.target.closest('.nhin') || performance.now() - lan < 320) return; lan = performance.now(); sangTrang((e.deltaX || e.deltaY) > 0 ? 1 : -1); }, { passive: true });
+  E.addEventListener('wheel', e => { const d = e.target.closest('.dai'); if (d) d.scrollLeft += e.deltaY; }, { passive: true });
   E.addEventListener('dragstart', e => e.preventDefault());
   E.onclick = e => {
     if (performance.now() - vuaKeo < 250) return;
     const b = e.target.closest('button'), z = b && b.dataset;
-    if (!b) { if ((chon || ds) && !e.target.closest('.bang')) { chon = null; ds = false; ve(); } return; }
+    if (!b) { if ((chon || ds) && !e.target.closest('.bang,.dai')) { chon = null; ds = false; ve(); } return; }
     if (z.tab) { tab = z.tab; chon = null; ds = false; trang = 0; return ve(); }
     if (z.h) return sangTrang(+z.h);
     if (z.x) { chon = null; ds = false; return ve(); }
@@ -163,11 +166,11 @@
       const p = NPCS[+z.ng]; if (!p) return; const o = ddKhu().dia_diem.find(d => nguoiO(d.id).includes(p)), dich = o ? o.id : 'hub'; ds = false; chon = null;
       if (dich !== 'hub' && !toi(dich)) return ve(); return U.canh.noi(p.id);
     }
-    const d = ddKhu().dia_diem.find(x => x.id === chon); if (!d) return;
+    const d = ddKhu().dia_diem.find(x => x.id === chon); if (!d || NUTHD.tat(b)) return;
     if (z.ghim) { const a = nho(KG), l = a[S.node] || []; a[S.node] = l.includes(d.id) ? l.filter(x => x !== d.id) : [d.id, ...l].slice(0, 6); ghi(KG, a); return ve(); }
     if (z.vao) { chon = null; toi(d.id); return U.ve(); }
     if (z.v !== undefined) {
-      const m = viec(d)[+z.v]; if (!m || m.off) return; chon = null;
+      const m = NUTHD.loc(viec(d))[+z.v]; if (!m || m.off) return; chon = null;
       if (!toi(d.id)) return U.ve(); const lai = viec(d).find(x => x.label === m.label && !x.off); if (lai) lai.run(); U.canh.sig = ''; return U.ve();
     }
   };

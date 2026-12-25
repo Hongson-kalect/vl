@@ -1,0 +1,35 @@
+/* Khung nút việc: bảng gỗ góc khuyết, hai đường viền (mực ngoài, vàng trong). */
+.hdn-luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0 2px}
+html #u-khung .hdn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:52px;padding:0 2px;cursor:pointer;background:none;color:#2a2016;text-align:center;font-family:Alegreya,serif;
+  border:12px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M11 1H37Q37 11 47 11V37Q37 37 37 47H11Q11 37 1 37V11Q11 11 11 1Z' fill='%23fbf5e2' stroke='%234a3520' stroke-width='1.6'/%3E%3Cpath d='M13.5 4H34.5Q35.5 12.5 44 13.5V34.5Q35.5 35.5 34.5 44H13.5Q12.5 35.5 4 34.5V13.5Q12.5 12.5 13.5 4Z' fill='none' stroke='%23b08a46' stroke-width='1'/%3E%3C/svg%3E") 16 fill / 12px stretch;filter:drop-shadow(0 2px 2px #2a201640);transition:transform .1s}
+html #u-khung .hdn:hover{transform:translateY(-1px);filter:drop-shadow(0 4px 4px #2a201655) brightness(1.03)}
+html #u-khung .hdn:active{transform:translateY(1px)}
+html #u-khung .hdn b{font-size:13.5px;line-height:1.15;margin:-5px -4px;padding:0 2px;font-weight:700}
+html #u-khung .hdn i{font-family:'Alegreya Sans',sans-serif;font-style:normal;font-size:11px;color:#8a5a3a;margin:5px 0 -7px;line-height:1.1}
+html #u-khung .hdn.tat{opacity:.45;filter:grayscale(1)}
+html #u-khung .hdn q{quotes:none;position:absolute;right:-8px;top:-9px;background:#a8321f;color:#fff;border-radius:8px;font-size:9px;padding:0 5px;line-height:14px}
+html #u-khung .hdn q::before,html #u-khung .hdn q::after{content:none}
+/* dải người đang ở nơi vừa bấm, trên đầu màn */
+#gdpho .dai{position:absolute;left:50%;top:6px;translate:-50% 0;max-width:calc(100% - 340px);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;z-index:40;padding:5px 7px;background:#f7f1e0f2;border:1px solid #4a3520;border-radius:8px;box-shadow:inset 0 0 0 3px #f7f1e0,inset 0 0 0 4px #b08a46,0 4px 14px #2a201655}
+#gdpho .dai button{position:relative;flex:none;width:68px;border:1.5px solid #4a352099;border-radius:5px;background:#e7ddc4;overflow:hidden;padding:0}
+#gdpho .dai button:hover{border-color:#4a3520;filter:brightness(1.05)}
+#gdpho .dai button[data-qh="quen"]{border-color:#3f8f3a;border-width:2.5px}
+#gdpho .dai button[data-qh="thu"]{border-color:#c0291a;border-width:2.5px}
+#gdpho .dai .mm{display:block;width:100%;height:76px;overflow:hidden}
+#gdpho .dai .mm .cdp{display:block;width:100%;height:100%}
+#gdpho .dai b{display:flex;align-items:center;justify-content:center;height:28px;font-size:11px;line-height:13px;padding:0 2px;text-align:center;overflow:hidden;background:#2a2219;color:#f4eee0}
+#gdpho .dai u{position:absolute;right:2px;top:1px;text-decoration:none;font-size:10px;font-weight:700;color:#3f8f3a;text-shadow:0 0 3px #fff,0 0 3px #fff}
+#gdpho .bang.noi-giua.co-dai{top:calc(50% + 55px);max-height:calc(100% - 132px)}
+@media(max-height:500px){
+  html #u-khung .hdn{min-height:40px;border-width:9px;border-image-width:9px}
+  html #u-khung .hdn b{font-size:12px;margin:-4px -3px}
+  html #u-khung .hdn i{font-size:11px;margin:3px 0 -5px}
+  .hdn-luoi{gap:5px}
+  #gdpho .dai{top:3px;padding:4px 6px;gap:5px}
+  #gdpho .dai button{width:58px}
+  #gdpho .dai .mm{height:40px}
+  #gdpho .dai b{height:24px;font-size:10px;line-height:11px}
+  #gdpho .bang.noi-giua.co-dai{top:calc(50% + 37px);max-height:calc(100% - 82px)}
+}
+/* dải người rộng tới tên nơi: ẩn tên trong lúc bảng mở */
+html.gdpho-bang #u-khung #qc-ten{visibility:hidden}

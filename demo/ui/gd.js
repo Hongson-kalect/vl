@@ -51,7 +51,7 @@
   trai.onclick = phai.onclick = e => { const b = e.target.closest('[data-u]'); if (!b) return;
     U.mo(b.dataset.u === 'ht' ? 'so' : b.dataset.u); ve(); };
   const tenNoi = () => { const k = ddKhu(), d = S.dd !== 'hub' && k && k.dia_diem.find(x => x.id === S.dd); return d ? d.ten : (NODE[S.node] || {}).ten || ''; };
-  sang.onclick = e => { if (e.target.closest('button') && !S.dang) nghi(1); };
+  sang.onclick = e => { if (e.target.closest('button') && !S.dang) NUTHD.sangThang(); };
   chi.onclick = () => U.mo('hs');
   let matCu = null;
   chi.innerHTML = '<svg class="nen" aria-hidden="true"></svg><div class="mat"></div><div class="so"></div>';

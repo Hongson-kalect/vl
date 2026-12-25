@@ -131,3 +131,16 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 | P57 | Có buff, thương tích | Hai hàng cạnh chân dung: xanh (lợi), đỏ (hại), kèm số tháng còn; quá nhiều thì «+N»; chạm mở hồ sơ; nhãn thương tích không còn ở góc phải trên | ✅ thử bằng cách gán tay buff / thương; ⬜ chạm mở hồ sơ |
 | P58 | Nhiều trạng thái, bạc lớn | Mỗi hàng buff / debuff không dài quá mép phải ô tháng năm (thừa gộp «+N»); ô bạc rộng sẵn; Tuỳ chọn cạnh Nhật ký; nút và chữ phải dưới nhỏ 10% | ✅ 812×375, 1920×958, bạc 123456 |
 | P59 | Góc trái, thanh tab | Nhật ký, Tuỳ chọn cỡ bằng nút Hành động; tên nơi bên phải Tuỳ chọn; tab khu vực giữa màn, chữ nhỏ, đổi tab không đổi cỡ nút | ✅ 812×375, 1920×958 |
+
+## Bảng địa điểm: dải người + nút việc (2026-12-26, cảnh `gd_pho_moi`)
+
+| # | Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|---|
+| D1 | Phố: bấm một nơi có người | Dải chân dung + tên trên đầu; viền xanh người quen, đỏ kẻ thù; bảng việc không còn danh sách người | ✅ 812×375, 1280×800; ◐ viền xanh / đỏ |
+| D2 | Nơi đông (14 người, gán giả) | Dải cuộn ngang, không đè bảng | ✅ hai cỡ; ⬜ vuốt trên máy thật |
+| D3 | Bấm một chân dung | Đi tới nơi đó và mở hộp nói chuyện | ✅ |
+| D4 | Bảng việc ở phố và trong nhà («Hành động») | Nút có khung, chỉ tên + giá (bạc, tinh lực); không «Sang tháng» / «Nghỉ» | ✅ khách điếm |
+| D5 | Bấm nút mờ | Hiện lý do bằng tin nổi, bảng không đóng | ✅ |
+| D6 | Ở nhà mình bấm «Sang tháng» góc phải dưới | Sang tháng, hồi thêm như «Nghỉ ở nhà» | ✅ |
+
+Đổi theo: «Nghỉ trọ» (trừ tiền phòng) không còn bấm được ở quán trọ; nút góc phải dưới sang tháng không thu tiền phòng (như trước đây khi bấm nút đó).

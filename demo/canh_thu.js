@@ -146,8 +146,8 @@
       dung() { nac(4, 30); const o = {}; NPCS.filter(p => song(p) && p.node === S.node).forEach(p => { const d = NenAPI.nutKey && p.node; const l = (DATA.dia_diem[d] || { dia_diem: [] }).dia_diem.find(x => NenAPI.npcAt(x.id).includes(p)); if (l) (o[l.id] || (o[l.id] = [])).push(p); });
         const ds = Object.values(o); if (ds[0]) ds[0][0].th = 60; if (ds[1]) ds[1][0].hc = 40; S.dd = 'hub'; }, kiem: () => NPCS.some(p => p.th >= 50 && p.node === S.node) },
     { ma: 'gd_pho_moi', nhom: 'Giao diện mới', ten: 'Phố theo mẫu: năm tab, bảng việc, người',
-      lam: ['Đổi qua năm tab ở trên; vuốt ngang nếu có «N nơi →».', 'Bấm Chợ làng: bảng việc bên phải; bấm một việc (tự đi tới rồi làm).', 'Bấm «Người» ở trên, chọn một người để nói chuyện; ghim một nơi rồi xem tab Lối tắt.'],
-      mong: ['Nơi lớn ở giữa, có số người; không phải vào từng nhà mới thấy việc.', 'Việc làm đúng như khi vào nhà bấm «Hành động».', '`?pho=cu` về phố cũ.'],
+      lam: ['Đổi qua năm tab ở trên; vuốt ngang nếu có «N nơi →».', 'Bấm một nơi có số người: dải chân dung hiện trên đầu, việc là các nút có khung; bấm một chân dung để nói chuyện, đóng rồi bấm một việc.', 'Bấm «Người» ở trên, chọn một người để nói chuyện; ghim một nơi rồi xem tab Lối tắt.'],
+      mong: ['Nơi lớn ở giữa, có số người; không phải vào từng nhà mới thấy việc.', 'Việc làm đúng như khi vào nhà bấm «Hành động».', 'Không việc nào là «Sang tháng»; nút việc không có dòng giải thích.', '`?pho=cu` về phố cũ.'],
       dung() { nac(4, 30); S.bac = 500; S.dd = 'hub'; }, kiem: () => S.dd === 'hub' && ddKhu().dia_diem.filter(ddLo).length > 3 },
     { ma: 'gd_xem_nguoi', nhom: 'Giao diện mới', ten: 'Nút tròn và màn xem người khác',
       lam: ['Thử hàng nút phải dưới, «Sang tháng», nút Nhật ký góc trái trên.', 'Bấm một người để nói chuyện, rồi bấm «Xem» cạnh tên.', 'Đổi người ở dải trên, đổi mục bên trái, bấm «Thuộc tính».'],

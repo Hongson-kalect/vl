@@ -17,7 +17,7 @@
       e.stopPropagation(); U.el.hd.click(); const pop = document.getElementById('u-pop');     // danh sách hành động nổi ngay trên hàng nút
       if (pop && pop.classList.contains('mo')) { pop.style.left = (kh.clientWidth - pop.offsetWidth - 10) + 'px'; pop.style.top = Math.max(8, kh.clientHeight - pop.offsetHeight - hang.offsetHeight - 14) + 'px'; }
     }
-    else if (k === 'thang') { if (!S.dang) nghi(1); }
+    else if (k === 'thang') { if (!S.dang) NUTHD.sangThang(); }
     else if (k === 'qh') { U.st.tabHs = 'qh'; U.mo('hs'); }
     else U.mo(k);
   };
