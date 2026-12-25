@@ -20,6 +20,7 @@
 | Nắm tay | không rách lưới, ngón gập vào lòng | ✅ tay trái nam, nữ; ◐ nắm chưa thật kín khi soi gần |
 | Bấm các nút «(thật)» | thân thẳng, chân không trượt, đòn hướng ra trước | ✅ ảnh; ◐ mỗi động tác mới soi kỹ ở một trong hai người |
 | Kiếm 1, Kiếm 2 | tay phải nắm đúng chuôi, kiếm theo tay | ✅ soi gần bốn góc, nam và nữ |
+| Bổ kiếm, Hất chéo, Quét trả | co lại lấy đà, bước vào, kiếm đi một mạch rồi về thế thủ; vệt kiếm chỉ hiện lúc đánh | ✅ ảnh tám thời điểm, nam và nữ; mũi kiếm đỉnh 27–37 m/s ở 0,31–0,38 s; chân trên đất xê dịch 5–12 cm mỗi vòng (gồm xoay mũi chân) |
 | Xoay quanh nữ | hai tay đồng màu da, không còn đường đen | ✅ sáu góc mỗi tay |
 
 **Bộ hướng C (nam, `?kieu=c`, đã ngừng):**

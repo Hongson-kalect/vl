@@ -1,5 +1,5 @@
 """python bvh_doc.py xem a.bvh [...]                 in tư thế gốc + tốc độ tay chân theo thời gian
-python bvh_doc.py xuat vào.bvh ra.json [từ_giây đến_giây [đứng_yên.bvh]]   vị trí khớp (đơn vị = chiều dài chân) + hướng hông / ngực / đầu / bàn tay, 30 khung/giây, quay mặt về +z, chân chạm đất y = 0
+python bvh_doc.py xuat vào.bvh ra.json [từ_giây đến_giây [đứng_yên.bvh]]   vị trí khớp (đơn vị = chiều dài chân) + hướng hông / ngực / đầu / bàn tay, 30 khung/giây (đổi bằng biến môi trường FPS), quay mặt về +z, chân chạm đất y = 0
 Dữ liệu chuyển động người thật (Ohio State ACCAD, CC BY 3.0; CMU mocap.cs.cmu.edu) -> goc_nv.js chep()."""
 import sys, json, numpy as np
 def rot(ax, d):
@@ -41,7 +41,7 @@ if __name__ == '__main__' and sys.argv[1] == 'xem':
         n = max(1, round(.1 / dt))
         for k in ('LeftHand', 'RightHand', 'LeftFoot', 'RightFoot'): v = np.linalg.norm(np.diff((P[k] - P['Hips'])[::n], axis=0), axis=1) / chan / (n * dt); print(' ', k.ljust(10), ' '.join('%2.0f' % (x * 10) for x in v[:130]))
 elif __name__ == '__main__':
-    dt, P, R, G = doc(sys.argv[2]); a, b = (float(x) for x in sys.argv[4:6]) if len(sys.argv) > 5 else (0, 1e9); n = max(1, round(1 / 30 / dt)); ix = np.arange(round(a / dt), min(len(P['Hips']), round(b / dt) + 1), n)
+    dt, P, R, G = doc(sys.argv[2]); a, b = (float(x) for x in sys.argv[4:6]) if len(sys.argv) > 5 else (0, 1e9); n = max(1, round(1 / float(__import__("os").environ.get("FPS", 30)) / dt)); ix = np.arange(round(a / dt), min(len(P['Hips']), round(b / dt) + 1), n)
     chan = np.linalg.norm(G['LeftLeg'] - G['LeftUpLeg']) + np.linalg.norm(G['LeftFoot'] - G['LeftLeg']); co = np.percentile(np.concatenate([P['LeftFoot'][ix, 1], P['RightFoot'][ix, 1]]), 8)
     def nen(a, b): x = (G[a] - G[b]) * [1, 0, 1]; x = x / np.linalg.norm(x); return np.stack([x, [0, 1, 0], np.cross(x, [0, 1, 0])], 1)   # trục người trong tư thế gốc (Ohio State: khung hông lệch 90 độ so với ngực)
     N = dict(Hips=nen('LeftUpLeg', 'RightUpLeg'), Spine1=nen('LeftArm', 'RightArm'))

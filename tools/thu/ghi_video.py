@@ -23,5 +23,5 @@ class H(BaseHTTPRequestHandler):
         open(os.path.join(D, '%05d.jpg' % i), 'wb').write(b); self.dau()
 s = ThreadingHTTPServer(('127.0.0.1', 8899), H); s.serve_forever()
 print('khung', len(os.listdir(D)))
-r = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '30', '-i', os.path.join(D, '%05d.jpg'), '-vf', 'scale=' + CO + ':in_range=pc:out_range=tv,format=yuv420p', '-color_range', 'tv', '-c:v', 'libx264', '-profile:v', 'baseline', '-crf', '25', '-movflags', '+faststart', RA])
+r = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', sys.argv[4] if len(sys.argv) > 4 else '30', '-i', os.path.join(D, '%05d.jpg'), '-vf', 'scale=' + CO + ':in_range=pc:out_range=tv,format=yuv420p', '-color_range', 'tv', '-c:v', 'libx264', '-profile:v', 'baseline', '-crf', '25', '-movflags', '+faststart', RA])
 print('ffmpeg', r.returncode, os.path.getsize(RA) // 1000, 'KB')

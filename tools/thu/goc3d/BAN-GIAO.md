@@ -34,5 +34,7 @@
    - Bộ xương nay 50 xương (thêm đốt thứ ba cho 8 ngón).
    - **Động tác quay từ người thật (2026-12-25):** `bvh_doc.py` đổi BVH thành `thu_tran_3d/dong_that/*.json`, `nv.chep(F, t)` gắn lên người. Đã có: đá trước, đá vòng, đá ngang, đấm thẳng (Ohio State), hai đoạn kiếm (CMU). Nguồn, giấy phép: `thu_tran_3d/dong_that/NGUON.md`. File gốc tải về ở `tai/mocap/` (không commit). Bộ Ohio State phải kèm `Male2_A1_Stand.bvh` làm mốc, thiếu thì gập lưng. Chờ người dùng so với bản tự dựng.
    - Kiếm tạm đã gắn tay phải (`n.kiem` trong `goc.html`), tay nắm đúng chuôi.
+   - **Người dùng chốt: dựng đòn từ bản quay người thật, theo 12 nguyên tắc hoạt hình.** Ba đòn kiếm đầu: bổ kiếm (CMU 02_07), hất chéo (02_08), quét trả (02_09). `goc_don.js`: thân và tay lấy từ người thật, lớp chỉnh thêm lấy đà, nhịp, bước chân, trọng tâm, trễ từng khớp, tay đối trọng; nam nặng, nữ nhanh hơn 10%. `goc_vet.js`: vệt kiếm. Thêm đòn: cắt khung bằng `FPS=60 python bvh_doc.py xuat ...`, khai báo trong `DON`. Đang chờ góp ý.
+   - Quay 60 khung/giây: thêm `60` cuối lệnh `ghi_video.py` và tham số thứ ba của `GOC.phim`.
 2. Cầm kiếm đánh thử: gắn kiếm vào tay phải, 2–3 đòn đơn lấy từ kho đòn đã có. Xong khi có video đòn đánh, tay nắm đúng chuôi, đòn dứt khoát và nhanh. Ngón tay đã có xương riêng; `the(P)` nhận khoá thế, cần thêm hướng lưỡi kiếm.
 3. Sau cả hai: thử đưa vào trận 3D, đo số khung hình trên điện thoại.
