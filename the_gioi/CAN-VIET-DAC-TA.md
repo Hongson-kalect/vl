@@ -41,7 +41,7 @@
 | D06 | Giờ chơi đầu và các xuất thân | cao | — | ✅ `183`, đã chốt §7 2026-12-23; đã xếp vào `KE-HOACH-CODE-EA.md` đợt 6–7 (2026-12-23) |
 | D07 | Chặng cuối: nấc 8 tới 19, đại kiếp, kết ván | vừa | D02 | ⬜ |
 | D08 | Cơ chế mở theo cảnh giới còn thiếu | thấp | D01, D02 | ⬜ |
-| D09 | Giao diện tổng thể, màn hình điện thoại | vừa | — | ◐ `190` bản 26 (§4.0, §4.0a22, §4.0a21, §4.0a20, §4.0a19, §4.0a18, §4.0a17, §4.0a16, §4.0a15, §4.0a14, §4.0a13, §4.0a12, §4.0a11, §4.0a10, §4.0a9, §4.0a8, §4.0a7, §4.0a6, §4.0a5, §4.0a4, §4.0a3, §4.0a2, §4.0a, §4.0b, mẫu `demo/xem/mau_giao_dien.html`), chờ người dùng xem bản 16 |
+| D09 | Giao diện tổng thể, màn hình điện thoại | vừa | — | ◐ `190` bản 27 (§4.0, §4.0a22, §4.0a21, §4.0a20, §4.0a19, §4.0a18, §4.0a17, §4.0a16, §4.0a15, §4.0a14, §4.0a13, §4.0a12, §4.0a11, §4.0a10, §4.0a9, §4.0a8, §4.0a7, §4.0a6, §4.0a5, §4.0a4, §4.0a3, §4.0a2, §4.0a, §4.0b, mẫu `demo/xem/mau_giao_dien.html`), chờ người dùng xem bản 16 |
 | D10 | Âm thanh | thấp | D09 | ⬜ |
 
 D02, D03, D04 cùng cộng vào sức mạnh, nên dùng chung một bảng «tổng cộng thêm» theo từng cảnh giới. Bảng đó đặt ở D02, hai phiếu kia trỏ về.

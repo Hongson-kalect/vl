@@ -87,3 +87,7 @@
 #mat{width:112px;height:146px;left:0}#mat::before{height:100%;background-position:50% 100%}#mat::after{right:14px;top:16px}#nv .so{left:108px}}
 #nv .bac{display:inline-flex!important;align-items:center;gap:4px;white-space:nowrap}#nv .bac .ict{width:18px;height:18px;margin:0}#mat::after{right:44px;top:34px}.cs1 b .ict{width:.95em;height:.95em}
 @media(max-height:500px){.hop{grid-template-columns:87px minmax(0,1fr)}#nv .bac .ict{width:15px;height:15px}#mat::after{right:26px;top:20px}}
+/* bản 27: menu trái thoáng hơn; icon trang nhân vật chỉ còn cỡ chữ, nằm trước nhãn nhỏ */
+.hop{grid-template-columns:136px minmax(0,1fr)}.hop nav{padding:20px 0}.hop nav button,.hop nav .to{flex:0 0 46px;gap:12px;padding:0 12px 0 20px!important}.hop nav .ict{width:17px;height:17px}
+.cs1 .ict{width:14px;height:14px}.cs1{column-gap:7px!important}
+@media(max-height:500px){.hop{grid-template-columns:104px minmax(0,1fr)}.hop nav{padding:8px 0}.hop nav button,.hop nav .to{flex:0 1 39px;gap:8px;padding:0 6px 0 13px!important}.hop nav .ict{width:13px;height:13px}.cs1 .ict{width:12px;height:12px}.cs1{column-gap:5px!important}}

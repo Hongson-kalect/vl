@@ -1519,3 +1519,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: 190 bản 23–24 (§4.0a19–20): chân dung ghép lớp theo nét truyện (t313), trang trí + hiệu ứng bốn mảng (tt_canh/khung/menu/trong), nền trong nhà + hình bản đồ, trận mới (t314). Đang tách lớp 8 người mới.
 - 2026-12-25: 190 bản 25 (§4.0a21): giao diện nhẹ (nhe.css), bỏ chấm in/tia/nút nghiêng/viền dày, menu trái hẹp, nền người núi mực nhạt.
 - 2026-12-25: 190 bản 26 (§4.0a22): menu trái icon ngang hàng tên, icon nhỏ 20 %, hình nhân vật lớn trở lại góc trái dưới.
+- 2026-12-25: 190 bản 27: menu trái thoáng hơn, icon trang nhân vật thu về cỡ chữ.

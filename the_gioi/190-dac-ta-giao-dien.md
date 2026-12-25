@@ -180,6 +180,7 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 ### 4.0a22 Bản 26: chỉnh theo người dùng (2026-12-25)
 
 - Menu trái: icon nằm ngang hàng với tên (cột 112 px, điện thoại 87 px). Mọi icon nhỏ đi khoảng 20 %.
+- Bản 27: menu trái thoáng hơn (cột 136 px, điện thoại 104 px, cách mép rộng hơn); icon trang nhân vật còn 14 px, điện thoại 12 px, tức cỡ chữ.
 - Hình nhân vật lớn trở lại góc trái dưới, không khung, đứng cạnh thanh chỉ số; bấm vào vẫn mở menu. Thay ô chân dung nhỏ của bản 25.
 
 ### 4.0a21 Bản 25: giao diện nhẹ (2026-12-25, chờ người dùng xem)
