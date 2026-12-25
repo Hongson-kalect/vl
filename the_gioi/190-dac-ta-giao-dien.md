@@ -177,6 +177,15 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
+### 4.0a14 Bản 18: kiểu «ô lớn ở giữa» (2026-12-25, chờ người dùng chọn)
+
+Người dùng vẽ phác: nơi lớn ở giữa, càng ra rìa ô càng nhỏ và nhiều ô hơn trên cùng chiều cao; so với kiểu ba hàng.
+
+- Cột giữa 2 ô lớn; hai cột kế 3 ô; ngoài cùng 4 ô nhỏ. Điện thoại nằm ngang: 1 / 2 / 3. Mở màn đứng ở giữa, vuốt sang hai bên.
+- Ai vào giữa: nơi thế lực, có quy mô; không đủ thì lấy nơi thường lớn nhất. Trên 12 nơi: thế lực còn lại vào cột 3 ô, nơi thường vào cột 4 ô. Tab Nhà võ giả: nhà mình ở giữa, người quen kế bên, người lạ ra ngoài. Hai bên còn từ 6 nơi trở xuống thì gộp vào hai cột.
+- Đổi kiểu ở dòng «Cách xếp» của thanh xem mẫu, hoặc `&kx=hang`. Ảnh so: `tools/thu/so_sanh_xep_o.jpg`.
+- Đổi lại: thứ tự không còn theo loại (chợ cạnh chợ, y quán cạnh đan phường); ở Lối tắt, nơi «có việc» không còn đứng đầu mà chỉ có chấm than.
+
 ### 4.0a13 Bản 17: tối đa ba hàng, vuốt ngang (2026-12-25, chờ người dùng xem)
 
 Người dùng chốt: bố cục thoáng như tab Khu phố của thôn; không dồn thành bốn hàng nhỏ; bỏ icon trước tên; bỏ nhãn nhóm («Mua bán», «Ăn ở, nghe chuyện»); lấy khung đó làm khung tên địa điểm; số người hiện giữa hình.
