@@ -355,3 +355,13 @@ html.gd #u-bando .bm-svg rect[mask]{fill:#e6ddc6}
 html.gd #u-khung :is(#u-odo,#u-bando) button{min-width:36px;min-height:34px;padding:2px 9px;font:12.5px Alegreya,serif;color:var(--muc);background:#fbf7eaee;border:1px solid #2a221944;border-radius:6px}
 html.gd #u-khung #u-odo button.son{background:var(--son);color:#f4eedd;border:0}
 html.gd #u-khung #u-odo .tt{background:#fbf7eaf2;border-color:#2a221933;font-size:12.5px}
+/* ========== trận theo mẫu: hai người đứng đối nhau, vòng dưới chân ========== */
+html.gd #u-khung:has(#u-hoi.mo .gd-san) :is(#u-top,#u-tc,#sm_mini,#gd-chi,#gd-trai,#gd-phai,#gd-sang){display:none!important}
+html.gd #u-khung #u-hoi:has(.gd-san) .hop{position:absolute;left:0;right:0;top:0;bottom:0;width:auto;height:auto;max-width:none;max-height:none;margin:0;transform:none;border:0;border-radius:0;box-sizing:border-box;padding:8px clamp(130px,19%,240px) 6px;overflow:auto;scrollbar-width:none;font-size:12.5px}
+html.gd #u-khung #u-hoi:has(.gd-san) .cd:not(.gd-san .cd){display:none}
+.gd-san figure{position:absolute;bottom:0;margin:0;width:clamp(120px,18%,230px);height:min(80%,460px);pointer-events:none;z-index:1}
+.gd-san figure.ta{left:4px}.gd-san figure.di{right:4px}.gd-san figure.di>*{transform:scaleX(-1)}
+.gd-san figure::after{content:"";position:absolute;left:6%;right:6%;bottom:6px;height:26px;border-radius:50%;border:3px solid #3c7a4c;background:#3c7a4c22;z-index:2}
+.gd-san figure.di::after{border-color:#b0412e;background:#b0412e22}
+html.gd #u-khung #u-hoi:has(.gd-san) .hop .log{max-height:34vh!important;font-size:12px}
+html.gd #u-khung #u-hoi:has(.gd-san) .hop .u-btn,html.gd #u-khung #u-hoi:has(.gd-san) .hop .btn{min-height:34px;padding:2px 10px;font-size:12.5px}

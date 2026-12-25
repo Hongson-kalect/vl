@@ -10,11 +10,19 @@
   const VAT0 = ['Thuốc cầm máu', 'Rượu Thuốc'], vatDs = () => VAT0.concat(window.CTC ? CTC.danTran() : []);   // G10.3: + đan hồi HP chế tác đang có trong túi
 
   const gs = x => (Math.round(x * 10) / 10).toFixed(1).replace('.', ',');
+  // giao diện mới: hai hình người đứng đối nhau, vòng dưới chân (mẫu «Trận»). Địch không có trong danh sách NPC thì dựng mặt theo tên; thú thì không có hình.
+  const gdSan = k => {
+    if (!document.documentElement.classList.contains('gd') || !window.cdFull) return '';
+    const di = k.dich || {}, p = typeof NPCS !== 'undefined' && NPCS.find(q => q.ten === di.ten);
+    const bam = [...String(di.ten || '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+    const dich = p ? cdFull(p) : di.bk === 'thu' ? '' : cdFull({ id: 'gd_dich_' + bam, ten: di.ten, cv: 'Thổ phỉ', gioi: 'nam', tuoi: 'lon', cdSeed: bam });
+    return `<div class="gd-san"><figure class="ta">${S.hero ? cdFull(S.hero) : ''}</figure><figure class="di">${dich}</figure></div>`;
+  };
   window.veTran = function (bat) {
     const k = bat.kq, ta = k.ta || {}, di = k.dich || {}, n = k.nhip || [];
     const hp0Ta = ta.hp0 || ta.hpMax, hp0Di = di.hpMax, toc = bat.toc || 2;
     const kyTa = ta.ky || [], cuoi = n[n.length - 1] || {}, the0 = window.CHIEN ? Math.round(CHIEN.CF.the.batDau * 100) : 70;
-    let h = `<div class="bat">${thanh('Bạn', `đánh thường: ${esc(ta.thuong || 'Tay không')}${ta.huong ? ' · hướng ' + esc(ta.huong) : ''}${kyTa.length ? ' · Slot: ' + esc(kyTa.join(', ')) : ''}`, bat.xem ? ta.hp : hp0Ta, ta.hpMax, 'var(--ok)', 'tr_ta', bat.xem && cuoi.theTa != null ? cuoi.theTa : the0)}${thanh(di.ten || bat.ten, `nấc ${bat.lv}${di.bac ? ' · ' + esc(di.bac) : ''} · ${esc(heTen(di.he))}${bkTen(di.bk) ? ' · ' + esc(bkTen(di.bk)) : ''}${(di.ky || []).length ? ' · ' + esc(di.ky.join(', ')) : ''}`, bat.xem ? di.hp : hp0Di, di.hpMax, 'var(--bad)', 'tr_di', bat.xem && cuoi.theDich != null ? cuoi.theDich : the0)}</div>`;
+    let h = gdSan(k) + `<div class="bat">${thanh('Bạn', `đánh thường: ${esc(ta.thuong || 'Tay không')}${ta.huong ? ' · hướng ' + esc(ta.huong) : ''}${kyTa.length ? ' · Slot: ' + esc(kyTa.join(', ')) : ''}`, bat.xem ? ta.hp : hp0Ta, ta.hpMax, 'var(--ok)', 'tr_ta', bat.xem && cuoi.theTa != null ? cuoi.theTa : the0)}${thanh(di.ten || bat.ten, `nấc ${bat.lv}${di.bac ? ' · ' + esc(di.bac) : ''} · ${esc(heTen(di.he))}${bkTen(di.bk) ? ' · ' + esc(bkTen(di.bk)) : ''}${(di.ky || []).length ? ' · ' + esc(di.ky.join(', ')) : ''}`, bat.xem ? di.hp : hp0Di, di.hpMax, 'var(--bad)', 'tr_di', bat.xem && cuoi.theDich != null ? cuoi.theDich : the0)}</div>`;
     h += `<p class="m" style="margin:2px 0">⏱ <b id="tr_clk">${gs(bat.xem ? k.giay : (bat.clk || 0))}</b> / ${gs(k.giay)} giây${bat.xem ? '' : `<span id="tr_tocw"> · tốc độ <span id="tr_tocs">${toc}</span>×</span>`}</p>`;
     h += `<div class="log" id="tr_log" style="max-height:260px;overflow:auto">${n.map((x, i) => `<p data-i="${i}" class="${x.ai === 'ta' ? (x.crit ? 'g' : '') : 'b'}" style="${bat.xem ? '' : 'display:none'}${x.ai === 'dich' ? ';opacity:.85' : ''}"><span class="m">[${gs(x.t || 0)} s]</span> ${x.crit ? '💥 ' : ''}${esc(x.ghi || '').replace('(khắc kình)', '<b style="color:#2f7a46">(khắc kình)</b>').replace('(bị khắc kình)', '<b style="color:#a02a2a">(bị khắc kình)</b>')}</p>`).join('')}</div>`;
     h += `<p id="tr_kq" class="${bat.win ? 'g' : 'b'}" style="${bat.xem ? '' : 'display:none'}">Kết quả: ${bat.win ? (k.thuLiem ? 'thắng, thu liễm không lấy mạng' : 'thắng') : 'thua, bị thương, rút lui'} sau ${gs(k.giay)} giây${k.hetGio ? ' (hết giờ, so khí huyết)' : ''}, ${k.luot} đòn (khí huyết còn ${S.hp}/${mx('khi_huyet')})${(k.dungVat || []).length ? ' · đã dùng ' + esc(k.dungVat.join(', ')) : ''}</p>`;
