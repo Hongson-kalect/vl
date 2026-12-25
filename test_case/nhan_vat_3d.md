@@ -10,7 +10,14 @@
 | Bật tắt Áo | thân hiện đủ, mặc lại không hở | ◐ |
 | Mở trên điện thoại | mượt | ⬜ |
 
-**Bộ hướng C (nam, mặc định khi mở `goc.html`):**
+**Bản Tripo nguyên màu (mặc định khi mở `goc.html`):**
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Sáu động tác, nam và nữ | màu như Tripo, không áo tóc thêm | ✅ |
+| Xoay quanh nữ | hai tay đồng màu da, không còn đường đen | ✅ sáu góc mỗi tay |
+
+**Bộ hướng C (nam, `?kieu=c`, đã ngừng):**
 
 | Làm gì | Mong đợi | Đã kiểm |
 |---|---|---|

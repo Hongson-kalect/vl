@@ -7,8 +7,8 @@ from mathutils.bvhtree import BVHTree
 AI = sys.argv[sys.argv.index('--') + 1]
 ao = bpy.data.objects['Armature']; than = bpy.data.objects['than_' + AI]; P = {b.name[9:]: np.array(b.head_local) for b in ao.data.bones}; E = {b.name[9:]: np.array(b.tail_local) for b in ao.data.bones}
 X = lambda h: tuple((int(h[i:i + 2], 16) / 255) ** 2.2 for i in (1, 3, 5))
-MAU = {'nam': dict(ao='#41658f', quan='#34506f', co='#ded6bd', dai='#cdbf98', bang='#75704f', giay='#6a6245', de='#2f2a20', da='#d9a57c'),
-       'nu': dict(ao='#8c3230', quan='#6d2a2b', co='#e2d8c4', dai='#6f2526', bang='#75704f', giay='#6a6245', de='#2f2a20', da='#e2b492')}[AI]
+MAU = {'nam': dict(ao='#476491', quan='#3c557d', toi='#232c40', co='#e6e2cf', dai='#d8cfae', bang='#737a4e', giay='#6d7049', de='#2f2a20', da='#e8b394'),
+       'nu': dict(ao='#8c3230', quan='#6d2a2b', toi='#3a1819', co='#e2d8c4', dai='#6f2526', bang='#75704f', giay='#6a6245', de='#2f2a20', da='#e2b492')}[AI]
 MAU = {k: X(v) for k, v in MAU.items()}; nu = AI == 'nu'; VT = {'Trai': 1, 'Phai': -1}
 rng = np.random.default_rng(5)
 

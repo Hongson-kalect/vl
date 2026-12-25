@@ -7,15 +7,18 @@
 import * as THREE from 'three';
 import { napXbot, napNV, vien } from './goc_nv.js';
 import { DONG } from './goc_dong.js';
-/* Xem nhân vật ghép lớp (goc_nv.js) tập động tác (goc_dong.js). ?kieu=cu (bộ tả thực cũ)&dt=chay&co=nho&vien=0&quay=0&ao=0&toc=bui|dai|0 */
+/* Xem nhân vật ghép lớp (goc_nv.js) tập động tác (goc_dong.js). ?kieu=tripo|cu|c&dt=chay&co=nho&vien=0&quay=0&ao=0&toc=bui|dai|0 */
 const q = new URLSearchParams(location.search), R = new THREE.WebGLRenderer({ antialias: true }); document.body.append(R.domElement);
 const S = new THREE.Scene(); S.background = new THREE.Color(0xe9e2cf); S.fog = new THREE.Fog(0xe9e2cf, 14, 30); const cam = new THREE.PerspectiveCamera(30, 1, .1, 100);
-const cuT = q.get('kieu') === 'cu'; S.add(new THREE.HemisphereLight(0xffffff, 0x9a92a0, cuT ? 1.9 : 1.15)); const D = new THREE.DirectionalLight(0xfff1d8, cuT ? 2.1 : 2.9); D.position.set(3.2, 4, 3); S.add(D);
+const kieu = q.get('kieu') || 'tripo', cuT = kieu !== 'c';   // tripo = thân Tripo nguyên màu, không áo tóc tự làm; cu = thêm áo tóc tả thực; c = ít mặt, mảng phẳng
+ S.add(new THREE.HemisphereLight(0xf2f4ff, 0x8a86a8, cuT ? 1.9 : 1.25)); const D = new THREE.DirectionalLight(0xfff1dc, cuT ? 2.1 : 2.3); D.position.set(cuT ? 2.5 : -2.6, 4, cuT ? 4 : 3.6);
+if (!cuT) { R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; D.castShadow = true; D.shadow.mapSize.set(2048, 2048); const c = D.shadow.camera; c.left = c.bottom = -1.6; c.right = c.top = 1.6; c.near = 1; c.far = 12; D.shadow.bias = -.0012; D.shadow.normalBias = .012; D.target.position.set(0, .9, 0); S.add(D.target); }   // bóng đổ thật: dải đai in lên vạt, cằm in lên cổ
+S.add(D);
 // nền gạch: trôi theo tốc độ đi, chạy để thấy chân bám đất
 const gc = document.createElement('canvas'); gc.width = gc.height = 256; { const x = gc.getContext('2d'); x.fillStyle = '#cdbf9f'; x.fillRect(0, 0, 256, 256); x.strokeStyle = '#b7a884'; x.lineWidth = 3; x.strokeRect(0, 0, 256, 256); x.fillStyle = 'rgba(120,100,60,.10)'; for (let i = 0; i < 60; i++) x.fillRect((i * 71) % 250, (i * 113) % 250, 5, 2); }
 const gt = new THREE.CanvasTexture(gc); gt.wrapS = gt.wrapT = THREE.RepeatWrapping; gt.repeat.set(36, 36); gt.anisotropy = 8; gt.colorSpace = THREE.SRGBColorSpace; const nen = new THREE.Mesh(new THREE.PlaneGeometry(36, 36), new THREE.MeshBasicMaterial({ map: gt })); nen.rotation.x = -Math.PI / 2; S.add(nen);
 const bong = []; const { X, clips } = await napXbot(); S.add(X); const KC = cuT ? '' : 'c_', f = (l, a, k) => k === '0' ? null : `nv/${l}_${KC}${a}${k ? '_' + k : ''}.glb`, tocQ = q.get('toc') || 'dai';
-const NV = await Promise.all((KC ? [['nam', 0]] : [['nam', -.55], ['nu', .55]]).map(([ai, x]) => napNV({ ai, x, than: f('goc', ai, ''), ao: f('vo_phuc', ai, q.get('ao') === '0' ? '0' : ''), toc: f('toc', ai, tocQ) })));
+const NV = await Promise.all((KC ? [['nam', 0]] : [['nam', -.55], ['nu', .55]]).map(([ai, x]) => napNV({ ai, x, nguyen: kieu === 'tripo', than: f('goc', ai, ''), ao: kieu === 'tripo' ? null : f('vo_phuc', ai, q.get('ao') === '0' ? '0' : ''), toc: kieu === 'tripo' ? null : f('toc', ai, tocQ) })));
 for (const n of NV) { S.add(n.g); const b = new THREE.Mesh(new THREE.CircleGeometry(.34, 28), new THREE.MeshBasicMaterial({ color: 0x5a4a2c, transparent: true, opacity: .28, depthWrite: false })); b.rotation.x = -Math.PI / 2; b.position.y = .004; S.add(b); bong.push(b); }
 const M = new THREE.AnimationMixer(X), H = {}; for (const c of clips) H[c.name] = M.clipAction(c);
 let dt0 = q.get('dt') || 'dung', t = 0, cu = null, tCu = 9, nho = q.get('co') === 'nho', quay = q.get('quay') !== '0', goc = +(q.get('goc') || .35), nhip = +(q.get('nhip') || 1), quayPhim = false, xa = 13, macAo = q.get('ao') !== '0', toc = tocQ;
@@ -24,9 +27,9 @@ const b = document.getElementById('b'), nut = (c, f) => { const e = document.cre
 function choi(k) { cu = chup(); tCu = 0; dt0 = k; t = 0; M.stopAllAction(); if (DONG[k].clip) H[DONG[k].clip].reset().play(); for (const i in nk) nk[i].className = i === k ? 'on' : ''; }
 for (const k in DONG) nk[k] = nut(DONG[k].ten, () => choi(k)); b.append(document.createElement('i'));
 const bat = (e, v) => { e.className = v ? 'on' : ''; };
-bat(nut('Áo', async e => { macAo = !macAo; bat(e, macAo); for (const n of NV) await n.mac('ao', macAo ? f('vo_phuc', n.ai, '') : null); }), macAo);
-nut('Tóc: đổi kiểu', async () => { toc = { dai: 'bui', bui: '0', 0: 'dai' }[toc]; for (const n of NV) await n.mac('toc', f('toc', n.ai, toc)); });
-bat(nut('Cỡ trong trận', e => { nho = !nho; bat(e, nho); }), nho); bat(nut('Viền mực', e => { const o = !vien[0].visible; vien.forEach(v => v.visible = o); bat(e, o); }), 1); bat(nut('Xoay', e => { quay = !quay; bat(e, quay); }), quay); nut('Chậm 1/4', e => { nhip = nhip === 1 ? .25 : 1; bat(e, nhip !== 1); });
+if (kieu !== 'tripo') { bat(nut('Áo', async e => { macAo = !macAo; bat(e, macAo); for (const n of NV) await n.mac('ao', macAo ? f('vo_phuc', n.ai, '') : null); }), macAo);
+nut('Tóc: đổi kiểu', async () => { toc = { dai: 'bui', bui: '0', 0: 'dai' }[toc]; for (const n of NV) await n.mac('toc', f('toc', n.ai, toc)); }); }
+bat(nut('Cỡ trong trận', e => { nho = !nho; bat(e, nho); }), nho); bat(nut('Viền mực', e => { const o = !vien[0].visible; vien.forEach(v => v.visible = o); bat(e, o); }), kieu === 'cu'); bat(nut('Xoay', e => { quay = !quay; bat(e, quay); }), quay); nut('Chậm 1/4', e => { nhip = nhip === 1 ? .25 : 1; bat(e, nhip !== 1); });
 if (q.get('vien') === '0') vien.forEach(v => v.visible = false);
 function ve(d) {
   const A = DONG[dt0]; t += d; if (A.clip) { M.update(d); X.updateMatrixWorld(true); } gt.offset.y -= (A.toc || 0) * d;   // ô gạch 1 m

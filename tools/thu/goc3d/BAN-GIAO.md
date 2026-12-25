@@ -26,7 +26,9 @@
 
 ## Việc tiếp
 1. Phối tóc và áo: bộ tả thực đầu tiên bị chê xấu, người dùng **chốt hướng C (ít mặt, mảng phẳng)** 2026-12-25. Đã dựng xong NAM hướng C (thân + võ phục + 2 kiểu tóc, ~3.200 mặt, không ảnh màu), đã gửi ảnh, **chờ duyệt**. Duyệt rồi thì dựng NỮ (`lam.sh nu`: số đo nữ có sẵn trong mã nhưng chưa chạy lần nào).
-   - **Người dùng chê bộ nam C nặn tay là "nhìn sợ" (2026-12-25).** Bản nặn lại theo số đo (`lam_c.py`, `lam_c_dau.py`, `c_chung.py`, `goc_nv.js`, `goc.html`, GLB C) còn lỗi vệt mặt, bóng nẹp cổ: để nguyên trong máy, chưa commit.
+   - **Người dùng chê bộ nam C nặn tay là "nhìn sợ" (2026-12-25).** Bản nặn lại theo số đo (`lam_c.py`, `lam_c_dau.py`, `c_chung.py`, `goc_nv.js`, `goc.html`, GLB C) còn lỗi vệt mặt, bóng nẹp cổ, đã ngừng làm.
    - Đưa thẳng ảnh mẫu C (cả người mặc đồ) cho máy dựng một khối: sát mẫu hơn hẳn (`ca_nguoi.py`, ảnh `tai/nam_ca_nguoi.jpg`). Chưa gắn xương; tóc, áo dính liền thân. Tripo làm việc tương tự tốn 30 điểm / người, **chưa được phép tiêu**. Đang chờ người dùng chọn.
+   - **Người dùng chốt (2026-12-25): tạm dùng BẢN TRIPO nguyên màu**, không áo tóc tự làm. Hình bị chê là do phần tự tô, tự nắn, không phải bản Tripo. `goc.html` mặc định mở bản này (`?kieu=cu` áo tóc tả thực, `?kieu=c` nặn tay, đã bỏ).
+   - Đã xoá đường đen ở hai tay nữ: `va_tay_nu.py` → `nu_mau_sua.jpg` (ảnh gốc `nu_mau.jpg` giữ nguyên). Dựng lại nữ thì dùng `nu_mau_sua.jpg`.
 2. Cầm kiếm đánh thử: gắn kiếm vào tay phải, 2–3 đòn đơn lấy từ kho đòn đã có. Xong khi có video đòn đánh, tay nắm đúng chuôi, đòn dứt khoát và nhanh. Ngón tay đã có xương riêng; `the(P)` nhận khoá thế, cần thêm hướng lưỡi kiếm.
 3. Sau cả hai: thử đưa vào trận 3D, đo số khung hình trên điện thoại.
