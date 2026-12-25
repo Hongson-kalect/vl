@@ -177,6 +177,14 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
+### 4.0a23 Bản 28: rà theo skill frontend-design (2026-12-25)
+
+- **Màu:** giấy lạnh `#eff1eb`, mực xanh xám `#1f2928`, chữ phụ `#505b59`; đỏ son chỉ để đánh dấu (tab đang chọn, dấu báo, nút chính nguy hiểm). Thay bộ kem + đỏ gạch của bản 25 vì đó là kiểu mặc định hay gặp, không riêng của thủy mặc.
+- **Đọc được:** chữ trên điện thoại từ 11 px; phần trống của thanh chỉ số tối lại để số luôn rõ; chữ mục không chọn, mục «?» đậm hơn.
+- **Bấm được:** nút nhìn vẫn nhỏ nhưng vùng nhận bấm nới thêm. Đo ở 812×375: nút góc 43×35 (cũ 32×30), sang tháng 107×40, dấu ✕ 43×42, «18 nơi» cao 41 (cũ 17), tab túi đồ cao 37 (cũ 21).
+- Có viền chọn khi dùng bàn phím; tắt chuyển động khi máy đặt giảm chuyển động.
+- **Chưa xử lý:** nút tròn hai bên chỉ có tên khi rê chuột, điện thoại không rê được nên người mới không biết nút nào là gì.
+
 ### 4.0a22 Bản 26: chỉnh theo người dùng (2026-12-25)
 
 - Menu trái: icon nằm ngang hàng với tên (cột 112 px, điện thoại 87 px). Mọi icon nhỏ đi khoảng 20 %.
