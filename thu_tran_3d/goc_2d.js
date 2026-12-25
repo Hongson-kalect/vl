@@ -90,11 +90,17 @@ export function khung2(id, nv, t) {
 // ---- nối đòn: từ cuối đòn trước đi thẳng vào thế lấy đà của đòn sau, không về thế thủ
 // CUA[id] = [vào: giây 2D lúc đã vào thế nén, ra: giây 2D lúc đánh xong (hai chân đã chạm đất), chân nào giữ nguyên chỗ khi nối tiếp]
 const CUA = { kd_dam_giua: [.19, .47, 'Right'], kd_nhay_bo: [.12, .75, 'Right'], kd_nhay_hat: [.18, .90, 'Right'], kd_luot_chem: [.22, .86, 'Left'], kd_cheo_xuong: [.235, .56, 'Right'], kd_quet_giua: [.245, .54, 'Right'] };
+// ngắt trên không: đòn nhảy RỜI được trong khoảng [từ, tới] giây 2D (đã đánh xong, còn ở cao); đòn VÀO được trên không thì cắt đoạn đầu, bắt đầu từ [giây 2D vào, giây 2D chân chạm đất]
+const KHONG_RA = { kd_nhay_hat: [.50, .70] }, KHONG_VAO = { kd_nhay_bo: [.44, .60], kd_cheo_xuong: [.25, .43], kd_quet_giua: [.18, .38], kd_dam_giua: [.15, .34] };
 export const NOI = {
   noi_1: { ten: 'Nối: nhảy bổ, nhảy chém lên, lướt chém', chuoi: ['kd_nhay_bo', 'kd_nhay_hat', 'kd_luot_chem'] },
   noi_2: { ten: 'Nối: đâm giữa, nhảy bổ, lướt chém', chuoi: ['kd_dam_giua', 'kd_nhay_bo', 'kd_luot_chem'] },
   noi_3: { ten: 'Nối: lướt chém, đâm giữa, nhảy chém lên', chuoi: ['kd_luot_chem', 'kd_dam_giua', 'kd_nhay_hat'] },
   noi_4: { ten: 'Nối: chéo xuống, quét ngang, lướt chém', chuoi: ['kd_cheo_xuong', 'kd_quet_giua', 'kd_luot_chem'] },
+  noi_6: { ten: 'Trên không: nhảy chém lên, bổ xuống luôn', chuoi: ['kd_nhay_hat', 'kd_nhay_bo'] },
+  noi_7: { ten: 'Trên không: nhảy chém lên, chém chéo luôn', chuoi: ['kd_nhay_hat', 'kd_cheo_xuong'] },
+  noi_8: { ten: 'Trên không: nhảy chém lên, quét ngang luôn', chuoi: ['kd_nhay_hat', 'kd_quet_giua'] },
+  noi_9: { ten: 'Trên không: nhảy chém lên, đâm luôn', chuoi: ['kd_nhay_hat', 'kd_dam_giua'] },
   noi_5: { ten: 'Nối: quét ngang, chéo xuống, nhảy chém lên, nhảy bổ', chuoi: ['kd_quet_giua', 'kd_cheo_xuong', 'kd_nhay_hat', 'kd_nhay_bo'] },
 };
 const giay3 = (id, ai, g) => { const { r, h } = bang(id), x = kep(g / h, 0, r.length - 1.001), i = Math.floor(x); return (r[i] + (r[i + 1] - r[i]) * (x - i)) * KIEU[ai].nhip; };   // ngược của giay2
@@ -105,9 +111,15 @@ const LICH = {};
 // { id, t0: giây 3D của đòn lúc bắt đầu, bd: lúc bắt đầu trên trục chung, tron: thời gian trộn vào, z: dời tới, xa: góc kiếm phải đi, a, b: khung hai đầu }
 function moiNoi(T, k, ai, u) { const nv = { ai }, vao = giay3(k, ai, CUA[k][0]), a = khung2(T.id, nv, u), b = khung2(k, nv, vao), ch = CUA[T.id][2], xa = huongKiem(a).angleTo(huongKiem(b)) / RAD, U = a.tay.Right.u, N = b.tay.Right.u, nang = N.y / N.length() > .4 && U.angleTo(N) > 100 * RAD, tron = .13 + .13 * kep(xa / 180, 0, 1) + (nang ? .05 : 0);   // kiếm càng xa chỗ cần tới thì nhịp đưa kiếm càng dài
   return { id: k, t0: vao - tron, bd: T.bd + u - T.t0, tron, z: T.z + a.chan[ch].p.z - b.chan[ch].p.z, xa, a, b, nang }; }
+// như moiNoi nhưng đang trên không: nối theo hông, độ cao còn dư rơi dần về 0 đúng lúc đòn mới chạm đất (giữ vận tốc rơi sẵn có)
+function moiNoiKhong(T, k, ai, u) { const nv = { ai }, t0 = giay3(k, ai, KHONG_VAO[k][0]), a = khung2(T.id, nv, u), a1 = khung2(T.id, nv, u + .02), b = khung2(k, nv, t0), xa = huongKiem(a).angleTo(huongKiem(b)) / RAD, h0 = Math.max(0, a.hong.y - b.hong.y), v0 = (a1.hong.y - a.hong.y) / .02;
+  const roi = Math.max(giay3(k, ai, KHONG_VAO[k][1]) - t0, .17), tron = Math.min(.15, .09 + .07 * kep(xa / 180, 0, 1));
+  return { id: k, t0, bd: T.bd + u - T.t0, tron, z: T.z + a.hong.z - b.hong.z, xa, a, b, khong: true, roi, lun: kep((2 * h0 / roi + v0) * .85 / 13, .04, .24), cao: x => x >= roi ? 0 : kep(h0 + v0 * x - (h0 + v0 * roi) * (x / roi) ** 2, 0, 9) }; }
+// rời đòn T sang k được chưa: trả đoạn nối, hoặc null nếu phải chờ
+function thuNoi(T, k, ai, u, gap) { const R = KHONG_RA[T.id], ra = giay3(T.id, ai, CUA[T.id][1]); if (R && KHONG_VAO[k]) { const r0 = giay3(T.id, ai, R[0]), r1 = giay3(T.id, ai, R[1]); if (gap) return moiNoiKhong(T, k, ai, r0); if (u < r0) return null; if (u <= r1) return moiNoiKhong(T, k, ai, u); } if (gap) return moiNoi(T, k, ai, ra); return u < ra ? null : moiNoi(T, k, ai, u); }
 function lichNoi(id, ai) {
   if (LICH[id + ai]) return LICH[id + ai]; const C = NOI[id].chuoi, r = [{ id: C[0], t0: 0, bd: 0, tron: 0, z: 0 }];
-  for (const k of C.slice(1)) { const T = r[r.length - 1]; r.push(moiNoi(T, k, ai, giay3(T.id, ai, CUA[T.id][1]))); }
+  for (const k of C.slice(1)) { const T = r[r.length - 1]; r.push(thuNoi(T, k, ai, 0, true)); }
   const c = r[r.length - 1]; r.dai = c.bd + dai2(c.id, ai) - c.t0; return LICH[id + ai] = r;
 }
 // ---- nối theo nút bấm: bam(đòn) lúc nào cũng được. Đang đánh thì xếp chờ tới lúc đánh xong; đang thu về thì rời ngay; đứng thủ thì đánh từ đầu
@@ -115,7 +127,7 @@ export const DON_NOI = Object.keys(CUA);
 export function dienDon(ai, toiDa = 2) {
   const S = [], cho = []; let t = 0; const cuoi = () => S[S.length - 1], u = () => cuoi().t0 + t - cuoi().bd, het = () => !S.length || u() >= bang(cuoi().id).dai * KIEU[ai].nhip;
   function vao() { if (!cho.length) return; if (het()) { let z = 0; if (S.length) { const T = cuoi(), a = khung2(T.id, { ai }, 1e3), b = khung2(cho[0], { ai }, 0); z = T.z + a.chan.Right.p.z - b.chan.Right.p.z; } S.push({ id: cho.shift(), t0: 0, bd: t, tron: 0, z }); }
-    else { const ra = giay3(cuoi().id, ai, CUA[cuoi().id][1]), x = u(); if (x < ra) return; S.push(moiNoi(cuoi(), cho.shift(), ai, x)); } if (S.length > 4) S.shift(); }
+    else { const m = thuNoi(cuoi(), cho[0], ai, u()); if (!m) return; cho.shift(); S.push(m); } if (S.length > 4) S.shift(); }
   return { bam(k) { if (cho.length >= toiDa) cho.pop(); cho.push(k); }, buoc(d) { t += d; vao(); }, xoaCho() { cho.length = 0; }, cho, get dang() { return het() ? null : cuoi().id; }, get noi() { return S.length && cuoi().tron && t - cuoi().bd < cuoi().tron ? cuoi() : null; }, get t() { return t; },
     khung: (nv, lui = 0) => { if (S.length && t - lui >= S[0].bd) return khungChuoi(S, nv, t - lui); const k = khung2(DON_NOI[0], nv, 0); if (S.length) doi(k, S[0].z); k.tay.Right.vong = true; k.bat = 0; return k; } };
 }
@@ -124,13 +136,15 @@ const quay = (a, b, w) => { const A = a.clone().normalize(), B = b.clone().norma
 const khungNoi = (id, nv, t) => khungChuoi(lichNoi(id, nv.ai), nv, t);
 // tay phải đi từ dưới lên quá đầu (gần nửa vòng): nâng qua phía trước mặt, nếu không thì hướng vòng nhập nhằng và kiếm lật
 const QUA = { u: V3(0, -.1, 1).normalize(), v: V3(0, .57, .82), song: V3(0, .82, -.57) }, quayQua = (a, m, b, w) => quay(quay(a, m, w), quay(m, b, w), w);
+// đòn dưới đất mà đánh từ trên không (khong) thì đáp xuống phải lún
 function khungChuoi(S, nv, t) {
-  let i = S.length - 1; while (i && t < S[i].bd) i--; const s = S[i], x = t - s.bd, kh = (o, u) => { const k = doi(khung2(o.id, nv, Math.max(0, u)), o.z); k.tay.Right.vong = true; return k; }, b = kh(s, s.t0 + x); if (x >= s.tron) return b;
+  let i = S.length - 1; while (i && t < S[i].bd) i--; const s = S[i], x = t - s.bd, kh = (o, u) => { const k = doi(khung2(o.id, nv, Math.max(0, u)), o.z); k.tay.Right.vong = true; const c = o.khong ? o.cao(t - o.bd) : 0; if (c) { k.hong.y += c; for (const q in k.chan) { k.chan[q].p.y += c; k.chan[q].chuc += kep(c * 1.4, 0, .5); } } else if (o.khong && o.id !== 'kd_nhay_bo') { const y = t - o.bd - o.roi; if (y < .5) k.hong.y -= o.lun * Math.exp(-y * 9) * Math.sin(Math.min(y * 13, Math.PI)); } return k; }, b = kh(s, s.t0 + x); if (x >= s.tron) return b;
   const T = S[i - 1], a = kh(T, T.t0 + t - T.bd), w = em(x / s.tron), wt = em(x / s.tron * 1.08 - .08), r = { ...b, chan: {}, tay: {} };   // thân đi trước, tay theo sau
   r.hong = a.hong.clone().lerp(b.hong, w); for (const q of ['qh', 'qn', 'qd']) r[q] = a[q].clone().slerp(b[q], w);
   for (const c of ['Left', 'Right']) { const A = a.tay[c], B = b.tay[c], di = q => s.nang && c === 'Right' ? quayQua(A[q], QUA[q], B[q], wt) : quay(A[q], B[q], wt), o = r.tay[c] = { u: di('u'), v: di('v'), l: A.l.clone().lerp(B.l, wt) }; if (A.song) { o.song = di('song'); o.goc = A.goc + (B.goc - A.goc) * wt; o.vong = true; }
     // chân: đi từ chỗ đứng cuối đòn trước tới chỗ đứng đầu đòn sau; xa hơn 3 cm thì nhấc lên bước, không kéo lê
+    if (s.khong) { const P = a.chan[c], N = b.chan[c], e = em(x / s.tron); r.chan[c] = { p: P.p.clone().lerp(N.p, e), yaw: P.yaw + (N.yaw - P.yaw) * e, chuc: P.chuc + (N.chuc - P.chuc) * e, goi: P.goi.clone().lerp(N.goi, e) }; continue; }
     const P = s.a.chan[c], N = s.b.chan[c], p0 = P.p.clone(); p0.z += T.z; const p1 = N.p.clone(); p1.z += s.z; const cach = Math.hypot(p1.x - p0.x, p1.z - p0.z), e = em(x / s.tron), tr = (m, n) => m + (n - m) * e; const p = p0.clone().lerp(p1, e); p.y += Math.sin(Math.PI * e) * kep((cach - .03) * .35, 0, .13);
     r.chan[c] = { p, yaw: tr(P.yaw, N.yaw), chuc: tr(P.chuc, N.chuc) + Math.sin(Math.PI * e) * kep(cach, 0, .4), goi: a.chan[c].goi.clone().lerp(b.chan[c].goi, e) }; }
-  r.bat = 0; return r;
+  r.bat = s.khong ? b.bat : 0; return r;
 }
