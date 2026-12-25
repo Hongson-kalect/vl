@@ -131,7 +131,7 @@
     document.documentElement.classList.toggle('gdpho-bang', !!(q || ds));
     const V = E.querySelector('.nhin'), w = V.clientWidth, h = V.clientHeight;
     if (!D.length) { V.innerHTML = `<p class="trong">${tab === 'tat' ? 'Chưa có lối tắt: ghim một nơi hoặc ghé vài chỗ.' : 'Ở đây không có nơi nào thuộc mục này.'}</p>`; soTrang = 1; muiTen([]); return; }
-    const ne = thap() ? { x: 128, tren: 46, duoi: 96 } : { x: 196, tren: 60, duoi: 190 };      // chỗ bản đồ nhỏ và chân dung
+    const ne = thap() ? { x: 150, tren: 46, duoi: 104 } : { x: 240, tren: 60, duoi: 200 };      // chỗ bản đồ nhỏ và chân dung
     const P = xepO(D, w, h, ne, tab === 'dan'); soTrang = P.length; trang = Math.min(trang, P.length - 1);
     V.innerHTML = `<div class="day">${P.map(p => `<div class="trang" style="width:${w}px;gap:${Math.round(p.g)}px;padding-left:${p.lui}px">${p.C.map(c => `<div class="cot b${c.c}" style="width:${Math.round(c.w)}px${c.ne ? `;padding:${ne.tren}px 0 ${ne.duoi}px` : ''}">${c.ds.map(the).join('')}</div>`).join('')}</div>`).join('')}</div>`;
     muiTen(P.map(p => p.C.reduce((s, c) => s + c.ds.length, 0))); dat(false);

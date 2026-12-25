@@ -399,7 +399,16 @@ html.gd #start>*{align-self:center}html.gd #start .row{justify-content:center}
   html.gd #u-khung #u-hoi .hop>.tags,html.gd #u-khung #u-hoi .hop>.tags .tag,html.gd #u-khung #u-hoi .hop>.rl{font-size:13px}
   html.gd #u-khung #u-hoi .hop>.chon .u-btn,html.gd #u-khung #u-hoi .hop>.chon summary{min-height:40px;font-size:13.5px}
 }
-/* «Hành động» ở góc dưới phải; «Ra bản đồ» bỏ, «Ra phố» (trong nhà) đứng bên trái nó */
+/* «Hành động» góc dưới phải; nút trở lại góc trên phải; nhân vật, máu, «Sang tháng» cùng ở đáy trái */
 html.gd #u-khung #u-hd{left:auto;right:10px;bottom:10px;transform:none}
-html.gd #u-khung #u-ra{right:150px}
-html.gd #u-khung #u-ra.ve-bd{display:none!important}
+html.gd #u-khung #u-ra{left:auto;right:8px;top:6px;bottom:auto;z-index:36;min-height:44px;height:44px;padding:0 16px;font-size:14px}
+html.gd #gd-chi .mat{width:262px;height:230px;-webkit-mask:none;mask:none}
+html.gd #gd-chi .mat>*{height:100%!important}
+html.gd #gd-sang{left:262px;right:auto;top:auto;bottom:34px}
+/* bản đồ nhỏ: chỉ hiện khi đang ở ngoài bản đồ */
+html.gd #sm_mini{display:none!important}
+html.gd #u-khung:is(.co-odo,:has(#u-bando.mo)) #sm_mini{display:block!important;left:auto;top:auto;right:10px;bottom:10px;z-index:41}
+@media(max-height:500px){
+  html.gd #gd-chi .mat{width:160px;height:140px}
+  html.gd #gd-sang{left:160px;bottom:30px}
+}

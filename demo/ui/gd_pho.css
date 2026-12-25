@@ -2,7 +2,7 @@
 #gdpho{position:absolute;inset:0;z-index:5;overflow:hidden;background:#e9dfc8 50% 0/cover no-repeat;font-family:'Alegreya Sans',sans-serif;color:#2a2016;user-select:none}
 #gdpho[hidden]{display:none}
 html.gdpho #u-nk,html.gdpho #u-san,html.gdpho #u-top .ten{visibility:hidden}
-html.gdpho-bang #u-tc,html.gdpho-bang #u-ra,html.gdpho-bang #u-hd{display:none!important}
+html.gdpho-bang #u-tc,html.gdpho-bang #u-hd{display:none!important}
 #gdpho button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 #gdpho .tabs{position:absolute;left:196px;right:330px;top:14px;display:flex;align-items:center;white-space:nowrap;overflow-x:auto;scrollbar-width:none;z-index:2}
 #gdpho .noi-o{font-family:Alegreya,serif;font-weight:800;font-size:18px;margin-right:14px;flex:none;text-shadow:0 0 4px #f7f1e0,0 0 4px #f7f1e0}

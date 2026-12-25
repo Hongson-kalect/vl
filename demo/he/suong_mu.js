@@ -64,7 +64,7 @@
       el.onclick = e => { if (e.target.closest('.dbg')) { SM.moHet(!moHet); return; } if (window.UI && UI.bd && UI.bd.toggle) UI.bd.toggle(); };
       kh.appendChild(el);
     }
-    if (S.dang || (window.UI && UI.st && UI.st.bando)) { el.style.display = 'none'; return; } el.style.display = '';   // đang có sự kiện: bản đồ nhỏ che nút của hộp sự kiện
+    if (S.dang || (window.UI && UI.st && UI.st.bando && !document.documentElement.classList.contains('gd'))) { el.style.display = 'none'; return; } el.style.display = '';   // đang có sự kiện: bản đồ nhỏ che nút của hộp sự kiện
     const ns = DATA.ban_do.nut, xs = ns.map(n => n.x), ys = ns.map(n => n.y); const x0 = Math.min(...xs) - 3, x1 = Math.max(...xs) + 3, y0 = Math.min(...ys) - 3, y1 = Math.max(...ys) + 3, sp = Math.max(x1 - x0, y1 - y0);
     const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, X = x => 5 + (x - (cx - sp / 2)) / sp * 140, Y = y => 5 + (y - (cy - sp / 2)) / sp * 140;
     const rv = SM.reveal(); let h = `<defs><filter id="smb"><feGaussianBlur stdDeviation="3"/></filter><mask id="smm"><rect width="150" height="150" fill="#fff"/>${rv.map(o => `<circle cx="${X(NODE[o.id].x)}" cy="${Y(NODE[o.id].y)}" r="${9 * o.f}" fill="#000" filter="url(#smb)"/>`).join('')}</mask></defs>`;

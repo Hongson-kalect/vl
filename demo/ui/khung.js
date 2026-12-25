@@ -45,7 +45,7 @@
   U.mo = k => { if (k === 'bd') return U.bd.toggle(); if (U.st.ngan === k) return U.ngan.dong(); U.bd.dong(); U.ngan.mo(k); };
   function veGoc() { U.el.goc.querySelectorAll('.u-gb').forEach(b => b.classList.toggle('on', b.dataset.u === U.st.ngan || (b.dataset.u === 'bd' && U.st.bando))); }
   U.el.ra.onclick = () => { if (S.dd !== 'hub') ddDi('hub'); else U.bd.mo(); };
-  function veRa() { const kk = ddKhu(); const trong = S.dd !== 'hub' && kk.dia_diem.length; U.el.ra.textContent = trong ? (NODE[S.node].tier === 'VY' ? '⟵ Ra ngoài vùng' : '⟵ Ra phố') : '⟵ Ra bản đồ'; U.el.ra.classList.toggle('ve-bd', !trong); }   // giao diện mới đã có nút và bản đồ nhỏ nên ẩn «Ra bản đồ»
+  function veRa() { const kk = ddKhu(); const trong = S.dd !== 'hub' && kk.dia_diem.length; U.el.ra.textContent = trong ? (NODE[S.node].tier === 'VY' ? '⟵ Ra ngoài vùng' : '⟵ Ra phố') : '⟵ Ra bản đồ'; }
 
   // ---------- nhật ký góc ----------
   function veNk() { U.el.nk.innerHTML = S.log.slice(0, 5).map((l, i) => `<p class="${l.c}" style="opacity:${1 - i * 0.16}"><span class="m">[${l.n}]</span> ${U.esc(plain(l.t)).slice(0, 120)}</p>`).join(''); }

@@ -56,7 +56,7 @@
     if (typeof S === 'undefined' || !S || !S.hero) return;
     const hp = S.hp / mx('khi_huyet');
     chi.lastChild.innerHTML = thanh('khi_huyet', S.hp, mx('khi_huyet'), hp < .35 ? '#c0291a' : '#a8402c', 'Khí huyết') + thanh('tinh_luc', S.tam, mx('tam_luc'), '#b98a2c', 'Tinh lực') + `<span class="bac"><img src="xem/truyen/ic_bac.webp" alt="">${S.bac}</span>`;
-    const mat = window.cdFull ? cdFull(S.hero) : '';
+    const mat = window.cdFull ? (window.Ghep2 ? cdFull(S.hero).replace('data-k="full"', 'data-k="than"') : cdFull(S.hero)) : '';
     if (mat !== matCu) { matCu = mat; chi.firstChild.innerHTML = mat; }     // chân dung chỉ dựng lại khi đổi người, đỡ nháy
     sang.innerHTML = `<b>Sang tháng</b><small>${TH.tenLich()}</small>`;
     sang.disabled = !!S.dang;

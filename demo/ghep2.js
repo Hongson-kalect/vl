@@ -4,7 +4,7 @@
    Ghep2.chon(p) -> bộ mã lớp · Ghep2.ve(p, 'bust'|'full') -> Promise<canvas> */
 (function () {
   const CD = window.CD2; if (!CD || !window.NpcCD || /[?&]cd=cu/.test(location.search)) return;
-  const W = 528, H = 720, CAP_KEP = 0.15;                 // khung lớp; giới hạn co tóc theo cỡ đầu (chung.py)
+  const W = 822, H = 720, CAP_KEP = 0.15;                 // khung lớp; giới hạn co tóc theo cỡ đầu (chung.py)
   const DUONG = 196;                                       // trên dòng này đầu trọc bị kẹp theo người cho tóc
   const THU = ['toc_sau', 'trang_phuc', 'toc_ben', 'khuon_mat', 'mui', 'mieng', 'mat', 'may', 'toc_truoc'];
   const TP = {                                             // chức vụ (cv_role) -> thân phận trang phục; tạm
@@ -57,7 +57,8 @@
     const ra = mk(W, H), o = ra.getContext('2d'); [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(d => o.drawImage(bong, d[0], d[1])); o.drawImage(c, 0, 0);
     return ra;
   }
-  const KHUNG = { bust: [88, 40, 352, 470, 210], full: [0, 0, W, H, 396] };      // x, y, rộng, cao, bề rộng xuất
+  const LE = 147;   // lề thêm hai bên cho vai áo (t315)
+  const KHUNG = { bust: [LE + 88, 40, 352, 470, 210], full: [LE, 0, 528, H, 396], than: [0, 0, W, H, 480] };      // x, y, rộng, cao, bề rộng xuất
   async function ve(p, kieu) {
     const s = chon(p), goc = await ghep(s), [x, y, w, h, ra] = KHUNG[kieu] || KHUNG.bust;
     const c = mk(ra, Math.round(ra * h / w)), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(goc, x, y, w, h, 0, 0, c.width, c.height); return c;

@@ -1571,3 +1571,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: giao diện đợt 2: phố theo mẫu (ui/gd_pho.js), chân dung lớp mới (ghep2.js, t315), vẽ bù 19 hình nơi chốn (t316); chờ người dùng xem.
 - 2026-12-25: phố mới: chân dung người chơi hiện nửa thân, ổ khoá trên nơi chưa vào được, bảng địa điểm ra giữa màn; quét 210 nút không lỗi.
 - 2026-12-25: bỏ nút «Ra bản đồ», nút «✦ Hành động» xuống góc dưới phải.
+- 2026-12-25: chân dung người chơi đủ hai vai (t315 xuất khung rộng hơn), «Sang tháng» + máu ở đáy cạnh nhân vật, nút trở lại góc trên phải, bản đồ nhỏ chỉ còn ở màn bản đồ.

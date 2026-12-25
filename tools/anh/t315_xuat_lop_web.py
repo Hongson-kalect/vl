@@ -7,10 +7,12 @@ H = os.path.dirname(os.path.abspath(__file__)).replace('\\', '/')
 T = {'__file__': H + '/t313_net_truyen_lop.py', '__name__': 't313'}; exec(open(T['__file__'], encoding='utf-8').read(), T)
 tong, HOP = T['tong'], T['HOP']
 RA = H + '/../../demo/chan_dung2'
+# khung web rộng hơn HOP hai bên (vai áo không bị cắt), cùng tâm, cùng tỉ lệ: 822x720; phần 528 giữa đúng khung mẫu
+HOP_RONG = ((HOP[0] + HOP[2]) // 2 - 498, HOP[1], (HOP[0] + HOP[2]) // 2 + 498, HOP[3])
 PHAN = ['toc_sau', 'trang_phuc', 'toc_ben', 'khuon_mat', 'mui', 'mieng', 'mat', 'may', 'toc_truoc']
 def luu(nguon, dich):
     os.makedirs(os.path.dirname(dich), exist_ok=True)
-    tong(Image.open(nguon).convert('RGBA')).crop(HOP).resize((528, 720), Image.LANCZOS).save(dich, quality=86, method=5)
+    tong(Image.open(nguon).convert('RGBA')).crop(HOP_RONG).resize((822, 720), Image.LANCZOS).save(dich, quality=86, method=5)
 D = {}
 tags_nu = json.load(open(f'{H}/thieu_nu/tags.json', encoding='utf-8'))
 for g in ('nam', 'nu'):
