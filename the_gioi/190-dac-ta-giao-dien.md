@@ -183,6 +183,8 @@ Người dùng: khung đã khá ổn, còn lại là hình ảnh và tiểu ti�
 
 **Lượt 2 [ND 2026-12-25]:** đen trắng theo mức: cảnh và nhà nhạt nhất, chân dung và điểm nhấn (khí huyết, tinh lực, nội lực, đỏ son) giữ nhiều màu hơn. Nút góc, «người», «Sang tháng» bỏ nền và viền (chữ có quầng trắng); hàng tab chỉ tô tab đang xem.
 
+**Lượt 3 [ND 2026-12-25]:** «Sang tháng» thành nút nền đen chữ trắng (thay cho «nút sang tháng không thành trọng tâm» ở bản đen trắng); tên công trình bỏ nền; bỏ đường kẻ dưới hàng tab.
+
 ### 4.0a25 Bản 30 [ND 2026-12-25]: thu gọn (thắng §4.0a24 và các mục cũ ở chỗ này)
 
 - Nút góc ghi tên **bên trong nút** (đóng mục «chưa xử lý» ở §4.0a24).

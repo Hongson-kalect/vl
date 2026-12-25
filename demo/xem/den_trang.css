@@ -32,3 +32,8 @@
 #ic em,#tuy em,#thang b,#thang #gio,.mo3 s,.mo3 span{text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff,0 0 8px #fff,0 0 10px #fff}#thang #gio{color:#222!important}
 #khu .canh2{opacity:.3!important}
 #thang#thang{background:radial-gradient(closest-side,#ffffffe6 45%,#fff0)!important}
+/* lượt 3 (người dùng): «Sang tháng» nổi bật; tên công trình bỏ nền; bỏ đường kẻ dưới hàng tab */
+#thang#thang{background:var(--muc)!important;border-radius:8px!important;box-shadow:0 0 0 2px #fff,0 3px 8px #0006!important}#thang#thang b,#thang#thang #gio{color:#fff!important;text-shadow:none}#thang#thang:hover{background:var(--son)!important}
+#khu .noi1 .ten{background:none!important;border:0!important;box-shadow:none!important}#khu .noi1 .ten b{text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff,0 0 8px #fff,0 0 10px #fff}
+#khu .noi1:hover .ten,#khu .noi1.on .ten{background:var(--muc)!important}#khu .noi1:hover .ten b,#khu .noi1.on .ten b{text-shadow:none}
+#khu::before,#khu .kv::before,#khu .kv::after{display:none!important}
