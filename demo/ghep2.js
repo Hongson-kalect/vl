@@ -15,7 +15,8 @@
     dao_si: 'dao_si', son_tac: 'son_tac', dau_muc: 'son_tac', tay_sai: 'son_tac lang_nhan', bang_chu: 'giang_ho vo_nhan', ho_phap: 'vo_nhan giang_ho', doc_su: 'doc_su nho_si',
     thuy_tac: 'hai_tac', thuy_thu: 'thuyen_nhan', ngu_dan: 'thuyen_nhan binh_dan', thu_sinh: 'nho_si', phu: 'binh_dan', dan_thuong: 'binh_dan', tieu_nhi: 'binh_dan', bang_chung: 'khat_cai lang_nhan', khat_cai: 'khat_cai'
   };
-  const HOI = /hòa thượng|tăng|sa di|hành giả|phương trượng|trụ trì|ni cô|thủ tọa|hoạt phật/i;
+  const HOI = /hòa thượng|tăng|sa di|hành giả|phương trượng|trụ trì|ni cô|ni sư|sư thái|sư cô|thủ tọa|hoạt phật/i;
+  const NI = 'tn28';                                       // mũ ni trùm kín: ni cô đội, sư nam để đầu trọc
   const HERO = { nam: 'nm05', nu: 'tn12' };
   function chon(p) {
     const r = NpcCD.mkRng(NpcCD.strHash(p.id) ^ Math.imul((window.NPC_SEED || 1) + (p.cdSeed || 0) * 7919, 2246822519));
@@ -23,22 +24,23 @@
     const g = p.gioi === 'nu' ? 'nu' : 'nam', L = CD[g], mot = a => a[Math.floor(r() * a.length)], cv = p.cv || '', role = NpcCD.roleOf(cv);
     const la = String(p.id) === 'nv' || String(p.id) === 'xnv' || p.hero;
     if (la && !p.cdSeed) { const m = HERO[g]; return { g, ao: m, toc: m, mat: m, eyes: m, may: m, mui: m, mieng: m, ct: [] }; }
-    const can = (la ? 'binh_dan vo_nhan thu_cong' : TP[role] || 'binh_dan').split(' ');
+    const hoi = HOI.test(cv) || role === 'hoa_thuong' || role === 'ni_co';       // tăng ni: tăng bào, không râu, không khuyên
+    const can = (la ? 'binh_dan vo_nhan thu_cong' : hoi ? 'tang_nhan' : TP[role] || 'binh_dan').split(' ');
     // người già, người đứng đầu: ảnh nguyên (chốt 2026-12-05), không ghép lớp
     const gia = p.tuoi === 'lao', dau = !la && /^(bang_chu|quan_van|tuong_quan)$/.test(role);
     if (gia || dau) {
-      const NG = L.nguyen || {}, hop = k => NG[k].vai.includes(role) || NG[k].tp.some(t => can.includes(t)), tuoi = k => gia ? NG[k].tuoi === 'lao' : NG[k].tuoi !== 'tre';
+      const NG = L.nguyen || {}, hop = k => (!hoi && NG[k].vai.includes(role)) || NG[k].tp.some(t => can.includes(t)), tuoi = k => gia ? NG[k].tuoi === 'lao' : NG[k].tuoi !== 'tre';
       let ds = Object.keys(NG).filter(k => tuoi(k) && hop(k));
       if (!ds.length && gia) ds = Object.keys(NG).filter(k => tuoi(k) && NG[k].tp.includes('binh_dan'));      // không có ảnh đúng vai thì dùng người già thường dân
       if (ds.length) return { g, nguyen: mot(ds), ct: [] };
     }
     let ao = L.ao.filter(k => (L.tp[k] || []).some(t => can.includes(t))); if (!ao.length) ao = L.ao.filter(k => (L.tp[k] || []).includes('binh_dan'));
-    const hoi = HOI.test(cv) || role === 'hoa_thuong' || role === 'ni_co', s = { g, ao: mot(ao), toc: hoi ? null : mot(L.toc.filter(k => !(L.tt || {})[k] || L.tt[k].some(t => can.includes(t)))), mat: mot(L.mat), eyes: mot(L.mat), may: mot(L.mat), mui: mot(L.mat), mieng: mot(L.mat), ct: [] };
+    const s = { g, ao: mot(ao), toc: hoi ? (g === 'nu' && L.toc.includes(NI) ? NI : null) : mot(L.toc.filter(k => !(L.tt || {})[k] || L.tt[k].some(t => can.includes(t)))), mat: mot(L.mat), eyes: mot(L.mat), may: mot(L.mat), mui: mot(L.mat), mieng: mot(L.mat), ct: [] };
     const co = k => L.ct.includes(k), them = k => co(k) && s.ct.push(k);
     if (g === 'nam') {
-      if (p.tuoi === 'lao') them('rau_bac'); else if (r() < 0.3) them(mot(['rau_ria', 'rau_lom_chom', 'rau_quai', 'rau_hoa_ram', 'rau_ba_chom']));
+      if (p.tuoi === 'lao') them('rau_bac'); else if (!hoi && r() < 0.3) them(mot(['rau_ria', 'rau_lom_chom', 'rau_quai', 'rau_hoa_ram', 'rau_ba_chom']));
       if (/son_tac|sat_thu|giao_do|vo_si|quan_vo|tay_sai|dau_muc/.test(role) && r() < 0.3) them(mot(['seo_ma', 'seo_may', 'seo_mui']));
-    } else if (r() < 0.35) them(mot(['tai_ngoc', 'tai_trai', 'tai_tua', 'tai_vang']));
+    } else if (!hoi && r() < 0.35) them(mot(['tai_ngoc', 'tai_trai', 'tai_tua', 'tai_vang']));
     return s;
   }
   const anh = new Map();

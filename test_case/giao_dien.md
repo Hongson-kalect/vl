@@ -116,3 +116,4 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 | P42 | Trong phố | Công trình đổ bóng, nền tối hơn một chút | ✅ xem ảnh |
 | P43 | Người già (tuổi «lao»), bang chủ, quan văn, tướng quân | Dùng ảnh nguyên đúng tuổi, không ghép lớp | ✅ bảng 32 người; ⬜ gặp trong ván dài |
 | P44 | Người thường | Mũ, khăn chỉ đội trên đúng thân phận của người vẽ (lông thú = thợ săn, …); không còn mặt nm32–nm34 | ✅ bảng 32 người (lần đầu lỗi mũ thợ săn trên thương nhân, đã sửa, chưa xem lại ảnh) |
+| P45 | Ni cô, sư thái, hoà thượng | Ni cô trẻ đội mũ ni, mặc tăng bào, không khuyên; ni cô già dùng ảnh ni cô già; sư nam đầu trọc, không râu khi còn trẻ | ✅ 4 người; còn: ảnh ni cô già có tóc dài sau mũ |
