@@ -143,3 +143,12 @@ html.gd #u-ngan .hs>div:last-child{flex:1;min-width:0}
   html.gd #u-ngan .hs .cd>*{width:100%!important;height:auto!important}
   html.gd #u-ngan .nt{padding:8px 12px}
 }
+/* ---------- A5: bản đồ phủ cả màn; chân dung nhỏ cùng chỉ số lên thanh trên ---------- */
+html.gd #u-khung:is(.co-odo,:has(#u-bando.mo)) :is(#gd-trai,#gd-phai,#gd-sang){display:none!important}
+html.gd #u-khung.co-odo #u-top .chips{display:none}
+html.gd #u-khung.co-odo #gd-chi{display:flex;left:auto;bottom:auto;right:8px;top:2px;align-items:center;gap:6px}
+html.gd #u-khung.co-odo #gd-chi .mat{width:42px;height:42px;border-radius:50%;-webkit-mask:none;mask:none;background:#e9dfc4;border:1px solid #2a221955}
+html.gd #u-khung.co-odo #gd-chi .mat>*{height:96px!important}
+html.gd #u-khung.co-odo #gd-chi .so{padding:0;order:-1}
+html.gd #u-khung #u-bando .bd{width:100vw;height:100vh;height:100dvh;border-radius:0}
+html.gd #u-khung #u-odo button{min-width:44px;min-height:44px}

@@ -45,7 +45,7 @@
     const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a || {}) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
     const NHO = NUT.length <= 60;   // bản đồ ít nút (bản thử Đại Dực): chấm nào đã biết cũng vẽ ở mọi mức zoom
     const cg = root.querySelector('.bm-cg');
-    const veCg = () => { if (M.cg == null) M.cg = window.innerWidth > 700; const ch = (m, t, c) => `<div><i class="${c || ''}" style="background:${m}"></i>${t}</div>`;
+    const veCg = () => { if (M.cg == null) M.cg = window.innerWidth > 700 && window.innerHeight > 500; const ch = (m, t, c) => `<div><i class="${c || ''}" style="background:${m}"></i>${t}</div>`;
       cg.innerHTML = `<b data-cg="1">Chú giải ${M.cg ? '▾' : '▸'}</b>` + (M.cg ? ch('#e0a458', 'Bạn đang ở đây') + ch('#3a3128', 'Thành, sơn môn (chấm to)', 'to') + ch('#3a3128', 'Trấn, làng (chấm nhỏ)', 'nho') + '<div><i style="background:#c9b48a;border-color:#3a3128;border-style:dashed"></i>??? nơi nghe đồn</div><div class="de">Vùng yêu thú</div>' + BAC.map(b => ch(b[0], b[1])).join('') + '<div><u style="border-color:#2c8fd6"></u>đường từ chỗ bạn</div><div><u style="border-color:#a8321f"></u>đường tới nơi chọn</div>' : ''); };
     cg.onclick = e => { if (e.target.closest('[data-cg]')) { M.cg = !M.cg; veCg(); } }; veCg();
     const wd = el('g'), W = () => svg.clientWidth || 600, H = () => svg.clientHeight || 600, s0 = () => Math.min(W(), H()) / 100 * 1.02;
