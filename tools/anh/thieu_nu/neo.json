@@ -17,13 +17,13 @@
  "giua": {
   "mat_x": 642.2,
   "mat_y": 309.0,
-  "khoang_mat": 101.75,
+  "khoang_mat": 101.0,
   "ngang_mat": 200.0,
   "cam": 456.0,
   "cao_mat_cam": 146.0,
   "ngang_co": 114.0,
-  "day_co": 531.5,
-  "ngang_vai": 501.0
+  "day_co": 532.0,
+  "ngang_vai": 498.0
  },
  "nhan_vat": {
   "tn01": {
@@ -443,6 +443,28 @@
    "ngang_co": 120,
    "day_co": 525,
    "ngang_vai": 499
+  },
+  "tn43": {
+   "mat_x": 641.8,
+   "mat_y": 309.5,
+   "khoang_mat": 81.5,
+   "ngang_mat": 187,
+   "cam": 455,
+   "cao_mat_cam": 145,
+   "ngang_co": 107,
+   "day_co": 551,
+   "ngang_vai": 372
+  },
+  "tn44": {
+   "mat_x": 641.8,
+   "mat_y": 308.5,
+   "khoang_mat": 95.5,
+   "ngang_mat": 187,
+   "cam": 455,
+   "cao_mat_cam": 146,
+   "ngang_co": 119,
+   "day_co": 542,
+   "ngang_vai": 480
   }
  },
  "lech": {
@@ -468,9 +490,7 @@
   "tn15": [
    "day_co"
   ],
-  "tn16": [
-   "day_co"
-  ],
+  "tn16": [],
   "tn17": [
    "day_co"
   ],
@@ -506,6 +526,11 @@
    "khoang_mat"
   ],
   "tn36": [],
-  "tn37": []
+  "tn37": [],
+  "tn43": [
+   "khoang_mat",
+   "ngang_vai"
+  ],
+  "tn44": []
  }
 }

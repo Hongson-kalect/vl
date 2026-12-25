@@ -38,7 +38,9 @@
   "tn25b": {"than_phan": ["ma_dao", "sat_thu"], "kieu": "áo choàng đen mở vạt, áo trong đỏ sẫm, đai buộc", "mau": ["đen", "đỏ sẫm"], "phu_kien": ["chuông đồng"], "mau_doi": ["gốc"]},
   "tn35": {"than_phan": ["binh_dan"], "kieu": "áo ngắn vạt chéo, đai vải", "mau": ["hồng phấn", "lam nhạt"], "phu_kien": [], "mau_doi": ["gốc"]},
   "tn36": {"than_phan": ["phu_quy", "tai_mat"], "kieu": "áo lụa tay rộng, đai xích vàng", "mau": ["hồng san hô"], "phu_kien": ["đai vàng"], "mau_doi": ["gốc"]},
-  "tn37": {"than_phan": ["tho_san"], "kieu": "áo du mục viền lông, đai bạc", "mau": ["đỏ gạch", "trắng"], "phu_kien": ["đai bạc"], "mau_doi": ["gốc"]}
+  "tn37": {"than_phan": ["tho_san"], "kieu": "áo du mục viền lông, đai bạc", "mau": ["đỏ gạch", "trắng"], "phu_kien": ["đai bạc"], "mau_doi": ["gốc"]},
+  "tn43": {"than_phan": ["binh_dan", "thu_cong", "thuong_nhan"], "kieu": "áo vải vạt chéo cổ nâu", "mau": ["vàng nhạt", "nâu"], "phu_kien": [], "mau_doi": ["gốc"]},
+  "tn44": {"than_phan": ["phu_quy", "thuong_nhan"], "kieu": "áo lụa cổ hoa văn bạc", "mau": ["đỏ rượu", "xám bạc"], "phu_kien": [], "mau_doi": ["gốc"]}
  },
  "toc": {
   "tn01": {"than_phan": ["vo_nhan", "giang_ho", "lang_nhan", "sat_thu", "quan_nhan", "tho_san", "ma_dao"], "kieu": "đuôi ngựa cao", "mau": ["đen"], "phu_kien": ["dải đỏ sẫm"]},
@@ -78,6 +80,8 @@
   "tn25b": {"than_phan": ["ma_dao", "sat_thu"], "kieu": "búi cao, tóc dài xõa sau", "mau": ["xám đen"], "phu_kien": ["trâm"]},
   "tn35": {"than_phan": ["binh_dan"], "kieu": "hai búi nhỏ, đuôi tóc thấp", "mau": ["đen"], "phu_kien": ["dây buộc hồng"]},
   "tn36": {"than_phan": ["phu_quy", "tai_mat"], "kieu": "búi cao cài hoa vàng, tóc dài", "mau": ["đen"], "phu_kien": ["trâm vàng"]},
-  "tn37": {"than_phan": ["tho_san"], "kieu": "đội mũ lông, tóc dài", "mau": ["đen", "trắng"], "phu_kien": ["mũ lông"]}
+  "tn37": {"than_phan": ["tho_san"], "kieu": "đội mũ lông, tóc dài", "mau": ["đen", "trắng"], "phu_kien": ["mũ lông"]},
+  "tn43": {"than_phan": ["binh_dan", "thu_cong", "thuong_nhan"], "kieu": "vuốt ra sau, buông dài", "mau": ["đen"], "phu_kien": []},
+  "tn44": {"than_phan": ["phu_quy", "thuong_nhan", "vo_nhan"], "kieu": "búi tròn đỉnh đầu, xõa dài", "mau": ["đen"], "phu_kien": ["dải xanh lục"]}
  }
 }

@@ -1,5 +1,7 @@
 # Bàn giao 2026-12-25 (viết cuối phiên 2026-12-24)
 
+> Phần mẫu giao diện (D09): đọc `BAN-GIAO-GIAO-DIEN.md`.
+
 Đọc file này trước. Không cần đọc lại lịch sử phiên. Kế hoạch chung: `KE-HOACH-CODE-EA.md`. Cần chi tiết cũ thì mở `KE-HOACH-HOM-NAY-2026-12-24.md`.
 
 ## Đang ở đâu
