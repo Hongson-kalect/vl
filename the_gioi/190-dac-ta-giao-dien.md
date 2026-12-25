@@ -184,6 +184,7 @@ Người dùng chốt: bố cục thoáng như tab Khu phố của thôn; không
 - Máy tính tối đa 3 hàng, điện thoại nằm ngang tối đa 2. Vừa màn thì phóng hình to nhất có thể; không vừa thì giữ cỡ theo chiều cao, chia đều các hàng rồi vuốt ngang (kéo, lăn chuột, hoặc mũi tên hai bên; mũi tên chỉ hiện khi bên đó còn nơi).
 - Tên nằm trong khung nghiêng dưới hình; chấm than ở góc khung khi có việc. Số người ở giữa hình; nơi không có ai thì không ghi; nhà vắng ghi «đi vắng»; nền trống ghi giá.
 - Mở bảng chi tiết: các nơi giữ nguyên chỗ, chỉ dời cảnh để thấy nơi vừa bấm (thay cách xếp lại của bản trước).
+- Ba bậc cỡ hình (người dùng góp ý: «sàn sàn như nhau cả»; nơi thường giảm 10–20%): **lớn** = thế lực, quan phủ, nơi có quy mô (thương hội, đấu giá hội, Vạn Bảo tiền trang, tửu lâu, Thần Binh phường, Kiếm Các, võ quán, chùa, đình làng, bến tàu; Hoàng thành lớn nhất); **nhỏ** = Hắc thị, trà quán, nhà trọ rẻ, lò rèn nhỏ, bãi hái, nghĩa địa, nhà ở; còn lại **thường**. Cỡ tính theo diện tích hình. Danh sách đang đặt tay trong mẫu; vào game thì lấy theo thế lực và cấp của nơi đó.
 - Thứ tự vẫn theo nhóm cũ, chỉ không ghi nhãn. Dạng danh sách rút gọn vẫn còn nhãn nhóm và icon.
 
 ### 4.0a12 Bản 16: trọn bộ kiểu truyện tranh (2026-12-25; người dùng góp ý tiếp, xem 4.0a13)

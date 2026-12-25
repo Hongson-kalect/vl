@@ -76,18 +76,20 @@ Ruộng ngoại thành:ruong2:cuoc:80:Làm thuê mùa vụ`.split('\n').forEach(
     const da = new Set(), R = [], them = (g, ds) => ds.forEach(q => { if (q && !da.has(q.t)) { da.add(q.t); R.push({ ...q, g }); } }), tim = t => L.find(q => q.t === t); them('Có việc', L.filter(q => q.moi)); them('Nhà bạn', [tim('Nhà của bạn')]); them('Đã ghim', GHIM[M.che].map(tim)); them('Vừa ghé', GAN[M.che].map(tim)); return R;
   }
   // bản 17: tên nằm trong khung chú thích, số người ở giữa hình; không icon, không nhãn nhóm
-  const caoH = q => Math.min(62 + .55 * q.cao, 250 / ti(q.h)), nguoi = q => { const n = q.nha ? q.o.filter(p => p.nha === p.nr && !p.ngoai).length : q.o.length; return q.kn ? q.phu : n ? n + ' người' : q.nha ? 'đi vắng' : ''; };
+  // ba bậc cỡ: lớn = thế lực, quan phủ, nơi có quy mô; nhỏ = quán xập xệ, nhà ở; còn lại là thường. Tính theo diện tích hình để nhà bè ngang không trông to bằng lầu cao
+  const LON = new Set('Đình làng,Võ quán,Hoàng thành,Tàng thư các,Nha môn,Doanh trại,Phủ Triệu gia,Phủ Lâm gia,Trấn Viễn tiêu cục,Đại Dực thương hội,Đấu giá hội,Vạn Bảo tiền trang,Kim Long tửu lâu,Thần Binh phường,Kiếm Các,Thiết Quyền võ quán,Chùa Vân Cư,Bến tàu'.split(',')), BE = new Set('Hắc thị,Trà quán,Nhà trọ rẻ,Lò rèn họ Tôn,Nghĩa địa,Nghĩa trang,Bãi hái ven rừng,Bãi hái ven thành'.split(','));
+  const BAC = q => q.t === 'Hoàng thành' ? 205 : LON.has(q.t) ? 180 : q.nha || q.kn || BE.has(q.t) ? 114 : 140, caoH = q => Math.min(BAC(q) / Math.sqrt(ti(q.h)), BAC(q) * 1.18), nguoi = q => { const n = q.nha ? q.o.filter(p => p.nha === p.nr && !p.ngoai).length : q.o.length; return q.kn ? q.phu : n ? n + ' người' : q.nha ? 'đi vắng' : ''; };
   const the = (q, s) => { const n = nguoi(q); return `<button class="noi1${q.t === chon ? ' on' : ''}${q.bo ? ' bo' : ''}" data-t="${q.t}" style="width:${Math.round(rong(q, s))}px"><span class="nen1">${hinh(q.h, caoH(q) * s)}${n ? `<u class="so1${q.nha && n === 'đi vắng' ? ' v0' : ''}">${n}</u>` : ''}</span><span class="ten"><b>${q.t}</b>${q.moi ? '<q title="Có việc">!</q>' : ''}</span><em class="gan">${q.viec.filter(v => !v[2]).slice(0, q.nha ? 2 : 1).map(v => v[0]).join(' · ')}</em></button>`; };
   const rong = (q, s) => Math.max(q.t.length * (thap() ? 6.6 : 8) + 30, caoH(q) * s * ti(q.h));
 
   // tối đa 3 hàng (điện thoại 2): vừa màn thì phóng hình to nhất có thể; không vừa thì giữ cỡ theo chiều cao, chia đều các hàng rồi vuốt ngang
   function xep(D, w, h) {
-    const t = thap(), G = t ? 14 : 30, NH = t ? 36 : 56, HANG = t ? 2 : 3, NHO = t ? .62 : .92, hang = (s, W) => { const R = [[]]; let x = 0; for (const q of D) { const r = R[R.length - 1], a = rong(q, s); if (r.length && x + G + a > W) { R.push([q]); x = a; } else { r.push(q); x += (r.length > 1 ? G : 0) + a; } } return R; };
+    const t = thap(), G = t ? 14 : 30, NH = t ? 36 : 56, HANG = t ? 2 : 3, NHO = t ? .6 : .85, hang = (s, W) => { const R = [[]]; let x = 0; for (const q of D) { const r = R[R.length - 1], a = rong(q, s); if (r.length && x + G + a > W) { R.push([q]); x = a; } else { r.push(q); x += (r.length > 1 ? G : 0) + a; } } return R; };
     const cao = (R, s) => R.reduce((t, r) => t + Math.max(...r.map(caoH)) * s + NH, 0), dai = (r, s) => r.reduce((t, q) => t + rong(q, s) + G, -G), hep = (s, n) => { let p = Math.max(...D.map(q => rong(q, s))), q = dai(D, s) + 1; for (let i = 0; i < 14; i++) { const m = (p + q) / 2; hang(s, m).length <= n ? q = m : p = m; } return hang(s, q); };
-    const lon = f => { let a = .3, b = 1.35; if (!f(a)) return 0; for (let i = 0; i < 14; i++) { const m = (a + b) / 2; f(m) ? a = m : b = m; } return a; };
+    const lon = f => { let a = .3, b = 1.12; if (!f(a)) return 0; for (let i = 0; i < 14; i++) { const m = (a + b) / 2; f(m) ? a = m : b = m; } return a; };
     let s = lon(s => { const R = hang(s, w - 20); return R.length <= HANG && cao(R, s) <= h && R.every(r => dai(r, s) <= w - 20); }), R = s >= NHO && hep(s, hang(s, w - 20).length);
     if (!R) { s = Math.min(1.1, lon(s => cao(hep(s, HANG), s) <= h) || .3); R = hep(s, HANG); }
-    return { R, s, w: Math.max(w, ...R.map(r => dai(r, s) + 20)) };
+    return { R, s, w: Math.max(w, ...R.map(r => dai(r, s) + (t ? 90 : 20))) };
   }
   function veKhung() {
     const V = E.querySelector('.nhin'), I = V.firstChild, w = V.clientWidth, h = V.clientHeight, D = cuaTab(tab); let H = h, W = w;
