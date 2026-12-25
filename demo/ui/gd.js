@@ -27,6 +27,12 @@
     });
   }
   new MutationObserver(vienSo).observe(U.el.canh, { childList: true, subtree: true });
+  // A4: ô trang bị có icon (trống thì icon mờ)
+  const O_TB = [[/^Vũ khí/, 'kiem'], [/^Thú cưỡi/, 'ngua'], [/^Nhẫn/, 'nhan'], [/^Pháp bảo/, 'phap_bao'], [/^◆ Bạc/, 'bac']];
+  new MutationObserver(() => kh.querySelectorAll('#u-ngan .qty:not([data-o])').forEach(d => {
+    const t = d.textContent.trim(), m = O_TB.find(x => x[0].test(t));
+    d.dataset.o = m ? m[1] : ''; if (m && /—|trống|mở ở/.test(t)) d.classList.add('gd-trong');
+  })).observe(kh, { childList: true, subtree: true });
   addEventListener('resize', fit); fit();     // đăng ký sau khung.js nên chạy sau, đè lại
   const trai = E('gd-trai'), phai = E('gd-phai'), chi = E('gd-chi');
   const sang = document.createElement('button'); sang.id = 'gd-sang'; kh.appendChild(sang);
