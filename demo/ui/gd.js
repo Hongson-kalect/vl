@@ -14,7 +14,19 @@
     kh.style.transform = 'none'; kh.classList.remove('nho'); kh.classList.toggle('thap', h <= 500);
     san.style.transform = `translate(${(w - 1280 * k) / 2}px,${(h - 720 * k) / 2}px) scale(${k})`;
     U.k = k; U.kui = 1;
+    kh.style.setProperty('--nk', Math.max(1, 0.95 / k).toFixed(2));     // chữ trên cảnh phóng ngược để còn đọc được trên điện thoại
   }
+  // A2: chấm số người trên nhà: viền đỏ = trong đó có người thù mình, xanh = có người quen (số tạm; đỏ thắng)
+  const QUEN = 20, THU = 50;
+  function vienSo() {
+    if (typeof S === 'undefined' || !window.NenAPI) return;
+    U.el.canh.querySelectorAll('.u-loc[data-dd]').forEach(b => {
+      const i = b.querySelector('.bg'); if (!i) return;
+      const ds = NenAPI.npcAt(b.dataset.dd), qh = ds.some(p => (p.th || 0) >= THU) ? 'thu' : ds.some(p => (p.hc || 0) >= QUEN) ? 'quen' : '';
+      if (b.dataset.qh !== qh) b.dataset.qh = qh;
+    });
+  }
+  new MutationObserver(vienSo).observe(U.el.canh, { childList: true, subtree: true });
   addEventListener('resize', fit); fit();     // đăng ký sau khung.js nên chạy sau, đè lại
   const trai = E('gd-trai'), phai = E('gd-phai'), chi = E('gd-chi');
   const sang = document.createElement('button'); sang.id = 'gd-sang'; kh.appendChild(sang);

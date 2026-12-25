@@ -83,3 +83,38 @@ html.gd #u-tc button{min-height:44px;min-width:44px}
 html.gd #u-pop{z-index:41;max-height:calc(100% - 66px);overflow:auto}
 html.gd #u-khung.co-odo #gd-chi{display:none}
 @media(max-height:500px){html.gd #u-toast{width:300px;font-size:12px}}
+
+/* ---------- A2: chữ trên cảnh ---------- */
+html.gd #u-canh :is(.u-loc .lb,.u-loc .bg,.u-ptrong,.u-npc .ten,.u-vat .vn,.u-them,.u-tabc,.u-mt){scale:var(--nk,1)}
+html.gd #u-canh .u-loc .lb{transform-origin:50% 0;background:none;border:0;color:var(--muc);font-weight:700;text-shadow:var(--vien),0 0 2px #fff}
+html.gd #u-canh .u-loc.cur .lb{background:#f4eeddcc;border-radius:9px}
+html.gd #u-canh .u-loc .bg{min-width:17px;height:17px;line-height:15px;box-sizing:border-box;background:#2a221999;border:1px solid #e9dcbc99;box-shadow:none;font-size:11px}
+html.gd #u-canh .u-loc[data-qh="quen"] .bg{border:2px solid #3f8f3a;line-height:13px}
+html.gd #u-canh .u-loc[data-qh="thu"] .bg{border:2px solid #c0291a;line-height:13px}
+html.gd #u-canh .u-ptrong{background:none;border:0;color:#2a2219aa;text-shadow:var(--vien)}
+html.gd #u-canh .u-tabc{top:calc(36px + 14px * var(--nk,1));translate:-50% 0;transform:none;transform-origin:50% 0;gap:0}
+html.gd #u-canh .u-tabc button{background:none;border:0;border-radius:6px;padding:4px 12px;color:var(--muc)!important;text-shadow:var(--vien)}
+html.gd #u-canh .u-tabc button+button{border-left:1px solid #2a221966;border-radius:0}
+html.gd #u-canh .u-tabc button.on{background:var(--luc);color:#f4eedd!important;text-shadow:none;border-radius:6px}
+html.gd #u-canh .u-them{transform-origin:50% 100%}
+html.gd #u-canh .u-mt{background:#2a221988}
+/* mảng tab trong toà thế lực */
+html.gd .u-subtabs{gap:0}html.gd .u-subtabs button{min-height:44px}
+html.gd .u-subtabs button+button{border-left:1px solid #2a221955}
+@media(max-height:500px){
+  html.gd #u-nk{width:200px;background:#f4eedd99}html.gd #u-nk p:nth-child(n+3){display:none}
+  html.gd #u-nk p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0}
+}
+/* ---------- A3: hộp thoại: cất HUD, chỗ bấm đủ to ---------- */
+html.gd #u-khung:has(#u-hoi.mo) :is(#gd-chi,#gd-trai,#gd-phai,#gd-sang,#u-hd,#u-ra,#u-tc,#u-nk,#sm_mini){display:none!important}
+html.gd #u-khung #u-hoi .hop button{min-height:44px}
+html.gd #u-hoi .hop{background:var(--giay-nga);overflow:auto}
+@media(max-height:500px){html.gd #u-khung #u-hoi .hop{max-height:calc(100% - 16px)}}
+/* hộp chặn cổng, đi đường, gặp chuyện, trò nhỏ: coi như hộp thoại */
+html.gd #u-khung:has(:is(#u-cong,#u-duong,#u-gap,#u-cm,#u-tht).mo) :is(#gd-chi,#gd-trai,#gd-phai,#gd-sang,#u-hd,#u-ra,#u-tc,#u-nk,#sm_mini){display:none!important}
+html.gd .u-btn.son{background:var(--son);color:#fff6e6!important}
+html.gd :is(#u-cong,#u-duong,#u-gap) .u-btn{min-height:44px}
+html.gd #u-toast{z-index:60;pointer-events:none}
+/* ---------- A4: ngăn: tên nơi và bản đồ nhỏ không đè tiêu đề; chỗ bấm đủ to ---------- */
+html.gd #u-khung:has(#u-ngan.mo) :is(#u-top,#sm_mini){display:none!important}
+html.gd #u-khung #u-ngan .nd .u-btn{min-height:44px}
