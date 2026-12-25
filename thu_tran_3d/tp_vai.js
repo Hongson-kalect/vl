@@ -1,0 +1,71 @@
+/* Mặc áo dựng bằng tools/thu/goc3d/trang_phuc (GLB tp_*) cho nhân vật của goc_nv.js mà KHÔNG sửa goc_nv.js.
+   macTP(scene, nv, file): phần ôm người đi theo xương (nv.mac), còn vạt áo + đầu đai là VẢI CHẠY THẬT: lưới hạt nối bằng dây, đụng đùi, ống chân, hông, mặt đất.
+   Sau đó nv.vai(dt) tự chạy cả vải. nv.tp = { bat(v), datLai(), do } ; macTP(scene, nv, null) = cởi ra. */
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { vien } from './goc_nv.js';
+const L = new GLTFLoader(), V3 = (...a) => new THREE.Vector3(...a), kep = (x, a, b) => Math.min(b, Math.max(a, x));
+const vatLieu = m => { const r = new THREE.MeshLambertMaterial({ map: m.map, normalMap: m.normalMap, side: THREE.DoubleSide }); if (r.normalMap) r.normalScale.set(.8, .8); if (r.map) r.map.anisotropy = 4; r.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n if (!gl_FrontFacing) diffuseColor.rgb *= .42;'); }; return r; };   // mặt trong của vạt tối hơn
+// trọng số Catmull-Rom theo một chiều: 4 hạt quanh vị trí x trên lưới n hạt
+function cr(x, n) { const i = kep(Math.floor(x), 0, n - 2), t = x - i, a = [-.5 * t + t * t - .5 * t ** 3, 1 - 2.5 * t * t + 1.5 * t ** 3, .5 * t + 2 * t * t - 1.5 * t ** 3, -.5 * t * t + .5 * t ** 3], d = [-.5 + 2 * t - 1.5 * t * t, -5 * t + 4.5 * t * t, .5 + 4 * t - 4.5 * t * t, -t + 1.5 * t * t], w = new Map(), e = new Map(); const them = (k, p, q) => { w.set(k, (w.get(k) || 0) + p); e.set(k, (e.get(k) || 0) + q); };
+  for (let j = 0; j < 4; j++) { const k = i + j - 1; if (k < 0) { them(0, 2 * a[j], 2 * d[j]); them(1, -a[j], -d[j]); } else if (k > n - 1) { them(n - 1, 2 * a[j], 2 * d[j]); them(n - 2, -a[j], -d[j]); } else them(k, a[j], d[j]); } return [...w].map(([k, v]) => [k, v, e.get(k)]); }
+export async function macTP(scene, nv, file) {
+  if (nv.tp) { nv.tp.go(); nv.tp = null; } if (!file) { await nv.mac('ao', null); return; }
+  await nv.mac('ao', file); const lop = nv.Lop.ao.o, g = (await L.loadAsync(file)).scene, tam = []; g.updateMatrixWorld(true); let vl = null; g.traverse(o => { if (o.isMesh && o.material && !vl) vl = vatLieu(o.material); if (o.isMesh && o.name.startsWith('Vai_')) tam.push(o); });
+  for (const o of lop) { const i = vien.indexOf(o); if (i >= 0) { o.visible = false; vien.splice(i, 1); } else o.material = vl; }
+  nv.nghi(); const B = nv.B, vt = o => o.getWorldPosition(V3()), hip0 = B.Hips.matrixWorld.clone().invert();
+  // ---- hạt
+  const X = [], X0 = [], W = [], T = {}, DAY = []; const day = (a, b, k, d) => DAY.push([a, b, d ?? X0[a].distanceTo(X0[b]), k]);
+  for (const o of tam) { const p = o.geometry.getAttribute('position'), gu = o.geometry.getAttribute('_gu'), gv = o.geometry.getAttribute('_gv'), id = (i, j) => i * 1000 + j, luoi = new Map(), v = V3(); let nc = 0, nh = 0; for (let k = 0; k < p.count; k++) { const a = Math.round(gu.getX(k)), b = Math.round(gv.getX(k)); nc = Math.max(nc, a); nh = Math.max(nh, b); luoi.set(id(b, a), v.fromBufferAttribute(p, k).applyMatrix4(o.matrixWorld).clone()); }
+    const to = o.name.includes('duoi'), bc = to ? nc : 3, bh = 2, c = nc / bc + 1, h = nh / bh + 1, goc = X.length, t = { o, c, h, goc, to, bc, bh, ten: o.name.replace('Vai_', '') }; T[t.ten] = t;
+    for (let i = 0; i < h; i++) for (let j = 0; j < c; j++) { const q = V3(); let n = 0; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const e = luoi.get(id(i * bh + a, j * bc + (to ? 0 : b))), m = luoi.get(id(i * bh - a, j * bc - (to ? 0 : b))); if (e && m) { q.add(e); n++; } } q.divideScalar(n); X0.push(q); X.push(q.clone()); W.push(i ? 1 : 0); }
+    const I = (i, j) => goc + i * c + j; for (let i = 0; i < h; i++) for (let j = 0; j < c; j++) { if (j + 1 < c) day(I(i, j), I(i, j + 1), 1); if (i + 1 < h) day(I(i, j), I(i + 1, j), 1); if (i + 1 < h && j + 1 < c) { day(I(i, j), I(i + 1, j + 1), .2); day(I(i, j + 1), I(i + 1, j), .2); } if (j + 2 < c) day(I(i, j), I(i, j + 2), .06); if (i + 2 < h) day(I(i, j), I(i + 2, j), .12); }
+    t.day = []; for (let j = 0; j < c; j++) for (let i = 1; i < h; i++) { let d = 0; for (let k = 1; k <= i; k++) d += X0[I(k, j)].distanceTo(X0[I(k - 1, j)]); t.day.push([I(0, j), I(i, j), d * 1.02]); }   // không cho vải giãn dài quá
+    const g2 = o.geometry.clone(); t.m = new THREE.Mesh(g2, vl); t.m.frustumCulled = false; scene.add(t.m); t.P = g2.getAttribute('position'); t.N = g2.getAttribute('normal'); t.n = t.P.count; t.w = [];
+    for (let k = 0; k < t.n; k++) { const a = cr(gu.getX(k) / bc, c), b = cr(gv.getX(k) / bh, h), r = []; for (const [i, wi, di] of b) for (const [j, wj, dj] of a) r.push(I(i, j), wi * wj, wi * dj, di * wj); t.w.push(new Float32Array(r)); }
+    t.lech = null; }
+  // khớp hai vạt ở đầu đường xẻ
+  const vt_ = T.vtruoc, vs = T.vsau; if (vt_ && vs) for (let i = 1; i < 3; i++) { day(vt_.goc + i * vt_.c, vs.goc + i * vs.c + vs.c - 1, .8); day(vt_.goc + i * vt_.c + vt_.c - 1, vs.goc + i * vs.c, .8); }
+  // ---- khối va chạm: mỗi khúc xương một ống có bán kính đo thật từ ống quần, giày (6 đoạn dọc x 16 hướng), nên vạt không lọt vào đùi
+  const N = X.length, KD = 6, KG = 16, KH = [], _o = V3(), gan = (p, A, C, o) => { const abx = C.x - A.x, aby = C.y - A.y, abz = C.z - A.z, t = kep(((p.x - A.x) * abx + (p.y - A.y) * aby + (p.z - A.z) * abz) / (abx * abx + aby * aby + abz * abz || 1), 0, 1); o.set(A.x + abx * t, A.y + aby * t, A.z + abz * t); return t; };
+  for (const s of ['Left', 'Right']) KH.push({ a: B[s + 'UpLeg'], b: B[s + 'Leg'] }, { a: B[s + 'Leg'], b: B[s + 'Foot'] }, { a: B[s + 'Foot'], b: B[s + 'ToeBase'] }); KH.push({ a: B.LeftUpLeg, b: B.RightUpLeg, x: B.Hips });
+  for (const k of KH) { k.A1 = vt(k.a); k.C1 = vt(k.b); k.x ||= k.a; k.R = new Float32Array(KD * KG); const d = k.C1.clone().sub(k.A1).normalize(), f = Math.abs(d.y) > .5 ? V3(0, 0, 1) : V3(0, 1, 0); f.addScaledVector(d, -f.dot(d)).normalize(); k.f0 = f.applyQuaternion(k.x.getWorldQuaternion(new THREE.Quaternion()).invert()); k.f = V3(); k.g = V3(); k.d = V3(); k.cham = new Map(); }
+  const _q = new THREE.Quaternion(), huongK = k => k.f0.clone().applyQuaternion(_q.setFromRotationMatrix(k.x.matrixWorld)), khungK = (k, f = huongK(k)) => { k.f.copy(f); k.d.copy(k.C1).sub(k.A1).normalize(); k.f.addScaledVector(k.d, -k.f.dot(k.d)).normalize(); k.g.crossVectors(k.d, k.f); };
+  const gocK = (k, p) => (Math.atan2((p.x - _o.x) * k.g.x + (p.y - _o.y) * k.g.y + (p.z - _o.z) * k.g.z, (p.x - _o.x) * k.f.x + (p.y - _o.y) * k.f.y + (p.z - _o.z) * k.f.z) / (2 * Math.PI) + 1) % 1 * KG;
+  const banK = (k, t, g) => { const y = t * (KD - 1), i = Math.min(KD - 2, Math.floor(y)), a = y - i, j = Math.floor(g) % KG, b = g - Math.floor(g), e = (j + 1) % KG, r = k.R; return (r[i * KG + j] * (1 - b) + r[i * KG + e] * b) * (1 - a) + (r[i * KG + KG + j] * (1 - b) + r[i * KG + KG + e] * b) * a; };
+  KH.forEach(k => khungK(k)); { const p = V3(); for (const o of lop) if (o.visible) { const P = o.geometry.getAttribute('position'); for (let i = 0; i < P.count; i++) { o.getVertexPosition(i, p); o.localToWorld(p); if (p.y > .985 * nv.cao / 1.531 || Math.abs(p.x) > .34) continue; let tot = null, d = 9, tt = 0; for (const k of KH) { const t = gan(p, k.A1, k.C1, _o), e = p.distanceTo(_o) - (k.x !== k.a ? .03 : 0); if (e < d) { d = e; tot = k; tt = t; } } gan(p, tot.A1, tot.C1, _o); const r = p.distanceTo(_o), g = Math.round(gocK(tot, p)) % KG, y = Math.round(tt * (KD - 1)); tot.R[y * KG + g] = Math.max(tot.R[y * KG + g], r); } } }
+  for (const k of KH) { for (let l = 0; l < 12; l++) { const c = k.R.slice(); for (let i = 0; i < KD; i++) for (let j = 0; j < KG; j++) if (!c[i * KG + j]) { const v = [c[i * KG + (j + 1) % KG], c[i * KG + (j + KG - 1) % KG], i ? c[i * KG - KG + j] : 0, i < KD - 1 ? c[i * KG + KG + j] : 0].filter(Boolean); if (v.length) k.R[i * KG + j] = v.reduce((a, b) => a + b) / v.length; } } k.max = Math.max(...k.R) + .02;
+    k.lui = X0.map(p => { const t = gan(p, k.A1, k.C1, _o), d = p.distanceTo(_o); return Math.min(.017, d - .001 - banK(k, t, gocK(k, p))); }); }   // cách ống quần 17 mm; hạt nào lúc nghỉ đã sát hơn thì giữ mức đó
+  // hạt ghim đi theo hông
+  const G0 = X0.map(p => p.clone().applyMatrix4(hip0)), V = X.map(() => V3()), Xc = X.map(() => V3()); let moi = true, hipCu = V3(); const vHong = V3(); const _a = V3(), _b = V3(), _n = V3(), _s = V3(), _u = V3(), _v = V3();
+  // đầu đai nằm ngoài vạt trước: nhớ ô lưới gần nhất lúc nghỉ
+  const diem = (t, r, S, U, Vv) => { S.set(0, 0, 0); U.set(0, 0, 0); Vv.set(0, 0, 0); for (let e = 0; e < r.length; e += 4) { const p = X[r[e]], w = r[e + 1], u = r[e + 2], v = r[e + 3]; S.x += p.x * w; S.y += p.y * w; S.z += p.z * w; U.x += p.x * u; U.y += p.y * u; U.z += p.z * u; Vv.x += p.x * v; Vv.y += p.y * v; Vv.z += p.z * v; } };
+  const TREN = []; if (vt_) for (const k in T) if (T[k].to) for (let i = 0; i < T[k].c * T[k].h; i++) { const p = X0[T[k].goc + i]; let t = null, d = 9; for (const r of vt_.w) { diem(vt_, r, _s, _u, _v); const e = _s.distanceTo(p); if (e < d) { d = e; t = r; } } TREN.push([T[k].goc + i, t, k === 'duoi0' ? .008 : .016]); }
+  let huong = 1; if (vt_) { diem(vt_, vt_.w[vt_.n >> 1], _s, _u, _v); huong = Math.sign(_n.crossVectors(_u, _v).dot(_s.clone().sub(vt(B.Hips)).setY(0))) || 1; }
+  function dung() {   // hạt -> lưới nhìn thấy: mặt cong qua các hạt + nếp vải gốc (độ lệch lúc nghỉ)
+    for (const k in T) { const t = T[k], co = !t.lech; if (co) t.lech = []; const P = t.P.array, S = _s; for (let q = 0; q < t.n; q++) { diem(t, t.w[q], S, _u, _v); _u.normalize(); _n.crossVectors(_u, _v).normalize(); _b.crossVectors(_n, _u); if (co) { _a.fromBufferAttribute(t.P, q).sub(S); t.lech.push([_a.dot(_u), _a.dot(_b), _a.dot(_n)]); } const lq = t.lech[q], a = lq[0], b = lq[1], c = lq[2]; P[q * 3] = S.x + _u.x * a + _b.x * b + _n.x * c; P[q * 3 + 1] = Math.max(.006, S.y + _u.y * a + _b.y * b + _n.y * c); P[q * 3 + 2] = S.z + _u.z * a + _b.z * b + _n.z * c; } t.P.needsUpdate = true; t.m.geometry.computeVertexNormals(); t.m.visible = nv.g.visible; }
+  }
+  dung();
+  function datLai() { const m = B.Hips.matrixWorld; for (let i = 0; i < N; i++) { X[i].copy(G0[i]).applyMatrix4(m); V[i].set(0, 0, 0); } moi = false; hipCu.copy(vt(B.Hips)); for (const k of KH) { k.A1.copy(vt(k.a)); k.C1.copy(vt(k.b)); khungK(k); k.f1 = huongK(k); } }
+  function chay(dt) {
+    const h0 = vt(B.Hips); if (moi || h0.distanceTo(hipCu) > .5) { datLai(); for (let i = 0; i < 40; i++) buoc(1 / 240, 1); } vHong.copy(h0).sub(hipCu).divideScalar(dt || 1); if (dt <= 0) return dung(); hipCu.copy(h0); for (const k of KH) k.dt = dt;  for (const k of KH) { k.B0 = k.A1.clone(); k.D0 = k.C1.clone(); k.A2 = V3().setFromMatrixPosition(k.a.matrixWorld); k.C2 = V3().setFromMatrixPosition(k.b.matrixWorld); k.f1 ||= huongK(k); k.f2 = huongK(k); }
+     let nhanh = 0; for (const k of KH) nhanh = Math.max(nhanh, k.A2.distanceTo(k.B0), k.C2.distanceTo(k.D0)); const n = kep(Math.max(Math.round(dt * 240), Math.ceil(nhanh / .025)), 1, 14), h = Math.min(dt, .066) / n;   // chân đi quá 2,5 cm mỗi bước nhỏ thì chia thêm, kẻo xuyên qua vải
+    for (let i = 1; i <= n; i++) { for (const k of KH) { k.A1.copy(k.B0).lerp(k.A2, i / n); k.C1.copy(k.D0).lerp(k.C2, i / n); khungK(k, _a.copy(k.f1).lerp(k.f2, i / n)); k.cham.clear(); } buoc(h, i / n); } for (const k of KH) k.f1 = k.f2; dung();
+  }
+  function buoc(h, f) {
+    const m = B.Hips.matrixWorld, can = Math.exp(-h * 4); for (let i = 0; i < N; i++) { Xc[i].copy(X[i]); if (!W[i]) { _a.copy(G0[i]).applyMatrix4(m); X[i].lerp(_a, f < 1 ? .5 : 1); continue; } const v = V[i]; v.sub(vHong).multiplyScalar(can).addScaledVector(vHong, 1 - (1 - can) * .5); v.y -= 9.8 * h; X[i].addScaledVector(v, h); }
+    for (let l = 0; l < 3; l++) {
+      for (let y_ = 0; y_ < DAY.length; y_++) { const D_ = DAY[y_], a = D_[0], b = D_[1], d = D_[2], k = D_[3], p = X[a], q = X[b], wa = W[a], wb = W[b], w = wa + wb; if (!w) continue; const x = q.x - p.x, y = q.y - p.y, z = q.z - p.z, r = Math.sqrt(x * x + y * y + z * z) || 1e-6, e = (r - d) / r * k / w; p.x += x * e * wa; p.y += y * e * wa; p.z += z * e * wa; q.x -= x * e * wb; q.y -= y * e * wb; q.z -= z * e * wb; }
+      for (const k in T) for (const [a, b, d] of T[k].day) { const r = X[a].distanceTo(X[b]); if (r > d) X[b].lerp(X[a], (r - d) / r); }
+      if (l) for (const k of KH) for (let i = 0; i < N; i++) { if (!W[i]) continue; const p = X[i], t = gan(p, k.A1, k.C1, _o), x = p.x - _o.x, y = p.y - _o.y, z = p.z - _o.z, d2 = x * x + y * y + z * z; if (d2 > k.max * k.max) continue; const R = banK(k, t, gocK(k, p)) + k.lui[i]; if (d2 < R * R) { const d = Math.sqrt(d2) || 1e-6, e = (R - d) / d; p.x += x * e; p.y += y * e; p.z += z * e; if (W[i]) { Xc[i].x += x * e * .75; Xc[i].y += y * e * .75; Xc[i].z += z * e * .75; k.cham.set(i, 1); } } }
+      for (const [i, r, xa] of TREN) if (W[i]) { diem(vt_, r, _s, _u, _v); _n.crossVectors(_u, _v).normalize().multiplyScalar(huong); const d = _a.copy(X[i]).sub(_s).dot(_n); if (d < xa) X[i].addScaledVector(_n, xa - d); }
+      for (let i = 0; i < N; i++) if (X[i].y < .012) { X[i].y = .012; Xc[i].lerp(X[i], .4); }
+    }
+    for (let i = 0; i < N; i++) if (W[i]) V[i].copy(X[i]).sub(Xc[i]).divideScalar(h);
+    // vải nằm trên đùi thì theo đùi (ma sát), không bị hất văng; vải nặng nên tốc độ so với hông có trần
+    for (const k of KH) { _a.copy(k.A2 || k.A1).sub(k.B0 || k.A1).divideScalar(k.dt || 1); _b.copy(k.C2 || k.C1).sub(k.D0 || k.C1).divideScalar(k.dt || 1); for (const i of k.cham.keys()) { const t = gan(X[i], k.A1, k.C1, _o); V[i].lerp(_n.copy(_a).lerp(_b, t), .10); } }
+    for (let i = 0; i < N; i++) if (W[i]) { _a.copy(V[i]).sub(vHong); const l = _a.length(); if (l > 4.5) V[i].copy(vHong).addScaledVector(_a, 4.5 / l); }
+  }
+  const goc = nv.vaiGoc || (nv.vaiGoc = nv.vai), dl = nv.datLaiGoc || (nv.datLaiGoc = nv.datLaiVai); nv.vai = dt => { goc(dt); const a = performance.now(); chay(dt); nv.tp.do = nv.tp.do * .95 + (performance.now() - a) * .05; }; nv.datLaiVai = () => { dl(); moi = true; };
+  nv.tp = { do: 0, vl, T, X, datLai: () => { moi = true; }, dung, go() { for (const k in T) scene.remove(T[k].m); nv.vai = goc; nv.datLaiVai = dl; } }; return nv.tp;
+}

@@ -66,6 +66,7 @@
      - Bỏ của trang đó: các đòn kiếm (người dùng bảo bỏ), ba đòn đá bay (gãy dáng, bản gốc CMU chưa tải), Vung lưng nắm đấm (yếu, khó đọc). Còn thiếu so với bản 2D: chỏ, thúc gối, chưởng, nhảy đấm bổ, đấm đất, lướt đấm.
      - Tay không hay cầm kiếm: `S[i].q` trong `dienDon` / `lichNoi` (`laQuyen`): bấm quyền cước là cất kiếm, bấm đòn kiếm là có lại, nhóm đi và ngã giữ theo đòn trước. `khung2(id, nv, t, q)`; thế thủ tay không ở `thuQuyen`; nhóm ngã khi tay không qua `boKiem`.
      - Đẩy lên trang claude.ai nhớ kèm `goc_quyen.js`, `dong_that/quyen.json`.
+   - **Trang phục thử «Trường bào xẻ vạt»** (2026-12-25, nam và nữ, người dùng chưa duyệt): đọc `trang_phuc/THIET-KE.md` (6 kiểu, cách may trong Blender, lỗi còn lại, cách ghép `macTP`). Vải chạy thật ở `thu_tran_3d/tp_vai.js`, xem ở `tp_xem.html`. Chưa ghép vào trang xem động tác.
    - Quay 60 khung/giây: thêm `60` cuối lệnh `ghi_video.py` và tham số thứ ba của `GOC.phim`.
 2. Cầm kiếm đánh thử: gắn kiếm vào tay phải, 2–3 đòn đơn lấy từ kho đòn đã có. Xong khi có video đòn đánh, tay nắm đúng chuôi, đòn dứt khoát và nhanh. Ngón tay đã có xương riêng; `the(P)` nhận khoá thế, cần thêm hướng lưỡi kiếm.
 3. Sau cả hai: thử đưa vào trận 3D, đo số khung hình trên điện thoại.
