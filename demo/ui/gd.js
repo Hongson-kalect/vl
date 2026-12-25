@@ -77,7 +77,7 @@
     if (typeof S === 'undefined' || !S || !S.hero) return;
     const hp = S.hp / mx('khi_huyet');
     soEl.innerHTML = thanh('khi_huyet', S.hp, mx('khi_huyet'), hp < .35 ? '#c0291a' : '#a8402c', 'Khí huyết') + thanh('noi_luc', S.nc, mx('noi_cong'), '#3f7fb8', 'Nội lực') + thanh('tinh_luc', S.tam, mx('tam_luc'), '#a8741c', 'Tâm lực');
-    const mat = window.cdFull ? (window.Ghep2 ? cdFull(S.hero).replace('data-k="full"', document.documentElement.classList.contains('qc') ? 'data-k="bust"' : 'data-k="than"') : cdFull(S.hero)) : '';
+    const mat = window.cdFull ? (window.Ghep2 ? cdFull(S.hero).replace('data-k="full"', document.documentElement.classList.contains('qc') ? 'data-k="full"' : 'data-k="than"') : cdFull(S.hero)) : '';
     if (mat !== matCu) { matCu = mat; matEl.innerHTML = mat; }     // chân dung chỉ dựng lại khi đổi người, đỡ nháy
     const tn = tenNoi(); if (noi.textContent !== tn) noi.textContent = tn;
     const lich = `<em class="bac"><img src="xem/truyen/ic_bac.webp" alt="">${S.bac}</em><span>${TH.tenLich().replace(/Năm (\d+) · tháng (\d+)/, 'Tháng $2 năm $1').replace(/\s*\(.*?\)/, '')}</span><button${S.dang ? ' disabled' : ''}>Sang tháng</button>`;

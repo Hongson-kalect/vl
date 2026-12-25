@@ -126,7 +126,7 @@
     E.style.backgroundImage = `url(${HINH}nen_${thanh ? 'thanh' : 'thon'}_${tab}.webp)`;
     const nNg = dsNguoi().length;
     E.innerHTML = `<div class="tabs"><span class="noi-o">${esc(n.ten)}</span>${TAB.map(([k, t]) => { const v = cuaTab(L, k), m = v.filter(x => x.moi).length; return `<button data-tab="${k}" class="${k === tab ? 'on' : ''}" ${v.length ? '' : 'disabled'}>${t}${m ? `<i>${m}</i>` : ''}</button>`; }).join('')}</div>` +
-      `<button class="nguoi" data-ds="1" aria-label="Người ở đây: ${nNg}" title="Người ở đây"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.2"/><path d="M3.5 21c.6-5 4-7.6 8.500-7.6s7.900 2.600 8.500 7.6z"/></svg><b>${nNg}</b></button><div class="nhin"></div><button class="mt tr" data-h="-1"></button><button class="mt ph" data-h="1"></button>` +
+      `<button class="nguoi" data-ds="1" aria-label="Người ở đây: ${nNg}" title="Người ở đây"><img src="xem/truyen/ic_mot_nguoi.webp" alt=""><b>${nNg}</b></button><div class="nhin"></div><button class="mt tr" data-h="-1"></button><button class="mt ph" data-h="1"></button>` +
       (q ? '<div class="mo-nen"></div>' + bang(q).replace('class="bang"', 'class="bang noi-giua"') : '') + (ds ? `<div class="bang ds"><button class="x" data-x="1" aria-label="Đóng">✕</button><h3>Người ở ${esc(n.ten)} · ${nNg}</h3>${dsNguoi().slice(0, 60).map(hangNg).join('')}</div>` : '');
     document.documentElement.classList.toggle('gdpho-bang', !!(q || ds));
     const V = E.querySelector('.nhin'), w = V.clientWidth, h = V.clientHeight;

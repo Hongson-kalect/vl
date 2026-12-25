@@ -9,6 +9,9 @@ G = os.path.dirname(os.path.abspath(__file__)); W = G + '/figure_lib/icon_truyen
 S = "modern chinese manhua comic art, bold ink outlines, clean flat colouring with one crisp shadow. "
 V = ", ancient chinese wuxia game icon, one single object filling the frame, chunky simple silhouette, very thick black outline, few details, flat bright colours, readable at tiny size, isolated on a pure plain white background, no frame, no ground, no text, no letters, no watermark"
 IC = {
+ # nút đóng và biểu tượng số người (2026-12-25)
+ 'thoat': "a perfectly round dark red lacquer wooden button medallion with a bronze gold rim and a bold ivory white brush stroke X cross in the centre, front view",
+ 'mot_nguoi': "head and shoulders bust of one single ancient chinese man with a black topknot and a blue robe, front view, centered, simple drawn face with two eyes, eyebrows, nose and mouth",
  # nút khung
  'menu': "a closed old chinese martial arts manual book with a red cover and a blank white label strip, tilted", 'thien_co': "a round bronze bagua compass disc with a glowing blue jade center", 'nhiem_vu': "an unrolled yellow paper notice scroll with a big red exclamation mark brush stroke", 'danh_sach': "one unrolled ancient bamboo slips book tied with red strings", 'cai_dat': "one bronze gear wheel with eight teeth", 'ban_do': "a folded parchment map with a red route line and a red marker", 'nguoi': "head and shoulders busts of two simple ancient chinese people side by side, one in blue one in red", 'thang': "a round yellow full moon behind one small white swirl cloud",
  # thanh chỉ số

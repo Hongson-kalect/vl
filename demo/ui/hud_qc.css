@@ -61,3 +61,20 @@ html.qc #u-khung.co-odo :is(#qc-hang,#qc-to,#qc-ten){display:none}
   html.qc #gd-sang span{bottom:80px}html.qc #gd-sang .bac{bottom:52px}
   html.qc #qc-ten{font-size:13px;line-height:19px}
 }
+/* chân dung từ ngực trở lên: vòng tròn nằm sau, người ló ra khỏi vòng ở phía trên */
+html.qc #gd-chi .mat{height:calc(var(--p) * 1.34);border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;display:block}
+html.qc #gd-chi .mat::before{content:'';position:absolute;left:0;bottom:0;width:var(--p);height:var(--p);box-sizing:border-box;border-radius:50%;border:3px solid #b7a77c;box-shadow:0 0 0 2px #221e18,0 3px 8px #0007;background:radial-gradient(circle at 50% 30%,#f4e6bd,#c9a95f)}
+html.qc #gd-chi .mat>*{position:absolute;left:3px;bottom:3px;width:calc(var(--p) - 6px)!important;height:calc(var(--p) * 1.34 - 3px)!important;overflow:hidden;border-radius:0 0 999px 999px / 0 0 calc(var(--p) / 2 - 3px) calc(var(--p) / 2 - 3px)}
+html.qc #gd-chi .mat img,html.qc #gd-chi .mat canvas{object-fit:cover;object-position:50% 100%}
+/* bạc và tháng năm một hàng, chữ mảnh */
+html.qc #u-khung #gd-sang{display:flex;position:absolute;left:calc(var(--p) + 12px);right:auto;bottom:40px;gap:6px;align-items:center}
+html.qc #u-khung #gd-sang :is(span,.bac){position:static;font-weight:400;-webkit-text-stroke:0;letter-spacing:.2px}
+html.qc #u-khung #gd-sang .bac{order:-1;flex-basis:auto}
+html.qc #u-khung:has(#u-ngan.mo,#u-bando.mo,#u-hoi.mo) #gd-sang{display:none}
+/* ✕ bằng ảnh */
+html.gd #u-khung #u-ra.thoat,#u-nguoi .xn-x,html.gd #u-khung #u-ngan .nd button{font-size:0!important;border:0!important;box-shadow:none!important;background:url(../xem/truyen/ic_thoat.webp) center/contain no-repeat!important;filter:drop-shadow(0 2px 3px #0006)}
+#gdpho .nguoi img{width:20px;height:20px;object-fit:contain}
+/* nút bên phải bớt màu */
+html.qc :is(#qc-hang,#qc-to) img,html.qc #gd-trai img{filter:saturate(.45) brightness(.98)}
+@media(max-height:500px){html.qc #u-khung #gd-sang{bottom:34px}#gdpho .nguoi img{width:18px;height:18px}}
+@media(min-width:1500px) and (min-height:760px){html.qc #u-khung #gd-sang{bottom:52px}#gdpho .nguoi img{width:24px;height:24px}}

@@ -127,3 +127,4 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 | P53 | «Xem» trong hộp nói chuyện | Màn xem người; chưa quen thì cảnh giới, công pháp «chưa rõ» | ✅ 812×375 |
 | P54 | «Thuộc tính» | Bật bảng riêng, «Đóng» hoặc bấm ngoài thì tắt | ✅ |
 | P55 | Dải người, mục bên trái, «Tương tác» | Đổi người, đổi mục; «Tương tác» về hộp nói chuyện | ✅ |
+| P56 | Màn chính | Chân dung từ ngực trở lên, đầu ló khỏi vòng; bạc và tháng năm một hàng, chữ mảnh; ✕ và biểu tượng người là ảnh vẽ; biểu tượng nút phải nhạt màu hơn | ✅ 812×375, 1920×958 |
