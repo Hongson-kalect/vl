@@ -116,5 +116,19 @@
 /* điện thoại: hai cụm ở hai góc cho ngón cái, giữa màn để trống; chừa góc bo và tai thỏ */
 #tran{left:0;right:0;transform:none;justify-content:space-between;align-items:flex-end;background:none!important;border:0!important;padding:0 max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));pointer-events:none}
 #tran>div{pointer-events:auto;background:#eff1ebeb;border:1px solid var(--nhat);border-radius:10px;padding:6px 8px 8px;box-shadow:var(--b2)}
-#tran .nh2{gap:8px}#tran .k .ict{width:28px;height:28px}#tran .k.t .ict{width:22px;height:22px}
-.loch button{min-height:30px}#nguoi .ngm .cdp,#nguoi .them{height:90px}#trong .giua{top:57%}}
+#tran .nh2{gap:8px}#tran .k .ict{width:28px;height:28px}#tran .k.t .ict{width:22px;height:22px}}
+/* bản 30 (người dùng): tên nằm trong nút góc; thanh máu mỏng; bản đồ nhỏ thu lại; hàng tab có nền, chữ nhỏ; icon túi nhỏ; cảnh giới chữ nhỏ, nền nhạt */
+#ic button,#tuy button{width:56px!important;height:48px!important}#ic button .ict,#tuy button .ict{top:40%}
+#ic em,#tuy em{opacity:1!important;top:auto;bottom:2px;left:50%!important;right:auto!important;translate:-50% 0;background:none!important;color:var(--muc)!important;font-size:11px;line-height:12px;font-weight:600;padding:0}
+#nho{width:120px;height:80px}#tuy{top:108px}
+#khu .kv>button,#khu .kv>button.on{background:#eff1ebe0!important;border:1px solid var(--nhat);border-radius:6px;font-size:13.5px;padding:3px 10px 5px}#khu .kv>button.on{background:#fafbf8!important}
+#nv .cs .th{height:11px}#nv .cs .th s,#tran .th s{font-size:10px!important;line-height:11px}#tran .th{height:11px}#boss .th{height:13px}#boss .th s{font-size:10.5px;line-height:10px}
+.o .ict{width:52%;height:52%}
+.ngm u,.ngm u.mo,#nguoi .ngm u{background:#1f292866!important;font-size:10px!important;font-weight:500!important;line-height:1.25;text-shadow:0 0 2px #000,0 0 3px #000}
+@media(max-height:500px){
+#ic,#tuy{gap:5px}#ic button,#tuy button{width:48px!important;height:40px!important}#ic button .ict,#tuy button .ict{width:18px;height:18px;top:38%}#ic em,#tuy em{font-size:9.5px;bottom:1px;line-height:11px}
+#nho{width:82px;height:55px}#tuy{top:74px}
+#khu .kv{margin-left:36px}#khu .kv>button{font-size:11.5px;padding:3px 7px 4px}#khu .kv i{font-size:9.5px!important}
+#nv .so{height:24px;bottom:6px}#nv .cs .th{height:9px}#nv .cs .th s{font-size:9px!important;line-height:9px}#nv .cs .ict{width:13px;height:13px}
+#tran .th{height:9px}#tran .th s{font-size:9px!important;line-height:9px}#boss .th{height:10px}#boss .th s{font-size:9px!important;line-height:7px}#tran .cs .ict{width:14px;height:14px}
+.ngm u,.ngm u.mo,#nguoi .ngm u{font-size:8.5px!important}}

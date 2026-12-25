@@ -1,12 +1,11 @@
-# Bàn giao: mẫu giao diện mới (2026-12-25, bản 29)
+# Bàn giao: mẫu giao diện mới (2026-12-25, bản 30)
 
 Phiên mới đọc file này trước, rồi `the_gioi/190-dac-ta-giao-dien.md` mục §4.0a21–§4.0a23 (mới nhất, đè các mục cũ hơn). Kế hoạch chung vẫn ở `KE-HOACH-HOM-NAY-2026-12-25.md`.
 
 ## Việc kế tiếp
-1. **Chờ người dùng xem bản 29** (`190` §4.0a24, đã rà bằng plugin Game UI Design; Subframe không dùng).
-2. **Chờ người dùng chọn:** nút góc giữ icon không chữ hay thêm tên nhỏ dưới nút (đã gửi hình so 5A/5B).
-3. Chưa thử điện thoại thật. Trận, bản đồ, trong nhà đã xem trên giả lập 812×375.
-4. Mẫu **chưa vào game**. Chờ người dùng duyệt (dòng D09 trong `the_gioi/CAN-VIET-DAC-TA.md`) mới đưa vào.
+1. **Chờ người dùng xem bản 30** (`190` §4.0a25).
+2. Chưa thử điện thoại thật.
+3. Mẫu **chưa vào game**. Chờ người dùng duyệt (dòng D09 trong `the_gioi/CAN-VIET-DAC-TA.md`) mới đưa vào.
 
 ## Người dùng đã chốt
 - Giao diện nhẹ, chín, thoáng: viền mảnh, góc mềm. Đã chê là trẻ con: viền dày, nền chấm, tia nắng, nút nghiêng, quá nhiều chi tiết tranh chú ý.

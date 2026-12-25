@@ -177,6 +177,13 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
+### 4.0a25 Bản 30 [ND 2026-12-25]: thu gọn (thắng §4.0a24 và các mục cũ ở chỗ này)
+
+- Nút góc ghi tên **bên trong nút** (đóng mục «chưa xử lý» ở §4.0a24).
+- Thanh máu mỏng hơn (góc trái dưới và trong trận); bản đồ nhỏ trên điện thoại 82×55.
+- Hàng tab trên có nền riêng, chữ nhỏ hơn. Icon món trong túi còn 52 % ô.
+- Trong một nơi: **bỏ cột lọc** «Tất cả / Có việc / Quen» cạnh hàng người. Cảnh giới trên thẻ người chữ nhỏ, nền nhạt.
+
 ### 4.0a24 Bản 29: rà theo plugin Game UI Design (2026-12-25, chờ người dùng xem)
 
 - **Trận trên điện thoại:** thanh giữa đáy tách thành hai cụm ở hai góc (trái: khí huyết + thuốc; phải: nội lực + chiêu), chừa mép, giữa màn trống. Ô 52 px, chiêu 58 px (đúng §5.5). Chiêu ghi tên dưới icon, đang hồi thì hiện số giây.
