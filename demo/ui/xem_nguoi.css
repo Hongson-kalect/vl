@@ -42,3 +42,17 @@
   #u-nguoi .xn-h{padding:1px 0;grid-template-columns:76px minmax(0,1fr)}
   #u-nguoi .xn-nut{height:30px}
 }
+@media(min-width:1500px) and (min-height:760px){
+  #u-nguoi{font-size:18px;padding:14px 24px}
+  #u-nguoi .xn-x{width:60px;height:60px;font-size:30px;left:20px;top:18px}
+  #u-nguoi .xn-dai button{flex-basis:118px}#u-nguoi .xn-dai .cd{height:122px}#u-nguoi .xn-dai b{font-size:15px;line-height:22px}
+  #u-nguoi .xn-than{max-width:1640px;grid-template-columns:200px minmax(0,1.2fr) minmax(0,1.2fr);gap:32px}
+  #u-nguoi nav button{height:52px;font-size:18px}
+  #u-nguoi .xn-hinh .cd{max-width:none}
+  #u-nguoi .xn-hinh small{font-size:15px}
+  #u-nguoi .xn-h{grid-template-columns:140px minmax(0,1fr);padding:7px 0;gap:16px}
+  #u-nguoi .tag{font-size:16px;padding:3px 12px}
+  #u-nguoi h4{font-size:18px}
+  #u-nguoi .xn-nut{height:50px;padding:0 34px;border-radius:25px;font-size:18px}
+  #u-nguoi .xn-hop{width:620px}
+}
