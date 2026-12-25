@@ -1562,3 +1562,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: Nhân vật 3D: thêm 10 đòn kiếm (16 đòn), tự chọn đường tay khi nối, trang xem động tác có ghi nhận xét (`thu_tran_3d/xem_dong_tac.html`); chờ nhận xét một thể.
 - 2026-12-25: hồ sơ dạng ô theo mẫu (gd_ngan.js).
 - 2026-12-25: hồ sơ, túi chỉnh theo số đo của mẫu (phông Alegreya, cỡ chữ, ô chỉ icon, hàng nút đáy).
+- 2026-12-25: Nhân vật 3D: thêm lô 10 động tác (Bổ đất, Thúc chuôi, Lùi chém, Gạt, Đỡ, Né lùi, Lướt áp sát, Hụp né, Ngả người né, Bật nhảy), nay 26; script đo `thu_tran_3d/do_noi.js`; trang xem đã cập nhật, chờ nhận xét.
