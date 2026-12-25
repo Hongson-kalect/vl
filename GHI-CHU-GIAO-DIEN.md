@@ -12,14 +12,14 @@ Test case: `test_case/giao_dien.md`. Tiến độ: `KE-HOACH-AP-GIAO-DIEN.md` §
 | Nút trong ngăn | Thấp 30 px theo ý bạn ở mẫu | |
 
 ## Khác mẫu
-- Hồ sơ: nội dung bên phải vẫn là chữ của game, chưa chia ô «Ta là ai / Trạng thái / Căn bản» có icon như mẫu.
+- Hồ sơ: đã chia ô như mẫu. Ô «Tính cách», «Định hướng» ở mẫu không có vì nhân vật của game không có hai dữ liệu đó; thay bằng Thân phận, Đạo tâm, Công, Thủ, Khí vận. Phần «Quan hệ & dấu ấn» bên dưới vẫn như cũ.
 - Trận: game chỉ có hai thanh và dòng diễn biến, chưa có hình người nên chưa có vòng dưới chân.
 - Bản đồ: game không có chấm số người theo nơi như mẫu, nên phần viền ở bản đồ không áp.
 - «Danh sách» ở phố, thiết kế năm nút, trò nhỏ mới (`190` §10 U2, U3, U6, U7): đổi cách chơi, chưa làm.
 
 ## Góp ý thay đổi (chưa làm, chờ bạn)
 1. **Thẻ nhiệm vụ** trên điện thoại nên thu sẵn thành một dải một dòng; hiện nó che gần một phần tư cảnh.
-2. **Hồ sơ** nên làm tiếp dạng ô có icon: hiện còn là đoạn chữ dài, khó quét mắt. Đáng làm nhất.
+2. **Hồ sơ**: phần «Chỉ số gốc» trong tab chi tiết giờ lặp với ô «Căn bản»; nên bỏ bảng cũ hoặc chỉ giữ phần chọn binh khí chủ tu.
 3. **Tin nổi** giữa màn che bảng trận và lộ kết quả trước khi diễn biến chạy xong; nên hoãn tin kết quả tới lúc trận hết.
 4. **Icon từng món** (ít nhất vũ khí, đan, dược liệu) để lưới túi khỏi phải đọc chữ.
 5. **Trận** nên có hai hình người đứng đối nhau (dùng chân dung sẵn có) rồi mới tới vòng dưới chân; đây là thêm mới nên mình chưa làm.

@@ -132,14 +132,23 @@ html.gd #u-khung #u-ngan .nd button{width:44px;height:44px;min-width:44px;min-he
 html.gd #u-ngan .nt{padding:10px 56px 0 14px;max-width:1040px}
 html.gd #u-ngan .nt .u-btn{min-height:30px;border-width:1px;border-color:#2a221944;font-size:13px}
 html.gd #u-ngan .nt .u-btn.son{border:0}
-/* hồ sơ: thẻ chân dung bên trái, nội dung cuộn bên phải, hàng nút ghim đáy */
-html.gd #u-ngan[data-k=hs] .nt{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:14px;align-content:start}
-html.gd #u-ngan[data-k=hs] .nt>*{grid-column:2;min-width:0}
-html.gd #u-ngan[data-k=hs] .hs{display:contents}
-html.gd #u-ngan[data-k=hs] .hs .cd{grid-column:1;grid-row:1/span 40;position:sticky;top:0;align-self:start;width:200px;height:min(330px,calc(100vh - 20px));overflow:hidden;border:1px solid #2a221933;border-radius:10px;background:#e9e0c6}
-html.gd #u-ngan[data-k=hs] .hs .cd>*{width:100%!important;height:auto!important}
-html.gd #u-ngan[data-k=hs] .hs>div:last-child{grid-column:2}
-html.gd #u-ngan[data-k=hs] .row:has(#b_at){position:sticky;bottom:0;z-index:3;background:#f4eedd;border-top:1px solid #2a221933;padding:6px 0;margin:0}
+/* hồ sơ dạng ô: thẻ chân dung bên trái, nội dung bên phải, hàng nút ghim đáy */
+html.gd #u-ngan[data-k=hs] .nt{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:16px;align-content:start}
+.gd-the{position:sticky;top:0;align-self:start;display:flex;flex-direction:column;gap:3px;padding-bottom:6px;background:#e9e9df;border:1px solid #2a221933;border-radius:10px;overflow:hidden}
+.gd-the .cd{height:min(230px,48vh);overflow:hidden}.gd-the .cd>*{width:100%!important;height:auto!important}
+.gd-the>b{padding:0 8px;font-size:17px}.gd-the>small{padding:0 8px;font-size:12px;opacity:.75}
+.gd-th{display:flex;align-items:center;gap:5px;padding:0 8px;font-size:11px}
+.gd-th s{flex:1;height:8px;border:1px solid #12121255;border-radius:5px;overflow:hidden;text-decoration:none}.gd-th s i{display:block;height:100%}.gd-th em{font-style:normal}
+.gd-nd{min-width:0}
+html.gd #u-ngan .gd-nd h4{margin:6px 0 4px;padding-bottom:3px;border-bottom:1px solid #2a221944;font-size:14px}
+.gd-luoi3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px}
+.gd-oc{display:flex;align-items:center;gap:6px;min-width:0;min-height:36px}
+.gd-oc img{width:20px;height:20px;object-fit:contain;filter:grayscale(1)}
+.gd-oc span{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.gd-oc b{font-size:13px}.gd-oc small{font-size:11px;opacity:.7}
+.gd-dong{margin:3px 0 0;padding-left:8px;border-left:2px solid var(--son);font-size:12px}
+html.gd #u-ngan .gd-nd .row:has(#b_at){position:sticky;bottom:0;z-index:3;background:#f4eedd;border-top:1px solid #2a221933;padding:6px 0;margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+html.gd #u-ngan .gd-nd .row:has(#b_at) .u-btn,html.gd #u-ngan #s_tv{min-height:36px}
 /* túi */
 html.gd #u-ngan[data-k=tui] .nt{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:14px;align-content:start}
 .gd-tl .cd{height:150px;overflow:hidden;border:1px solid #2a221933;border-radius:10px;background:#e9e0c6}
@@ -166,7 +175,7 @@ html.gd .gd-vat.on{border:2px solid var(--son)}
 .gd-ct[hidden]{display:none}
 @media(max-height:500px){
   html.gd #u-ngan[data-k=hs] .nt,html.gd #u-ngan[data-k=tui] .nt{grid-template-columns:172px minmax(0,1fr)}
-  html.gd #u-ngan[data-k=hs] .hs .cd{width:172px}
+  .gd-the .cd{height:200px}
   .gd-tl .cd{height:120px}
 }
 html.gd #u-ngan .gd-o>.qty[data-o="kiem"]::before{background-image:url(../xem/truyen/ic_kiem.webp)!important}
@@ -208,3 +217,11 @@ html.gd #u-nk{transition:opacity .6s}
 /* ---------- A7: trò nhỏ trên nền giấy (khung nằm ngoài #u-khung) ---------- */
 html.gd #u-tro{background:var(--giay-nga)!important;color:var(--muc)!important}
 html.gd #u-khung .u-btn.son{background:var(--son)!important;color:#fff6e6!important;border-color:var(--son)}
+/* dòng nhắc chèn đầu hồ sơ chiếm cả hai cột; thẻ và nội dung giữ đúng cột */
+html.gd #u-ngan[data-k=hs] .nt>*{grid-column:1/-1}
+html.gd #u-ngan[data-k=hs] .nt>.gd-the{grid-column:1}
+html.gd #u-ngan[data-k=hs] .nt>.gd-nd{grid-column:2}
+/* hàng nút đáy một dòng, cuộn ngang, để không chiếm nội dung */
+html.gd #u-ngan .gd-nd .row:has(#b_at){flex-wrap:nowrap;overflow-x:auto}
+html.gd #u-ngan .gd-nd .row:has(#b_at)>*{flex:0 0 auto;white-space:nowrap}
+html.gd #u-khung #u-ngan .gd-nd .row:has(#b_at) .u-btn,html.gd #u-khung #u-ngan #s_tv{min-height:32px;padding:2px 8px;font-size:12px}
