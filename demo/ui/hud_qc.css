@@ -1,5 +1,5 @@
 /* bố cục nút tròn (hud_qc.js). --p = cỡ chân dung, --n = cỡ nút */
-#qc-hang,#qc-to,#qc-ten,#qc-sach{display:none}
+#qc-hang,#qc-to,#qc-ten,#qc-sach,#qc-tt{display:none}
 html.qc #u-khung{--p:104px;--n:48px}
 html.qc #qc-hang,html.qc #qc-to,html.qc #qc-sach{position:absolute;z-index:37;display:flex;gap:10px;align-items:flex-end}
 html.qc #qc-hang{right:10px;bottom:6px}
@@ -37,9 +37,9 @@ html.qc #u-khung #u-hd{opacity:0;pointer-events:none;left:auto;right:calc(var(--
 html.qc #u-khung #u-nk{left:8px;top:calc(var(--n) + 26px);width:270px;height:auto;max-height:120px;display:none}
 html.qc #u-khung:is(.qc-nk,.qc-loe) #u-nk{display:block}
 /* ẩn theo cùng các màn che như khối nhân vật */
-html.qc #u-khung:has(#u-ngan.mo,#u-bando.mo,#u-hoi.mo,#u-nguoi.mo,#u-cong.mo,#u-duong.mo,#u-gap.mo,#u-cm.mo,#u-tht.mo) :is(#qc-hang,#qc-to,#qc-ten,#qc-sach){display:none}
+html.qc #u-khung:has(#u-ngan.mo,#u-bando.mo,#u-hoi.mo,#u-nguoi.mo,#u-cong.mo,#u-duong.mo,#u-gap.mo,#u-cm.mo,#u-tht.mo) :is(#qc-hang,#qc-to,#qc-ten,#qc-sach,#qc-tt){display:none}
 html.qc #u-khung:has(#u-bando.mo) #gd-sang{display:none}
-html.qc #u-khung.co-odo :is(#qc-hang,#qc-to,#qc-ten){display:none}
+html.qc #u-khung.co-odo :is(#qc-hang,#qc-to,#qc-ten,#qc-tt){display:none}
 @media(max-height:500px){
   html.qc #u-khung{--p:78px;--n:40px}
   html.qc #qc-hang,html.qc #qc-to{gap:7px}
@@ -78,3 +78,12 @@ html.gd #u-khung #u-ra.thoat,#u-nguoi .xn-x,html.gd #u-khung #u-ngan .nd button{
 html.qc :is(#qc-hang,#qc-to) img,html.qc #gd-trai img{filter:saturate(.45) brightness(.98)}
 @media(max-height:500px){html.qc #u-khung #gd-sang{bottom:34px}#gdpho .nguoi img{width:18px;height:18px}}
 @media(min-width:1500px) and (min-height:760px){html.qc #u-khung #gd-sang{bottom:52px}#gdpho .nguoi img{width:24px;height:24px}}
+/* buff, debuff */
+html.qc #qc-tt{display:flex;flex-direction:column;gap:3px;position:absolute;z-index:36;left:calc(var(--p) + 12px);bottom:66px}
+html.qc #u-khung #qc-tt div{display:flex;gap:4px}
+html.qc #u-khung #qc-tt button{width:auto;min-width:0;height:auto;min-height:0;margin:0;padding:0 8px;font:500 11px/18px 'Alegreya Sans',sans-serif;border-radius:9px;border:1px solid;box-shadow:none;white-space:nowrap;cursor:pointer}
+html.qc #u-khung #qc-tt .tot button{background:#234a30e6;border-color:#8fc98f;color:#eafbe6}
+html.qc #u-khung #qc-tt .xau button{background:#7a2318e6;border-color:#e58a7a;color:#fff0e6}
+html.qc #u-top .u-chip.tt{display:none}
+@media(max-height:500px){html.qc #qc-tt{bottom:56px}html.qc #u-khung #qc-tt button{font-size:10px;line-height:16px;padding:0 6px}}
+@media(min-width:1500px) and (min-height:760px){html.qc #qc-tt{bottom:80px}html.qc #u-khung #qc-tt button{font-size:13px;line-height:21px}}

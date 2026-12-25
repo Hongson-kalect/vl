@@ -27,9 +27,9 @@
   U.tenNoi = () => { const n = NODE[S.node]; let t = n.ten; if (S.dd && S.dd !== 'hub' && ddKhu().dia_diem.some(d => d.id === S.dd)) t += ' <i>· ' + U.esc(ddTen(S.dd)) + '</i>'; else if (n.tier !== 'VY') t += ' <i>· phố chính</i>'; return t; };
   function veTop() {
     const hp = Math.round(100 * S.hp / mx('khi_huyet')), chips = [];
-    S.thuong.forEach(t => chips.push(`<span class="u-chip">${TT.TEN[t.bac] || t.bac} · ${TT.con(t)} th</span>`));
-    if (S.tac_nghen && S.tac_nghen.ngay > 0) chips.push(`<span class="u-chip">Tắc nghẽn kinh mạch (${soThang(S.tac_nghen.ngay)} tháng)</span>`);
-    if (S.tag.includes('an_than')) chips.push('<span class="u-chip t">Ẩn thân</span>');
+    S.thuong.forEach(t => chips.push(`<span class="u-chip tt">${TT.TEN[t.bac] || t.bac} · ${TT.con(t)} th</span>`));
+    if (S.tac_nghen && S.tac_nghen.ngay > 0) chips.push(`<span class="u-chip tt">Tắc nghẽn kinh mạch (${soThang(S.tac_nghen.ngay)} tháng)</span>`);
+    if (S.tag.includes('an_than')) chips.push('<span class="u-chip t tt">Ẩn thân</span>');
     Object.keys(S.thanh_vien || {}).forEach(k => chips.push(`<span class="u-chip v">${U.esc(FACT(k))}</span>`));
     if (S.dang) chips.push('<span class="u-chip v">Đang có sự kiện</span>');
     if (window.DP && S.dp && !S.dang && !DP.chan().length) chips.push('<button class="u-chip v" id="dp_bao" data-u="hs" data-tab="canh_gioi" style="cursor:pointer;width:auto;height:auto;font-size:12px">⚡ Có thể đột phá</button>');

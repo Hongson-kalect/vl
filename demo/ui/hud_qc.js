@@ -26,8 +26,22 @@
   const loe = () => { kh.classList.add('qc-loe'); clearTimeout(hen); hen = setTimeout(() => kh.classList.remove('qc-loe'), 5000); };
   new MutationObserver(() => { if (U.el.nk.textContent !== cuoi) { cuoi = U.el.nk.textContent; loe(); } }).observe(U.el.nk, { childList: true });
   sach.onclick = () => { kh.classList.remove('qc-loe'); kh.classList.toggle('qc-nk'); };
+  // buff, debuff: tối đa hai hàng cạnh chân dung (hàng tốt, hàng xấu); quá nhiều thì gộp «+N»
+  const bang = E('qc-tt'), thang = het => Math.max(1, Math.ceil((het - S.ngay) / 30));
+  function trangThai() {
+    const tot = [], xau = [];
+    (S.thuong || []).forEach(t => xau.push([`${TT.TEN[t.bac] || t.bac} ${TT.con(t)}th`, 'Giảm chỉ số chiến đấu']));
+    if (S.tac_nghen && S.tac_nghen.ngay > 0) xau.push([`Tắc kinh mạch ${soThang(S.tac_nghen.ngay)}th`, 'Tắc nghẽn kinh mạch']);
+    (S.buff || []).forEach(b => { const v = Math.round(b.ti_le * 100), c = `${STATN[b.chi_so] || b.chi_so} ${v > 0 ? '+' : ''}${v}%`; (v < 0 ? xau : tot).push([`${c} ${thang(b.het)}th`, `${c}, còn ${thang(b.het)} tháng`]); });
+    if (S.tag.includes('an_than')) tot.push(['Ẩn thân', 'Đang ẩn thân: khó bị nhận ra, chỉ số chiến đấu −20%']);
+    const n = kh.classList.contains('thap') ? 2 : 3;     // màn thấp: hai nhãn mỗi hàng, khỏi che công trình
+    const hang = (ds, k) => ds.length ? `<div class="${k}">${ds.slice(0, n).map(x => `<button title="${x[1]}">${x[0]}</button>`).join('')}${ds.length > n ? `<button title="${ds.slice(n).map(x => x[0]).join(', ')}">+${ds.length - n}</button>` : ''}</div>` : '';
+    const h = hang(tot, 'tot') + hang(xau, 'xau'); if (bang.innerHTML !== h) bang.innerHTML = h;
+  }
+  bang.onclick = e => { if (e.target.closest('button')) U.mo('hs'); };
   const ve0 = U.ve; U.ve = function () {
     ve0.apply(this, arguments); if (typeof S === 'undefined' || !S || !S.hero) return;
+    trangThai();
     const t = S.hero.ten || S.ten || 'Bạn'; if (ten.textContent !== t) ten.textContent = t;
     const m = to.querySelector('[data-qc="thang"]'); if (m) m.disabled = !!S.dang;
   };
