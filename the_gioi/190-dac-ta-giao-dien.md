@@ -177,7 +177,16 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
-### 4.0a14 Bản 18: kiểu «ô lớn ở giữa» (2026-12-25, chờ người dùng chọn)
+### 4.0a15 Bản 19: ô theo trang, chỉ vuốt sang phải (2026-12-25, chờ người dùng xem)
+
+Người dùng góp ý bản 18: một màn thì ổn, nhưng khi phải cuộn thì người chơi tìm bên trái rồi lại tìm bên phải; xếp giảm dần từ trái sang phải thì dễ dùng mà xấu; «Nhà của bạn» không phải nơi đặc biệt, để bé.
+
+- Chia nơi chốn thành trang vừa một màn, trang đầu là nơi quan trọng nhất; mở ra ở mép trái, chỉ có một hướng để tìm. Trong mỗi trang vẫn là ô lớn ở giữa, nhỏ ra rìa. Trang cuối ít nơi thì xếp lớn trước nhỏ sau.
+- Máy tính: Khu phố thành lớn 23 nơi = 16 + 7; Nhà võ giả 40 = 17 + 23; các tab khác vừa một màn. Điện thoại nằm ngang: Khu phố 5 + 11 + 7.
+- Nút sang trang ở dải dưới, không đè lên nhà: «Còn 7 nơi ›», «‹ 7».
+- «Nhà của bạn» cỡ nhỏ ở mọi tab.
+
+### 4.0a14 Bản 18: kiểu «ô lớn ở giữa» (2026-12-25; người dùng góp ý tiếp, xem 4.0a15)
 
 Người dùng vẽ phác: nơi lớn ở giữa, càng ra rìa ô càng nhỏ và nhiều ô hơn trên cùng chiều cao; so với kiểu ba hàng.
 

@@ -1510,3 +1510,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-25: 190 bản 17 thêm ba bậc cỡ nơi chốn (lớn cho thế lực, quan phủ, nơi có quy mô).
 - 2026-12-25: thân gốc 3D dùng màu Tripo (10 điểm mỗi người), xương vẫn Blender vì Tripo thu phí tải xương; so sánh ở `tools/thu/goc3d/so_sanh_mau.jpg`.
 - 2026-12-25: 190 bản 18 (§4.0a14): thêm kiểu xếp «ô lớn ở giữa», đổi qua lại với «ba hàng»; chờ người dùng chọn.
+- 2026-12-25: 190 bản 19 (§4.0a15): ô theo trang, chỉ vuốt sang phải, nhà mình cỡ nhỏ; chờ người dùng xem.
+- 2026-12-25: phần nhân vật 3D tách sang phiên riêng, đọc `tools/thu/goc3d/BAN-GIAO.md`.
