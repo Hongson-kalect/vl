@@ -79,3 +79,7 @@ html[data-nac="4"] #thang#thang{background:#a83a26!important}
 #khu .kv>button:not(:last-of-type)::after{content:""!important;display:block!important;position:absolute;left:auto;right:-7px;top:5px;bottom:5px;width:1px;height:auto;background:#12121255!important;filter:none;transform:none;border-radius:0}
 #thang#thang{box-shadow:none!important}
 #nho{border:0!important;box-shadow:none!important;outline:0}
+/* viền chữ sắc 1 px (không nhoè) cho chữ không nền */
+:root{--vien:1px 0 0 #ffffffd9,-1px 0 0 #ffffffd9,0 1px 0 #ffffffd9,0 -1px 0 #ffffffd9,1px 1px 0 #ffffffd9,-1px -1px 0 #ffffffd9,1px -1px 0 #ffffffd9,-1px 1px 0 #ffffffd9;--vien-toi:1px 0 0 #121212b3,-1px 0 0 #121212b3,0 1px 0 #121212b3,0 -1px 0 #121212b3}
+:is(#ic em,#tuy em,.mo3 s,.mo3 span,#khu .kv>button:not(.on),#khu .noi1:not(.on):not(:hover) .ten b,.ph1 button,#nv .so .bac){text-shadow:var(--vien)!important}
+#nv .cs .th s,#tran .th s,#boss .th s{text-shadow:var(--vien-toi)!important}
