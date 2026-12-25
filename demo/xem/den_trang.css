@@ -25,28 +25,28 @@
 #nv .cs:nth-of-type(1) .th i,#tran>div:first-child .th i,#boss .th i{background:#bd3f2e!important}#nv .cs:nth-of-type(2) .th i{background:#bd9136!important}#nv .cs:nth-of-type(3) .th i,#tran>div:last-child .th i{background:#3f78a8!important}
 #nv .ict,#thang img,#tran .ict,.buff u,.o{filter:saturate(.7)}#c{filter:saturate(.4) contrast(1.1) brightness(1.02)!important}
 #ic button,#tuy button,#thang#thang,.mo3{background:none!important;border:0!important;box-shadow:none!important}
-#ic button .ict,#tuy button .ict{filter:saturate(.5) contrast(1.15) drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff)}
-#ic em,#tuy em,#thang b,#thang #gio,.mo3>*{text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 5px #fff,0 0 8px #fff}.mo3 q{text-shadow:none}
-#khu .kv>button:not(.on){background:none!important;border-color:#0000!important;box-shadow:none!important;text-shadow:0 0 3px #fff,0 0 6px #fff}
+#ic button .ict,#tuy button .ict{filter:saturate(.5) contrast(1.15)}
+#ic em,#tuy em,#thang b,#thang #gio,.mo3>*{}.mo3 q{text-shadow:none}
+#khu .kv>button:not(.on){background:none!important;border-color:#0000!important;box-shadow:none!important;}
 /* chữ nút không nền cần quầng trắng đậm; cành hoa góc phải nhạt đi để không tranh với chữ */
-#ic em,#tuy em,#thang b,#thang #gio,.mo3 s,.mo3 span{text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff,0 0 8px #fff,0 0 10px #fff}#thang #gio{color:#222!important}
+#ic em,#tuy em,#thang b,#thang #gio,.mo3 s,.mo3 span{0 0 10px #fff}#thang #gio{color:#222!important}
 #khu .canh2{opacity:.3!important}
-#thang#thang{background:radial-gradient(closest-side,#ffffffe6 45%,#fff0)!important}
+
 /* lượt 3 (người dùng): «Sang tháng» nổi bật; tên công trình bỏ nền; bỏ đường kẻ dưới hàng tab */
 #thang#thang{background:var(--muc)!important;border-radius:8px!important;box-shadow:0 0 0 2px #fff,0 3px 8px #0006!important}#thang#thang b,#thang#thang #gio{color:#fff!important;text-shadow:none}#thang#thang:hover{background:var(--son)!important}
-#khu .noi1 .ten{background:none!important;border:0!important;box-shadow:none!important}#khu .noi1 .ten b{text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff,0 0 8px #fff,0 0 10px #fff}
+#khu .noi1 .ten{background:none!important;border:0!important;box-shadow:none!important}#khu .noi1 .ten b{0 0 10px #fff}
 #khu .noi1:hover .ten,#khu .noi1.on .ten{background:var(--muc)!important}#khu .noi1:hover .ten b,#khu .noi1.on .ten b{text-shadow:none}
 #khu::before,#khu .kv::before,#khu .kv::after{display:none!important}
 /* lượt 4 (người dùng): «Vừa màn» và thanh chỉ số bỏ nền, viền */
 .ph1,#nv .so{background:none!important;border:0!important;box-shadow:none!important}
-.ph1 button,#nv .so .bac,#nv .so b,#nv .so small{text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff,0 0 8px #fff,0 0 10px #fff}#nv .so .ict{filter:saturate(.7) drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff)}#nv .cs .th{box-shadow:0 0 0 1px #fff,0 0 5px 1px #fff}
+.ph1 button,#nv .so .bac,#nv .so b,#nv .so small{0 0 10px #fff}#nv .so .ict{filter:saturate(.7)}
 /* bốn nấc trả màu (người dùng): &dt=1 đen trắng … &dt=4 gần đủ màu. Sinh theo bảng cảnh / người / icon / nền đang chọn / nút sang tháng. */
 html[data-nac="2"]{--mo:saturate(0.45) contrast(1.06) brightness(1.02);--son:#a53829}
 html[data-nac="2"] .nc .nc2{filter:saturate(0.45) contrast(1.22) brightness(0.955)!important}
 html[data-nac="2"] #c{filter:saturate(0.45) contrast(1.06)!important}
 html[data-nac="2"] :is(.cdp,.mm,.mm1,.mv,#mat::before,#noi .m,.hinh2,.mac),html[data-nac="2"] #mat::before{filter:saturate(0.82)}
 html[data-nac="2"] .ict{filter:saturate(0.5)}
-html[data-nac="2"] #ic button .ict,html[data-nac="2"] #tuy button .ict{filter:saturate(0.5) drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff)}
+html[data-nac="2"] #ic button .ict,html[data-nac="2"] #tuy button .ict{filter:saturate(0.5)}
 html[data-nac="2"] :is(#nv .ict,#thang img,#tran .ict,.buff u,.o){filter:saturate(0.70)}
 html[data-nac="2"] :is(#khu .kv>button.on,#khu .noi1:hover .ten,#khu .noi1.on .ten,.tab button.on,#ds2 .dau button.on,.hop nav button.on:not(.to)),html[data-nac="2"] :is(.hop footer .chinh,#trong .giua button.ra){background:#14211f!important}
 html[data-nac="2"] #thang#thang{background:#14211f!important}
@@ -55,7 +55,7 @@ html[data-nac="3"] .nc .nc2{filter:saturate(0.68) contrast(1.14) brightness(0.97
 html[data-nac="3"] #c{filter:saturate(0.68) contrast(1.06)!important}
 html[data-nac="3"] :is(.cdp,.mm,.mm1,.mv,#mat::before,#noi .m,.hinh2,.mac),html[data-nac="3"] #mat::before{filter:saturate(0.92)}
 html[data-nac="3"] .ict{filter:saturate(0.75)}
-html[data-nac="3"] #ic button .ict,html[data-nac="3"] #tuy button .ict{filter:saturate(0.75) drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff)}
+html[data-nac="3"] #ic button .ict,html[data-nac="3"] #tuy button .ict{filter:saturate(0.75)}
 html[data-nac="3"] :is(#nv .ict,#thang img,#tran .ict,.buff u,.o){filter:saturate(0.95)}
 html[data-nac="3"] :is(#khu .kv>button.on,#khu .noi1:hover .ten,#khu .noi1.on .ten,.tab button.on,#ds2 .dau button.on,.hop nav button.on:not(.to)),html[data-nac="3"] :is(.hop footer .chinh,#trong .giua button.ra){background:#24403e!important}
 html[data-nac="3"] #thang#thang{background:#24403e!important}
@@ -64,7 +64,10 @@ html[data-nac="4"] .nc .nc2{filter:saturate(0.9) contrast(1.06) brightness(0.985
 html[data-nac="4"] #c{filter:saturate(0.9) contrast(1.06)!important}
 html[data-nac="4"] :is(.cdp,.mm,.mm1,.mv,#mat::before,#noi .m,.hinh2,.mac),html[data-nac="4"] #mat::before{filter:saturate(1.0)}
 html[data-nac="4"] .ict{filter:saturate(1.0)}
-html[data-nac="4"] #ic button .ict,html[data-nac="4"] #tuy button .ict{filter:saturate(1.0) drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff)}
+html[data-nac="4"] #ic button .ict,html[data-nac="4"] #tuy button .ict{filter:saturate(1.0)}
 html[data-nac="4"] :is(#nv .ict,#thang img,#tran .ict,.buff u,.o){filter:saturate(1.00)}
 html[data-nac="4"] :is(#khu .kv>button.on,#khu .noi1:hover .ten,#khu .noi1.on .ten,.tab button.on,#ds2 .dau button.on,.hop nav button.on:not(.to)),html[data-nac="4"] :is(.hop footer .chinh,#trong .giua button.ra){background:#2a4f4c!important}
 html[data-nac="4"] #thang#thang{background:#a83a26!important}
+/* người dùng chốt nấc 3: không quầng trắng dưới chữ; thanh máu chỉ viền đen mảnh */
+:is(#ic em,#tuy em,#thang b,#thang #gio,.mo3 s,.mo3 span,#khu .kv>button,#khu .noi1 .ten,#khu .noi1 .ten b,.ph1 button,#nv .so .bac,#nv .so b,#nv .so small){text-shadow:none!important}
+#nv .cs .th,#tran .th,#boss .th,.ten1 .th,.hinh .th{border:1px solid #121212!important;box-shadow:none!important;background:#1f292833!important;box-sizing:border-box}

@@ -3,9 +3,9 @@
 Phiên mới đọc file này trước, rồi `the_gioi/190-dac-ta-giao-dien.md` mục §4.0a21–§4.0a23 (mới nhất, đè các mục cũ hơn). Kế hoạch chung vẫn ở `KE-HOACH-HOM-NAY-2026-12-25.md`.
 
 ## Việc kế tiếp
-1. **Chờ người dùng chọn: màu như bản 30, hay đen trắng; nấc nào** (`&dt=1`…`4`, `190` §4.0a26).
-2. Chưa thử điện thoại thật.
-3. Mẫu **chưa vào game**. Chờ người dùng duyệt (dòng D09 trong `the_gioi/CAN-VIET-DAC-TA.md`) mới đưa vào.
+1. Người dùng đã chốt **nấc màu 3** (mẫu bản 31, `190` §4.0a26). Còn chỉnh tiểu tiết hình ảnh theo ý người dùng. Chưa xem bản đồ, túi đồ, máy tính ở nấc này.
+2. Lớp màu ở `demo/xem/den_trang.css` (nạp sau `nhe.css`), nhiều khối đè nhau theo lượt: khi đưa vào game thì gộp lại thành một bộ.
+3. Chưa thử điện thoại thật. Mẫu **chưa vào game**, chờ người dùng duyệt (dòng D09 trong `the_gioi/CAN-VIET-DAC-TA.md`).
 
 ## Người dùng đã chốt
 - Giao diện nhẹ, chín, thoáng: viền mảnh, góc mềm. Đã chê là trẻ con: viền dày, nền chấm, tia nắng, nút nghiêng, quá nhiều chi tiết tranh chú ý.

@@ -187,6 +187,8 @@ Người dùng: khung đã khá ổn, còn lại là hình ảnh và tiểu ti�
 
 **Lượt 5 [ND 2026-12-25]:** «Vừa màn» trên điện thoại chỉ hiện khi đã phóng to, thu nhỏ. Trả màu dần theo bốn nấc `&dt=1`…`&dt=4` (nấc 4 gần đủ màu, «Sang tháng» nền đỏ son); giữ nguyên bố cục và việc bỏ nền. **Chờ người dùng chọn nấc.**
 
+**Chốt [ND 2026-12-25]:** **nấc màu 3** là mặc định của mẫu (không cần `&dt`; `&dt=0` xem bản 30, `&dt=1|2|4` để so). Bỏ quầng trắng dưới chữ. Các thanh máu, tinh lực, nội lực chỉ viền đen mảnh 1 px.
+
 ### 4.0a25 Bản 30 [ND 2026-12-25]: thu gọn (thắng §4.0a24 và các mục cũ ở chỗ này)
 
 - Nút góc ghi tên **bên trong nút** (đóng mục «chưa xử lý» ở §4.0a24).
