@@ -177,7 +177,16 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
-### 4.0a12 Bản 16: trọn bộ kiểu truyện tranh (2026-12-25, chờ người dùng xem)
+### 4.0a13 Bản 17: tối đa ba hàng, vuốt ngang (2026-12-25, chờ người dùng xem)
+
+Người dùng chốt: bố cục thoáng như tab Khu phố của thôn; không dồn thành bốn hàng nhỏ; bỏ icon trước tên; bỏ nhãn nhóm («Mua bán», «Ăn ở, nghe chuyện»); lấy khung đó làm khung tên địa điểm; số người hiện giữa hình.
+
+- Máy tính tối đa 3 hàng, điện thoại nằm ngang tối đa 2. Vừa màn thì phóng hình to nhất có thể; không vừa thì giữ cỡ theo chiều cao, chia đều các hàng rồi vuốt ngang (kéo, lăn chuột, hoặc mũi tên hai bên; mũi tên chỉ hiện khi bên đó còn nơi).
+- Tên nằm trong khung nghiêng dưới hình; chấm than ở góc khung khi có việc. Số người ở giữa hình; nơi không có ai thì không ghi; nhà vắng ghi «đi vắng»; nền trống ghi giá.
+- Mở bảng chi tiết: các nơi giữ nguyên chỗ, chỉ dời cảnh để thấy nơi vừa bấm (thay cách xếp lại của bản trước).
+- Thứ tự vẫn theo nhóm cũ, chỉ không ghi nhãn. Dạng danh sách rút gọn vẫn còn nhãn nhóm và icon.
+
+### 4.0a12 Bản 16: trọn bộ kiểu truyện tranh (2026-12-25; người dùng góp ý tiếp, xem 4.0a13)
 
 Người dùng: «kiểu truyện tranh trông khá ổn. thử bổ sung nền, trang trí xoay quanh loại đó».
 

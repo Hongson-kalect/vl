@@ -50,7 +50,7 @@ if '--xuat' in A:
             x = np.asarray(m).astype(float); t = np.clip((246 - x.min(2)) / 40, 0, 1); y = np.clip((x - 250 * (1 - t[..., None])) / np.maximum(t[..., None], .05), 0, 255); o = Image.fromarray(np.dstack([y, t * 255]).astype('uint8'), 'RGBA'); o = o.crop(Image.fromarray((t > .3).astype('uint8') * 255).getbbox())
         else:
             o = tach(m)
-            if k in ('vq', 'trai', 'hai', 'ben_do'):   # nền trắng kẹt trong cổng, quai giỏ, gầm cầu
+            if k in ('vq', 'trai', 'hai', 'ben_do', 'ben_tau', 'bai_cat'):   # nền trắng kẹt trong cổng, quai giỏ, gầm cầu
                 from scipy import ndimage as nd
                 x = np.array(o); l, n = nd.label((x[..., 3] > 200) & (x[..., :3].min(2) >= 250)); to = [i + 1 for i, q in enumerate(nd.sum(l > 0, l, range(1, n + 1))) if q > l.size * .0008]
                 x[nd.binary_dilation(np.isin(l, to), iterations=2), 3] = 0; o = Image.fromarray(x, 'RGBA')
