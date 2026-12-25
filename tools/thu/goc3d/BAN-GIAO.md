@@ -19,10 +19,11 @@
 ## Ý người dùng đã chốt
 - Thân gốc trước, phối tóc và áo sau; sẽ có nhiều trang phục hở nên phần da phải có hình khối thật.
 - Nhân vật trong trận bé, không cần quá chi tiết.
+- Nhân vật 3D chỉ dùng trong chiến đấu, không cần theo nét 2D (2026-12-25).
 - Tripo dựng lưới và tô màu, xương và phần còn lại làm bằng Blender.
 - Động tác phát lực dứt khoát, nhanh; tay đối diện tự do, cổ tay nghỉ thẳng (memory `feedback-dong-tac-*`; `the_gioi/115`–`117`).
 
 ## Việc tiếp
-1. ✅ Phối tóc và áo (2026-12-25), video đã gửi, chờ người dùng góp ý.
+1. ✅ Phối tóc và áo (2026-12-25), kỹ thuật chạy được nhưng người dùng chê hình **rất tệ** (mặt như ảnh chụp, áo trơn, cộc, quần lem). Đang chờ chọn hướng tạo hình: A tả thực nhiều lớp vải, B cách điệu khối lớn, C ít mặt mảng phẳng (`tools/anh/t313_huong_nv3d.py`). Chốt hướng rồi dựng lại, chưa làm kiếm.
 2. Cầm kiếm đánh thử: gắn kiếm vào tay phải, 2–3 đòn đơn lấy từ kho đòn đã có. Xong khi có video đòn đánh, tay nắm đúng chuôi, đòn dứt khoát và nhanh. Ngón tay đã có xương riêng; `the(P)` nhận khoá thế, cần thêm hướng lưỡi kiếm.
 3. Sau cả hai: thử đưa vào trận 3D, đo số khung hình trên điện thoại.
