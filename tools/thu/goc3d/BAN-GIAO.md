@@ -58,6 +58,10 @@
      - `dienDon`: trúng đòn, ngã cắt ngang mọi thứ và xoá hàng chờ; đang nằm mà bấm đòn thì tự dậy trước; bấm kiểu dậy lúc đứng thì tự ngã trước (`DAY_TU`, `NGA_RA`).
      - Đo: `do_noi.js` `doNga(GOC, ds)` (lún đất, trượt chân), `doChuoi(GOC, [[giây, đòn]...], dài)` (giật khi bị cắt ngang), `doHet` nay mặc định bỏ đòn ngã.
      - Đẩy lên trang claude.ai nhớ kèm `goc_nga.js` và hai json trên.
+   - **Nhóm đi, chạy, lùi cầm kiếm** (2026-12-25, 9 động tác, tổng 45; người dùng chưa nhận xét): `thu_tran_3d/goc_di.js`. Chân, hông, thân từ người thật (Ohio State, CC BY 3.0) ghép bằng `di_doc.py` ra `dong_that/di_kiem.json`: đoạn vào + vòng lặp + đoạn ra, chỗ ghép tự tìm khung giống nhau, mũi chân chạm đất thì ghim. Tay cầm kiếm đặt trong `TAY`: `duoi` (đi), `keo` (chạy, kéo kiếm sau), `thu` (giữ thế thủ).
+     - `DI[id].lap`, `buoc`: đoạn lặp và quãng đi mỗi vòng, để game giữ nút thì đi mãi. Trong `dienDon`, bấm lại đúng nút đang đi là đi thêm một vòng (tối đa chờ 3).
+     - Đang đi, chạy mà bấm đòn: rời được ngay sau 0,1 giây, nối theo hông có trượt theo trớn (`moiNoi`), vào thẳng thế lấy đà (`san`), kiếm vòng lên từ sau vai (`QUA_SAU`). Đoạn nối nay có cả `x` (bước ngang).
+     - Đẩy lên trang claude.ai nhớ kèm `goc_di.js`, `dong_that/di_kiem.json`.
    - Quay 60 khung/giây: thêm `60` cuối lệnh `ghi_video.py` và tham số thứ ba của `GOC.phim`.
 2. Cầm kiếm đánh thử: gắn kiếm vào tay phải, 2–3 đòn đơn lấy từ kho đòn đã có. Xong khi có video đòn đánh, tay nắm đúng chuôi, đòn dứt khoát và nhanh. Ngón tay đã có xương riêng; `the(P)` nhận khoá thế, cần thêm hướng lưỡi kiếm.
 3. Sau cả hai: thử đưa vào trận 3D, đo số khung hình trên điện thoại.

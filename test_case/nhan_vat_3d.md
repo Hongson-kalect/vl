@@ -36,6 +36,9 @@
 | 10 động tác trúng đòn, ngã, đứng dậy (từng động tác) | người không lún đất, chân trụ không lê, nằm sát đất | ✅ đo nam, nữ: lún nhiều nhất 3 cm (đùi nam lúc nằm sấp); trượt nhiều nhất 0,31 ở Lộn ngửa (nam), 0,26 Choáng (nam); ảnh ngang nam, ảnh chéo 4 động tác nữ |
 | Nối đòn: đang đánh hoặc đang trên không thì bấm trúng đòn, ngã | cắt ngang ngay, không giật | ✅ đo từ Bổ dọc và Bật nhảy, 7 kiểu; ⬜ chưa soi ảnh chỗ cắt ngang |
 | Nối đòn: đang nằm bấm Đâm giữa; đang đứng bấm Bật dậy | tự dậy rồi đâm; tự ngã rồi bật dậy | ✅ |
+| 9 động tác đi, chạy, lùi, bước ngang (37–45) | chân trụ không lê, không lún đất, kiếm không cắm đất | ✅ đo nam, nữ: trượt ≤ 0,13, riêng Chạy lùi 0,26 (nam), 0,16 (nữ) lúc dừng; ảnh ngang cả 9 (nam), ảnh chéo và trước 5 động tác (nữ) |
+| Nối đòn: bấm Chạy nhiều lần rồi bấm đòn, bước ngang, ngã, lùi | chạy thêm vòng, rời ngay sang đòn, bước ngang máy quay đi theo, đang nằm bấm lùi thì tự dậy trước | ✅ trên trang ở cỡ 375x812 |
+| Đang đi, chạy, lùi thì vào đòn bất kỳ | kiếm vòng từ sau lên, không lật, không giật | ✅ đo 630 lượt giữa vòng đi và 126 lượt chạy vào đòn ở 3 thời điểm: kiếm lật nhiều nhất 29° mỗi khung đo; bàn chân còn trượt tới 0,20; ảnh trong tờ khung video 3 chuỗi; ⬜ chưa soi từng cặp |
 | Tay trái ở mọi đòn chuyển từ 2D | không vung mạnh | ✅ 8-9 m/s cả bốn đòn (nhảy bổ trước đó 23) |
 | Chuỗi 3 đòn: gót chân sau lúc kết đòn 3 (giây 1,5-2,1) | mũi chân chống đất, gót hướng lên, không lật ra trước | ✅ xem hai góc |
 | Chuỗi 3 đòn, Đòn A, B, C, Lao chém (gói) | hất lên, quét thấp, xoay người bổ xuống; tay nắm chuôi, kiếm không xuyên đất, máy quay đi theo | ✅ ảnh chuỗi (nam), lao chém (nữ); mũi kiếm 62–86 m/s, thấp nhất cách đất 4 cm; ⬜ A, B, C lẻ chỉ đo số, chưa xem hình; ◐ lao chém lướt chân trên đất |
