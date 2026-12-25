@@ -162,7 +162,7 @@
   ];
 
   // ---------- trạng thái ----------
-  const st = () => { const T = S.mt = S.mt || { c: 0, b: 0, dem: {}, moc: {}, den: {}, phu: null, lan: 0, gon: window.innerWidth < 760 }; return T; };
+  const st = () => { const T = S.mt = S.mt || { c: 0, b: 0, dem: {}, moc: {}, den: {}, phu: null, lan: 0, gon: window.innerWidth < 760 || (document.documentElement.classList.contains('gd') && window.innerHeight <= 500) }; return T; };
   const chuong = () => CHUONG[st().c] || null;
   const buoc = () => { const c = chuong(); return c ? c.buoc[st().b] : null; };
   const cho = () => { const c = chuong(); return !!c && st().b === 0 && S.nac < c.nac; };   // chương kế chưa mở vì cảnh giới
@@ -321,8 +321,8 @@
     const o = document.getElementById('start');
     const an = !S.node || !S.ngay || (o && o.style.display !== 'none') || S.dang || UI.st.ngan || UI.st.bando || UI.st.pop || (UI.hoi && UI.hoi.dangMo && UI.hoi.dangMo());
     el.hidden = !!an; if (an) return;
-    const T = st(); el.className = T.gon ? 'gon' : '';
-    const h = T.gon ? '<span class="ch">◆ Mục tiêu</span>' : DT.html();
+    const T = st(); el.className = T.gon ? 'gon' : ''; const bb = DT.buoc();
+    const h = T.gon ? `<span class="ch">◆ ${bb ? esc(bb.ten) : 'Mục tiêu'}</span>` : DT.html();
     if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; }
   };
   const ve0 = UI.ve;
