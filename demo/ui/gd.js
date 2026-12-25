@@ -42,12 +42,12 @@
   }).observe(nk, { childList: true });
   addEventListener('resize', fit); fit();     // đăng ký sau khung.js nên chạy sau, đè lại
   const trai = E('gd-trai'), phai = E('gd-phai'), chi = E('gd-chi');
-  const sang = document.createElement('button'); sang.id = 'gd-sang'; kh.appendChild(sang);
+  const sang = document.createElement('div'); sang.id = 'gd-sang'; kh.appendChild(sang);      // một dòng: tháng, năm + nút nhỏ
   const nut = (k, ic, ten) => `<button data-u="${k}" title="${ten}"><img src="xem/truyen/ic_${ic}.webp" alt="" draggable="false"><em>${ten}</em></button>`;
   trai.innerHTML = nut('menu', 'cai_dat', 'Tuỳ chọn') + nut('bd', 'ban_do', 'Bản đồ');
-  phai.innerHTML = nut('hs', 'nhan_vat', 'Nhân vật') + nut('tui', 'tui_do', 'Túi đồ') + nut('kn', 'cong_phap', 'Kĩ năng') + nut('so', 'thien_co', 'Thiên cơ') + nut('mp', 'mo_phong', 'Mô phỏng');
+  phai.innerHTML = nut('tui', 'tui_do', 'Túi đồ') + nut('so', 'thien_co', 'Thiên cơ') + nut('mp', 'mo_phong', 'Mô phỏng');
   trai.onclick = phai.onclick = e => { const b = e.target.closest('[data-u]'); if (b) { U.mo(b.dataset.u); ve(); } };
-  sang.onclick = () => { if (!S.dang) nghi(1); };
+  sang.onclick = e => { if (e.target.closest('button') && !S.dang) nghi(1); };
   chi.onclick = () => U.mo('hs');
   let matCu = null;
   chi.innerHTML = '<div class="mat"></div><div class="so"></div>';
@@ -58,8 +58,8 @@
     chi.lastChild.innerHTML = thanh('khi_huyet', S.hp, mx('khi_huyet'), hp < .35 ? '#c0291a' : '#a8402c', 'Khí huyết') + thanh('tinh_luc', S.tam, mx('tam_luc'), '#b98a2c', 'Tinh lực') + `<span class="bac"><img src="xem/truyen/ic_bac.webp" alt="">${S.bac}</span>`;
     const mat = window.cdFull ? (window.Ghep2 ? cdFull(S.hero).replace('data-k="full"', 'data-k="than"') : cdFull(S.hero)) : '';
     if (mat !== matCu) { matCu = mat; chi.firstChild.innerHTML = mat; }     // chân dung chỉ dựng lại khi đổi người, đỡ nháy
-    sang.innerHTML = `<b>Sang tháng</b><small>${TH.tenLich()}</small>`;
-    sang.disabled = !!S.dang;
+    const lich = `<span>${TH.tenLich().replace(/Năm (\d+) · tháng (\d+)/, 'Tháng $2 năm $1')}</span><button${S.dang ? ' disabled' : ''}>Sang tháng</button>`;
+    if (sang.innerHTML !== lich) sang.innerHTML = lich;
     phai.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.u === U.st.ngan));
     trai.querySelector('[data-u="bd"]').classList.toggle('on', !!U.st.bando);
   }

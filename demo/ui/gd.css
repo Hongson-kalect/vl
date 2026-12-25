@@ -19,8 +19,6 @@ html.gd #u-top .hp,html.gd #u-top .bac,html.gd #u-top .gt,html.gd #u-top .tinh,h
 html.gd #u-top .chips{margin-right:160px}
 html.gd #u-goc{display:none}
 /* sang tháng */
-#gd-sang{position:absolute;right:8px;top:6px;z-index:36;min-width:132px;min-height:44px;padding:4px 12px;border:0;border-radius:10px;background:var(--luc);color:#f4eedd!important;line-height:1.2;text-align:center}
-#gd-sang b{display:block;font-size:16px}#gd-sang small{font-size:12px;opacity:.9}#gd-sang:disabled{opacity:.5}
 /* hai cột nút */
 #gd-trai,#gd-phai{position:absolute;z-index:35;display:flex;flex-direction:column;gap:4px;width:72px}
 #gd-trai{left:6px;top:160px}#gd-phai{right:6px;top:70px}
@@ -322,8 +320,6 @@ html.gd #u-ngan .gd-rong .gd-cs>section:nth-child(2) h4{padding-right:44px}
 html.gd #u-khung #u-ngan .hop .gd-ray button{flex:1 1 0;min-height:0}
 /* ========== phố chính theo mẫu: nút nhỏ lại ========== */
 @media (max-height:500px){
-  html.gd #gd-sang{min-width:108px;min-height:36px;padding:2px 10px}
-  html.gd #gd-sang b{font:700 12.5px Alegreya,serif}html.gd #gd-sang small{font-size:10px}
   html.gd #u-khung #u-hd{min-height:36px;height:36px;font-size:13px;padding:0 14px;background:#fbf7eaee;border:1.5px solid var(--son);color:var(--son)!important;box-shadow:0 1px 4px #0003}
   html.gd #u-khung #u-ra{min-height:36px;height:36px;font-size:12.5px;padding:0 12px}
   html.gd #u-khung #u-tc.gon{max-width:220px;padding:4px 10px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:28px}
@@ -399,16 +395,31 @@ html.gd #start>*{align-self:center}html.gd #start .row{justify-content:center}
   html.gd #u-khung #u-hoi .hop>.tags,html.gd #u-khung #u-hoi .hop>.tags .tag,html.gd #u-khung #u-hoi .hop>.rl{font-size:13px}
   html.gd #u-khung #u-hoi .hop>.chon .u-btn,html.gd #u-khung #u-hoi .hop>.chon summary{min-height:40px;font-size:13.5px}
 }
-/* «Hành động» góc dưới phải; nút trở lại góc trên phải; nhân vật, máu, «Sang tháng» cùng ở đáy trái */
+/* Khung: cột trái trên (Tuỳ chọn, Bản đồ, Người), menu phải ba nút, nút trở lại nhỏ góc phải trên,
+   đáy trái: chân dung lớn, cạnh đó một dòng tháng năm + nút «Sang tháng», dưới là máu, tinh lực; «Hành động» góc phải dưới */
+html.gd #gd-trai{left:6px;top:6px}
 html.gd #u-khung #u-hd{left:auto;right:10px;bottom:10px;transform:none}
-html.gd #u-khung #u-ra{left:auto;right:8px;top:6px;bottom:auto;z-index:36;min-height:44px;height:44px;padding:0 16px;font-size:14px}
-html.gd #gd-chi .mat{width:262px;height:230px;-webkit-mask:none;mask:none}
+html.gd #u-khung #u-ra{left:auto;right:8px;top:8px;bottom:auto;z-index:36;min-height:32px;height:32px;padding:0 11px;font-size:13px}
+html.gd #gd-chi{left:-16px}
+html.gd #gd-chi .mat{width:320px;height:280px;-webkit-mask:none;mask:none}
 html.gd #gd-chi .mat>*{height:100%!important}
-html.gd #gd-sang{left:262px;right:auto;top:auto;bottom:34px}
+html.gd #gd-chi .so{margin-left:-22px}
+#gd-sang{position:absolute;left:284px;bottom:28px;z-index:36;display:flex;align-items:center;gap:10px}
+#gd-sang span{font:700 16px Alegreya,serif;color:var(--muc);text-shadow:var(--vien);white-space:nowrap}
+#gd-sang button{border:0;border-radius:14px;background:var(--luc);color:#f4eedd!important;font:700 13px Alegreya,serif;padding:0 14px;min-height:28px;white-space:nowrap;box-shadow:0 1px 4px #0004}
+#gd-sang button:disabled{opacity:.5}
 /* bản đồ nhỏ: chỉ hiện khi đang ở ngoài bản đồ */
 html.gd #sm_mini{display:none!important}
 html.gd #u-khung:is(.co-odo,:has(#u-bando.mo)) #sm_mini{display:block!important;left:auto;top:auto;right:10px;bottom:10px;z-index:41}
 @media(max-height:500px){
-  html.gd #gd-chi .mat{width:160px;height:140px}
-  html.gd #gd-sang{left:160px;bottom:30px}
+  html.gd #gd-trai{top:6px}
+  html.gd #u-khung #u-ra{min-height:30px;height:30px;font-size:12px;padding:0 9px}
+  html.gd #gd-chi{left:-14px}
+  html.gd #gd-chi .mat{width:206px;height:180px}
+  html.gd #gd-chi .so{margin-left:-14px}
+  #gd-sang{left:180px;bottom:24px;gap:8px}
+  #gd-sang span{font-size:13px}
+  #gd-sang button{font-size:12px;min-height:26px;padding:0 11px}
 }
+/* hộp sự kiện không chân dung (.nho): giữa đáy màn; trước đây bị lệch ra ngoài mép trái */
+html.gd #u-hoi.nho .hop:not(:has(.gd-san)){left:50%;right:auto;transform:translateX(-50%)}

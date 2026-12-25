@@ -69,7 +69,7 @@
   const bac = q => q.khoa ? Math.min(2, bac0(q)) : bac0(q);      // nơi đang khoá không chiếm giữa
   const bac0 = q => q.h === 'cung' ? 9 : q.id.startsWith('nha_rieng') ? 1 : LON.test(q.h) ? 3 : q.ho ? q.quen ? 2 : 1 : BE.test(q.h) ? 1 : 2;
   function xepO(D, w, h, ne, laDan) {
-    const t = thap(), rg = !t && h > 660, SO = t ? [1, 2, 2] : rg ? [2, 4, 4] : [2, 3, 3], NH = t ? 30 : 46, G = t ? 10 : 18, le = t ? 56 : 90;
+    const t = thap(), rg = !t && h > 660, SO = t ? [1, 2, 2] : rg ? [2, 4, 4] : [2, 3, 3], NH = t ? 30 : 46, G = t ? 10 : 18, le = t ? 160 : 250;
     let X = D.map((q, i) => ({ q, i, b: bac(q) })).sort((a, b) => b.b - a.b || a.i - b.i); const dong = X.length > 12, P = [], dai = A => A.reduce((s, o) => s + o.w + G, 0);
     const dung = (nM, nS, s, dau) => {
       const A = [...X], coL = A[0].b > 2 || (dau && A[0].b > 1 && !laDan), L3 = []; while (coL && L3.length < SO[0] && A.length && A[0].b > 1) L3.push(A.shift());
@@ -93,7 +93,7 @@
       const cho = w - le * 2; let T = null; for (const [m, n] of thuTu) { for (const s of [1, .92, .84, .76, .68]) { const u = dung(m, n, s, dau); if (u.rong <= cho) { T = u; break; } } if (T) break; }
       T = T || dung(0, 0, .7, dau); const g = G + Math.max(0, Math.min(t ? 30 : 60, (cho - T.rong) / Math.max(1, T.cap * 2))), C = [...T.trai, ...T.giua, ...T.phai], ben = A => A.reduce((s, o) => s + o.w + g, 0);
       const x0 = w / 2 - T.giua[0].w / 2 - ben(T.trai) + (T.trai.length > T.phai.length ? (T.trai[0].w + g) / 2 : 0);
-      if (T.trai.length && x0 < ne.x) [T.trai[0], T.phai[T.phai.length - 1]].forEach(o => { if (!o) return; o.ne = 1; o.ds.forEach(a => { a.H = Math.min(a.H, (h - ne.tren - ne.duoi) / o.ds.length - NH); }); });
+      if (T.trai.length && x0 < ne.x) [[T.trai[0], ne.duoi], [T.phai[T.phai.length - 1], ne.phai]].forEach(([o, duoi]) => { if (!o) return; o.ne = duoi; o.ds.forEach(a => { a.H = Math.min(a.H, (h - ne.tren - duoi) / o.ds.length - NH); }); });
       P.push({ C, g, lui: Math.max(0, x0) }); X = T.con;
     }
     return P;
@@ -131,9 +131,9 @@
     document.documentElement.classList.toggle('gdpho-bang', !!(q || ds));
     const V = E.querySelector('.nhin'), w = V.clientWidth, h = V.clientHeight;
     if (!D.length) { V.innerHTML = `<p class="trong">${tab === 'tat' ? 'Chưa có lối tắt: ghim một nơi hoặc ghé vài chỗ.' : 'Ở đây không có nơi nào thuộc mục này.'}</p>`; soTrang = 1; muiTen([]); return; }
-    const ne = thap() ? { x: 150, tren: 46, duoi: 104 } : { x: 240, tren: 60, duoi: 200 };      // chỗ bản đồ nhỏ và chân dung
+    const ne = thap() ? { x: 175, tren: 42, duoi: 58, phai: 52 } : { x: 260, tren: 60, duoi: 90, phai: 80 };      // chỗ chân dung và dòng thời gian
     const P = xepO(D, w, h, ne, tab === 'dan'); soTrang = P.length; trang = Math.min(trang, P.length - 1);
-    V.innerHTML = `<div class="day">${P.map(p => `<div class="trang" style="width:${w}px;gap:${Math.round(p.g)}px;padding-left:${p.lui}px">${p.C.map(c => `<div class="cot b${c.c}" style="width:${Math.round(c.w)}px${c.ne ? `;padding:${ne.tren}px 0 ${ne.duoi}px` : ''}">${c.ds.map(the).join('')}</div>`).join('')}</div>`).join('')}</div>`;
+    V.innerHTML = `<div class="day">${P.map(p => `<div class="trang" style="width:${w}px;gap:${Math.round(p.g)}px;padding-left:${p.lui}px">${p.C.map(c => `<div class="cot b${c.c}" style="width:${Math.round(c.w)}px${c.ne ? `;padding:${ne.tren}px 0 ${c.ne}px` : ''}">${c.ds.map(the).join('')}</div>`).join('')}</div>`).join('')}</div>`;
     muiTen(P.map(p => p.C.reduce((s, c) => s + c.ds.length, 0))); dat(false);
   }
   let SL = [];

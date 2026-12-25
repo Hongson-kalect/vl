@@ -76,3 +76,8 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 | P17 | Chân dung góc dưới trái | Thấy đủ hai vai, máu và «Sang tháng» nằm bên phải người | ✅ 812×375, 1280×800 |
 | P18 | Góc trên phải | Trong nút có «⟵ Ra bản đồ», trong nhà «⟵ Ra phố»; không còn bản đồ nhỏ bên trái | ✅ |
 | P19 | Mở bản đồ thế giới | Bản đồ nhỏ ở góc dưới phải | ✅ 812×375 |
+| P20 | Cột trái trên | Tuỳ chọn, Bản đồ, «Người N» sát góc | ✅ 812×375, 1280×800 |
+| P21 | Menu phải | Còn Túi đồ, Thiên cơ, Mô phỏng; hồ sơ và Công pháp mở bằng chạm chân dung | ✅ |
+| P22 | «Tháng M năm N» + «Sang tháng» | Một dòng; bấm nút thì sang tháng; đang có sự kiện thì nút mờ | ✅ |
+| P23 | Sự kiện không có chân dung (vd «Thức ăn ôi») | Hộp nằm giữa đáy màn, không lệch ra ngoài mép | ✅ 812×375 |
+| P24 | Phố sau khi chừa góc | Nơi chốn nằm giữa, không đè chân dung | ✅ thôn, Hoàng Thành |
