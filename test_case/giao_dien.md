@@ -154,12 +154,13 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 
 | # | Làm gì | Mong đợi | Kiểm |
 |---|---|---|---|
-| H1 | Phố: bấm khách điếm | Tiểu nhị nhỏ cỡ chân dung mình ở góc phải dưới (thay hai cụm nút HUD), thoại trên đầu, «Hỏi thăm» dưới thân; không che nút việc (1280×800, 812×375) | ✅ |
-| H2 | «Hỏi thăm», bấm từng câu | 7 câu vùng + 9 câu chung đều trả lời, không thiếu khoá chữ; «Hỏi chuyện khác», «Thôi» chạy | ✅ (`?dd=1`, Nguyệt Lý Thôn) |
-| H3 | Bấm ra chỗ trống | Bảng và tiểu nhị đóng; nút góc phải hiện lại | ✅ |
-| H4 | Mở danh sách câu hỏi | Danh sách nằm trong bong bóng trên đầu, cuộn được; hình và nút vẫn ở dưới | ✅ |
-| H7 | Nút việc | Nền trắng chữ đen viền vàng (phố và trong nhà); nút khoá xám | ✅ phố · ⬜ trong nhà |
+| H1 | Phố: bấm khách điếm | Tiểu nhị nhỏ cỡ chân dung mình ở góc phải dưới (thay hai cụm nút HUD), lời chào ở **bên trái** người, nút «Hỏi thăm» nhỏ màu mực dưới thân; không che nút việc | ✅ 1280×800 · ◐ 812×375 (lời chào lấn nhẹ lưới nút) |
+| H2 | Bấm «Hỏi thăm» | Lớp phủ tối toàn màn; danh sách trượt từ phải vào: một list, 9 câu chung trên, 7 câu vùng dưới, không thanh cuộn; nút «Hỏi thăm» ẩn | ✅ |
+| H3 | Bấm một câu | Trả lời hiện ở khung bên trái tiểu nhị, câu đang chọn tô đen; không thiếu khoá chữ | ✅ |
+| H4 | Bấm ngoài danh sách (lớp phủ) / Esc | Chỉ đóng hỏi thăm, bảng khách điếm còn; bấm ra ngoài lần nữa mới đóng bảng, nút HUD hiện lại | ✅ (Esc ⬜) |
 | H5 | Vùng nấc khác, làng không có sản vật, không có thú | Câu trả lời vẫn đúng nghĩa | ⬜ |
-| H6 | Điện thoại thật | Cuộn được danh sách câu hỏi | ⬜ |
+| H6 | Điện thoại thật | Vuốt cuộn được danh sách câu hỏi (màn thấp chỉ thấy khoảng 7 câu) | ⬜ |
+| H7 | Nút việc | Nền trắng chữ đen viền vàng (phố và trong nhà); nút khoá xám | ✅ phố · ⬜ trong nhà |
 
+Kiểu khung đang chờ chọn: `?khung=1` viền đen đơn (mặc định), `2` viền kép, `3` góc khuyết, `4` trục cuốn.
 Tạm / chưa làm: hình tiểu nhị ghép lớp (chưa vẽ riêng; mặt giống nhau ở mọi ván); mới có ở khách điếm, chưa hiện khi đã vào trong nhà. Tắt: `?hoi=0`.

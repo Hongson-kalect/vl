@@ -78,36 +78,44 @@
   };
 
   const loai = id => (AI.find(a => a[0].test(id)) || [])[1];
-  function trong(ai) {
+  // khung riêng ngoài #gdpho: lớp phủ phải che được cả các nút góc màn, và không mất khi phố vẽ lại
+  const KIEU = (/[?&]khung=([1-4])(&|$)/.exec(location.search) || [])[1] || '1';
+  const R = document.createElement('div'); R.id = 'hoi-tham'; R.hidden = true; R.dataset.khung = KIEU;
+  R.innerHTML = '<div class="phu"></div><aside class="ds" aria-label="Chuyện muốn hỏi"></aside><div class="nguoi"><div class="loi"></div><div class="than"><div class="hinh"></div><button class="hoi" data-hoi="mo"></button></div></div>';
+  document.getElementById('u-khung').appendChild(R);
+  const $ = c => R.querySelector(c);
+  let ai = '';
+  function ve() {
     const tl = st.q ? hoi(st.q) : null;
-    const loi = tl ? `<em>${esc(tl.q)}</em>${esc(tl.a)}` : esc(st.mo ? t('moi_hoi') : LOI.t('ht.' + ai + '.chao'));
-    const nut = (k, chu) => `<button data-hoi="${k}">${esc(chu)}</button>`;
-    // thoại (và danh sách câu hỏi) ở trên đầu, nút ở dưới thân
-    const ds = st.mo && !st.q ? `<div class="ds"><h4>${esc(t('nhom.vung'))}</h4>${VUNG.map(([id, , b]) => nut('v:' + id, t('q.' + id, b ? b() : undefined))).join('')}<h4>${esc(t('nhom.chung'))}</h4>${CHUNG.map(id => nut('c:' + id, t('c.' + id))).join('')}</div>` : '';
-    const [k, chu] = !st.mo ? ['mo', t('nut')] : st.q ? ['lui', t('lui')] : ['thoi', t('thoi')];
-    const x = st.q ? `<button class="thoi" data-hoi="thoi">${esc(t('thoi'))}</button>` : '';
-    const p = { id: 'don_' + ai, ten: LOI.t('ht.' + ai + '.ten'), cv: 'tiểu nhị', gioi: 'nam', tuoi: 'lon', coDinh: true };
-    return `<div class="hop"><b>${esc(p.ten)}</b>${x}<p>${loi}</p>${ds}</div><div class="hinh">${window.cdFull ? cdFull(p) : ''}</div><button class="chinh" data-hoi="${k}">${esc(chu)}</button>`;
+    $('.loi').innerHTML = `<b>${esc(LOI.t('ht.' + ai + '.ten'))}</b><p>${tl ? `<em>${esc(tl.q)}</em>${esc(tl.a)}` : esc(st.mo ? t('moi_hoi') : LOI.t('ht.' + ai + '.chao'))}</p>`;
+    R.classList.toggle('mo', st.mo); $('.ds').inert = !st.mo;
   }
+  // một danh sách: chuyện chung ở trên, chuyện vùng ở dưới
+  function veDs() {
+    const nut = (k, chu) => `<button data-hoi="${k}"${st.q === k ? ' class="on"' : ''}>${esc(chu)}</button>`;
+    $('.ds').innerHTML = `<div class="cuon">${CHUNG.map(id => nut('c:' + id, t('c.' + id))).join('')}${VUNG.map(([id, , b]) => nut('v:' + id, t('q.' + id, b ? b() : undefined))).join('')}</div>`;
+  }
+  const dong = () => { st.mo = false; st.q = ''; ve(); };
+  R.onclick = e => {
+    e.stopPropagation();
+    if (e.target.closest('.phu')) return dong();
+    const b = e.target.closest('button[data-hoi]'); if (!b) return; const k = b.dataset.hoi;
+    if (k === 'mo') { st.mo = true; st.q = ''; veDs(); } else { st.q = k; $('.ds').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }
+    ve();
+  };
+  addEventListener('keydown', e => { if (e.key === 'Escape' && st.mo && !R.hidden) { e.stopPropagation(); dong(); } }, true);
   window.HOITHAM = {
-    // gọi mỗi lần bảng phố vẽ lại; q = nơi đang mở (null là đóng)
-    html(q) {
-      const ai = q && !q.ho && !q.khoa && loai(q.id);
-      if (!ai) { st.noi = ''; return ''; }
-      if (st.nut !== S.node || st.noi !== q.id) Object.assign(st, { nut: S.node, noi: q.id, mo: false, q: '' });
-      return `<aside class="don${st.mo ? ' mo' : ''}" data-ai="${ai}">${trong(ai)}</aside>`;
-    },
-    gan(E) {
-      const A = E.querySelector('.don'); if (!A) return;
-      A.onclick = e => {
-        e.stopPropagation();   // bấm trong khung này không tính là «bấm ra ngoài»
-        const b = e.target.closest('button[data-hoi]'); if (!b) return; const k = b.dataset.hoi;
-        if (k === 'mo') st.mo = true; else if (k === 'lui') st.q = ''; else if (k === 'thoi') { st.mo = false; st.q = ''; } else st.q = k;
-        A.classList.toggle('mo', st.mo);
-        // thay thoại và nút, giữ hình để khỏi nháy
-        const M = new DOMParser().parseFromString(trong(A.dataset.ai), 'text/html');
-        ['.hop', '.chinh'].forEach(c => { A.querySelector(c).outerHTML = M.querySelector(c).outerHTML; });
-      };
+    // phố gọi mỗi lần vẽ lại; q = nơi đang mở bảng (null là đóng)
+    dat(q) {
+      const moi = q && !q.ho && !q.khoa && loai(q.id);
+      if (!moi) { st.noi = ''; R.hidden = true; R.classList.remove('mo'); return; }
+      const doi = st.nut !== S.node || st.noi !== q.id || R.hidden || ai !== moi;
+      if (doi) {
+        Object.assign(st, { nut: S.node, noi: q.id, mo: false, q: '' }); ai = moi;
+        $('.hinh').innerHTML = window.cdFull ? cdFull({ id: 'don_' + ai, ten: LOI.t('ht.' + ai + '.ten'), cv: 'tiểu nhị', gioi: 'nam', tuoi: 'lon', coDinh: true }) : '';
+        $('.hoi').textContent = t('nut');
+      }
+      R.hidden = false; ve();
     }
   };
 })();
