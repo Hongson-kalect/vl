@@ -196,3 +196,27 @@ html.gd #u-ngan .cg-phai .cg-o .o3 .m{display:none}
 html.gd #u-ngan .log{display:flex;flex-direction:column;gap:6px;margin:6px 0 0 8px;border-left:3px solid #6b5128;padding-left:16px}
 html.gd #u-ngan .log p{position:relative;margin:0;padding:6px 14px;font-size:13.5px;background:linear-gradient(90deg,#d9ccaabb,#d9ccaa22)}
 html.gd #u-ngan .log p::before{content:"";position:absolute;left:-24px;top:50%;width:11px;height:11px;margin-top:-6px;border-radius:50%;background:radial-gradient(#e0664a,#7a1f12);box-shadow:0 0 0 2px #e6c36a}
+
+/* ---- cảnh trong một địa điểm ---- */
+html.gd #gdpho .mo-nen{background-size:cover;background-position:center bottom;background-color:#2a2016}
+html.gd #gdpho .mo-nen::after{content:attr(data-ten);position:absolute;left:22px;top:84px;width:74px;padding:18px 6px;text-align:center;font:700 18px/1.3 Alegreya,serif;color:#2a1a10;border-radius:30px;background:radial-gradient(ellipse at center,#fff6da,#f0c36a);border-top:8px solid #3a1a10;border-bottom:8px solid #3a1a10;box-shadow:0 0 36px #f3b44a99}
+html.cuon-canh #u-khung .hdn{filter:drop-shadow(0 5px 7px #000a)}
+html.cuon-canh #hoi-tham .nguoi{right:5vw;gap:0;align-items:flex-end}
+html.cuon-canh #hoi-tham .than{width:360px}
+html.cuon-canh #hoi-tham .hinh{width:360px;height:min(470px,58vh);margin-bottom:104px}
+html.cuon-canh #hoi-tham .than .quay{position:absolute;left:0;bottom:0;width:360px;height:168px;object-fit:fill;filter:drop-shadow(0 -4px 10px #0007)}
+html.cuon-canh #hoi-tham .nut{bottom:58px;z-index:2}
+html.cuon-canh #hoi-tham .loi{position:absolute;right:50px;bottom:calc(min(470px,58vh) + 112px);margin:0;width:260px;border-radius:14px;text-align:center}
+html.cuon-canh #hoi-tham .loi::after{right:auto;left:50%;bottom:-7px;rotate:135deg}
+html.cuon-canh #hoi-tham.mo .loi{right:100px;width:420px;bottom:250px;text-align:left}
+html.cuon-canh #hoi-tham .ds{right:calc(5vw + 370px)}
+@media(max-height:500px){
+  html.gd #gdpho .mo-nen::after{top:54px;left:10px;width:46px;padding:8px 3px;font-size:11.5px;border-width:5px}
+  html.cuon-canh #hoi-tham .than,html.cuon-canh #hoi-tham .hinh,html.cuon-canh #hoi-tham .than .quay{width:200px}
+  html.cuon-canh #hoi-tham .hinh{height:205px;margin-bottom:58px}
+  html.cuon-canh #hoi-tham .than .quay{height:94px}
+  html.cuon-canh #hoi-tham .nut{bottom:30px}
+  html.cuon-canh #hoi-tham .loi{width:170px;right:16px;bottom:272px}
+  html.cuon-canh #hoi-tham.mo .loi{width:330px;right:40px;bottom:100px}
+  html.cuon-canh #hoi-tham .ds{right:calc(5vw + 215px);width:360px;bottom:120px}
+}

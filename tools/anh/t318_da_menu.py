@@ -53,6 +53,17 @@ VE = {
    ('dan', 74, 'a small porcelain medicine bottle with a few round red pills'), ('sach', 75, 'a thread bound ancient Chinese manual with blue cover'), ('go', 76, 'a small stack of cut wooden logs tied with rope'),
    ('da', 77, 'a rolled animal pelt leather'), ('vukhi', 78, 'a Chinese jian sword in its scabbard, diagonal'), ('ngoc', 79, 'a glowing jade green beast core crystal'),
    ('luong', 80, 'a burlap sack of rice grain'), ('ruou', 81, 'a clay wine jar with red cloth lid'), ('ao', 82, 'a folded ancient Chinese martial robe'), ('tui', 83, 'a tied cloth bundle pouch')]},
+ # thêm cảnh cho các nơi còn lại
+ **{f'canh_{k}': (1344, 768, h, f'{v}, straight front view like a side-scrolling stage set, clear empty ground in front, hand painted ink and watercolor game background, no people, no text, no signboard') for k, h, v in [
+   ('ren', 46, 'interior of an ancient Chinese blacksmith forge with a glowing furnace, anvil and weapons on wall racks'),
+   ('vo', 47, 'interior of an ancient Chinese martial arts training hall with weapon racks and wooden training posts'),
+   ('quanphu', 48, 'interior of an ancient Chinese government office hall with a magistrate desk, pillars and screens'),
+   ('nha', 49, 'interior of an ancient Chinese rural house main hall with a square table, chairs, scroll paintings and jars'),
+   ('bao', 50, 'interior of an ancient Chinese treasure pavilion with display shelves of porcelain, jade and antiques'),
+   ('tien', 52, 'interior of an ancient Chinese money exchange house with a tall counter grille, ledgers and strongboxes'),
+   ('ngoai', 53, 'wild forest edge outside an ancient Chinese village, pine trees, rocks, path, misty mountains'),
+   ('ruong', 54, 'ancient Chinese farm fields and medicinal herb garden with bamboo fence and distant mountains'),
+   ('baidat', 55, 'dirt training ground of an ancient Chinese village with wooden practice posts and stone weights under open sky')]},
 }
 
 def xu_ly(ten, im):
