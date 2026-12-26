@@ -10,6 +10,16 @@
   const t = (k, b) => LOI.t('ht.' + k, b), HINH = 'xem/npc_quay/';
   const st = { nut: '', noi: '', mo: false, q: '' }, hoi = k => HOITIN.hoi(k);
 
+  // cả người (đầu tới gối) của người thật, lấy từ bộ ghép lớp; vẽ xong mới đặt vào, đổi người giữa chừng thì bỏ
+  const than = new Map();
+  async function veThan(p) {
+    $('.hinh').innerHTML = '';
+    if (!p.cd && window.NpcCD) NpcCD.gan(p);
+    const k = p.id + '|' + JSON.stringify(p.cd && p.cd.spec);
+    if (!than.has(k)) than.set(k, (await Ghep2.ve(p, 'toan')).toDataURL('image/webp', 0.9));
+    if (chu === p) $('.hinh').innerHTML = `<img src="${than.get(k)}" alt="" draggable="false">`;
+  }
+
   // khung riêng ngoài #gdpho: lớp phủ phải che được cả các nút góc màn, và không mất khi phố vẽ lại
   const R = document.createElement('div'); R.id = 'hoi-tham'; R.hidden = true;
   R.innerHTML = '<div class="phu"></div><aside class="ds" aria-label="Chuyện muốn hỏi"></aside><div class="nguoi"><div class="loi"></div><div class="than"><div class="hinh"></div><div class="nut"><button class="hoi gap" data-hoi="gap"></button><button class="hoi" data-hoi="mo"></button></div></div></div>';
@@ -62,7 +72,7 @@
       const doi = st.nut !== S.node || st.noi !== q.id || R.hidden || ai !== moi || chu !== nguoi;
       if (doi) {
         Object.assign(st, { nut: S.node, noi: q.id, mo: false, q: '' }); ai = moi; chu = nguoi;
-        $('.hinh').innerHTML = chu && window.cdFull ? cdFull(chu) : `<img src="${HINH}${ai}.webp" alt="" draggable="false">`;
+        if (chu && window.Ghep2) veThan(chu); else $('.hinh').innerHTML = `<img src="${HINH}${ai}.webp" alt="" draggable="false">`;
         $('.gap').hidden = !chu; $('.gap').textContent = t('tuong_tac');
         $('[data-hoi="mo"]').textContent = t('nut');
       }

@@ -1,6 +1,6 @@
 /* NPC -> bộ chân dung (spec cho Ghep). Cần chan_dung/goi.js + ghep.js + chan_dung/cv_role.json (nạp qua chan_dung/cv_role.js).
    NpcCD.gan(p): đặt p.gioi, p.tuoi ('lon'|'lao'), p.cd = {spec, lui} cố định theo hash(id, seed). NPC: ô nhớ hiển thị, không vào bản lưu và trạng thái thế giới (dựng lại y hệt); nhân vật chính thì lưu.
-   NpcCD.thongKe(list) -> số NPC phải lùi role. Giao diện: <span class="cdp" data-cd="<id|nv>" data-k="bust|full"> tự được thay bằng ảnh ghép (MutationObserver). */
+   NpcCD.thongKe(list) -> số NPC phải lùi role. Giao diện: <span class="cdp" data-cd="<id|nv>" data-k="bust|full|toan"> tự được thay bằng ảnh ghép (MutationObserver). */
 (function () {
   const CD = window.CD, CR = window.CV_ROLE; if (!CD || !CR) { console.warn('NpcCD: thiếu gói chân dung / cv_role'); return; }
   const strHash = s => { let h = 2166136261; s = String(s); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
@@ -48,7 +48,8 @@
     if (el.dataset.ok || !window.Ghep) return; el.dataset.ok = '1'; const id = el.dataset.cd, k = el.dataset.k || 'bust', npc = extra[id] || (typeof NPCS !== 'undefined' && NPCS.find(p => String(p.id) === id)); if (!npc) return;
     const cd = npc.cd || gan(npc), key = id + '|' + JSON.stringify(cd.spec) + '|' + k; let u = url.get(key);
     if (!u) { const cv = window.Ghep2 ? await Ghep2.ve(npc, k) : await Ghep.chanDung(cd.spec, k, k === 'full' ? 300 : 180); u = cv.toDataURL('image/webp', 0.9); url.set(key, u); }
-    el.innerHTML = `<img src="${u}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block">`;
+    // «toan» (cả người): hiện trọn trong khung, đứng sát đáy; chân dung thì lấp đầy khung
+    el.innerHTML = `<img src="${u}" alt="" style="width:100%;height:100%;object-fit:${k === 'toan' ? 'contain;object-position:50% 100%' : 'cover;object-position:50% 0'};display:block">`;
   }
   const scan = root => (root.querySelectorAll ? root.querySelectorAll('.cdp:not([data-ok])') : []).forEach(fill);
   new MutationObserver(ms => { for (const m of ms) m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.classList && n.classList.contains('cdp')) fill(n); scan(n); } }); }).observe(document.documentElement, { childList: true, subtree: true });

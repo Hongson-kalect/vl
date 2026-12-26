@@ -61,7 +61,7 @@
     pill.classList.toggle('mo', !!S.dang && (U.st.evAn || !!U.st.ngan || !!U.st.bando));
     if (!evMo && !npcMo) { el.classList.remove('mo', 'dang-go'); H.who = ''; return; }
     let who, cdh, hop, kind, key;
-    if (npcMo) { const p = NPCS[S.npc]; who = 'n' + p.id; kind = 'n'; cdh = window.cdFull && !(S.ay && S.ay.an && S.ay.npc === p.id) ? cdFull(p) : ''; key = who + '|' + (S.npcMsg || ''); }   // G5.5: kẻ bịt mặt được thuê — không lộ chân dung kẻ đứng sau
+    if (npcMo) { const p = NPCS[S.npc]; who = 'n' + p.id; kind = 'n'; cdh = window.cdFull && !(S.ay && S.ay.an && S.ay.npc === p.id) ? cdFull(p) : ''; if (window.Ghep2) cdh = cdh.replace('data-k="full"', 'data-k="toan"'); key = who + '|' + (S.npcMsg || ''); }   // G5.5: kẻ bịt mặt được thuê — không lộ chân dung kẻ đứng sau
     else { const d = S.dang, x = veEv(); kind = 'e'; who = 'e' + (x.pk ? x.pk.id : '-'); cdh = x.pk && window.cdFull ? cdFull(x.pk) : ''; key = 'e' + d.id + '|' + (d.step || '') + '|' + (d.bat ? 'b' : ''); el._pk = !!x.pk; }
     if (who !== H.who || !el.querySelector('.hop')) {      // dựng mới (đổi người nói): chân dung chỉ dựng lại khi cần
       el.innerHTML = `<div class="scrim"></div><div class="cd">${cdh}</div><div class="hop u-giay"></div>`; H.who = who;

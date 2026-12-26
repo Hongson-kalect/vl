@@ -50,7 +50,7 @@
     el.innerHTML = `<button class="xn-x" data-dong="1" aria-label="Đóng">✕</button>
       <div class="xn-dai">${ds.slice(0, 14).map(o => `<button data-xn="${o.id}" class="${o === p ? 'on' : ''} ${vien(o)}"><span class="cd">${hinh(o, 'bust')}</span><b>${esc(o.ten)}</b></button>`).join('')}</div>
       <div class="xn-than"><nav>${TAB.map(t => `<button data-muc="${t[0]}" class="${t[0] === XN.muc ? 'on' : ''}">${t[1]}</button>`).join('')}</nav>
-        <div class="xn-hinh"><span class="cd">${hinh(p, 'than')}</span>${p.vo ? '' : `<div class="xn-hc" title="Hảo cảm"><i style="${n < 0 ? `right:50%;width:${-n / 2}%;background:#c0392b` : `left:50%;width:${n / 2}%;background:#5a9a4a`}"></i></div><small>Hảo cảm ${n}</small>`}</div>
+        <div class="xn-hinh"><span class="cd">${hinh(p, 'toan')}</span>${p.vo ? '' : `<div class="xn-hc" title="Hảo cảm"><i style="${n < 0 ? `right:50%;width:${-n / 2}%;background:#c0392b` : `left:50%;width:${n / 2}%;background:#5a9a4a`}"></i></div><small>Hảo cảm ${n}</small>`}</div>
         <div class="xn-tin">${giua(p)}</div></div>
       <div class="xn-chan"><button data-tt="1" class="xn-nut">Tương tác</button><button data-ct="1" class="xn-nut">Thuộc tính</button></div>` + (XN.ct ? thuocTinh(p) : '');
     el.classList.add('mo');

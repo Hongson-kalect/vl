@@ -1,7 +1,7 @@
 /* Bộ ghép chân dung mới: lớp See-through nét truyện tranh (demo/chan_dung2, xuất bằng tools/anh/t315). Thay ghep.js ở phần VẼ; `?cd=cu` về bộ cũ.
    Chọn lớp cố định theo người (id + hạt ván), không ghi vào bản lưu; giới, tuổi, chức vụ lấy như cũ (npc_cd.js).
    Lớp mới chỉ có một tông da: nhuộm riêng lớp mặt làm lệch màu mũi, miệng, tay, nên chưa dùng lựa chọn tông da.
-   Ghep2.chon(p) -> bộ mã lớp · Ghep2.ve(p, 'bust'|'full') -> Promise<canvas> */
+   Ghep2.chon(p) -> bộ mã lớp · Ghep2.ve(p, 'bust'|'full'|'toan') -> Promise<canvas> */
 (function () {
   const CD = window.CD2; if (!CD || !window.NpcCD || /[?&]cd=cu/.test(location.search)) return;
   const W = 822, H = 720, CAP_KEP = 0.15;                 // khung lớp; giới hạn co tóc theo cỡ đầu (chung.py)
@@ -73,8 +73,18 @@
   }
   const LE = 147;   // lề thêm hai bên cho vai áo (t315)
   const KHUNG = { bust: [LE + 88, 40, 352, 470, 210], full: [LE, 0, 528, H, 396], than: [0, 0, W, H, 480] };      // x, y, rộng, cao, bề rộng xuất
+  // cả người (đầu tới gối): phần dưới lấy từ ảnh gốc (chan_dung2/<giới>/duoi, t318), lớp ghép từ ngực đè lên
+  const Y_DUOI = 660;
+  async function toan(s, goc) {
+    const d = await tai(`${s.g}/duoi/${s.nguyen || s.ao}`), c = mk(W, d ? Y_DUOI + d.height : H), g = c.getContext('2d');
+    if (d) g.drawImage(d, 0, Y_DUOI);
+    g.drawImage(goc, 0, 0);
+    return c;
+  }
   async function ve(p, kieu) {
-    const s = chon(p), goc = await ghep(s), [x, y, w, h, ra] = KHUNG[kieu] || KHUNG.bust;
+    const s = chon(p), goc = await ghep(s);
+    if (kieu === 'toan') return toan(s, goc);
+    const [x, y, w, h, ra] = KHUNG[kieu] || KHUNG.bust;
     const c = mk(ra, Math.round(ra * h / w)), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(goc, x, y, w, h, 0, 0, c.width, c.height); return c;
   }
   document.head.insertAdjacentHTML('beforeend', '<style>[data-da]{display:none!important}</style>');   // nút tông da của màn đầu: bộ mới chưa có
