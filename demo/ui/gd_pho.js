@@ -119,7 +119,6 @@
     return `<div class="dau"><h3>${esc(q.ten)}</h3>${ghim}</div><div class="bang">` +
       (q.ho ? '<p>Nhà của võ giả trong nút. Chưa ghé được nhà; gặp người khi họ ra ngoài.</p>' : qy.ok ? '' : `<p class="khoa">${esc(qy.lyDo.join('; '))}</p>`) +
       (V.length ? '<div class="hdn-luoi">' + V.map((m, i) => NUTHD.html(m, i, V, 'data-v')).join('') + '</div>' : '') +
-      (q.so || q.ho ? '' : '<p class="mo">Lúc này không có ai.</p>') +
       (vao ? '<div class="duoi"><button class="vao" data-vao="1">Vào trong</button></div>' : '') + '</div>';
   }
   // người ở nơi vừa bấm: dải chân dung trên đầu màn; bấm một người là tới nói chuyện
