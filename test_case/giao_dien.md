@@ -160,7 +160,7 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 | H4 | Bấm ngoài danh sách (lớp phủ) / Esc | Chỉ đóng hỏi thăm, bảng khách điếm còn; bấm ra ngoài lần nữa mới đóng bảng, nút HUD hiện lại | ✅ (Esc ⬜) |
 | H5 | Vùng nấc khác, làng không có sản vật, không có thú | Câu trả lời vẫn đúng nghĩa | ⬜ |
 | H6 | Điện thoại thật | Vuốt cuộn được danh sách câu hỏi (màn thấp thấy khoảng 10 câu); nút «Tiếp» dễ bấm | ⬜ |
-| H7 | Nút việc | Nền trắng chữ đen viền vàng (phố và trong nhà); nút khoá xám | ✅ phố · ⬜ trong nhà |
+| H7 | Nút việc | Nền giấy vàng, chữ đen, viền vàng; xếp theo cột, đầy 8 nút (điện thoại 5) thì sang cột kế; nút khoá xám | ✅ phố · ⬜ trong nhà |
 
 Khung: nền giấy vàng, viền đen đơn, mép trắng mảnh (người dùng chọn 2026-12-26).
 | H8 | Bấm khách điếm, chợ, y quán, lò rèn, bãi luyện võ, văn phòng thế lực | Đúng người đứng quầy (hình riêng vẽ một lần), lời chào và câu hỏi theo nghề | ✅ ai đứng đâu ở một làng · ◐ mới xem hình ở khách điếm, y quán, lò rèn, chợ |
