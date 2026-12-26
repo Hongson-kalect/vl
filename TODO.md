@@ -1601,3 +1601,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-26: giao diện: bảng địa điểm bỏ khung bọc, nút thấp + tên ngắn, ghim thành dấu cạnh tên nơi, bỏ «Vào trong» khi đã có việc, tên người nhỏ và mờ hơn.
 - 2026-12-26: dải người ở màn thấp thấy cả vai, thẻ hẹp lại. Người dùng nghiêng về làm giao diện cho PC trước.
 - 2026-12-26: giao diện: nút việc kiểu thẻ mực viền vàng, canh giữa; tên nơi xuống đáy ngang thanh khí huyết; bỏ ✕; đổi tên ba việc.
+- [x] 2026-12-26 Thử người đón khách ở khách điếm (tiểu nhị, hình ghép tạm) + «Hỏi thăm»: chuyện vùng / chuyện chung, miễn phí (`demo/ui/hoi_tham.js`, câu ở `the_gioi/du_lieu/loi/vi/hoi_tham.json`). Chờ chốt giao diện rồi mới vẽ riêng.

@@ -150,3 +150,15 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 | D10 | Mở bảng «Nhà của bạn» rồi bấm «Sang tháng» góc phải dưới | Về nhà rồi sang tháng, được hồi thêm | ✅ |
 | D11 | Bản nút thẻ mực (thay phần hình của D7) | Nút hai đầu nhọn viền vàng, canh giữa; không ✕, bấm ra ngoài là tắt; tên nơi + ghim ở đáy ngang thanh khí huyết; trong nhà bảng việc cũng ở giữa, không khung | ✅ 1280×800, 812×375 |
 
+## Người đón khách và «Hỏi thăm» (2026-12-26, cảnh `gd_hoi_tham`)
+
+| # | Làm gì | Mong đợi | Kiểm |
+|---|---|---|---|
+| H1 | Phố: bấm khách điếm | Tiểu nhị đứng bên phải, lời chào, nút «Hỏi thăm»; không che nút việc (1280×800, 812×375) | ✅ |
+| H2 | «Hỏi thăm», bấm từng câu | 7 câu vùng + 9 câu chung đều trả lời, không thiếu khoá chữ; «Hỏi chuyện khác», «Thôi» chạy | ✅ (`?dd=1`, Nguyệt Lý Thôn) |
+| H3 | Bấm ra chỗ trống | Bảng và tiểu nhị đóng; nút góc phải hiện lại | ✅ |
+| H4 | Màn thấp | Nút «Sang tháng», «Mô phỏng», «Ra» ẩn khi bảng mở; mở danh sách thì khung cao hết màn, bỏ hình | ✅ |
+| H5 | Vùng nấc khác, làng không có sản vật, không có thú | Câu trả lời vẫn đúng nghĩa | ⬜ |
+| H6 | Điện thoại thật | Cuộn được danh sách câu hỏi | ⬜ |
+
+Tạm / chưa làm: hình tiểu nhị ghép lớp (chưa vẽ riêng, mặt đổi theo ván); mới có ở khách điếm, chưa hiện khi đã vào trong nhà. Tắt: `?hoi=0`.

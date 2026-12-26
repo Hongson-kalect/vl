@@ -133,8 +133,9 @@
     const nNg = dsNguoi().length;
     E.innerHTML = `<div class="tabs"><span class="noi-o">${esc(n.ten)}</span>${TAB.map(([k, t]) => { const v = cuaTab(L, k), m = v.filter(x => x.moi).length; return `<button data-tab="${k}" class="${k === tab ? 'on' : ''}" ${v.length ? '' : 'disabled'}>${t}${m ? `<i>${m}</i>` : ''}</button>`; }).join('')}</div>` +
       `<button class="nguoi" data-ds="1" aria-label="Người ở đây: ${nNg}" title="Người ở đây"><img src="xem/truyen/ic_mot_nguoi.webp" alt=""><b>${nNg}</b></button><div class="nhin"></div><button class="mt tr" data-h="-1"></button><button class="mt ph" data-h="1"></button>` +
-      (q ? '<div class="mo-nen"></div>' + (q.so ? dai(q) : '') + bang(q).replace('class="bang"', 'class="bang noi-giua"') : '') + (ds ? `<div class="bang ds"><button class="x" data-x="1" aria-label="Đóng">✕</button><h3>Người ở ${esc(n.ten)} · ${nNg}</h3>${dsNguoi().slice(0, 60).map(hangNg).join('')}</div>` : '');
+      (q ? '<div class="mo-nen"></div>' + (q.so ? dai(q) : '') + bang(q).replace('class="bang"', 'class="bang noi-giua"') + (window.HOITHAM ? HOITHAM.html(q) : '') : '') + (ds ? `<div class="bang ds"><button class="x" data-x="1" aria-label="Đóng">✕</button><h3>Người ở ${esc(n.ten)} · ${nNg}</h3>${dsNguoi().slice(0, 60).map(hangNg).join('')}</div>` : '');
     document.documentElement.classList.toggle('gdpho-bang', !!(q || ds));
+    if (window.HOITHAM) HOITHAM.gan(E);
     const V = E.querySelector('.nhin'), w = V.clientWidth, h = V.clientHeight;
     if (!D.length) { V.innerHTML = `<p class="trong">${tab === 'tat' ? 'Chưa có lối tắt: ghim một nơi hoặc ghé vài chỗ.' : 'Ở đây không có nơi nào thuộc mục này.'}</p>`; soTrang = 1; muiTen([]); return; }
     const ne = thap() ? { x: 175, tren: 42, duoi: 58, phai: 52 } : { x: 260, tren: 60, duoi: 90, phai: 80 };      // chỗ chân dung và dòng thời gian
@@ -160,7 +161,7 @@
   E.onclick = e => {
     if (performance.now() - vuaKeo < 250) return;
     const b = e.target.closest('button'), z = b && b.dataset;
-    if (!b) { if ((chon || ds) && !e.target.closest('.bang,.dai,.dau')) { chon = null; ds = false; ve(); } return; }
+    if (!b) { if ((chon || ds) && !e.target.closest('.bang,.dai,.dau,.don')) { chon = null; ds = false; ve(); } return; }
     if (z.tab) { tab = z.tab; chon = null; ds = false; trang = 0; return ve(); }
     if (z.h) return sangTrang(+z.h);
     if (z.x) { chon = null; ds = false; return ve(); }
