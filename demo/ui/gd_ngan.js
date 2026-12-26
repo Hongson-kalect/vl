@@ -4,11 +4,12 @@
   const U = window.UI;
   if (!window.UI_MOI || !U || !document.documentElement.classList.contains('gd')) return;
   const GDN = window.GDN = {}, esc = U.esc, ic = n => `xem/truyen/${n}.webp`;
-  // một menu lớn cho cả nhân vật và hệ thống; nút «Hệ thống» ngoài màn mở đúng menu này ở mục Hệ thống (Thiên cơ, Mô phỏng)
-  const MUC = [['Nhân vật', 'ic_nhan_vat', 'hs', 'chi_so'], ['Chỉ số', 'ic_suc_manh', 'hs', 'cs'], ['Cảnh giới', 'ic_tu_hanh', 'hs', 'canh_gioi'], ['Quan hệ', 'ic_quan_he', 'hs', 'qh'], ['Nhà, tiền', 'ic_nha_tien', 'hs', 'nha'], ['Túi đồ', 'ic_tui_do', 'tui'], ['Công pháp', 'ic_cong_phap', 'kn']];
-  // menu riêng, không nằm trong menu nhân vật: «Hệ thống» có cột mục của nó; «Tuỳ chọn» (của game) không có cột mục
+  // cột mục của menu nhân vật
+  const MUC = [['Nhân vật', 'ic_nhan_vat', 'hs', 'chi_so'], ['Chỉ số', 'ic_suc_manh', 'hs', 'cs'], ['Quan hệ', 'ic_quan_he', 'hs', 'qh'], ['Nhà, tiền', 'ic_nha_tien', 'hs', 'nha'], ['Túi đồ', 'ic_tui_do', 'tui']];
+  // menu riêng, không nằm trong menu nhân vật (mở bằng nút góc phải dưới): «Hệ thống» có cột mục của nó; «Công pháp», «Cảnh giới», «Tuỳ chọn» không có cột mục
   const HE = [['Thiên cơ', 'ic_thien_co', 'so'], ['Mô phỏng', 'ic_mo_phong', 'mp']];
-  const nhomMuc = () => U.st.ngan === 'menu' ? [] : U.st.ngan === 'so' || U.st.ngan === 'mp' ? HE : MUC;
+  const rieng1 = () => U.st.ngan === 'menu' ? 'Tuỳ chọn' : U.st.ngan === 'kn' ? 'Công pháp' : U.st.ngan === 'hs' && U.st.tabHs === 'canh_gioi' ? 'Cảnh giới' : '';
+  const nhomMuc = () => rieng1() ? [] : U.st.ngan === 'so' || U.st.ngan === 'mp' ? HE : MUC;
   const dang = () => nhomMuc().findIndex(m => m[2] === U.st.ngan && (U.st.ngan !== 'hs' || m[3] === mucHs()));
   const mucHs = () => { const t = U.st.tabHs; return t === 'gp' ? 'nha' : ['qh', 'nha', 'canh_gioi'].includes(t) ? t : dangTab() === 'cs' ? 'cs' : 'chi_so'; };
   function ray() {
@@ -29,7 +30,7 @@
     hop.classList.toggle('khong-ray', !ds.length);
     let tien = hop.querySelector('.cu-tien'); if (!tien) { tien = document.createElement('span'); tien.className = 'cu-tien'; hop.querySelector('.nd').appendChild(tien); }
     tien.textContent = (window.TH && TH.tenLich ? TH.tenLich() + ' · ' : '') + S.bac + ' bạc';
-    const i = dang(), tua = hop.querySelector('.nd b'), ten = he ? 'Hệ thống' : U.st.ngan === 'menu' ? 'Tuỳ chọn' : (MUC[i] || [])[0]; if (ten && tua) tua.textContent = ten; r.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i));
+    const i = dang(), tua = hop.querySelector('.nd b'), ten = he ? 'Hệ thống' : rieng1() || (MUC[i] || [])[0]; if (ten && tua) tua.textContent = ten; r.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i));
   }
   const ve0 = U.ngan.ve; U.ngan.ve = function () { const x = ve0.apply(this, arguments); if (U.st.ngan) { ray(); gan(); } return x; };
 
@@ -147,4 +148,8 @@
       nt.querySelectorAll('[data-ct]').forEach(x => x.hidden = x.dataset.ct !== b.dataset.ov);
     });
   }
+  // rời menu Cảnh giới thì lần sau mở hồ sơ lại là nhân vật
+  const roi = () => { if (U.st.tabHs === 'canh_gioi') U.st.tabHs = 'chi_so'; }, dong0 = U.ngan.dong, mo0 = U.ngan.mo;
+  U.ngan.dong = function () { roi(); return dong0.apply(this, arguments); };
+  U.ngan.mo = function (k) { if (k !== 'hs') roi(); return mo0.apply(this, arguments); };
 })();

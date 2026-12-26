@@ -8,7 +8,7 @@
   const kh = U.el.khung, E = id => { const e = document.createElement('div'); e.id = id; kh.appendChild(e); return e; };
   const nut = (k, ic, ten) => `<button data-qc="${k}" title="${ten}"><span><img src="xem/truyen/ic_${ic}.webp" alt="" draggable="false"></span><em>${ten}</em></button>`;
   const hang = E('qc-hang'), to = E('qc-to'), ten = E('qc-ten'), sach = E('qc-sach');
-  hang.innerHTML = nut('hd', 'quyen', 'Hành động') + nut('kn', 'cong_phap', 'Công pháp') + nut('tui', 'tui_do', 'Túi đồ') + nut('qh', 'quan_he', 'Quan hệ') + nut('so', 'thien_co', 'Hệ thống');
+  hang.innerHTML = nut('hd', 'quyen', 'Hành động') + nut('kn', 'cong_phap', 'Công pháp') + nut('cg', 'tu_hanh', 'Cảnh giới') + nut('tui', 'tui_do', 'Túi đồ') + nut('qh', 'quan_he', 'Quan hệ') + nut('so', 'thien_co', 'Hệ thống');
   to.innerHTML = nut('mp', 'mo_phong', 'Mô phỏng') + nut('thang', 'thang', 'Sang tháng');
   sach.innerHTML = nut('nk', 'nhat_ky', 'Nhật ký');
   hang.onclick = to.onclick = e => {
@@ -19,6 +19,7 @@
     }
     else if (k === 'thang') { if (!S.dang) NUTHD.sangThang(); }
     else if (k === 'qh') { U.st.tabHs = 'qh'; U.mo('hs'); }
+    else if (k === 'cg') { U.st.tabHs = 'canh_gioi'; U.st.cgXem = ''; U.mo('hs'); }
     else U.mo(k);
   };
   // nhật ký: hiện vài giây khi có dòng mới; bấm nút thì ghim / cất
@@ -56,6 +57,8 @@
   addEventListener('resize', () => setTimeout(vuaKhit, 50));
   bang.onclick = e => { if (e.target.closest('button')) U.mo('hs'); };
   const ve0 = U.ve; U.ve = function () {
+    // nút Cảnh giới hiện khi mục đó đã mở dần (he/mo_dan.js), cùng luật với mục trong hồ sơ
+    const ncg = hang.querySelector('[data-qc=cg]'); if (ncg) ncg.style.display = !window.MODAN || MODAN.hien('canh_gioi') ? '' : 'none';
     ve0.apply(this, arguments); if (typeof S === 'undefined' || !S || !S.hero) return;
     trangThai();
     const t = S.hero.ten || S.ten || 'Bạn'; if (ten.textContent !== t) ten.textContent = t;

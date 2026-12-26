@@ -1621,3 +1621,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-26] Giao diện cuộn tranh + cảnh địa điểm vào demo (cuon.css, cuon_kn/cg/canh.js, gd_ngan.js): menu 8 mục, Công Pháp Các, hộp nói chuyện, phố thu nhỏ. canh_thu 58/58, bot không lỗi. Test case: test_case/giao_dien.md mục C
 - [2026-12-26] Làm lại theo ảnh người dùng gửi: gặp người = hồ sơ → popup Tương tác → khung thoại (cuon_noi.js, icon tt_*); Công pháp võ kĩ giữa + vòng ô theo tab; Cảnh giới / Đột phá hai mục riêng; Gia phả sang Nhà, tiền. canh_thu 58/58, bot không lỗi.
 - [2026-12-26] Cảnh giới + Đột phá thành tab ngang; Hệ thống tách menu riêng, Tuỳ chọn bỏ khỏi menu nhân vật (gd_ngan.js).
+- [2026-12-26] Công pháp, Cảnh giới thành menu riêng mở bằng nút góc phải dưới (thêm nút Cảnh giới ở hud_qc.js, theo mở dần của mo_dan.js).
