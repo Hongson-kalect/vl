@@ -1611,3 +1611,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-26 Người đứng quầy theo chủ nơi: người trông thật (ND.o) hiện chân dung + «Tương tác»; nơi «của bạn» không có ai.
 - [x] 2026-12-26 Nhân vật ghép có cả người tới gối (t318 lấy thân dưới từ ảnh gốc) ở người đứng quầy, trang tương tác, trang «Xem»; danh sách vẫn chân dung.
 - [x] 2026-12-26 Người đứng quầy bấm «Tương tác» vào menu người (khung giữa màn theo mẫu), «Tương tác» nằm dưới hình; bỏ kiểu trang tương tác mới theo ý người dùng.
+- [x] 2026-12-26 Menu người: hình thu nhỏ trong khung nền, thêm cột trạng thái lợi hại, nghịch thiên cải mệnh, đồ đang đeo (chỉ hiện điều đã biết).

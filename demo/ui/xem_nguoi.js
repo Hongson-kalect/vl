@@ -23,6 +23,26 @@
     return i < 0 ? ['chưa rõ', 'chưa rõ'] : [bo(s.slice(0, i)), bo(s.slice(i + 3))];
   }
   const the = p => (window.TCG && !p.vo ? TCG.htmlThay(p, esc) : '') || '<span class="tag">chưa rõ</span>';
+  // cột phải (mẫu người dùng gửi): cải mệnh, đồ đang đeo chỉ hiện khi đủ quen hoặc đã giao đấu (luật PBN.biet); trạng thái nhìn ra được thì hiện
+  const biCm = p => !!(window.PBN && PBN.biet(p));
+  const o = (chu, mau, y) => `<li class="${mau}"><b>${esc(chu)}</b>${y ? `<small>${esc(y)}</small>` : ''}</li>`;
+  function trangThai(p) {
+    const t = k => window.LOI.t('xn.' + k[0], k[1]), pt = h => Math.round((h - 1) * 100), R = [];
+    const hsT = window.ATG && ATG.hsThuong ? ATG.hsThuong(p) : 1, tt = (window.NHQ && NHQ.CF.tt) || {};
+    if (p.nang) R.push(o(t(['trong_thuong', { p: pt(hsT) }]), 'xau'));
+    else if (p.bt > 0) R.push(o(t(['bi_thuong', { p: pt(hsT), n: Math.ceil(p.bt) }]), 'xau'));
+    if (p.tt === 'benh') R.push(o(t(['benh', { p: pt(tt.benh || 1) }]), 'xau'));
+    if (p.tt === 'sung') R.push(o(t(['sung', { p: pt(tt.sung || 1) }]), 'tot'));
+    if (p.nhin && window.SK) R.push(o(t(['doi', { p: pt(SK.hsTran(p)) }]), 'xau'));
+    if (biCm(p) && window.DAN && DAN.hsTran && DAN.hsTran(p) !== 1) R.push(o(t(['dan', { p: pt(DAN.hsTran(p)) }]), 'tot'));
+    return R;
+  }
+  function van(p) {
+    const t = k => window.LOI.t('xn.' + k), muc = (dau, ds, trong) => `<h4>${t(dau)}</h4>` + (ds.length ? `<ul>${ds.join('')}</ul>` : `<p class="m">${t(trong)}</p>`);
+    const biet = biCm(p), cm = biet && window.CMN ? CMN.ds(p).map(x => o(CM.ten(x.ma), 'b' + x.bac, CM.moTa(x.ma, x.bac, x.r))) : [];
+    const deo = biet && window.PBN ? PBN.ds(p).map(e => o(e.ten, 'do', window.HTR ? HTR.TEN_MAU[e.mau] : '')) : [];
+    return muc('tt', trangThai(p), 'tt_khong') + muc('cm', cm, biet ? 'cm_khong' : 'cm_an') + (deo.length ? muc('deo', deo, 'cm_khong') : '');
+  }
   function giua(p) {
     const [cg, cp] = soTay(p);
     if (XN.muc === 'cp') { const x = biet(p); return `<h4>Công pháp đã biết</h4>${x.cp.length ? soTay(p, true)[1].split(', ').map(s => hang('•', esc(s))).join('') : '<p class="m">Chưa biết họ học gì. Quen thân, dò hỏi hoặc giao đấu thì biết.</p>'}`; }
@@ -31,7 +51,8 @@
       return `<h4>Quan hệ quanh đây</h4>${ds.length ? ds.map(o => hang(esc(REL_T[relOf(p, o)]), `<button data-xn="${o.id}">${esc(o.ten)}</button>`)).join('') : '<p class="m">Không thấy quen ai ở đây.</p>'}`;
     }
     const td = TD[thaiDo(p)];
-    return `<div class="xn-the">${the(p)}</div>` + hang('Tên', esc(p.ten)) + hang('Giới tính', p.gioi === 'nu' ? 'Nữ' : 'Nam') + (tuoi(p.tuoi) ? hang('Tuổi', tuoi(p.tuoi)) : '') +
+    const boCm = window.PBN && PBN.htmlThe ? the(p).replace(PBN.htmlThe(p, esc), '') : the(p);   // cải mệnh đã có cột riêng
+    return `<div class="xn-the">${boCm}</div>` + hang('Tên', esc(p.ten)) + hang('Giới tính', p.gioi === 'nu' ? 'Nữ' : 'Nam') + (tuoi(p.tuoi) ? hang('Tuổi', tuoi(p.tuoi)) : '') +
       hang('Thế lực', p.k ? esc(FACT(p.k)) : 'Không') + hang('Thân phận', esc(p.cv || 'Người qua đường')) + (p.vo ? '' : hang('Cảnh giới', esc(cg)) + hang('Thái độ', esc(td[0])));
   }
   function thuocTinh(p) {
@@ -50,8 +71,8 @@
     el.innerHTML = `<button class="xn-x" data-dong="1" aria-label="Đóng">✕</button>
       <div class="xn-dai">${ds.slice(0, 14).map(o => `<button data-xn="${o.id}" class="${o === p ? 'on' : ''} ${vien(o)}"><span class="cd">${hinh(o, 'bust')}</span><b>${esc(o.ten)}</b></button>`).join('')}</div>
       <div class="xn-than"><nav>${TAB.map(t => `<button data-muc="${t[0]}" class="${t[0] === XN.muc ? 'on' : ''}">${t[1]}</button>`).join('')}</nav>
-        <div class="xn-hinh"><span class="cd">${hinh(p, 'toan')}</span>${p.vo ? '' : `<div class="xn-hc" title="Hảo cảm"><i style="${n < 0 ? `right:50%;width:${-n / 2}%;background:#c0392b` : `left:50%;width:${n / 2}%;background:#5a9a4a`}"></i></div><small>Hảo cảm ${n}</small>`}<button data-tt="1" class="xn-nut">Tương tác</button></div>
-        <div class="xn-tin">${giua(p)}</div></div>
+        <div class="xn-hinh"><div class="xn-khung" style="background-image:url(xem/truyen/nen_${/^T[12]$/.test(NODE[p.node].tier) ? 'thanh' : 'thon'}_pho.webp)"><span class="cd">${hinh(p, 'toan')}</span></div>${p.vo ? '' : `<div class="xn-hc" title="Hảo cảm"><i style="${n < 0 ? `right:50%;width:${-n / 2}%;background:#c0392b` : `left:50%;width:${n / 2}%;background:#5a9a4a`}"></i></div><small>Hảo cảm ${n}</small>`}<button data-tt="1" class="xn-nut">Tương tác</button></div>
+        <div class="xn-tin">${giua(p)}</div>${p.vo ? '' : `<div class="xn-van">${van(p)}</div>`}</div>
       <div class="xn-chan"><button data-ct="1" class="xn-nut">Thuộc tính</button></div>` + (XN.ct ? thuocTinh(p) : '');
     el.classList.add('mo');
   };

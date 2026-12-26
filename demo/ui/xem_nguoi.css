@@ -67,3 +67,21 @@
 @media(max-height:500px){#u-nguoi .xn-than{height:auto;flex:1 1 0;width:min(760px,94vw);padding:6px 10px;grid-template-columns:96px minmax(0,1fr) minmax(0,1.4fr);gap:10px}#u-nguoi .xn-chan{width:min(760px,94vw);padding:2px 10px 4px}#u-nguoi .xn-hinh small{display:none}}
 /* mở menu người thì cất người đứng quầy */
 html.gd #u-khung:has(#u-nguoi.mo) #hoi-tham{display:none!important}
+/* hình người đứng trong khung nền, thu nhỏ; cột cải mệnh và trạng thái */
+#u-nguoi .xn-than{grid-template-columns:110px 210px minmax(0,1fr) minmax(0,1fr)}
+#u-nguoi .xn-hinh{justify-content:center}
+#u-nguoi .xn-hinh .xn-khung{flex:0 1 300px;min-height:0;width:200px;display:flex;justify-content:center;align-items:flex-end;background-size:cover;background-position:center;border:2px solid #c9b57e;border-radius:100px 100px 6px 6px;overflow:hidden;box-shadow:inset 0 -24px 30px #0008,0 4px 14px #0009}
+#u-nguoi .xn-hinh .xn-khung .cd{flex:0 0 auto;width:100%;height:88%}
+#u-nguoi .xn-hinh .xn-hc{width:200px}
+#u-nguoi .xn-van{overflow:auto;min-height:0;align-self:center;max-height:100%;scrollbar-width:none}
+#u-nguoi .xn-van ul{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:4px}
+#u-nguoi .xn-van li{padding:3px 8px;border:1px solid #8a7c5c;border-radius:3px;background:#4a443a;line-height:1.25}
+#u-nguoi .xn-van li b{display:block;font-size:12px}
+#u-nguoi .xn-van li small{display:block;font-size:10.5px;color:#d8cfb8}
+#u-nguoi .xn-van li.xau{background:#5a231c;border-color:#c0392b}
+#u-nguoi .xn-van li.tot{background:#24402a;border-color:#5a9a4a}
+#u-nguoi .xn-van li.b1{background:#233450;border-color:#5b86c8}
+#u-nguoi .xn-van li.b2{background:#4a3410;border-color:#e0b040}
+#u-nguoi .xn-van p{margin:0 0 10px}
+@media(max-height:500px){#u-nguoi .xn-than{width:min(800px,97vw);grid-template-columns:84px 130px minmax(0,1fr) minmax(0,1fr);gap:8px}#u-nguoi .xn-chan{width:min(800px,97vw)}
+  #u-nguoi .xn-hinh .xn-khung{width:120px;flex-basis:170px}#u-nguoi .xn-hinh .xn-hc{width:120px}#u-nguoi nav button{font-size:11px}#u-nguoi .xn-van li small{font-size:9.5px}#u-nguoi h4{padding:1px 8px;font-size:11.5px}}

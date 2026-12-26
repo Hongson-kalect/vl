@@ -1,0 +1,17 @@
+{
+  "ghi_chu": "Menu người (demo/ui/xem_nguoi.js): cột cải mệnh, đồ đang đeo, trạng thái lợi hại.",
+  "chu": {
+    "xn.cm": "Nghịch thiên cải mệnh",
+    "xn.cm_an": "Chưa rõ. Quen thân hoặc đã giao đấu thì biết.",
+    "xn.cm_khong": "Chưa có.",
+    "xn.deo": "Đồ đang đeo",
+    "xn.tt": "Trạng thái",
+    "xn.tt_khong": "Không có gì đáng chú ý.",
+    "xn.trong_thuong": "Trọng thương {p}%",
+    "xn.bi_thuong": "Bị thương {p}% · còn {n} tháng",
+    "xn.benh": "Mắc bệnh {p}%",
+    "xn.sung": "Sung mãn sau đột phá +{p}%",
+    "xn.doi": "Đang đói {p}%",
+    "xn.dan": "Đan trợ lực +{p}%"
+  }
+}
