@@ -19,7 +19,7 @@
   const NI = 'tn28';                                       // mũ ni trùm kín: ni cô đội, sư nam để đầu trọc
   const HERO = { nam: 'nm05', nu: 'tn12' };
   function chon(p) {
-    const r = NpcCD.mkRng(NpcCD.strHash(p.id) ^ Math.imul((window.NPC_SEED || 1) + (p.cdSeed || 0) * 7919, 2246822519));
+    const r = NpcCD.mkRng(NpcCD.strHash(p.id) ^ Math.imul((p.coDinh ? 1 : window.NPC_SEED || 1) + (p.cdSeed || 0) * 7919, 2246822519));
     if (!p.gioi) NpcCD.gan(p);
     const g = p.gioi === 'nu' ? 'nu' : 'nam', L = CD[g], mot = a => a[Math.floor(r() * a.length)], cv = p.cv || '', role = NpcCD.roleOf(cv);
     const la = String(p.id) === 'nv' || String(p.id) === 'xnv' || p.hero;

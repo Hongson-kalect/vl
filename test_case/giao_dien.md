@@ -161,4 +161,4 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 | H5 | Vùng nấc khác, làng không có sản vật, không có thú | Câu trả lời vẫn đúng nghĩa | ⬜ |
 | H6 | Điện thoại thật | Cuộn được danh sách câu hỏi | ⬜ |
 
-Tạm / chưa làm: hình tiểu nhị ghép lớp (chưa vẽ riêng, mặt đổi theo ván); mới có ở khách điếm, chưa hiện khi đã vào trong nhà. Tắt: `?hoi=0`.
+Tạm / chưa làm: hình tiểu nhị ghép lớp (chưa vẽ riêng; mặt giống nhau ở mọi ván); mới có ở khách điếm, chưa hiện khi đã vào trong nhà. Tắt: `?hoi=0`.

@@ -36,7 +36,7 @@
     return { spec, lui: lv, role: o.tags.role };
   }
   function gan(p, lai) {
-    const r = mkRng(strHash(p.id) ^ Math.imul((window.NPC_SEED || 1) + (p.cdSeed || 0) * 7919, 2654435761)), gt = gioiTuoi(p, r); p.gioi = gt.gioi; p.tuoi = gt.tuoi;
+    const r = mkRng(strHash(p.id) ^ Math.imul((p.coDinh ? 1 : window.NPC_SEED || 1) + (p.cdSeed || 0) * 7919, 2654435761)), gt = gioiTuoi(p, r); p.gioi = gt.gioi; p.tuoi = gt.tuoi;
     if (!p.cd || lai) { const cd = lap(p, p.gioi, p.tuoi, r); if (typeof NPCS !== 'undefined' && NPCS[p.id] === p) Object.defineProperty(p, 'cd', { value: cd, writable: true, configurable: true, enumerable: false }); else p.cd = cd; } return p.cd;
   }
   function thongKe(list) { const c = [0, 0, 0, 0, 0]; list.forEach(p => c[(p.cd || gan(p)).lui]++); return { tong: list.length, dung: c[0], lui_nhom: c[1], lui_dan_thuong: c[2], lui_cung_gioi_tuoi: c[3], lui_khac_tuoi: c[4] }; }

@@ -87,7 +87,7 @@
     else if (st.q) duoi = `<button class="chinh" data-hoi="lui">${esc(t('lui'))}</button>`;
     else duoi = `<div class="ds"><h4>${esc(t('nhom.vung'))}</h4>${VUNG.map(([id, , b]) => nut('v:' + id, t('q.' + id, b ? b() : undefined))).join('')}<h4>${esc(t('nhom.chung'))}</h4>${CHUNG.map(id => nut('c:' + id, t('c.' + id))).join('')}</div>`;
     const x = st.mo ? `<button class="thoi" data-hoi="thoi">${esc(t('thoi'))}</button>` : '';
-    const p = { id: 'don_' + ai, ten: LOI.t('ht.' + ai + '.ten'), cv: 'tiểu nhị' };
+    const p = { id: 'don_' + ai, ten: LOI.t('ht.' + ai + '.ten'), cv: 'tiểu nhị', gioi: 'nam', tuoi: 'lon', coDinh: true };
     return `<div class="hinh">${window.cdFull ? cdFull(p) : ''}</div><div class="hop"><b>${esc(p.ten)}</b>${x}<p>${loi}</p>${duoi}</div>`;
   }
   window.HOITHAM = {
