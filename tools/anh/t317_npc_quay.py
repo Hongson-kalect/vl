@@ -1,7 +1,7 @@
 # t317: người đứng quầy (khách điếm, y quán, lò rèn…) cho bảng «Hỏi thăm» (demo/ui/hoi_tham.js). Vẽ một lần, không ghép lớp.
 #   --ve [mã …] [--hat N]   -> figure_lib/npc_quay/<mã>_<hạt>.png (nền trắng, Krea 2)
 #   --bang [mã …]           -> figure_lib/bang_npc_quay.jpg
-#   --xuat mã:hạt …         -> demo/xem/npc_quay/<mã>.webp (nền trong, cắt sát, cao 480)
+#   --xuat mã:hạt …         -> demo/xem/npc_quay/<mã>.webp (nền trong, cắt từ ngực, cao 320)
 import os, sys, glob
 os.environ['PYTHONUTF8'] = '1'; A = sys.argv[1:]
 from PIL import Image, ImageDraw
@@ -27,7 +27,8 @@ L = {
  'cang_vu': "A weathered sun tanned harbor master man, round straw hat, rough short robe tied with rope belt, rolled trousers, holding a long boat pole.",
  'quan_kho': "A stout middle aged warehouse steward man with a round face, plain dark cap, olive green work robe, big ring of iron keys at the belt, holding an abacus.",
 }
-GIU = {k: .7 for k in 'chu_sap thay_thuoc thu_cac chuong_quy ong_tu giu_tran cang_vu quan_kho'.split()} | {'linh_gac': .84}   # hình vẽ cả người: cắt bớt chân để đầu to ngang nhau
+# cắt từ ngực cho đầu to ngang chân dung người chơi: phần chiều cao giữ lại (tính từ đỉnh hình), theo hình vẽ tới gối hay cả người
+GIU = {k: .36 for k in 'chu_sap thay_thuoc thu_cac chuong_quy ong_tu giu_tran cang_vu quan_kho'.split()} | {'linh_gac': .46}
 hat = int(A[A.index('--hat') + 1]) if '--hat' in A else 1
 chon = [k for k in L if k in A] or list(L)
 if '--ve' in A:
@@ -49,9 +50,9 @@ if '--xuat' in A:
     from scipy import ndimage as nd
     os.makedirs(R, exist_ok=True)
     for x in A[A.index('--xuat') + 1:]:
-        k, h = x.split(':'); o = tach(Image.open(f'{W}/{k}_{h}.png').convert('RGB')); o = o.crop(o.getbbox()); o = o.crop((0, 0, o.width, round(o.height * GIU.get(k, 1)))); o = o.crop(o.getbbox())
+        k, h = x.split(':'); o = tach(Image.open(f'{W}/{k}_{h}.png').convert('RGB')); o = o.crop(o.getbbox()); o = o.crop((0, 0, o.width, round(o.height * GIU.get(k, .47)))); o = o.crop(o.getbbox())
         if k in ('chu_sap', 'linh_gac'):   # nền trắng kẹt giữa dây cân, giữa giáo và người
             x_ = np.array(o); l, n = nd.label((x_[..., 3] > 200) & (x_[..., :3].min(2) >= 250)); to = [i + 1 for i, q in enumerate(nd.sum(l > 0, l, range(1, n + 1))) if q > 150]
             x_[nd.binary_dilation(np.isin(l, to), iterations=2), 3] = 0; o = Image.fromarray(x_, 'RGBA')
-        o = o.resize((round(o.width * 480 / o.height), 480), Image.LANCZOS)
+        o = o.resize((round(o.width * 320 / o.height), 320), Image.LANCZOS)
         o.save(f'{R}/{k}.webp', quality=86); print(k, o.size)

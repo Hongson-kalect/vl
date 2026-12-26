@@ -164,7 +164,7 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 
 Khung: nền giấy vàng, viền đen đơn, mép trắng mảnh (người dùng chọn 2026-12-26).
 | H8 | Bấm khách điếm, chợ, y quán, lò rèn, bãi luyện võ, văn phòng thế lực | Đúng người đứng quầy (hình riêng vẽ một lần), lời chào và câu hỏi theo nghề | ✅ ai đứng đâu ở một làng · ◐ mới xem hình ở khách điếm, y quán, lò rèn, chợ |
-| H9 | Cổng, nha môn, miếu, bến tàu, trận truyền tống, chợ đen, công pháp các, trân bảo các, kho, mỏ, sơn môn (cần tới trấn, thành) | Đúng người, câu trả lời đúng nghĩa | ⬜ |
+| H9 | Cổng, nha môn, miếu, bến tàu, trận truyền tống, chợ đen, công pháp các, trân bảo các, kho, mỏ, sơn môn (cần tới trấn, thành) | Đúng người, câu trả lời đúng nghĩa | ◐ đã quét chữ mọi trấn, thành (ai đứng đâu, câu trả lời không lỗi); mới xem tận mắt khách điếm ở Dực Kinh; chưa có nơi nào ra cảng vụ |
 
-Hình: `demo/xem/npc_quay/*.webp`, 16 người, vẽ bằng `tools/anh/t317_npc_quay.py`. Ai biết gì và cách tính: `demo/ui/hoi_tin.js`.
+Hình: `demo/xem/npc_quay/*.webp`, 16 người, cắt từ ngực cho đầu to ngang chân dung người chơi (đã so với cách phóng to nửa người), vẽ bằng `tools/anh/t317_npc_quay.py`. Ai biết gì và cách tính: `demo/ui/hoi_tin.js`.
 Chưa làm: chưa hiện khi đã vào trong nhà; nơi đã có người thật đứng đầu (nhà trưởng thôn, võ quán) thì không có người đứng quầy. Tắt: `?hoi=0`.
