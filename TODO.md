@@ -1599,3 +1599,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - ✅ Bàn giao giao diện màn chính (2026-12-25): `BAN-GIAO-GIAO-DIEN.md` mục đầu.
 - 2026-12-26: giao diện: bấm một nơi có dải người trên đầu, việc thành nút có khung (ui/nut_hd.js), bỏ chú thích và «Sang tháng» trong bảng việc.
 - 2026-12-26: giao diện: bảng địa điểm bỏ khung bọc, nút thấp + tên ngắn, ghim thành dấu cạnh tên nơi, bỏ «Vào trong» khi đã có việc, tên người nhỏ và mờ hơn.
+- 2026-12-26: dải người ở màn thấp thấy cả vai, thẻ hẹp lại. Người dùng nghiêng về làm giao diện cho PC trước.

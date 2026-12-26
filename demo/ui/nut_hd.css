@@ -26,8 +26,8 @@ html #u-khung .hdn q::before,html #u-khung .hdn q::after{content:none}
   html #u-khung .hdn i{font-size:11px;margin:2px 0 -4px}
   .hdn-luoi{gap:5px}
   #gdpho .dai{top:3px;padding:4px 6px;gap:5px}
-  #gdpho .dai button{width:58px}
-  #gdpho .dai .mm{height:40px}
+  #gdpho .dai button{width:46px}
+  #gdpho .dai .mm{height:52px}
   #gdpho .dai b{height:22px;font-size:9px;line-height:10px}
   #gdpho .bang.noi-giua.co-dai{top:calc(50% + 37px);max-height:calc(100% - 82px)}
 }
