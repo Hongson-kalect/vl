@@ -11,10 +11,12 @@ html:has(#hoi-tham:not([hidden])) #u-khung #qc-hang,html:has(#hoi-tham:not([hidd
 #hoi-tham .hinh{width:220px;height:296px;display:flex;justify-content:center;align-items:flex-end}
 #hoi-tham .hinh img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 3px 6px #0008)}
 /* nút hỏi thăm: cùng dáng thẻ nhọn của nút việc, màu mực cho chìm hơn */
-html #u-khung #hoi-tham .hoi{position:absolute;left:50%;bottom:10px;translate:-50% 0;white-space:nowrap;pointer-events:auto;cursor:pointer;background:none;color:#d8d0bd;font:500 12px/1.2 Alegreya,serif;min-height:26px;padding:0 6px;border:solid transparent;border-width:0 12px;
+#hoi-tham .nut{position:absolute;left:50%;bottom:10px;translate:-50% 0;display:flex;gap:4px;white-space:nowrap}
+#hoi-tham .nut [hidden]{display:none}
+html #u-khung #hoi-tham .hoi{pointer-events:auto;cursor:pointer;background:none;color:#d8d0bd;font:500 12px/1.2 Alegreya,serif;min-height:26px;padding:0 6px;border:solid transparent;border-width:0 12px;
   border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='48' preserveAspectRatio='none'%3E%3Cpath d='M13 1H51L63 24L51 47H13L1 24Z' fill='%231f2928' fill-opacity='.85' stroke='%23c9a45a' stroke-opacity='.7' stroke-width='1.6'/%3E%3C/svg%3E") 0 16 fill / 0 12px stretch}
 html #u-khung #hoi-tham .hoi:hover{color:#fff}
-#hoi-tham.mo .hoi{visibility:hidden}
+#hoi-tham.mo .nut{visibility:hidden}
 /* lời thoại bên trái người nói */
 #hoi-tham .loi{position:relative;pointer-events:auto;box-sizing:border-box;width:210px;margin-bottom:44px;padding:5px 10px 6px}
 #hoi-tham.mo .loi{width:420px;margin-bottom:90px}

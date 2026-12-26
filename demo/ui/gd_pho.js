@@ -166,10 +166,7 @@
     if (z.x) { chon = null; ds = false; return ve(); }
     if (z.ds) { ds = !ds; chon = null; return ve(); }
     if (z.t) { chon = z.t; ds = false; return ve(); }
-    if (z.ng !== undefined) {
-      const p = NPCS[+z.ng]; if (!p) return; const o = ddKhu().dia_diem.find(d => nguoiO(d.id).includes(p)), dich = o ? o.id : 'hub'; ds = false; chon = null;
-      if (dich !== 'hub' && !toi(dich)) return ve(); return U.canh.noi(p.id);
-    }
+    if (z.ng !== undefined) return gap(+z.ng);
     const d = ddKhu().dia_diem.find(x => x.id === chon); if (!d || NUTHD.tat(b)) return;
     if (z.ghim) { const a = nho(KG), l = a[S.node] || []; a[S.node] = l.includes(d.id) ? l.filter(x => x !== d.id) : [d.id, ...l].slice(0, 6); ghi(KG, a); return ve(); }
     if (z.vao) { chon = null; toi(d.id); return U.ve(); }
@@ -179,6 +176,12 @@
     }
   };
   
+  // tới chỗ một người rồi mở menu của người đó (cũng dùng cho nút «Tương tác» ở hoi_tham.js)
+  function gap(id) {
+    const p = NPCS[id]; if (!p) return; const o = ddKhu().dia_diem.find(d => nguoiO(d.id).includes(p)), dich = o ? o.id : 'hub'; ds = false; chon = null;
+    if (dich !== 'hub' && !toi(dich)) return ve(); return U.canh.noi(p.id);
+  }
+
   // ---------- hiện / ẩn theo cảnh ----------
   const oPho = () => { return typeof S !== 'undefined' && S && S.node && (S.dd === 'hub' || !S.dd) && !U.st.sua && typeof NODE !== 'undefined' && NODE[S.node]; };
   function lam(ep) {
@@ -190,5 +193,5 @@
   const ve0 = U.canh.ve;
   U.canh.ve = function () { const r = ve0.apply(this, arguments); try { lam(); } catch (e) { console.error('gd_pho', e); E.hidden = true; document.documentElement.classList.remove('gdpho'); } return r; };
   addEventListener('resize', () => setTimeout(() => lam(), 120));
-  window.GDPHO = { mo: () => E.hidden ? null : chon, ve: () => lam(true), tab: t => { tab = t; trang = 0; chon = null; ve(); }, chon: id => { chon = id; ve(); }, gom, tabCua, hinh };
+  window.GDPHO = { mo: () => E.hidden ? null : chon, ve: () => lam(true), gap, tab: t => { tab = t; trang = 0; chon = null; ve(); }, chon: id => { chon = id; ve(); }, gom, tabCua, hinh };
 })();

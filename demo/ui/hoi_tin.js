@@ -153,7 +153,7 @@
   ];
   // văn phòng thế lực (vp:…) xét theo mã và tên
   const vanPhong = d => (/tiền trang/i.test(d.ten) ? 'chuong_quy' : /y quán|dược|đan minh/i.test(d.ten) ? 'thay_thuoc' : /rèn|lò đúc/i.test(d.ten) ? 'tho_ren' : /vp:C0/.test(d.id) ? 'thu_lai' : 'chap_su');
-  const aiO = d => (/^vp:/.test(d.id) ? vanPhong(d) : (O.find(a => a[0].test(d.id.replace(/^dt:/, ''))) || [])[1]);
+  const aiO = d => (/của bạn/i.test(d.ten || '') ? undefined : /^vp:/.test(d.id) ? vanPhong(d) : (O.find(a => a[0].test(d.id.replace(/^dt:/, ''))) || [])[1]);
 
   window.HOITIN = {
     AI, CO_BAN, VUNG, ai: aiO,

@@ -1608,3 +1608,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-26 Khung chào người đứng quầy hạ xuống, chữ nhỏ, câu chào ngắn; nút hành động nhỏ hơn, chữ bớt đậm.
 - [x] 2026-12-26 Nút hành động nền giấy vàng, xếp theo cột (8 nút/cột, màn thấp 5).
 - [x] 2026-12-26 Bỏ dòng «Lúc này không có ai» ở bảng địa điểm.
+- [x] 2026-12-26 Người đứng quầy theo chủ nơi: người trông thật (ND.o) hiện chân dung + «Tương tác»; nơi «của bạn» không có ai.
