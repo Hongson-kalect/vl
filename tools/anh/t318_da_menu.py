@@ -47,6 +47,12 @@ VE = {
  'quay': (768, 512, 51, 'a single ancient Chinese wooden shop counter desk with carved panels, straight front view, centered on pure white background, hand painted game asset, nothing on it, no text'),
  **{f'nha_{k}': (768, 768, h, f'a single small ancient Chinese {v} building, straight front view, dark tiled curved roof, hand painted ink and watercolor game asset, isolated on pure white background, no people, no text') for k, h, v in [
    ('tuu', 61, 'wine tavern with red wine jars at the door'), ('tro', 62, 'two storey inn with red lanterns'), ('y', 63, 'herbal medicine shop with drying herbs'), ('cho', 64, 'market stall shop with awning and goods'), ('sach', 65, 'three storey library pagoda pavilion')]},
+ # biểu tượng vật phẩm
+ **{f'vp_{k}': (512, 512, h, f'a single game inventory item icon: {v}, centered, three quarter view, painted ink and watercolor style of ancient China, rich colors, isolated on pure white background, no text, no frame') for k, h, v in [
+   ('thao', 71, 'a bundle of fresh green medicinal herbs tied with string'), ('thit', 72, 'a cut of raw red meat on the bone'), ('khoang', 73, 'a rough chunk of dark iron ore with metallic glints'),
+   ('dan', 74, 'a small porcelain medicine bottle with a few round red pills'), ('sach', 75, 'a thread bound ancient Chinese manual with blue cover'), ('go', 76, 'a small stack of cut wooden logs tied with rope'),
+   ('da', 77, 'a rolled animal pelt leather'), ('vukhi', 78, 'a Chinese jian sword in its scabbard, diagonal'), ('ngoc', 79, 'a glowing jade green beast core crystal'),
+   ('luong', 80, 'a burlap sack of rice grain'), ('ruou', 81, 'a clay wine jar with red cloth lid'), ('ao', 82, 'a folded ancient Chinese martial robe'), ('tui', 83, 'a tied cloth bundle pouch')]},
 }
 
 def xu_ly(ten, im):
