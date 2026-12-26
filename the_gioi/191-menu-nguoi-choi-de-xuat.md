@@ -30,7 +30,7 @@ Menu trả lời: **tôi là ai, mạnh tới đâu, đang có gì, quen ai, là
 - Không liệt kê «cách tu ở nơi này»: người chơi tự đi tìm (nơi đã biết thì tra ở Sổ tay).
 - Vật tu hành trong người và đồ đang trang bị chỉ ở **Hành trang**, không nhắc lại ở Nhân vật, Tu hành.
 - **Bỏ «chú tâm»**: tham ngộ công pháp thì người chơi tự bấm chọn môn.
-- **Đồ ẩn thân là trang bị**, mặc / tháo ở Hành trang như món khác, không có nút riêng. Mã hiện vẫn là nút bật/tắt (`#b_at`, tag `an_than`, `demo.js`): chưa sửa; còn thiếu món đồ thật, nơi kiếm và chuyện thua trận thì mất hay chỉ tuột.
+- **Đồ ẩn thân là trang bị**, mặc / tháo ở Hành trang như món khác, không có nút riêng. Mã hiện vẫn là nút bật/tắt (`#b_at`, tag `an_than`, `demo.js`): chưa sửa; còn thiếu món đồ thật và chuyện thua trận thì mất hay chỉ tuột. **Nơi kiếm (chốt 2026-12-26):** chỉ được phát khi gia nhập thế lực ám sát (vd Thiên Ngoại Lâu).
 
 ## 3. Luật lồng
 
