@@ -335,4 +335,5 @@ html.gd #u-ngan .cg-pop>div>b:first-child{display:block;text-align:center;font:8
   html.gd #u-ngan .cg-nut{gap:5px;margin-top:6px}html.gd #u-ngan .cg-pop>summary{min-width:0;padding:4px 8px;font-size:11px}
   html.gd #u-khung #u-ngan .gd-ray button{min-height:0;padding-top:2px;padding-bottom:2px}
 }
-html.gd #u-khung #u-ngan .gd-tabs.gd-nha>:not([data-hs=nha]):not([data-hs=gp]){display:none}
+html.gd #u-khung #u-ngan .gd-tabs.gd-rieng>:not([data-hs=nha]):not([data-hs=gp]):not([data-cg]){display:none}
+html.gd #u-khung #u-ngan .hop.khong-ray .nt{left:18px}

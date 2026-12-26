@@ -5,35 +5,31 @@
   if (!window.UI_MOI || !U || !document.documentElement.classList.contains('gd')) return;
   const GDN = window.GDN = {}, esc = U.esc, ic = n => `xem/truyen/${n}.webp`;
   // một menu lớn cho cả nhân vật và hệ thống; nút «Hệ thống» ngoài màn mở đúng menu này ở mục Hệ thống (Thiên cơ, Mô phỏng)
-  const MUC = [['Nhân vật', 'ic_nhan_vat', 'hs', 'chi_so'], ['Chỉ số', 'ic_suc_manh', 'hs', 'cs'], ['Cảnh giới', 'ic_tu_hanh', 'hs', 'canh_gioi'], ['Đột phá', 'ic_thang', 'hs', 'dot_pha'], ['Quan hệ', 'ic_quan_he', 'hs', 'qh'], ['Nhà, tiền', 'ic_nha_tien', 'hs', 'nha'], ['Túi đồ', 'ic_tui_do', 'tui'], ['Công pháp', 'ic_cong_phap', 'kn'], ['Hệ thống', 'ic_nhat_ky', 'so'], ['Tuỳ chọn', 'ic_cai_dat', 'menu']];
-  const dang = () => { const k = U.st.ngan === 'mp' ? 'so' : U.st.ngan; return MUC.findIndex(m => m[2] === k && (k !== 'hs' || m[3] === mucHs())); };
-  const mucHs = () => { const t = U.st.tabHs; return t === 'canh_gioi' ? (U.st.cgXem === 'dp' ? 'dot_pha' : 'canh_gioi') : t === 'gp' ? 'nha' : ['qh', 'nha'].includes(t) ? t : dangTab() === 'cs' ? 'cs' : 'chi_so'; };
-  const PHU = [['so', 'Thiên cơ'], ['mp', 'Mô phỏng']];
+  const MUC = [['Nhân vật', 'ic_nhan_vat', 'hs', 'chi_so'], ['Chỉ số', 'ic_suc_manh', 'hs', 'cs'], ['Cảnh giới', 'ic_tu_hanh', 'hs', 'canh_gioi'], ['Quan hệ', 'ic_quan_he', 'hs', 'qh'], ['Nhà, tiền', 'ic_nha_tien', 'hs', 'nha'], ['Túi đồ', 'ic_tui_do', 'tui'], ['Công pháp', 'ic_cong_phap', 'kn']];
+  // menu riêng, không nằm trong menu nhân vật: «Hệ thống» có cột mục của nó; «Tuỳ chọn» (của game) không có cột mục
+  const HE = [['Thiên cơ', 'ic_thien_co', 'so'], ['Mô phỏng', 'ic_mo_phong', 'mp']];
+  const nhomMuc = () => U.st.ngan === 'menu' ? [] : U.st.ngan === 'so' || U.st.ngan === 'mp' ? HE : MUC;
+  const dang = () => nhomMuc().findIndex(m => m[2] === U.st.ngan && (U.st.ngan !== 'hs' || m[3] === mucHs()));
+  const mucHs = () => { const t = U.st.tabHs; return t === 'gp' ? 'nha' : ['qh', 'nha', 'canh_gioi'].includes(t) ? t : dangTab() === 'cs' ? 'cs' : 'chi_so'; };
   function ray() {
     const hop = U.el.ngan.querySelector('.hop'); if (!hop) return;
     let r = hop.querySelector('.gd-ray');
     if (!r) {
       r = document.createElement('nav'); r.className = 'gd-ray';
-      r.innerHTML = MUC.map((m, i) => `<button data-muc="${i}"><img src="${ic(m[1])}" alt="">${m[0]}</button>`).join('');
       hop.appendChild(r);
       r.onclick = e => {
-        const b = e.target.closest('[data-muc]'); if (!b) return; const m = MUC[+b.dataset.muc];
-        if (m[2] === 'hs') { U.st.gdHs = m[3] === 'cs' ? 'cs' : 'tq'; U.st.tabHs = m[3] === 'cs' ? 'chi_so' : m[3] === 'dot_pha' ? 'canh_gioi' : m[3]; U.st.cgXem = m[3] === 'dot_pha' ? 'dp' : ''; } 
+        const b = e.target.closest('[data-muc]'); if (!b) return; const m = nhomMuc()[+b.dataset.muc];
+        if (m[2] === 'hs') { U.st.gdHs = m[3] === 'cs' ? 'cs' : 'tq'; U.st.tabHs = m[3] === 'cs' ? 'chi_so' : m[3]; U.st.cgXem = ''; }
         if (U.st.ngan === m[2]) U.ngan.ve(); else U.mo(m[2]);
         const nt = U.el.ngan.querySelector('.nt'); if (nt) nt.scrollTop = 0;
       };
     }
-    const nt = hop.querySelector('.nt'), cu = hop.querySelector('.gd-phu'), ht = U.st.ngan === 'so' || U.st.ngan === 'mp';
-    if (cu) cu.remove();
-    if (ht && nt) {
-      const p = document.createElement('div'); p.className = 'gd-phu';
-      p.innerHTML = PHU.map(x => `<button data-phu="${x[0]}" class="${x[0] === U.st.ngan ? 'on' : ''}">${x[1]}</button>`).join('');
-      p.onclick = e => { const b = e.target.closest('[data-phu]'); if (b && b.dataset.phu !== U.st.ngan) U.mo(b.dataset.phu); };
-      nt.prepend(p);
-    }
+    const ds = nhomMuc(), he = ds === HE;
+    if (r.dataset.nhom !== String(ds.length)) { r.dataset.nhom = ds.length; r.innerHTML = ds.map((m, i) => `<button data-muc="${i}"><img src="${ic(m[1])}" alt="">${m[0]}</button>`).join(''); }
+    hop.classList.toggle('khong-ray', !ds.length);
     let tien = hop.querySelector('.cu-tien'); if (!tien) { tien = document.createElement('span'); tien.className = 'cu-tien'; hop.querySelector('.nd').appendChild(tien); }
     tien.textContent = (window.TH && TH.tenLich ? TH.tenLich() + ' · ' : '') + S.bac + ' bạc';
-    const i = dang(), tua = hop.querySelector('.nd b'); if (MUC[i] && tua) tua.textContent = MUC[i][0]; r.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i));
+    const i = dang(), tua = hop.querySelector('.nd b'), ten = he ? 'Hệ thống' : U.st.ngan === 'menu' ? 'Tuỳ chọn' : (MUC[i] || [])[0]; if (ten && tua) tua.textContent = ten; r.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i));
   }
   const ve0 = U.ngan.ve; U.ngan.ve = function () { const x = ve0.apply(this, arguments); if (U.st.ngan) { ray(); gan(); } return x; };
 
@@ -111,7 +107,7 @@
   }
   GDN.ho = (hangNut, chiTiet) => {
     const p = pct(), t = dangTab(), rieng = t === 'qh' || t === 'nha' || t === 'gp' || t === 'canh_gioi';
-    if (rieng) { const d = document.createElement('div'); d.innerHTML = chiTiet; if (t === 'qh') theNguoi(d.lastElementChild || d); const con = t === 'nha' || t === 'gp' ? `<div class="gd-tabs gd-nha">${[['nha', 'Nhà, tiền'], ['gp', 'Gia phả']].map(x => `<button class="${x[0] === t ? 'on' : ''}" data-hs="${x[0]}">${x[1]}</button>`).join('')}</div>` : ''; return `<div class="gd-nd gd-rong">${con}<div class="gd-than gd-ct2">${d.lastElementChild ? d.lastElementChild.innerHTML : chiTiet}</div></div>`; }
+    if (rieng) { const d = document.createElement('div'); d.innerHTML = chiTiet; if (t === 'qh') theNguoi(d.lastElementChild || d); const nut = (x, on, k) => `<button class="${on ? 'on' : ''}" data-${k}="${x[0]}">${x[1]}</button>`; const con = t === 'nha' || t === 'gp' ? `<div class="gd-tabs gd-rieng">${[['nha', 'Nhà, tiền'], ['gp', 'Gia phả']].map(x => nut(x, x[0] === t, 'hs')).join('')}</div>` : t === 'canh_gioi' ? `<div class="gd-tabs gd-rieng">${[['cg', 'Cảnh giới'], ['dp', 'Đột phá']].map(x => nut(x, (U.st.cgXem === 'dp') === (x[0] === 'dp'), 'cg')).join('')}</div>` : ''; return `<div class="gd-nd gd-rong">${con}<div class="gd-than gd-ct2">${d.lastElementChild ? d.lastElementChild.innerHTML : chiTiet}</div></div>`; }
     if (t === 'cs') return `<div class="gd-nd gd-rong"><div class="gd-than">${chiSo()}</div></div>`;
     const d = document.createElement('div'); d.innerHTML = chiTiet;
     const than = t === 'tq' ? tongQuan(hangNut) : `<div class="gd-ct2">${d.lastElementChild ? d.lastElementChild.innerHTML : chiTiet}</div>`;
@@ -134,6 +130,7 @@
     h.after(luoi);
   }
   function ganHs(nt) {
+    nt.querySelectorAll('[data-cg]').forEach(b => b.onclick = () => { U.st.cgXem = b.dataset.cg === 'dp' ? 'dp' : ''; U.ngan.ve(); nt.scrollTop = 0; });
     nt.querySelectorAll('[data-gd]').forEach(b => b.onclick = () => { U.st.gdHs = b.dataset.gd; U.st.tabHs = 'chi_so'; U.ngan.ve(); nt.scrollTop = 0; });
     const hang = nt.querySelector('#b_at') && nt.querySelector('#b_at').closest('.row'); if (!hang || hang.querySelector('.gd-chon')) return;
     const them = (nhan, ds, dang, chon) => { const s = document.createElement('select'); s.className = 'gd-chon'; s.setAttribute('aria-label', nhan); s.innerHTML = ds.map(x => `<option value="${x[0]}"${x[0] === dang ? ' selected' : ''}>${esc(nhan === 'Tu' ? 'Tu: ' + x[1] : x[1])}</option>`).join(''); s.onchange = () => chon(s.value); hang.appendChild(s); };
