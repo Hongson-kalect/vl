@@ -4,7 +4,7 @@
   'use strict';
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   // tên ngắn trên nút; tên đầy đủ vẫn hiện khi rê chuột
-  const NGAN = [[/^Làm thuê: (.)/, (_, c) => c.toUpperCase()], ['Nghe ngóng chuyện giang hồ', 'Nghe ngóng'], ['Nghe khách phương xa kể chuyện', 'Nghe kể chuyện'], ['Hỏi thăm sản vật quanh vùng', 'Hỏi sản vật'], ['Chữa thương ở y quán', 'Chữa thương'],
+  const NGAN = [['Nghe ngóng chuyện giang hồ', 'Nghe chuyện giang hồ'], ['Nghe khách phương xa kể chuyện', 'Nghe chuyện phương xa'], ['Hỏi thăm sản vật quanh vùng', 'Hỏi thăm sản vật'], ['Chữa thương ở y quán', 'Chữa thương'],
     ['Xin bí kíp nhập môn', 'Xin bí kíp'], ['Võ học phổ thông', 'Học võ'], [' / thách đấu', ''], [' / học', ''], ['Đánh bao cát, mộc nhân', 'Đánh mộc nhân'], ['Chạy núi đường dài', 'Chạy núi'], ['Ngâm thuốc luyện thể', 'Ngâm thuốc'], ['Luyện thân nơi cực đoan', 'Luyện cực hạn'], ['Quán tưởng cảnh vật', 'Quán tưởng'],
     ['Hái thuốc / săn thú', 'Hái thuốc, săn'], ['Tĩnh toạ hấp thụ / lĩnh hội', 'Hấp thụ'], ['Tĩnh toạ tại nhà', 'Tĩnh toạ'], ['Tĩnh toạ vận khí', 'Vận khí'], ['Tham ngộ công pháp', 'Tham ngộ'], ['Mua tin Thiên Nhĩ Các', 'Tin Thiên Nhĩ'], ['Hỏi tin Khất Hành Bang', 'Tin Khất Hành'],
     ['Bán nguyên liệu trong túi', 'Bán nguyên liệu'], ['Đưa thiếp xin bái kiến', 'Xin bái kiến'], ['Lấy nước, nghỉ chân', 'Nghỉ chân'], ['Quán hết phòng: tìm chỗ ngủ', 'Tìm chỗ ngủ'], ['Xem hàng của thương nhân phương xa', 'Hàng phương xa'], ['Bày sạp bán ở phiên chợ', 'Bày sạp'], ['Mua áo che mặt, cải trang', 'Cải trang'],

@@ -148,4 +148,5 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 | D8 | Nơi có việc | Không có «Vào trong»; bấm việc thì đi vào nơi đó rồi làm | ✅ |
 | D9 | Nơi không có việc nào, hoặc nơi có dấu «!» | Vẫn có «Vào trong» | ⬜ |
 | D10 | Mở bảng «Nhà của bạn» rồi bấm «Sang tháng» góc phải dưới | Về nhà rồi sang tháng, được hồi thêm | ✅ |
+| D11 | Bản nút thẻ mực (thay phần hình của D7) | Nút hai đầu nhọn viền vàng, canh giữa; không ✕, bấm ra ngoài là tắt; tên nơi + ghim ở đáy ngang thanh khí huyết; trong nhà bảng việc cũng ở giữa, không khung | ✅ 1280×800, 812×375 |
 
