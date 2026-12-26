@@ -184,7 +184,8 @@ Chưa làm: chưa hiện khi đã vào trong nhà; nơi đã có người thật
 | C1 | Mở menu người chơi, lần lượt các mục bên trái | Khung cuộn tranh, tiêu đề đúng mục, «Quay lại» đóng | ✅ 1280 · ✅ 812 (mục chính) |
 | C2 | Nhân vật, Chỉ số, Dấu ấn | Toàn thân + thông tin, không hàng nào bị bóp | ✅ |
 | C3 | Công pháp: đổi tab Võ kĩ / Ngoại công / Công pháp / Tâm pháp; bấm môn; Vận / thôi | Ô giữa luôn là võ kĩ; vòng quanh chỉ hiện ô của tab, số ô theo đại cảnh giới; popup đóng bằng ✕ hoặc bấm ra ngoài | ✅ 1280 · 812 (đồ cấy tay) |
-| C4 | Mục «Cảnh giới» và «Đột phá»; bấm các nút phần phụ | Hai mục riêng; phần phụ bật popup, bấm lại nút là đóng. Nhà, tiền có tab Gia phả | ✅ |
+| C4 | Mục «Cảnh giới»: hai tab Cảnh giới / Đột phá; bấm các nút phần phụ | Phần phụ bật popup. Nhà, tiền có tab Gia phả | ✅ |
+| C4b | Mở menu nhân vật; mở «Hệ thống»; mở bánh răng | Menu nhân vật không có Hệ thống, Tuỳ chọn; Hệ thống có cột mục riêng; Tuỳ chọn không có cột mục | ✅ |
 | C5 | Túi đồ: bấm từng món, lọc loại | Lưới ô có biểu tượng, chi tiết món đúng | ✅ |
 | C6 | Quan hệ: bấm thẻ một người cùng nút | Ngăn đóng, mở menu người đó | ✅ |
 | C7 | Người ở nút khác: bấm thẻ | Mở menu người, không lỗi | ⬜ |
