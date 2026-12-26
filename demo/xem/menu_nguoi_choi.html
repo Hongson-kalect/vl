@@ -88,16 +88,13 @@ const TAB={
    <h4>Con người</h4>${o('Thân phận','Thợ rèn')}${o('Mị lực','42 · khá')}${o('Đạo tâm','64/70 · vững')}${o('Ngộ tính','47 · thường')}${o('Khí vận','55')}${o('Danh vọng','12 · có chút tiếng')}${o('Sát khí','0')}
    <h4>Thể hiện với người ngoài</h4><div class="loc"><button>Thu liễm</button><button class="on">Bình thường</button><button>Phát lực</button><button>Uy áp</button></div></div>
   <div class="cot"><h4>Trạng thái</h4>${li('Bị thương','Sức −20 % · còn 2 tháng','xau')}${li('Sung mãn sau đột phá','Sức +12 %','tot')}
-   <h4>Nghịch thiên cải mệnh</h4>${li('Thiết Cốt','Phòng ngự +8 %','b1')}${li('Tâm Minh','Ngộ công pháp nhanh hơn','b2')}
-   <h4>Đang đeo</h4>${li('Thiết kiếm','vũ khí · lam','b1')}${li('Ngọc hộ tâm','pháp bảo · Khí huyết +6 %','b2')}</div>`],
- th:['Tu hành','ic_than_phap','Nội Tức · Cảm Khí, nấc 5 · chưa bình cảnh','1fr 1.15fr',()=>`
+   <h4>Nghịch thiên cải mệnh</h4>${li('Thiết Cốt','Phòng ngự +8 %','b1')}${li('Tâm Minh','Ngộ công pháp nhanh hơn','b2')}</div>`],
+ th:['Tu hành','ic_than_phap','Nội Tức · Cảm Khí, nấc 5 · chưa bình cảnh','1.15fr 1fr',()=>`
   <div class="cot"><h4>Thanh tu hành của nấc này</h4>${hang('Đan điền',62,'62 %','vang')}${hang('Kinh mạch',38,'38 %','vang')}${hang('Hô hấp',40,'40 %','vang')}
    <div class="m">Mốc 50 %: phải qua một lần Vượt ngưỡng.</div>
-   <div class="nutr">${nut('Tu hành ở đây · 3 giờ','','son')}${nut('Tu dài ngày')}${nut('Vượt ngưỡng','vn')}<button class="nut" disabled>Phá quan</button></div>
-   <h4>Đại cảnh giới</h4>${o('Đã mở','1 võ kĩ · 3 ngoại công · 1 pháp bảo')}${o('Thông Mạch sẽ mở','Công pháp · pháp bảo thứ 2')}<div class="nutr">${nut('Đường 19 nấc','cg')}</div></div>
-  <div class="cot"><h4>Cách tu ở nơi này</h4>${ds([['Ngâm thuốc rèn thân<br><small class="m">Y quán · 20 bạc</small>','×1,3'],['Đấu tập<br><small class="m">Bãi luyện võ · 1 giờ</small>','×1,2'],['Đánh mộc nhân<br><small class="m">Nhà của bạn · 3 giờ</small>','×1,0'],['Đãi cát ven sông<br><small class="m">Bãi ngoài · 28 bạc công</small>','×0,8']],-1)}
-   <h4>Đang hấp thụ</h4>${li('Phần thưởng mô phỏng: kinh mạch','còn 30 %, ngồi tu thì nhanh hơn','tot')}
-   <h4>Vật tu hành trong người</h4>${li('Dưỡng Khí Đan ×2','uống lần nữa còn 80 % tác dụng')}</div>`],
+   <div class="nutr">${nut('Tĩnh toạ · 3 giờ','','son')}${nut('Tu dài ngày')}${nut('Vượt ngưỡng','vn')}<button class="nut" disabled>Phá quan</button></div>
+   <h4>Đang hấp thụ</h4>${li('Phần thưởng mô phỏng: kinh mạch','còn 30 %, ngồi tu thì nhanh hơn','tot')}</div>
+  <div class="cot"><h4>Đại cảnh giới</h4>${o('Đã mở','1 võ kĩ · 3 ngoại công · 1 pháp bảo')}${o('Thông Mạch sẽ mở','Công pháp · pháp bảo thứ 2')}<div class="nutr">${nut('Đường 19 nấc','cg')}</div></div>`],
  cp:['Công pháp','ic_cong_phap','Thức hải 96/128 · kình chính: Cương','230px 240px 1fr',()=>`
   <div class="cot"><h4>Võ kĩ (đánh thường)</h4>${li('Thiết Kiếm Thức','tầng 3','b1')}
    <h4>Ngoại công 2/3</h4>${li('Hắc Hổ Quyền','tầng 2')}${li('Phi Yến Bộ','tầng 1')}<div class="li khoa">Ô trống</div>
@@ -108,7 +105,7 @@ const TAB={
   <div class="cot"><div style="font-size:18px"><b>Lưu Thủy Chưởng</b></div><div class="m">bản trắng · hạ phẩm · công pháp · kình Nhu · hành Thuỷ · nấc 2–6</div>
    <div>Đòn nước làm thấm ướt: địch chịu thêm sát thương lôi và băng.</div>
    ${hang('Tầng 1 → 2',35,'35 %','vang')}${o('Bị động','Tấn công +15 %')}${o('Thức hải','64')}${o('Điều kiện','tư chất Thủy 10+ (bạn 17)')}${o('Bình cảnh','chưa')}
-   <div class="nutr">${nut('Chú tâm','','son')}${nut('Gỡ khỏi ô')}${nut('Đổi bản tốt hơn')}</div></div>`],
+   <div class="nutr">${nut('Tham ngộ · 3 giờ','','son')}${nut('Gỡ khỏi ô')}${nut('Đổi bản tốt hơn')}</div></div>`],
  ht:['Hành trang','ic_tui_do','Túi 7/10 ô · bạc 620','230px 1fr 250px',()=>`
   <div class="cot"><h4>Vũ khí, thú cưỡi, nhẫn</h4><div class="o4">${vat('ic_kiem','','la')}${vat('','')}${vat('','')}</div>
    <h4>Pháp bảo</h4><div class="o4">${vat('ic_khi_van','','va')}<div class="vat rong khoa">Thông<br>Mạch</div><div class="vat rong khoa">Hóa<br>Kình</div></div>

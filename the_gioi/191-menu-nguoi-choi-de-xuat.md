@@ -19,12 +19,17 @@ Menu trả lời: **tôi là ai, mạnh tới đâu, đang có gì, quen ai, là
 
 | Thẻ | Hiện ngay | Mở thành bảng đè (pop-up) |
 |---|---|---|
-| **Nhân vật** | hình; khí huyết, nội lực; cảnh giới + % tu hành; thân phận, thế lực, mị lực, đạo tâm, ngộ tính, khí vận, danh vọng, sát khí; thể hiện (thu liễm…uy áp); trạng thái (thương, đói, bệnh, buff, thai); cải mệnh; đang đeo | **Thuộc tính** (sáu chỉ số gốc + binh khí chủ tu; chỉ số trận kèm nguồn cộng; tư chất hành, binh khí, nghề; Linh Giác) · **Tiểu sử** (dấu ấn, lọc theo loại) |
-| **Tu hành** | các thanh của nấc; tu, tu dài ngày, vượt ngưỡng, phá quan; cách tu ở nơi đang đứng; phần đang hấp thụ; đan đã uống (độ nhờn); đã mở gì, đại cảnh giới sau mở gì | **Vượt ngưỡng / Tự vận / trò vận công** · **Phá quan + chọn cải mệnh** · **Đường 19 nấc** (bảng mở khoá, lịch sử cải mệnh, bảng trần) · **Vật tu hành, vật quý** |
-| **Công pháp** | ô đang vận theo loại, thức hải, kình; danh sách đã học (lọc loại); chi tiết môn đang chọn, đang lĩnh hội, bình cảnh công pháp | **Chuẩn bị trận** (thứ tự chiêu, giữ Thế, ngưỡng dùng thuốc, hướng binh khí) · **Đổi bản / món ngộ** |
+| **Nhân vật** | hình; khí huyết, nội lực; cảnh giới + % tu hành; thân phận, thế lực, mị lực, đạo tâm, ngộ tính, khí vận, danh vọng, sát khí; thể hiện (thu liễm…uy áp); trạng thái (thương, đói, bệnh, buff, thai); cải mệnh | **Thuộc tính** (sáu chỉ số gốc + binh khí chủ tu; chỉ số trận kèm nguồn cộng; tư chất hành, binh khí, nghề; Linh Giác) · **Tiểu sử** (dấu ấn, lọc theo loại) |
+| **Tu hành** | các thanh của nấc; tĩnh toạ, tu dài ngày, vượt ngưỡng, phá quan; phần đang hấp thụ; đã mở gì, đại cảnh giới sau mở gì | **Vượt ngưỡng / Tự vận / trò vận công** · **Phá quan + chọn cải mệnh** · **Đường 19 nấc** (bảng mở khoá, lịch sử cải mệnh, bảng trần) |
+| **Công pháp** | ô đang vận theo loại, thức hải, kình; danh sách đã học (lọc loại); chi tiết môn đang chọn (nút **Tham ngộ** cho đúng môn đó), đang lĩnh hội, bình cảnh công pháp | **Chuẩn bị trận** (thứ tự chiêu, giữ Thế, ngưỡng dùng thuốc, hướng binh khí) · **Đổi bản / món ngộ** |
 | **Hành trang** | vũ khí, thú cưỡi, nhẫn, pháp bảo, hộ thân, ngoại vật; lưới túi (lọc loại); chi tiết món đang chọn | **Công thức đã biết** · **Tự luyện** (khi đứng nơi có lò) |
 | **Nhân mạch** | người quen (tầng quan hệ, nơi gặp lần cuối); lọc người nhà, thầy và kết nghĩa, ân oán, thế lực; lời hẹn, việc nhờ; người đời nói gì | bấm người → **menu người** (đã có) · **Gia phả** · **Danh tiếng** |
 | **Gia nghiệp** | nhà, kho, mức ăn; công trình; người làm, quỹ chung; nghề đang làm; gửi, nợ, cho vay, góp vốn; thu chi tháng | **Dựng / nâng công trình** · **Thuê người** · **Vườn** (theo ô) |
+
+**Chốt của người dùng 2026-12-26:**
+- Không liệt kê «cách tu ở nơi này»: người chơi tự đi tìm (nơi đã biết thì tra ở Sổ tay).
+- Vật tu hành trong người và đồ đang trang bị chỉ ở **Hành trang**, không nhắc lại ở Nhân vật, Tu hành.
+- **Bỏ «chú tâm»**: tham ngộ công pháp thì người chơi tự bấm chọn môn.
 
 ## 3. Luật lồng
 
@@ -49,6 +54,8 @@ Menu trả lời: **tôi là ai, mạnh tới đâu, đang có gì, quen ai, là
 - Mục «Hấp thụ / lĩnh hội» trong Đạo tu nghi không bao giờ hiện (`190-kiem-ke-menu.md`, «Điều đáng chú ý» 2): kiểm khi nối thẻ Tu hành.
 - Cần thêm (chưa có trong mã): nơi gặp lần cuối, thu chi tháng trước (nếu chưa ghi thì bỏ ô này), lý do khoá cho từng nút.
 - Điện thoại ngang 812×375: khung vẫn vừa, cột phải phải cuộn (PC là chính).
+
+- Bỏ «chú tâm» là đổi cơ chế, không chỉ đổi giao diện: `S.kn_tu` đang được tĩnh toạ, luyện tập, nghe giảng (`hanh_dong.js`), mô phỏng (`sinh_hoat.js`), bình cảnh công pháp, chỉ điểm (`tim_den.js`), `hai_le.js`, `chi_so.js` dùng để biết luyện môn nào. **Còn chờ chốt:** các việc đó bỏ phần luyện công pháp, hay mỗi lần bấm thì hỏi môn.
 
 ## 6. Thứ tự làm (nếu duyệt)
 
