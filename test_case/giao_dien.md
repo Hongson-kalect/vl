@@ -183,14 +183,17 @@ Chưa làm: chưa hiện khi đã vào trong nhà; nơi đã có người thật
 |---|---|---|---|
 | C1 | Mở menu người chơi, lần lượt các mục bên trái | Khung cuộn tranh, tiêu đề đúng mục, «Quay lại» đóng | ✅ 1280 · ✅ 812 (mục chính) |
 | C2 | Nhân vật, Chỉ số, Dấu ấn | Toàn thân + thông tin, không hàng nào bị bóp | ✅ |
-| C3 | Công pháp: bấm thẻ, Vận / thôi vận, lọc loại | Vòng ô đổi theo, chi tiết bên phải đúng môn | ✅ (đồ cấy tay) |
-| C4 | Cảnh giới; Sổ → Nhật ký | Cột đại cảnh giới; nhật ký thành dòng thời gian | ✅ |
+| C3 | Công pháp: đổi tab Võ kĩ / Ngoại công / Công pháp / Tâm pháp; bấm môn; Vận / thôi | Ô giữa luôn là võ kĩ; vòng quanh chỉ hiện ô của tab, số ô theo đại cảnh giới; popup đóng bằng ✕ hoặc bấm ra ngoài | ✅ 1280 · 812 (đồ cấy tay) |
+| C4 | Mục «Cảnh giới» và «Đột phá»; bấm các nút phần phụ | Hai mục riêng; phần phụ bật popup, bấm lại nút là đóng. Nhà, tiền có tab Gia phả | ✅ |
 | C5 | Túi đồ: bấm từng món, lọc loại | Lưới ô có biểu tượng, chi tiết món đúng | ✅ |
 | C6 | Quan hệ: bấm thẻ một người cùng nút | Ngăn đóng, mở menu người đó | ✅ |
 | C7 | Người ở nút khác: bấm thẻ | Mở menu người, không lỗi | ⬜ |
 | C8 | Công Pháp Các | Kệ thẻ, nút mua ở đáy thẻ | ✅ 1280 |
 | C9 | Mở quán trọ, y quán, chợ, lò rèn, bãi ngoài | Nền đổi theo nơi, đèn lồng tên, người đón sau quầy, danh sách việc không bị che | ✅ |
-| C10 | Bấm một người → hộp nói chuyện | Nền phố, người đứng, lời trong khung giấy, việc là thẻ; không chồng nhau | ✅ 1280 · ✅ 812 |
+| C10 | Bấm một người → hồ sơ → «Tương tác» → chọn việc | Popup nút biểu tượng; khung thoại sạch hai người hai bên; bấm hộp lời thì về hồ sơ | ✅ 1280 · ✅ 812 |
+| C10b | Đang nói bấm kính lúp, rồi đóng hồ sơ | Hồ sơ không có «Tương tác»; đóng thì còn khung thoại | ✅ |
+| C10c | Người ở địa điểm khác: «Tương tác» | Đi tới đó rồi mới bật popup; không có đường thì báo | ◐ |
+| C10d | Dò hỏi (hỏi về ai), kẻ tới gây sự, gặp dọc đường | Lựa chọn hiện trong khung thoại; không kẹt | ⬜ |
 | C11 | Phố | Nhà nhỏ hơn trước, thoáng | ✅ |
 | C12 | `?gd=cu` | Giao diện cũ, không lỗi | ✅ mở hồ sơ |
 | C13 | Người chơi chơi thử | — | ⬜ |
