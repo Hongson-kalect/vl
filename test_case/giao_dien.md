@@ -154,17 +154,17 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 
 | # | Làm gì | Mong đợi | Kiểm |
 |---|---|---|---|
-| H1 | Phố: bấm khách điếm | Tiểu nhị nhỏ cỡ chân dung mình ở góc phải dưới (thay hai cụm nút HUD), lời chào ở **bên trái** người, nút «Hỏi thăm» nhỏ màu mực dưới thân; không che nút việc | ✅ 1280×800 · ◐ 812×375 (lời chào lấn nhẹ lưới nút) |
-| H2 | Bấm «Hỏi thăm» | Lớp phủ tối toàn màn; danh sách trượt từ phải vào: một list, câu chung trên, câu vùng dưới (mỗi loại người một bộ; căn cốt, bình cảnh, bậc võ giả, cách mạnh lên thì ai cũng có), không thanh cuộn; nút «Hỏi thăm» ẩn | ✅ |
-| H3 | Bấm một câu | Trả lời hiện ở khung bên trái tiểu nhị, câu đang chọn tô đen; không thiếu khoá chữ | ✅ |
+| H1 | Phố: bấm khách điếm | Người đứng quầy nửa người, cỡ lớn, sát đáy góc phải (thay hai cụm nút HUD), lời chào bên trái, nút «Hỏi thăm» đè lên chân hình | ✅ 1280, 812×375 |
+| H2 | Bấm «Hỏi thăm» | Lớp phủ tối toàn màn; người nói «Khách quan cần hỏi gì?»; danh sách trượt từ phải vào, nằm trên đầu người (điện thoại: hai cột, cuộn) | ✅ 1280, 812×375 |
+| H3 | Bấm một câu | Danh sách ẩn; khung lời hiện câu hỏi và phần đầu câu trả lời; câu dài có số phần và nút «Tiếp», phần cuối là «Xong»; bấm «Xong» thì về «cần hỏi gì?» và danh sách hiện lại | ✅ |
 | H4 | Bấm ngoài danh sách (lớp phủ) / Esc | Chỉ đóng hỏi thăm, bảng khách điếm còn; bấm ra ngoài lần nữa mới đóng bảng, nút HUD hiện lại | ✅ (Esc ⬜) |
 | H5 | Vùng nấc khác, làng không có sản vật, không có thú | Câu trả lời vẫn đúng nghĩa | ⬜ |
-| H6 | Điện thoại thật | Vuốt cuộn được danh sách câu hỏi (màn thấp chỉ thấy khoảng 7 câu) | ⬜ |
+| H6 | Điện thoại thật | Vuốt cuộn được danh sách câu hỏi (màn thấp thấy khoảng 10 câu); nút «Tiếp» dễ bấm | ⬜ |
 | H7 | Nút việc | Nền trắng chữ đen viền vàng (phố và trong nhà); nút khoá xám | ✅ phố · ⬜ trong nhà |
 
 Khung: nền giấy vàng, viền đen đơn, mép trắng mảnh (người dùng chọn 2026-12-26).
 | H8 | Bấm khách điếm, chợ, y quán, lò rèn, bãi luyện võ, văn phòng thế lực | Đúng người đứng quầy (hình riêng vẽ một lần), lời chào và câu hỏi theo nghề | ✅ ai đứng đâu ở một làng · ◐ mới xem hình ở khách điếm, y quán, lò rèn, chợ |
 | H9 | Cổng, nha môn, miếu, bến tàu, trận truyền tống, chợ đen, công pháp các, trân bảo các, kho, mỏ, sơn môn (cần tới trấn, thành) | Đúng người, câu trả lời đúng nghĩa | ◐ đã quét chữ mọi trấn, thành (ai đứng đâu, câu trả lời không lỗi); mới xem tận mắt khách điếm ở Dực Kinh; chưa có nơi nào ra cảng vụ |
 
-Hình: `demo/xem/npc_quay/*.webp`, 16 người, cắt từ ngực cho đầu to ngang chân dung người chơi (đã so với cách phóng to nửa người), vẽ bằng `tools/anh/t317_npc_quay.py`. Ai biết gì và cách tính: `demo/ui/hoi_tin.js`.
+Hình: `demo/xem/npc_quay/*.webp`, 16 người, nửa người phóng to (người dùng chọn 2026-12-26, đã so với cắt từ ngực), vẽ bằng `tools/anh/t317_npc_quay.py`. Ai biết gì và cách tính: `demo/ui/hoi_tin.js`.
 Chưa làm: chưa hiện khi đã vào trong nhà; nơi đã có người thật đứng đầu (nhà trưởng thôn, võ quán) thì không có người đứng quầy. Tắt: `?hoi=0`.

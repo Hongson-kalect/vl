@@ -1,4 +1,4 @@
-/* Người đón khách + «Hỏi thăm» (ui/hoi_tham.js): người ở góc phải dưới, lời thoại bên trái, danh sách trượt từ phải vào trên lớp phủ.
+/* Người đón khách + «Hỏi thăm» (ui/hoi_tham.js): người nửa thân sát đáy góc phải, lời thoại bên trái, danh sách ở trên đầu, trượt từ phải vào trên lớp phủ.
    Khung nền giấy vàng, viền đen, góc vuông, không thanh cuộn. */
 #hoi-tham{position:absolute;inset:0;z-index:70;pointer-events:none;color:#141414;font-family:Alegreya,serif}
 #hoi-tham[hidden]{display:none}
@@ -6,42 +6,48 @@
 html:has(#hoi-tham:not([hidden])) #u-khung #qc-hang,html:has(#hoi-tham:not([hidden])) #u-khung #qc-to{visibility:hidden}
 #hoi-tham .phu{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .22s}
 #hoi-tham.mo .phu{opacity:.55;pointer-events:auto}
-#hoi-tham .nguoi{position:absolute;right:14px;bottom:8px;display:flex;align-items:flex-end;gap:10px}
-#hoi-tham .than{display:flex;flex-direction:column;align-items:center;gap:3px;width:112px}
-#hoi-tham .hinh{width:120px;height:148px;display:flex;justify-content:center;align-items:flex-end}
+#hoi-tham .nguoi{position:absolute;right:14px;bottom:0;display:flex;align-items:flex-end;gap:10px}
+#hoi-tham .than{position:relative;width:220px}
+#hoi-tham .hinh{width:220px;height:296px;display:flex;justify-content:center;align-items:flex-end}
 #hoi-tham .hinh img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 3px 6px #0008)}
 /* nút hỏi thăm: cùng dáng thẻ nhọn của nút việc, màu mực cho chìm hơn */
-html #u-khung #hoi-tham .hoi{pointer-events:auto;cursor:pointer;background:none;color:#d8d0bd;font:500 12px/1.2 Alegreya,serif;min-height:26px;padding:0 6px;border:solid transparent;border-width:0 12px;
+html #u-khung #hoi-tham .hoi{position:absolute;left:50%;bottom:10px;translate:-50% 0;white-space:nowrap;pointer-events:auto;cursor:pointer;background:none;color:#d8d0bd;font:500 12px/1.2 Alegreya,serif;min-height:26px;padding:0 6px;border:solid transparent;border-width:0 12px;
   border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='48' preserveAspectRatio='none'%3E%3Cpath d='M13 1H51L63 24L51 47H13L1 24Z' fill='%231f2928' fill-opacity='.85' stroke='%23c9a45a' stroke-opacity='.7' stroke-width='1.6'/%3E%3C/svg%3E") 0 16 fill / 0 12px stretch}
 html #u-khung #hoi-tham .hoi:hover{color:#fff}
 #hoi-tham.mo .hoi{visibility:hidden}
 /* lời thoại bên trái người nói */
-#hoi-tham .loi{position:relative;pointer-events:auto;box-sizing:border-box;width:270px;margin-bottom:58px;padding:8px 12px 10px}
-#hoi-tham.mo .loi{width:420px;margin-bottom:30px}
+#hoi-tham .loi{position:relative;pointer-events:auto;box-sizing:border-box;width:270px;margin-bottom:150px;padding:8px 12px 10px}
+#hoi-tham.mo .loi{width:420px;margin-bottom:90px}
 #hoi-tham .loi::after{content:'';position:absolute;right:-7px;bottom:16px;width:11px;height:11px;background:#f6efdc;border-top:2px solid #111;border-right:2px solid #111;rotate:45deg}
 #hoi-tham .loi b{font-size:13px}
 #hoi-tham .loi p{margin:2px 0 0;font-size:13.5px;line-height:1.4;max-height:132px;overflow:auto;scrollbar-width:none}
 #hoi-tham .loi p em{display:block;font-style:normal;font-weight:700;margin-bottom:3px}
-/* danh sách: trượt từ phải vào */
-#hoi-tham .ds{position:absolute;right:14px;top:62px;bottom:212px;width:290px;display:flex;flex-direction:column;justify-content:flex-end;translate:calc(100% + 30px) 0;visibility:hidden;transition:translate .24s ease-out,visibility 0s .24s}
-#hoi-tham.mo .ds{translate:0 0;visibility:visible;transition:translate .24s ease-out}
+/* chân khung trả lời: số phần + «Tiếp» / «Xong» */
+#hoi-tham .loi .chan{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:6px}
+#hoi-tham .loi .chan i{font-size:11px;font-style:normal;opacity:.55}
+html #u-khung #hoi-tham .loi .chan button{cursor:pointer;min-width:76px;background:#141414;color:#f6efdc;border:0;border-radius:0;font:700 13px/1.3 Alegreya,serif;padding:5px 14px}
+/* danh sách ở trên đầu người đứng quầy: trượt từ phải vào, ẩn khi đang nghe trả lời */
+#hoi-tham .ds{position:absolute;right:14px;top:62px;bottom:306px;width:290px;display:flex;flex-direction:column;justify-content:flex-end;translate:calc(100% + 30px) 0;visibility:hidden;transition:translate .24s ease-out,visibility 0s .24s}
+#hoi-tham.mo:not(.dap) .ds{translate:0 0;visibility:visible;transition:translate .24s ease-out}
 #hoi-tham .ds .cuon{pointer-events:auto;flex:0 1 auto;min-height:0;overflow:auto;scrollbar-width:none;padding:3px 0}
 #hoi-tham .ds .cuon::-webkit-scrollbar{display:none}
 html #u-khung #hoi-tham .ds button{display:block;width:100%;text-align:left;cursor:pointer;background:none;border:0;border-bottom:1px solid #0000001f;border-radius:0;color:#141414;font:500 13px/1.3 Alegreya,serif;padding:6.5px 14px}
 html #u-khung #hoi-tham .ds button:last-child{border-bottom:0}
 html #u-khung #hoi-tham .ds button:hover{background:#0000000f}
-html #u-khung #hoi-tham .ds button.on{background:#141414;color:#fff}
 /* khung: nền giấy vàng, viền đen đơn (người dùng chọn 2026-12-26) */
 #hoi-tham .loi,#hoi-tham .ds .cuon{background:#f6efdc;border:2px solid #111;box-shadow:0 0 0 2px #fff,0 4px 16px #0007}
 @media (max-height:500px){
-  #hoi-tham .nguoi{right:6px;bottom:4px;gap:8px}
-  #hoi-tham .than{width:86px}
-  #hoi-tham .hinh{width:84px;height:100px}
+  #hoi-tham .nguoi{right:6px;bottom:0;gap:8px}
+  #hoi-tham .than{width:144px}
+  #hoi-tham .hinh{width:144px;height:192px}
   html #u-khung #hoi-tham .hoi{font-size:11px;min-height:22px}
-  #hoi-tham .loi{width:170px;margin-bottom:34px;padding:5px 8px 7px}
-  #hoi-tham.mo .loi{width:360px;margin-bottom:12px}
+  #hoi-tham .loi{width:160px;margin-bottom:30px;padding:5px 8px 7px}
+  #hoi-tham.mo .loi{width:360px;margin-bottom:40px}
+  html #u-khung #hoi-tham .loi .chan button{font-size:11.5px;padding:4px 12px;min-width:64px}
   #hoi-tham .loi b{font-size:11.5px}
   #hoi-tham .loi p{font-size:11.5px;line-height:1.3;max-height:92px}
-  #hoi-tham .ds{right:6px;top:48px;bottom:156px;width:250px}
+  /* màn thấp: hai cột cho đỡ phải cuộn */
+  #hoi-tham .ds{right:6px;top:48px;bottom:198px;width:440px}
+  #hoi-tham .ds .cuon{display:grid;grid-template-columns:1fr 1fr;align-content:start}
   html #u-khung #hoi-tham .ds button{font-size:11.5px;padding:4.5px 10px}
 }

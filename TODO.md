@@ -1604,3 +1604,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-26 Thử người đón khách ở khách điếm (tiểu nhị, hình ghép tạm) + «Hỏi thăm»: chuyện vùng / chuyện chung, miễn phí (`demo/ui/hoi_tham.js`, câu ở `the_gioi/du_lieu/loi/vi/hoi_tham.json`). Chờ chốt giao diện rồi mới vẽ riêng.
 - [x] 2026-12-26 16 người đứng quầy (t317, `demo/xem/npc_quay/`) + thông tin hỏi thăm theo loại người và theo vùng (`demo/ui/hoi_tin.js`). Còn: xem ở trấn, thành; hiện khi vào trong nhà.
 - [x] 2026-12-26 Người đứng quầy: cắt từ ngực, nới khoảng cách danh sách, sửa câu trả lời sai ở trấn, thành. Còn: chưa nơi nào có bến tàu nên cảng vụ chưa xuất hiện.
+- [x] 2026-12-26 Người đứng quầy: nửa người phóng to sát đáy; hỏi thăm theo flow hỏi → đáp từng phần («Tiếp»/«Xong»).

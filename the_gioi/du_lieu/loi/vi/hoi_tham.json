@@ -4,11 +4,7 @@
     "ht.tieu_nhi.ten": "Tiểu nhị",
     "ht.tieu_nhi.chao": "Mời khách quan vào! Dùng chén trà hay nghỉ trọ? Đường xa tới đây, có gì chưa rõ cứ hỏi tiểu nhân.",
     "ht.nut": "Hỏi thăm",
-    "ht.lui": "Hỏi chuyện khác",
-    "ht.thoi": "Thôi",
-    "ht.moi_hoi": "Khách quan muốn hỏi chuyện gì?",
-    "ht.nhom.vung": "Chuyện vùng này",
-    "ht.nhom.chung": "Chuyện chung",
+    "ht.moi_hoi": "Khách quan cần hỏi gì?",
     "ht.khong_ro": "Chuyện này tiểu nhân không rõ.",
     "ht.q.suc": "Người vùng này mạnh cỡ nào?",
     "ht.a.suc": "Quanh đây người luyện võ thường ở {thap} tới {cao}. Gặp ai hơn thế thì khách quan nên dè chừng.",
@@ -140,6 +136,8 @@
     "ht.a.o_noi": "ở {noi} có {ds}",
     "ht.a.tinh_mot": "{noi}: {tin}",
     "ht.a.the_luc_nhieu": "{chu} làm chủ. Thế lực có chân ở đây: {ds}, và {so} nơi nữa.",
-    "ht.a.san_thu_dan": "Không có chỗ nhặt sẵn, phải hạ thú mà lấy. Quanh đây có {ds}."
+    "ht.a.san_thu_dan": "Không có chỗ nhặt sẵn, phải hạ thú mà lấy. Quanh đây có {ds}.",
+    "ht.tiep": "Tiếp",
+    "ht.xong": "Xong"
   }
 }
