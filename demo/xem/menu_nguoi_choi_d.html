@@ -1,0 +1,193 @@
+<!doctype html>
+<!-- Mẫu D: tổ chức menu theo Quỷ Cốc Bát Hoang (ảnh tham khảo 2026-12-26): nút riêng ở màn chơi mở từng màn riêng, mỗi màn có thẻ dọc của nó.
+     Hình và dữ liệu là của game mình (dữ liệu giả). Mở: http://localhost:8810/xem/menu_nguoi_choi_d.html  (#nv #cr #cp #tui #nghe #cn; #dau = đầu game) -->
+<html lang="vi"><head><meta charset="utf-8"><base href="../"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mẫu menu D</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#14100a url(xem/truyen/nen_thon_pho.webp) center/cover;height:100vh;overflow:hidden;font:14px/1.4 "Alegreya Sans","Segoe UI",sans-serif;color:#2a2013}
+button{font:inherit;cursor:pointer;color:inherit}
+.m{color:#7a6a4d;font-size:12.5px}
+h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7a1f12;border-bottom:1px solid #bfae88;padding-bottom:2px}
+/* ---- màn chơi ---- */
+.avt{position:fixed;left:24px;bottom:58px;width:104px;height:104px;border-radius:50%;border:3px solid #2a2013;background:#efe4c8;overflow:hidden;padding:0}
+.avt img{width:230%;margin-left:-65%;margin-top:4%}
+.cgn{position:fixed;left:24px;bottom:24px;background:#2a2013;color:#f0d38a;border:1.5px solid #a88a4c;padding:4px 12px}
+.tt{position:fixed;left:142px;bottom:58px;width:330px;background:#efe4c8;border:2px solid #2a2013;padding:6px 10px;display:flex;flex-direction:column;gap:3px}
+.nut-man{position:fixed;right:20px;bottom:20px;display:flex;gap:14px}
+.nut-man button{background:none;border:0;color:#fbeed0;display:flex;flex-direction:column;align-items:center;gap:3px;text-shadow:0 1px 3px #000}
+.nut-man i{width:60px;height:60px;border-radius:50%;background:#efe4c8;border:3px solid #2a2013;display:grid;place-items:center;position:relative}
+.nut-man img{width:38px;height:38px}.nut-man .cho,.cgn .cho,.avt+.cho{position:absolute;right:0;top:0}
+/* ---- cửa sổ ---- */
+.man{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1160px,96vw);height:min(680px,90vh);display:none;grid-template-columns:152px 1fr;grid-template-rows:auto minmax(0,1fr);background:#efe4c8;border:2px solid #2a2013;box-shadow:0 0 0 7px #2a2013,0 0 0 9px #a88a4c,0 20px 60px #000b}
+body.mo-man .man{display:grid}
+body.mo-man:after{content:"";position:fixed;inset:0;background:#0c0906c4;z-index:-1}
+.dau{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:6px 12px;background:#2a2013;color:#efe4c8}
+.dau button{background:#efe4c8;border:0;color:#2a2013;padding:2px 12px}.dau b{font:700 19px Alegreya,Georgia,serif}.dau span{margin-left:auto;font-size:12.5px;color:#cdbb93}
+.doc-tab{display:flex;flex-direction:column;gap:8px;padding:12px 10px;background:#dfd0a8;border-right:2px solid #2a2013;min-height:0;overflow:auto;scrollbar-width:none}
+.doc-tab button{background:#f4ead0;border:1.5px solid #6b5836;padding:9px 6px;flex:none}
+.doc-tab button.on{background:#2a2013;color:#f0d38a}.doc-tab button.mo-ta{opacity:.5}
+.doc-tab .chi-so{margin-top:auto;background:#8a2b1c;color:#fbeed0;border-color:#2a2013}
+.than{min-width:0;min-height:0;display:grid;gap:18px;padding:14px 18px;grid-template-rows:minmax(0,1fr)}
+.cot{min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:auto;scrollbar-width:none}
+.o{display:grid;grid-template-columns:100px 1fr;gap:10px;padding:3px 0;border-bottom:1px dotted #cbbd9b}.o span{text-align:right;color:#7a6a4d}
+.li{display:flex;flex-direction:column;border-left:4px solid #9c8a63;background:#fbf5e4;padding:4px 8px}
+.li.xau{border-color:#a8321f;background:#f6dfd4}.li.tot{border-color:#4f7a3a;background:#e8eed2}.li small{font-size:12px;color:#6b5c41}
+.the-tinh{display:flex;flex-direction:column;gap:4px;align-items:center}.the-tinh span{background:#cdbb93;padding:1px 34px}.the-tinh span:first-child{background:#e8c66a;font-weight:700}
+.khi{display:flex;flex-wrap:wrap;gap:6px}.khi span{padding:3px 10px;color:#fbeed0;background:#6b5c41;border:1px solid #2a2013}.khi .lam{background:#3f6f9c}.khi .do{background:#8a2b1c}.khi .luc{background:#4f7a3a}
+.vong{position:relative;flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-end}
+.vong:before{content:"";position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:250px;aspect-ratio:1;border-radius:50%;border:10px solid #c9b47e;box-shadow:0 0 30px #c9b47e88 inset}
+.vong img{position:relative;height:100%;max-width:100%;object-fit:contain;object-position:bottom}
+.thanh{height:9px;background:#0000001a;border:1px solid #2a201355}.thanh i{display:block;height:100%;background:#b48a2e}.thanh.do i{background:#a8432f}.thanh.lam i{background:#4f7fa8}.thanh.luc i{background:#6f8f4e}
+.hang{display:grid;grid-template-columns:70px 1fr 56px;gap:8px;align-items:center;font-size:12.5px}.hang span:last-child{text-align:right}
+.nut{background:#f3e2ae;border:1.5px solid #2a2013;padding:4px 12px;white-space:nowrap}.nut.son{background:#8a2b1c;color:#fbeed0}.nut[disabled]{opacity:.45}
+.nutr{display:flex;gap:6px;flex-wrap:wrap}.day{margin-top:auto}
+.loc{display:flex;gap:4px;flex-wrap:wrap}.loc button{background:#dfd0a8;border:1px solid #6b5836;padding:3px 12px;font-size:13px}.loc button.on{background:#2a2013;color:#f0d38a}
+.luoi{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;background:#fbf5e4;border:1.5px solid #6b5836;padding:10px}
+.vat{aspect-ratio:1;border:2px solid #6b5836;background:#dccfae;position:relative;display:grid;place-items:center;padding:0}
+.vat img{width:68%;height:68%;object-fit:contain}.vat b{position:absolute;right:4px;bottom:0;font-size:12px}.vat.rong{opacity:.3}.vat.la{background:#c5d6e6}.vat.ti{background:#dccbe6}.vat.va{background:#efdb9a}
+.o-tron{display:flex;justify-content:center;gap:16px}.o-tron button,.bx button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px}
+.tron{width:70px;height:70px;border-radius:50%;border:5px solid #b48a2e;background:#f4ead0;display:grid;place-items:center;text-align:center;font-size:12px;line-height:1.15}.tron img{width:40px;height:40px;object-fit:contain}
+.tron.trong{border-color:#9c8a63;color:#7a6a4d}.tron.khoa{opacity:.4;border-style:dashed}
+.bx{position:relative;flex:1;min-height:330px}.bx button{position:absolute;transform:translate(-50%,-50%);width:104px}
+.bx svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;opacity:.28}
+.the-mon{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.the-mon button{text-align:left;background:#fbf5e4;border:1.5px solid #6b5836;border-radius:40px 4px 4px 40px;padding:6px 10px 6px 8px;display:flex;gap:10px;align-items:center}
+.the-mon .tron{width:48px;height:48px;border-width:3px;font-size:11px;flex:none}.the-mon small{display:block;color:#6b5c41}
+.so{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 12px;font-size:12.5px}.so div{display:flex;justify-content:space-between;gap:6px}.so b{background:#2a2013;color:#efe4c8;padding:0 8px;min-width:32px;text-align:right}
+.dong-tg{position:relative;display:flex;gap:18px;padding:12px 0;border-top:2px solid #6b5836;margin-top:10px}.dong-tg .li{width:190px;position:relative}.dong-tg .li:before{content:"";position:absolute;left:12px;top:-19px;width:11px;height:11px;border-radius:50%;background:#8a2b1c}
+.cay{display:grid;grid-template-columns:1fr 1fr;gap:24px;text-align:center}.cay>div>b{display:inline-block;background:#6b5c41;color:#fbeed0;padding:3px 26px;margin-bottom:10px}
+.mat{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.mat button{background:#fbf5e4;border:1.5px solid #6b5836;width:104px;padding:5px;display:flex;flex-direction:column;align-items:center;gap:2px}.mat i{width:58px;height:58px;border-radius:50%;background:#cdbb93;display:grid;place-items:center;font:700 22px Alegreya,serif;font-style:normal}.mat small{color:#6b5c41;font-size:11.5px}
+.bong{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.bong svg{height:min(300px,46vh);opacity:.4}
+.moc{position:relative;height:40px;margin:14px 12px 0}.moc .thanh{height:12px}.moc span{position:absolute;top:-16px;transform:translateX(-50%);font-size:11.5px;background:#2a2013;color:#efe4c8;padding:0 8px;white-space:nowrap}.moc u{position:absolute;top:14px;text-decoration:none;font-size:12px;transform:translateX(-50%);color:#6b5c41;white-space:nowrap}
+.pop{position:fixed;inset:0;background:#0c0906a8;display:none;place-items:center;z-index:7}.pop.mo{display:grid}
+.pop>div{width:min(640px,92%);max-height:88%;overflow:auto;background:#f4ead0;border:2px solid #2a2013;box-shadow:0 0 0 4px #2a2013,0 0 0 5px #a88a4c;padding:12px 18px;display:flex;flex-direction:column;gap:8px}
+.pop>div.rong{width:min(1080px,94%)}
+.pop h3{display:flex;justify-content:space-between;align-items:center;font:700 19px Alegreya,Georgia,serif}
+@media(max-height:500px){
+ body{font-size:12px}.man{height:calc(100vh - 36px);top:calc(50% - 10px);grid-template-columns:100px 1fr}.doc-tab{gap:3px;padding:4px}.doc-tab button{padding:3px}.than{padding:6px 10px;gap:8px}.dau{padding:2px 8px}
+ .tron{width:44px;height:44px;border-width:3px;font-size:10px}.tron img{width:26px;height:26px}.bx{min-height:200px}.cot{overflow:auto}.vong:before{width:130px}.tt{width:230px;left:100px}.avt{width:70px;height:70px}.nut-man i{width:42px;height:42px}.nut-man img{width:26px;height:26px}
+}
+.vong + div + .loc button{padding:5px 8px!important;white-space:nowrap}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="ui/da/da.css" rel="stylesheet"></head><body>
+<div id="hud"></div>
+<main class="man"><header class="dau" id="dau"></header><nav class="doc-tab" id="tab"></nav><section class="than" id="than"></section></main>
+<div class="pop" id="pop"><div></div></div>
+<script src="xem/menu_chung.js"></script><script src="chan_dung/goi.js"></script><script src="chan_dung/cv_role.js"></script><script src="npc_cd.js"></script><script src="chan_dung2/d.js"></script><script src="ghep2.js"></script>
+<script>
+const $=s=>document.querySelector(s), ic=n=>`xem/truyen/${n}.webp`;
+const st={gd:1,man:'',tab:0,loc:0,mon:2,vat:0};
+const cuoi=()=>st.gd===1;
+window.dauGame=()=>!cuoi(); window.tuLoEsc=true; thanhSoSanh('D');
+let HINH='';
+const o=(a,b)=>`<div class="o"><span>${a}</span><b>${b}</b></div>`;
+const li=(a,b,c='')=>`<div class="li ${c}"><span>${a}</span>${b?`<small>${b}</small>`:''}</div>`;
+const hang=(a,p,v,c='')=>`<div class="hang"><span>${a}</span><div class="thanh ${c}"><i style="width:${p}%"></i></div><span>${v}</span></div>`;
+const nut=(t,p,c='')=>`<button class="nut ${c}" ${p?`data-pop="${p}"`:''}>${t}</button>`;
+const nhom=ten=>`<div class="loc">${ten.map((x,i)=>`<button data-loc="${i}" class="${st.loc===i?'on':''}">${x}</button>`).join('')}</div>`;
+const NGOI=()=>'<img class="thien" src="ui/da/thien.webp" alt="">';
+
+const MON=[['Thiết Kiếm Thức','Võ kĩ',3,'Cương',60,'dùng chiêu cho đủ lượt','Chính xác +5','ic_kiem'],['Hắc Hổ Quyền','Ngoại công',2,'Cương',40,'tư chất Quyền 15+','Sức +6 %','ic_quyen'],['Lưu Thủy Chưởng','Công pháp',1,'Nhu',35,'tư chất Thủy 10+ (bạn 17)','Tấn công +15 %','ic_thuy'],['Phi Yến Bộ','Ngoại công',1,'Nhu',20,'đi đường dài 2 tháng','Né +4','ic_than_phap'],['Thiết Bố Sam','Ngoại công',1,'Cương',5,'bị đánh đủ lần','Phòng ngự +6','ic_giap_tam'],['Trường Sinh Quyết','Tâm pháp',2,'Hoà',40,'ngộ tính 40+','Tu vi ×1,1','ic_tinh_than']];
+const VAT=[['d_thuoc',3,'','Thuốc cầm máu','Đan','Hồi 30 % khí huyết.'],['d_thuoc',2,'la','Dưỡng Khí Đan','Đan','Tăng tu vi, tích liều đan.'],['d_co',12,'','Cỏ linh','Nguyên liệu','Dùng luyện đan.'],['d_co',4,'ti','Hoa Mê Hồn','Nguyên liệu','Dược liệu hiếm.'],['d_sach',1,'la','Thiết Bố Sam phổ','Bí tịch','Đọc để lĩnh hội.'],['ic_kiem',1,'','Kiếm gỗ','Trang bị','Vũ khí thường.'],['d_hom',1,'va','Ngọc bội cổ','Pháp bảo','Khí vận +3. Cần Nội Tức.'],['d_sach',1,'','Áo dạ hành','Trang bị','Đồ ẩn thân: người khác không nhận ra bạn, chỉ số −20 %. Phát khi vào thế lực ám sát.']];
+const NGUOI=[['Trần Văn Lý','lý trưởng','hảo hữu','thôn Thanh Hà'],['Lâm Tiểu Nhu','thầy thuốc','bạn','y quán'],['Bạch Nương','chủ quán','bạn','phố chính'],['Hứa Đại Ngưu','thợ săn','quen mặt','rừng phía tây']];
+const MAT={};
+const mat=p=>`<button><i>${MAT[p[0]]||p[0].split(' ').pop()[0]}</i><b>${p[0]}</b><small>${p[1]} · ${p[2]}</small><small>gặp: ${p[3]}</small></button>`;
+
+const chiSo=()=>{const c=cuoi(), N=[['Cá nhân',c?[['Khí huyết','410/600'],['Nội lực','198/220'],['Tinh lực','74/130'],['Thức hải','112/128']]:[['Khí huyết','300/300'],['Tinh lực','80/105']]],
+ ['Chỉ số gốc',[['◇ Sức mạnh',c?12.4:7.4],['◆ Thân pháp',c?10:6],['◆ Thể chất',c?10:6],['◇ Bền bỉ',c?11.2:6.7],['◆ Cảm giác',c?8.8:5.3],['Tinh thần',c?10:6]]],
+ ['Chiến đấu',c?[['Tấn công','120'],['Phòng ngự','80'],['Tốc độ',30],['Hội tâm',12],['Chính xác',40],['Né tránh',25],['Xuyên giáp','5 %']]:[['Tấn công',18],['Phòng ngự',14],['Tốc độ',11],['Hội tâm',5],['Chính xác',28],['Né tránh',6]]],
+ ['Tâm tính',[['Đạo tâm',c?'64/70':'30/40'],['Ngộ tính',47],['Khí vận',55],['Mị lực',c?42:24]]],
+ ['Tư chất',c?[['Hoả',30],['Thổ',25],['Âm',19],['Quyền',25],['Đao',20],['Kiếm',17],['Rèn',30],['Đan',10]]:[['chưa rõ','—']]]];
+ return `<div class="so">${N.map(([t,l])=>`<div style="display:block"><h4>${t}</h4>${l.map(x=>`<div style="margin-top:4px"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`).join('')}</div>`;};
+
+/* mỗi màn: tên, thẻ dọc, vẽ(thẻ) → [cột, html] */
+const MAN={
+ nv:{ten:'Nhân vật',tab:()=>cuoi()?['Cơ bản','Gần đây','Sự kiện quan trọng','Quan hệ nhân mạch','Thân tộc','Thế lực']:['Cơ bản','Gần đây','Quan hệ nhân mạch'],ve:t=>{
+  if(t==='Cơ bản')return ['270px 1fr 1fr',`<div class="cot"><div class="vong">${HINH}</div><div style="text-align:center"><span class="nut">${cuoi()?'Nội Tức · Cảm Khí':'Phàm Thể'}</span></div>${cuoi()?nhom(['Thu liễm','Bình thường','Phát lực','Uy áp']).replace('class="loc"','class="loc" style="justify-content:center;flex-wrap:nowrap"').replace(/padding/g,'padding'):''}</div>
+   <div class="cot"><div class="the-tinh">${(cuoi()?['Trung dung','Cẩn trọng','Nghĩa khí']:['Trung dung','Nhút nhát','Chăm chỉ']).map(x=>`<span>${x}</span>`).join('')}</div>${o('Tên','Vô Danh')}${o('Giới tính','Nam')}${o('Xuất thân','Thợ rèn')}${o('Thân phận',cuoi()?'thợ rèn':'người thường')}${o('Thế lực','không có')}${o('Mị lực',cuoi()?'42 · khá':'24 · thường')}${o('Danh vọng',cuoi()?'12 · có chút tiếng':'0 · vô danh')}${cuoi()?o('Sát khí','2,0 · tan sau 4 tháng'):''}</div>
+   <div class="cot"><h4>Nghịch thiên cải mệnh</h4>${cuoi()?'<div class="khi"><span class="lam">Thiết Cốt</span><span class="do">Tâm Minh</span></div>':'<div class="m">Qua ranh đại cảnh giới mới có.</div>'}<h4>Trạng thái</h4>${cuoi()?'<div class="khi"><span class="do">Bị thương · 2 th</span><span class="luc">Sung mãn</span></div>':'<div class="m">Không có.</div>'}<h4>Người đời nói</h4>${cuoi()?'<div class="khi"><span>Hào phóng · 3 người tin</span></div>':'<div class="m">Chưa ai nói gì.</div>'}</div>`];
+  if(t==='Gần đây')return ['1fr',`<div class="cot"><h4>Gần đây</h4><div class="dong-tg">${(cuoi()?[['Tháng 11','Cứu Hứa Đại Ngưu khỏi sói'],['Tháng 12','Bị Triệu Hắc đánh bị thương'],['Tháng 13','Hẹn Lâm Tiểu Nhu ở y quán'],['Tháng 14','Lĩnh hội Dẫn Lôi Chỉ 30 %']]:[['Tháng 1','Bị đày tới thôn Thanh Hà']]).map(x=>li(x[1],x[0])).join('')}</div></div>`];
+  if(t==='Sự kiện quan trọng')return ['1fr',`<div class="cot"><h4>Sinh bình <span class="m">(ý mượn: game chưa đếm)</span></h4><div class="so">${[['Cứu người',2],['Hạ yêu thú',7],['Đánh tay đôi',3],['Bị phục kích',1],['Lần trọng thương',1],['Lần đột phá',4],['Đan đã luyện',0],['Binh khí đã rèn',11],['Việc đã làm hộ',6],['Người đã kết giao',14]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div><h4 style="margin-top:12px">Dấu ấn cuộc đời</h4><div class="dong-tg">${li('Đánh trọng thương Triệu Hắc','tháng 4 · tội','xau')}${li('Lên Nội Tức, chọn Thiết Cốt','tháng 9 · quyết định lớn')}${li('Cứu Hứa Đại Ngưu','tháng 11 · ân nghĩa','tot')}</div></div>`];
+  if(t==='Quan hệ nhân mạch')return ['1fr',`<div class="cot"><div class="cay"><div><b>Bằng hữu</b><div class="mat">${(cuoi()?NGUOI:[['Trần Văn Lý','lý trưởng','xa lạ','thôn Thanh Hà']]).map(mat).join('')}</div></div><div><b>Thù địch</b><div class="mat">${cuoi()?mat(['Triệu Hắc','du côn','đang lần theo','?']):'<span class="m">Chưa có ai.</span>'}</div></div></div>${cuoi()?`<div class="cay day"><div>${li('Hẹn Lâm Tiểu Nhu ở y quán','tháng sau')}</div><div>${li('Hứa Đại Ngưu rủ đi săn','còn 2 tháng · chia phần')}</div></div>`:''}</div>`];
+  if(t==='Thân tộc')return ['1fr',`<div class="cot"><div class="mat">${mat(['Từ Đức Dao','cha','đã mất','—'])}${mat(['Vương Vĩnh Đạt','mẹ','đã mất','—'])}</div><div class="mat">${mat(['Vô Danh','bạn','chưa thành gia','—'])}</div></div>`];
+  return ['1fr 1fr',`<div class="cot"><h4>Danh tiếng</h4>${o('Triều Đình','anh hùng (2)')}${o('Thiết Kiếm Môn','tội đồ (−1)')}</div><div class="cot"><h4>Quan hệ</h4>${o('Triều Đình','hảo cảm 8')}${o('Thiết Kiếm Môn','thù 3')}<h4>Nợ máu, treo thưởng</h4><div class="m">Không có.</div></div>`];
+ }},
+ cr:{ten:'Cảnh giới',tab:()=>['Cực Cảnh','Đại Tông Sư','Hóa Kình','Thông Mạch','Nội Tức','Ngoại Luyện','Phàm Phu'],dau:()=>cuoi()?4:6,ve:t=>{
+  const minh=cuoi()?'Nội Tức':'Phàm Phu', la=t===minh;
+  if(!la){const qua=['Phàm Phu','Ngoại Luyện'].includes(t)&&cuoi(); return ['1fr',`<div class="cot"><div class="bong">${NGOI()}<b style="font-size:18px">${t}</b><span class="m">${qua?'Đã đột phá':'Chưa tới. Qua được cảnh giới hiện tại mới biết rõ.'}</span></div></div>`];}
+  return ['1fr 250px',`<div class="cot"><div class="bong">${NGOI()}<b style="font-size:18px">${cuoi()?'Nội Tức · Cảm Khí':'Phàm Thể · Tầng 1'}</b><span class="m">nấc ${cuoi()?5:1}/19${cuoi()?' · Đan điền 62 % · Kinh mạch 38 % · Hô hấp 40 %':''}</span></div>
+    <div class="moc">${cuoi()?'<span style="left:50%">Vượt ngưỡng</span>':''}<div class="thanh"><i style="width:${cuoi()?46:12}%"></i></div><u style="left:12%">Cảm Khí</u>${cuoi()?'<u style="left:50%">Hành Khí</u><u style="left:88%">Tụ Khí</u>':''}</div>
+    <div class="nutr" style="justify-content:center">${nut('Tĩnh toạ · 3 giờ','','son')}${cuoi()?nut('Tu dài ngày')+nut('Vượt ngưỡng','vn')+nut('Đột phá','dp'):'<button class="nut" disabled>Đột phá · tu vi chưa đủ</button>'}</div></div>
+   <div class="cot"><h4>Đã mở</h4>${o('Võ kĩ',1)}${o('Ngoại công',cuoi()?3:1)}${cuoi()?o('Pháp bảo',1)+o('Nội lực','có'):''}<h4>Cảnh giới sau mở</h4><div class="m">${cuoi()?'Công pháp, ô pháp bảo thứ hai':'Ô ngoại công thứ hai'}</div>${cuoi()?li('Đang chờ hấp thụ','kinh mạch 30 %, ngồi tu thì nhanh hơn','tot'):''}</div>`];
+ }},
+ cp:{ten:'Công pháp',tab:()=>[],ve:()=>{
+  const c=cuoi(), lop=['','Võ kĩ','Ngoại công','Công pháp','Tâm pháp'][st.loc], L=(c?MON:MON.slice(0,2)).map((m,i)=>[m,i]).filter(x=>!lop||x[0][1]===lop);
+  const slot=(x,y,ten,i,khoa)=>`<button style="left:${x}%;top:${y}%" ${i!=null?`data-mon="${i}"`:''}><span class="tron ${khoa?'khoa':i==null?'trong':''}">${i!=null?`<img src="${ic(MON[i][7])}" alt="${MON[i][0]}" title="${MON[i][0]}">`:khoa||'trống'}</span>${ten}</button>`;
+  return ['minmax(0,1fr) minmax(0,1.25fr)',`<div class="cot"><div class="bx">${NGOI()}${slot(50,11,'Công pháp',c?2:null,c?null:'Nội Tức')}${slot(16,33,'Võ kĩ',0)}${slot(84,33,'Tâm pháp chính',null,'Thông Mạch')}${slot(16,70,'Ngoại công',1)}${slot(50,86,'Ngoại công',c?3:null,c?null:'Ngoại Luyện')}${slot(84,70,'Ngoại công',null,c?null:'Nội Tức')}</div>
+    <div class="m" style="text-align:center">${c?'Thức hải 112/128 · kình chính: Cương':'&nbsp;'}</div><div class="nutr" style="justify-content:center">${nut('Chuẩn bị trận','cbt','son')}</div></div>
+   <div class="cot">${nhom(['Tất cả','Võ kĩ','Ngoại công','Công pháp','Tâm pháp'])}<div class="the-mon">${L.map(([m,i])=>`<button data-mon="${i}"><span class="tron"><img src="${ic(m[7])}" alt=""></span><span><b>${m[0]}</b><small>${m[1]} · tầng ${m[2]}/9 · kình ${m[3]}${i<4?' · đang vận':''}</small></span></button>`).join('')||'<div class="m">Chưa có môn loại này.</div>'}</div></div>`];
+ }},
+ tui:{ten:'Túi đồ',tab:()=>[],ve:()=>{
+  const c=cuoi(), lop=['','Đan','Trang bị','Pháp bảo','Bí tịch','Nguyên liệu'][st.loc], L=(c?VAT:[VAT[0],VAT[2],VAT[5]]).map(v=>[v,VAT.indexOf(v)]).filter(x=>!lop||x[0][4]===lop);
+  const tr=(ten,h)=>`<button><span class="tron ${h?'':'trong'}">${h?`<img src="${ic(h)}" alt="">`:''}</span>${ten}</button>`;
+  return ['minmax(0,1fr) minmax(0,1.35fr)',`<div class="cot"><h4>Đang mang</h4><div class="o-tron">${tr('Vũ khí','ic_kiem')}${tr('Thú cưỡi')}${tr('Nhẫn trữ vật')}${tr('Đồ ẩn thân')}</div><h4>Pháp bảo</h4><div class="o-tron">${c?tr('Thanh Ngọc','ic_khi_van'):''}<button><span class="tron khoa">${c?'Thông Mạch':'Nội Tức'}</span>khóa</button></div>
+    <h4>Mang vào trận</h4><div class="luoi" style="grid-template-columns:repeat(4,58px);justify-content:center;background:none;border:0">${c?`<div class="vat"><img src="${ic('d_thuoc')}" alt=""><b>3</b></div><div class="vat la"><img src="${ic('d_thuoc')}" alt=""><b>1</b></div>`:''}<div class="vat"></div><div class="vat"></div></div>${c?o('Hộ thân','●●○')+hang('Liều đan',35,'35/100','do'):''}</div>
+   <div class="cot">${nhom(['Tất cả','Đan','Trang bị','Pháp bảo','Bí tịch','Nguyên liệu'])}<div class="luoi">${L.map(([v,i])=>`<button class="vat ${v[2]}" data-vat="${i}" title="${v[3]}"><img src="${ic(v[0])}" alt=""><b>${v[1]}</b></button>`).join('')}${Array((c?18:12)-L.length).fill('<div class="vat rong"></div>').join('')}</div><div class="m" style="text-align:right">Sức chứa ${c?'9/10':'3/6'} ô · bạc ${c?620:15}</div></div>`];
+ }},
+ nghe:{ten:'Nghề',tab:()=>['Rèn đúc','Luyện đan','Y thuật'],ve:t=>{
+  if(t!=='Rèn đúc'||!cuoi())return ['1fr',`<div class="cot"><div class="bong"><b>Chưa học nghề này.</b><span class="m">Tìm thầy ở các địa điểm có nghề này.</span></div></div>`];
+  return ['1fr 1fr',`<div class="cot"><h4>Công thức đã biết</h4>${li('Thiết kiếm','cần lò')}${li('Thiết thương','thiếu 2 quặng sắt')}</div><div class="cot"><h4>Rèn đúc</h4>${o('Bậc',1)}${o('Thầy','chưa theo ai')}${o('Lượt tháng này',2)}${o('Tư chất',30)}<div class="m day">Rèn tại nơi có lò.</div></div>`];
+ }},
+ cn:{ten:'Cơ nghiệp',tab:()=>['Nhà, đất','Tiền, nợ','Người làm'],ve:t=>{
+  if(t==='Nhà, đất')return ['1fr 1fr',`<div class="cot"><h4>Nhà · thôn Thanh Hà, mức 1</h4>${o('Người cùng','chỉ mình bạn')}${o('Kho lương','4 phần')}${o('Kho bạc',100)}${o('Mức ăn','thường')}<div class="nutr">${nut('Cất, rút')}${nut('Nâng nhà')}</div></div><div class="cot"><h4>Công trình</h4>${li('Chưa có','vườn thuốc · trại · phòng trọ · xưởng')}<div class="nutr">${nut('Dựng công trình')}</div></div>`];
+  if(t==='Tiền, nợ')return ['1fr 1fr',`<div class="cot">${o('Tiền gửi','300 · lãi 3/tháng')}${o('Đang nợ',0)}${o('Cho vay','50 (Ngưu)')}${o('Vốn góp','không')}</div><div class="cot"><div class="m">Gửi, rút, vay, trả làm tại địa điểm; ở đây chỉ xem.</div></div>`];
+  return ['1fr',`<div class="cot"><div class="bong"><b>Chưa thuê ai.</b><div class="nutr">${nut('Thuê người hầu')}${nut('Thuê hộ viện')}</div></div></div>`];
+ }}
+};
+const NUT=[['cp','Công pháp','ic_cong_phap'],['tui','Túi đồ','ic_tui_do'],['nghe','Nghề','ic_chuy'],['cn','Cơ nghiệp','ic_nha_tien'],['so','Sổ thiên cơ','ic_nhat_ky']];
+const POP={
+ mon:['Công pháp',()=>{const m=MON[st.mon]; return `<b style="font-size:17px">${m[0]}</b><div class="m">${m[1]} · kình ${m[3]}</div>${hang(`Tầng ${m[2]} → ${m[2]+1}`,m[4],m[4]+' %')}${o('Lên tầng cần',m[5])}${o('Bị động',m[6])}<div class="m">${m[1]==='Tâm pháp'?'Chính: tu luyện tăng nhẹ, chiến đấu tăng rất nhẹ. Phụ: tăng một tẹo.':'Tăng theo số lần dùng chiêu.'} Tham ngộ thì tự chọn môn.</div><div class="nutr">${nut('Tham ngộ · 3 giờ','','son')}${nut('Vận / thôi vận')}</div>`;}],
+ vat:['Vật phẩm',()=>{const v=VAT[st.vat]; return `<b style="font-size:17px">${v[3]}</b><div class="m">${v[4]} · còn ${v[1]}</div><div>${v[5]}</div><div class="nutr">${nut(v[4]==='Đan'?'Dùng':v[4]==='Bí tịch'?'Đọc':v[4]==='Nguyên liệu'?'Xem công thức':'Trang bị','','son')}${nut('Bỏ')}</div>`;}],
+ cs:['Chỉ số',chiSo],
+ vn:['Vượt ngưỡng',()=>`${o('Độ chắc','69 %')}<div class="m">Hỏng thì tháng sau thử lại, dễ hơn.</div><div class="nutr">${nut('Vận công (tự tay)','','son')}${nut('Tự vận')}</div>`],
+ dp:['Đột phá',()=>`${o('Tỉ lệ cộng','+5 % (đã hỏng 1 lần)')}${o('Điều kiện','✓ Thể chất 10 · ✗ tu vi đầy')}<div class="m">Vật hỗ trợ chọn từ Túi đồ.</div><div class="nutr">${nut('Chọn vật hỗ trợ')}<button class="nut son" disabled>Đột phá</button></div>`],
+ cbt:['Chuẩn bị trận',()=>`${li('1 · Lưu Thủy Chưởng','hồi 6 s · 20 nội lực')}${li('2 · Hắc Hổ Quyền','hồi 4 s · 12 Thế')}${o('Giữ Thế','30 %')}${o('Dùng thuốc','khi máu dưới 40 %')}`],
+ so:['Sổ thiên cơ (màn riêng)',()=>'Mô phỏng · Thiên Cơ · Nhật ký · Tin tức · Sổ tay · Sổ thú']
+};
+const cham=k=>cuoi()&&(k==='cr'||k==='nv')?'<span class="cho" title="có việc đang chờ"></span>':'';
+function ve(){
+  const c=cuoi();
+  document.querySelectorAll('[data-gd]').forEach(b=>b.classList.toggle('on',+b.dataset.gd===st.gd));
+  $('#hud').innerHTML=canhHtml()+`<button class="avt" data-man="nv">${HINH}</button><button class="cgn" data-man="cr">${c?'Nội Tức · Cảm Khí':'Phàm Thể'}${cham('cr')}</button>
+   <div class="tt"><b>${c?'Tháng 14 · Bạc 620':'Tháng 1 · Bạc 15'}</b>${hang('Khí huyết',c?68:100,c?'410/600':'300/300','do')}${c?hang('Nội lực',90,'198/220','lam'):''}${hang('Tinh lực',c?57:76,c?'74/130':'80/105','luc')}</div>
+   <div class="nut-man">${NUT.filter(n=>c||n[0]!=='cn').map(([k,t,i])=>`<button ${k==='so'?'data-pop="so"':`data-man="${k}"`}><i><img src="${ic(i)}" alt=""></i>${t}</button>`).join('')}</div>`;
+  document.body.classList.toggle('mo-man',!!st.man);
+  if(!st.man)return;
+  const M=MAN[st.man], tabs=M.tab(); if(st.tab>=tabs.length)st.tab=0;
+  $('#dau').innerHTML=`<button data-ve>‹ Quay lại</button><b>${M.ten}</b><span>${c?'Tháng 14 · Bạc 620':'Tháng 1 · Bạc 15'}</span>`;
+  $('#tab').innerHTML=tabs.map((x,i)=>`<button data-tab="${i}" class="${i===st.tab?'on':''} ${st.man==='cr'&&i<(c?4:6)?'mo-ta':''}">${x}${st.man==='cr'&&c&&i>4?' ✓':''}</button>`).join('')+`<button class="chi-so" data-pop="cs">Xem chỉ số</button>`;
+  const [cot,html]=M.ve(tabs[st.tab]); $('#than').style.gridTemplateColumns=cot; $('#than').innerHTML=html;
+}
+window.__d=1;
+const pop=k=>{const p=$('#pop'); if(!k)return p.classList.remove('mo'); const d=p.firstElementChild; d.className=k==='cs'?'rong':''; d.innerHTML=`<h3>${POP[k][0]}<button class="nut" data-x>✕</button></h3>${POP[k][1]()}`; p.classList.add('mo');};
+const mo=k=>{st.man=k; st.loc=0; st.tab=k&&MAN[k].dau?MAN[k].dau():0; pop(); ve();};
+</script><script src="xem/d_canh.js"></script><script>
+addEventListener('click',e=>{const b=e.target.closest('button'); if(e.target.id==='pop'||(b&&b.hasAttribute('data-x')))return pop(); if(!b)return; const d=b.dataset;
+  if(d.gd!==undefined){st.gd=+d.gd; mo(st.man);}
+  else if(d.man)mo(d.man);
+  else if(b.hasAttribute('data-ve'))mo('');
+  else if(d.tab!==undefined){st.tab=+d.tab; ve();}
+  else if(d.loc!==undefined){st.loc=+d.loc; ve();}
+  else if(d.mon!==undefined){st.mon=+d.mon; pop('mon');}
+  else if(d.vat!==undefined){st.vat=+d.vat; pop('vat');}
+  else if(d.pop)pop(d.pop);});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return; if($('#pop.mo'))pop(); else mo('');});
+(async()=>{
+  const h=location.hash.slice(1); if(h==='dau'){st.gd=0; ve();} else if(MAN[h])mo(h); else canhNoi(h);
+  if(window.Ghep2){const c=await Ghep2.ve({id:'hero',hero:true,cv:'Thợ rèn',gioi:'nam',tuoi:'lon'},'toan'); HINH=`<img src="${c.toDataURL('image/webp',.9)}" alt="">`; ve();
+    for(const [ten,cv,gioi,tuoi] of [['Trần Văn Lý','Lý trưởng','nam','gia'],['Lâm Tiểu Nhu','Thầy thuốc','nu','tre'],['Bạch Nương','Chủ quán','nu','lon'],['Hứa Đại Ngưu','Thợ săn','nam','lon'],['Triệu Hắc','Du côn','nam','tre'],['Từ Đức Dao','Nông dân','nam','gia'],['Vương Vĩnh Đạt','Nông dân','nu','gia']]){
+      const x=await Ghep2.ve({id:ten,ten,cv,gioi,tuoi},'toan'); MAT[ten]=`<img src="${x.toDataURL('image/webp',.85)}" alt="">`;}
+    MAT['Vô Danh']=HINH; ve(); await canhMat();}
+})();
+</script></body></html>

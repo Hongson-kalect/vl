@@ -21,7 +21,7 @@ em.cong{font-style:normal;font-size:11.5px;color:#4f7a3a}
   const DAI=[['Phàm Phu',1],['Ngoại Luyện',3],['Nội Tức',3],['Thông Mạch',4],['Hóa Kình',4],['Đại Tông Sư',3],['Cực Cảnh',1]];
   window.truc19=nac=>{let n=0; return `<div class="truc">${DAI.map(([ten,so])=>{const o=Array.from({length:so},()=>{n++; return `<u class="${n<nac?'qua':n===nac?'day':''}" title="nấc ${n}"></u>`;}).join(''); const o2=nac>n-so&&nac<=n; return `<div class="${o2?'o2':''}" style="flex:${Math.max(so,2.2)}"><i>${o}</i><small title="${ten}">${ten}</small></div>`;}).join('')}</div>`;};
 
-  const MAU=[['A','xem/menu_nguoi_choi.html'],['B','xem/menu_nguoi_choi_b.html'],['C','xem/menu_nguoi_choi_c.html']];
+  const MAU=[['A','xem/menu_nguoi_choi.html'],['B','xem/menu_nguoi_choi_b.html'],['C','xem/menu_nguoi_choi_c.html'],['D','xem/menu_nguoi_choi_d.html']];
   window.thanhSoSanh=(toi)=>{
     document.body.insertAdjacentHTML('beforeend',`<div class="so-sanh">${MAU.map(([m,u])=>`<a class="${m===toi?'on':''}" data-mau="${u}" href="${u}">Mẫu ${m}</a>`).join('')}<button data-gd="0">Đầu game</button><button data-gd="1">Cuối game</button></div><button class="mo-lai">Mở menu (Esc)</button>`);
     // giữ thẻ và đầu / cuối game khi đổi mẫu
@@ -29,6 +29,6 @@ em.cong{font-style:normal;font-size:11.5px;color:#4f7a3a}
   };
   const lat=()=>document.body.classList.toggle('dong-menu');
   // script này nạp trước script của trang: còn bảng đè thì để trang tự đóng, hết rồi mới đóng menu
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('.pop.mo'))lat();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!window.tuLoEsc&&!document.querySelector('.pop.mo'))lat();});
   addEventListener('click',e=>{if(e.target.closest('.dong,.mo-lai'))lat();});
 })();

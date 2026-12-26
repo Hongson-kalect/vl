@@ -1617,3 +1617,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-26] Chốt: đồ ẩn thân là trang bị (Hành trang), không phải nút riêng — ghi ở the_gioi/191, 192; mã chưa sửa.
 - [2026-12-26] Mẫu menu B theo khung Gemini (demo/xem/menu_nguoi_choi_b.html), để so với mẫu A; chưa chọn.
 - [2026-12-26] Ba mẫu menu người chơi để so (demo/xem/menu_nguoi_choi.html = A, _b = B, _c = C theo 8 nhóm của ChatGPT, đã vá đồ ẩn thân / Tham ngộ / tâm tính) + menu_chung.js (nút đổi mẫu, đầu/cuối game, chấm việc chờ, trục 19 nấc, Esc). Dữ liệu giả, chưa nối game. Chờ người dùng chọn.
+- [2026-12-26] Mẫu D (demo/xem/menu_nguoi_choi_d.html + d_canh.js): dựng lại theo Quỷ Cốc Bát Hoang — phố có nhà, 5 cảnh quán có người đứng quầy, hàng «người ở đây», menu cuộn tranh; chất liệu vẽ tools/anh/t318_da_menu.py -> demo/ui/da/ (da.css). Dữ liệu giả, chưa nối game. Chờ người dùng duyệt.

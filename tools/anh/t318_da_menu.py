@@ -1,0 +1,66 @@
+# Vẽ chất liệu giao diện menu (giấy, trục cuộn, vệt mực, vòng ô, gỗ, người ngồi thiền, núi mờ) -> demo/ui/da/
+# Chạy: python tools/anh/t318_da_menu.py [ten ...]   (không tên = vẽ hết)
+import os, sys
+from PIL import Image, ImageOps, ImageFilter
+sys.path.insert(0, os.path.dirname(__file__))
+import comfy
+
+RA = os.path.join(os.path.dirname(__file__), '..', '..', 'demo', 'ui', 'da')
+os.makedirs(RA, exist_ok=True)
+
+def tach_trang(im, nguong=238):
+    """Nền trắng -> trong suốt, loang từ mép vào (giữ chỗ sáng nằm trong hình)."""
+    from PIL import ImageDraw
+    g = im.copy()
+    w, h = g.size
+    moc = [(x, y) for x in range(0, w, 16) for y in (0, h - 1)] + [(x, y) for y in range(0, h, 16) for x in (0, w - 1)] + [(w // 2, h // 2)]
+    for p in moc:
+        if min(g.getpixel(p)) >= nguong:
+            ImageDraw.floodfill(g, p, (255, 0, 255), thresh=28)
+    a = Image.new('L', (w, h), 255)
+    a.putdata([0 if px == (255, 0, 255) else 255 for px in g.getdata()])
+    a = a.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
+    out = im.convert('RGBA'); out.putalpha(a)
+    return out.crop(a.point(lambda v: 255 if v > 20 else 0).getbbox())
+
+def muc_trong(im, mau, he=1.25):
+    """Mực đen trên trắng -> hình một màu, độ đậm thành độ trong."""
+    a = ImageOps.invert(im.convert('L')).point(lambda v: 0 if v < 18 else min(255, int(v * he)))
+    out = Image.new('RGBA', im.size, mau + (0,)); out.putalpha(a)
+    return out.crop(a.getbbox())
+
+VE = {
+ 'giay':  (768, 768, 3, 'seamless flat texture of aged Chinese xuan rice paper, warm pale ivory, very subtle fibers and faint stains, evenly lit, top-down, no objects, no text, no border'),
+ 'go':    (768, 768, 5, 'seamless flat texture of dark lacquered rosewood, deep brown, fine straight grain, evenly lit, top-down, no objects, no text'),
+ 'truc':  (256, 1024, 11, 'a single vertical wooden scroll roller pillar of an ancient Chinese hanging scroll, dark carved wood wrapped with olive brocade, bronze caps at top and bottom, centered, plain pure white background, hand painted game UI asset, no text'),
+ 'vet':   (1024, 256, 7, 'a single horizontal thick black ink brush stroke, dry brush edges, Chinese calligraphy stroke, centered on pure white background, nothing else, no text'),
+ 'vong':  (512, 512, 9, 'a single ornate antique gold circular ring frame, thick engraved bronze-gold hoop, empty pure white center, front view, centered on pure white background, hand painted game UI icon, no text'),
+ 'thien': (768, 768, 21, 'solid black ink wash silhouette of a wuxia cultivator sitting cross-legged in meditation, topknot hair, loose robe, front view, soft ink mist around the base, pure white background, no face details, no text'),
+ 'nui':   (1344, 576, 31, 'very faint pale ink wash landscape of distant misty mountains and a few pine branches, Chinese shuimo painting, mostly empty white sky, light grey, no people, no text, no seal'),
+ # cảnh trong quán (nhìn thẳng), quầy, và nhà ở phố
+ **{f'canh_{k}': (1344, 768, h, f'interior of an ancient Chinese {v}, straight front view like a side-scrolling stage set, wooden beams and tiled eave along the top, clear empty floor in front, warm dim lantern light, hand painted ink and watercolor game background, no people, no text, no signboard') for k, h, v in [
+   ('tuu', 41, 'wine tavern with shelves of large clay wine jars with red paper and low wooden tables'),
+   ('tro', 42, 'inn lobby with lattice wooden doors, a staircase, teapot table and red lanterns'),
+   ('y', 43, 'herbal medicine shop with a wall of small herb drawers, hanging dried herbs and ceramic jars'),
+   ('cho', 44, 'general goods merchant shop with shelves of boxes, scrolls, baskets and crates'),
+   ('sach', 45, 'library pavilion with tall bookshelves full of bound books and scrolls, a wooden ladder')]},
+ 'quay': (768, 512, 51, 'a single ancient Chinese wooden shop counter desk with carved panels, straight front view, centered on pure white background, hand painted game asset, nothing on it, no text'),
+ **{f'nha_{k}': (768, 768, h, f'a single small ancient Chinese {v} building, straight front view, dark tiled curved roof, hand painted ink and watercolor game asset, isolated on pure white background, no people, no text') for k, h, v in [
+   ('tuu', 61, 'wine tavern with red wine jars at the door'), ('tro', 62, 'two storey inn with red lanterns'), ('y', 63, 'herbal medicine shop with drying herbs'), ('cho', 64, 'market stall shop with awning and goods'), ('sach', 65, 'three storey library pagoda pavilion')]},
+}
+
+def xu_ly(ten, im):
+    if ten in ('giay', 'go', 'nui') or ten.startswith('canh_'):
+        im.save(os.path.join(RA, ten + '.webp'), quality=84); return
+    if ten == 'vet': out = muc_trong(im, (30, 22, 14))
+    elif ten == 'thien': out = muc_trong(im, (38, 30, 22), 1.1)
+    else: out = tach_trang(im)
+    out.save(os.path.join(RA, ten + '.webp'), quality=90)
+
+if __name__ == '__main__':
+    goc = os.path.join(RA, '_goc'); os.makedirs(goc, exist_ok=True)
+    for ten in (sys.argv[1:] or VE):
+        w, h, hat, p = VE[ten]
+        f = os.path.join(goc, f'{ten}_{hat}.png')
+        im = Image.open(f).convert('RGB') if os.path.exists(f) else comfy.gen(p, w, h, seed=hat)
+        im.save(f); xu_ly(ten, im); print(ten, flush=True)
