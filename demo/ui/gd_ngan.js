@@ -110,7 +110,7 @@
   }
   GDN.ho = (hangNut, chiTiet) => {
     const p = pct(), t = dangTab(), rieng = t === 'qh' || t === 'nha';
-    if (rieng) { const d = document.createElement('div'); d.innerHTML = chiTiet; return `<div class="gd-nd gd-rong"><div class="gd-than gd-ct2">${d.lastElementChild ? d.lastElementChild.innerHTML : chiTiet}</div></div>`; }
+    if (rieng) { const d = document.createElement('div'); d.innerHTML = chiTiet; if (t === 'qh') theNguoi(d.lastElementChild || d); return `<div class="gd-nd gd-rong"><div class="gd-than gd-ct2">${d.lastElementChild ? d.lastElementChild.innerHTML : chiTiet}</div></div>`; }
     if (t === 'cs') return `<div class="gd-nd gd-rong"><div class="gd-than">${chiSo()}</div></div>`;
     const d = document.createElement('div'); d.innerHTML = chiTiet;
     const than = t === 'tq' ? tongQuan(hangNut) : `<div class="gd-ct2">${d.lastElementChild ? d.lastElementChild.innerHTML : chiTiet}</div>`;
@@ -118,6 +118,20 @@
     const tabs = `<div class="gd-tabs">${TAB.map(x => `<button class="${x[0] === t ? 'on' : ''}" ${x[0] === 'tq' ? `data-gd="${x[0]}"` : `data-hs="${x[0]}"`}>${x[1]}</button>`).join('')}</div>`;
     return `<div class="gd-nd${ben ? '' : ' gd-rong'}">${tabs}<div class="gd-hai">${ben}<div class="gd-than">${than}</div></div></div>`;
   };
+  // «Người đã biết bạn»: thẻ chân dung thay cho danh sách chữ (cùng điều kiện, cùng thứ tự với ngan_keo.js)
+  function theNguoi(goc) {
+    const h = [...goc.querySelectorAll('h3')].find(x => /Người đã biết bạn/.test(x.textContent)); if (!h) return;
+    const ds = NPCS.filter(p => !p.vo && (p.hc || p.th || nhanRaNpc(p))), o = [...goc.children].slice([...goc.children].indexOf(h) + 1).slice(0, ds.length);
+    if (!ds.length || o.length !== ds.length) return;
+    const luoi = document.createElement('div'); luoi.className = 'cu-luoi';
+    o.forEach((d, i) => {
+      const p = ds[i], tag = d.querySelector('.tag'), b = document.createElement('button');
+      b.className = 'cu-the'; b.dataset.nguoi = p.id; b.title = d.textContent.replace(/\s+/g, ' ').trim();
+      b.innerHTML = `<span class="cu-mat"><span class="cdp" data-cd="${p.id}" data-k="bust"></span></span><b>${esc(p.ten)}</b><small>${esc(p.cv || '')}</small>${tag ? tag.outerHTML : ''}`;
+      d.remove(); luoi.appendChild(b);
+    });
+    h.after(luoi);
+  }
   function ganHs(nt) {
     nt.querySelectorAll('[data-gd]').forEach(b => b.onclick = () => { U.st.gdHs = b.dataset.gd; U.st.tabHs = 'chi_so'; U.ngan.ve(); nt.scrollTop = 0; });
     const hang = nt.querySelector('#b_at') && nt.querySelector('#b_at').closest('.row'); if (!hang || hang.querySelector('.gd-chon')) return;
@@ -127,7 +141,7 @@
     if (the.length) them('Thể hiện', the.map(b => [b.dataset.the, b.textContent]), String(CY.eff()), v => the.find(b => b.dataset.the === v).click());
   }
   function gan() {
-    const nt = U.el.ngan.querySelector('.nt'); if (nt && U.st.ngan === 'hs') return ganHs(nt); if (!nt || U.st.ngan !== 'tui') return;
+    const nt = U.el.ngan.querySelector('.nt'); if (nt && U.st.ngan === 'hs') { nt.querySelectorAll('[data-nguoi]').forEach(b => b.onclick = () => { if (window.XEMNG) { U.ngan.dong(); XEMNG.mo(+b.dataset.nguoi); } }); return ganHs(nt); } if (!nt || U.st.ngan !== 'tui') return;
     nt.querySelectorAll('[data-nhom]').forEach(b => b.onclick = () => { U.st.gdLoc = b.dataset.nhom; U.ngan.ve(); });
     nt.querySelectorAll('[data-ov]').forEach(b => b.onclick = () => {
       U.st.gdVat = b.dataset.kv;
