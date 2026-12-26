@@ -48,12 +48,11 @@ Người chơi là một người thường, xuất thân thấp, tư chất ké
 | Danh vọng | số + lời + vùng: 12, có chút tiếng ở Đại Dực | luôn |
 | Sát khí | 2.0, tan sau 4 tháng; kèm số người đang lần theo | có sát khí |
 | Thể hiện thực lực | chọn 1: thu liễm / bình thường / phát lực / uy áp; kèm «người ngoài thấy cảnh giới nào» | mở sau khi bị chú ý |
-| Mặc đồ ẩn thân | bật/tắt, chỉ số −20% | luôn |
 | Trạng thái: thương, đói, tâm trạng, bệnh, buff, debuff, thai kỳ | tên + tác dụng + còn mấy tháng | khi đang có |
 | Người đời nói gì về bạn | «hào phóng (3 người tin)»; tiếng xấu theo loại: ăn chặn 3 | có người nói |
 | Dấu ấn (tiểu sử) | ân nghĩa, tội, quyết định lớn: tháng + mô tả | có dấu ấn |
 
-**Thao tác:** đổi mức thể hiện; mặc/bỏ đồ ẩn thân.
+**Thao tác:** đổi mức thể hiện.
 
 ## 3. Cảnh giới và tu hành
 
@@ -139,7 +138,7 @@ Trận đấu chạy thời gian thực, chiêu tự ra theo thiết lập trư�
 | Dữ liệu | Dạng / ví dụ |
 |---|---|
 | Số ô túi | 5/20 (tăng nhờ nhẫn trữ vật) |
-| Đang trang bị | vũ khí, thú cưỡi, nhẫn trữ vật |
+| Đang trang bị | vũ khí, thú cưỡi, nhẫn trữ vật, đồ ẩn thân (đang mặc thì người khác không nhận ra, chỉ số −20%) |
 | Pháp bảo đang đeo | ô 1..n, dòng tác dụng, ô khoá theo đại cảnh giới |
 | Hộ thân | số lần còn (●●○) |
 | Danh sách vật | tên, màu/giai, số lượng, loại (đan, dược liệu, khoáng, thịt, bí tịch, pháp bảo, đồ nhiệm vụ…) |
