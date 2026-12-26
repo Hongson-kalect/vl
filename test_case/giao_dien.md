@@ -155,7 +155,7 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 | # | Làm gì | Mong đợi | Kiểm |
 |---|---|---|---|
 | H1 | Phố: bấm khách điếm | Tiểu nhị nhỏ cỡ chân dung mình ở góc phải dưới (thay hai cụm nút HUD), lời chào ở **bên trái** người, nút «Hỏi thăm» nhỏ màu mực dưới thân; không che nút việc | ✅ 1280×800 · ◐ 812×375 (lời chào lấn nhẹ lưới nút) |
-| H2 | Bấm «Hỏi thăm» | Lớp phủ tối toàn màn; danh sách trượt từ phải vào: một list, 9 câu chung trên, 7 câu vùng dưới, không thanh cuộn; nút «Hỏi thăm» ẩn | ✅ |
+| H2 | Bấm «Hỏi thăm» | Lớp phủ tối toàn màn; danh sách trượt từ phải vào: một list, câu chung trên, câu vùng dưới (mỗi loại người một bộ; căn cốt, bình cảnh, bậc võ giả, cách mạnh lên thì ai cũng có), không thanh cuộn; nút «Hỏi thăm» ẩn | ✅ |
 | H3 | Bấm một câu | Trả lời hiện ở khung bên trái tiểu nhị, câu đang chọn tô đen; không thiếu khoá chữ | ✅ |
 | H4 | Bấm ngoài danh sách (lớp phủ) / Esc | Chỉ đóng hỏi thăm, bảng khách điếm còn; bấm ra ngoài lần nữa mới đóng bảng, nút HUD hiện lại | ✅ (Esc ⬜) |
 | H5 | Vùng nấc khác, làng không có sản vật, không có thú | Câu trả lời vẫn đúng nghĩa | ⬜ |
@@ -163,4 +163,8 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 | H7 | Nút việc | Nền trắng chữ đen viền vàng (phố và trong nhà); nút khoá xám | ✅ phố · ⬜ trong nhà |
 
 Khung: nền giấy vàng, viền đen đơn, mép trắng mảnh (người dùng chọn 2026-12-26).
-Tạm / chưa làm: hình tiểu nhị ghép lớp (chưa vẽ riêng; mặt giống nhau ở mọi ván); mới có ở khách điếm, chưa hiện khi đã vào trong nhà. Tắt: `?hoi=0`.
+| H8 | Bấm khách điếm, chợ, y quán, lò rèn, bãi luyện võ, văn phòng thế lực | Đúng người đứng quầy (hình riêng vẽ một lần), lời chào và câu hỏi theo nghề | ✅ ai đứng đâu ở một làng · ◐ mới xem hình ở khách điếm, y quán, lò rèn, chợ |
+| H9 | Cổng, nha môn, miếu, bến tàu, trận truyền tống, chợ đen, công pháp các, trân bảo các, kho, mỏ, sơn môn (cần tới trấn, thành) | Đúng người, câu trả lời đúng nghĩa | ⬜ |
+
+Hình: `demo/xem/npc_quay/*.webp`, 16 người, vẽ bằng `tools/anh/t317_npc_quay.py`. Ai biết gì và cách tính: `demo/ui/hoi_tin.js`.
+Chưa làm: chưa hiện khi đã vào trong nhà; nơi đã có người thật đứng đầu (nhà trưởng thôn, võ quán) thì không có người đứng quầy. Tắt: `?hoi=0`.

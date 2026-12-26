@@ -8,9 +8,8 @@ html:has(#hoi-tham:not([hidden])) #u-khung #qc-hang,html:has(#hoi-tham:not([hidd
 #hoi-tham.mo .phu{opacity:.55;pointer-events:auto}
 #hoi-tham .nguoi{position:absolute;right:14px;bottom:8px;display:flex;align-items:flex-end;gap:10px}
 #hoi-tham .than{display:flex;flex-direction:column;align-items:center;gap:3px;width:112px}
-#hoi-tham .hinh{width:110px;height:132px;display:flex;justify-content:center;align-items:flex-end}
-#hoi-tham .hinh .cdp{width:auto!important;height:100%!important;aspect-ratio:528/720;max-width:100%}
-#hoi-tham .hinh img{object-fit:contain!important;object-position:50% 100%!important}
+#hoi-tham .hinh{width:120px;height:148px;display:flex;justify-content:center;align-items:flex-end}
+#hoi-tham .hinh img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 3px 6px #0008)}
 /* nút hỏi thăm: cùng dáng thẻ nhọn của nút việc, màu mực cho chìm hơn */
 html #u-khung #hoi-tham .hoi{pointer-events:auto;cursor:pointer;background:none;color:#d8d0bd;font:500 12px/1.2 Alegreya,serif;min-height:26px;padding:0 6px;border:solid transparent;border-width:0 12px;
   border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='48' preserveAspectRatio='none'%3E%3Cpath d='M13 1H51L63 24L51 47H13L1 24Z' fill='%231f2928' fill-opacity='.85' stroke='%23c9a45a' stroke-opacity='.7' stroke-width='1.6'/%3E%3C/svg%3E") 0 16 fill / 0 12px stretch}
@@ -37,7 +36,7 @@ html #u-khung #hoi-tham .ds button.on{background:#141414;color:#fff}
 @media (max-height:500px){
   #hoi-tham .nguoi{right:6px;bottom:4px;gap:8px}
   #hoi-tham .than{width:86px}
-  #hoi-tham .hinh{width:76px;height:88px}
+  #hoi-tham .hinh{width:84px;height:100px}
   html #u-khung #hoi-tham .hoi{font-size:11px;min-height:22px}
   #hoi-tham .loi{width:170px;margin-bottom:34px;padding:5px 8px 7px}
   #hoi-tham.mo .loi{width:360px;margin-bottom:12px}
