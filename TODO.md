@@ -1615,3 +1615,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-26: đề xuất menu người chơi dựng mới (6 thẻ, luật bảng đè) ở the_gioi/191 + mẫu bấm được demo/xem/menu_nguoi_choi.html; chờ duyệt, chưa nối ván chơi.
 - [2026-12-26] Menu người chơi: the_gioi/192 (danh sách dữ liệu tự đứng được để đưa AI khác); chốt cách công pháp tăng (ghi ở 191/192, chưa sửa mã).
 - [2026-12-26] Chốt: đồ ẩn thân là trang bị (Hành trang), không phải nút riêng — ghi ở the_gioi/191, 192; mã chưa sửa.
+- [2026-12-26] Mẫu menu B theo khung Gemini (demo/xem/menu_nguoi_choi_b.html), để so với mẫu A; chưa chọn.
