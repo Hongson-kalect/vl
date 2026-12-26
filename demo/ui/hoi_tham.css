@@ -1,30 +1,32 @@
-/* Người đón khách + bảng «Hỏi thăm»: nửa phải màn, không đè cột nút việc ở giữa (ui/hoi_tham.js) */
-#gdpho .don{position:absolute;z-index:41;right:24px;top:118px;bottom:132px;width:min(300px,calc(50% - 224px));display:flex;flex-direction:column;justify-content:flex-end;color:#2a2219}
-#gdpho .don .hinh{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+/* Người đón khách + «Hỏi thăm»: góc phải dưới, thay chỗ hàng nút HUD; nhỏ cỡ chân dung người chơi (ui/hoi_tham.js) */
+#gdpho .don{position:absolute;z-index:41;right:16px;bottom:10px;top:110px;width:min(290px,calc(50% - 224px));display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;gap:4px;color:#2a2219;pointer-events:none}
+#gdpho .don>*{pointer-events:auto}
+/* khung bảng mở: ẩn hai cụm nút góc phải dưới; bấm ra ngoài là hiện lại */
+html:has(#gdpho:not([hidden]) .don) #u-khung #qc-hang,html:has(#gdpho:not([hidden]) .don) #u-khung #qc-to{visibility:hidden}
+#gdpho .don .hinh{flex:none;width:110px;height:132px;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
 #gdpho .don .hinh .cdp{width:auto!important;height:100%!important;aspect-ratio:528/720;max-width:100%}
 #gdpho .don .hinh img{object-fit:contain!important;object-position:50% 100%!important}
-#gdpho .don.mo .hinh{flex:0 0 22%}
-#gdpho .don .hop{position:relative;background:#f4ead6f2;border:1px solid #c9a45a;border-radius:10px;padding:8px 10px 10px;box-shadow:0 4px 14px #0006;display:flex;flex-direction:column;gap:6px;min-height:0;margin-top:-14px}
-#gdpho .don.mo .hop{flex:0 1 auto;margin-top:0}
-#gdpho .don b{font-size:14px;color:#6b4a14}
-#gdpho .don p{margin:0;font-size:13.5px;line-height:1.45;overflow:auto;min-height:0}
+#gdpho .don .hop{position:relative;align-self:stretch;flex:0 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #c9a45a;border-radius:12px;padding:8px 10px 10px;margin-bottom:8px;box-shadow:0 4px 14px #0006}
+/* đuôi bong bóng chỉ xuống đầu người nói */
+#gdpho .don .hop::after{content:'';position:absolute;right:48px;bottom:-7px;width:12px;height:12px;background:#fff;border-right:1px solid #c9a45a;border-bottom:1px solid #c9a45a;rotate:45deg}
+#gdpho .don b{font-size:13px;color:#6b4a14}
+#gdpho .don p{margin:0;font-size:13px;line-height:1.45;overflow:auto;min-height:0}
+#gdpho .don p:has(+.ds){flex:none}
 #gdpho .don p em{display:block;font-style:normal;font-weight:600;margin-bottom:4px;color:#6b4a14}
-#gdpho .don button{font:inherit;cursor:pointer;border:1px solid #c9a45a;border-radius:6px;background:#fffaf0;color:#2a2219}
-#gdpho .don .chinh{flex:none;align-self:center;min-width:130px;padding:7px 16px;background:#21302e;color:#f4ead6;font-weight:600;font-size:14px}
-#gdpho .don .thoi{position:absolute;right:8px;top:6px;padding:2px 10px;font-size:12px}
-#gdpho .don .ds{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:4px;scrollbar-width:thin}
+#gdpho .don button{font:inherit;cursor:pointer;border:1px solid #c9a45a;border-radius:6px;background:#fff;color:#141414}
+#gdpho .don .chinh{flex:none;width:110px;padding:5px 6px;border-radius:15px;font-weight:700;font-size:13px;box-shadow:0 2px 6px #0006}
+#gdpho .don .thoi{position:absolute;right:8px;top:6px;padding:1px 10px;font-size:12px}
+#gdpho .don .ds{flex:0 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:4px;scrollbar-width:thin}
 #gdpho .don .ds h4{margin:4px 0 0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a6d35}
-#gdpho .don .ds button{flex:none;text-align:left;padding:6px 9px;font-size:13px;line-height:1.3}
-#gdpho .don .ds button:hover{background:#efe0bd}
-/* mở danh sách trên màn thấp: khung ăn hết chiều cao, bỏ hình */
+#gdpho .don .ds button{flex:none;text-align:left;padding:5px 9px;font-size:12.5px;line-height:1.3}
+#gdpho .don .ds button:hover{background:#f3e9d0}
 @media (max-height:500px){
-  /* màn thấp: tạm ẩn nút tròn to và nút rời ở góc phải cho khung khỏi đè; bấm ra ngoài là hiện lại */
-  html:has(#gdpho:not([hidden]) .don) #u-khung #qc-to,html:has(#gdpho:not([hidden]) .don) #u-khung #u-ra{visibility:hidden}
-  #gdpho .don{right:6px;top:74px;bottom:66px;width:calc(50% - 192px)}
-  #gdpho .don.mo{top:8px;bottom:8px}
-  #gdpho .don.mo .hinh{display:none}
+  #gdpho .don{right:6px;bottom:6px;top:54px;width:calc(50% - 192px)}
+  #gdpho .don .hinh{width:76px;height:88px}
+  #gdpho .don .hop{padding:6px 8px 8px}
+  #gdpho .don .hop::after{right:32px}
   #gdpho .don b{font-size:12px}
   #gdpho .don p{font-size:11.5px;line-height:1.35}
-  #gdpho .don .chinh{font-size:12px;padding:4px 10px;min-width:100px}
-  #gdpho .don .ds button{font-size:11.5px;padding:5px 7px}
+  #gdpho .don .chinh{width:86px;font-size:11.5px;padding:3px 4px}
+  #gdpho .don .ds button{font-size:11.5px;padding:4px 7px}
 }

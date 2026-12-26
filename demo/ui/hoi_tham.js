@@ -1,4 +1,4 @@
-/* Người đón khách ở một địa điểm (đứng bên phải bảng việc) và bảng «Hỏi thăm».
+/* Người đón khách ở một địa điểm (góc phải dưới, thay chỗ hàng nút HUD: thoại trên đầu, nút hỏi dưới thân) và bảng «Hỏi thăm».
    Người này không phải NPC của thế giới: không chỉ số, không tên riêng, chỉ để hỏi đáp. Hỏi không tốn bạc, tinh lực.
    Câu chữ ở the_gioi/du_lieu/loi/vi/hoi_tham.json; số và tên món đọc từ dữ liệu đang chạy, không chép tay. File này chỉ ĐỌC, không đổi thế giới. */
 (function () {
@@ -82,13 +82,12 @@
     const tl = st.q ? hoi(st.q) : null;
     const loi = tl ? `<em>${esc(tl.q)}</em>${esc(tl.a)}` : esc(st.mo ? t('moi_hoi') : LOI.t('ht.' + ai + '.chao'));
     const nut = (k, chu) => `<button data-hoi="${k}">${esc(chu)}</button>`;
-    let duoi;
-    if (!st.mo) duoi = `<button class="chinh" data-hoi="mo">${esc(t('nut'))}</button>`;
-    else if (st.q) duoi = `<button class="chinh" data-hoi="lui">${esc(t('lui'))}</button>`;
-    else duoi = `<div class="ds"><h4>${esc(t('nhom.vung'))}</h4>${VUNG.map(([id, , b]) => nut('v:' + id, t('q.' + id, b ? b() : undefined))).join('')}<h4>${esc(t('nhom.chung'))}</h4>${CHUNG.map(id => nut('c:' + id, t('c.' + id))).join('')}</div>`;
-    const x = st.mo ? `<button class="thoi" data-hoi="thoi">${esc(t('thoi'))}</button>` : '';
+    // thoại (và danh sách câu hỏi) ở trên đầu, nút ở dưới thân
+    const ds = st.mo && !st.q ? `<div class="ds"><h4>${esc(t('nhom.vung'))}</h4>${VUNG.map(([id, , b]) => nut('v:' + id, t('q.' + id, b ? b() : undefined))).join('')}<h4>${esc(t('nhom.chung'))}</h4>${CHUNG.map(id => nut('c:' + id, t('c.' + id))).join('')}</div>` : '';
+    const [k, chu] = !st.mo ? ['mo', t('nut')] : st.q ? ['lui', t('lui')] : ['thoi', t('thoi')];
+    const x = st.q ? `<button class="thoi" data-hoi="thoi">${esc(t('thoi'))}</button>` : '';
     const p = { id: 'don_' + ai, ten: LOI.t('ht.' + ai + '.ten'), cv: 'tiểu nhị', gioi: 'nam', tuoi: 'lon', coDinh: true };
-    return `<div class="hinh">${window.cdFull ? cdFull(p) : ''}</div><div class="hop"><b>${esc(p.ten)}</b>${x}<p>${loi}</p>${duoi}</div>`;
+    return `<div class="hop"><b>${esc(p.ten)}</b>${x}<p>${loi}</p>${ds}</div><div class="hinh">${window.cdFull ? cdFull(p) : ''}</div><button class="chinh" data-hoi="${k}">${esc(chu)}</button>`;
   }
   window.HOITHAM = {
     // gọi mỗi lần bảng phố vẽ lại; q = nơi đang mở (null là đóng)
@@ -104,7 +103,10 @@
         e.stopPropagation();   // bấm trong khung này không tính là «bấm ra ngoài»
         const b = e.target.closest('button[data-hoi]'); if (!b) return; const k = b.dataset.hoi;
         if (k === 'mo') st.mo = true; else if (k === 'lui') st.q = ''; else if (k === 'thoi') { st.mo = false; st.q = ''; } else st.q = k;
-        A.classList.toggle('mo', st.mo); A.querySelector('.hop').outerHTML = new DOMParser().parseFromString(trong(A.dataset.ai), 'text/html').querySelector('.hop').outerHTML;
+        A.classList.toggle('mo', st.mo);
+        // thay thoại và nút, giữ hình để khỏi nháy
+        const M = new DOMParser().parseFromString(trong(A.dataset.ai), 'text/html');
+        ['.hop', '.chinh'].forEach(c => { A.querySelector(c).outerHTML = M.querySelector(c).outerHTML; });
       };
     }
   };

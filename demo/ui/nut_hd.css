@@ -1,13 +1,13 @@
-/* Nút việc: thẻ mực hai đầu nhọn, viền vàng. */
+/* Nút việc: thẻ trắng hai đầu nhọn, chữ đen, viền vàng. */
 .hdn-luoi{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 2px}
-html #u-khung .hdn{position:relative;flex:0 0 calc(50% - 4px);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:46px;padding:2px;cursor:pointer;background:none;color:#f4eee0;text-align:center;font-family:Alegreya,serif;
-  border:solid transparent;border-width:0 16px;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='48' preserveAspectRatio='none'%3E%3Cpath d='M13 1H51L63 24L51 47H13L1 24Z' fill='%2321302e' stroke='%23c9a45a' stroke-width='1.6'/%3E%3Cpath d='M15 4.5H49L58.8 24L49 43.5H15L5.2 24Z' fill='none' stroke='%23c9a45a' stroke-opacity='.45' stroke-width='1'/%3E%3C/svg%3E") 0 16 fill / 0 16px stretch;filter:drop-shadow(0 3px 4px #0007);transition:transform .1s}
-html #u-khung .hdn:hover{transform:translateY(-1px);filter:drop-shadow(0 4px 5px #0008) brightness(1.25)}
+html #u-khung .hdn{position:relative;flex:0 0 calc(50% - 4px);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:46px;padding:2px;cursor:pointer;background:none;color:#141414;text-align:center;font-family:Alegreya,serif;
+  border:solid transparent;border-width:0 16px;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='48' preserveAspectRatio='none'%3E%3Cpath d='M13 1H51L63 24L51 47H13L1 24Z' fill='%23ffffff' stroke='%23c9a45a' stroke-width='1.6'/%3E%3Cpath d='M15 4.5H49L58.8 24L49 43.5H15L5.2 24Z' fill='none' stroke='%23c9a45a' stroke-opacity='.45' stroke-width='1'/%3E%3C/svg%3E") 0 16 fill / 0 16px stretch;filter:drop-shadow(0 3px 4px #0007);transition:transform .1s}
+html #u-khung .hdn:hover{transform:translateY(-1px);filter:drop-shadow(0 4px 5px #0008) brightness(.94) sepia(.15)}
 html #u-khung .hdn:active{transform:translateY(1px)}
 html #u-khung .hdn b{font-size:14px;line-height:1.15;font-weight:700}
-html #u-khung .hdn i{font-family:'Alegreya Sans',sans-serif;font-style:normal;font-size:11px;color:#d9bd7e;line-height:1.1}
-html #u-khung .hdn.tat{filter:grayscale(1) brightness(.8)}
-html #u-khung .hdn.tat b{color:#c9c4b8}
+html #u-khung .hdn i{font-family:'Alegreya Sans',sans-serif;font-style:normal;font-size:11px;color:#55504a;line-height:1.1}
+html #u-khung .hdn.tat{filter:grayscale(1) brightness(.78)}
+html #u-khung .hdn.tat b{color:#555}
 html #u-khung .hdn q{quotes:none;position:absolute;right:-8px;top:-7px;background:#a8321f;color:#fff;border-radius:8px;font-size:9px;padding:0 5px;line-height:14px}
 html #u-khung .hdn q::before,html #u-khung .hdn q::after{content:none}
 /* dải người đang ở nơi vừa bấm, trên đầu màn */
