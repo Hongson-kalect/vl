@@ -56,3 +56,14 @@
   #u-nguoi .xn-nut{height:50px;padding:0 34px;border-radius:25px;font-size:18px}
   #u-nguoi .xn-hop{width:620px}
 }
+
+/* Menu người là một khung giữa màn, phố phía sau tối đi (mẫu người dùng gửi: Quỷ Cốc Bát Hoang); hình người vừa phải, «Tương tác» ngay dưới hình */
+#u-nguoi{background:#0c0906b0}
+#u-nguoi .xn-than{flex:0 1 auto;height:min(64vh,620px);width:min(1000px,84vw);max-width:none;margin:auto auto 0;padding:14px 16px;box-sizing:border-box;background:#1c1916f2;border:2px solid #6d6450;border-radius:6px 6px 0 0;border-bottom:0;grid-template-columns:120px minmax(0,1fr) minmax(0,1.4fr);grid-template-rows:minmax(0,1fr);gap:18px}
+#u-nguoi .xn-hinh{justify-content:flex-end}
+#u-nguoi .xn-hinh .cd{flex:1 1 0;max-width:240px}
+#u-nguoi .xn-hinh .xn-nut{flex:0 0 auto;margin-top:4px}
+#u-nguoi .xn-chan{width:min(1000px,84vw);margin:-8px auto auto;padding:6px 16px 10px;box-sizing:border-box;background:#1c1916f2;border:2px solid #6d6450;border-top:0;border-radius:0 0 6px 6px}
+@media(max-height:500px){#u-nguoi .xn-than{height:auto;flex:1 1 0;width:min(760px,94vw);padding:6px 10px;grid-template-columns:96px minmax(0,1fr) minmax(0,1.4fr);gap:10px}#u-nguoi .xn-chan{width:min(760px,94vw);padding:2px 10px 4px}#u-nguoi .xn-hinh small{display:none}}
+/* mở menu người thì cất người đứng quầy */
+html.gd #u-khung:has(#u-nguoi.mo) #hoi-tham{display:none!important}

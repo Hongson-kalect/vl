@@ -169,6 +169,7 @@ Khung: nền giấy vàng, viền đen đơn, mép trắng mảnh (người dùn
 | H11 | Bấm «Tương tác» | Mở menu người đó (chào, trò chuyện, biếu quà, dò hỏi, «Xem» thông tin) | ✅ 1280 |
 | H12 | Nơi «của bạn» (lò rèn, nhà, tủ thuốc) | Không có người đứng quầy, các nút góc phải dưới hiện như thường | ✅ lò rèn · ⬜ tủ thuốc |
 | H13 | Người trông đứng quầy; bấm «Tương tác», rồi «Xem» | Cả ba nơi hiện cả người (đầu tới gối), không thấy đường nối ở ngực; dải người và đầu trang «Xem» vẫn là chân dung | ✅ y quán, chợ (PC, điện thoại) · ⬜ người già, người đứng đầu trong game |
+| H14 | Người trông đứng quầy, bấm «Tương tác» | Mở menu người (khung giữa màn, phố tối phía sau, dải người ở trên, mục bên trái, hình người vừa phải, «Tương tác» ngay dưới hình, «Thuộc tính» ở đáy khung); người đứng quầy được cất; «Tương tác» trong menu vào trang việc làm | ✅ chợ (PC, điện thoại) |
 
 Hình: `demo/xem/npc_quay/*.webp`, 16 người, nửa người phóng to (người dùng chọn 2026-12-26, đã so với cắt từ ngực), vẽ bằng `tools/anh/t317_npc_quay.py`. Ai biết gì và cách tính: `demo/ui/hoi_tin.js`.
 Chưa làm: chưa hiện khi đã vào trong nhà; nơi đã có người thật đứng đầu (nhà trưởng thôn, võ quán) thì không có người đứng quầy. Tắt: `?hoi=0`.

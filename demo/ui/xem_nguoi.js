@@ -50,9 +50,9 @@
     el.innerHTML = `<button class="xn-x" data-dong="1" aria-label="Đóng">✕</button>
       <div class="xn-dai">${ds.slice(0, 14).map(o => `<button data-xn="${o.id}" class="${o === p ? 'on' : ''} ${vien(o)}"><span class="cd">${hinh(o, 'bust')}</span><b>${esc(o.ten)}</b></button>`).join('')}</div>
       <div class="xn-than"><nav>${TAB.map(t => `<button data-muc="${t[0]}" class="${t[0] === XN.muc ? 'on' : ''}">${t[1]}</button>`).join('')}</nav>
-        <div class="xn-hinh"><span class="cd">${hinh(p, 'toan')}</span>${p.vo ? '' : `<div class="xn-hc" title="Hảo cảm"><i style="${n < 0 ? `right:50%;width:${-n / 2}%;background:#c0392b` : `left:50%;width:${n / 2}%;background:#5a9a4a`}"></i></div><small>Hảo cảm ${n}</small>`}</div>
+        <div class="xn-hinh"><span class="cd">${hinh(p, 'toan')}</span>${p.vo ? '' : `<div class="xn-hc" title="Hảo cảm"><i style="${n < 0 ? `right:50%;width:${-n / 2}%;background:#c0392b` : `left:50%;width:${n / 2}%;background:#5a9a4a`}"></i></div><small>Hảo cảm ${n}</small>`}<button data-tt="1" class="xn-nut">Tương tác</button></div>
         <div class="xn-tin">${giua(p)}</div></div>
-      <div class="xn-chan"><button data-tt="1" class="xn-nut">Tương tác</button><button data-ct="1" class="xn-nut">Thuộc tính</button></div>` + (XN.ct ? thuocTinh(p) : '');
+      <div class="xn-chan"><button data-ct="1" class="xn-nut">Thuộc tính</button></div>` + (XN.ct ? thuocTinh(p) : '');
     el.classList.add('mo');
   };
   XN.mo = id => { XN.id = id; XN.muc = 'tt'; XN.ct = false; XN.ve(); };
@@ -63,7 +63,7 @@
     else if (b.dataset.xn !== undefined) { XN.id = +b.dataset.xn; XN.ct = false; XN.ve(); }
     else if (b.dataset.muc) { XN.muc = b.dataset.muc; XN.ve(); }
     else if (b.dataset.ct !== undefined) { XN.ct = b.dataset.ct === '1'; XN.ve(); }
-    else if (b.dataset.tt) { const id = XN.id; XN.dong(); if (S.npc !== id) U.canh.noi(id); }
+    else if (b.dataset.tt) { const id = XN.id; XN.dong(); if (S.npc !== id) (window.GDPHO && GDPHO.gap ? GDPHO.gap : U.canh.noi)(id); }
   };
   addEventListener('keydown', e => { if (e.key === 'Escape' && XN.id !== null) { e.stopImmediatePropagation(); if (XN.ct) { XN.ct = false; XN.ve(); } else XN.dong(); } }, true);
   // nút «Xem» cạnh tên trong hộp thoại (kẻ bịt mặt thì không)
