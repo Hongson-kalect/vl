@@ -72,7 +72,7 @@ html.qc #u-khung #gd-sang :is(span,.bac){position:static;font-weight:400;-webkit
 html.qc #u-khung #gd-sang .bac{order:-1;flex-basis:auto}
 html.qc #u-khung:has(#u-ngan.mo,#u-bando.mo,#u-hoi.mo) #gd-sang{display:none}
 /* ✕ bằng ảnh */
-html.gd #u-khung #u-ra.thoat,#u-nguoi .xn-x,html.gd #u-khung #u-ngan .nd button{font-size:0!important;border:0!important;box-shadow:none!important;background:url(../xem/truyen/ic_thoat.webp) center/contain no-repeat!important;filter:drop-shadow(0 2px 3px #0006)}
+html.gd #u-khung #u-ra.thoat,#u-nguoi .xn-x{font-size:0!important;border:0!important;box-shadow:none!important;background:url(../xem/truyen/ic_thoat.webp) center/contain no-repeat!important;filter:drop-shadow(0 2px 3px #0006)}
 #gdpho .nguoi img{width:20px;height:20px;object-fit:contain}
 /* nút bên phải bớt màu */
 html.qc :is(#qc-hang,#qc-to) img,html.qc #gd-trai img{filter:saturate(.45) brightness(.98)}
