@@ -174,3 +174,25 @@ Khung: nền giấy vàng, viền đen đơn, mép trắng mảnh (người dùn
 
 Hình: `demo/xem/npc_quay/*.webp`, 16 người, nửa người phóng to (người dùng chọn 2026-12-26, đã so với cắt từ ngực), vẽ bằng `tools/anh/t317_npc_quay.py`. Ai biết gì và cách tính: `demo/ui/hoi_tin.js`.
 Chưa làm: chưa hiện khi đã vào trong nhà; nơi đã có người thật đứng đầu (nhà trưởng thôn, võ quán) thì không có người đứng quầy. Tắt: `?hoi=0`.
+
+## Menu cuộn tranh và cảnh địa điểm (2026-12-26)
+
+`cuon.css`, `cuon_kn.js`, `cuon_cg.js`, `cuon_canh.js`, `gd_ngan.js`. Cách chạy: cổng 8810, vào ván, bấm chân dung góc trái dưới; cảnh thử `gd_tui` có sẵn đồ.
+
+| # | Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|---|
+| C1 | Mở menu người chơi, lần lượt các mục bên trái | Khung cuộn tranh, tiêu đề đúng mục, «Quay lại» đóng | ✅ 1280 · ✅ 812 (mục chính) |
+| C2 | Nhân vật, Chỉ số, Dấu ấn | Toàn thân + thông tin, không hàng nào bị bóp | ✅ |
+| C3 | Công pháp: bấm thẻ, Vận / thôi vận, lọc loại | Vòng ô đổi theo, chi tiết bên phải đúng môn | ✅ (đồ cấy tay) |
+| C4 | Cảnh giới; Sổ → Nhật ký | Cột đại cảnh giới; nhật ký thành dòng thời gian | ✅ |
+| C5 | Túi đồ: bấm từng món, lọc loại | Lưới ô có biểu tượng, chi tiết món đúng | ✅ |
+| C6 | Quan hệ: bấm thẻ một người cùng nút | Ngăn đóng, mở menu người đó | ✅ |
+| C7 | Người ở nút khác: bấm thẻ | Mở menu người, không lỗi | ⬜ |
+| C8 | Công Pháp Các | Kệ thẻ, nút mua ở đáy thẻ | ✅ 1280 |
+| C9 | Mở quán trọ, y quán, chợ, lò rèn, bãi ngoài | Nền đổi theo nơi, đèn lồng tên, người đón sau quầy, danh sách việc không bị che | ✅ |
+| C10 | Bấm một người → hộp nói chuyện | Nền phố, người đứng, lời trong khung giấy, việc là thẻ; không chồng nhau | ✅ 1280 · ✅ 812 |
+| C11 | Phố | Nhà nhỏ hơn trước, thoáng | ✅ |
+| C12 | `?gd=cu` | Giao diện cũ, không lỗi | ✅ mở hồ sơ |
+| C13 | Người chơi chơi thử | — | ⬜ |
+
+Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên nơi khi mới mở; đèn lồng rộng quá với tên ngắn. Chưa làm: tham ngộ công pháp chọn loại (tăng theo tu luyện / chiến đấu / lượt dùng), đồ ẩn thân thành trang bị của thế lực ám sát.

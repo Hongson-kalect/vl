@@ -8,6 +8,9 @@
     [/tiem_ren|rèn|chế tác/i, 'ren'], [/vo_duong|vo_quan|võ (quán|đường)/i, 'vo'], [/bai_dat|bãi đất|luyện võ/i, 'baidat'], [/tien_trang|tiền trang/i, 'tien'], [/tran_bao|trân bảo/i, 'bao'],
     [/ruong|ruộng|vườn/i, 'ruong'], [/bai_ngoai|bãi ngoài|rừng|hang|núi|sông|hồ/i, 'ngoai'], [/nha_|nhà/i, 'nha'], [/nha_mon|quan_phu|phủ|nha môn|doanh|trại|ty$/i, 'quanphu']];
   const canh = q => { const s = (q.d && q.d.id || q.id) + ' ' + q.ten, x = CANH.find(c => c[0].test(s)); return x ? x[1] : 'nha'; };
+  // hộp nói chuyện: nền là phố của nút đang đứng
+  const hoi = window.UI && UI.el && UI.el.hoi;
+  if (hoi) new MutationObserver(() => { if (hoi.classList.contains('co-cd') && S && NODE[S.node]) hoi.style.setProperty('--cu-nen', `url(../xem/truyen/nen_${/^T[12]$/.test(NODE[S.node].tier) ? 'thanh' : 'thon'}_pho.webp)`); }).observe(hoi, { attributes: true, attributeFilter: ['class'] });
   const dat0 = H.dat;
   H.dat = function (q) {
     dat0.apply(this, arguments);
