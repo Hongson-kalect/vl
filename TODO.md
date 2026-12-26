@@ -1610,4 +1610,3 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-26 Bỏ dòng «Lúc này không có ai» ở bảng địa điểm.
 - [x] 2026-12-26 Người đứng quầy theo chủ nơi: người trông thật (ND.o) hiện chân dung + «Tương tác»; nơi «của bạn» không có ai.
 - [x] 2026-12-26 Nhân vật ghép có cả người tới gối (t318 lấy thân dưới từ ảnh gốc) ở người đứng quầy, trang tương tác, trang «Xem»; danh sách vẫn chân dung.
-- [x] 2026-12-26 Trang «Tương tác» theo kiểu mới (ui/tuong_tac.css), phố đóng lại khi mở trang; quán tự dựng ghi «để sau» ở LO-TRINH-SAU-G9.md.

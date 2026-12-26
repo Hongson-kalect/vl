@@ -54,7 +54,7 @@
     e.stopPropagation();
     if (e.target.closest('.phu')) return dong();
     const b = e.target.closest('button[data-hoi]'); if (!b) return; const k = b.dataset.hoi;
-    if (k === 'gap') { if (!chu) return; const id = chu.id; dong(); return GDPHO.gap(id); }
+    if (k === 'gap') { const id = chu.id; dong(); return GDPHO.gap(id); }
     if (k === 'mo') { st.mo = true; st.q = ''; veDs(); }
     else if (k === 'tiep') st.i++;
     else if (k === 'xong') st.q = '';
