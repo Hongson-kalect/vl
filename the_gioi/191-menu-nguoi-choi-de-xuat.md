@@ -55,7 +55,7 @@ Menu trả lời: **tôi là ai, mạnh tới đâu, đang có gì, quen ai, là
 - Cần thêm (chưa có trong mã): nơi gặp lần cuối, thu chi tháng trước (nếu chưa ghi thì bỏ ô này), lý do khoá cho từng nút.
 - Điện thoại ngang 812×375: khung vẫn vừa, cột phải phải cuộn (PC là chính).
 
-- Bỏ «chú tâm» là đổi cơ chế, không chỉ đổi giao diện: `S.kn_tu` đang được tĩnh toạ, luyện tập, nghe giảng (`hanh_dong.js`), mô phỏng (`sinh_hoat.js`), bình cảnh công pháp, chỉ điểm (`tim_den.js`), `hai_le.js`, `chi_so.js` dùng để biết luyện môn nào. **Còn chờ chốt:** các việc đó bỏ phần luyện công pháp, hay mỗi lần bấm thì hỏi môn.
+- Bỏ «chú tâm» là đổi cơ chế, không chỉ đổi giao diện: `S.kn_tu` đang được tĩnh toạ, luyện tập, nghe giảng (`hanh_dong.js`), mô phỏng (`sinh_hoat.js`), bình cảnh công pháp, chỉ điểm (`tim_den.js`), `hai_le.js`, `chi_so.js` dùng để biết luyện môn nào. **Đã chốt 2026-12-26** (chưa sửa mã): tham ngộ thì tự chọn công pháp; tu luyện: tâm pháp chính tăng nhẹ, phụ tăng một tẹo; chiến đấu: chính tăng rất nhẹ, phụ một tẹo; chiêu, võ kĩ tăng theo số lần dùng. Danh sách dữ liệu cho người thiết kế: `192-du-lieu-menu-nguoi-choi.md`.
 
 ## 6. Thứ tự làm (nếu duyệt)
 
