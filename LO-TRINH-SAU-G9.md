@@ -164,3 +164,8 @@ G0–G9 xong (bảng `KE-HOACH-AP-THIET-KE.md` §5). Thêm ngoài kế hoạch g
 - 2026-12-23: **hết đợt 0** (0.1–0.8) của `KE-HOACH-CODE-EA.md`; mọi thứ tự code chỉ theo file đó. Kế: 1.1 (`165` C0 + `159` D0).
 - 2026-12-23: xong **1.1** (cờ nơi chốn, bộ dịch, dọn nút chết). Kế: **1.2** (`165` C1 + `159` D1: hành động sang khuôn dữ liệu, lấp 68 nơi trống).
 - 2026-12-23: xong **1.2** (hành động theo dữ liệu, 0 nơi trống, đổi sách, binh khí). Kế: **1.3** (`160` T1: cách tu chặng 1–7).
+
+## Để sau: quán do NPC và người chơi tự dựng (ghi 2026-12-26)
+
+Làm khi xong đợt giao diện đang làm. Bước đầu: đo dân số mỗi nút, rồi viết đặc tả cho người khác phản biện, chưa code. Ý đã bàn: NPC tự mở, đóng quán (mở rộng cấp nơi, `the_gioi/176`); người chơi mua, đăng ký loại quán, trả phí tháng, thuê người, nhận đặt hàng; bỏ người đứng quầy không tương tác, thay bằng người thật (cả lính gác, thư lại); trấn, thành có người cầm quyền lập quán công, lỗ bù bằng thuế; nơi vô chủ không có. Chỗ cần giữ: đủ người, không kẹt đầu ván, không sụp dây chuyền, không để một phe độc chiếm.
+
