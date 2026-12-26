@@ -69,7 +69,7 @@
   const bac = q => q.khoa ? Math.min(2, bac0(q)) : bac0(q);      // nơi đang khoá không chiếm giữa
   const bac0 = q => q.h === 'cung' ? 9 : q.id.startsWith('nha_rieng') ? 1 : LON.test(q.h) ? 3 : q.ho ? q.quen ? 2 : 1 : BE.test(q.h) ? 1 : 2;
   function xepO(D, w, h, ne, laDan) {
-    const t = thap(), rg = !t && h > 660, SO = t ? [1, 2, 2] : rg ? [2, 4, 4] : [2, 3, 3], NH = t ? 30 : 46, G = t ? 10 : 18, le = t ? 130 : 200;
+    const t = thap(), rg = !t && h > 660, SO = t ? [1, 2, 2] : rg ? [2, 4, 4] : [2, 3, 3], NH = t ? 34 : 56, G = t ? 18 : 40, le = t ? 140 : 260, THU_NHO = .83;   // nhà thu lại, chừa khoảng thở (người dùng 2026-12-26)
     let X = D.map((q, i) => ({ q, i, b: bac(q) })).sort((a, b) => b.b - a.b || a.i - b.i); const dong = X.length > 12, P = [], dai = A => A.reduce((s, o) => s + o.w + G, 0);
     const dung = (nM, nS, s, dau) => {
       const A = [...X], coL = A[0].b > 2 || (dau && A[0].b > 1 && !laDan), L3 = []; while (coL && L3.length < SO[0] && A.length && A[0].b > 1) L3.push(A.shift());
@@ -79,7 +79,7 @@
         if (!Y.length) return []; let n = Math.ceil(Y.length / SO[c]); const chan = c && (coL || (c === 2 && V3.length)); if (c && Y.length > n && n % 2 === (chan ? 1 : 0)) n++; const R = []; let k = 0;
         for (let i = 0; i < n; i++) {
           const m2 = Math[!i && !L3.length && (c === 1 || !V3.length) ? 'floor' : 'ceil']((Y.length - k) / (n - i));
-          R.push({ c, ds: Y.slice(k, k += m2).map(({ q, b }) => { const H = Math.min(h / SO[c] - NH, c === 2 ? (h - ne.tren - ne.duoi) / SO[2] - NH : 999, (b < 2 ? RM[2] : RM[c]) / ti(q.h), RM[c] * .85); return { q, H, W: Math.max(Math.min(q.ten.replace(/^Văn phòng /, '').length, 22) * (t ? [7.2, 6.4, 5.8] : [9.6, 8.4, 7.6])[c] + 12, H * ti(q.h)) }; }) });
+          R.push({ c, ds: Y.slice(k, k += m2).map(({ q, b }) => { const H = Math.min(h / SO[c] - NH, c === 2 ? (h - ne.tren - ne.duoi) / SO[2] - NH : 999, (b < 2 ? RM[2] : RM[c]) / ti(q.h), RM[c] * .85) * THU_NHO; return { q, H, W: Math.max(Math.min(q.ten.replace(/^Văn phòng /, '').length, 22) * (t ? [7.2, 6.4, 5.8] : [9.6, 8.4, 7.6])[c] + 12, H * ti(q.h)) }; }) });
         }
         R.forEach(o => { o.w = Math.max(...o.ds.map(a => a.W)); }); return R;
       };
