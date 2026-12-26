@@ -59,14 +59,13 @@ h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7a1f12;bo
  .trang{padding:6px 10px;gap:8px}.ct{display:none!important}.gon{grid-template-columns:1fr!important}.hinh{border-radius:60px 60px 4px 4px}
 }
 </style></head><body>
-<div class="so-sanh"><a href="xem/menu_nguoi_choi.html">Mẫu A</a><a class="on" href="xem/menu_nguoi_choi_b.html">Mẫu B (khung Gemini)</a><button data-gd="0">Đầu game</button><button data-gd="1">Cuối game</button></div>
 <div class="khung">
   <div class="hud" id="hud"></div>
   <nav class="the" id="the"></nav>
   <main class="trang" id="trang"></main>
   <div class="pop" id="pop"><div></div></div>
 </div>
-<script src="chan_dung/goi.js"></script><script src="chan_dung/cv_role.js"></script><script src="npc_cd.js"></script><script src="chan_dung2/d.js"></script><script src="ghep2.js"></script>
+<script src="xem/menu_chung.js"></script><script src="chan_dung/goi.js"></script><script src="chan_dung/cv_role.js"></script><script src="npc_cd.js"></script><script src="chan_dung2/d.js"></script><script src="ghep2.js"></script>
 <script>
 const $=s=>document.querySelector(s), ic=n=>`xem/truyen/${n}.webp`;
 const o=(a,b)=>`<div class="o"><span>${a}</span><b>${b}</b></div>`;
@@ -79,6 +78,8 @@ const trangSo=(k,l,n)=>{const max=Math.max(1,Math.ceil(l.length/n)), p=Math.min(
 let HINH='', cur='nv';
 const st={gd:1,cpl:0,cpp:0,mon:2,vl:0,vp:0,vat:0,nm:0,cn:0,the:1,bk:2};
 const cuoi=()=>st.gd===1;
+window.dauGame=()=>!cuoi(); thanhSoSanh('B');
+const choViec=k=>cuoi()&&(k==='th'||k==='nm')?'<span class="cho" title="có việc đang chờ"></span>':'';
 
 const MON=[ // tên, loại, tầng, phẩm, kình, hành, binh khí, %, thức hải, đang vận, lên tầng, bị động, chủ động
  ['Thiết Kiếm Thức','Võ kĩ',3,'thường · trắng','Cương','Kim','Kiếm',60,16,1,'dùng chiêu cho đủ lượt','Chính xác +5','Đâm thẳng, phá Thế'],
@@ -108,10 +109,11 @@ const TAB={
    <h4>Trạng thái</h4>${cuoi()?li('Bị thương','Sức −20 % · còn 2 tháng','xau')+li('Sung mãn sau đột phá','Sức +12 %','tot')+nut('2 kẻ đang lần theo →','lan'):'<div class="m">Chưa mang thương tích.</div>'}</div>
   <div class="cot"><h4>Chỉ số gốc (điểm / đầy 20) · ◆ chính ◇ phụ</h4>${[['◇ Sức mạnh',12.4],['◆ Thân pháp',10],['◆ Thể chất',10],['◇ Bền bỉ',11.2],['◆ Cảm giác',8.8],['Tinh thần',10]].map(x=>{const v=cuoi()?x[1]:(x[1]*.6).toFixed(1);return hang(x[0],v*5,v);}).join('')}
    <div class="loc">${['Quyền','Gậy','Kiếm','Đao','Thương','Chuỳ','Đoản'].map((x,i)=>`<button data-set="bk" data-v="${i}" class="${st.bk===i?'on':''}">${x}</button>`).join('')}</div>
-   <h4>Chỉ số trận</h4><div class="c3" style="gap:4px 12px">${(cuoi()?[['Công',120],['Thủ',80],['Tốc',30],['Hội tâm',12],['Chính xác',40],['Né',25],['Xuyên giáp','5 %'],['Nội lực','198/220']]:[['Công',18],['Thủ',14],['Tốc',11],['Hội tâm',5],['Chính xác',28],['Né',6]]).map(x=>o(x[0],x[1])).join('')}</div>
+   <h4>Chỉ số trận</h4><div class="c3" style="gap:4px 12px">${(cuoi()?[['Công','120 <em class="cong">+23</em>'],['Thủ','80 <em class="cong">+6</em>'],['Tốc',30],['Hội tâm',12],['Chính xác',40],['Né',25],['Xuyên giáp','5 %'],['Nội lực','198/220']]:[['Công',18],['Thủ',14],['Tốc',11],['Hội tâm',5],['Chính xác',28],['Né',6]]).map(x=>o(x[0],x[1])).join('')}</div>
    <div class="nutr day">${nut('Chi tiết chỉ số','cs')}${nut('Lời đồn, dấu ấn','ld')}${cuoi()?nut('Tư chất','tc'):''}</div></div>`]],
  th:['Tu hành','ic_than_phap',()=>['1.6fr 1fr',`
   <div class="doc"><div style="font-size:18px"><b>${cuoi()?'Nội Tức · Cảm Khí':'Phàm Thể · Tầng 1'}</b> <span class="m">nấc ${cuoi()?5:1}/19</span></div>
+   ${truc19(cuoi()?5:1)}
    ${hang('Tu vi',cuoi()?46:12,cuoi()?'46 %':'12 %','vang')}
    <div class="c3">${(cuoi()?[['Đan điền',62],['Kinh mạch',38],['Hô hấp',40]]:[['Khí huyết',20],['Căn cơ',8]]).map(x=>`<div class="li"><span>${x[0]} <b>${x[1]} %</b></span><div class="thanh vang"><i style="width:${x[1]}%"></i></div></div>`).join('')}</div>
    ${cuoi()?`<div class="c2">${li('Chờ hấp thụ: kinh mạch 30 %','ngồi tu thì nhanh hơn','tot')}${li('Gần ngưỡng 50 %','✓ Thể chất 10 · đã hỏng 1 lần: +5 %')}</div>`:''}
@@ -166,7 +168,7 @@ const the=()=>Object.keys(TAB).filter(k=>cuoi()||(k!=='cp'&&k!=='cn'));
 function ve(){
   if(!the().includes(cur))cur='nv';
   $('#hud').innerHTML=cuoi()?'<span>Thôn Thanh Hà · Tháng 14</span><span>Tinh lực 74/130</span><span>Khí huyết 410/600</span><span>Bạc 620</span><b>Bị thương · 2 th</b><i>Có thể vượt ngưỡng</i>':'<span>Thôn Thanh Hà · Tháng 1</span><span>Tinh lực 80/105</span><span>Khí huyết 300/300</span><span>Bạc 15</span>';
-  $('#the').innerHTML=the().map(k=>`<button data-tab="${k}" class="${k===cur?'on':''}"><img src="${ic(TAB[k][1])}" alt="">${TAB[k][0]}</button>`).join('')+`<button class="so" data-pop="so"><img src="${ic('ic_nhat_ky')}" alt="">Sổ thiên cơ</button><button class="dong" title="Đóng (Esc)">✕</button>`;
+  $('#the').innerHTML=the().map(k=>`<button data-tab="${k}" class="${k===cur?'on':''}"><img src="${ic(TAB[k][1])}" alt="">${TAB[k][0]}${choViec(k)}</button>`).join('')+`<button class="so" data-pop="so"><img src="${ic('ic_nhat_ky')}" alt="">Sổ thiên cơ</button><button class="dong" title="Đóng (Esc)">✕</button>`;
   if(cur==='cp'){const b=['Võ kĩ','Ngoại công','Công pháp','Tâm pháp'];}
   let [cot,html]=TAB[cur][2]();
   const dau=cur==='cp'?`<div style="grid-column:1/-1;display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:2px solid #2a2013;padding-bottom:5px"><span>Võ kĩ <b>1/1</b></span><span>Ngoại công <b>2/3</b></span><span>Công pháp <b>1/1</b></span><span>Tâm pháp <b>1 chính</b></span><span>Thức hải <b>112/128</b></span><span>Kình <b>Cương</b></span><span class="m">Đang lĩnh hội Dẫn Lôi Chỉ 30 %</span><span style="margin-left:auto">${nut('Chuẩn bị trận','cbt','son')}</span></div>`:'';
@@ -179,6 +181,7 @@ addEventListener('click',e=>{const b=e.target.closest('button'); if(e.target.id=
   else if(d.tab){cur=d.tab;pop();ve();}
   else if(d.set){st[d.set]=+d.v; if(d.set==='cpl')st.cpp=0; if(d.set==='vl')st.vp=0; ve(); if(d.ct&&innerHeight<=500)pop(d.ct);}
   else if(d.pop)pop(d.pop);});
+// (nút ✕ của khung do menu_chung.js lo)
 addEventListener('keydown',e=>{if(e.key==='Escape')pop();});
 (async()=>{
   const [t,p]=location.hash.slice(1).split(':'); if(t==='dau'){st.gd=0;st.mon=0;} else if(TAB[t])cur=t; ve(); if(p)pop(p);

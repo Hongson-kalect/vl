@@ -7,7 +7,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#14100a url(xem/truyen/nen_thon_pho.webp) center/cover;height:100vh;overflow:hidden;font:14px/1.4 "Alegreya Sans","Segoe UI",sans-serif;color:#2a2013}
 body:before{content:"";position:fixed;inset:0;background:#0c0906c4}
-.khung{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1080px,96vw);height:min(620px,94vh);display:grid;grid-template-columns:128px 1fr;background:#efe4c8;border:2px solid #2a2013;box-shadow:0 0 0 5px #2a2013,0 0 0 6px #a88a4c,0 20px 60px #000a}
+.khung{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1080px,96vw);height:min(620px,94vh);display:grid;grid-template-columns:142px 1fr;background:#efe4c8;border:2px solid #2a2013;box-shadow:0 0 0 5px #2a2013,0 0 0 6px #a88a4c,0 20px 60px #000a}
 .ray{background:#2a2013;display:flex;flex-direction:column;padding:8px 0;gap:2px}
 button{font:inherit;cursor:pointer;color:inherit}
 .ray button{background:none;border:0;color:#cdbb93;padding:9px 10px;text-align:left;display:flex;align-items:center;gap:8px;font-size:15px}
@@ -67,7 +67,7 @@ h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7a1f12;bo
   <button class="dong" title="Đóng (Esc)">✕</button>
   <div class="pop" id="pop"><div></div></div>
 </div>
-<script src="chan_dung/goi.js"></script><script src="chan_dung/cv_role.js"></script><script src="npc_cd.js"></script><script src="chan_dung2/d.js"></script><script src="ghep2.js"></script>
+<script src="xem/menu_chung.js"></script><script src="chan_dung/goi.js"></script><script src="chan_dung/cv_role.js"></script><script src="npc_cd.js"></script><script src="chan_dung2/d.js"></script><script src="ghep2.js"></script>
 <script>
 const $=s=>document.querySelector(s), ic=n=>`xem/truyen/${n}.webp`;
 const o=(a,b)=>`<div class="o"><span>${a}</span><b>${b}</b></div>`;
@@ -76,11 +76,13 @@ const li=(a,b,c='')=>`<div class="li ${c}"><span>${a}</span>${b?`<small>${b}</sm
 const nut=(t,p,c='')=>`<button class="nut ${c}" ${p?`data-pop="${p}"`:''}>${t}</button>`;
 const ds=(l,on=0)=>`<div class="ds">${l.map((x,i)=>`<button class="${i===on?'on':''}"><span>${x[0]}</span><span>${x[1]}</span></button>`).join('')}</div>`;
 const loc=l=>`<div class="loc">${l.map((x,i)=>`<button class="${i?'':'on'}">${x}</button>`).join('')}</div>`;
-let HINH='';
+let HINH='', GD=1;
+const cuoi=()=>GD===1;
+window.dauGame=()=>!cuoi(); thanhSoSanh('A');
 const vat=(i,so,c='',on='')=>`<div class="vat ${c} ${on}">${i?`<img src="${ic(i)}" alt="">`:''}${so?`<b>${so}</b>`:''}</div>`;
 
 const TAB={
- nv:['Nhân vật','ic_nhan_vat','Thợ rèn · nam · Chưa theo thế lực nào','230px 1fr 1fr',()=>`
+ nv:['Nhân vật','ic_nhan_vat','Thợ rèn · nam · Chưa theo thế lực nào','230px 1fr 1fr',()=>cuoi()?`
   <div class="cot" style="overflow:hidden"><div class="hinh">${HINH}</div>
    ${hang('Khí huyết',68,'410/600','do')}${hang('Nội lực',90,'198/220','lam')}
    <div class="nutr" style="justify-content:center">${nut('Thuộc tính','tt')}${nut('Tiểu sử','ts')}</div></div>
@@ -88,13 +90,18 @@ const TAB={
    <h4>Con người</h4>${o('Thân phận','Thợ rèn')}${o('Mị lực','42 · khá')}${o('Đạo tâm','64/70 · vững')}${o('Ngộ tính','47 · thường')}${o('Khí vận','55')}${o('Danh vọng','12 · có chút tiếng')}${o('Sát khí','0')}
    <h4>Thể hiện với người ngoài</h4><div class="loc"><button>Thu liễm</button><button class="on">Bình thường</button><button>Phát lực</button><button>Uy áp</button></div></div>
   <div class="cot"><h4>Trạng thái</h4>${li('Bị thương','Sức −20 % · còn 2 tháng','xau')}${li('Sung mãn sau đột phá','Sức +12 %','tot')}
-   <h4>Nghịch thiên cải mệnh</h4>${li('Thiết Cốt','Phòng ngự +8 %','b1')}${li('Tâm Minh','Ngộ công pháp nhanh hơn','b2')}</div>`],
- th:['Tu hành','ic_than_phap','Nội Tức · Cảm Khí, nấc 5 · chưa bình cảnh','1.15fr 1fr',()=>`
+   <h4>Nghịch thiên cải mệnh</h4>${li('Thiết Cốt','Phòng ngự +8 %','b1')}${li('Tâm Minh','Ngộ công pháp nhanh hơn','b2')}</div>`:`
+  <div class="cot" style="overflow:hidden"><div class="hinh">${HINH}</div>${hang('Khí huyết',100,'300/300','do')}<div class="nutr" style="justify-content:center">${nut('Thuộc tính','tt')}</div></div>
+  <div class="cot"><h4>Cảnh giới</h4><div style="font-size:18px"><b>Phàm Thể · Tầng 1</b> <span class="m">nấc 1</span></div>${hang('Tu hành',12,'12 %','vang')}<h4>Con người</h4>${o('Thân phận','Người thường')}${o('Mị lực','24 · thường')}${o('Đạo tâm','30/40')}${o('Ngộ tính','47 · thường')}${o('Khí vận','55')}${o('Danh vọng','0 · vô danh')}</div>
+  <div class="cot"><h4>Trạng thái</h4><div class="m">Chưa mang thương tích.</div></div>`],
+ th:['Tu hành','ic_than_phap','Con đường 19 nấc','1.15fr 1fr',()=>cuoi()?`
   <div class="cot"><h4>Thanh tu hành của nấc này</h4>${hang('Đan điền',62,'62 %','vang')}${hang('Kinh mạch',38,'38 %','vang')}${hang('Hô hấp',40,'40 %','vang')}
    <div class="m">Mốc 50 %: phải qua một lần Vượt ngưỡng.</div>
    <div class="nutr">${nut('Tĩnh toạ · 3 giờ','','son')}${nut('Tu dài ngày')}${nut('Vượt ngưỡng','vn')}<button class="nut" disabled>Phá quan</button></div>
    <h4>Đang hấp thụ</h4>${li('Phần thưởng mô phỏng: kinh mạch','còn 30 %, ngồi tu thì nhanh hơn','tot')}</div>
-  <div class="cot"><h4>Đại cảnh giới</h4>${o('Đã mở','1 võ kĩ · 3 ngoại công · 1 pháp bảo')}${o('Thông Mạch sẽ mở','Công pháp · pháp bảo thứ 2')}<div class="nutr">${nut('Đường 19 nấc','cg')}</div></div>`],
+  <div class="cot"><h4>Đại cảnh giới</h4>${o('Đã mở','1 võ kĩ · 3 ngoại công · 1 pháp bảo')}${o('Thông Mạch sẽ mở','Công pháp · pháp bảo thứ 2')}<h4>Đường 19 nấc</h4>${truc19(5)}</div>`:`
+  <div class="cot"><h4>Thanh tu hành của nấc này</h4>${hang('Khí huyết',20,'20 %','vang')}${hang('Căn cơ',8,'8 %','vang')}<div class="nutr">${nut('Tĩnh toạ · 3 giờ','','son')}<button class="nut" disabled>Đột phá · tu vi chưa đủ</button></div></div>
+  <div class="cot"><h4>Đại cảnh giới</h4>${o('Đã mở','1 võ kĩ · 1 ngoại công')}${o('Ngoại Luyện sẽ mở','Ô ngoại công thứ 2')}<h4>Đường 19 nấc</h4>${truc19(1)}</div>`],
  cp:['Công pháp','ic_cong_phap','Thức hải 96/128 · kình chính: Cương','230px 240px 1fr',()=>`
   <div class="cot"><h4>Võ kĩ (đánh thường)</h4>${li('Thiết Kiếm Thức','tầng 3','b1')}
    <h4>Ngoại công 2/3</h4>${li('Hắc Hổ Quyền','tầng 2')}${li('Phi Yến Bộ','tầng 1')}<div class="li khoa">Ô trống</div>
@@ -103,11 +110,11 @@ const TAB={
    <div class="nutr">${nut('Chuẩn bị trận','cbt','son')}</div></div>
   <div class="cot">${loc(['Đã học 6','Võ kĩ','Ngoại','Công','Tâm'])}${ds([['● Thiết Kiếm Thức','tầng 3 · đang vận'],['● Hắc Hổ Quyền','tầng 2 · đang vận'],['● Lưu Thủy Chưởng','tầng 1 · đang vận'],['● Phi Yến Bộ','tầng 1 · đang vận'],['○ Thiết Bố Sam','tầng 1'],['◌ Dẫn Lôi Chỉ','đang lĩnh hội 30 %']],2)}</div>
   <div class="cot"><div style="font-size:18px"><b>Lưu Thủy Chưởng</b></div><div class="m">bản trắng · hạ phẩm · công pháp · kình Nhu · hành Thuỷ · nấc 2–6</div>
-   <div>Đòn nước làm thấm ướt: địch chịu thêm sát thương lôi và băng.</div>
+   <div>Đòn nước làm thấm ướt: địch chịu thêm sát thương lôi và băng.</div><div class="m">Tăng theo số lần dùng chiêu, và khi tham ngộ. Tâm pháp chính tăng nhẹ khi tu luyện, rất nhẹ khi chiến đấu; tâm pháp phụ tăng một tẹo.</div>
    ${hang('Tầng 1 → 2',35,'35 %','vang')}${o('Bị động','Tấn công +15 %')}${o('Thức hải','64')}${o('Điều kiện','tư chất Thủy 10+ (bạn 17)')}${o('Bình cảnh','chưa')}
    <div class="nutr">${nut('Tham ngộ · 3 giờ','','son')}${nut('Gỡ khỏi ô')}${nut('Đổi bản tốt hơn')}</div></div>`],
  ht:['Hành trang','ic_tui_do','Túi 7/10 ô · bạc 620','230px 1fr 250px',()=>`
-  <div class="cot"><h4>Vũ khí, thú cưỡi, nhẫn</h4><div class="o4">${vat('ic_kiem','','la')}${vat('','')}${vat('','')}</div>
+  <div class="cot"><h4>Đang mang</h4>${o('Vũ khí','Kiếm gỗ')}${o('Thú cưỡi','—')}${o('Nhẫn trữ vật','—')}${o('Đồ ẩn thân','—')}
    <h4>Pháp bảo</h4><div class="o4">${vat('ic_khi_van','','va')}<div class="vat rong khoa">Thông<br>Mạch</div><div class="vat rong khoa">Hóa<br>Kình</div></div>
    <h4>Ngoại vật mang vào trận 2/4</h4><div class="o4">${vat('d_thuoc','3')}${vat('d_thuoc','1','la')}${vat('','')}${vat('','')}</div></div>
   <div class="cot">${loc(['Tất cả','Đồ mặc','Thuốc đan','Nguyên liệu','Sách','Vật quý'])}<div class="luoi">${vat('d_thuoc','3','','on')}${vat('d_thuoc','2','la')}${vat('d_co','12')}${vat('d_co','4','ti')}${vat('d_sach','1','la')}${vat('ic_kiem','1')}${vat('d_hom','1','va')}${Array(11).fill('<div class="vat rong"></div>').join('')}</div></div>
@@ -127,7 +134,7 @@ const TAB={
 };
 const POP={
  tt:['Thuộc tính',()=>`<div class="c3"><div><h4>Chỉ số gốc</h4>${[['Sức mạnh',62],['Thân pháp',50],['Thể chất',50],['Bền bỉ',56],['Cảm giác',44],['Tinh thần',50]].map(x=>hang(x[0],x[1],(x[1]/5*1).toFixed(1))).join('')}<div class="m">Đầy 20 · trần 30 ở cảnh giới này.</div><h4>Binh khí chủ tu</h4><div class="loc"><button class="on">Kiếm</button><button>Quyền</button><button>Đao</button></div></div>
-  <div><h4>Chiến đấu</h4>${o('Tấn công','120')}${o('Phòng ngự','80')}${o('Tốc độ','30')}${o('Hội tâm','12')}${o('Chính xác','40')}${o('Né tránh','25')}${o('Kháng trạng thái','+4')}${o('Xuyên giáp','5 %')}<div class="m">Rê chuột vào số: từ công pháp, cải mệnh, pháp bảo, thương bao nhiêu.</div></div>
+  <div><h4>Chiến đấu</h4>${o('Tấn công','120 <em class="cong">+15 công pháp · +8 kiếm</em>')}${o('Phòng ngự','80 <em class="cong">+6 Thiết Cốt</em>')}${o('Tốc độ','30')}${o('Hội tâm','12')}${o('Chính xác','40')}${o('Né tránh','25')}${o('Kháng trạng thái','+4')}${o('Xuyên giáp','5 %')}<div class="m">Rê chuột vào số: từ công pháp, cải mệnh, pháp bảo, thương bao nhiêu.</div></div>
   <div><h4>Tư chất · hành (trần 50)</h4>${[['Hoả',30],['Thổ',25],['Âm',19],['Mộc',17],['Thuỷ',17]].map(x=>hang(x[0],x[1]*2,x[1])).join('')}<div class="m">+5 hệ nữa</div><h4>Tư chất · binh khí</h4>${[['Quyền',25],['Đao',20],['Kiếm',17]].map(x=>hang(x[0],x[1]*2,x[1])).join('')}<div class="m">+4 loại nữa</div></div></div>`],
  ts:['Tiểu sử',()=>`${loc(['Tất cả','Ân nghĩa','Tội','Quyết định lớn'])}<div class="ds" style="margin-top:8px">${li('Tháng 11 · Cứu Hứa Đại Ngưu khỏi sói','ân nghĩa','tot')}${li('Tháng 9 · Lên Nội Tức, chọn Thiết Cốt','quyết định lớn','b2')}${li('Tháng 4 · Đánh trọng thương Triệu Hắc','tội','xau')}</div>`],
  dt:['Danh tiếng',()=>`${o('Danh vọng','12 · có chút tiếng ở Đại Dực')}${o('Triều Đình','anh hùng (2)')}${o('Thiết Kiếm Môn','tội đồ (−1)')}<h4 style="margin-top:8px">Tiếng xấu</h4>${o('Ăn chặn','0')}`],
@@ -139,17 +146,21 @@ const POP={
  dung:['Dựng công trình',()=>ds([['Vườn thuốc','200 bạc'],['Trại','360 bạc'],['Phòng trọ','500 bạc']],-1)]
 };
 let cur='nv';
+const the=()=>Object.keys(TAB).filter(k=>cuoi()||(k!=='cp'&&k!=='gn'));
 function ve(){
+  if(!the().includes(cur))cur='nv';
   const T=TAB[cur];
-  $('#ray').innerHTML=Object.entries(TAB).map(([k,v])=>`<button data-tab="${k}" class="${k===cur?'on':''}"><img src="${ic(v[1])}" alt="">${v[0]}</button>`).join('')+`<button class="so" data-pop="so"><img src="${ic('ic_nhat_ky')}" alt="">Sổ thiên cơ</button>`;
-  $('#tit').textContent=T[0]; $('#phu').textContent=T[2]; $('#trang').style.gridTemplateColumns=T[3]; $('#trang').innerHTML=T[4]();
+  document.querySelectorAll('[data-gd]').forEach(b=>b.classList.toggle('on',+b.dataset.gd===GD));
+  $('#ray').innerHTML=the().map(k=>[k,TAB[k]]).map(([k,v])=>`<button data-tab="${k}" class="${k===cur?'on':''}"><img src="${ic(v[1])}" alt="">${v[0]}${cuoi()&&(k==='th'||k==='nm')?'<span class="cho" title="có việc đang chờ"></span>':''}</button>`).join('')+`<button class="so" data-pop="so"><img src="${ic('ic_nhat_ky')}" alt="">Sổ thiên cơ</button>`;
+  $('#tit').textContent=T[0]; $('#phu').textContent=cuoi()?T[2]:'Đầu game'; $('#trang').style.gridTemplateColumns=T[3]; $('#trang').innerHTML=T[4]();
 }
 POP.so=['Sổ thiên cơ (màn riêng)',()=>`Mô phỏng · Thiên Cơ · Nhật ký · Tin tức · Sổ tay · Sổ thú<div class="m">Là «hệ thống» của người chơi, không phải thông tin bản thân. Bấm ở đây thì sang màn riêng, thiết kế sau.</div>`];
 const pop=k=>{const p=$('#pop'); if(!k)return p.classList.remove('mo'); p.firstElementChild.innerHTML=`<h3>${POP[k][0]}<button class="nut" data-x>✕</button></h3>${POP[k][1]()}`; p.classList.add('mo');};
-addEventListener('click',e=>{const b=e.target.closest('button'); if(e.target.id==='pop'||(b&&b.hasAttribute('data-x')))return pop(); if(!b)return; if(b.dataset.tab){cur=b.dataset.tab;pop();ve();} else if(b.dataset.pop)pop(b.dataset.pop);});
+addEventListener('click',e=>{const b=e.target.closest('button'); if(e.target.id==='pop'||(b&&b.hasAttribute('data-x')))return pop(); if(!b)return; if(b.dataset.gd!==undefined){GD=+b.dataset.gd;pop();ve();}
+  else if(b.dataset.tab){cur=b.dataset.tab;pop();ve();} else if(b.dataset.pop)pop(b.dataset.pop);});
 addEventListener('keydown',e=>{if(e.key==='Escape')pop();});
 (async()=>{
-  const [t,p]=location.hash.slice(1).split(':'); if(TAB[t])cur=t; ve(); if(POP[p])pop(p);
+  const [t,p]=location.hash.slice(1).split(':'); if(t==='dau')GD=0; else if(TAB[t])cur=t; ve(); if(POP[p])pop(p);
   if(window.Ghep2){const c=await Ghep2.ve({id:'hero',hero:true,cv:'Thợ rèn',gioi:'nam',tuoi:'lon'},'toan'); HINH=`<img src="${c.toDataURL('image/webp',.9)}" alt="">`; if(cur==='nv')ve();}
 })();
 </script></body></html>
