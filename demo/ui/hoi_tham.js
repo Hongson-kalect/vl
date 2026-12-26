@@ -79,8 +79,7 @@
 
   const loai = id => (AI.find(a => a[0].test(id)) || [])[1];
   // khung riêng ngoài #gdpho: lớp phủ phải che được cả các nút góc màn, và không mất khi phố vẽ lại
-  const KIEU = (/[?&]khung=([1-4])(&|$)/.exec(location.search) || [])[1] || '1';
-  const R = document.createElement('div'); R.id = 'hoi-tham'; R.hidden = true; R.dataset.khung = KIEU;
+  const R = document.createElement('div'); R.id = 'hoi-tham'; R.hidden = true;
   R.innerHTML = '<div class="phu"></div><aside class="ds" aria-label="Chuyện muốn hỏi"></aside><div class="nguoi"><div class="loi"></div><div class="than"><div class="hinh"></div><button class="hoi" data-hoi="mo"></button></div></div>';
   document.getElementById('u-khung').appendChild(R);
   const $ = c => R.querySelector(c);

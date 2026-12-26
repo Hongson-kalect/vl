@@ -162,5 +162,5 @@ Cảnh thử: `thu.html` → `gd_pho_moi`. Về bản cũ: `?pho=cu`, `?cd=cu`, 
 | H6 | Điện thoại thật | Vuốt cuộn được danh sách câu hỏi (màn thấp chỉ thấy khoảng 7 câu) | ⬜ |
 | H7 | Nút việc | Nền trắng chữ đen viền vàng (phố và trong nhà); nút khoá xám | ✅ phố · ⬜ trong nhà |
 
-Kiểu khung đang chờ chọn: `?khung=1` viền đen đơn (mặc định), `2` viền kép, `3` góc khuyết, `4` trục cuốn.
+Khung: nền giấy vàng, viền đen đơn, mép trắng mảnh (người dùng chọn 2026-12-26).
 Tạm / chưa làm: hình tiểu nhị ghép lớp (chưa vẽ riêng; mặt giống nhau ở mọi ván); mới có ở khách điếm, chưa hiện khi đã vào trong nhà. Tắt: `?hoi=0`.
