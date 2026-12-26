@@ -84,7 +84,7 @@
     else if (b.dataset.xn !== undefined) { XN.id = +b.dataset.xn; XN.ct = false; XN.ve(); }
     else if (b.dataset.muc) { XN.muc = b.dataset.muc; XN.ve(); }
     else if (b.dataset.ct !== undefined) { XN.ct = b.dataset.ct === '1'; XN.ve(); }
-    else if (b.dataset.tt) { const id = XN.id; XN.dong(); if (S.npc !== id) (window.GDPHO && GDPHO.gap ? GDPHO.gap : U.canh.noi)(id); }
+    else if (b.dataset.tt) { if (window.NOIGD && document.documentElement.classList.contains('gd')) return NOIGD.menu(XN.id); const id = XN.id; XN.dong(); if (S.npc !== id) (window.GDPHO && GDPHO.gap ? GDPHO.gap : U.canh.noi)(id); }
   };
   addEventListener('keydown', e => { if (e.key === 'Escape' && XN.id !== null) { e.stopImmediatePropagation(); if (XN.ct) { XN.ct = false; XN.ve(); } else XN.dong(); } }, true);
   // nút «Xem» cạnh tên trong hộp thoại (kẻ bịt mặt thì không)

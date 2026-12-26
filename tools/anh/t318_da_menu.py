@@ -66,6 +66,14 @@ VE = {
    ('baidat', 55, 'dirt training ground of an ancient Chinese village with wooden practice posts and stone weights under open sky')]},
 }
 
+# biểu tượng nút Tương tác (hộp chọn khi nói chuyện với một người)
+VE.update({f'tt_{k}': (512, 512, h, f'a single bold game action icon: {v}, carved antique gold and jade emblem, centered, simple shape readable at small size, isolated on pure white background, no text, no frame') for k, h, v in [
+    ('chao', 61, 'two hands in a Chinese fist and palm salute'), ('chuyen', 62, 'two overlapping speech scroll bubbles'), ('qua', 63, 'a wrapped gift box tied with red cord'),
+    ('nho', 64, 'two hands clasping each other'), ('hoi', 65, 'a magnifying glass over a paper scroll'), ('ruou', 66, 'a porcelain wine jar and a small cup'),
+    ('hen', 67, 'a crescent moon above a small wooden tally token'), ('thue', 68, 'a round shield with a sword behind it'), ('xinloi', 69, 'a person bowing deeply'),
+    ('dau', 70, 'two crossed steel jian swords'), ('thay', 71, 'an old scripture book with a writing brush'), ('ket', 72, 'a red knotted Chinese love knot with tassel'),
+    ('bac', 73, 'a few silver ingots'), ('khac', 74, 'a yin yang medallion')]})
+
 def xu_ly(ten, im):
     if ten in ('giay', 'go', 'nui') or ten.startswith('canh_'):
         im.save(os.path.join(RA, ten + '.webp'), quality=84); return
