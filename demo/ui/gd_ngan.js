@@ -5,8 +5,9 @@
   if (!window.UI_MOI || !U || !document.documentElement.classList.contains('gd')) return;
   const GDN = window.GDN = {}, esc = U.esc, ic = n => `xem/truyen/${n}.webp`;
   // một menu lớn cho cả nhân vật và hệ thống; nút «Hệ thống» ngoài màn mở đúng menu này ở mục Hệ thống (Thiên cơ, Mô phỏng)
-  const MUC = [['Nhân vật', 'ic_nhan_vat', 'hs', 'chi_so'], ['Chỉ số', 'ic_suc_manh', 'hs', 'cs'], ['Quan hệ', 'ic_quan_he', 'hs', 'qh'], ['Nhà, tiền', 'ic_nha_tien', 'hs', 'nha'], ['Túi đồ', 'ic_tui_do', 'tui'], ['Công pháp', 'ic_cong_phap', 'kn'], ['Hệ thống', 'ic_nhat_ky', 'so'], ['Tuỳ chọn', 'ic_cai_dat', 'menu']];
-  const dang = () => { const k = U.st.ngan === 'mp' ? 'so' : U.st.ngan; return MUC.findIndex(m => m[2] === k && (k !== 'hs' || m[3] === (['qh', 'nha'].includes(U.st.tabHs) ? U.st.tabHs : dangTab() === 'cs' ? 'cs' : 'chi_so'))); };
+  const MUC = [['Nhân vật', 'ic_nhan_vat', 'hs', 'chi_so'], ['Chỉ số', 'ic_suc_manh', 'hs', 'cs'], ['Cảnh giới', 'ic_tu_hanh', 'hs', 'canh_gioi'], ['Đột phá', 'ic_thang', 'hs', 'dot_pha'], ['Quan hệ', 'ic_quan_he', 'hs', 'qh'], ['Nhà, tiền', 'ic_nha_tien', 'hs', 'nha'], ['Túi đồ', 'ic_tui_do', 'tui'], ['Công pháp', 'ic_cong_phap', 'kn'], ['Hệ thống', 'ic_nhat_ky', 'so'], ['Tuỳ chọn', 'ic_cai_dat', 'menu']];
+  const dang = () => { const k = U.st.ngan === 'mp' ? 'so' : U.st.ngan; return MUC.findIndex(m => m[2] === k && (k !== 'hs' || m[3] === mucHs())); };
+  const mucHs = () => { const t = U.st.tabHs; return t === 'canh_gioi' ? (U.st.cgXem === 'dp' ? 'dot_pha' : 'canh_gioi') : t === 'gp' ? 'nha' : ['qh', 'nha'].includes(t) ? t : dangTab() === 'cs' ? 'cs' : 'chi_so'; };
   const PHU = [['so', 'Thiên cơ'], ['mp', 'Mô phỏng']];
   function ray() {
     const hop = U.el.ngan.querySelector('.hop'); if (!hop) return;
@@ -17,7 +18,7 @@
       hop.appendChild(r);
       r.onclick = e => {
         const b = e.target.closest('[data-muc]'); if (!b) return; const m = MUC[+b.dataset.muc];
-        if (m[2] === 'hs') { U.st.gdHs = m[3] === 'cs' ? 'cs' : 'tq'; U.st.tabHs = m[3] === 'cs' ? 'chi_so' : m[3]; } 
+        if (m[2] === 'hs') { U.st.gdHs = m[3] === 'cs' ? 'cs' : 'tq'; U.st.tabHs = m[3] === 'cs' ? 'chi_so' : m[3] === 'dot_pha' ? 'canh_gioi' : m[3]; U.st.cgXem = m[3] === 'dot_pha' ? 'dp' : ''; } 
         if (U.st.ngan === m[2]) U.ngan.ve(); else U.mo(m[2]);
         const nt = U.el.ngan.querySelector('.nt'); if (nt) nt.scrollTop = 0;
       };
@@ -59,7 +60,7 @@
   // ---------- hồ sơ dạng ô ----------
   const pct = () => { if (!window.TUH || !S.th || !S.th.tien) return null; const t = TUH.thanhNac(S.nac); if (!t || !t.length) return null; return Math.round(t.reduce((a, k) => a + Math.min(100, S.th.tien[k] || 0), 0) / t.length); };
   const o = (icon, gt, nhan, tip) => `<div class="gd-oc"${tip ? ` title="${esc(tip)}"` : ''}><img src="${ic(icon)}" alt=""><span><b>${gt}</b><small>${nhan}</small></span></div>`;
-  const TAB = [['tq', 'Tổng quan'], ['canh_gioi', 'Cảnh giới'], ['dau_an', 'Dấu ấn'], ['danh', 'Danh tiếng'], ['gp', 'Gia phả']];
+  const TAB = [['tq', 'Tổng quan'], ['dau_an', 'Dấu ấn'], ['danh', 'Danh tiếng']];
   const dangTab = () => { const h = U.st.tabHs; return h === 'chi_so' || h === 'tu_chat' ? (U.st.gdHs || 'tq') : h; };
   const nhomO = (ten, ds, cot) => ds.length ? `<section style="--cot:${cot}"><h4>${ten}</h4><div>${ds.join('')}</div></section>` : '';
   const toan = () => S.hero && window.cdFull ? cdFull(S.hero).replace('data-k="full"', 'data-k="toan"') : '';
@@ -109,8 +110,8 @@
     return `<div class="gd-cs">${nhomO('Căn bản', can, 3)}${nhomO('Chiến đấu', chien, 4)}${nhomO('Tu hành', tu, 3)}${nhomO('Nghề', nghe, 3)}${nhomO('Hành', NV.NT.map(k => tc(k, HANH[k] || 'ic_an')), NV.NT.length)}${nhomO('Binh khí', NV.BK.map(k => tc(k, BKI(k))), 7)}</div>`;
   }
   GDN.ho = (hangNut, chiTiet) => {
-    const p = pct(), t = dangTab(), rieng = t === 'qh' || t === 'nha';
-    if (rieng) { const d = document.createElement('div'); d.innerHTML = chiTiet; if (t === 'qh') theNguoi(d.lastElementChild || d); return `<div class="gd-nd gd-rong"><div class="gd-than gd-ct2">${d.lastElementChild ? d.lastElementChild.innerHTML : chiTiet}</div></div>`; }
+    const p = pct(), t = dangTab(), rieng = t === 'qh' || t === 'nha' || t === 'gp' || t === 'canh_gioi';
+    if (rieng) { const d = document.createElement('div'); d.innerHTML = chiTiet; if (t === 'qh') theNguoi(d.lastElementChild || d); const con = t === 'nha' || t === 'gp' ? `<div class="gd-tabs gd-nha">${[['nha', 'Nhà, tiền'], ['gp', 'Gia phả']].map(x => `<button class="${x[0] === t ? 'on' : ''}" data-hs="${x[0]}">${x[1]}</button>`).join('')}</div>` : ''; return `<div class="gd-nd gd-rong">${con}<div class="gd-than gd-ct2">${d.lastElementChild ? d.lastElementChild.innerHTML : chiTiet}</div></div>`; }
     if (t === 'cs') return `<div class="gd-nd gd-rong"><div class="gd-than">${chiSo()}</div></div>`;
     const d = document.createElement('div'); d.innerHTML = chiTiet;
     const than = t === 'tq' ? tongQuan(hangNut) : `<div class="gd-ct2">${d.lastElementChild ? d.lastElementChild.innerHTML : chiTiet}</div>`;
