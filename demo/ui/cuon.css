@@ -343,3 +343,13 @@ html.gd #u-khung #gdpho .bang.noi-giua.rai{left:0;top:0;translate:none;width:100
 html.gd #u-khung #gdpho .bang.noi-giua.rai>.hdn-luoi{position:static;display:contents}
 html.gd #u-khung #gdpho .bang.noi-giua.rai .hdn{position:absolute;width:clamp(150px,17%,230px);margin:0}
 html.gd #u-khung #gdpho .bang.noi-giua.rai>.duoi,html.gd #u-khung #gdpho .bang.noi-giua.rai>p{position:absolute;left:32%;top:80%}
+
+/* người đứng quầy không đè lên ngăn menu, hộp thoại, bản đồ, hồ sơ người */
+html:has(#u-khung>:is(#u-ngan,#u-hoi,#u-bando,#u-nguoi,#u-pop).mo) #hoi-tham{display:none}
+/* nhật ký hé xuống góc trái dưới, không chồng lên thẻ mục tiêu */
+html.gd.qc #u-khung #u-nk{top:auto;bottom:138px}
+@media(max-height:500px){html.gd.qc #u-khung #u-nk{bottom:116px}}
+/* nút góc có mục mới mở: chấm đỏ */
+html.gd #qc-hang button.moi::after{content:'';position:absolute;right:4px;top:0;width:10px;height:10px;border-radius:50%;background:#b3301f;box-shadow:0 0 0 2px #f4ead1}
+/* đang có thông báo nổi thì khỏi hé nhật ký (cùng một dòng chữ hai chỗ) */
+html.gd.qc #u-khung:has(>#u-toast>*):not(.qc-nk) #u-nk{display:none}

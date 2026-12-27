@@ -59,6 +59,7 @@
   const ve0 = U.ve; U.ve = function () {
     // nút Cảnh giới hiện khi mục đó đã mở dần (he/mo_dan.js), cùng luật với mục trong hồ sơ
     const ncg = hang.querySelector('[data-qc=cg]'); if (ncg) ncg.style.display = !window.MODAN || MODAN.hien('canh_gioi') ? '' : 'none';
+    if (ncg) ncg.classList.toggle('moi', !!(S.hd && !S.hd.du && S.hd.moi && S.hd.moi.canh_gioi));
     ve0.apply(this, arguments); if (typeof S === 'undefined' || !S || !S.hero) return;
     trangThai();
     const t = S.hero.ten || S.ten || 'Bạn'; if (ten.textContent !== t) ten.textContent = t;

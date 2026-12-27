@@ -199,5 +199,6 @@ Chưa làm: chưa hiện khi đã vào trong nhà; nơi đã có người thật
 | C12 | `?gd=cu` | Giao diện cũ, không lỗi | ✅ mở hồ sơ |
 | C13 | Người chơi chơi thử | — | ⬜ |
 | C14 | Vào một địa điểm có chủ quầy; thử cả chợ, lò rèn (nhiều việc) | Nút hành động rải trong cảnh như mẫu D (≤7 việc: so le hai cột; 8–12 việc: ba cột), không đè quầy, hàng người, thanh máu; bấm làm việc như cũ. Trên 12 việc thì về cột | ✅ quán trọ, chợ, lò rèn · 1280 · 812 |
+| C15 | Ở địa điểm có chủ quầy: mở menu / hộp thoại; đang mở «Hỏi thăm» bấm phím `c`; ván mới đọc góc trái | Người đứng quầy và danh sách hỏi không đè lên menu; nhật ký hé ở góc trái dưới, không chồng thẻ mục tiêu; ngăn menu không còn hộp «Mới trong Hồ sơ», nút Cảnh giới có chấm đỏ khi mới mở | ✅ 1280 |
 
 Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên nơi khi mới mở; đèn lồng rộng quá với tên ngắn. Chưa làm: tham ngộ công pháp chọn loại (tăng theo tu luyện / chiến đấu / lượt dùng), đồ ẩn thân thành trang bị của thế lực ám sát.

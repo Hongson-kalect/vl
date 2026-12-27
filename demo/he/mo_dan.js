@@ -124,7 +124,7 @@
         if (m === 'the_hien' && ds[0]) [ds[0].previousElementSibling, ds[ds.length - 1].nextElementSibling].forEach(e => { if (e && e.tagName === 'SPAN') e.style.display = 'none'; });
         return;
       }
-      if (!h || h.du || !h.moi[m]) return;
+      if (!h || h.du || !h.moi[m] || !ds.length) return;      // ngăn này không có mục đó thì không nhắc
       if ((m === 'tin' && U.st.tabSo === m) || U.st.tabHs === m) return MD_.daXem(m);
       ds.forEach(e => e.addEventListener('click', () => MD_.daXem(m)));
       const d = document.createElement('div'); d.className = 'u-mo-con'; d.textContent = chu('hd.mo.' + m); nt.insertBefore(d, nt.firstChild);

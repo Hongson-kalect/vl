@@ -62,6 +62,8 @@
     ve();
   };
   addEventListener('keydown', e => { if (e.key === 'Escape' && st.mo && !R.hidden) { e.stopPropagation(); dong(); } }, true);
+  const kh = document.getElementById('u-khung');
+  new MutationObserver(() => { if (st.mo && kh.querySelector(':scope>:is(#u-ngan,#u-hoi,#u-bando,#u-nguoi,#u-pop).mo')) dong(); }).observe(kh, { attributes: true, attributeFilter: ['class'], subtree: true });
   window.HOITHAM = {
     // phố gọi mỗi lần vẽ lại; q = nơi đang mở bảng (null là đóng)
     dat(q) {
