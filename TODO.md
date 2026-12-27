@@ -1637,3 +1637,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-27] Tab đáy ngăn đổi kiểu gạch đỏ; màn Nhân vật bỏ vòng sau lưng; tab «Nhà, tiền» chỉ xem và quản người, việc nhà chuyển ra địa điểm (ui/nha_ngoai.js).
 - [2026-12-27] Nhân vật 3D: dựng lại chỏ bổ từ bản đầu, khuỷu trái đi thẳng không xoay vòng. Chờ xem lại.
 - [2026-12-27] Tiêu đề menu bỏ vệt mực cho dịu; tab đáy thành bảng nổi, tab chọn nền gỗ.
+- [2026-12-27] Nhân vật 3D: lập danh sách động tác còn lại và chia lô (tools/thu/goc3d/DANH-SACH.md); chỏ bổ được chốt.

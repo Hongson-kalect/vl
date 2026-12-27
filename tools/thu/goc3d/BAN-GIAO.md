@@ -5,7 +5,7 @@
 ## Đang ở đâu
 - Có một nam, một nữ (Tripo nguyên màu, xương Blender) và **74 động tác** trên trang xem: đòn kiếm, đỡ né, trúng đòn, ngã, dậy, đi, chạy, 20 đòn quyền cước, 10 đòn chỏ gối chưởng; thêm các chuỗi nối đòn.
 - Người dùng đã xem một lượt (42 ghi chú) và một đợt góp ý nữa, đã sửa cả hai. Nhận xét sau đợt 2: **«Đã khá hơn nhiều»**. Từng đòn sửa đợt 2 chưa được đánh Đạt lại.
-- 10 đòn chỏ, gối, chưởng, nhảy đấm, đấm đất, lướt đấm (2026-12-27) làm thử quy trình **có người soát** (mục dưới). Người dùng chưa nhận xét.
+- 10 đòn chỏ, gối, chưởng, nhảy đấm, đấm đất, lướt đấm (2026-12-27) làm thử quy trình **có người soát** (mục dưới). Người dùng đã xem, chỏ bổ sửa xong được chốt «ổn».
 - Mới là bản xem. **Chưa đưa vào game.**
 
 ## Xem và nhận ghi chú
@@ -49,7 +49,7 @@
 ## Việc tiếp
 1. Chờ góp ý từng đòn của đợt 2, sửa theo kho ghi chú.
 2. Áo: người dùng chưa chọn hướng; hỏi khi tới lượt.
-3. Góp ý cho 10 đòn mới; hỏi có giữ quy trình soát cho các lô sau không. Rồi vũ khí khác.
+3. Làm tiếp theo lô 10, thứ tự và quy trình hai Sonnet ở `DANH-SACH.md`.
 4. Đưa vào trận 3D và đo trên điện thoại thật: **chỉ khi người dùng bảo.**
 
 ## Người dùng đã chốt

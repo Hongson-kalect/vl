@@ -105,6 +105,6 @@ Mở `http://localhost:8813/xem_dong_tac.html`, 10 động tác nhóm quyền c�
 | Đơn chưởng, song chưởng | tay thu cạnh sườn rồi đẩy thẳng, khuỷu không loe | ✅ ảnh; trượt chân tối đa 7 mm / khung |
 | Nhảy đấm bổ, đấm đất | co khuỷu lấy đà, duỗi khi bổ; đấm đất nắm đấm xuống sát sàn | ✅ ảnh; cổ tay cao 119 mm (trước 239) |
 | Cả 10 đòn, xem chậm | tay không lật, không giật xoắn | ✅ đo nam, nữ: tối đa 38 độ trong 1/120 giây (bản đầu tới 178) |
-| Chỏ bổ xuống, khuỷu trái | khuỷu hạ thẳng, cẳng tay không quét ngang | ✅ ảnh khung liền nhau nam, nữ; bắp tay xoay tối đa 12 độ trong 1/120 giây (bản bị chê 43); ⬜ người dùng xem lại |
+| Chỏ bổ xuống, khuỷu trái | khuỷu hạ thẳng, cẳng tay không quét ngang | ✅ ảnh khung liền nhau nam, nữ; bắp tay xoay tối đa 12 độ trong 1/120 giây (bản bị chê 43); người dùng xem: «ổn» |
 | Lướt đấm | lướt tới 0,67 m rồi đấm | ✅ đo; ◐ nắm đấm hơi lỏng |
 | Người dùng xem lại | | ⬜ |
