@@ -53,7 +53,9 @@ Người dùng nhìn chuyển động ra lỗi mà ảnh tĩnh không lộ (rung
 - Bản gửi người dùng phải là bản ĐÃ được soát. Lần đầu sửa thêm sau lượt soát cuối rồi gửi luôn, người dùng thấy lỗi ngay ở 3 đòn.
 - Ảnh cách xa nhau không lộ tay lật. Cho người soát xem các khung liền nhau (1/60 giây), và đo góc xoay mỗi khung của bắp, cẳng, bàn tay (`LAT` trong `do_dong_tac.html`, trên 60 độ trong 1/120 giây là phải xem).
 - Tay gần thẳng thì hướng khuỷu không xác định, bắp tay lật tới 178 độ trong một khung. `goc_can.js` nướng sẵn hướng khuỷu và lòng bàn tay (`muot`). Khuỷu gập tối đa khoảng 145 độ; đấm xuống thì cẳng tay phải chếch lên hơn bắp, không gập ngược.
-- Chỏ bổ: khuỷu vượt ra trước mặt, nắm đấm về ngực. Để nắm đấm cạnh thái dương thì thành thế đỡ.
+- Chỏ bổ: cẳng tay phải ở yên trong một mặt phẳng đứng, khuỷu hạ thẳng xuống. Nghe người soát kéo nắm đấm ngang về ngực cho «ra dáng chỏ» thì khuỷu bị xoay vòng, người dùng chê, bảo bản đầu còn hơn.
+- Người soát AI chấm từng ảnh theo ý «đọc ra đòn gì», không thấy khớp chuyển động có thuận không. Sửa theo họ mà đường tay phức tạp hơn bản đầu thì nghi ngờ trước; luôn so lại với bản đầu, không chỉ với bản liền trước.
+- Số `LAT` 42 độ mỗi 1/120 giây ở bắp tay vẫn là lỗi nhìn thấy được. Đòn thuận tay chỉ khoảng 10 đến 25.
 
 ## 7. Mẹo kỹ thuật
 - Trình duyệt giữ bản cũ: `fetch(f, {cache:'reload'})` mọi file vừa sửa rồi mới `location.reload()`, ở lệnh riêng.

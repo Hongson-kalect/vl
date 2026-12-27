@@ -1635,3 +1635,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-27] Tab ngang trong menu chuyển xuống đáy, nội dung căn lên ngang cột mục trái.
 - [2026-12-27] Nhân vật 3D: sửa chỏ bổ, nhảy đấm bổ, đấm đất; hết tay lật ở 10 đòn mới (hướng khuỷu nướng sẵn trong goc_can.js); thêm thước đo LAT. Chờ góp ý.
 - [2026-12-27] Tab đáy ngăn đổi kiểu gạch đỏ; màn Nhân vật bỏ vòng sau lưng; tab «Nhà, tiền» chỉ xem và quản người, việc nhà chuyển ra địa điểm (ui/nha_ngoai.js).
+- [2026-12-27] Nhân vật 3D: dựng lại chỏ bổ từ bản đầu, khuỷu trái đi thẳng không xoay vòng. Chờ xem lại.
