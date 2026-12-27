@@ -169,6 +169,8 @@
         + `<p class="nha-nhan">${ng.length ? 'Gia đinh' : 'Chưa thuê ai'}</p>`
         + ng.map(k => `<div class="nha-ng" data-gdinh="${k}">${mat(h[k])}<span><b>${esc(NPCS[h[k]].ten)}</b><small>${VAI[k]}${NHA.luong ? ' · ' + NHA.luong(NPCS[h[k]], k) + ' bạc/tháng' : ''}</small></span></div>`).join(''));
       ng.forEach(k => { const b = lay(new RegExp('^thoi:' + k + '$'))[0]; if (b) { b.textContent = 'Cho nghỉ'; nguoi.querySelector(`[data-gdinh="${k}"]`).appendChild(b); } });
+      const bang = [...goc.querySelectorAll('.tb-dong')];   // bảng tuyển đang treo: duyệt người ngay trong menu
+      if (bang.length) the('Đơn xin việc', '').append(...bang);
       const sai = the('Phân việc', '');
       const coHau = ng.some(k => k.startsWith('hau'));
       hangNut(sai, lay(/^(vsai:|vmua:|vban|vtin)/), 'Sai người hầu');

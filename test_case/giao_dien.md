@@ -210,6 +210,11 @@ Chưa làm: chưa hiện khi đã vào trong nhà; nơi đã có người thật
 | C23 | Mở menu Nhân vật, Nhà và tiền, Cảnh giới | Tab ngang nằm đáy ngăn; đỉnh khung nội dung ngang đỉnh cột mục trái | ✅ |
 | C24 | Tab đáy ngăn, màn Nhân vật | Tab là tấm bảng nổi, tab chọn nền gỗ chữ vàng; tiêu đề chữ mực trên giấy, không còn vệt mực; nhân vật không chạm hàng tab, sau lưng chỉ còn nền | ✅ |
 | C25 | Menu «Nhà, tiền» | Chỉ xem (thông tin nhà) và quản người (cho nghỉ, sai người hầu, tuỳ tùng, gia sư, quỹ, đề xuất, chọn lứa trại); không còn mua bán, xây, thuê | ◐ đã thử với người hầu |
-| C26 | Nhà của bạn: «Kho nhà», «Sửa sang, xây dựng», «Thuê gia đinh», «Làm vườn»; chợ: «Mua bán nhà», «Làm công, ở nhờ»; quán trọ: «Thuê chỗ ngủ» | Bật bảng nhỏ, chỉ hiện khi có việc làm được; bấm chạy như nút cũ, «Xong» đóng | ◐ đã thử thuê người, mở bảng mua bán; chưa thử vườn, trại, thuê trọ, làm công |
+| C26 | Nhà của bạn: «Kho nhà», «Sửa sang, xây dựng», «Bảng tuyển gia đinh», «Làm vườn»; chợ: «Mua bán nhà», «Làm công, ở nhờ»; quán trọ: «Thuê chỗ ngủ» | Bật bảng nhỏ, chỉ hiện khi có việc làm được; bấm chạy như nút cũ, «Xong» đóng | ◐ đã thử thuê người, mở bảng mua bán; chưa thử vườn, trại, thuê trọ, làm công |
 
 Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên nơi khi mới mở; đèn lồng rộng quá với tên ngắn. Chưa làm: tham ngộ công pháp chọn loại (tăng theo tu luyện / chiến đấu / lượt dùng), đồ ẩn thân thành trang bị của thế lực ám sát.
+| C27 Treo bảng: ở nhà «Bảng tuyển gia đinh», chọn vai + mức công | Không thuê ngay; bảng hiện «chờ sang tháng» | ✅ |
+| C28 Sang tháng, mở lại bảng (hoặc menu «Nhà, tiền») | Có người xin (tối đa hiện 5, kèm cảnh giới, công); «Nhận» thì vào nhà, bảng gỡ | ✅ |
+| C29 Người đại cảnh giới cao hơn chủ hẳn | Ít / không xin | ✅ (cảnh `gd_bang_tuyen`: tối đa nấc 10 với chủ nấc 4) |
+| C30 Người chơi ghi tên vào bảng của nhà NPC (ở nút đó, «Làm công, ở nhờ») | Sang tháng được nhận hoặc bị gỡ kèm nhật ký | ◐ nhận đã kiểm bằng gọi hàm; chưa bấm thử |
+| C31 NPC chủ nhà thuê | Chỉ thuê qua bảng; bot + tất định 2 làng × 12 tháng đạt | ✅ |

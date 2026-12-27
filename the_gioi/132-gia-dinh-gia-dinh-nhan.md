@@ -365,3 +365,9 @@ Trước chỉ người đang báo thù mới "tìm nhà". Giờ ai có hận c�
 - **Tuỳ chọn «Có con»:** nút bật / tắt `S.nm.coCon` (mặc định TẮT), chỉ hiện với vợ chồng.
 - **Mang thai** (`tre_nho.js` `TRE.thaiNc`): chỉ khi vợ chồng + bật «Có con» + có song tu trong `songGan` (3) tháng + cùng nút + tuổi mẹ + dân số / số con / giãn sinh như NPC; xác suất `xsThai` 0,35 mỗi tháng; tin vui bằng nhật ký; sau `thaiThang` (9) tháng sinh con (bản ghi như mọi con nhỏ, đủ 18 mới thành NPC). Bỏ sinh ngẫu nhiên cho cặp có người chơi. Tối giản: thai không có hiệu ứng tâm lực riêng.
 - Kiểm: ép đạo lữ nữ, 16 tháng: có thai tháng 0, sinh tháng 9, nút hiện đúng; DOL 4 làng đạt.
+
+## Đã làm: bảng tuyển gia đinh (2026-12-27; `demo/he/thue_bang.js`, số tạm ở `TBANG.CF`)
+Người dùng: thuê phải là treo bảng, NPC tự cân nhắc đến xin; chọn một người ở gần là ép buộc. Áp cho người chơi và NPC chủ nhà (người làm vườn / xưởng / nhà trọ, hộ viện, hầu, gia sư, tuỳ tùng). Thay nhánh chọn thẳng trong `thueNguoi` (còn lại chỉ khi `?bang=0`).
+- Treo: vai + công ×1 / 1,25 / 1,5 / 2; đơn đến từ tháng sau, người xin cân nhắc lại mỗi tháng, mỗi người chỉ nộp một bảng (nơi điểm cao nhất).
+- NPC chủ nhà: chọn trong người nộp theo thứ tự cũ (người nhà trước), rồi so lợi với công như cũ; không ai xin thì tăng công tới trần; quá 6 tháng gỡ.
+- Yếu tố mới: `cong_du`, `mat_gio_tu`, `doi_cho_o`, `rui_ho_ve`, `hop_tay_nghe`, `ha_minh_duoi` (người đại cảnh giới cao ngại làm thuê cho người thấp hơn); dùng lại `cong_viec` (mở rộng: nhận công theo bảng), `tu_ai_lam_hau`, `quy_nguoi`.

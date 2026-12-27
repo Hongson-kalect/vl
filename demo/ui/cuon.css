@@ -539,3 +539,11 @@ html.gd #u-khung #u-ngan .gd-tabs :is(button,span).on{color:#f7e6b0;font-weight:
   html.gd #u-ngan .nd b{font-size:15px}
   html.gd #u-khung #u-ngan .gd-tabs :is(button,span){height:24px;min-height:24px;min-width:80px;font-size:11.5px}
 }
+
+/* Bảng tuyển gia đinh */
+html.gd :is(#u-ngan,#u-nha) .tb-dong{display:flex;flex-direction:column;gap:4px;width:100%;padding-bottom:6px;border-bottom:1px solid #8a744255;text-align:center}
+html.gd :is(#u-ngan,#u-nha) .tb-treo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;width:100%}
+html.gd :is(#u-ngan,#u-nha) .tb-treo>span{min-width:76px;text-align:left;font:700 13px Alegreya,serif}
+html.gd :is(#u-ngan,#u-nha) .tb-nguoi{display:flex;align-items:center;gap:8px;text-align:left}
+html.gd :is(#u-ngan,#u-nha) .tb-nguoi>.cdp{position:relative!important;width:36px!important;height:36px!important;flex:0 0 auto;overflow:hidden;border-radius:50%;background:#e8dcbc}
+html.gd :is(#u-ngan,#u-nha) .tb-nguoi>span:nth-child(2){flex:1}

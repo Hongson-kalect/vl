@@ -52,11 +52,15 @@
   // N14c (nguoi_quen.js): người chơi nhận một NPC làm hầu theo lời xin; chỗ trống, công, tiện ích
   NHA.hauTrong = h => HAU.find((k, i) => h[k] == null && i < soHau(h)) || null;
   NHA.luong = luong;
+  NHA.tb = { quanh: n => quanhNut(n), chonHoc: (h, su) => chonHoc(h, su), dem: k => dem(k) };   // thue_bang.js
   NHA.thueTay = (id, h, k, p, m) => { m = m || 1; h[k] = p.id; p.gdinh = id; if (!window.CC || !CC.npcDi || CC.npcDi(p, h.nut)) p.node = h.nut; p.nha = h.nut; (h.tThue || (h.tThue = {}))[k] = TH.idx(); (h.cong || (h.cong = {}))[k] = m; dem('thue_' + k); return p; };
   const okQ = (h, loai, gia) => !window.QN || QN.duyet(h, loai, gia);   // quyền nhà (quyen_nha.js): người nhà đề xuất, gia chủ duyệt
   NHA.giaCT = () => giaCT(); NHA.giaNang = () => giaNang();
   const thueNguoi = (id, h, k, dang) => {
     if (!okQ(h, 'thue_' + k, 0)) return null;
+    if (window.TBANG) return TBANG.chu(id, h, k, dang, o => { const kn = p => (p !== S && h.ds.some(i => i !== 'nc' && NPCS[i] && window.GD && GD.nguoiNha(NPCS[i], p))) ? 0 : 1;
+      if (/^(su)$/.test(k)) o.sort((a, b) => chonHoc(h, b).length - chonHoc(h, a).length); else if (k === 'tt' || k === 'vien') o.sort((a, b) => (b.nac || 1) - (a.nac || 1)); else o.sort((a, b) => (nghe(b) ? 1 : 0) - (nghe(a) ? 1 : 0));
+      return o.sort((a, b) => kn(a) - kn(b)); });
     const gan = new Set(quanhNut(h.nut)), m = (h.mCong && h.mCong[k]) || 1;   // công chào: tăng dần khi chưa ai nhận, giảm khi chào quá giá trị
     const o = NPCS.filter(p => song(p) && gan.has(p.node) && p.gdinh == null && !h.ds.includes(p.id) && !(window.HV && Object.values(S.hv || {}).some(c => c.id === p.id))
       && (p.bac || 0) < SK.luong(p) * CF.tung * m && (k === 'vien' ? (p.nac || 1) >= 3 : k === 'su' ? chonHoc(h, p).length > 0 : (!p.k || (m >= CF.mTuSi && (p.nac || 1) <= CF.nacThue))));   // phàm nhân nhận ngay; có công pháp chỉ khi công chào ≥ mTuSi và nấc ≤ nacThue
@@ -176,7 +180,7 @@
       if (lau('su') && (co < NHA.gia() || giaSu(h, NPCS[h.su]) < luong(NPCS[h.su], 'su'))) sa(h, 'su');
     }
     const nen = k => !(h.choT && h.choT[k] > t);
-    if (rb('tim', id) < CF.xsThue) { if (h.lam == null && h.nc !== 'lam' && nen('lam') && loiTho(h) > congTho(h)) thueNguoi(id, h, 'lam', (p, m) => loiTho(h) > luong(p, 'lam', m)); else if (h.vien == null && nen('vien') && (biHai || du)) thueNguoi(id, h, 'vien'); else { const k = HAU.find(z => h[z] == null); if (du && coHau(h).length + (h.nc === 'hau' ? 1 : 0) < soHau(h) && nen(k) && thueNguoi(id, h, k, (p, m) => giaHau(h, hauCua(h).concat(p)) - giaHau(h, hauCua(h)) + giaRieng(h) >= luong(p, k, m))) return; if (du && h.tt == null && nen('tt') && thueNguoi(id, h, 'tt', (p, m) => giaTT(h, p) >= luong(p, 'tt', m))) return; if (du && h.su == null && nen('su')) thueNguoi(id, h, 'su', (p, m) => giaSu(h, p) >= luong(p, 'su', m)); } }
+    if (rb('tim', id) < CF.xsThue || (window.TBANG && TBANG.co(id))) { if (h.lam == null && h.nc !== 'lam' && nen('lam') && loiTho(h) > congTho(h)) thueNguoi(id, h, 'lam', (p, m) => loiTho(h) > luong(p, 'lam', m)); else if (h.vien == null && nen('vien') && (biHai || du)) thueNguoi(id, h, 'vien'); else { const k = HAU.find(z => h[z] == null); if (du && coHau(h).length + (h.nc === 'hau' ? 1 : 0) < soHau(h) && nen(k) && thueNguoi(id, h, k, (p, m) => giaHau(h, hauCua(h).concat(p)) - giaHau(h, hauCua(h)) + giaRieng(h) >= luong(p, k, m))) return; if (du && h.tt == null && nen('tt') && thueNguoi(id, h, 'tt', (p, m) => giaTT(h, p) >= luong(p, 'tt', m))) return; if (du && h.su == null && nen('su')) thueNguoi(id, h, 'su', (p, m) => giaSu(h, p) >= luong(p, 'su', m)); } }
   };
   // bán nhà: nhận banLai (75%) vốn, nhà thành bỏ trống và giữ nguyên
   const ban = (h, nguoiNhan) => {
@@ -217,6 +221,7 @@
   NHA.thang2 = () => {
     if (!S.gd || !S.gd.nha) return; const t = TH.idx(); if (S.gd.nhaT === t) return; S.gd.nhaT = t;
     choNgu();
+    if (window.TBANG) TBANG.thang();
     for (const [id, h] of Object.entries(ds())) motNha(id, h);
     luongNC();
     NHA.tromNC();

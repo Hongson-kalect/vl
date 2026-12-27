@@ -8,10 +8,10 @@
   const VIEC = [
     ['nha_kho', 'Kho nhà', taiNha, /^(an:|cat:|rut:)/],
     ['nha_xay', 'Sửa sang, xây dựng', taiNha, /^(nang|xay:|ltxay)/],
-    ['nha_thue', 'Thuê gia đinh', taiNha, /^thue:/],
+    ['nha_thue', 'Bảng tuyển gia đinh', taiNha, /^(thue:|treo:|gobang:|nhan:)/],
     ['nha_vuon', 'Làm vườn', taiNha, /^(vhat|vgieo|vchon:|vbon|vdoi:|vlay|vo$|vmoi)/],
     ['nha_dat', 'Mua bán nhà', cho, /^(mua$|ban$)/],
-    ['nha_xin', 'Làm công, ở nhờ', cho, /^(xin_lam:|xin_hau:|qn_o:|lamviec)/],
+    ['nha_xin', 'Làm công, ở nhờ', cho, /^(xin_lam:|xin_hau:|ung:|qn_o:|lamviec)/],
     ['nha_tro', 'Thuê chỗ ngủ tháng này', tro, /^(thue_tro:|thue_rieng:)/]
   ];
   const lay = re => { const d = document.createElement('div'); d.innerHTML = NHA.html(); return { d, nut: [...d.querySelectorAll('[data-nha]')].filter(b => re.test(b.dataset.nha)) }; };
@@ -24,7 +24,8 @@
     const h = S.gd && S.gd.nha && S.gd.nha[S.nhaO];
     man.querySelector('.nha-tien').textContent = S.bac + ' bạc' + (viec[0] === 'nha_kho' && h ? ` · kho ${h.kho.an} phần lương, ${h.kho.bac} bạc` : '');
     if (viec[0] === 'nha_vuon') { const m = [...d.querySelectorAll('.m')].find(x => /^Đất/.test(x.textContent.trim())); if (m) man.querySelector('.nha-tien').insertAdjacentHTML('afterend', `<p class="nha-tien">${m.innerHTML}</p>`); }
-    man.querySelector('.nha-nut').append(...nut);
+    const khoi = viec[0] === 'nha_thue' ? [...d.querySelectorAll('.tb-dong,.tb-treo')] : [];
+    if (khoi.length) man.querySelector('.nha-nut').append(...khoi); else man.querySelector('.nha-nut').append(...nut);
     nut.forEach(b => b.onclick = () => { NHA.lam(b.dataset.nha); mo(viec); });
     man.querySelector('.nha-dong').onclick = dong;
     man.onclick = e => { if (e.target === man) dong(); };

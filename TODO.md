@@ -1638,3 +1638,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-27] Nhân vật 3D: dựng lại chỏ bổ từ bản đầu, khuỷu trái đi thẳng không xoay vòng. Chờ xem lại.
 - [2026-12-27] Tiêu đề menu bỏ vệt mực cho dịu; tab đáy thành bảng nổi, tab chọn nền gỗ.
 - [2026-12-27] Nhân vật 3D: lập danh sách động tác còn lại và chia lô (tools/thu/goc3d/DANH-SACH.md); chỏ bổ được chốt.
+- [x] 2026-12-27: thuê gia đinh đổi sang treo bảng, NPC tự cân nhắc đến xin (demo/he/thue_bang.js, the_gioi/132 mục cuối, test C27–C31). Để cân bằng: số đơn mỗi bảng còn nhiều ở trấn lớn.
