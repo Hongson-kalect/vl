@@ -74,8 +74,29 @@ VE.update({f'tt_{k}': (512, 512, h, f'a single bold game action icon: {v}, carve
     ('dau', 70, 'two crossed steel jian swords'), ('thay', 71, 'an old scripture book with a writing brush'), ('ket', 72, 'a red knotted Chinese love knot with tassel'),
     ('bac', 73, 'a few silver ingots'), ('khac', 74, 'a yin yang medallion')]})
 
+# hoa văn trang trí và nền riêng cho từng menu (người dùng 2026-12-27: menu trống trải quá)
+_MUC = 'pure black ink on pure white background, clean flat vector-like Chinese ornament, no shading, no text, no seal'
+VE.update({
+ 'hv_goc': (512, 512, 91, f'a single ornamental corner bracket for a frame, Chinese key fret meander and cloud scroll pattern, L shaped, placed in the top left corner, {_MUC}'),
+ 'hv_may': (768, 384, 92, f'a single traditional Chinese auspicious cloud motif, curling ruyi clouds, horizontal composition, {_MUC}'),
+ 'hv_vach': (1024, 192, 93, f'a single thin horizontal ornamental divider, a Chinese knot in the middle and two tapering lines, symmetrical, {_MUC}'),
+ 'hv_an': (768, 768, 94, f'a single large circular Chinese medallion ornament with a coiled dragon and cloud border, symmetrical round seal design, {_MUC}'),
+ 'hv_mai': (768, 768, 95, 'a single flowering plum blossom branch with red flowers reaching from the top right corner downward, Chinese shuimo painting, pure white background, no text, no seal'),
+ 'hv_truc': (768, 768, 96, 'a single cluster of bamboo stalks and leaves in the lower left corner, grey green ink wash, Chinese shuimo painting, pure white background, no text, no seal'),
+})
+VE.update({f'nen_{k}': (1344, 768, h, f'very faint pale ink wash painting of {v}, Chinese shuimo, light tones, subject along the bottom and the sides, large empty misty center, warm paper white, no people, no text, no seal') for k, h, v in (
+  ('tui', 101, 'a scholar study corner with a low wooden table, gourd bottles, scrolls and a potted orchid'),
+  ('kn', 102, 'a tall waterfall between cliffs with twisted pines'),
+  ('cg', 103, 'sharp mountain peaks rising above a sea of clouds with a rising sun'),
+  ('qh', 104, 'a garden pavilion by a lotus pond with willow branches and a small arched bridge'),
+  ('nha', 105, 'a village courtyard house with tiled roofs, a gate, bamboo and rice fields'),
+  ('so', 106, 'a night sky with a crescent moon, constellations and drifting clouds above distant hills'),
+  ('cs', 107, 'a training ground with a wooden practice post, a weapon rack and an old pine'))})
+
 def xu_ly(ten, im):
-    if ten in ('giay', 'go', 'nui') or ten.startswith('canh_'):
+    if ten.startswith('hv_') and ten not in ('hv_mai', 'hv_truc'):
+        muc_trong(im, (112, 82, 40)).save(os.path.join(RA, ten + '.webp'), quality=90); return
+    if ten in ('giay', 'go', 'nui') or ten.startswith(('canh_', 'nen_')):
         im.save(os.path.join(RA, ten + '.webp'), quality=84); return
     if ten == 'vet': out = muc_trong(im, (30, 22, 14))
     elif ten == 'thien': out = muc_trong(im, (38, 30, 22), 1.1)

@@ -28,6 +28,9 @@
     const ds = nhomMuc(), he = ds === HE;
     if (r.dataset.nhom !== String(ds.length)) { r.dataset.nhom = ds.length; r.innerHTML = ds.map((m, i) => `<button data-muc="${i}"><img src="${ic(m[1])}" alt="">${m[0]}</button>`).join(''); }
     hop.classList.toggle('khong-ray', !ds.length);
+    // nền riêng theo menu + hoa văn quanh khung (cuon.css)
+    hop.dataset.nen = U.st.ngan === 'hs' ? { qh: 'qh', nha: 'nha', gp: 'nha', canh_gioi: 'cg' }[U.st.tabHs] || (mucHs() === 'cs' ? 'cs' : 'hs') : { tui: 'tui', kn: 'kn', so: 'so', mp: 'so' }[U.st.ngan] || 'hs';
+    if (!hop.querySelector(':scope>.hv')) hop.insertAdjacentHTML('afterbegin', '<div class="hv" aria-hidden="true"><i class="an"></i><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><i class="mai"></i><i class="truc"></i><i class="vach"></i></div>');
     let tien = hop.querySelector('.cu-tien'); if (!tien) { tien = document.createElement('span'); tien.className = 'cu-tien'; hop.querySelector('.nd').appendChild(tien); }
     tien.textContent = (window.TH && TH.tenLich ? TH.tenLich() + ' · ' : '') + S.bac + ' bạc';
     const i = dang(), tua = hop.querySelector('.nd b'), ten = he ? 'Hệ thống' : rieng1() || (MUC[i] || [])[0]; if (ten && tua) tua.textContent = ten; r.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i));

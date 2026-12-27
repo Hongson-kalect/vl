@@ -353,3 +353,44 @@ html.gd.qc #u-khung #u-nk{top:auto;bottom:138px}
 html.gd #qc-hang button.moi::after{content:'';position:absolute;right:4px;top:0;width:10px;height:10px;border-radius:50%;background:#b3301f;box-shadow:0 0 0 2px #f4ead1}
 /* đang có thông báo nổi thì khỏi hé nhật ký (cùng một dòng chữ hai chỗ) */
 html.gd.qc #u-khung:has(>#u-toast>*):not(.qc-nk) #u-nk{display:none}
+
+/* nền riêng cho từng menu + hoa văn khung (ui/da/nen_*, hv_*; gd_ngan.js đặt data-nen) */
+html.gd #u-khung #u-ngan .hop[data-nen=tui]{background-image:url(da/nen_tui.webp),var(--giay-anh),repeating-linear-gradient(90deg,#5d6441 0 22px,#6d744d 22px 26px,#4c5235 26px 48px)}
+html.gd #u-khung #u-ngan .hop[data-nen=kn]{background-image:url(da/nen_kn.webp),var(--giay-anh),repeating-linear-gradient(90deg,#5d6441 0 22px,#6d744d 22px 26px,#4c5235 26px 48px)}
+html.gd #u-khung #u-ngan .hop[data-nen=cg]{background-image:url(da/nen_cg.webp),var(--giay-anh),repeating-linear-gradient(90deg,#5d6441 0 22px,#6d744d 22px 26px,#4c5235 26px 48px)}
+html.gd #u-khung #u-ngan .hop[data-nen=qh]{background-image:url(da/nen_qh.webp),var(--giay-anh),repeating-linear-gradient(90deg,#5d6441 0 22px,#6d744d 22px 26px,#4c5235 26px 48px)}
+html.gd #u-khung #u-ngan .hop[data-nen=nha]{background-image:url(da/nen_nha.webp),var(--giay-anh),repeating-linear-gradient(90deg,#5d6441 0 22px,#6d744d 22px 26px,#4c5235 26px 48px)}
+html.gd #u-khung #u-ngan .hop[data-nen=so]{background-image:url(da/nen_so.webp),var(--giay-anh),repeating-linear-gradient(90deg,#5d6441 0 22px,#6d744d 22px 26px,#4c5235 26px 48px)}
+html.gd #u-khung #u-ngan .hop[data-nen=cs]{background-image:url(da/nen_cs.webp),var(--giay-anh),repeating-linear-gradient(90deg,#5d6441 0 22px,#6d744d 22px 26px,#4c5235 26px 48px)}
+html.gd #u-khung #u-ngan .hop[data-nen]{background-size:cover,auto,auto;background-position:center bottom,0 0,0 0}
+html.gd #u-ngan .hv{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+html.gd #u-ngan .hv i{position:absolute;display:block;background:center/contain no-repeat}
+html.gd #u-ngan .hv .an{left:50%;top:54%;width:64%;height:82%;translate:-50% -50%;background-image:url(da/hv_an.webp);opacity:.075}
+html.gd #u-ngan .hv :is(.g1,.g2,.g3,.g4){width:92px;height:92px;background-image:url(da/hv_goc.webp);opacity:.85}
+html.gd #u-ngan .hv .g1{left:4px;top:3px}html.gd #u-ngan .hv .g2{right:4px;top:3px;scale:-1 1}
+html.gd #u-ngan .hv .g3{left:4px;bottom:3px;scale:1 -1}html.gd #u-ngan .hv .g4{right:4px;bottom:3px;scale:-1 -1}
+html.gd #u-ngan .hv .mai{right:0;top:0;width:190px;height:190px;background-image:url(da/hv_mai.webp);opacity:.8}
+html.gd #u-ngan .hv .truc{left:0;bottom:0;width:150px;height:230px;background-image:url(da/hv_truc.webp);background-position:left bottom;opacity:.55}
+html.gd #u-ngan .hv .vach{left:18px;right:18px;top:40px;height:28px;background-image:url(da/hv_vach.webp);background-size:100% 100%}
+html.gd #u-khung #u-ngan .nd{border-bottom:0}
+html.gd #u-ngan .nd b::before,html.gd #u-ngan .nd b::after{content:"";position:absolute;top:50%;width:92px;height:40px;translate:0 -50%;background:url(da/hv_may.webp) center/contain no-repeat;opacity:.75}
+html.gd #u-ngan .nd b::before{right:calc(100% + 6px)}html.gd #u-ngan .nd b::after{left:calc(100% + 6px);scale:-1 1}
+html.gd #u-ngan .hop>:is(.nt,.gd-ray){z-index:1}
+@media(max-height:500px){
+  html.gd #u-ngan .hv :is(.g1,.g2,.g3,.g4){width:48px;height:48px}
+  html.gd #u-ngan .hv .mai{width:90px;height:90px}html.gd #u-ngan .hv .truc{width:80px;height:120px}
+  html.gd #u-ngan .hv .vach{top:27px;height:18px;left:10px;right:10px}
+  html.gd #u-ngan .nd b::before,html.gd #u-ngan .nd b::after{width:52px;height:24px}
+}
+/* chừa góc cho hoa văn: đầu khung thụt vào, cành mai xuống góc dưới phải, nút thắt gọn */
+html.gd #u-ngan .nd{left:52px;right:52px}
+html.gd #u-ngan .hv .mai{top:auto;bottom:0;scale:1 -1;width:170px;height:170px;opacity:.7}
+html.gd #u-ngan .hv .g4{display:none}
+html.gd #u-ngan .hv :is(.g1,.g2,.g3){width:66px;height:66px}
+html.gd #u-ngan .hv .vach{top:45px;height:18px}
+@media(max-height:500px){html.gd #u-ngan .nd{left:36px;right:36px}html.gd #u-ngan .hv :is(.g1,.g2,.g3){width:36px;height:36px}html.gd #u-ngan .hv .mai{width:84px;height:84px}html.gd #u-ngan .hv .vach{top:31px;height:12px}}
+/* hồ sơ người khác: góc hoa văn + ấn rồng mờ */
+html.gd #u-nguoi .xn-than{background:url(da/hv_goc.webp) left 3px top 3px/64px no-repeat,url(da/hv_an.webp) 62% 50%/auto 0 no-repeat,url(da/nen_qh.webp) center bottom/cover,url(da/giay.webp);background-blend-mode:normal,normal,multiply,normal}
+html.gd #u-nguoi .xn-than::after{content:"";position:absolute;right:3px;top:3px;width:64px;height:64px;background:url(da/hv_goc.webp) center/contain no-repeat;scale:-1 1;pointer-events:none}
+html.gd #u-nguoi h4{position:relative}
+html.gd #u-nguoi .xn-than{position:relative;background:url(da/hv_goc.webp) left 3px top 3px/64px no-repeat,linear-gradient(#f4ead1a8,#f4ead14d),url(da/nen_qh.webp) center bottom/cover,url(da/giay.webp);background-blend-mode:normal,normal,multiply,normal}
