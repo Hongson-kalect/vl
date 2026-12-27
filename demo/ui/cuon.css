@@ -337,3 +337,9 @@ html.gd #u-ngan .cg-pop>div>b:first-child{display:block;text-align:center;font:8
 }
 html.gd #u-khung #u-ngan .gd-tabs.gd-rieng>:not([data-hs=nha]):not([data-hs=gp]):not([data-cg]){display:none}
 html.gd #u-khung #u-ngan .hop.khong-ray .nt{left:18px}
+
+/* địa điểm: nút hành động rải trong cảnh (cuon_canh.js đặt left/top) */
+html.gd #u-khung #gdpho .bang.noi-giua.rai{left:0;top:0;translate:none;width:100%;max-width:none;height:100%;max-height:none;padding:0;overflow:visible}
+html.gd #u-khung #gdpho .bang.noi-giua.rai>.hdn-luoi{position:static;display:contents}
+html.gd #u-khung #gdpho .bang.noi-giua.rai .hdn{position:absolute;width:clamp(150px,17%,230px);margin:0}
+html.gd #u-khung #gdpho .bang.noi-giua.rai>.duoi,html.gd #u-khung #gdpho .bang.noi-giua.rai>p{position:absolute;left:32%;top:80%}

@@ -1623,3 +1623,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-26] Cảnh giới + Đột phá thành tab ngang; Hệ thống tách menu riêng, Tuỳ chọn bỏ khỏi menu nhân vật (gd_ngan.js).
 - [2026-12-26] Công pháp, Cảnh giới thành menu riêng mở bằng nút góc phải dưới (thêm nút Cảnh giới ở hud_qc.js, theo mở dần của mo_dan.js).
 - [2026-12-26] Bàn giao giao diện mới: KE-HOACH-HOM-NAY-2026-12-26.md (đã xong, bước kế, lỗi mở).
+- [2026-12-27] Địa điểm: nút hành động rải trong cảnh theo mẫu D (ui/cuon_canh.js, cuon.css).

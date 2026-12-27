@@ -11,6 +11,17 @@
   // hộp nói chuyện: nền là phố của nút đang đứng
   const hoi = window.UI && UI.el && UI.el.hoi;
   if (hoi) new MutationObserver(() => { if (hoi.classList.contains('co-cd') && S && NODE[S.node]) hoi.style.setProperty('--cu-nen', `url(../xem/truyen/nen_${/^T[12]$/.test(NODE[S.node].tier) ? 'thanh' : 'thon'}_pho.webp)`); }).observe(hoi, { attributes: true, attributeFilter: ['class'] });
+  // chỗ đặt từng nút hành động trong cảnh (% màn, mẫu D xem/d_canh.js): so le hai cột, chừa quầy bên phải và hàng người phía trên
+  const CHO = [[21, 56], [43, 45], [22, 35], [43, 66], [44, 25], [19, 73], [21, 22]];
+  // nơi nhiều việc (chợ, lò rèn): ba cột so le, cột giữa nhích lên
+  const DAY = [15, 35, 55].flatMap((x, c) => [30, 44, 58, 72].map(y => [x, y - (c === 1 ? 4 : 0)]));
+  const rai = () => {
+    const b = document.querySelector('#gdpho .bang.noi-giua'), ds = b ? b.querySelectorAll('.hdn-luoi>.hdn') : [];
+    if (!b || !ds.length || ds.length > DAY.length) return;      // nhiều việc hơn cả số chỗ: giữ cột như cũ
+    const cho = ds.length > CHO.length ? DAY : CHO;
+    b.classList.add('rai');
+    ds.forEach((n, i) => { n.style.left = cho[i][0] + '%'; n.style.top = cho[i][1] + '%'; });
+  };
   const dat0 = H.dat;
   H.dat = function (q) {
     dat0.apply(this, arguments);
@@ -18,6 +29,7 @@
     document.documentElement.classList.toggle('cuon-canh', !!(q && nen));
     if (!q || !nen) return;
     nen.style.backgroundImage = `url(ui/da/canh_${canh(q)}.webp)`; nen.dataset.ten = q.ten.split(/\s*\/\s*/)[0];
+    rai();
     const than = R && R.querySelector('.than');
     if (than && !than.querySelector('.quay')) { const i = document.createElement('img'); i.className = 'quay'; i.src = 'ui/da/quay.webp'; i.alt = ''; than.insertBefore(i, than.querySelector('.nut')); }
   };

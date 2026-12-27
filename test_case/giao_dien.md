@@ -198,5 +198,6 @@ Chưa làm: chưa hiện khi đã vào trong nhà; nơi đã có người thật
 | C11 | Phố | Nhà nhỏ hơn trước, thoáng | ✅ |
 | C12 | `?gd=cu` | Giao diện cũ, không lỗi | ✅ mở hồ sơ |
 | C13 | Người chơi chơi thử | — | ⬜ |
+| C14 | Vào một địa điểm có chủ quầy; thử cả chợ, lò rèn (nhiều việc) | Nút hành động rải trong cảnh như mẫu D (≤7 việc: so le hai cột; 8–12 việc: ba cột), không đè quầy, hàng người, thanh máu; bấm làm việc như cũ. Trên 12 việc thì về cột | ✅ quán trọ, chợ, lò rèn · 1280 · 812 |
 
 Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên nơi khi mới mở; đèn lồng rộng quá với tên ngắn. Chưa làm: tham ngộ công pháp chọn loại (tăng theo tu luyện / chiến đấu / lượt dùng), đồ ẩn thân thành trang bị của thế lực ám sát.
