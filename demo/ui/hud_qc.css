@@ -117,3 +117,5 @@ html.qc #u-khung #gdpho .tabs button{font-size:13px;font-weight:600;line-height:
 html.qc #u-khung #gdpho .tabs button.on{font-weight:600}
 @media(max-height:500px){html.qc :is(#qc-sach,#gd-trai){--n:36px}html.qc :is(#qc-sach em,#u-khung #gd-trai em){font-size:9px;line-height:11px}html.qc #u-khung #gd-trai img{padding:7px}html.qc #gd-noi{left:102px;top:14px}html.qc #u-khung #u-nk{top:64px}html.qc #gdpho .tabs{top:3px;max-width:calc(100% - 320px)}html.qc #u-khung #gdpho .tabs button{font-size:11px;line-height:16px;padding:3px 8px}}
 @media(min-width:1500px) and (min-height:760px){html.qc :is(#qc-sach,#gd-trai){--n:58px}html.qc :is(#qc-sach em,#u-khung #gd-trai em){font-size:11.5px;line-height:14px}html.qc #u-khung #gd-trai img{padding:12px}html.qc #gd-noi{left:156px;top:24px}html.qc #u-khung #u-nk{top:96px}html.qc #gdpho .tabs{top:6px}html.qc #u-khung #gdpho .tabs button{font-size:15px;line-height:20px;padding:4px 12px}}
+/* «Hệ thống» (mô phỏng) đã có ở hàng nút góc phải dưới (người dùng 2026-12-27) */
+html.qc #gd-trai [data-u=mp]{display:none}

@@ -9,7 +9,7 @@
   const nut = (k, ic, ten) => `<button data-qc="${k}" title="${ten}"><span><img src="xem/truyen/ic_${ic}.webp" alt="" draggable="false"></span><em>${ten}</em></button>`;
   const hang = E('qc-hang'), to = E('qc-to'), ten = E('qc-ten'), sach = E('qc-sach');
   hang.innerHTML = nut('hd', 'quyen', 'Hành động') + nut('kn', 'cong_phap', 'Công pháp') + nut('cg', 'tu_hanh', 'Cảnh giới') + nut('tui', 'tui_do', 'Túi đồ');
-  to.innerHTML = nut('mp', 'mo_phong', 'Mô phỏng') + nut('thang', 'thang', 'Sang tháng');
+  to.innerHTML = nut('mp', 'thien_co', 'Hệ thống') + nut('thang', 'thang', 'Sang tháng');
   sach.innerHTML = nut('nk', 'nhat_ky', 'Nhật ký');
   hang.onclick = to.onclick = e => {
     const b = e.target.closest('[data-qc]'); if (!b) return; const k = b.dataset.qc;

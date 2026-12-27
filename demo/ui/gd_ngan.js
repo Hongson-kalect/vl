@@ -8,7 +8,7 @@
   const MUC = [['Nhân vật', 'ic_nhan_vat', 'hs', 'chi_so'], ['Quan hệ', 'ic_quan_he', 'hs', 'qh'], ['Nhà, tiền', 'ic_nha_tien', 'hs', 'nha'], ['Túi đồ', 'ic_tui_do', 'tui'], ['Việc đã làm', 'ic_nhiem_vu', 'so', 'viec'], ['Sổ tay', 'ic_sach', 'so', 'st']];
   // menu riêng, không nằm trong menu nhân vật: «Nhật ký» (nút góc trên), «Thiên cơ» (mô phỏng), «Công pháp», «Cảnh giới», «Tuỳ chọn»; không có cột mục
   const soRieng = () => U.st.ngan === 'so' && U.st.tabSo !== 'viec' && U.st.tabSo !== 'st';
-  const rieng1 = () => U.st.ngan === 'menu' ? 'Tuỳ chọn' : U.st.ngan === 'kn' ? 'Công pháp' : U.st.ngan === 'mp' ? 'Mô phỏng' : soRieng() ? 'Nhật ký' : U.st.ngan === 'hs' && U.st.tabHs === 'canh_gioi' ? 'Cảnh giới' : '';
+  const rieng1 = () => U.st.ngan === 'menu' ? 'Tuỳ chọn' : U.st.ngan === 'kn' ? 'Công pháp' : U.st.ngan === 'mp' ? 'Hệ thống' : soRieng() ? 'Nhật ký' : U.st.ngan === 'hs' && U.st.tabHs === 'canh_gioi' ? 'Cảnh giới' : '';
   const nhomMuc = () => rieng1() ? [] : MUC.filter(m => m[3] !== 'st' || window.STY);
   const dang = () => nhomMuc().findIndex(m => m[2] === U.st.ngan && (U.st.ngan === 'so' ? m[3] === U.st.tabSo : U.st.ngan !== 'hs' || m[3] === (mucHs() === 'cs' ? 'chi_so' : mucHs())));
   const mucHs = () => { const t = U.st.tabHs; return t === 'gp' ? 'nha' : ['qh', 'nha', 'canh_gioi'].includes(t) ? t : dangTab() === 'cs' ? 'cs' : 'chi_so'; };

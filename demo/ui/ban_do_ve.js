@@ -57,15 +57,28 @@
     }
     g.setLineDash([]); g.globalAlpha = 1;
   };
-  // tranh và bề ngang (theo cỡ ô) của một nơi
-  const kieu = n => (/trại/i.test(n.ten) ? ['trai', 1.9] : /^(T1|T2|KDB)$/.test(n.tier) ? ['thanh', 3.1] : n.tier === 'T3' ? ['tran', 2.5] : n.tier === 'VY' ? [/mộ|miếu|tự|cổ/i.test(n.ten) ? 'mieu' : 'hang', 1.5] : ['thon', 2.1]);
-  V.noi = (g, z, x, y, s) => { if (!z.k) return false; const [k, w] = kieu(z.n); ve1(g, k, x, y + s * 0.55, s * w, z.k === 2 ? 1 : 0.45); return true; };
-  // người chơi: hình thử của mẫu, chờ bộ nhân vật riêng; người khác chỉ hiện chấm số (người dùng 2026-12-27)
+  // tranh và khổ đất (ô ngang × ô cao) của một nơi theo cỡ thế lực; nhỏ nhất 4 × 3 (người dùng 2026-12-27; số tạm)
+  const CO = { T1: [8, 6], T2: [7, 5], KDB: [6, 4], T3: [5, 4], T4: [4, 3], VY: [4, 3] };
+  const kieu = n => [/trại/i.test(n.ten) ? 'trai' : /^(T1|T2|KDB)$/.test(n.tier) ? 'thanh' : n.tier === 'T3' ? 'tran' : n.tier === 'VY' ? (/mộ|miếu|tự|cổ/i.test(n.ten) ? 'mieu' : 'hang') : 'thon', CO[n.tier] || CO.T4];
+  V.kho = n => kieu(n)[1];
+  // tranh nơi vẽ sau đường, trước các dấu (mỏ, thảo dược) để dấu không bị che; nơi phía trên vẽ trước
+  V.tranhNoi = (g, ds, p) => {
+    const { X, Y, s } = p;
+    for (const z of ds.filter(z => z.k).sort((a, b) => Y(a.o) - Y(b.o))) {
+      const [k, [w, h]] = kieu(z.n), i = anh(k), ti = i.naturalWidth ? i.naturalWidth / i.naturalHeight : 1.5;
+      ve1(g, k, X(z.o), Y(z.o) + s * h / 2, s * Math.min(w * 1.2, Math.max(w, h * ti)), z.k === 2 ? 1 : 0.45);
+    }
+  };
+  V.noi = (g, z) => !!z.k;
+  // ô nằm trong khổ đất của một nơi
+  V.trongKho = (o, goc, n) => { const [w, h] = V.kho(n), dc = OBD.cot(o) - OBD.cot(goc), dh = OBD.hang(o) - OBD.hang(goc); return Math.abs(dc) <= w / 2 && Math.abs(dh) <= h / 2; };
+  // người chơi: hình thử của mẫu, cao một ô rưỡi; người khác chỉ hiện chấm số (người dùng 2026-12-27)
   V.ban = (g, x, y, s) => {
-    g.strokeStyle = '#a8321f'; g.lineWidth = 2; g.strokeRect(x - s / 2 + 1, y - s / 2 + 1, s - 2, s - 2);
-    const oNoi = window.DIO && !DIO.ngoai();   // đang ở trong một nơi: đứng lệch sang phải, khỏi che làng
-    const nu = typeof S !== 'undefined' && S.hero && S.hero.gioi === 'nu';
-    ve1(g, nu ? 'tay_khong.nu.dung_im' : 'kiem.nam.dung_im', x + (oNoi ? s * 0.7 : 0), y + s * 0.46, s * (nu ? 0.55 : 0.8));
+    const id = !DIO.ngoai() && S.node, n = id && DATA.ban_do.nut.find(u => u.id === id), [w, h] = n ? V.kho(n) : [0, 0];
+    if (!n) { g.strokeStyle = '#a8321f'; g.lineWidth = 2; g.strokeRect(x - s / 2 + 1, y - s / 2 + 1, s - 2, s - 2); }
+    const i = anh(S.hero && S.hero.gioi === 'nu' ? 'tay_khong.nu.dung_im' : 'kiem.nam.dung_im'); if (!i.complete || !i.naturalWidth) return;
+    const cao = s * 1.5, ngang = cao * i.naturalWidth / i.naturalHeight;   // đang trong một nơi: đứng ở góc phải dưới, khỏi che phố
+    g.drawImage(i, x + w * s * 0.36 - ngang / 2, y + (n ? h * s * 0.45 : s * 0.46) - cao, ngang, cao);
   };
   // chấm số người (người dùng): nhỏ, mờ; viền xanh có người quen, đỏ có kẻ thù (cả hai thì đỏ)
   const QUEN = 20, THU = 50, VIEN = { ban: '#3f8f3a', thu: '#c0291a' };   // như gd_pho.js (tạm)
@@ -83,13 +96,14 @@
     return { O, danh, noi: new Set(noi.values()) };
   };
   V.nguoi = (g, p) => {
-    const { L, X, Y, s, ds } = p, T = V.theoO(L), thay = new Set(ds), toi = DIO.o();
+    const { L, X, Y, s, ds } = p, T = V.theoO(L), thay = new Set(ds);
+    const nut = new Map(); for (const z of DATA.ban_do.nut) { const o = DIO.nut(z.id); if (o != null) nut.set(o, z); }
     for (const [o, ng] of T.O) {
       if (!thay.has(o)) continue;
       const qh = ng.some(z => (z.th || 0) >= THU) ? 'thu' : ng.some(z => (z.hc || 0) >= QUEN) ? 'ban' : '';
-      const goc = T.noi.has(o) || o === toi, x = X(o) - (goc ? s * 0.4 : 0), y = Y(o);
-      cham(g, x, goc ? y - s * 0.42 : y + s * 0.1, String(ng.length), qh, s);
-      if (T.danh.has(o) && BDO.HTG) BDO.HTG.danh(g, X(o) + s * 0.34, y - s * 0.34, Math.max(5, Math.min(10, s * 0.14)));
+      const n = T.noi.has(o) && nut.get(o), [w, h] = n ? V.kho(n) : [0, 0];
+      cham(g, X(o) - (n ? w * s * 0.38 : 0), Y(o) + (n ? -h * s * 0.3 : s * 0.1), String(ng.length), qh, s);
+      if (T.danh.has(o) && BDO.HTG) BDO.HTG.danh(g, X(o) + s * 0.34, Y(o) - s * 0.34, Math.max(5, Math.min(10, s * 0.14)));
     }
     V.dai();
   };

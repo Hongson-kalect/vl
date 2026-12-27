@@ -240,3 +240,6 @@ Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên 
 | C51 Bản đồ: HUD | Chân dung, ba thanh, nút góc, Nhật ký hiện đè lên bản đồ; ô tin nằm bên phải | ✅ 1600×900 |
 | C52 Bản đồ: sương | Chưa thấy phủ xám kín, đã thấy xám nhẹ, trong tầm sáng | ✅ (xám nhẹ ◐) |
 | C53 Dải chân dung | Người quanh đây ở đầu màn, viền xanh/đỏ, chỉ ghi cảnh giới đã biết; bấm thì nói chuyện | ✅ trong nơi; ⬜ ngoài đường |
+| C54 Bản đồ: cỡ nơi | Làng khoảng 4×3 ô, trấn, thành to dần; tên nằm dưới tranh; người chơi cao một ô rưỡi | ✅ làng và kinh thành; ⬜ trấn, trại |
+| C55 Bấm vào khổ đất của một nơi | Chọn đúng nơi đó; bấm vào mỏ, thảo dược trên đó thì vẫn chọn được dấu | ◐ bấm mép phải làng: đúng |
+| C56 Nút góc | Góc trái trên còn «Nhật ký», «Tuỳ chọn»; góc phải dưới có «Hệ thống» (mở mô phỏng) | ✅ |

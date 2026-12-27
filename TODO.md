@@ -1658,3 +1658,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-27: Nhân vật 3D lô 6: đao đủ 27 động tác (goc_dao.js, biến từ đòn kiếm đã duyệt), hình đao riêng; sửa tay trái hở chuôi ở mọi đòn hai tay, kể cả hai đòn kiếm cũ. Trang xem 155 động tác. Kế: đoản (21).
 - [x] 2026-12-27: bản đồ ô: chỉ vẽ người chơi (hình thử), HUD đè bản đồ, sương xám, dải chân dung quanh đây (C51–C53).
 - 2026-12-27: Làm lại đao cho nặng theo góp ý «gần như không khác kiếm»: goc_nang.js (dồn lực, lưỡi kéo người), thế vác đao, tấn rộng, lưỡi to hơn, 3 đòn riêng. Trang xem 158 động tác. Chờ người dùng xem rồi làm đoản.
+- [x] 2026-12-27: bản đồ ô: nơi chốn to theo cỡ, người cao 1,5 ô; bỏ «Mô phỏng» góc trái, trả «Hệ thống» góc phải (C54–C56).

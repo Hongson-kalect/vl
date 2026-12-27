@@ -73,7 +73,7 @@
   // ô để trống cho tranh núi rừng: chỗ có đường, nơi (và quanh nơi), thứ ngoài nơi, chỗ đang đứng
   const choTranh = () => {
     const T = new Set(); for (const [, d] of canhBiet()) d.forEach(o => T.add(o));
-    for (const z of noi()) { T.add(z.o); OBD.ke(z.o).forEach(j => T.add(j)); }
+    for (const z of noi()) { T.add(z.o); OBD.ke(z.o).forEach(j => T.add(j)); if (window.BDVE) { const [w, h] = BDVE.kho(z.n), c = OBD.cot(z.o), d = OBD.hang(z.o); for (let a = -Math.ceil(w / 2); a <= Math.ceil(w / 2); a++) for (let b = -Math.ceil(h / 2); b <= Math.ceil(h / 2); b++) T.add(OBD.so(c + a, d + b)); } }
     if (window.OCH) for (const x of OCH.ds()) if (OCH.thay(x)) T.add(x.o);
     const o = DIO.o(); if (o != null) T.add(o); return T;
   };
@@ -95,6 +95,7 @@
     // đường
     if (V) V.duong(g, canhBiet(), P); else {
     g.lineJoin = 'round'; g.globalAlpha = 0.75; for (const [l, d] of canhBiet()) { const z = DUONG[l] || DUONG.bo; g.strokeStyle = L[d[0]] || L[d[d.length - 1]] ? z[0] : '#a58a5f'; g.lineWidth = Math.max(2, s * 0.09); g.setLineDash(z[1]); g.beginPath(); d.forEach((i, k) => (k ? g.lineTo(X(i), Y(i)) : g.moveTo(X(i), Y(i)))); g.stroke(); } g.setLineDash([]); g.globalAlpha = 1; }
+    if (V) V.tranhNoi(g, noi(), P);
     // thứ ngoài nơi
     if (window.OCH) for (const x of OCH.ds()) { const a = X(x.o), b = Y(x.o); if (a > -s && b > -s && a < W + s && b < H + s && OCH.thay(x)) dau(g, x.loai, a, b, Math.max(8, Math.min(window.BDVE ? 17 : 99, s * 0.36))); }
     // chỗ hái lẻ (4.4c, he/hai_le.js): dấu nhỏ, chỉ khi ô trong tầm nhìn
@@ -108,7 +109,7 @@
     const f = Math.max(12, Math.min(15, s * 0.36)), r = Math.max(6, s * 0.27), da = [], N0 = noi().filter(z => { const x = X(z.o), y = Y(z.o); return x > -80 && y > -30 && x < W + 80 && y < H + 30; }).sort((a, b) => (b.n.id === S.node) - (a.n.id === S.node) || ({ T1: 0, T2: 1 }[a.n.tier] ?? 2) - ({ T1: 0, T2: 1 }[b.n.tier] ?? 2));
     for (const z of N0) { const x = X(z.o), y = Y(z.o), d = z.k === 2 ? DON[z.n.tier] || 'lang' : 'lang'; if (V && V.noi(g, z, x, y, s)) continue; g.lineWidth = 2; g.setLineDash(z.k === 1 ? [3, 3] : []); hinh(g, d, x, y, d === 'lang' ? r * 0.85 : r); g.fillStyle = z.k !== 2 ? '#8a7a62' : d === 'vy' ? '#a8321f' : '#3a2d1c'; g.fill(); g.strokeStyle = '#fff6df'; g.stroke(); g.setLineDash([]); if (z.k === 2 && window.TGO && TGO.trai(z.n.id)) HTG.trai(g, x + r, y - r, r * 0.7); da.push([x - r, y - r, x + r, y + r]); }
     g.font = `600 ${f}px system-ui,sans-serif`; g.textBaseline = 'middle'; g.lineJoin = 'round';
-    for (const z of N0) { const ch = z.k === 2 ? (z.n.ten.length > 20 ? z.n.ten.slice(0, 19) + '…' : z.n.ten) : '?', w = g.measureText(ch).width, x = X(z.o), y = Y(z.o); const r1 = window.BDVE ? s * 0.55 : r; const cho = [[x - w / 2, y + r1 + f * 0.75], [x - w / 2, y - r - f * 0.75], [x + r + 5, y], [x - r - 5 - w, y]]; const q = cho.find(([a, b]) => !da.some(u => a < u[2] && a + w > u[0] && b - f / 2 < u[3] && b + f / 2 > u[1])); if (!q) continue; da.push([q[0], q[1] - f / 2, q[0] + w, q[1] + f / 2]); if (window.BDVE) BDVE.nhan(g, ch, q[0], q[1], w, f); else { g.lineWidth = 4; g.strokeStyle = 'rgba(255,248,230,.95)'; g.strokeText(ch, q[0], q[1]); g.fillStyle = '#1d1710'; g.fillText(ch, q[0], q[1]); } }
+    for (const z of N0) { const ch = z.k === 2 ? (z.n.ten.length > 20 ? z.n.ten.slice(0, 19) + '…' : z.n.ten) : '?', w = g.measureText(ch).width, x = X(z.o), y = Y(z.o); const r1 = window.BDVE ? s * BDVE.kho(z.n)[1] / 2 : r; const cho = [[x - w / 2, y + r1 + f * 0.75], [x - w / 2, y - r - f * 0.75], [x + r + 5, y], [x - r - 5 - w, y]]; const q = cho.find(([a, b]) => !da.some(u => a < u[2] && a + w > u[0] && b - f / 2 < u[3] && b + f / 2 > u[1])); if (!q) continue; da.push([q[0], q[1] - f / 2, q[0] + w, q[1] + f / 2]); if (window.BDVE) BDVE.nhan(g, ch, q[0], q[1], w, f); else { g.lineWidth = 4; g.strokeStyle = 'rgba(255,248,230,.95)'; g.strokeText(ch, q[0], q[1]); g.fillStyle = '#1d1710'; g.fillText(ch, q[0], q[1]); } }
     if (window.BDVE) BDVE.nguoi(g, P); else if (window.TGO) { const V = new Set(ds); veNguoi(g, i => V.has(i), s); }
     // bạn
     if (window.BDVE && o != null) BDVE.ban(g, X(o), Y(o), s); else
@@ -203,7 +204,7 @@
     else if (a === 'di') BDO.di(); else if (a === 'di_an') BDO.di(null, true); else if (a === 'dung') BDO.dung(); else if (a === 'bo') { sel = null; kh = null; bao = ''; DIO.dat(null); BDO.ve(); } else if (a === 've') { sel = DIO.nut(S.node); BDO.di(); } else if (a === 'thang') { bao = ''; if (!S.dang) nghi(1); } });
   const phong = (d, x, y) => { const m = Math.max(0, Math.min(CF.co.length - 1, muc + d)); if (m === muc || !cam) return; if (x == null) { x = W / 2; y = H / 2; } const wx = cam.x + (x - W / 2) / co(), wy = cam.y + (y - H / 2) / co(); muc = m; cam.x = wx - (x - W / 2) / co(); cam.y = wy - (y - H / 2) / co(); veSau(); };
   const tai = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / (r.width || W), (e.clientY - r.top) * H / (r.height || H)]; };
-  BDO.cham = (x, y) => { const i = OBD.so(Math.floor(cam.x + (x - W / 2) / co()), Math.floor(cam.y + (y - H / 2) / co())); if (i < 0) return; if (chay) return BDO.dung(); bao = ''; if (i === sel && kh && kh.buoc) return BDO.di(); if (i === DIO.o()) { sel = null; kh = null; } else { sel = i; } BDO.ve(); };
+  BDO.cham = (x, y) => { let i = OBD.so(Math.floor(cam.x + (x - W / 2) / co()), Math.floor(cam.y + (y - H / 2) / co())); if (i < 0) return; if (chay) return BDO.dung(); bao = ''; if (window.BDVE && !(window.OCH && OCH.tai1(i) && OCH.thay(OCH.tai1(i)))) { const z = noi().find(z => z.k && BDVE.trongKho(i, z.o, z.n)); if (z) i = z.o; } if (i === sel && kh && kh.buoc) return BDO.di(); if (i === DIO.o()) { sel = null; kh = null; } else { sel = i; } BDO.ve(); };
   const pt = new Map(); let chum = 0;
   cv.addEventListener('pointerdown', e => { const p = tai(e); pt.set(e.pointerId, p); try { cv.setPointerCapture(e.pointerId); } catch (x) { } if (pt.size === 1) keo = { x: p[0], y: p[1], cx: cam.x, cy: cam.y, xa: false }; else { const [a, b] = [...pt.values()]; chum = Math.hypot(a[0] - b[0], a[1] - b[1]); if (keo) keo.xa = true; } });
   cv.addEventListener('pointermove', e => { if (!pt.has(e.pointerId)) return; const p = tai(e); pt.set(e.pointerId, p); if (pt.size === 2) { const [a, b] = [...pt.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (d > chum * 1.3 || d < chum / 1.3) { phong(d > chum ? 1 : -1, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); chum = d; } return; } if (!keo) return; const dx = p[0] - keo.x, dy = p[1] - keo.y; if (!keo.xa && Math.abs(dx) + Math.abs(dy) < 8) return; keo.xa = true; cam.x = Math.max(0, Math.min(OBD.w, keo.cx - dx / co())); cam.y = Math.max(0, Math.min(OBD.h, keo.cy - dy / co())); veSau(); });
