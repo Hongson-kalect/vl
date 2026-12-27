@@ -110,3 +110,15 @@ Người dùng nhìn chuyển động ra lỗi mà ảnh tĩnh không lộ (rung
 - Vác kiếm lên vai: đo khoảng hở lưỡi với vai (dưới 8 cm), hạ bằng cách ngả lưỡi nằm ngang hơn (`goc`), đừng hạ tay.
 - Ngồi khoanh chân: hông thấp hơn cổ chân, bàn chân nằm nghiêng (`Rs`, `Ls`), gối mở ngang (`Ro`, `Lo` cùng `Rq`, `Lq`). Để bàn chân đặt phẳng thì người lơ lửng khoảng 10 cm; đo điểm thấp nhất của lưới đùi.
 
+## Lô 4: trúng đòn theo hướng (2026-12-27)
+- Phản ứng trúng đòn viết ở `goc_nga.js`, không ở `goc_can.js`: khung ở đó tự chạy được cả khi cầm kiếm lẫn tay không.
+- Trúng đòn: thân bị đẩy đi trước, đầu ngả NGƯỢC lại 0,05 giây rồi mới văng theo, tay trễ sau cùng; chân bước đỡ chạm đất khoảng 0,2 giây.
+- Kiếm ngang trước người chĩa sang trái: `ph` âm. `ph` dương là chĩa sang phải (dùng khi nằm).
+- Mũi kiếm chúc xuống lúc đứng lắc lư dễ xuyên chân: cho cẳng tay và mũi kiếm chếch ra ngoài.
+- Số đo «nối khi đang vung dở» của trúng đòn cao (tới 128 độ mỗi 0,01 giây) là sẵn có ở mọi `tr_*`, kể cả `tr_nhe`; so với `tr_nhe`, đừng so với đòn thường.
+- «Tay ôm bụng, ôm sườn» đặt bằng góc thì cúi xuống là tay rời bụng: dùng kênh `om` (điểm đặt tính trong hệ ngực). Cả hai Sonnet đều bắt đúng lỗi này, số đo không thấy.
+- Bị quét chân: chân trúng phải văng hẳn khỏi chân kia (hơn nửa sải), người chúi rồi quăng chân lên đỡ. Hai chân ở gần nhau thì nhìn ngang đọc thành ngồi xổm.
+- Hất tung: ngửa người và ngửa đầu ngay khung đầu, tay chân trễ theo. Khom trước rồi bay lên đọc thành tự nhảy.
+- Tay lật phắt 50 đến 60 độ khi nằm: cánh tay gần thẳng thì máy giải tự đổi sang hướng khuỷu mặc định. Chữa bằng kênh `cuc` quay đều trong nửa giây (đã chữa cả «Ngã ngửa»). «Văng ngã» còn một chỗ 46 độ lúc đã nằm yên.
+- Bài đo xiên chỉ tính LƯỠI. Đốc kiếm (0,123 dưới chuôi) phải đo riêng: khoảng cách tới trục đùi dưới khoảng 80 mm là chạm. Chữa bằng một dòng trong `goc_tranh.js` (nhấc cẳng tay 12 đến 24 độ).
+- Người soát nhìn ảnh có máy quay bám người nên hay báo «bước ngắn», và lưỡi chĩa về máy quay hay bị báo «cắm xuống sàn»: đo rồi mới sửa.

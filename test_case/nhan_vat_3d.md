@@ -173,3 +173,17 @@ Trang xem, động tác 98 đến 107. Đo cả nam và nữ, hai Sonnet soát.
 | Trang xem mở đủ 107 động tác, nam và nữ | không lỗi JS | ✅ 0 lỗi |
 | Vỏ kiếm ở các động tác khác | | ⬜ chưa có, vỏ chỉ hiện lúc rút và cất |
 | Người dùng xem | | ⬜ |
+
+## Lô 4: trúng đòn theo hướng, phá thủ, máu thấp (2026-12-27)
+Trang xem, động tác 108 đến 117. Đo cả nam và nữ, hai Sonnet soát.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Trúng đòn từ trái, phải, sau, vào bụng, đầu, chân | văng đúng hướng, chân bước đỡ, về thế thủ | ✅ ảnh; tay không lật |
+| Hất tung rồi rơi | lên cao, rơi ngửa, nảy nhẹ, nằm | ✅ ảnh |
+| Bị phá thủ; đỡ nặng trượt lùi | tay bật tung, lùi hai bước; kiếm ngang, hai chân trượt | ✅ ảnh |
+| Đứng khi máu thấp | khom, ôm sườn, thở nặng | ✅ ảnh; kiếm không xuyên chân |
+| Kiếm xiên người, đốc kiếm chạm đùi trong 10 động tác | không | ✅ cả hai |
+| Đánh xong rồi trúng đòn, trúng đòn xong đánh tiếp | không giật | ✅ 180 lượt, lớn nhất 30 độ |
+| Trúng đòn khi đang vung dở | chấp nhận gãy nhịp | ◐ như `tr_nhe` cũ, tới 128 độ mỗi 0,01 giây |
+| Người dùng xem | | ⬜ |
