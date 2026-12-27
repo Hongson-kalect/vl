@@ -142,3 +142,13 @@ Người dùng nhìn chuyển động ra lỗi mà ảnh tĩnh không lộ (rung
 - Chuôi hạ về hông phải thì tay trái phải buông (`hai` ra trước lúc thu); giữ lâu là bắp tay trái cắt qua ngực. Nữ thấy rõ hơn nam.
 - Giơ hai tay qua đầu phải đi giữa đỉnh đầu; giơ sau vai phải thì cẳng trái luồn sau gáy.
 - Cẳng tay chạm ngực ở «chéo xuống», «đâm giữa» có sẵn từ đòn kiếm đã duyệt; so với đòn gốc trước khi sửa.
+
+## Làm lại đao cho nặng (2026-12-27)
+Người dùng: «Đao nên nặng hơn, do đó dồn lực và quán tính phải nặng hơn kiếm. Hiện tại gần như không khác kiếm». Đo lại thì đúng: bản đầu chỉ dài hơn kiếm 5%, cùng đỉnh tốc, cùng cung chém, cùng thế đứng.
+- Đổi nhịp và dồn thân thêm vài độ KHÔNG làm vũ khí khác đi. Trước khi khoe xong phải đặt cạnh đòn gốc và đo: thời gian, cung chém, độ nghiêng thân.
+- Cái làm mắt nhận ra vũ khí khác: thế thủ (khung đầu và cuối của mọi đòn), dáng lưỡi, thân ngả ngược hẳn trước nhát chém rồi bị kéo quá đà sau nhát chém.
+- Nặng không phải là đứng yên. Lực gồm một nhịp nhanh và một nhịp chậm để người lún dần tới sát lúc chém, rồi trôi. Đo bằng số khung liền nhau mà hông, đầu, hai tay, mũi lưỡi đều dời dưới 14 mm: phải gần 0.
+- Bảng góc ngang phải viết liền (quá -180 thì trừ tiếp); viết 180 sau -150 là lưỡi quay ngược một vòng, cẳng tay lật.
+- Thêm lực gập thân thì tay phải gập ít hơn thân, và đo lại độ cao bàn tay so với sàn (đòn nện cả cây từng chìm dưới đất).
+- Đổi nhịp thì mọi mốc trong `goc_tranh.js` lệch theo, phải đo lại.
+- Bài đo va chạm (`QUET`) chỉ đo lưỡi, đốc và cẳng tay, KHÔNG thấy bắp tay chui vào ngực: phải soi ảnh gần lúc tay vắt chéo người, nhất là nữ. Trong `goc_tranh.js` chiều «cao» đổi dấu khi tay chĩa ra sau; thử cả số âm.

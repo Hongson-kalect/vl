@@ -15,5 +15,5 @@ export function lamDao() {
   const s = new THREE.Shape(); s.moveTo(-.014, .078); s.lineTo(.018, .078); s.bezierCurveTo(.022, .30, .036, .50, .048, .66); s.bezierCurveTo(.052, .76, .030, .83, -.026, .885); s.bezierCurveTo(-.012, .80, -.006, .74, -.010, .66); s.bezierCurveTo(-.014, .46, -.014, .26, -.014, .078);
   const luoi = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: .004, bevelEnabled: true, bevelThickness: .003, bevelSize: .003, bevelSegments: 1, curveSegments: 8 }), M(0xb9c3ca)); luoi.position.z = -.002; G.add(luoi);
   const e = new THREE.Shape(); e.moveTo(.0195, .09); e.bezierCurveTo(.024, .30, .038, .50, .0505, .66); e.bezierCurveTo(.054, .76, .032, .83, -.024, .886); e.bezierCurveTo(.022, .82, .040, .75, .038, .66); e.bezierCurveTo(.027, .50, .013, .30, .011, .09);   // dải mài sáng dọc lưỡi
-  const mai = new THREE.Mesh(new THREE.ExtrudeGeometry(e, { depth: .0116, bevelEnabled: false, curveSegments: 8 }), M(0xe9eff2)); mai.position.z = -.0058; G.add(mai); return G;
+  const mai = new THREE.Mesh(new THREE.ExtrudeGeometry(e, { depth: .0116, bevelEnabled: false, curveSegments: 8 }), M(0xe9eff2)); mai.position.z = -.0058; G.add(mai); for (const m of [luoi, mai]) { m.scale.x = 1.5; m.position.x = .004; } return G;
 }

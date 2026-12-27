@@ -22,7 +22,7 @@ Chỗ nối do máy trộn từ thế cuối đòn trước sang thế lấy đ�
 ## Phần 3. Vũ khí khác (137), cần dựng hình vũ khí 3D trước
 | Vũ khí | Đòn đơn | Nối riêng | Đứng, thủ | Đỡ | Tổng | Ghi chú |
 |---|---|---|---|---|---|---|
-| Đao | 17 | 4 | 2 | 1 | 24 | ✅ xong lô 6 (`goc_dao.js`): 17 đòn, đỡ, 2 thế đứng, 7 đòn từ trái thay cho 4 đòn nối |
+| Đao | 17 | 4 | 2 | 1 | 24 | ✅ xong lô 6 (`goc_dao.js`): 17 đòn, đỡ, 2 thế đứng, 7 đòn từ trái thay cho 4 đòn nối, thêm 3 đòn riêng (quấn đầu chém, quét rồi xoay chém, bổ rồi kéo hất) |
 | Đoản | 14 | 4 | 2 | 1 | 21 | như trên, tầm ngắn hơn |
 | Thương | 16 | 4 | 2 | 1 | 23 | cầm hai tay |
 | Côn | 18 | 4 | 2 | 1 | 25 | cầm hai tay |
