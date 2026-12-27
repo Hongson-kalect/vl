@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   if (typeof S === 'undefined' || typeof NPCS === 'undefined' || !window.NHA || !NHA.tb || !window.CN || !CN.hd || !CN.hd.xin_lam_hau || /[?&]bang=0(&|$)/.test(location.search)) return;
-  const CF = { han: 6, muc: [1, 1.25, 1.5, 2], matTu: 0.6, xa: 0.3, ruiVien: 0.5, ruiTT: 0.8, cungNghe: 0.5, duGia: 0.2, chenh: 0.6, hien: 5, nhieu: 0.15 };   // tạm
+  const CF = { han: 6, muc: [1, 1.25, 1.5, 2], tran: 1.5, thach: 0.3, xa: 0.3, ruiVien: 0.5, ruiTT: 0.8, cungNghe: 0.5, chenh: 0.6, hien: 5, nhieu: 0.15 };   // tạm
   const VAI = { lam: 'Người làm', vien: 'Hộ viện', hau: 'Người hầu', su: 'Gia sư', tt: 'Tuỳ tùng' };
   const TB = window.TBANG = { CF, VAI };
   const T = NHA.tb, loaiVai = k => (/^hau/.test(k) ? 'hau' : k);
@@ -26,8 +26,8 @@
 
   // ---------- người xin việc tự cân nhắc ----------
   const G = () => CN.G(), L = a => CN.L(a), Y = CN.dangKyYT;
-  Y('cong_du', { tinh: c => Math.max(0, (c.cong || 0) - (c.congGoc || 0)) * (CF.duGia + (1 - CF.duGia) * Math.max(0, Math.min(1, 1 - (c.a.bac || 0) / (3 * L(c.a))))), nhay: { tang: ['tham'] }, ghi: 'công chào cao hơn mặt bằng (người dư dả ít bị hút)' });
-  Y('mat_gio_tu', { tinh: c => (c.a.k ? CF.matTu * NHA.CF2.matDinh * L(c.a) : 0), nhay: { tang: ['tham_vo', 'mo_cuong'], giam: ['an_phan', 'tham'] }, ghi: 'mất phần tinh lực tu luyện khi đi làm' });
+  // đi làm mất matDinh tinh lực: người đang tu tính giá bằng đúng giá chủ nhà tính cho phần tinh lực đó (giaTu), người không tu chỉ mất phần việc
+  Y('mat_gio_tu', { tinh: c => NHA.CF2.matDinh * L(c.a) * (c.a.k ? NHA.CF2.giaTu : 1), nhay: { tang: ['tham_vo', 'mo_cuong'], giam: ['an_phan', 'tham'] }, ghi: 'mất phần tinh lực khi đi làm' });
   Y('doi_cho_o', { tinh: c => (c.xa ? CF.xa * G() : 0), nhay: { tang: ['thuong_gia_dinh', 'nhat_gan'] }, ghi: 'phải dọn sang nơi khác' });
   Y('rui_ho_ve', { tinh: c => (c.rui || 0) * L(c.a), nhay: { tang: ['nhat_gan', 'da_nghi'], giam: ['dung_cam', 'hieu_thang'] }, ghi: 'việc đỡ đòn, giữ nhà: có thể bị thương' });
   Y('hop_tay_nghe', { tinh: c => (c.hopNghe ? CF.cungNghe * G() : 0), ghi: 'đúng nghề mình biết' });
@@ -35,14 +35,25 @@
   const daiCua = n => (window.GC ? GC.dai(n || 1) : 1);
   Y('ha_minh_duoi', { tinh: c => CF.chenh * Math.max(0, daiCua(c.a.nac) - daiCua(c.chuNac)) * L(c.a), nhay: { tang: ['hu_vinh', 'tu_trong', 'khinh_nguoi'], giam: ['tham'] }, ghi: 'làm thuê cho người thấp hơn mình cả đại cảnh giới' });
   const HAI = { lam: 0.4, hau: 1, vien: 0.3, su: 0, tt: 0.6 };   // đi ở hạ mình tới đâu
-  Object.keys(VAI).forEach(k => CN.dangKyHD('xin_viec_nha_' + k, { nhu: 'thieu_tien', loi: ['cong_viec', 'cong_du', 'quy_nguoi', 'hop_tay_nghe'],
+  Object.keys(VAI).forEach(k => CN.dangKyHD('xin_viec_nha_' + k, { nhu: 'thieu_tien', loi: ['cong_viec', 'quy_nguoi', 'hop_tay_nghe'],
     hai: [['tu_ai_lam_hau', HAI[k]], 'mat_gio_tu', 'doi_cho_o', 'rui_ho_ve', 'ha_minh_duoi'], nhieu: () => CF.nhieu * G() }));
-  const hoi = (p, b, h) => {
-    const k = b.k, cong = NHA.luong(p, k, b.m), c = chu(h);
+  const hoi = (p, b, h, m) => {
+    const k = b.k, cong = NHA.luong(p, k, m), c = chu(h);
     const a = h.ds.includes('nc') ? (typeof hcEff === 'function' ? hcEff(p) : p.hc || 0) : kin(p, h) ? 40 : 0;
-    const r = CN.xet(p, 'xin_viec_nha_' + k, { khoa: TH.idx() + '|' + b.nha, aff: a, chu: c, chuNac: Math.max(1, ...h.ds.map(i => (i === 'nc' ? S.nac : (NPCS[i] || {}).nac) || 1)), than: kin(p, h), cong, congGoc: NHA.luong(p, k, 1), xa: p.node !== h.nut,
+    const r = CN.xet(p, 'xin_viec_nha_' + k, { khoa: TH.idx() + '|' + b.nha, aff: a, chu: c, chuNac: Math.max(1, ...h.ds.map(i => (i === 'nc' ? S.nac : (NPCS[i] || {}).nac) || 1)), than: kin(p, h), cong, xa: p.node !== h.nut,
       rui: k === 'vien' ? CF.ruiVien * 0.1 : k === 'tt' ? CF.ruiTT * 0.1 : 0, hopNghe: k === 'lam' && p.ng && Object.keys(p.ng).length > 0 });
     return r.diem;
+  };
+  /* Mặc cả: giá sàn = mức công thấp nhất người đó còn muốn đi làm; giá mong = sàn cộng phần thách theo tính cách (người tham còn thách trên cả giá chủ treo).
+     Giá mong quá tran × giá treo thì không nộp đơn. */
+  const thach = p => Math.max(0, Math.min(CF.thach, CF.thach * CN.tg(p, 'tham', 'co_hoi', 'khinh_nguoi', 'hu_vinh') - CF.thach / 2 * CN.tg(p, 'an_phan', 'nhat_gan')));
+  const giaMong = (p, b, h) => {
+    const du = m => hoi(p, b, h, m) > CF.nhieu * G(); let lo = 0.5, hi = b.m * CF.tran;
+    if (!du(hi)) return null;
+    if (du(lo)) hi = lo; else for (let i = 0; i < 6; i++) { const g = (lo + hi) / 2; if (du(g)) hi = g; else lo = g; }
+    const t = thach(p), tuc = Math.max(0, Math.min(1, 1 - (p.bac || 0) / (3 * L(p))));
+    const m = Math.round(Math.max(hi * (1 + t), b.m * (1 + t / 2 * (1 - tuc))) * 20) / 20;
+    return m <= b.m * CF.tran ? m : null;
   };
   // một tháng: gỡ bảng của nhà đã mất, bỏ đơn hết hiệu lực, người rảnh chọn MỘT bảng hợp nhất để nộp
   TB.thang = () => {
@@ -50,23 +61,24 @@
     for (const [key, b] of Object.entries(bs)) { const h = H[b.nha];
       if (!h || !h.ds.length || (b.k !== 'hau' && h[b.k] != null) || (b.k === 'hau' && !NHA.hauTrong(h))) { TB.go(b.nha, b.k); continue; }
       if (TH.idx() > b.t + CF.han) { TB.go(b.nha, b.k); continue; }
-      b.don = b.don.filter(i => i === 'nc' && !S.lamThue); }   // người xin cân nhắc lại mỗi tháng
+      b.don = b.don.filter(i => i === 'nc' && !S.lamThue); b.gia = {}; }   // người xin cân nhắc lại mỗi tháng
     const mo = Object.values(bs).filter(b => TH.idx() > b.t); if (!mo.length) return;
     const gan = new Map(mo.map(b => [b, new Set(T.quanh(H[b.nha].nut))]));
     const daNop = new Set(Object.values(bs).flatMap(b => b.don));
     for (const p of NPCS) {
       if (!song(p) || p.gdinh != null || daNop.has(p.id)) continue;
-      let tot = null, diem = CF.nhieu * G();
-      for (const b of mo) { const h = H[b.nha]; if (!gan.get(b).has(p.node) || !ranh(p, h) || !coKhaNang(p, h, b.k)) continue; const d = hoi(p, b, h); if (d != null && d > diem) { diem = d; tot = b; } }
-      if (tot) { tot.don.push(p.id); T.dem('bang_don'); }
+      let tot = null, diem = -1, mong = 0;
+      for (const b of mo) { const h = H[b.nha]; if (!gan.get(b).has(p.node) || !ranh(p, h) || !coKhaNang(p, h, b.k)) continue; const m = giaMong(p, b, h); if (m == null) continue; const d = hoi(p, b, h, m); if (d > diem) { diem = d; tot = b; mong = m; } }
+      if (tot) { tot.don.push(p.id); tot.gia[p.id] = mong; T.dem('bang_don'); if (mong > tot.m) T.dem('bang_mac_ca'); }
     }
   };
   // ---------- chủ chọn ----------
+  const giaCua = (b, i) => (i !== 'nc' && b.gia && b.gia[i]) || b.m;
   const nhan = (nha, h, b, id) => {
     const k = b.k === 'hau' ? NHA.hauTrong(h) : b.k; if (!k) return null;
     if (id === 'nc') { h.nc = k === 'lam' ? 'lam' : 'hau'; S.lamThue = { nha, k: h.nc, t0: TH.idx() }; (h.cong || (h.cong = {}))[k] = b.m; TB.go(nha, b.k); return S; }
     const p = NPCS[id]; if (!p || !ranh(p, h)) return null;
-    NHA.thueTay(nha, h, k, p, b.m); if (k === 'lam') h.thuKy = 0; TB.go(nha, b.k); return p;
+    NHA.thueTay(nha, h, k, p, giaCua(b, +id)); if (k === 'lam') h.thuKy = 0; TB.go(nha, b.k); return p;
   };
   TB.nhan = nhan;
   // NPC làm chủ (nha_h2.js gọi thay cho thuê ngay): chưa có bảng thì treo; có đơn thì xếp như cũ rồi so lợi với công
@@ -74,8 +86,9 @@
     const b = TB.bang(nha, k); if (!b) { TB.treo(nha, k, (h.mCong && h.mCong[loaiVai(k)]) || 1); return null; }
     const o = b.don.map(i => (i === 'nc' ? S : NPCS[i])).filter(p => p === S || ranh(p, h));
     if (!o.length) { if (TH.idx() > b.t + CF.han) TB.go(nha, b.k); else if (TH.idx() > b.t) { b.m = Math.min(NHA.CF2.mTran, b.m + NHA.CF2.mBuoc); T.dem('chao_tang'); } return null; }
-    const p = xep(o)[0];
-    if (dang && !dang(p, b.m)) { if (b.m <= 1) TB.go(nha, b.k); else b.m = Math.max(1, b.m - NHA.CF2.mBuoc); return null; }
+    const gia = x => giaCua(b, x === S ? 'nc' : x.id), xepO = xep(o); if (!dang) xepO.sort((x, y) => (gia(x) > b.m) - (gia(y) > b.m));   // không có phép tính lãi (hộ viện, gia sư): người nhận giá treo đứng trước người đòi thêm
+    const p = xepO.find(x => !dang || dang(x, giaCua(b, x === S ? 'nc' : x.id)));   // người đầu danh sách mà giá đòi còn có lãi
+    if (!p) { if (!dang(xepO[0], b.m)) { if (b.m <= 1) TB.go(nha, b.k); else b.m = Math.max(1, b.m - NHA.CF2.mBuoc); } return null; }   // cả giá treo cũng lỗ thì hạ; chỉ vì đòi cao thì chờ
     const r = nhan(nha, h, b, p === S ? 'nc' : p.id);
     if (r === S) log(`${(NPCS[chu(h)] || {}).ten || 'Chủ nhà'} nhận bạn vào làm (công ${NHA.luong(S, S.lamThue.k)} bạc/tháng).`, 'g');
     return r === S ? null : r;
@@ -104,9 +117,9 @@
     let r = d.innerHTML; const h = nhaDs()[S.nhaO];
     if (h) {
       for (const b of Object.values(ds()).filter(b => b.nha === S.nhaO)) {
-        const don = b.don.filter(i => NPCS[i]).sort((x, y) => (NPCS[y].nac || 1) - (NPCS[x].nac || 1)), hien = don.slice(0, CF.hien);
+        const don = b.don.filter(i => NPCS[i]).sort((x, y) => (NPCS[y].nac || 1) - (NPCS[x].nac || 1) || giaCua(b, x) - giaCua(b, y)), hien = don.slice(0, CF.hien);
         r += `<div class="tb-dong" data-bang="${b.k}"><b>Bảng tìm ${VAI[b.k].toLowerCase()}</b><span class="m">công ×${String(b.m).replace('.', ',')} · ${don.length ? don.length + ' người xin' : TH.idx() > b.t ? 'chưa ai xin' : 'chờ sang tháng'}</span>`
-          + hien.map(i => `<div class="tb-nguoi"><span class="cdp" data-cd="${i}" data-k="bust"></span><span>${e(NPCS[i].ten)} <small>${window.CG ? e(CG.nhan(NPCS[i].nac || 1).split('· ').pop()) + ' · ' : ''}${NHA.luong(NPCS[i], b.k, b.m)} bạc/tháng</small></span>${nut('nhan:' + b.k + ':' + i, 'Nhận')}</div>`).join('')
+          + hien.map(i => `<div class="tb-nguoi"><span class="cdp" data-cd="${i}" data-k="bust"></span><span>${e(NPCS[i].ten)} <small>${window.CG ? e(CG.nhan(NPCS[i].nac || 1).split('· ').pop()) + ' · ' : ''}${giaCua(b, i) > b.m ? 'đòi ' : 'nhận '}${NHA.luong(NPCS[i], b.k, giaCua(b, i))} bạc/tháng${giaCua(b, i) > b.m ? ` (treo ${NHA.luong(NPCS[i], b.k, b.m)})` : ''}</small></span>${nut('nhan:' + b.k + ':' + i, 'Nhận')}</div>`).join('')
           + nut('gobang:' + b.k, 'Gỡ bảng') + '</div>';
       }
       if (S.node === h.nut) for (const k of [...new Set(trong)]) if (!TB.bang(S.nhaO, k))

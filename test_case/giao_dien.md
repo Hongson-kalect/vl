@@ -218,3 +218,5 @@ Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên 
 | C29 Người đại cảnh giới cao hơn chủ hẳn | Ít / không xin | ✅ (cảnh `gd_bang_tuyen`: tối đa nấc 10 với chủ nấc 4) |
 | C30 Người chơi ghi tên vào bảng của nhà NPC (ở nút đó, «Làm công, ở nhờ») | Sang tháng được nhận hoặc bị gỡ kèm nhật ký | ◐ nhận đã kiểm bằng gọi hàm; chưa bấm thử |
 | C31 NPC chủ nhà thuê | Chỉ thuê qua bảng; bot + tất định 2 làng × 12 tháng đạt | ✅ |
+| C32 Đơn xin việc ghi giá mong muốn | Người đòi thêm hiện «đòi X bạc (treo Y)», người khác «nhận X»; «Nhận» thì trả đúng X | ✅ |
+| C33 Treo bảng gia sư | Hiện chưa ai xin (lương gốc 0,3 quá thấp so với mất 30 % tinh lực) | ◐ chờ chốt lương |

@@ -371,3 +371,6 @@ Người dùng: thuê phải là treo bảng, NPC tự cân nhắc đến xin; c
 - Treo: vai + công ×1 / 1,25 / 1,5 / 2; đơn đến từ tháng sau, người xin cân nhắc lại mỗi tháng, mỗi người chỉ nộp một bảng (nơi điểm cao nhất).
 - NPC chủ nhà: chọn trong người nộp theo thứ tự cũ (người nhà trước), rồi so lợi với công như cũ; không ai xin thì tăng công tới trần; quá 6 tháng gỡ.
 - Yếu tố mới: `cong_du`, `mat_gio_tu`, `doi_cho_o`, `rui_ho_ve`, `hop_tay_nghe`, `ha_minh_duoi` (người đại cảnh giới cao ngại làm thuê cho người thấp hơn); dùng lại `cong_viec` (mở rộng: nhận công theo bảng), `tu_ai_lam_hau`, `quy_nguoi`.
+- Sửa cùng ngày (người dùng hỏi về giá 30 % tinh lực và mặc cả): người đang tu tính giá phần tinh lực mất = `matDinh × lương × giaTu` (bằng giá chủ nhà tính), người không tu = `matDinh × lương`. Công theo bảng không nhân xác suất được nhận; người dư vẫn quý tiền 0,4.
+- Mặc cả: giá sàn (mức công thấp nhất còn muốn đi) + phần thách theo tính cách tới +30 %; quá 1,5× giá treo thì không nộp. «Nhận» trả đúng giá đòi.
+- **Còn lệch (chờ chốt lương gốc):** gia sư 0,3 lương cho 30 % tinh lực nên không ai xin; hộ viện 1,5 lương nên rất đông.

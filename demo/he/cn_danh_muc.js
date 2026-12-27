@@ -6,7 +6,7 @@
   if (typeof S === 'undefined' || !window.CN) return;
   const NHA_HS = c => (c.dl ? 0.15 : c.than ? 0.6 : 1);   // ở nhà đối phương: đạo lữ gần như không tốn; người nhà tốn chậm hơn
   const CN = window.CN, G = () => CN.G(), L = a => CN.L(a), kep = CN.kep;
-  const CFD = { haoNgoai: 0.1, tromNgoai: 0.075, xau: 0.6, on: 0.3, hauAn: 0.5, hauXau: 0.3, vayLoi: 0.6, vayHai: 0.3, vayXau: 0.2, pLo: 0.6, daoDuc: 1.5, loChu: 2, rongKho: 0.5 };
+  const CFD = { haoNgoai: 0.1, tromNgoai: 0.075, xau: 0.6, on: 0.3, hauAn: 0.5, hauXau: 0.3, vayLoi: 0.6, vayHai: 0.3, vayXau: 0.2, pLo: 0.6, daoDuc: 1.5, loChu: 2, rongKho: 0.5, tienDu: 0.4 };
   CN.CFD = CFD;
   const aff = c => c.aff != null ? c.aff : (typeof hcEff === 'function' ? hcEff(c.a) : c.a.hc || 0);
   const pn = c => kep(0.35 + aff(c) / 80, 0.05, 0.95);                     // khả năng được người kia nhận lời
@@ -49,7 +49,8 @@
   Y('giu_tien', { tinh: c => c.so || 0, nhay: { giam: [], tang: [] }, quy: [{ tag: ['tham', 'co_hoi'], k: 0.8 }], ghi: 'tiếc tiền nợ (kẻ tham tiếc hơn)' });
   Y('mat_tin', { tinh: c => (c.so || 0) * 0.9 + Math.max(0, aff(c)) * 0.5, quy: [{ tag: ['chinh_truc', 'trong_nghia'], k: 1 }, { tag: ['hu_vinh', 'tu_trong'], k: 0.4 }], ghi: 'giá phải trả khi quỵt: tiếng, hận, hảo cảm' });
   // ---- tiền / việc ----
-  Y('cong_viec', { tinh: c => pn(c) * ((c.cong != null ? c.cong : NHA.luong(c.a, 'hau', 1)) + G() * CFD.hauAn) * tuc(c.a), ghi: 'công (theo bảng tuyển; không có thì công hầu) + ăn ở (người túng mới quý)' });
+  // theo bảng tuyển (c.cong): công đã ghi rõ nên không nhân khả năng được nhận (được nhận mới phải bỏ công), người dư vẫn quý tiền một phần; xin miệng thì như cũ
+  Y('cong_viec', { tinh: c => (c.cong != null ? (c.cong + G() * CFD.hauAn) * (CFD.tienDu + (1 - CFD.tienDu) * tuc(c.a)) : pn(c) * (NHA.luong(c.a, 'hau', 1) + G() * CFD.hauAn) * tuc(c.a)), ghi: 'công + ăn ở (người túng quý hơn)' });
   Y('tu_ai_lam_hau', { tinh: c => pn(c) * CFD.hauXau * NHA.luong(c.a, 'hau', 1), nhay: { tang: ['hu_vinh', 'tu_trong', 'khinh_nguoi'], giam: ['tham'] }, ghi: 'hạ mình đi ở' });
   Y('vay_do_tung', { tinh: c => pn(c) * soVay(c.a) * CFD.vayLoi, ghi: 'đỡ túng nhờ vay' });
   Y('ngai_no', { tinh: c => soVay(c.a) * CFD.vayHai, nhay: { tang: ['trong_nghia', 'chinh_truc', 'hu_vinh'], giam: ['tham', 'co_hoi'] }, ghi: 'ngại mang nợ' });
