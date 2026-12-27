@@ -208,7 +208,7 @@ Chưa làm: chưa hiện khi đã vào trong nhà; nơi đã có người thật
 | C21 | Bấm «Xem mọi chỉ số» | Tab «Sức mạnh»: khung Thanh chính, Căn cốt (◆ chính, ◇ phụ), Chiến đấu, Tu hành, Nghề; tab «Tư chất»: Hành, Binh khí có thanh theo trần; bấm «Nhân vật» để về | ✅ |
 | C22 | Bấm «Phong thái» | Popup đồ ẩn thân, thế lực, binh khí tu, thể hiện; bấm «Mặc đồ ẩn thân» thì tấn công, phòng ngự giảm | ✅ |
 | C23 | Mở menu Nhân vật, Nhà và tiền, Cảnh giới | Tab ngang nằm đáy ngăn; đỉnh khung nội dung ngang đỉnh cột mục trái | ✅ |
-| C24 | Tab đáy ngăn, màn Nhân vật | Tab chọn gạch đỏ, không dùng vệt mực như tiêu đề; nhân vật không chạm hàng tab, sau lưng chỉ còn nền | ✅ |
+| C24 | Tab đáy ngăn, màn Nhân vật | Tab là tấm bảng nổi, tab chọn nền gỗ chữ vàng; tiêu đề chữ mực trên giấy, không còn vệt mực; nhân vật không chạm hàng tab, sau lưng chỉ còn nền | ✅ |
 | C25 | Menu «Nhà, tiền» | Chỉ xem (thông tin nhà) và quản người (cho nghỉ, sai người hầu, tuỳ tùng, gia sư, quỹ, đề xuất, chọn lứa trại); không còn mua bán, xây, thuê | ◐ đã thử với người hầu |
 | C26 | Nhà của bạn: «Kho nhà», «Sửa sang, xây dựng», «Thuê gia đinh», «Làm vườn»; chợ: «Mua bán nhà», «Làm công, ở nhờ»; quán trọ: «Thuê chỗ ngủ» | Bật bảng nhỏ, chỉ hiện khi có việc làm được; bấm chạy như nút cũ, «Xong» đóng | ◐ đã thử thuê người, mở bảng mua bán; chưa thử vườn, trại, thuê trọ, làm công |
 

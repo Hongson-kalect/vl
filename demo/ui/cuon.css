@@ -528,3 +528,14 @@ html.gd #u-nha .nha-hop{width:min(460px,90%);max-height:84%;overflow:auto;box-si
 html.gd #u-nha h4{margin:0 0 6px;font:800 17px Alegreya,serif}
 html.gd #u-nha .nha-tien{margin:0 0 10px;font:500 13px Alegreya,serif;color:#6b5128}
 html.gd #u-khung #u-nha .nha-dong{margin-top:14px;min-width:120px}
+
+/* Tiêu đề dịu: chữ mực trên nền giấy, mây mờ hai bên; tab đáy là tấm bảng nổi, tab chọn nền gỗ chữ vàng */
+html.gd #u-ngan .nd b{background:none;color:#3a2a14;font-size:21px;text-shadow:0 1px 0 #fff8}
+html.gd #u-ngan .nd b::before,html.gd #u-ngan .nd b::after{opacity:.4}
+html.gd #u-khung #u-ngan .gd-tabs{gap:8px}
+html.gd #u-khung #u-ngan .gd-tabs :is(button,span){height:34px;min-height:34px;min-width:118px;justify-content:center;border:0;font:700 14.5px Alegreya,serif;color:#241a10;background:linear-gradient(#fdf6e2,#d6c69d);box-shadow:inset 0 0 0 1.5px #6b5128,0 2px 5px #0004}
+html.gd #u-khung #u-ngan .gd-tabs :is(button,span).on{color:#f7e6b0;font-weight:800;background:linear-gradient(#0001,#0005),var(--go);box-shadow:inset 0 0 0 2px #e6c36a,0 2px 6px #0006}
+@media(max-height:500px){
+  html.gd #u-ngan .nd b{font-size:15px}
+  html.gd #u-khung #u-ngan .gd-tabs :is(button,span){height:24px;min-height:24px;min-width:80px;font-size:11.5px}
+}
