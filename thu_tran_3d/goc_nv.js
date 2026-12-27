@@ -51,7 +51,7 @@ export async function napNV({ ai = 'nam', ao = null, toc = null, x = 0, than: te
   const DBAN = {}, truc = {}; for (const s of SS) { const d = huong(s + 'Hand', s + 'HandMiddle1'), c = P0[s + 'HandIndex1'].clone().sub(P0[s + 'HandPinky1']); c.addScaledVector(d, -c.dot(d)).normalize(); truc[s] = { d, cai: c, long: V3().crossVectors(d, c).multiplyScalar(s === 'Left' ? 1 : -1).normalize() }; }   // long = hướng lòng bàn tay
   // tay không: na = 0 thả lỏng .. 1 nắm đấm (goc_tay.js)
   const DOTN = ['Index', 'Middle', 'Ring', 'Pinky', 'Thumb'].flatMap(n => [n + 1, n + 2, n + 3]), TAYK = {}, datNgon = (s, T) => { const qh = W(B[s + 'Hand']).multiply(R0[s + 'Hand'].clone().invert()); for (const n of DOTN) DAT(B[s + 'Hand' + n], qh.clone().multiply(T[n]).multiply(R0[s + 'Hand' + n])); };
-  const ngon = (s, na) => datNgon(s, (TAYK[s] ||= lamTay(s, ai, P0, R0, truc[s])).lay(kep(na, 0, 1)));
+  let chiNgon = {}; const ngon = (s, na) => datNgon(s, (TAYK[s] ||= lamTay(s, ai, P0, R0, truc[s])).lay(kep(na, 0, 1), chiNgon[s] || 0));   // chiNgon: ngón trỏ, giữa duỗi thẳng (kiếm chỉ), từ r.nk
   // nắm chuôi kiếm (goc_tay.js); góc chuôi lấy theo nv.lanKiem
   let NAM = null; const namKiem = s => { NAM ||= lamNam(s, ai, P0, R0, truc[s]); datNgon(s, NAM.lay(nv.lanKiem ?? 1.2)); nv.nam = NAM; };
   // xoay bàn tay: cẳng tay chịu nửa phần vặn để cổ tay không thắt lại
@@ -103,7 +103,7 @@ export async function napNV({ ai = 'nam', ao = null, toc = null, x = 0, than: te
       return r;
     },
     chep(F, t, o = {}) { const r = nv.khung(F, t); r.na = { Left: o.na ?? 1, Right: o.na ?? 1 }; nv.giai(r); },
-    giai(r) {
+    giai(r) { chiNgon = r.nk || {};
       const dat = u => u.clone().multiplyScalar(daiChan).add(V3(x, coChan, P0.Hips.z)), { qh, qn } = r; let qd = r.qd; { const lc = qn.angleTo(qd), het = 82 * RAD; if (lc > het) qd = qn.clone().slerp(qd, het / lc); }   // cổ người không vặn quá 82 độ so với ngực
       g.position.set(x, 0, 0); g.updateMatrixWorld(true); DAT(B.Hips, qh.clone().multiply(R0.Hips)); const m = V(B.LeftUpLeg).add(V(B.RightUpLeg)).multiplyScalar(.5); B.Hips.position.copy(B.Hips.parent.worldToLocal(V(B.Hips).add(dat(r.hong).sub(m)))); B.Hips.updateMatrixWorld(true);
       for (const [n, k] of [['Spine', .33], ['Spine1', .7], ['Spine2', 1]]) DAT(B[n], qh.clone().slerp(qn, k).multiply(R0[n])); DAT(B.Neck, qn.clone().slerp(qd, .5).multiply(R0.Neck)); DAT(B.Head, qd.clone().multiply(R0.Head));

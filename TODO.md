@@ -1650,3 +1650,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-27: nhân vật 3D lô 2: nện cả cây, xoay chéo liên hoàn, xoay né, bốn thế thở, vận khí, xoay đấm lưng tay, chưởng một tay; sửa chân Xoay lướt chém và bàn tay lật khi nối đòn tay không. Kế: lô 3 (6 động tác chung còn lại + 4 của phần bổ sung).
 - [x] 2026-12-27: tách Sổ thiên cơ: Nhật ký + Tin tức vào nút Nhật ký, Việc đã làm + Sổ tay vào menu chính, bỏ nút Hệ thống (test C43–C44).
 - [x] 2026-12-27: bản đồ ô vẽ bằng tranh (ban_do_ve.js), đặt làm bản đồ chính; giữ vị trí ô và địa hình 7a (test C45–C47). Còn: bản đồ lớn vẫn kiểu cũ; điện thoại chưa xem.
+- 2026-12-27: Nhân vật 3D lô 3: 10 động tác (rút, cất kiếm có vỏ, chưởng hai tay, kết ấn, điểm chỉ, chào, quỳ thở, uống đan, tọa công, đi hùng hổ), đã sửa theo hai Sonnet. Còn: đo lại phần nối, soát lại, quay video, cập nhật trang xem.

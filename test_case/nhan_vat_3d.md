@@ -156,3 +156,20 @@ Trang xem, động tác 88 đến 97. Đo cả nam và nữ, hai Sonnet soát ha
 | Nối mọi cặp tay không (35 × 35, bấm ở giây 0,3 và 0,75) | hai bàn tay không lật | ◐ 4.900 lượt, còn 1 cặp: chỏ ngang sang đá nổ, khuỷu trái đổi mặt một khung (khoảng 125 độ) |
 | Nối kiếm với tay không | rút, cất kiếm rồi mới đánh | ⬜ chờ rút kiếm, cất kiếm ở lô 3 |
 | Người dùng xem | | ⬜ |
+
+## Lô 3: rút kiếm, công pháp, sinh hoạt (2026-12-27)
+Trang xem, động tác 98 đến 107. Đo cả nam và nữ, hai Sonnet soát.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Rút kiếm, cất kiếm | tay nắm đúng chuôi, lưỡi đi qua miệng vỏ, vào thế thủ | ◐ ảnh ✅; nữ không chạm; nam lưỡi trong vỏ đi qua bàn tay trái đang nắm vỏ, chưa đo lại xem có chạm chỗ khác |
+| Đòn kiếm → cất kiếm; quyền → rút kiếm; rút kiếm → đâm; cất kiếm → đấm | kiếm không biến mất, tay không lật | ◐ lớn nhất 12 độ mỗi 0,01 giây, đo TRƯỚC khi sửa theo hai Sonnet, cần đo lại |
+| Chưởng hai tay, kết ấn, điểm chỉ | đọc rõ tụ lực rồi phát; ngón kiếm chỉ duỗi thẳng | ✅ tay lật ≤ 26 độ |
+| Ôm quyền chào, uống đan, quỳ thở dốc | tay chạm đúng nắm đấm, miệng, gối | ✅ ảnh; ◐ viên thuốc chưa vẽ |
+| Ngồi vận công | người chạm đất, hai chân khoanh | ✅ đo điểm thấp nhất của đùi |
+| Đi hùng hổ | vai đánh theo bước, tay trái vung rộng | ✅ ảnh; kiếm không xiên người |
+| Nối 9 động tác với mọi đòn tay không | bàn tay không lật | ◐ 1.152 lượt, lớn nhất 37 độ, đo TRƯỚC khi sửa, cần đo lại |
+| Hai Sonnet soát lại bản đã sửa | | ⬜ |
+| Trang xem mở đủ 107 động tác, không lỗi JS | | ⬜ |
+| Vỏ kiếm ở các động tác khác | | ⬜ chưa có, vỏ chỉ hiện lúc rút và cất |
+| Người dùng xem | | ⬜ |

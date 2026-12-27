@@ -8,7 +8,7 @@ Không làm lại: lùi gấp, áp nhanh, tiến thủ thế (người dùng đ�
 ## Phần 1. Còn thiếu so với 2D, kiếm và chung (22) + lấy đà từ trái (7)
 - **Lấy đà từ trái (7, thêm 2026-12-27):** ✅ chém lên, ✅ chéo xuống, ✅ quét ngang, ✅ quét sát đất, ✅ đâm giữa, ✅ nhảy chém lên, ✅ xoay người chém ngược chiều (`goc_trai.js`).
 - **Kiếm (8):** ✅ nện đầu xuống đất (kd_nen_dau), ✅ xoay tròn lướt chém (xoay_toi), ✅ phi xoay đâm ngang (phi_xoay_dam), ✅ đâm ba nhát (dam_ba), ✅ bổ kiếm khí (kk_nhe), ✅ gồng lực trảm (kk_manh) (`goc_chieu.js`, lô 1); ✅ nện cả cây (kd_nen_ca), ✅ xoay chéo liên hoàn (thanh_phong) (lô 2). Đủ.
-- **Chung (14):** ✅ đứng nghỉ và thủ thế có nhịp thở, kiếm và tay không (tho, thu, tho_quyen, thu_quyen), ✅ xoay né, ✅ vận khí, ✅ xoay người đấm lưng tay (q_xoay_lung), ✅ chưởng công pháp một tay (q_chuong_mot) (lô 2). Còn 6, cho lô 3: đi hùng hổ (di_hung); rút kiếm; cất kiếm; chưởng công pháp hai tay (cp_chuong_hai); kết ấn (cp_an); điểm chỉ (cp_chi).
+- **Chung (14):** ✅ đứng nghỉ và thủ thế có nhịp thở, kiếm và tay không (tho, thu, tho_quyen, thu_quyen), ✅ xoay né, ✅ vận khí, ✅ xoay người đấm lưng tay (q_xoay_lung), ✅ chưởng công pháp một tay (q_chuong_mot) (lô 2). ✅ đi hùng hổ (di_hung), ✅ rút kiếm, ✅ cất kiếm (rut_kiem, cat_kiem), ✅ chưởng công pháp hai tay (q_chuong_hai), ✅ kết ấn (ket_an), ✅ điểm chỉ (diem_chi) (lô 3). Đủ.
 
 ## Nối đòn: không làm động tác nối riêng
 Chỗ nối do máy trộn từ thế cuối đòn trước sang thế lấy đà đòn sau (`moiNoi`, 0,13 đến 0,26 giây). Cái quyết định dài hay ngắn là đòn sau **lấy đà ở bên nào**. Vì vậy mỗi đòn cần thì có hai bản, từ phải (bản gốc) và từ trái (`TRO` trong `goc_trai.js`); máy đo rồi chọn bản gần kiếm hơn.
@@ -16,7 +16,7 @@ Chỗ nối do máy trộn từ thế cuối đòn trước sang thế lấy đ�
 - Bốn động tác nối 2D (vòng qua đầu, thu về hông, hạ kéo sau, xoay vòng lấy đà) vì vậy không cần để nối; chỉ làm nếu cần điệu gồng lực cho chiêu lớn. Vũ khí khác cũng thế: 4 động tác nối trong bảng đổi thành đòn từ trái.
 
 ## Phần 2. Bổ sung (25), người dùng duyệt 2026-12-27
-- **Từ `117` mục B (13):** bị phá thủ; đỡ đòn nặng trượt lùi; trúng đòn trên không rồi rơi; quỳ một gối thở dốc; dáng đứng khi máu thấp; quay người đổi hướng; phóng ám khí; ôm quyền chào; thắng và thu kiếm; đầu hàng; quay lưng bỏ chạy; uống đan dược; ngồi vận công trị thương.
+- **Từ `117` mục B (13):** bị phá thủ; đỡ đòn nặng trượt lùi; trúng đòn trên không rồi rơi; ✅ quỳ một gối thở dốc (quy_tho); dáng đứng khi máu thấp; quay người đổi hướng; phóng ám khí; ✅ ôm quyền chào (chao); thắng và thu kiếm; đầu hàng; quay lưng bỏ chạy; ✅ uống đan dược (uong_dan); ✅ ngồi vận công trị thương (toa_cong).
 - **Riêng cho 3D (12):** trúng đòn theo hướng (từ trái, từ phải, từ sau, vào bụng, vào đầu, vào chân); lộn vòng tới; lộn vòng sang bên; gạt rồi phản đòn; túm áo; quật qua vai; bị quật.
 
 ## Phần 3. Vũ khí khác (137), cần dựng hình vũ khí 3D trước

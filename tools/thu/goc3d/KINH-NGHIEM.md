@@ -98,3 +98,12 @@ Người dùng nhìn chuyển động ra lỗi mà ảnh tĩnh không lộ (rung
 - `doHet` trong `do_noi.js` đo thanh kiếm; ở đòn tay không kiếm đang ẩn nên số độ và số chạm đất đều sai (báo 45 độ mà tay không lật, và bỏ sót 147 độ lật thật). Đòn tay không thì dùng `doTay`.
 - Tay đi từ hướng này sang hướng gần đối diện trong lúc cả hai đòn còn đang chạy: «đường ngắn nhất» đổi bên giữa chừng. Nhớ trục xoay khi góc quá 90 độ và đi tiếp bên đã chọn (`trucNho`); dưới 90 độ thì cập nhật trục liên tục, vì lúc hai hướng còn gần trùng nhau trục chưa có nghĩa.
 
+## Lô 3: rút kiếm, công pháp, sinh hoạt (2026-12-27)
+- Hai tay phải chạm nhau hoặc chạm chuôi, miệng, gối: đặt theo ĐIỂM (`toi`, `hai2` trong `goc_can.js`, tính từ giữa hai vai), đừng đoán góc bắp và cẳng.
+- Rút, cất kiếm: đừng canh góc lưỡi từng khung. Cho lưỡi luôn đi qua miệng vỏ tới khi mũi ra khỏi, vỏ nghiêng theo lưỡi (`goc_vo.js`). Miệng vỏ suy từ chỗ tay nắm chuôi nên tay luôn khớp. Cất kiếm là rút kiếm phát ngược, chậm hơn 1,25 lần.
+- Bản sao kiếm phải chép hướng SAU khi đã giải xong khung; chép trước là lưỡi trễ một khung, lệch khỏi miệng vỏ.
+- Tay đang mở mà sắp nắm chuôi: xoay bàn tay dần trong 0,17 giây trước khi nắm, không thì lật 152 độ ngay khung nắm.
+- Lòng bàn tay đổi từ ngửa hoặc úp sang đẩy ra trước: đi qua phía TRONG (ngón cái lên) như người thật. Đi vòng phía ngoài là quá 180 độ, cẳng tay lật 150 độ.
+- Ngón tay phải dựng đứng (ấn, chưởng, phủ nắm đấm) thì mở kênh `Rc`, `Lc`; ngón tay không tự dựng theo cẳng tay.
+- Ngồi khoanh chân: hông thấp hơn cổ chân, bàn chân nằm nghiêng (`Rs`, `Ls`), gối mở ngang (`Ro`, `Lo` cùng `Rq`, `Lq`). Để bàn chân đặt phẳng thì người lơ lửng khoảng 10 cm; đo điểm thấp nhất của lưới đùi.
+

@@ -6,7 +6,7 @@ const V3 = (...a) => new THREE.Vector3(...a), Q = () => new THREE.Quaternion(), 
 const eul = (a, b, c) => Q().setFromEuler(new THREE.Euler(a * RAD, b * RAD, c * RAD, 'YXZ')), tia = (a, n) => { const m = Math.sqrt(Math.max(0, 1 - n * n)); return V3(n, -Math.sin(a * RAD) * m, Math.cos(a * RAD) * m); };
 const { fps, dt: KHO } = await (await fetch('dong_that/di_kiem.json')).json();
 // tay phải: u bắp, v cẳng (góc 2D: 0 trước, 90 xuống, 180 sau), ux vx phần ngang, goc kiếm so với cẳng; vung: đung đưa theo chân trái
-const TAY = { duoi: { u: 108, v: 74, ux: -.38, vx: .02, goc: 72, vu: 9, vv: 13 }, keo: { u: 112, v: 48, ux: -.40, vx: -.24, goc: 58, vu: 17, vv: 12 }, thu: { u: DUNG.u, v: DUNG.v, ux: DUNG.ux, vx: DUNG.vx, goc: DUNG.goc, vu: 4, vv: 5 } };
+const TAY = { duoi: { u: 108, v: 74, ux: -.38, vx: .02, goc: 72, vu: 9, vv: 13 }, keo: { u: 112, v: 48, ux: -.40, vx: -.24, goc: 58, vu: 17, vv: 12 }, hung: { u: 72, v: -78, ux: -.30, vx: -.02, goc: 62, vu: 4, vv: 4 }, thu: { u: DUNG.u, v: DUNG.v, ux: DUNG.ux, vx: DUNG.vx, goc: DUNG.goc, vu: 4, vv: 5 } };
 const KEY = {
   di_kiem: { ten: 'Đi', doan: 'di', tay: 'duoi', neo: 'Right', dua: 'Left', vao: .30, ra: .34, trai: 1 },
   chay_kiem: { ten: 'Chạy', doan: 'chay', tay: 'keo', neo: 'Left', dua: 'Left', vao: .16, ra: .40, trai: 1 },
@@ -15,6 +15,7 @@ const KEY = {
   lui_nhanh: { ten: 'Đi lùi', doan: 'lui_nhanh', tay: 'thu', neo: 'Left', dua: 'Right', vao: .22, ra: .32, trai: .8 },
   chay_lui: { ten: 'Chạy lùi', doan: 'lui_nhanh', tay: 'thu', neo: 'Left', dua: 'Right', vao: .22, ra: .36, trai: .8, mau: 1.7, cui: 9, ha: .06 },
   sang_trai: { ten: 'Bước sang trái', doan: 'trai', tay: 'thu', neo: 'Right', dua: 'Left', vao: .14, ra: .28, trai: .25 },
+  di_hung: { ten: 'Đi hùng hổ', doan: 'di', tay: 'hung', neo: 'Right', dua: 'Left', vao: .30, ra: .34, trai: 1, mau: .84, cui: -9, ha: 0, lac: 17, rong: .04 },
   sang_phai: { ten: 'Bước sang phải', doan: 'phai', tay: 'thu', neo: 'Left', dua: 'Left', vao: .14, ra: .28, trai: .25 },
 };
 // Dữ liệu gốc tính cổ chân từ mũi chân + hướng + độ dốc bàn chân; lúc co chân về sau bàn chân dốc quá 90 độ thì phép tính bị gập ngược (hướng quay loạn, cổ chân nhảy cóc, chân khựng).
@@ -52,6 +53,8 @@ export function khungDi(id, ai, t, thu) {
   if (D.giu && !thu) { r.qn = G.qn.clone(); r.qd = G.qd.clone(); r.qh = k.qh.clone().slerp(G.qh, Math.max(w, .7)); }   // giu: nửa trên giữ nguyên thế thủ, chỉ chân đi
   if (D.cui) { const e = 1 - w; for (const [q, m] of [['qh', .4], ['qn', 1]]) r[q].premultiply(eul(D.cui * m * e, 0, 0)); r.hong.y -= D.ha * e; }
   for (const s of SS) { const a = k.chan[s], b = G.chan[s], xa = w1 > 0 ? Math.hypot(cuoi.chan[s].p.x - b.p.x, cuoi.chan[s].p.z - b.p.z) : 0, p = a.p.clone().lerp(b.p, w); if (!w1 && s !== n) p.y += Math.sin(Math.PI * em(t / D.vao)) * .04; if (w1 > 0) p.y += Math.sin(Math.PI * w1) * kep((xa - .02) * .5, 0, .10); r.chan[s] = { p, yaw: b.yaw + Math.atan2(Math.sin(a.yaw - b.yaw), Math.cos(a.yaw - b.yaw)) * (1 - w), chuc: m(a.chuc, b.chuc, w) + (w1 > 0 ? Math.sin(Math.PI * w1) * kep(xa, 0, .35) : 0), goi: a.goi.clone().normalize().lerp(b.goi.clone().normalize(), w) }; }
+  if (D.lac) { const e = 1 - w, P = tr => { const c = doc(F, Math.max(0, t - tr) * D.mau, 1).chan; return kep((c.Left.p.z - c.Right.p.z) / .9, -1, 1); }; r.qn.premultiply(eul(0, D.lac * P(.02) * e, D.lac * .35 * P(.05) * e)); r.qh.premultiply(eul(0, 0, -D.lac * .25 * P(0) * e)); }   // lac: vai đánh theo bước, người lắc sang chân trụ
+  if (D.rong) for (const s of SS) { const C = r.chan[s], e = (1 - w) * (s === 'Left' ? 1 : -1); C.p.x += D.rong * e; C.yaw += .20 * e; C.goi = C.goi.clone().normalize().add(V3(.28 * e, 0, 0)); }   // rong: bước bạnh, mũi chân chĩa ra
   // tay cầm kiếm: đưa trước khi chân trái đưa trước, cẳng trễ hơn bắp
   const pha = tr => { const e = doc(F, Math.max(0, t - tr) * D.mau, 1).chan; return kep((e.Left.p.z - e.Right.p.z) / .9, -1, 1); }, T = TAY[D.tay], S = TAY.thu, wt0 = 1 - em(t / (D.vao + .12)), wt = Math.max(wt0, em((t - (D.T - D.ra - .06)) / (D.ra + .06))), g = q => m(T[q], S[q], wt), dd = D.giu ? 0 : 1 - wt, u = g('u') - T.vu * pha(.03) * dd, v = g('v') - T.vv * pha(.07) * dd;
   if (thu) { const lac = D.tay === 'keo' ? .75 : D.tay === 'duoi' ? .55 : .2, e = lac * (1 - wt), qq = (a, b, x) => a.clone().applyQuaternion(Q().slerp(Q().setFromUnitVectors(a, b), x)); for (const s of SS) { const A = G.tay[s], M = k.tay[s]; r.tay[s] = { u: qq(A.u, M.u, e), v: qq(A.v, M.v, e), l: A.l.clone() }; } r.na = { Right: 1, Left: 1 }; r.tk = 1; return r; }   // tay không: hai tay đung đưa quanh thế thủ

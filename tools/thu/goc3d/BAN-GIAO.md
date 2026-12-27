@@ -24,6 +24,7 @@
 | `goc_chieu.js` | sáu đòn kiếm lớn lô 1 (`CHIEU`): đâm ba, xoay lướt, phi xoay đâm, bổ kiếm khí, gồng lực trảm, nện đầu. `hai` = tay trái nắm chung chuôi (IK trong `goc_nv.js`), `bay` = bay ngang + lăn quanh trục thân |
 | `goc_2d.js` | đòn kiếm (`HAI` từ 2D, chỉnh ở `LUC`, tay ở `tay3`), nối đòn (`CUA`, `NOI`), `dienDon` |
 | `goc_di.js`, `goc_nga.js`, `goc_quyen.js` | đi chạy lùi; trúng đòn, ngã, dậy; đấm đá |
+| `goc_vo.js` | vỏ kiếm ở hông trái, lưỡi đi qua miệng vỏ khi rút và cất |
 | `goc_can.js` | 10 đòn cận chiến đặt tay bằng mốc thời gian + kênh (đầu file ghi nghĩa từng kênh), không phải người thật quay |
 | `goc_tranh.js` | miếng né để kiếm không xiên người |
 | `tp_vai.js`, `goc_xuong.js`, `goc_kiem.js`, `goc_vet.js` | áo, hiện xương, kiếm, vệt kiếm |
@@ -51,7 +52,7 @@
 ## Việc tiếp
 1. Chờ góp ý từng đòn của đợt 2, sửa theo kho ghi chú.
 2. Áo: người dùng chưa chọn hướng; hỏi khi tới lượt.
-3. Lô 1 xong 2026-12-27 (4 đòn trái + 6 đòn kiếm). Lô 2 xong cùng ngày: nện cả cây, xoay chéo liên hoàn, xoay né, hai thế thở cầm kiếm (`goc_chieu.js`); hai thế thở tay không, vận khí, xoay đấm lưng tay, chưởng một tay (`goc_can.js`, `lap` = đoạn lặp, `xo()` = xoay cả tư thế). Kế: lô 3 = 6 động tác «Chung» còn lại (đi hùng hổ, rút kiếm, cất kiếm, chưởng hai tay, kết ấn, điểm chỉ) + 4 của phần 2. Làm tiếp theo lô 10, thứ tự và quy trình hai Sonnet ở `DANH-SACH.md`.
+3. Lô 1 xong 2026-12-27 (4 đòn trái + 6 đòn kiếm). Lô 2 xong cùng ngày: nện cả cây, xoay chéo liên hoàn, xoay né, hai thế thở cầm kiếm (`goc_chieu.js`); hai thế thở tay không, vận khí, xoay đấm lưng tay, chưởng một tay (`goc_can.js`, `lap` = đoạn lặp, `xo()` = xoay cả tư thế). Lô 3 xong cùng ngày: đi hùng hổ (`goc_di.js`); rút, cất kiếm (`goc_can.js` + vỏ ở `goc_vo.js`, vỏ hiện chỉ có trong hai động tác này); chưởng hai tay, kết ấn, điểm chỉ, ôm quyền chào, quỳ thở dốc, uống đan, ngồi vận công (`goc_can.js`). Phần 1 đủ. **Lô 3 còn dở:** đã sửa theo hai Sonnet nhưng chưa đo lại phần nối, chưa soát lại, chưa mở thử trang xem, chưa quay lại video (`tai/lo3.mp4` là bản trước khi sửa), chưa cập nhật artifact (nhớ thêm `goc_vo.js`). Kế sau đó: lô 4 = 10 động tác của phần 2 (còn 21). Làm tiếp theo lô 10, thứ tự và quy trình hai Sonnet ở `DANH-SACH.md`.
 4. Đưa vào trận 3D và đo trên điện thoại thật: **chỉ khi người dùng bảo.**
 
 ## Người dùng đã chốt
