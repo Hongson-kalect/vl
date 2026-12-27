@@ -185,7 +185,7 @@ Chưa làm: chưa hiện khi đã vào trong nhà; nơi đã có người thật
 | C2 | Nhân vật, Chỉ số, Dấu ấn | Toàn thân + thông tin, không hàng nào bị bóp | ✅ |
 | C3 | Công pháp: đổi tab Võ kĩ / Ngoại công / Công pháp / Tâm pháp; bấm môn; Vận / thôi | Ô giữa luôn là võ kĩ; vòng quanh chỉ hiện ô của tab, số ô theo đại cảnh giới; popup đóng bằng ✕ hoặc bấm ra ngoài | ✅ 1280 · 812 (đồ cấy tay) |
 | C4 | Nút «Cảnh giới» góc phải dưới: hai tab Cảnh giới / Đột phá; bấm các nút phần phụ | Menu riêng, không cột mục; phần phụ bật popup. Ván mới chưa thấy nút (hiện khi lên nấc, bị thương hoặc tu vi đủ gần) | ✅ 1280 · 812 (đặt nấc tay) |
-| C4b | Mở menu nhân vật; nút «Công pháp», «Hệ thống»; bánh răng | Menu nhân vật chỉ còn Nhân vật, Chỉ số, Quan hệ, Nhà và tiền (có tab Gia phả), Túi đồ; Công pháp, Cảnh giới, Tuỳ chọn không cột mục; Hệ thống có cột riêng | ✅ |
+| C4b | Mở menu nhân vật; nút «Công pháp», «Hệ thống»; bánh răng | Menu nhân vật chỉ còn Nhân vật, Quan hệ, Nhà và tiền (có tab Gia phả), Túi đồ; Công pháp, Cảnh giới, Tuỳ chọn không cột mục; Hệ thống có cột riêng | ✅ |
 | C5 | Túi đồ: bấm từng món, lọc loại | Lưới ô có biểu tượng, chi tiết món đúng | ✅ |
 | C6 | Quan hệ: bấm thẻ một người cùng nút | Ngăn đóng, mở menu người đó | ✅ |
 | C7 | Người ở nút khác: bấm thẻ | Mở menu người, không lỗi | ⬜ |
@@ -201,8 +201,11 @@ Chưa làm: chưa hiện khi đã vào trong nhà; nơi đã có người thật
 | C14 | Vào một địa điểm có chủ quầy; thử cả chợ, lò rèn (nhiều việc) | Nút hành động rải trong cảnh như mẫu D (≤7 việc: so le hai cột; 8–12 việc: ba cột), không đè quầy, hàng người, thanh máu; bấm làm việc như cũ. Trên 12 việc thì về cột | ✅ quán trọ, chợ, lò rèn · 1280 · 812 |
 | C15 | Ở địa điểm có chủ quầy: mở menu / hộp thoại; đang mở «Hỏi thăm» bấm phím `c`; ván mới đọc góc trái | Người đứng quầy và danh sách hỏi không đè lên menu; nhật ký hé ở góc trái dưới, không chồng thẻ mục tiêu; ngăn menu không còn hộp «Mới trong Hồ sơ», nút Cảnh giới có chấm đỏ khi mới mở | ✅ 1280 |
 | C16 | Mở lần lượt các mục menu, Cảnh giới, Công pháp, hồ sơ người khác | Mỗi mục một nền vẽ riêng, góc khung có hoa văn, tiêu đề có mây hai bên, cành mai góc dưới phải; chữ và nút không bị che | ✅ 1280 · 812 |
-| C17 | Menu «Chỉ số»: ba tab Chiến đấu / Tu hành / Tư chất; «Nhà, tiền»: mua lương, thuê người, nút «Hồ sơ nhà» | Mỗi tab một nhóm số; ba thẻ Kho và tiền / Người trong nhà / Nhà và công trình, nút bấm chạy như cũ; hồ sơ nhà bật popup | ✅ mua lương · 1280 · 812 (◐ thuê, xây, nhà nhiều công trình chưa thử) |
+| C17 | Màn chỉ số (xem C21); «Nhà, tiền»: mua lương, thuê người, nút «Hồ sơ nhà» | Mỗi tab một nhóm số; ba thẻ Kho và tiền / Người trong nhà / Nhà và công trình, nút bấm chạy như cũ; hồ sơ nhà bật popup | ✅ mua lương · 1280 · 812 (◐ thuê, xây, nhà nhiều công trình chưa thử) |
 | C18 | Màn đầu: bấm từng xuất thân, «Đổi ngẫu nhiên», «Thêm», «Bắt đầu»; mở bản đồ | Nhân vật toàn thân bên trái, mỗi xuất thân một cảnh, chỉ thẻ đang chọn hiện chữ; bản đồ có nút và chú giải cùng chất liệu, viền khung | ✅ chọn, bắt đầu, bản đồ · 1280 · 812 (◐ «Thêm», «Tiếp tục» chưa bấm) |
 | C19 | Hàng nút góc phải dưới | Còn Hành động, Công pháp, Cảnh giới (khi đã mở), Túi đồ, Hệ thống; Quan hệ xem trong menu nhân vật | ✅ |
+| C20 | Mở menu nhân vật (tab Tổng quan) | Ba cột: khung Thân thế + Người đời bên trái, nhân vật giữa, khung Sức chiến + Trạng thái bên phải; cột mục còn 4 nút (bỏ «Chỉ số») | ✅ |
+| C21 | Bấm «Xem mọi chỉ số» | Tab «Sức mạnh»: khung Thanh chính, Căn cốt (◆ chính, ◇ phụ), Chiến đấu, Tu hành, Nghề; tab «Tư chất»: Hành, Binh khí có thanh theo trần; bấm «Nhân vật» để về | ✅ |
+| C22 | Bấm «Phong thái» | Popup đồ ẩn thân, thế lực, binh khí tu, thể hiện; bấm «Mặc đồ ẩn thân» thì tấn công, phòng ngự giảm | ✅ |
 
 Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên nơi khi mới mở; đèn lồng rộng quá với tên ngắn. Chưa làm: tham ngộ công pháp chọn loại (tăng theo tu luyện / chiến đấu / lượt dùng), đồ ẩn thân thành trang bị của thế lực ám sát.
