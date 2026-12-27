@@ -231,3 +231,6 @@ Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên 
 | C42 Bấm mua món đắt | Hỏi trước, chưa trừ bạc; «Đồng ý» mới mua rồi báo kết quả | ✅ hỏi; ⬜ sang tháng, cho nghỉ, góp vốn |
 | C43 Bấm nút «Nhật ký» | Mở bảng «Nhật ký» có hai tab Nhật ký, Tin tức | ✅ |
 | C44 Menu chính | Có mục «Việc đã làm», «Sổ tay»; không còn nút «Hệ thống»; «Mô phỏng» mở bảng riêng | ✅ |
+| C45 Bấm Bản đồ | Mở bản đồ ô vẽ tranh: núi, rừng, sông, đường, làng trấn; nơi đang đứng có nhân vật đứng cạnh | ✅ |
+| C46 Chọn một nơi → «Đi» | Đi từng ô, tới nơi thì vào nơi | ✅ một chặng Hạnh Lộ Trang → Nhạn Đài Thôn |
+| C47 «Bản đồ lớn» trong bản đồ ô | Mở bản đồ toàn cảnh cũ | ⬜ |

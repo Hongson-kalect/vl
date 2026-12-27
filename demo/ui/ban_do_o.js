@@ -70,11 +70,20 @@
   const noi = () => {   // nơi hiện được: đã biết thì có tên; mới nghe đồn thì chỗ gần đúng; nhìn thấy mà chưa biết là đâu thì «?»
     const L = DIO.lop(), ra = []; for (const n of DATA.ban_do.nut) { const o = DIO.nut(n.id); if (o == null) continue; const k = SM.tt(n.id); if (k >= 2 || n.id === S.node) ra.push({ n, o, k: 2 }); else if (L[o]) ra.push({ n, o, k: 0 }); else if (k === 1) { const p = SM.vt(n), i = OBD.tai(p.x, p.y); if (i >= 0) ra.push({ n, o: i, k: 1 }); } } return ra; };
   const hinh = (g, d, x, y, r) => { g.beginPath(); if (d === 'thanh') g.rect(x - r, y - r, 2 * r, 2 * r); else if (d === 'vy') { g.moveTo(x, y - r * 1.15); g.lineTo(x + r * 1.1, y + r * 0.8); g.lineTo(x - r * 1.1, y + r * 0.8); g.closePath(); } else g.arc(x, y, r, 0, 7); };
+  // ô để trống cho tranh núi rừng: chỗ có đường, nơi (và quanh nơi), thứ ngoài nơi, chỗ đang đứng
+  const choTranh = () => {
+    const T = new Set(); for (const [, d] of canhBiet()) d.forEach(o => T.add(o));
+    for (const z of noi()) { T.add(z.o); OBD.ke(z.o).forEach(j => T.add(j)); }
+    if (window.OCH) for (const x of OCH.ds()) if (OCH.thay(x)) T.add(x.o);
+    const o = DIO.o(); if (o != null) T.add(o); return T;
+  };
   const ve = () => {
     raf = 0; if (!el.classList.contains('mo')) return; if (!cam) veCho(); if (!cam) return;
-    const g = cv.getContext('2d'), s = co(), L = DIO.lop(), o = DIO.o(); g.setTransform(dpr, 0, 0, dpr, 0, 0); const giay = document.documentElement.classList.contains('gd'); g.fillStyle = giay ? '#e6ddc6' : TOI; g.fillRect(0, 0, W, H);
+    const g = cv.getContext('2d'), s = co(), L = DIO.lop(), o = DIO.o(); g.setTransform(dpr, 0, 0, dpr, 0, 0); const V = window.BDVE; const giay = document.documentElement.classList.contains('gd'); g.fillStyle = giay ? '#e6ddc6' : TOI; g.fillRect(0, 0, W, H);
     const c0 = Math.max(0, Math.floor(cam.x - W / 2 / s)), c1 = Math.min(OBD.w - 1, Math.floor(cam.x + W / 2 / s)), h0 = Math.max(0, Math.floor(cam.y - H / 2 / s)), h1 = Math.min(OBD.h - 1, Math.floor(cam.y + H / 2 / s)), ds = [];
     for (let h = h0; h <= h1; h++) for (let c = c0; c <= c1; c++) ds.push(OBD.so(c, h));
+    const P = { W, H, s, ds, L, X, Y };
+    if (V) { V.dat(g, P); P.tranh = choTranh(); V.cay(g, P); } else {
     for (const i of ds) { const x = X(i) - s / 2, y = Y(i) - s / 2; g.fillStyle = L[i] ? diaMau(i) : giay ? '#d8ceb4' : '#37322a'; g.fillRect(x + 0.5, y + 0.5, s - 1, s - 1); }
     // sông, hồ: nối các ô có nước cạnh nhau
     g.strokeStyle = NUOC; g.fillStyle = NUOC; g.lineWidth = s * 0.3; g.lineCap = 'round'; g.beginPath();
@@ -82,8 +91,10 @@
     for (const i of ds) { if (!nc(i)) continue; const c = OBD.cot(i), h = OBD.hang(i), dg = OBD.so(c + 1, h), dn = OBD.so(c, h + 1), t2 = [dg, dn]; if (!nc(dg) && !nc(dn)) t2.push(OBD.so(c + 1, h + 1)); if (!nc(OBD.so(c - 1, h)) && !nc(dn)) t2.push(OBD.so(c - 1, h + 1)); if (!bo(i)) { g.moveTo(X(i), Y(i)); g.lineTo(X(i) + 0.1, Y(i)); } for (const j of t2) if (nc(j) && !(bo(i) && bo(j))) { g.moveTo(X(i), Y(i)); g.lineTo(X(j), Y(j)); } } g.stroke();
     // đã thấy mà nay ngoài tầm nhìn: tối bớt
     g.fillStyle = 'rgba(43,39,33,.38)'; for (const i of ds) if (L[i] === 1) g.fillRect(X(i) - s / 2, Y(i) - s / 2, s, s);
+    }
     // đường
-    g.lineJoin = 'round'; g.globalAlpha = 0.75; for (const [l, d] of canhBiet()) { const z = DUONG[l] || DUONG.bo; g.strokeStyle = L[d[0]] || L[d[d.length - 1]] ? z[0] : '#a58a5f'; g.lineWidth = Math.max(2, s * 0.09); g.setLineDash(z[1]); g.beginPath(); d.forEach((i, k) => (k ? g.lineTo(X(i), Y(i)) : g.moveTo(X(i), Y(i)))); g.stroke(); } g.setLineDash([]); g.globalAlpha = 1;
+    if (V) V.duong(g, canhBiet(), P); else {
+    g.lineJoin = 'round'; g.globalAlpha = 0.75; for (const [l, d] of canhBiet()) { const z = DUONG[l] || DUONG.bo; g.strokeStyle = L[d[0]] || L[d[d.length - 1]] ? z[0] : '#a58a5f'; g.lineWidth = Math.max(2, s * 0.09); g.setLineDash(z[1]); g.beginPath(); d.forEach((i, k) => (k ? g.lineTo(X(i), Y(i)) : g.moveTo(X(i), Y(i)))); g.stroke(); } g.setLineDash([]); g.globalAlpha = 1; }
     // thứ ngoài nơi
     if (window.OCH) for (const x of OCH.ds()) { const a = X(x.o), b = Y(x.o); if (a > -s && b > -s && a < W + s && b < H + s && OCH.thay(x)) dau(g, x.loai, a, b, Math.max(8, s * 0.36)); }
     // chỗ hái lẻ (4.4c, he/hai_le.js): dấu nhỏ, chỉ khi ô trong tầm nhìn
@@ -95,14 +106,15 @@
     if (sel != null) { g.strokeStyle = '#c0281a'; g.lineWidth = 3; g.strokeRect(X(sel) - s / 2 + 1.5, Y(sel) - s / 2 + 1.5, s - 3, s - 3); }
     // nơi + tên
     const f = Math.max(12, Math.min(15, s * 0.36)), r = Math.max(6, s * 0.27), da = [], N0 = noi().filter(z => { const x = X(z.o), y = Y(z.o); return x > -80 && y > -30 && x < W + 80 && y < H + 30; }).sort((a, b) => (b.n.id === S.node) - (a.n.id === S.node) || ({ T1: 0, T2: 1 }[a.n.tier] ?? 2) - ({ T1: 0, T2: 1 }[b.n.tier] ?? 2));
-    for (const z of N0) { const x = X(z.o), y = Y(z.o), d = z.k === 2 ? DON[z.n.tier] || 'lang' : 'lang'; g.lineWidth = 2; g.setLineDash(z.k === 1 ? [3, 3] : []); hinh(g, d, x, y, d === 'lang' ? r * 0.85 : r); g.fillStyle = z.k !== 2 ? '#8a7a62' : d === 'vy' ? '#a8321f' : '#3a2d1c'; g.fill(); g.strokeStyle = '#fff6df'; g.stroke(); g.setLineDash([]); if (z.k === 2 && window.TGO && TGO.trai(z.n.id)) HTG.trai(g, x + r, y - r, r * 0.7); da.push([x - r, y - r, x + r, y + r]); }
+    for (const z of N0) { const x = X(z.o), y = Y(z.o), d = z.k === 2 ? DON[z.n.tier] || 'lang' : 'lang'; if (V && V.noi(g, z, x, y, s)) continue; g.lineWidth = 2; g.setLineDash(z.k === 1 ? [3, 3] : []); hinh(g, d, x, y, d === 'lang' ? r * 0.85 : r); g.fillStyle = z.k !== 2 ? '#8a7a62' : d === 'vy' ? '#a8321f' : '#3a2d1c'; g.fill(); g.strokeStyle = '#fff6df'; g.stroke(); g.setLineDash([]); if (z.k === 2 && window.TGO && TGO.trai(z.n.id)) HTG.trai(g, x + r, y - r, r * 0.7); da.push([x - r, y - r, x + r, y + r]); }
     g.font = `600 ${f}px system-ui,sans-serif`; g.textBaseline = 'middle'; g.lineJoin = 'round';
-    for (const z of N0) { const ch = z.k === 2 ? (z.n.ten.length > 20 ? z.n.ten.slice(0, 19) + '…' : z.n.ten) : '?', w = g.measureText(ch).width, x = X(z.o), y = Y(z.o); const cho = [[x - w / 2, y + r + f * 0.75], [x - w / 2, y - r - f * 0.75], [x + r + 5, y], [x - r - 5 - w, y]]; const q = cho.find(([a, b]) => !da.some(u => a < u[2] && a + w > u[0] && b - f / 2 < u[3] && b + f / 2 > u[1])); if (!q) continue; da.push([q[0], q[1] - f / 2, q[0] + w, q[1] + f / 2]); g.lineWidth = 4; g.strokeStyle = 'rgba(255,248,230,.95)'; g.strokeText(ch, q[0], q[1]); g.fillStyle = '#1d1710'; g.fillText(ch, q[0], q[1]); }
+    for (const z of N0) { const ch = z.k === 2 ? (z.n.ten.length > 20 ? z.n.ten.slice(0, 19) + '…' : z.n.ten) : '?', w = g.measureText(ch).width, x = X(z.o), y = Y(z.o); const r1 = window.BDVE ? s * 0.55 : r; const cho = [[x - w / 2, y + r1 + f * 0.75], [x - w / 2, y - r - f * 0.75], [x + r + 5, y], [x - r - 5 - w, y]]; const q = cho.find(([a, b]) => !da.some(u => a < u[2] && a + w > u[0] && b - f / 2 < u[3] && b + f / 2 > u[1])); if (!q) continue; da.push([q[0], q[1] - f / 2, q[0] + w, q[1] + f / 2]); if (window.BDVE) BDVE.nhan(g, ch, q[0], q[1], w, f); else { g.lineWidth = 4; g.strokeStyle = 'rgba(255,248,230,.95)'; g.strokeText(ch, q[0], q[1]); g.fillStyle = '#1d1710'; g.fillText(ch, q[0], q[1]); } }
     if (window.TGO) { const V = new Set(ds); veNguoi(g, i => V.has(i), s); }
     // bạn
+    if (window.BDVE && o != null) BDVE.ban(g, X(o), Y(o), s); else
     if (o != null) { const x = X(o), y = Y(o), b = Math.max(8, s * 0.3); g.lineWidth = 3; g.strokeStyle = '#fff'; g.fillStyle = '#e0531f'; g.beginPath(); g.arc(x, y - b * 0.9, b * 0.45, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.moveTo(x - b * 0.75, y + b * 0.85); g.quadraticCurveTo(x, y - b * 1.1, x + b * 0.75, y + b * 0.85); g.closePath(); g.stroke(); g.fill(); }
   };
-  const veSau = () => { if (!raf) raf = requestAnimationFrame(ve) || 0; };
+  const veSau = () => { if (!raf) raf = requestAnimationFrame(ve) || 0; }; BDO.veSau = veSau;
   BDO.veNgay = ve;
 
   // ---------- bảng chữ ----------
@@ -181,7 +193,7 @@
 
   // ---------- thao tác ----------
   el.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-o]'); if (!b) return; const a = b.dataset.o;
-    if (a === 'to' || a === 'nho') phong(a === 'to' ? 1 : -1); else if (a === 'cho') { cam = null; veCho(); veSau(); } else if (a === 'tong') U.bd.mo(); else if (a === 'cg') { cg = !cg; veTt(); } else if (a === 'dong') BDO.dong();
+    if (a === 'to' || a === 'nho') phong(a === 'to' ? 1 : -1); else if (a === 'cho') { cam = null; veCho(); veSau(); } else if (a === 'tong') (window.BDVE ? BDVE.goc : U.bd.mo)(); else if (a === 'cg') { cg = !cg; veTt(); } else if (a === 'dong') BDO.dong();
     else if (a.startsWith('och:')) { const x = thuDay(); if (x) { const r = OCH.lam(x, a.slice(4)); bao = r.t || ''; kq = r.ok ? bao : null; if (r.vao) mo = false; else BDO.ve(); luu(); if (r.vao && typeof render === 'function') render(); } }
     else if (a.startsWith('tgo:')) { const [, k, i] = a.split(':'); if (k === 'gap') { bao = ''; if (TGO.gap(+i) && typeof render === 'function') render(); } else if (k === 'doi' || k === 'san') { bao = (k === 'doi' ? TGO.nhapDoi(+i) : TGO.sanDoi(+i)) || ''; kq = bao; BDO.ve(); luu(); } else { const o = k === 'theo' ? TGO.theo(+i) : TGO.cung(+i); if (o != null) BDO.di(o); else { bao = k === 'theo' ? LOI.t('tgo.mat_dau', { ten: NPCS[+i].ten }) : ''; BDO.ve(); } } }
     else if (a === 'suy') { const r = KHT.suy(); bao = r ? '' : bao; BDO.ve(); luu(); }
