@@ -108,3 +108,15 @@ Mở `http://localhost:8813/xem_dong_tac.html`, 10 động tác nhóm quyền c�
 | Chỏ bổ xuống, khuỷu trái | khuỷu hạ thẳng, cẳng tay không quét ngang | ✅ ảnh khung liền nhau nam, nữ; bắp tay xoay tối đa 12 độ trong 1/120 giây (bản bị chê 43); người dùng xem: «ổn» |
 | Lướt đấm | lướt tới 0,67 m rồi đấm | ✅ đo; ◐ nắm đấm hơi lỏng |
 | Người dùng xem lại | | ⬜ |
+
+## Nối đòn từ bên trái (2026-12-27)
+Trang xem, chọn «Nối đòn», bấm hai đòn liền nhau.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Quét ngang rồi Hất lên | kiếm hạ thẳng về hông trái rồi chém lên, không vòng qua bên phải | ✅ đo: kiếm phải đi 38 độ thay vì 121, nối 0,16 giây thay vì 0,27 |
+| Chéo xuống, Chém chéo lên, Quét ngang, Quét ngang | đòn đổi bên liên tục, nhát quét thứ hai quét ngược | ✅ ảnh, đo |
+| Quét ngang, Chéo xuống, Bổ dọc | giơ kiếm qua vai trái chém xuống | ✅ ảnh, đo |
+| 588 cặp nối vào, ra (nam, nữ) | kiếm không lật, chân không trượt, mũi không chạm đất | ✅ `do_noi.js`, 0 lỗi |
+| Kiếm xiên người | không | ✅ lưỡi kiếm không; ◐ chéo xuống sang chém lên ở nữ: cẳng tay phải chạm bàn tay trái chừng một khung |
+| Người dùng xem | | ⬜ |

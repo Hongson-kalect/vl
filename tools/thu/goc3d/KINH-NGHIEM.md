@@ -69,3 +69,10 @@ Người dùng nhìn chuyển động ra lỗi mà ảnh tĩnh không lộ (rung
 ## 8. Chọn nguồn
 - Hình người tự nặn, tự tô đều bị chê; bản Tripo nguyên màu được dùng.
 - Động tác tự dựng từ số không trông cứng. Dùng người thật hoặc gói CC0 làm gốc, rồi chỉnh theo 12 nguyên tắc hoạt hình. Người thật tập nhẹ thì vẫn phải tăng lực, tăng tốc.
+
+## Nối đòn, đòn từ trái (2026-12-27)
+- Nối dài hay ngắn là do đòn sau lấy đà ở bên nào, không phải do thiếu động tác nối. Làm thêm bản lấy đà bên kia rồi để máy chọn.
+- Lưỡi kiếm đi xuyên đúng trục cẳng tay thì bàn tay lật trong một khung. Khi vung, cho lưỡi vòng phía trên cẳng tay 20 đến 30 độ.
+- Cuối cú vung ngược về bên phải, cẳng tay luôn ở phía trong bắp tay chừng 10 độ; duỗi quá là bắp tay vặn.
+- Lúc trộn vào đòn từ trái: giữ đòn sau ở thế lấy đà (`san`) và ghìm đòn trước, nếu không mũi kiếm nảy lên giữa hai đòn.
+- Hai Sonnet cùng báo một chỗ thì gần như chắc là lỗi thật; chỗ chỉ một người ngờ thì đo rồi mới sửa.

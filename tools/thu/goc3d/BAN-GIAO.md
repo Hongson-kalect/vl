@@ -3,7 +3,7 @@
 Đọc file này rồi `KINH-NGHIEM.md` trước khi làm. `NHAT-KY.md` là lịch sử dài, chỉ `grep`. `DOC.md` là cách dựng thân, xương, màu. Áo: `trang_phuc/THIET-KE.md`.
 
 ## Đang ở đâu
-- Có một nam, một nữ (Tripo nguyên màu, xương Blender) và **74 động tác** trên trang xem: đòn kiếm, đỡ né, trúng đòn, ngã, dậy, đi, chạy, 20 đòn quyền cước, 10 đòn chỏ gối chưởng; thêm các chuỗi nối đòn.
+- Có một nam, một nữ (Tripo nguyên màu, xương Blender) và **77 động tác** trên trang xem: đòn kiếm, đỡ né, trúng đòn, ngã, dậy, đi, chạy, 20 đòn quyền cước, 10 đòn chỏ gối chưởng; thêm các chuỗi nối đòn.
 - Người dùng đã xem một lượt (42 ghi chú) và một đợt góp ý nữa, đã sửa cả hai. Nhận xét sau đợt 2: **«Đã khá hơn nhiều»**. Từng đòn sửa đợt 2 chưa được đánh Đạt lại.
 - 10 đòn chỏ, gối, chưởng, nhảy đấm, đấm đất, lướt đấm (2026-12-27) làm thử quy trình **có người soát** (mục dưới). Người dùng đã xem, chỏ bổ sửa xong được chốt «ổn».
 - Mới là bản xem. **Chưa đưa vào game.**
@@ -19,6 +19,7 @@
 | File | Việc |
 |---|---|
 | `goc_nv.js` | nạp nhân vật, `nv.giai(khung)` đặt xương |
+| `goc_trai.js` | đòn kiếm lấy đà từ bên trái (`TRAI`), bảng `TRO` đòn gốc → bản trái; chỗ nối tự chọn (`ben` trong `goc_2d.js`) |
 | `goc_vai.js`, `goc_tay.js` | khớp vai + chia độ xoắn; ngón tay cầm chuôi, nắm đấm, thả lỏng |
 | `goc_2d.js` | đòn kiếm (`HAI` từ 2D, chỉnh ở `LUC`, tay ở `tay3`), nối đòn (`CUA`, `NOI`), `dienDon` |
 | `goc_di.js`, `goc_nga.js`, `goc_quyen.js` | đi chạy lùi; trúng đòn, ngã, dậy; đấm đá |
