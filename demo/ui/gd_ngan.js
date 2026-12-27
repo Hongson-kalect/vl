@@ -60,7 +60,7 @@
   // ---------- hồ sơ dạng ô ----------
   const pct = () => { if (!window.TUH || !S.th || !S.th.tien) return null; const t = TUH.thanhNac(S.nac); if (!t || !t.length) return null; return Math.round(t.reduce((a, k) => a + Math.min(100, S.th.tien[k] || 0), 0) / t.length); };
   const o = (icon, gt, nhan, tip) => `<div class="gd-oc"${tip ? ` title="${esc(tip)}"` : ''}><img src="${ic(icon)}" alt=""><span><b>${gt}</b><small>${nhan}</small></span></div>`;
-  const TAB = [['tq', 'Tổng quan'], ['dau_an', 'Dấu ấn'], ['danh', 'Danh tiếng']];
+  const TAB = [['tq', 'Tổng quan'], ['dau_an', 'Dấu ấn'], ['danh', 'Danh tiếng'], ['dao_tu', 'Đạo tu']];
   const dangTab = () => { const h = U.st.tabHs; return h === 'chi_so' || h === 'tu_chat' ? (U.st.gdHs || 'tq') : h; };
   const nhomO = (ten, ds, cot) => ds.length ? `<section style="--cot:${cot}"><h4>${ten}</h4><div>${ds.join('')}</div></section>` : '';
   const toan = () => S.hero && window.cdFull ? cdFull(S.hero).replace('data-k="full"', 'data-k="toan"') : '';

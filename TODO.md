@@ -1646,3 +1646,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-27] Nhân vật 3D lô 1: 4 đòn từ trái (quét sát đất, đâm, nhảy chém lên, xoay ngược) + 6 đòn kiếm (đâm ba, xoay lướt, phi xoay đâm, bổ kiếm khí và gồng lực trảm hai tay, nện đầu); hai Sonnet soát, 2.204 lượt nối 0 lỗi. Kế: lô 2 (nện cả cây, xoay chéo liên hoàn, 8 động tác chung).
 - [x] 2026-12-27: chữ menu nhỏ hơn, sửa vạch dưới tiêu đề méo, chân dung ngoài và trong khớp nhau (test C38).
 - [x] 2026-12-27: ẩn thanh cuộn, làm mờ nền và hoa văn menu (test C39).
+- [x] 2026-12-27: Đạo tu về menu Nhân vật, chỉ xem; tĩnh toạ ở nhà; hỏi xác nhận + bảng kết quả (test C40–C42). Chờ chốt: tách các tab Sổ thiên cơ.

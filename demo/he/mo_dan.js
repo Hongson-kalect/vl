@@ -109,7 +109,7 @@
     // Đạo tu nằm trong Sổ thiên cơ, mà 183 §3.6 cho Đạo tu từ đầu: khi Sổ chưa mở thì Hồ sơ có thêm ngăn này
     if (k === 'hs' && !MD_.hien('so')) {
       const hang = nt.querySelector('[data-hs]');
-      if (hang && hang.parentNode) { const s = document.createElement('span'); s.textContent = 'Đạo tu'; s.className = U.st.tabHs === 'dao_tu' ? 'on' : ''; s.setAttribute('data-hs', 'dao_tu'); s.onclick = () => { U.st.tabHs = 'dao_tu'; U.ngan.ve(); }; hang.parentNode.appendChild(s); }
+      if (hang && hang.parentNode && !hang.parentNode.querySelector('[data-hs="dao_tu"]')) { const s = document.createElement('span'); s.textContent = 'Đạo tu'; s.className = U.st.tabHs === 'dao_tu' ? 'on' : ''; s.setAttribute('data-hs', 'dao_tu'); s.onclick = () => { U.st.tabHs = 'dao_tu'; U.ngan.ve(); }; hang.parentNode.appendChild(s); }
     }
     if (k === 'menu') {
       nt.insertAdjacentHTML('beforeend', `<h3>${chu('hd.menu')}</h3><label class="row"><input type="checkbox" id="m_dachoi"${!h || h.du ? ' checked' : ''}> <span>${chu('hd.da_choi')}</span></label>${S.hat ? `<p class="m">${LOI.t('hd.hat_van', { hat: S.hat })}</p>` : ''}`);

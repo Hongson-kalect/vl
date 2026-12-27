@@ -226,3 +226,6 @@ Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên 
 | C37 Có người hầu: ở «Nhà của bạn» bấm «Sai người hầu» | Có nhờ mua, bán, hỏi sản vật, sai đi hái / tìm khoáng; menu «Nhà, tiền» không còn các nút này | ✅ |
 | C38 Chọn xuất thân rồi vào game | Chân dung màn chọn, góc trái dưới và trong menu là cùng một người | ✅ |
 | C39 Mở lần lượt các menu | Không thấy thanh cuộn, vẫn cuộn được bằng con lăn; nền và hoa văn mờ hơn chữ | ✅ |
+| C40 Menu Nhân vật → Đạo tu | Có ở menu chính, không còn trong Hệ thống; không có nút hành động | ✅ |
+| C41 «Nhà của bạn» → «Tĩnh toạ, tu luyện» | Chọn thanh, tĩnh toạ được; hiện bảng «Kết quả» (tinh lực, tiến độ) | ✅ tĩnh toạ; ⬜ phá quan, luyện hoá |
+| C42 Bấm mua món đắt | Hỏi trước, chưa trừ bạc; «Đồng ý» mới mua rồi báo kết quả | ✅ hỏi; ⬜ sang tháng, cho nghỉ, góp vốn |

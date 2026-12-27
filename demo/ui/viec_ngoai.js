@@ -21,6 +21,7 @@
     { k: 'vn_doi', ten: 'Đổi cống hiến', o: VP, nut: '[data-doi],[data-vq="doi"]' },
     { k: 'vn_ngheY', ten: 'Luyện y thuật, luyện đan', o: Y, nut: '[data-nghe="y"],[data-nghe="dan"]' },
     { k: 'vn_ngheR', ten: 'Luyện rèn', o: REN, nut: '[data-nghe="ren"]' },
+    { k: 'vn_tu', ten: 'Tĩnh toạ, tu luyện', o: ['nha_rieng', 'quan_tro'], nut: '[data-ctchu],[data-th],[data-tu],[data-lh],[data-dandung],[data-pq],[data-tht],[data-hoc],[data-tt],[data-ngo],[data-mg],[data-bb]' },
     { k: 'vn_an', ten: 'Chọn mức ăn ở', o: TRO, nut: '[data-muc],[data-sk]' },
     { k: 'vn_von', ten: 'Góp vốn', o: CHO, muc: /^Góp vốn/ },
     { k: 'vn_tien', ten: 'Tiền trang', o: CHO, muc: /^Quan tiền trang/, can: '[data-ttr]' }
@@ -37,9 +38,9 @@
     const d = doc(), ra = [];
     if (v.can && !d.querySelector(v.can)) return ra;
     if (v.muc) { const ds = mucCua(d, v.muc); if (ds.some(e => e.matches('button') || e.querySelector('button'))) ds.forEach(e => { if (v.giu) e.querySelectorAll(v.giu).forEach(b => b.remove()); ra.push(e); }); }
-    if (v.nut) { const thay = new Set(), trung = new Set(); d.querySelectorAll(v.nut).forEach(b => { if (ra.some(e => e === b || e.contains(b))) return;
+    if (v.nut) { const thay = new Map(), trung = new Set(); d.querySelectorAll(v.nut).forEach(b => { if (ra.some(e => e === b || e.contains(b))) return;
       const id = JSON.stringify(b.dataset); if (trung.has(id)) return; trung.add(id);   // một món hiện ở nhiều thanh: chỉ một dòng
-      const t = chu(b); ra.push(dong(b, thay.has(t) ? '' : t)); thay.add(t); }); }
+      const t = chu(b), x = dong(b, t), cu = thay.get(t); if (cu) cu.appendChild(x.lastChild); else { ra.push(x); thay.set(t, x); } }); }   // nút cùng một mục: chung dòng
     return ra;
   }
   const coNut = ra => ra.some(e => e.matches('button') || e.querySelector('button:not([disabled])'));

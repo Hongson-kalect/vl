@@ -589,3 +589,11 @@ html.gd #u-ngan .hv .truc{opacity:.22}
 html.gd #u-ngan .hv .vach{opacity:.6}
 html.gd #u-ngan .nd b::before,html.gd #u-ngan .nd b::after{opacity:.22}
 html.gd #u-ngan .nv-hinh::before{opacity:.2}
+
+/* hỏi xác nhận và bảng kết quả (xac_nhan.js) */
+#u-xn{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:#0009}
+#u-xn .xn-bang{width:min(360px,88%);max-height:80vh;overflow:auto;scrollbar-width:none;box-sizing:border-box;padding:16px 20px;text-align:center;color:#241a10;background:url(da/giay.webp);box-shadow:0 0 0 3px #2a1a10,0 0 0 6px #c9a24e,0 16px 40px #000c;font:14px/1.45 Alegreya,serif}
+#u-xn h4{margin:0 0 8px;font-size:17px}#u-xn p{margin:4px 0}
+#u-xn ul{list-style:none;margin:8px 0 0;padding:0}#u-xn li{display:flex;justify-content:space-between;gap:12px;padding:3px 6px;border-bottom:1px solid #8a744233}
+#u-xn .them{color:#2f6b2a}#u-xn .bot{color:#9a2f1e}
+#u-xn .xn-nut{display:flex;gap:10px;justify-content:center;margin-top:12px}#u-xn .xn-nut button{min-width:96px}
