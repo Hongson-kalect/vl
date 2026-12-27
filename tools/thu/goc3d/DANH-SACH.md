@@ -16,8 +16,8 @@ Chỗ nối do máy trộn từ thế cuối đòn trước sang thế lấy đ�
 - Bốn động tác nối 2D (vòng qua đầu, thu về hông, hạ kéo sau, xoay vòng lấy đà) vì vậy không cần để nối; chỉ làm nếu cần điệu gồng lực cho chiêu lớn. Vũ khí khác cũng thế: 4 động tác nối trong bảng đổi thành đòn từ trái.
 
 ## Phần 2. Bổ sung (25), người dùng duyệt 2026-12-27
-- **Từ `117` mục B (13):** ✅ bị phá thủ (tr_pha); ✅ đỡ đòn nặng trượt lùi (tr_truot); ✅ trúng đòn trên không rồi rơi (tr_khong); ✅ quỳ một gối thở dốc (quy_tho); ✅ dáng đứng khi máu thấp (tr_yeu); quay người đổi hướng; phóng ám khí; ✅ ôm quyền chào (chao); thắng và thu kiếm; đầu hàng; quay lưng bỏ chạy; ✅ uống đan dược (uong_dan); ✅ ngồi vận công trị thương (toa_cong).
-- **Riêng cho 3D (12):** ✅ trúng đòn theo hướng (tr_trai, tr_phai, tr_sau, tr_bung, tr_dau, tr_chan); lộn vòng tới; lộn vòng sang bên; gạt rồi phản đòn; túm áo; quật qua vai; bị quật.
+- **Từ `117` mục B (13):** ✅ bị phá thủ (tr_pha); ✅ đỡ đòn nặng trượt lùi (tr_truot); ✅ trúng đòn trên không rồi rơi (tr_khong); ✅ quỳ một gối thở dốc (quy_tho); ✅ dáng đứng khi máu thấp (tr_yeu); ✅ quay người đổi hướng (quay_nguoi); ✅ phóng ám khí (phong_am); ✅ ôm quyền chào (chao); ✅ thắng và thu kiếm (thang_thu); ✅ đầu hàng (dau_hang); ✅ quay lưng bỏ chạy (bo_chay); ✅ uống đan dược (uong_dan); ✅ ngồi vận công trị thương (toa_cong).
+- **Riêng cho 3D (12):** ✅ trúng đòn theo hướng (tr_trai, tr_phai, tr_sau, tr_bung, tr_dau, tr_chan); ✅ lộn vòng tới (lon_toi); ✅ lộn vòng sang bên (lon_ngang); ✅ gạt rồi phản đòn (gat_phan); ✅ túm áo (tum_ao); ✅ quật qua vai (quat_vai); ✅ bị quật (bi_quat).
 
 ## Phần 3. Vũ khí khác (137), cần dựng hình vũ khí 3D trước
 | Vũ khí | Đòn đơn | Nối riêng | Đứng, thủ | Đỡ | Tổng | Ghi chú |

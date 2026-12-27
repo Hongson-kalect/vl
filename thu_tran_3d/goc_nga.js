@@ -2,14 +2,14 @@
    Mỗi động tác = các đường cong thưa: [giây, { kênh: giá trị }], kênh nào không ghi thì đi tiếp theo đường cong của nó.
    Kênh: x y z hông (đơn vị chiều dài chân) | hp np dp cúi hông, ngực, đầu (độ, + = cúi, -90 = nằm ngửa) | hy ny dw xoay | hr nr dr nghiêng | dq đầu xoay quanh cổ
    chân R / L: rz ry rx cổ chân, rp nhấc gót, ra hướng mũi; rw 0..1 = theo góc đùi rd + gập gối rg (góc 2D: 0 trước, 90 xuống, -90 lên, 180 sau)
-   tay phải: u v góc bắp, cẳng; ux vx phần ngang; goc kiếm so với cẳng tay; ph 1 = kiếm nằm ngang chĩa phải, -1 = ngang trước người chĩa trái | tay trái: b f bx fx | om 0..1 tay trái ôm bụng | nam 0..1: thân tự nằm lên mặt đất (goc_nv.js) */
+   tay phải: u v góc bắp, cẳng; ux vx phần ngang; goc kiếm so với cẳng tay; ph 1 = kiếm nằm ngang chĩa phải, -1 = ngang trước người chĩa trái | tay trái: b f bx fx | om 0..1 tay trái ôm bụng | nt nắm tay trái, nu 0..1 ngửa bàn tay trái | pn độ chếch lưỡi khi ph = -1 | qg xoay cả người trừ chỗ đặt bàn chân (độ, + = sang trái) | nam 0..1: thân tự nằm lên mặt đất (goc_nv.js) */
 import * as THREE from 'three';
 const V3 = (...a) => new THREE.Vector3(...a), Q = () => new THREE.Quaternion(), RAD = Math.PI / 180, kep = (x, a, b) => Math.min(b, Math.max(a, x)), em = x => (x = kep(x, 0, 1), x * x * (3 - 2 * x));
 const eul = (a, b, c) => Q().setFromEuler(new THREE.Euler(a * RAD, b * RAD, c * RAD, 'YXZ')), tia = (a, n) => { const m = Math.sqrt(Math.max(0, 1 - n * n)); return V3(n, -Math.sin(a * RAD) * m, Math.cos(a * RAD) * m); };
 const SS = ['Left', 'Right'], CLIP = {}; await Promise.all(['ual_van', 'ual_day'].map(async k => { CLIP[k] = await (await fetch(`dong_that/${k}.json`)).json(); }));
 // thế đứng thủ, trùng khung đầu của mọi đòn trong goc_2d.js
 export const DUNG = { x: 0, y: .939, z: 0, hp: 6.5, np: 11, dp: 3, hy: 12, ny: 8, dw: 1, hr: 0, nr: 0, dr: 0, dq: 0, rz: .315, ry: 0, rx: -.13, rp: 0, ra: -8, rw: 0, rd: 90, rg: 20, lz: -.297, ly: 0, lx: .13, lp: 0, la: 48, lw: 0, ld: 90, lg: 20,
-  u: 102, v: 30, ux: -.26, vx: .06, goc: 72, ph: 0, b: 100.5, f: 28.7, bx: .358, fx: -.37, nam: 0, om: 0 };
+  u: 102, v: 30, ux: -.26, vx: .06, goc: 72, ph: 0, b: 100.5, f: 28.7, bx: .358, fx: -.37, nam: 0, om: 0, qg: 0, nt: .25, pn: .3, nu: 0 };
 const dungO = (z, o = {}) => ({ ...DUNG, z, rz: z + .315, lz: z - .297, ...o });   // thế thủ ở chỗ khác
 // nằm sấp, hông ở z
 const SAP = z => ({ x: 0, z, y: -.05, hp: 90, np: 90, dp: 78, hy: 0, ny: 0, dw: 0, hr: 0, nr: 0, dr: 0, dq: 50, rz: z - .97, ry: .05, rx: -.15, rp: 122, ra: -10, lz: z - .93, ly: .05, lx: .17, lp: 122, la: 14, rw: 0, lw: 0, u: 5, ux: -.80, v: -4, vx: .1, goc: 50, ph: 1, b: 8, bx: .82, f: -4, fx: -.25, nam: 1 });
@@ -22,6 +22,17 @@ const LON = .34, dZ = -1.0, LON_K = L => [[0, DUNG], [.09, { z: -.03, y: .77, hp
   [.29, { z: -.66, y: .60, hp: -72, np: -68, dp: -40, u: 0, v: -20, ux: -.6, vx: -.1, ph: .7, goc: 58, b: 0, f: -20, bx: .62, fx: .1, rz: .26, ry: .66, rp: -24, lz: .16, ly: .54, lp: -16, la: 20, nam: .3 }],
   [.38, { z: -.94, y: .06, hp: -86, np: -82, dp: -52, u: 12, v: 6, ux: -.7, vx: -.2, ph: 1, goc: 54, b: 12, f: 6, bx: .72, fx: .2, rz: -.08, ry: .50, lz: -.14, ly: .44, nam: 1, rw: 0, lw: 0, rd: -100, rg: 70, ld: -96, lg: 76 }], [.44, { y: .03, z: -.98, rw: .45, lw: .45, dp: -60 }],
   ...L.filter(([t]) => t >= .2).map(([t, o]) => { const p = { ...o }; for (const q of ['z', 'rz', 'lz']) if (q in p) p[q] += dZ; return [t + LON, p]; })];
+// Quay 180 độ sang trái, chân trái làm trụ, chân phải vòng qua rồi chân trái bước chỉnh. CQ = chỗ đứng sau khi quay
+const CQ = [.10, -.25], QUAY_T = .66, quay180 = (o, [cx, cz]) => { const r = { ...o }; for (const [q, c] of [['x', cx], ['rx', cx], ['lx', cx], ['z', cz], ['rz', cz], ['lz', cz]]) if (q in o) r[q] = c - o[q]; for (const q of ['qg', 'ra', 'la']) if (q in o) r[q] = o[q] + 180; return r; };
+const QUAY = [[0, DUNG], [.06, { y: .90, dw: 26, np: 15, rp: 24, qg: 5, rx: -.13, rz: .315, ry: 0, ra: -8, la: 48, lp: 6 }], [.15, { qg: 58, dw: 36, ny: 16, y: .90, x: .05, z: -.07, rx: .17, rz: .25, ry: .08, rp: 22, ra: 50, la: 74, lp: 14, u: 96, v: 34, b: 92, f: 22 }],
+  [.25, { qg: 128, dw: 24, ny: 16, x: .11, z: -.20, rx: .41, rz: -.18, ry: .08, rp: 14, ra: 122, la: 134, lp: 20 }], [.33, { qg: 170, dw: 6, ny: 10, y: .865, x: .10, z: -.25, rx: .23, rz: -.565, ry: 0, rp: 0, ra: 172, la: 164, lp: 22, lx: .13, lz: -.297, ly: 0, np: 18, u: 106, v: 40 }],
+  [.41, { lx: .05, lz: -.12, ly: .06, lp: 20, la: 200, qg: 182 }], [.48, { lx: -.03, lz: .047, ly: 0, lp: 0, la: 228 }], [QUAY_T, quay180(DUNG, CQ)]];
+// Lộn tới: chúi, tay chống, vai lưng hông lần lượt chạm đất (nam: thân tự kê lên đất), chân co rồi đặt xuống đứng dậy
+const LT = 1.35, vong360 = o => { const r = { ...o }; for (const q of ['hp', 'np', 'dp', 'u', 'v', 'b', 'f']) r[q] = o[q] + 360; return r; };
+const LON_TOI = [[0, DUNG], [.10, { y: .64, z: .08, hp: 30, np: 58, dp: 44, hy: 4, ny: 2, dw: 0, u: 84, v: 60, ux: -.4, b: 80, f: 62, rp: 8, lp: 40, ph: .4, goc: 60, rw: 0, lw: 0, nam: 0 }], [.19, { y: .52, z: .36, hp: 74, np: 112, dp: 164, hy: 0, ny: 0, u: 108, v: 84, b: 110, f: 90, rp: 46, lp: 64, ph: 1, rz: .315, ry: 0, lz: -.297, ly: 0, rw: 0, lw: 0, nam: .3 }],
+  [.27, { y: .44, z: .66, hp: 136, np: 172, dp: 236, u: 176, v: 150, ux: -.5, b: 170, f: 146, bx: .45, rw: 1, lw: 1, rd: 146, rg: 84, ld: 158, lg: 80, nam: 1 }], [.37, { y: .16, z: .94, hp: 216, np: 250, dp: 304, u: 262, v: 236, b: 256, f: 230, rd: 200, rg: 118, ld: 206, lg: 122, nam: 1 }],
+  [.46, { y: .02, z: 1.12, hp: 288, np: 316, dp: 350, u: 344, v: 314, b: 338, f: 308, rd: 278, rg: 122, ld: 290, lg: 128, rw: 1, lw: 1, nam: 1, rz: LT + .315, ry: .04, rp: 0, lz: LT + .10, ly: .08, lp: 6 }], [.55, { y: .30, z: 1.22, hp: 352, np: 384, dp: 384, u: 410, v: 368, b: 404, f: 364, rw: .15, lw: .15, ry: 0, ly: .02, nam: .2, ph: .7 }],
+  [.60, { rw: 0, lw: 0, nam: 0, lp: 10, ly: 0 }], [.68, { y: .60, z: 1.30, lz: LT + .10, ly: 0, hp: 378, np: 396, dp: 376, u: 452, v: 396, ph: .1, goc: 66, b: 450, f: 400, lp: 30 }], [.76, { lz: LT - .12, ly: .07, lp: 26 }], [.84, { y: .82, z: LT, np: 382, lz: LT - .297, ly: 0, lp: 6 }], [1.08, vong360(dungO(LT))]];
 const KEY = {
   tr_nhe: { ten: 'Trúng đòn nhẹ', k: [[0, DUNG],
     [.05, { z: -.05, y: .925, hp: 0, np: -15, dp: 2, ny: 20, u: 80, v: 12, b: 72, f: 2, lz: -.31, ly: .01, lp: 14 }],
@@ -59,6 +70,28 @@ const KEY = {
   tr_yeu: { ten: 'Đứng khi máu thấp', k: [[0, DUNG], [.36, { y: .82, x: -.02, hp: 18, np: 46, dp: 34, nr: 7, dr: 5, ny: 2, u: 94, v: 76, ux: -.46, vx: -.34, goc: 42, b: 90, f: 26, bx: .52, fx: -.80, om: 1 }],
     ...[.8, 1.7, 2.6].flatMap((t, i) => [[t, { x: i % 2 ? .03 : -.03, y: .865, np: 32, dp: 10, nr: i % 2 ? -1 : 8 }], [t + .42, { y: .80, np: 52, dp: 42, dr: i % 2 ? -5 : 6 }]]), [3.2, { u: 94, v: 75, ux: -.46, vx: -.34, goc: 42, b: 90, f: 26, bx: .52, fx: -.80, om: 1 }], [3.65, DUNG]], ra: .30 },
   // ---- hết lô 4
+  // ---- lô 5: động tác chủ động (chu: xếp hàng chờ như đòn, không cắt ngang)
+  quay_nguoi: { ten: 'Quay người đổi hướng', chu: 1, k: [], ra: 1.52 },   // khung dựng ở dưới từ QUAY: quay ra sau, nhìn, quay lại
+  thang_kiem: { ten: 'Giơ kiếm mừng thắng', chu: 1, an: 1, k: [[0, DUNG], [.14, { y: .86, np: 18, dp: 12, u: 116, v: 46, b: 112, f: 40 }], [.32, { y: .95, z: .02, hp: 0, np: -9, dp: -16, ny: 14, u: -52, v: -84, ux: -.30, vx: -.06, goc: 16, b: 118, f: 34, bx: .66, fx: -.72, nt: .8 }],
+    [.40, { y: .93, np: -6, u: -46, v: -80 }], [.60, { y: .895, np: 4, dp: -6, u: -14, v: -52, ny: 6 }], [.74, { y: .955, np: -13, dp: -20, u: -56, v: -86, ny: 16 }], [.87, { y: .895, np: 2, dp: -8, u: -18, v: -54, ny: 6 }], [1.0, { y: .935, np: -7, dp: -10, u: -48, v: -81, b: 118, f: 34, bx: .66, fx: -.72, goc: 16, nt: .8 }], [1.36, DUNG]], ra: 1.30 },
+  phong_am: { ten: 'Phóng ám khí', chu: 1, k: [[0, DUNG], [.09, { y: .90, hy: 8, ny: 0, dw: 2, b: 84, f: 40, bx: .10, fx: -.72, nt: .7 }],
+    [.21, { y: .81, z: -.11, hy: -18, ny: -42, np: 2, dp: 6, nr: 4, b: 30, f: -118, bx: -.34, fx: -.50, nt: .85, u: 112, v: 44, ux: -.5, rp: 8 }], [.25, { ny: -22, b: 18, f: -84, bx: -.12, fx: -.34 }],
+    [.29, { y: .84, z: .13, hy: 28, ny: 32, np: 20, nr: 0, b: 6, f: -4, bx: .30, fx: .16, nt: .5, lp: 26, rp: 0 }], [.31, { nt: 0 }], [.38, { y: .82, z: .17, hy: 32, ny: 44, np: 28, b: 22, f: 14, bx: .56, fx: .40, nt: 0, u: 118, v: 52 }], [.54, { y: .885, z: .07, b: 62, f: 24, nt: .1, lp: 14, np: 18 }], [.88, DUNG]], ra: .46 },
+  tum_ao: { ten: 'Túm áo kéo lại', chu: 1, k: [[0, DUNG], [.11, { y: .85, z: .02, hy: 24, ny: 26, np: 8, b: 122, f: 14, bx: .36, fx: -.20, nt: 0, u: 116, v: 50, ux: -.5, rz: .315, ry: 0 }], [.16, { rz: .42, ry: .06 }],
+    [.21, { y: .84, z: .24, hy: -4, ny: -24, np: 16, b: 4, f: -6, bx: .10, fx: -.12, nt: 0, rz: .56, ry: 0, lp: 28 }], [.26, { z: .27, np: 18, nt: 1, b: 2, f: -8 }], [.31, { b: 14, f: -8, nt: 1, z: .25 }],
+    [.44, { y: .73, z: -.05, hp: -4, hy: 34, ny: 46, np: -12, dp: 14, b: 128, f: -6, bx: .40, fx: -.52, lp: 4, u: 108, v: 54 }], [.54, { y: .76, z: -.02, np: -4, b: 122, f: -2 }], [.66, { y: .79, z: .05, np: 4, b: 116, f: 8, nt: 1, lz: -.297, ly: 0 }], [.76, { lz: -.16, ly: .06, lp: 20 }], [.86, { lz: -.052, ly: 0, lp: 0, nt: .5 }], [1.10, dungO(.245)]], ra: .66 },
+  dau_hang: { ten: 'Quỳ dâng kiếm xin hàng', chu: 1, k: [[0, DUNG], [.14, { y: .89, np: 18, dp: 22, u: 104, v: 40, rp: 16, rz: .315, ry: 0 }], [.26, { rz: .02, ry: .09, rp: 28 }], [.38, { rz: -.32, ry: 0, rp: 22, y: .78, z: -.06, np: 16, dp: 26, lz: -.28, ly: 0, lp: 26, u: 88, v: 20, b: 92, f: 24 }],
+    [.60, { y: .46, z: .22, hp: 0, np: 10, dp: 20, rz: -.25, ry: .13, rp: 62, ra: -4, lz: -.20, ly: .13, lp: 62, la: 8, hy: 2, ny: 0 }], [.68, { y: .42, np: 20, dp: 30, u: 56, v: 12, ux: -.16, vx: .02, goc: 72, ph: 0, pn: .02, b: 66, f: 20, bx: .12, fx: -.04, nt: .1, nu: 0 }], [.92, { y: .435, u: 12, v: -8, ux: -.10, vx: .04, goc: 90, ph: -1, b: 16, f: -1, bx: .12, fx: -.04, nt: .12, nu: 1, np: 12, dp: 20 }],
+    [1.15, { y: .43, u: 4, v: -14, b: 9, f: -8, np: 30, dp: 48 }], [1.5, { y: .44, np: 26, dp: 45, u: 2 }], [1.85, { y: .428, np: 32, dp: 50, u: 5 }], [2.15, { y: .435, z: .22, hp: 0, u: 8, v: -12, ux: -.10, vx: .04, goc: 90, ph: -1, pn: .02, b: 13, f: -6, bx: .12, fx: -.04, nt: .12, nu: 1, np: 24, dp: 36, rz: -.25, ry: .13, rp: 62, ra: -4, hy: 2, ny: 0, lz: -.20, ly: .13, lp: 62, la: 8 }],
+    [2.32, { rz: .10, ry: .15, rp: 16, y: .47, z: .16, np: 22, u: 60, v: 14, ph: -.1, goc: 74, b: 66, f: 24, nu: .3 }], [2.44, { rz: .315, ry: 0, rp: 0, ra: -8, y: .50, z: .12, np: 32, dp: 12, ph: 0, goc: 66, u: 98, v: 46, b: 100, f: 50, nu: 0 }], [2.62, { y: .68, z: .10, hp: 18, np: 34, lz: -.26, ly: .06, lp: 48, la: 30 }], [2.78, { y: .82, z: .04, lz: -.297, ly: 0, lp: 12, la: 48, np: 22 }], [3.05, DUNG]], ra: 2.80 },
+  lon_toi: { ten: 'Lộn vòng tới', chu: 1, k: LON_TOI, ra: .84 },
+  lon_ngang: { ten: 'Lộn vòng sang bên', chu: 1, k: [], ra: 1.0 },   // dựng ở dưới từ LON_TOI, xoay người sang phải rồi lộn
+  bi_quat: { ten: 'Bị quật qua vai', nam: 'ngua', k: [[0, DUNG], [.10, { z: .12, y: .93, hp: 16, np: 26, dp: -12, u: 34, v: 6, b: 24, f: 0, rp: 36, lp: 44, rw: 0, lw: 0 }], [.17, { y: .97, z: .24, hp: 40, np: 54, dp: 20, rw: .5, lw: .5 }],
+    [.24, { y: 1.02, z: .38, hp: 72, np: 84, dp: 60, rw: 1, lw: 1, rd: 150, rg: 26, ld: 168, lg: 34, u: 66, v: 30, ux: -.4, b: 56, f: 18, bx: .4, nam: 0, qg: 0 }], [.38, { y: 1.22, z: .66, hp: 152, np: 146, dp: 118, rd: 226, rg: 34, ld: 248, lg: 44, u: 104, v: 58, b: 96, f: 48, ph: .7 }],
+    [.51, { y: .80, z: 1.02, hp: 226, np: 222, dp: 200, rd: 292, rg: 34, ld: 312, lg: 40, u: 58, v: 24, ux: -.6, b: 52, f: 18, bx: .6, nam: .7, ph: 1 }],
+    [.60, { y: .03, z: 1.22, hp: 272, np: 270, dp: 306, rd: 322, rg: 26, ld: 336, lg: 34, u: 4, v: 4, ux: -.72, vx: -.3, goc: 54, b: 4, f: 4, bx: .74, fx: .3, nam: 1, ph: 1, rz: 2.16, ry: .30, lz: 2.16, ly: .30, rw: 1, lw: 1 }], [.70, { y: .23, z: 1.29, hp: 280, np: 282, dp: 266, rd: 336, rg: 30, ld: 346, lg: 34, u: -8, v: -14, b: -10, f: -16, rw: 1, lw: 1 }],
+    [.81, { y: -.02, z: 1.34, hp: 270, np: 272, dp: 290, u: 5, v: 3, b: 5, f: 3, rw: .5, lw: .5, rz: 2.30, ry: .16, lz: 2.30, ly: .13 }], [.88, { ...NGUA_(1.35), hp: 270, np: 272, dp: 276, y: .015, ry: .06, ly: .04, rw: .1, lw: .1 }], [.96, { y: -.05, ry: 0, ly: 0, rw: 0, lw: 0 }], [1.45, { ...NGUA_(1.35), hp: 270, np: 272, dp: 276 }]], den: .95 },
+  // ---- hết lô 5
   tr_choang: { ten: 'Choáng', k: [[0, DUNG],
     [.06, { z: -.05, np: -14, dp: -30, dr: 12, dw: 24, u: 84, v: 30, b: 80, f: 20, lp: 16 }], [.16, { z: -.16, x: .02, y: .88, np: -18, hp: -4, dp: -18, nr: -8, lz: -.50, ly: .06, lp: 22 }], [.26, { lz: -.66, ly: 0, lp: 6, lx: .2, z: -.26 }],
     [.40, { z: -.32, x: .10, y: .84, hp: 8, np: 18, dp: 26, nr: -12, hr: -5, dr: -16, dw: -10, u: 98, v: 84, ux: -.36, goc: 34, b: 80, f: 40, rz: .315, rp: 12 }],
@@ -101,21 +134,29 @@ const KEY = {
 };
 
 KEY.tr_lon.k = LON_K(KEY.tr_bat.k);
+KEY.quay_nguoi.k = [...QUAY, [.76, { dw: 44, ny: 14, y: .92, np: 10 }], [.90, { dw: -34, ny: -10, y: .905, np: 16 }], [1.0, quay180(DUNG, CQ)], ...QUAY.slice(1).map(([t, o]) => [t + 1.0, quay180(o, CQ)])];
+{ const A = -82 * RAD, c = Math.cos(A), sn = Math.sin(A), S1 = 1.38, LX = S1 * sn, LZ = S1 * c, cham = sg => ({ x: (S1 + .04) * sn + sg * .11 * c, z: (S1 + .04) * c - sg * .11 * sn }), R = cham(-1), L = cham(1), K = KEY.lon_ngang.k = [];   // đi về bên phải (x âm): xoay hông sang, lộn, hai chân đáp theo hướng lộn rồi lần lượt bước về thế thủ
+  for (const [t, o] of LON_TOI) { if (t > .70) break; const r = { ...o }, z = (o.z || 0) * .92; for (const q of ['rz', 'lz', 'ly', 'ry', 'lp', 'rp']) if (t > .4) delete r[q]; if (t && 'z' in o) { r.x = z * sn; r.z = z * c; } if (t === .10) r.qg = -46; if (t === .19) r.qg = -80;
+    if (t === .46) Object.assign(r, { qg: -82, rx: R.x, rz: R.z, lx: L.x, lz: L.z, ra: -90, la: -68, ry: .04, ly: .08, rp: 0, lp: 0 }); if (t === .55) Object.assign(r, { qg: -82, ry: 0, ly: 0 }); if (t === .68) Object.assign(r, { qg: -66, x: 1.32 * sn, z: 1.32 * c }); K.push([t, r]); }
+  K.push([.70, { rx: R.x, rz: R.z, ra: -90, ry: 0 }], [.77, { ry: .07, rp: 14, ra: -50 }], [.80, { qg: -34, y: .76, x: LX, z: LZ, np: 386 }], [.84, { rx: LX + DUNG.rx, rz: LZ + DUNG.rz, ra: -8, ry: 0, rp: 0, lx: L.x, lz: L.z, la: -68, ly: 0, lp: 10 }], [.92, { qg: -8, y: .85, ly: .06, lp: 22, la: 10 }], [1.0, { lx: LX + DUNG.lx, lz: LZ + DUNG.lz, la: 48, ly: 0, lp: 0 }], [1.20, { ...vong360(dungO(LZ)), x: LX, rx: LX + DUNG.rx, lx: LX + DUNG.lx }]); }
 // ---- đường cong từng kênh (không vọt quá mốc)
 const DC = {}; for (const id in KEY) if (KEY[id].k) { const C = DC[id] = {}; for (const [t, o] of KEY[id].k) for (const q in o) (C[q] ||= []).push([t, o[q]]); KEY[id].T = KEY[id].k.at(-1)[0]; for (const q in DUNG) if (!C[q]) C[q] = [[0, DUNG[q]]]; }
 function doc(K, t) { const n = K.length; if (t <= K[0][0]) return K[0][1]; if (t >= K[n - 1][0]) return K[n - 1][1]; let i = 1; while (t > K[i][0]) i++; const h = K[i][0] - K[i - 1][0], u = (t - K[i - 1][0]) / h, d = j => (K[j + 1][1] - K[j][1]) / (K[j + 1][0] - K[j][0]), m = j => { if (j < 1 || j > n - 2) return 0; const a = d(j - 1), b = d(j); return a * b <= 0 ? 0 : Math.sign(a) * Math.min(Math.abs(a + b) / 2, 3 * Math.abs(a), 3 * Math.abs(b)); };
   return (2 * u ** 3 - 3 * u * u + 1) * K[i - 1][1] + (u ** 3 - 2 * u * u + u) * h * m(i - 1) + (3 * u * u - 2 * u ** 3) * K[i][1] + (u ** 3 - u * u) * h * m(i); }
 export const docCong = doc;
 const TRE = { nguc: .008, dau: -.022, bap: -.014, cang: -.032, kiem: -.045 };   // thân bị đánh đi trước, đầu, tay, kiếm văng theo sau
+const LAN = new Set(['lon_toi', 'lon_ngang', 'bi_quat']);   // lộn nhào: lòng bàn tay trái xoay theo thân
 const xoayBan = (p, a) => eul(p, a, 0);
 function khungKey(id, t, B) {
-  const C = DC[id], g = (q, d = 0) => doc(C[q], t + d), y = g('y'), r = { chan: {}, tay: {}, na: { Right: .85, Left: .25 }, vay: 0, bat: 0, dat: 1, nam: g('nam') };
+  const C = DC[id], g = (q, d = 0) => doc(C[q], t + d), y = g('y'), r = { chan: {}, tay: {}, na: { Right: .85, Left: g('nt') }, vay: 0, bat: 0, dat: 1, nam: g('nam') }, qg = g('qg'), Y = Q().setFromAxisAngle(V3(0, 1, 0), qg * RAD);
   r.hong = V3(g('x'), y, g('z') * B); r.qh = eul(g('hp'), g('hy'), g('hr')); r.qn = eul(g('np', TRE.nguc), g('ny', TRE.nguc), g('nr', TRE.nguc)); r.qd = eul(g('dp', TRE.dau), g('dw', TRE.dau), g('dr', TRE.dau)).multiply(eul(0, g('dq'), 0));
-  for (const [s, c, sg] of [['Right', 'r', -1], ['Left', 'l', 1]]) { const w = em(g(c + 'w')), pit = g(c + 'p'), a = g(c + 'a'), p = V3(g(c + 'x'), Math.max(g(c + 'y'), Math.sin(kep(pit, 0, 90) * RAD) * .15), g(c + 'z') * B); let F = xoayBan(pit, a); const goi = V3(0, 0, 1).applyQuaternion(eul(g('hp'), a * .8, 0)).add(V3(sg * .10, 0, 0));
-    if (w > 0) { const d = g(c + 'd'), k = d + g(c + 'g'), f = V3(sg * .11, 0, 0).add(r.hong).addScaledVector(tia(d, sg * .10), .5).addScaledVector(tia(k, sg * .02), .5); p.lerp(f, w); goi.lerp(tia((d + k) / 2 - 90, sg * .1), w); F = F.clone().slerp(xoayBan(k - 90 + 24, 0), w); }   // bàn chân nối theo cẳng, hơi duỗi mũi
+  for (const [s, c, sg] of [['Right', 'r', -1], ['Left', 'l', 1]]) { const w = em(g(c + 'w')), pit = g(c + 'p'), a = g(c + 'a'), p = V3(g(c + 'x'), Math.max(g(c + 'y'), Math.sin(kep(pit, 0, 90) * RAD) * .15), g(c + 'z') * B); let F = xoayBan(pit, a); const goi = V3(0, 0, 1).applyQuaternion(eul(g('hp'), (a - qg) * .8, 0)).add(V3(sg * .10, 0, 0)).applyQuaternion(Y);
+    if (w > 0) { const d = g(c + 'd'), k = d + g(c + 'g'), f = V3(sg * .11, 0, 0).addScaledVector(tia(d, sg * .10), .5).addScaledVector(tia(k, sg * .02), .5).applyQuaternion(Y).add(r.hong); p.lerp(f, w); goi.lerp(tia((d + k) / 2 - 90, sg * .1).applyQuaternion(Y), w); F = F.clone().slerp(Y.clone().multiply(xoayBan(k - 90 + 24, 0)), w); }   // bàn chân nối theo cẳng, hơi duỗi mũi
     r.chan[s] = { p, goi, yaw: a * RAD, chuc: pit * RAD, F, Ft: F.clone().multiply(eul(-kep(pit, 0, 55) * (1 - w) * (pit < 75 ? 1 : .4), 0, 0)), theo: w }; }
-  const v = g('v', TRE.cang), ph0 = g('ph', TRE.kiem), ph = em(Math.abs(ph0)); r.tay.Right = { u: tia(g('u', TRE.bap), g('ux')), v: tia(v, g('vx')), l: V3(0, 0, 1), song: tia(v - 90, 0).lerp(ph0 < 0 ? V3(1, .3, 0) : V3(-1, .15, 0), ph).normalize(), goc: g('goc', TRE.kiem), vong: true };
-  r.tay.Left = { u: tia(g('b', TRE.bap), g('bx')), v: tia(g('f', TRE.cang), g('fx')), l: V3(-.8, -.4, .2).lerp(V3(0, -1, 0), g('nam')) };
+  const v = g('v', TRE.cang), ph0 = g('ph', TRE.kiem), ph = em(Math.abs(ph0)); r.tay.Right = { u: tia(g('u', TRE.bap), g('ux')), v: tia(v, g('vx')), l: V3(0, 0, 1), song: tia(v - 90, 0).lerp(ph0 < 0 ? V3(1, g('pn'), 0) : V3(-1, .15, 0), ph).normalize(), goc: g('goc', TRE.kiem), vong: true };
+  r.tay.Left = { u: tia(g('b', TRE.bap), g('bx')), v: tia(g('f', TRE.cang), g('fx')), l: LAN.has(id) ? V3(-.8, -.4, .2).applyAxisAngle(V3(1, 0, 0), (g('np', TRE.cang) - 11) * RAD) : V3(-.8, -.4, .2).lerp(V3(0, -1, 0), g('nam')) };
+  { const w = em(g('nu')); if (w > 0) r.tay.Left.l = quay(r.tay.Left.l, V3(0, 1, 0), w); }
+  if (qg) { for (const q of ['qh', 'qn', 'qd']) r[q].premultiply(Y); for (const s of SS) for (const q of ['u', 'v', 'l', 'song']) r.tay[s][q]?.applyQuaternion(Y); }
   { const o = em(g('om')); if (o > 0) { const S = V3(.2, 0, 0), d = V3(-.015, -.315, .165).sub(S), e = d.clone().normalize(), k = V3(.8, -.2, .3); k.addScaledVector(e, -k.dot(e)).normalize(); const E = d.clone().multiplyScalar(.5).addScaledVector(k, Math.sqrt(Math.max(0, .257 ** 2 - d.lengthSq() / 4))), L = r.tay.Left; L.u = quay(L.u, E.clone().applyQuaternion(r.qn), o); L.v = quay(L.v, d.clone().sub(E).applyQuaternion(r.qn), o); L.l.normalize().lerp(V3(-.1, .1, -1).applyQuaternion(r.qn), o); } }   // om: tay trái ôm bụng, tính trong hệ ngực nên cúi mấy tay cũng dính
   return r;
 }
@@ -139,7 +180,7 @@ export function tronKhung(a, b, w) {
     const S = a.tay[s], T = b.tay[s], o = r.tay[s] = { u: quay(S.u, T.u, w), v: quay(S.v, T.v, w), l: S.l.clone().lerp(T.l, w) }; if (S.song && T.song) { o.song = quay(S.song, T.song, w); o.goc = m(S.goc, T.goc); o.vong = true; } } return r;
 }
 const DAU = { ngua: B => khungClip(KEY.tr_day, 0, B) };   // thế nằm ngửa chung: khung đầu của đoạn đứng dậy
-export const NGA = {}; for (const id in KEY) { const D = KEY[id]; NGA[id] = { ten: D.ten, T: D.T, nam: D.nam, tu: D.tu, ra: D.ra ?? D.ve ?? D.T, phan: !D.tu }; }
+export const NGA = {}; for (const id in KEY) { const D = KEY[id]; NGA[id] = { ten: D.ten, T: D.T, nam: D.nam, tu: D.tu, ra: D.ra ?? D.ve ?? D.T, phan: !D.tu && !D.chu, an: D.an }; }
 export const DAY_TU = { ngua: 'tr_day', sap: 'tr_chong' }, NGA_RA = { ngua: 'tr_ngua', sap: 'tr_sap' };   // nằm rồi mà bấm đòn khác: tự đứng dậy trước; bấm kiểu dậy lúc đang đứng: tự ngã trước
 export function khungNga(id, ai, t) {
   const D = KEY[id], B = ai === 'nu' ? .95 : 1; t = kep(t / (ai === 'nu' ? .95 : 1), 0, D.T);
@@ -151,3 +192,11 @@ export function khungNga(id, ai, t) {
   if (t > D.ve) { const d = khungKey('tr_nhe', 0, B), z = k.chan.Left.p.z - d.chan.Left.p.z, w = em((t - D.ve) / (D.T - D.ve)), r = tronKhung(k, doiZ(d, z), w); r.chan.Right.p.y += .11 * Math.sin(Math.PI * w); return r; }   // chân trái đang ở trước: bước chân phải lên về thế thủ
   return k;
 }
+// Quay lưng bỏ chạy: nửa đầu quay người, chạy quay lưng (khungDi xoay 180 độ), đứng lại rồi quay về. di(t): khung chạy; TC: giây chạy
+export function khungBoChay(ai, t, di, TC) {
+  const N = ai === 'nu' ? .95 : 1, Y = Q().setFromAxisAngle(V3(0, 1, 0), Math.PI), t1 = .40 * N, cx = CQ[0], cz = CQ[1] * N, doi = (k, x, z) => { for (const p of [k.hong, k.chan.Left.p, k.chan.Right.p]) { p.x += x; p.z += z; } return k; };
+  const chay = u => { const k = di(u); for (const q of ['qh', 'qn', 'qd']) k[q].premultiply(Y); k.hong.applyQuaternion(Y); for (const s of SS) { const c = k.chan[s], F = Y.clone().multiply(banF(c)), Ft = Y.clone().multiply(banFt(c)); c.p.applyQuaternion(Y); c.goi.applyQuaternion(Y); c.yaw += Math.PI; c.F = F; c.Ft = Ft; for (const q of ['u', 'v', 'l', 'song']) k.tay[s][q]?.applyQuaternion(Y); } const m = Math.sin(Math.PI * kep((u - .30) / .75, 0, 1)) ** 2; k.qn.premultiply(Q().setFromAxisAngle(V3(0, 1, 0), -24 * RAD * m)); k.qd.premultiply(Q().setFromAxisAngle(V3(0, 1, 0), -98 * RAD * m)); return doi(k, cx, cz); };
+  if (t < t1) return khungNga('quay_nguoi', ai, t); if (t < t1 + .22) return tronKhung(khungNga('quay_nguoi', ai, t), chay(t - t1), em((t - t1) / .22)); if (t < t1 + TC) return chay(t - t1);
+  const c = chay(TC), d = khungNga('quay_nguoi', ai, 1.0 * N), k = khungNga('quay_nguoi', ai, 1.0 * N + t - t1 - TC); return doi(k, c.chan.Right.p.x - d.chan.Right.p.x, c.chan.Right.p.z - d.chan.Right.p.z);
+}
+export const BO_CHAY = TC => .40 + TC + QUAY_T;

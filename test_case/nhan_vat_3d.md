@@ -187,3 +187,19 @@ Trang xem, động tác 108 đến 117. Đo cả nam và nữ, hai Sonnet soát.
 | Đánh xong rồi trúng đòn, trúng đòn xong đánh tiếp | không giật | ✅ 180 lượt, lớn nhất 30 độ |
 | Trúng đòn khi đang vung dở | chấp nhận gãy nhịp | ◐ như `tr_nhe` cũ, tới 128 độ mỗi 0,01 giây |
 | Người dùng xem | | ⬜ |
+
+## Lô 5: quay, lộn, quật, ám khí, đầu hàng (2026-12-27)
+Trang xem, động tác 118 đến 128. Đo cả nam và nữ, hai Sonnet soát hai lượt.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Quay người, bỏ chạy | quay 180 độ có bước chân, ngoái đầu, về đúng thế thủ | ✅ ảnh |
+| Lộn tới, lộn sang bên | cuộn lưng, đáp hai chân rồi đứng lên | ✅ ảnh |
+| Quật qua vai (tay không), bị quật | xoay lưng, hạ gối, gập người; bay qua, rơi ngửa, nảy | ✅ ảnh |
+| Thắng và thu kiếm | giơ kiếm, kiếm nằm hẳn trong vỏ | ✅ ảnh |
+| Quỳ dâng kiếm | lưỡi ngang trên hai tay, không chạm mặt | ✅ ảnh, số đo |
+| Phóng ám khí, túm áo, gạt phản đòn | đọc ra ý | ✅ ảnh; ám khí và địch chưa vẽ |
+| Kiếm xiên người, tay lật | không | ✅ (gạt phản đòn 30 độ ở chỗ nối) |
+| Nối với đòn kiếm, đòn tay không | không giật | ✅ 184 lượt, lớn nhất 38 độ |
+| Trang xem 128 động tác, nam và nữ | không lỗi | ✅ |
+| Người dùng xem | | ⬜ |

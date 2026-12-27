@@ -13,7 +13,7 @@ export function ganVo(n) {
   const giai = r => { const c = r.chan, k = { ...r, tk: 0, chan: { Left: { ...c.Left, p: c.Left.p.clone() }, Right: { ...c.Right, p: c.Right.p.clone() } } }; goc.call(n, k); n.namKiem('Right'); };
   const qua = (r, M) => { for (let i = 0; i < 3; i++) { const d = M.clone().sub(chuoi()).normalize(); cam(r, d); giai(r); } return M.clone().sub(chuoi()).normalize(); };
   n.giai = r => {
-    const X = r.vo; tay.visible = ngoai.visible = !!X; if (!X) return goc.call(n, r);
+    const X = r.vo; tay.visible = ngoai.visible = !!X; n.kiem.traverse(o => { if (o.isMesh) o.layers.set(X ? 31 : 0); });   /* đang vẽ bản sao thì giấu kiếm gốc */ if (!X) return goc.call(n, r);
     // X.noi: đang trộn từ đòn trước, giữ hướng kiếm của khung trộn
     const R = NHO[X.id] ||= (() => { const a = X.khung(X.nam); goc.call(n, a); n.g.updateMatrixWorld(true); const d0 = NGHI.clone().applyQuaternion(hong()); cam(a, d0); giai(a); const M = chuoi().addScaledVector(d0, CHAN).sub(tam()).applyQuaternion(hong().invert()), b = X.khung(X.mui); goc.call(n, b); n.g.updateMatrixWorld(true); const Mw = M.clone().applyQuaternion(hong()).add(tam()), d = qua(b, Mw); return { M, d: d.applyQuaternion(hong().invert()), xa: Mw.distanceTo(chuoi()) }; })(); n.doVo = R;
     goc.call(n, r); if (X.noi && !r.tk) n.namKiem('Right'); n.g.updateMatrixWorld(true); const h = hong(), M = R.M.clone().applyQuaternion(h).add(tam()); let d = NGHI.clone().applyQuaternion(h); tay.visible = X.noi ? !r.tk : X.t >= X.nam; trong.visible = !tay.visible;

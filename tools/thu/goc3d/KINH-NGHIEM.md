@@ -122,3 +122,14 @@ Người dùng nhìn chuyển động ra lỗi mà ảnh tĩnh không lộ (rung
 - Tay lật phắt 50 đến 60 độ khi nằm: cánh tay gần thẳng thì máy giải tự đổi sang hướng khuỷu mặc định. Chữa bằng kênh `cuc` quay đều trong nửa giây (đã chữa cả «Ngã ngửa»). «Văng ngã» còn một chỗ 46 độ lúc đã nằm yên.
 - Bài đo xiên chỉ tính LƯỠI. Đốc kiếm (0,123 dưới chuôi) phải đo riêng: khoảng cách tới trục đùi dưới khoảng 80 mm là chạm. Chữa bằng một dòng trong `goc_tranh.js` (nhấc cẳng tay 12 đến 24 độ).
 - Người soát nhìn ảnh có máy quay bám người nên hay báo «bước ngắn», và lưỡi chĩa về máy quay hay bị báo «cắm xuống sàn»: đo rồi mới sửa.
+
+## Lô 5: quay, lộn, quật, đầu hàng (2026-12-27)
+- Kênh `qg` trong `goc_nga.js` xoay cả người trừ chỗ đặt bàn chân. Quay người = `qg` + hai bước chân, đầu quay trước, hông theo sau.
+- Lộn vòng: cằm thu sát ngực (đầu gập hơn ngực khoảng 50 độ), chân đáp TRƯỚC người rồi mới đứng lên. Bắt chân về thế thủ ngay khi còn ngồi thì chân chui dưới sàn, quần rách mảng.
+- Lộn sang bên = xoay hông theo hướng lộn, lộn, đáp, rồi mới xoay về phía địch.
+- Tay lật khi thân xoay 180 hoặc 360 độ: hướng lòng bàn tay phải xoay theo thân (`LAN`, hoặc đặt lại `Rl`, `Ll` ở từng khung trong `xo()`).
+- Kiếm vào vỏ: khi vẽ bản sao trong vỏ thì phải giấu kiếm gốc trên tay. Cả hai Sonnet bắt được, số đo không thấy.
+- Dâng kiếm hai tay: lưỡi phải nằm trên lòng bàn tay trái ngửa (kênh `nu`), kiếm ngang (`ph` -1, `pn` gần 0).
+- Đứng nhìn, giơ kiếm mừng: giữ yên quá 0,3 giây là thành đứng hình. Cho đầu quét hai bên, tay vung hai nhịp.
+- Chọn phía đặt máy quay theo ý động tác: ngoái đầu sang phải mà máy ở bên trái thì chỉ thấy gáy, người soát tưởng thiếu.
+- Bài đo xiên báo 21 đến 28 ở «Quỳ dâng kiếm»: đó là bàn tay trái đỡ lưỡi, đúng ý.

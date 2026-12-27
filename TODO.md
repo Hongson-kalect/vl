@@ -1654,3 +1654,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-27: bản đồ ô phóng to mặc định, hiện người trên ô (hình người quen + chấm số, C48–C50).
 - 2026-12-27: Nhân vật 3D lô 3 xong: đo lại nối đòn, hai Sonnet soát lại, sửa rút kiếm rồi đi bị mất kiếm, thế tụ chưởng, kiếm gác vai; trang xem đủ 107 động tác.
 - 2026-12-27: Nhân vật 3D lô 4 xong: trúng đòn từ trái, phải, sau, vào bụng, đầu, chân; hất tung rồi rơi; bị phá thủ; đỡ nặng trượt lùi; đứng khi máu thấp. Trang xem 117 động tác. Sửa thêm tay lật ở «Ngã ngửa», đốc kiếm chạm đùi ở «Trúng đòn nhẹ». Kế: lô 5 (11 động tác còn lại của phần 2).
+- 2026-12-27: Nhân vật 3D lô 5 xong, đủ phần 2 của danh sách: quay người, bỏ chạy, lộn tới, lộn sang bên, quật qua vai, bị quật, phóng ám khí, túm áo, gạt phản đòn, thắng thu kiếm, quỳ dâng kiếm. Trang xem 128 động tác. Kế: phần 3, dựng hình đao, đoản rồi làm động tác.
