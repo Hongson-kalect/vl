@@ -205,7 +205,7 @@ Trang xem, động tác 118 đến 128. Đo cả nam và nữ, hai Sonnet soát 
 | Người dùng xem | | ⬜ |
 
 ## Lô 6: đao (2026-12-27)
-Trang xem, nhóm «Đao (lô 6)», động tác 129 đến 158 (bản làm lại cho nặng). Đo cả nam và nữ, hai Sonnet soát hai lượt.
+Trang xem, nhóm «Đao (lô 6)», động tác 129 đến 152 (bản làm lại cho nặng; sau đó bỏ 6 đòn không hợp, xem lô 7). Đo cả nam và nữ, hai Sonnet soát hai lượt.
 
 | Làm gì | Mong đợi | Đã kiểm |
 |---|---|---|
@@ -216,4 +216,20 @@ Trang xem, nhóm «Đao (lô 6)», động tác 129 đến 158 (bản làm lại
 | Đánh đao rồi trúng đòn, đi, rồi đánh kiếm | giữ đao, tới đòn kiếm mới đổi | ✅ |
 | Nối đòn đao với đòn đao | không giật | ✅ đo lại bản nặng, lớn nhất 40 độ |
 | Trang xem 158 động tác | không lỗi | ✅ |
+| Người dùng xem | | ⬜ |
+
+## Lô 7: đòn riêng của đao, dựng từ đầu (2026-12-27)
+Trang xem, nhóm «Đao: đòn riêng», động tác 153 đến 160. File `thu_tran_3d/goc_dao_rieng.js`. Bỏ khỏi đao: đâm từ trái, nện cả cây, nhảy chém lên (2 bản), gạt cổ tay; «Xoay người chém» thay bằng bản mới.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Kéo đao quay chém | quay lưng chạy hai bước, lưỡi kéo lê phía địch, quay phắt chém ngang | ✅ ảnh, số đo |
+| Lăn đất chém chân | lộn tới, còn ngồi thấp thì quét ngang ống chân | ✅ ảnh, số đo |
+| Đẩy sống đao, đỡ bằng bản đao | lòng tay trái áp đúng sống đao, lưỡi quay ra ngoài | ✅ ảnh, số đo |
+| Quấn lưng chém | đao vòng sau lưng không chạm người, chém chéo từ trái xuống | ✅ ảnh, số đo |
+| Chém số tám | ba nhát chéo liền nhau, không dừng | ✅ ảnh, số đo |
+| Bổ cắm đất rồi giật lên | lưỡi mắc đất, giậm chân, giật lên thành hất | ✅ ảnh, số đo |
+| Xoay người chém (mới) | quay trọn vòng trên chân phải, đao kéo người, thấp và rộng | ✅ ảnh, số đo |
+| Nối 8 đòn này với nhau và với đòn đao cũ | không giật | ✅ 224 lượt, lớn nhất 17 độ |
+| Trang xem 160 động tác, nam và nữ | không lỗi | ✅ |
 | Người dùng xem | | ⬜ |

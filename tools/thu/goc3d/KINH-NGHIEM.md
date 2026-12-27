@@ -152,3 +152,16 @@ Người dùng: «Đao nên nặng hơn, do đó dồn lực và quán tính ph�
 - Thêm lực gập thân thì tay phải gập ít hơn thân, và đo lại độ cao bàn tay so với sàn (đòn nện cả cây từng chìm dưới đất).
 - Đổi nhịp thì mọi mốc trong `goc_tranh.js` lệch theo, phải đo lại.
 - Bài đo va chạm (`QUET`) chỉ đo lưỡi, đốc và cẳng tay, KHÔNG thấy bắp tay chui vào ngực: phải soi ảnh gần lúc tay vắt chéo người, nhất là nữ. Trong `goc_tranh.js` chiều «cao» đổi dấu khi tay chĩa ra sau; thử cả số âm.
+
+## Đòn riêng của vũ khí, dựng từ đầu (lô 7, 2026-12-27)
+- Trước khi làm vũ khí mới: lọc đòn không hợp, dựng đòn riêng trước, đòn chung lấy sau. Đổi nhịp đòn kiếm thì người xem vẫn thấy là kiếm.
+- Đặt tay bằng HƯỚNG (bắp, cẳng, lưỡi = [ngang, cao] độ) theo hướng người đang quay thì dựng nhanh, ít sai: 8 đòn đọc ra ý ngay lần đầu.
+- Lưỡi vượt qua hướng cẳng tay (lúc nhát chém đi hết) thì phải cao hơn cẳng tay khoảng 15 độ. Ngang bằng hoặc thấp hơn thì cẳng tay lật 160 độ trong một khung.
+- Cẳng tay nên cao hơn bắp tay từ 12 độ khi tay vươn thẳng, nếu không khuỷu lật bên.
+- Lúc chém, lưỡi phải đi SAU cẳng tay thì cạnh sắc mới đi trước. Đo bằng `do_phu.js` (`luoi`).
+- Chân trụ khi xoay: giữ MŨI chân đứng yên rồi suy ra cổ chân (`tru`), không giữ cổ chân.
+- Bài đo để trong `thu_tran_3d/do_phu.js`, đừng để trong bộ nhớ trình duyệt: đóng là mất.
+- Trong `goc_tranh.js` nhiều đòn nằm chung một dòng, xoá theo dòng là mất đòn khác.
+- Lượt soát đầu chê «chỉ tay làm việc»: chuỗi nhiều nhát thì mỗi nhát phải kèm một bước và một lần xoay hông (số tám: phải, trái, phải).
+- Động tác nhỏ như giật thử, giậm chân, bị đè khi đỡ phải làm quá lên: hông nhấc hẳn, chân nhấc hẳn, rồi mới đọc ra ở cỡ hình trong trận.
+- Người soát chỉ thấy một góc máy nên hay báo nhầm «lưỡi xuyên đầu», «tay duỗi thẳng». Trước khi sửa: đo `QUET` ở 60 khung/giây và nhìn thêm một góc khác.
