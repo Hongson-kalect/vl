@@ -8,7 +8,7 @@
   const kh = U.el.khung, E = id => { const e = document.createElement('div'); e.id = id; kh.appendChild(e); return e; };
   const nut = (k, ic, ten) => `<button data-qc="${k}" title="${ten}"><span><img src="xem/truyen/ic_${ic}.webp" alt="" draggable="false"></span><em>${ten}</em></button>`;
   const hang = E('qc-hang'), to = E('qc-to'), ten = E('qc-ten'), sach = E('qc-sach');
-  hang.innerHTML = nut('hd', 'quyen', 'Hành động') + nut('kn', 'cong_phap', 'Công pháp') + nut('cg', 'tu_hanh', 'Cảnh giới') + nut('tui', 'tui_do', 'Túi đồ') + nut('qh', 'quan_he', 'Quan hệ') + nut('so', 'thien_co', 'Hệ thống');
+  hang.innerHTML = nut('hd', 'quyen', 'Hành động') + nut('kn', 'cong_phap', 'Công pháp') + nut('cg', 'tu_hanh', 'Cảnh giới') + nut('tui', 'tui_do', 'Túi đồ') + nut('so', 'thien_co', 'Hệ thống');
   to.innerHTML = nut('mp', 'mo_phong', 'Mô phỏng') + nut('thang', 'thang', 'Sang tháng');
   sach.innerHTML = nut('nk', 'nhat_ky', 'Nhật ký');
   hang.onclick = to.onclick = e => {
@@ -18,7 +18,6 @@
       if (pop && pop.classList.contains('mo')) { pop.style.left = (kh.clientWidth - pop.offsetWidth - 10) + 'px'; pop.style.top = Math.max(8, kh.clientHeight - pop.offsetHeight - hang.offsetHeight - 14) + 'px'; }
     }
     else if (k === 'thang') { if (!S.dang) NUTHD.sangThang(); }
-    else if (k === 'qh') { U.st.tabHs = 'qh'; U.mo('hs'); }
     else if (k === 'cg') { U.st.tabHs = 'canh_gioi'; U.st.cgXem = ''; U.mo('hs'); }
     else U.mo(k);
   };

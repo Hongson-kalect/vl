@@ -1630,3 +1630,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-27] Nhân vật 3D: thêm 10 đòn chỏ, gối, chưởng (goc_can.js, trang xem 74 động tác); thử quy trình Sonnet nhặt lỗi, mình xác nhận rồi sửa; có video so hai bản. Chờ góp ý.
 - [2026-12-27] Màn chọn xuất thân dựng lại (ui/cuon_start.js), bản đồ thay da nút + chú giải.
 - [2026-12-27] Nút «Thuộc tính» vào trong khung hồ sơ, ô chọn ở Nhân vật đổi kiểu; kiểm: canh_thu 58/58, bot không lỗi.
+- [2026-12-27] Bỏ nút «Quan hệ» góc phải dưới (đã có trong menu nhân vật).

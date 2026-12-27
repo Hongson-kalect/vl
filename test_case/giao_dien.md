@@ -203,5 +203,6 @@ Chưa làm: chưa hiện khi đã vào trong nhà; nơi đã có người thật
 | C16 | Mở lần lượt các mục menu, Cảnh giới, Công pháp, hồ sơ người khác | Mỗi mục một nền vẽ riêng, góc khung có hoa văn, tiêu đề có mây hai bên, cành mai góc dưới phải; chữ và nút không bị che | ✅ 1280 · 812 |
 | C17 | Menu «Chỉ số»: ba tab Chiến đấu / Tu hành / Tư chất; «Nhà, tiền»: mua lương, thuê người, nút «Hồ sơ nhà» | Mỗi tab một nhóm số; ba thẻ Kho và tiền / Người trong nhà / Nhà và công trình, nút bấm chạy như cũ; hồ sơ nhà bật popup | ✅ mua lương · 1280 · 812 (◐ thuê, xây, nhà nhiều công trình chưa thử) |
 | C18 | Màn đầu: bấm từng xuất thân, «Đổi ngẫu nhiên», «Thêm», «Bắt đầu»; mở bản đồ | Nhân vật toàn thân bên trái, mỗi xuất thân một cảnh, chỉ thẻ đang chọn hiện chữ; bản đồ có nút và chú giải cùng chất liệu, viền khung | ✅ chọn, bắt đầu, bản đồ · 1280 · 812 (◐ «Thêm», «Tiếp tục» chưa bấm) |
+| C19 | Hàng nút góc phải dưới | Còn Hành động, Công pháp, Cảnh giới (khi đã mở), Túi đồ, Hệ thống; Quan hệ xem trong menu nhân vật | ✅ |
 
 Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên nơi khi mới mở; đèn lồng rộng quá với tên ngắn. Chưa làm: tham ngộ công pháp chọn loại (tăng theo tu luyện / chiến đấu / lượt dùng), đồ ẩn thân thành trang bị của thế lực ám sát.
