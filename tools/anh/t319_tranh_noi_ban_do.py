@@ -16,6 +16,26 @@ L = {
  'hang': "a dark cave mouth in a grey rocky mound with a few bushes",
  'mieu': "a small old abandoned chinese temple with a worn tiled roof and red pillars",
 }
+# cao_ = mặt chính diện (đối xứng, không xoay) nhưng nhìn chếch từ trên xuống: thấy mái và sân (người dùng 2026-12-28)
+Wc = G + '/figure_lib/noi_cao'; os.makedirs(Wc, exist_ok=True)
+Bc = (", front view from a high camera looking down at 45 degrees, facing the viewer straight on and left right symmetrical, not rotated, no diagonal walls, horizontal front edge, the roofs and the ground inside are clearly visible, "
+      "top down rpg world map building, fantasy world map icon, one compact group, bold readable silhouette, few details, thick black ink outline, flat colours, centered with a wide empty margin on every side, isolated on a pure plain white background, no text, no watermark")
+Lc = {
+ 'thon': "a tiny ancient chinese village, thatched and tiled houses in rows around a small dirt yard with a wooden fence",
+ 'tran': "a small ancient chinese walled town, rectangular wall with a gate tower at the front, streets and tiled roofs inside",
+ 'thanh': "a huge ancient chinese imperial city, rectangular wall with a great gate tower at the front, palace halls and courtyards inside, a pagoda at the back",
+ 'trai': "a bandit mountain stronghold, rectangular sharpened wooden palisade with a gate at the front, tents and two watchtowers with flags inside",
+ 'hang': "a dark cave mouth facing the viewer in a grey rocky mound with a few bushes",
+ 'mieu': "a small old abandoned chinese temple with a worn tiled roof, red pillars and a small courtyard",
+}
+if '--ve' in A and 'cao' in A:
+    import comfy
+    from t257_krea2_wf import krea
+    hat = int(A[A.index('--hat') + 1]) if '--hat' in A else 1
+    for k, v in Lc.items():
+        if os.path.exists(f'{Wc}/{k}.png'): continue
+        comfy.run(krea(S + v + Bc, 1536, 1152, 47000 + hat), '9').save(f'{Wc}/{k}.png'); print(k, flush=True)
+    A.remove('--ve')
 if '--ve' in A:
     import comfy
     from t257_krea2_wf import krea
@@ -26,7 +46,7 @@ if '--ve' in A:
 if '--xuat' in A:
     sys.argv = ['x']
     from t305_mat_tien import tach
-    for bo, nguon in (('cheo', C), ('thang', W)):
+    for bo, nguon in (('cheo', C), ('thang', W), ('cao', Wc)):
         for k in L:
             f = f'{nguon}/{k}.png'
             if not os.path.exists(f): print('thiếu', bo, k); continue

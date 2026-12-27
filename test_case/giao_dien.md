@@ -246,3 +246,4 @@ Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên 
 | C57 Góc phải dưới | Một hàng: Công pháp, (Cảnh giới khi mở), Túi đồ, Hệ thống, Sang tháng; «Hành động» ở hàng trên khi đang trong nơi, ẩn trên bản đồ | ✅ 1600×900; ⬜ điện thoại |
 | C58 Nơi hoang, mỏ, bí cảnh | Hang, miếu, trại nhỏ hơn làng; dấu mỏ, bí cảnh nhỏ (dưới nửa ô) | ◐ xem hang; ⬜ trại |
 | C59 `?noi=thang` | Bản đồ dùng tranh nơi chính diện để so với bộ chéo | ✅ làng, kinh thành |
+| C60 `?noi=cao` | Tranh nơi mặt chính diện nhìn từ trên xuống (thấy sân, mái) | ✅ làng, kinh thành |
