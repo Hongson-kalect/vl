@@ -15,7 +15,7 @@
   const NV = Object.keys(XT.DS).filter(XT.choiDuoc).map(id => ({ id, ten: chu(XT.DS[id].ten_khoa) }));
   const moDan = !/[?&]mo=0(&|$)/.test(location.search), KHOA_DC = 'thanhha_da_choi';
   let daChoi = false, hatGo = ''; try { daChoi = localStorage.getItem(KHOA_DC) === '1'; } catch (e) { }
-  let sel = 'tho_ren'; const hero = { id: 'hero', cv: 'Thợ rèn', gioi: 'nam', tuoi: 'lon', cdSeed: 0 };
+  let sel = 'tho_ren'; const hero = { id: 'hero', cv: 'Thợ rèn', gioi: 'nam', tuoi: 'lon', cdSeed: 0, coDinh: true };   // diện mạo không đổi theo hạt ván: chọn sao, vào game y vậy
   const ov = document.createElement('div'); ov.id = 'start'; document.body.appendChild(ov);
   function show() {
     dangMoDau = false; ov.style.display = 'flex';

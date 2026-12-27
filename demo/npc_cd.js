@@ -46,7 +46,7 @@
   const reg = p => { const k = 'x' + p.id; extra[k] = p; if (!p.cd) gan(p); return k; };
   async function fill(el) {
     if (el.dataset.ok || !window.Ghep) return; el.dataset.ok = '1'; const id = el.dataset.cd, k = el.dataset.k || 'bust', npc = extra[id] || (typeof NPCS !== 'undefined' && NPCS.find(p => String(p.id) === id)); if (!npc) return;
-    const cd = npc.cd || gan(npc), key = id + '|' + JSON.stringify(cd.spec) + '|' + k; let u = url.get(key);
+    const cd = npc.cd || gan(npc), key = id + '|' + JSON.stringify(window.Ghep2 ? Ghep2.chon(npc) : cd.spec) + '|' + k;   let u = url.get(key);   // khoá đệm theo đúng bộ lớp sẽ vẽ
     if (!u) { const cv = window.Ghep2 ? await Ghep2.ve(npc, k) : await Ghep.chanDung(cd.spec, k, k === 'full' ? 300 : 180); u = cv.toDataURL('image/webp', 0.9); url.set(key, u); }
     // «toan» (cả người): hiện trọn trong khung, đứng sát đáy; chân dung thì lấp đầy khung
     el.innerHTML = `<img src="${u}" alt="" style="width:100%;height:100%;object-fit:${k === 'toan' ? 'contain;object-position:50% 100%' : 'cover;object-position:50% 0'};display:block">`;

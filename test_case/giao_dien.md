@@ -224,3 +224,4 @@ Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên 
 | C35 Ở chợ / y quán / lò rèn / quán trọ / bãi ngoài / nhà trưởng thôn / công pháp các | Có nút việc tương ứng, bấm ra bảng nhỏ, bấm mua / góp / luyện thì trừ bạc hoặc tinh lực | ✅ mở mọi bảng; bấm thử góp vốn, luyện nghề, mức ăn, săn |
 | C36 Đấu giá, đổi cống hiến, nhờ luyện đan, khai vật quý, đội săn săn yêu thú | Nút nằm ở địa điểm khi đủ điều kiện | ⬜ trạng thái thử chưa phát sinh |
 | C37 Có người hầu: ở «Nhà của bạn» bấm «Sai người hầu» | Có nhờ mua, bán, hỏi sản vật, sai đi hái / tìm khoáng; menu «Nhà, tiền» không còn các nút này | ✅ |
+| C38 Chọn xuất thân rồi vào game | Chân dung màn chọn, góc trái dưới và trong menu là cùng một người | ✅ |

@@ -555,3 +555,23 @@ html.gd #u-nha .vn .tb-nguoi>span{flex:1}
 html.gd #u-nha .vn button[data-lay],html.gd #u-nha .vn .tb-nguoi>button{flex:0 0 auto}
 html.gd #u-nha .vn table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
 html.gd #u-nha .vn p{margin:2px 0}
+/* vạch dưới tiêu đề: nút thắt giữ đúng tỉ lệ (kéo giãn cả ảnh thì méo), hai đường kẻ vẽ bằng CSS */
+html.gd #u-ngan .hv .vach{background:url(da/hv_vach.webp) center/auto 100% no-repeat,linear-gradient(90deg,#725227 calc(50% - 40px),#0000 0 calc(50% + 40px),#725227 0) center/100% 1.5px no-repeat}
+
+/* màn đủ cao: chữ menu nhỏ hơn một cỡ, khoảng đệm thoáng và đều (người dùng 2026-12-27). Màn thấp giữ cỡ riêng ở trên */
+@media(min-height:501px){
+  html.gd #u-ngan .nd b{font-size:19px}
+  html.gd #u-khung #u-ngan .nd button::after{font-size:14px}
+  html.gd #u-ngan .cu-tien{font-size:12px}
+  html.gd #u-khung #u-ngan .hop .gd-ray button{font-size:13px;max-height:44px}
+  html.gd #u-ngan .gd-ray img{width:22px;height:22px}
+  html.gd #u-khung #u-ngan .gd-tabs button{font-size:13px}
+  html.gd #u-ngan .khung-o{padding:8px 14px 10px}
+  html.gd #u-khung #u-ngan .khung-o>h4{font-size:12.5px;margin-bottom:4px}
+  html.gd #u-ngan .nv-o,html.gd #u-ngan .nv-tq .nv-o,html.gd #u-ngan .nha-the .nv-o{font-size:13.5px;padding-top:4px;padding-bottom:4px}
+  html.gd #u-ngan .nv-cot,html.gd #u-ngan .cs-cot{gap:12px}
+  html.gd #u-khung #u-ngan .nv-tq .nv-nut{font-size:13px;padding:6px 8px;margin-top:6px}
+  html.gd #u-ngan .nv-than .nv-cg{font-size:12.5px}
+  html.gd #u-ngan .nha-nhan,html.gd #u-ngan .nv-tt .m,html.gd #u-ngan .khung-o .row>span{font-size:12px}
+  html.gd #u-khung #u-ngan .khung-o .u-btn{font-size:12.5px}
+}
