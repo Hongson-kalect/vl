@@ -50,6 +50,11 @@ Người dùng nhìn chuyển động ra lỗi mà ảnh tĩnh không lộ (rung
 - Lấy đà mà tay chìa thẳng ra trước hoặc giơ thẳng lên trời là lỗi hay gặp nhất khi đặt tay bằng mốc. Khuỷu phải gập, nắm đấm sau tai hoặc cạnh sườn.
 - Chưởng, đấm thẳng: khuỷu đi sát sườn. Để máy nội suy thẳng từ sau ra trước thì khuỷu loe ngang.
 
+- Bản gửi người dùng phải là bản ĐÃ được soát. Lần đầu sửa thêm sau lượt soát cuối rồi gửi luôn, người dùng thấy lỗi ngay ở 3 đòn.
+- Ảnh cách xa nhau không lộ tay lật. Cho người soát xem các khung liền nhau (1/60 giây), và đo góc xoay mỗi khung của bắp, cẳng, bàn tay (`LAT` trong `do_dong_tac.html`, trên 60 độ trong 1/120 giây là phải xem).
+- Tay gần thẳng thì hướng khuỷu không xác định, bắp tay lật tới 178 độ trong một khung. `goc_can.js` nướng sẵn hướng khuỷu và lòng bàn tay (`muot`). Khuỷu gập tối đa khoảng 145 độ; đấm xuống thì cẳng tay phải chếch lên hơn bắp, không gập ngược.
+- Chỏ bổ: khuỷu vượt ra trước mặt, nắm đấm về ngực. Để nắm đấm cạnh thái dương thì thành thế đỡ.
+
 ## 7. Mẹo kỹ thuật
 - Trình duyệt giữ bản cũ: `fetch(f, {cache:'reload'})` mọi file vừa sửa rồi mới `location.reload()`, ở lệnh riêng.
 - Lệnh trong trình duyệt quá khoảng 45 giây thì hết giờ: chạy nền, ghi kết quả vào `window`, đọc sau.

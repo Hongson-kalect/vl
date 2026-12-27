@@ -33,10 +33,11 @@
 1. Làm xong lô, giữ một bản đóng băng (`goc_can_v1.js`, xoá sau) để so.
 2. Quay chậm 3 góc, ghép mỗi đòn mỗi góc một bảng 12 khung, giao một Sonnet xem và nhặt lỗi (kèm giây, mức nặng nhẹ).
 3. Mình kiểm từng lỗi bằng số đo hoặc phóng to, chỉ sửa lỗi xác nhận. Phần Sonnet không thấy được (trượt chân, tốc độ tay, xoắn bắp) thì tự đo.
-4. Cho chính Sonnet đó soát lại một lần. Quay hai bản cạnh nhau bằng `QUAY2` trong `do_dong_tac.html`.
+4. Cho chính Sonnet đó soát lại, xem khung liền nhau, lặp tới khi không còn lỗi nặng. **Sửa thêm sau lượt soát thì phải soát lại**, không gửi bản chưa soát. Quay hai bản cạnh nhau bằng `QUAY2` trong `do_dong_tac.html`.
 
 ## Còn sót (đã biết)
 - Chỏ và gối: cổ tay chậm hơn mốc 30 m/s là đúng (khuỷu, gối mới là chỗ đánh). Chưởng 21, song chưởng 16, lướt đấm 19 m/s: vẫn chậm hơn đấm thường.
+- Tay lật nhanh (trên 45 độ trong 1/120 giây, đo nam 2026-12-27) ở đòn cũ: đá liếm bắp trái 117, đâm cắm tay phải 165, nhảy hất 134, trúng đòn lộn 125, bật dậy 100. Chưa xem từng cái: có cái chỉ là vung kiếm nhanh. Cách chữa: `muot` trong `goc_can.js`.
 - Gối bay: bàn chân trái trượt 21 mm trong một khung.
 - Lướt đấm: nắm đấm nhìn hơi lỏng ở góc chéo trước.
 - Chạy: chân phải trượt tới 56 mm trong một khung lúc chạm đất (nam).
