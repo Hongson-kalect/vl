@@ -225,3 +225,4 @@ Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên 
 | C36 Đấu giá, đổi cống hiến, nhờ luyện đan, khai vật quý, đội săn săn yêu thú | Nút nằm ở địa điểm khi đủ điều kiện | ⬜ trạng thái thử chưa phát sinh |
 | C37 Có người hầu: ở «Nhà của bạn» bấm «Sai người hầu» | Có nhờ mua, bán, hỏi sản vật, sai đi hái / tìm khoáng; menu «Nhà, tiền» không còn các nút này | ✅ |
 | C38 Chọn xuất thân rồi vào game | Chân dung màn chọn, góc trái dưới và trong menu là cùng một người | ✅ |
+| C39 Mở lần lượt các menu | Không thấy thanh cuộn, vẫn cuộn được bằng con lăn; nền và hoa văn mờ hơn chữ | ✅ |

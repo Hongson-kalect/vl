@@ -575,3 +575,17 @@ html.gd #u-ngan .hv .vach{background:url(da/hv_vach.webp) center/auto 100% no-re
   html.gd #u-ngan .nha-nhan,html.gd #u-ngan .nv-tt .m,html.gd #u-ngan .khung-o .row>span{font-size:12px}
   html.gd #u-khung #u-ngan .khung-o .u-btn{font-size:12.5px}
 }
+
+/* thanh cuộn: ẩn hẳn (vẫn cuộn bằng con lăn, vuốt), không lấn bề ngang giao diện (người dùng 2026-12-27) */
+html.gd :is(#u-khung,#u-nha,#u-nguoi,#u-hoi,#gdpho,#start,#u-bando),html.gd :is(#u-khung,#u-nha,#u-nguoi,#u-hoi,#gdpho,#start,#u-bando) *{scrollbar-width:none!important}
+html.gd ::-webkit-scrollbar{width:0;height:0;display:none}
+
+/* nền, hoa văn của menu: mờ đi để chữ nổi hơn. Nền tranh vẽ chung lớp với nền giấy nên phủ thêm một lớp giấy lên trên */
+html.gd #u-khung #u-ngan .hop{box-shadow:inset 0 0 0 100vmax #f4ead180,0 26px 70px #000d}
+html.gd #u-ngan .hv .an{opacity:.04}
+html.gd #u-ngan .hv :is(.g1,.g2,.g3,.g4){opacity:.45}
+html.gd #u-ngan .hv .mai{opacity:.35}
+html.gd #u-ngan .hv .truc{opacity:.22}
+html.gd #u-ngan .hv .vach{opacity:.6}
+html.gd #u-ngan .nd b::before,html.gd #u-ngan .nd b::after{opacity:.22}
+html.gd #u-ngan .nv-hinh::before{opacity:.2}
