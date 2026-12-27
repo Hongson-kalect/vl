@@ -1627,3 +1627,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-27] Sửa: người đứng quầy / Hỏi thăm đè menu, nhật ký chồng thẻ mục tiêu, hộp nhắc Cảnh giới cũ (chấm đỏ ở nút).
 - [2026-12-27] Hoa văn khung + nền riêng từng menu (ui/da/hv_*, nen_*; t318).
 - [2026-12-27] Chỉ số tách 3 tab; Nhà, tiền gom thành 3 thẻ + popup hồ sơ (ui/gd_ngan.js, cuon.css).
+- [2026-12-27] Nhân vật 3D: thêm 10 đòn chỏ, gối, chưởng (goc_can.js, trang xem 74 động tác); thử quy trình Sonnet nhặt lỗi, mình xác nhận rồi sửa; có video so hai bản. Chờ góp ý.
+- [2026-12-27] Màn chọn xuất thân dựng lại (ui/cuon_start.js), bản đồ thay da nút + chú giải.

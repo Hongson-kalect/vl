@@ -93,6 +93,8 @@ VE.update({f'nen_{k}': (1344, 768, h, f'very faint pale ink wash painting of {v}
   ('so', 106, 'a night sky with a crescent moon, constellations and drifting clouds above distant hills'),
   ('cs', 107, 'a training ground with a wooden practice post, a weapon rack and an old pine'))})
 
+VE['canh_day'] = (1344, 768, 111, 'a desolate ancient Chinese exile road through barren mountains with a weathered wooden border post, a broken wooden cangue and chains lying on the ground, overcast sky, hand painted ink and watercolor game background, no people, no text, no signboard')
+
 def xu_ly(ten, im):
     if ten.startswith('hv_') and ten not in ('hv_mai', 'hv_truc'):
         muc_trong(im, (112, 82, 40)).save(os.path.join(RA, ten + '.webp'), quality=90); return
