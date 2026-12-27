@@ -1626,3 +1626,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-27] Địa điểm: nút hành động rải trong cảnh theo mẫu D (ui/cuon_canh.js, cuon.css).
 - [2026-12-27] Sửa: người đứng quầy / Hỏi thăm đè menu, nhật ký chồng thẻ mục tiêu, hộp nhắc Cảnh giới cũ (chấm đỏ ở nút).
 - [2026-12-27] Hoa văn khung + nền riêng từng menu (ui/da/hv_*, nen_*; t318).
+- [2026-12-27] Chỉ số tách 3 tab; Nhà, tiền gom thành 3 thẻ + popup hồ sơ (ui/gd_ngan.js, cuon.css).

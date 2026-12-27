@@ -107,7 +107,11 @@
     tu.push(o('ic_sat_khi', Math.round(S.sk || 0), 'Sát khí'));
     const nghe = window.NGHE ? [['y', 'Y thuật', 'ic_y_thuat'], ['dan', 'Luyện đan', 'ic_luyen_dan'], ['ren', 'Rèn đúc', 'ic_ren_duc']].map(x => { const b = NGHE.bac(S, x[0]); return o(x[2], b ? 'bậc ' + b : 'chưa', x[1]); }) : [];
     const tc = (k, icon) => o(icon, S.tc[k], NV.TEN_TC[k] || k, 'tư chất, trần ' + NV.tran());
-    return `<div class="gd-cs">${nhomO('Căn bản', can, 3)}${nhomO('Chiến đấu', chien, 4)}${nhomO('Tu hành', tu, 3)}${nhomO('Nghề', nghe, 3)}${nhomO('Hành', NV.NT.map(k => tc(k, HANH[k] || 'ic_an')), NV.NT.length)}${nhomO('Binh khí', NV.BK.map(k => tc(k, BKI(k))), 7)}</div>`;
+    const CS_TAB = [['chien', 'Chiến đấu', nhomO('Căn bản', can, 3) + nhomO('Chiến đấu', chien, 4)],
+      ['tu', 'Tu hành', nhomO('Tu hành', tu, 3) + nhomO('Nghề', nghe, 3)],
+      ['chat', 'Tư chất', nhomO('Hành', NV.NT.map(k => tc(k, HANH[k] || 'ic_an')), 4) + nhomO('Binh khí', NV.BK.map(k => tc(k, BKI(k))), 4)]];
+    const dang = CS_TAB.find(x => x[0] === U.st.csTab) || CS_TAB[0];
+    return `<div class="gd-tabs">${CS_TAB.map(x => `<button class="${x === dang ? 'on' : ''}" data-cstab="${x[0]}">${x[1]}</button>`).join('')}</div><div class="gd-cs gd-cs-to">${dang[2]}</div>`;
   }
   GDN.ho = (hangNut, chiTiet) => {
     const p = pct(), t = dangTab(), rieng = t === 'qh' || t === 'nha' || t === 'gp' || t === 'canh_gioi';
@@ -133,7 +137,31 @@
     });
     h.after(luoi);
   }
+  // «Nhà, tiền»: nha_*.js đổ ra một cột dòng chữ và hàng nút; chuyển nguyên phần tử (giữ tay bấm) vào ba thẻ, hồ sơ nhà vào nút bật
+  const THE_NHA = [['kho', 'Kho và tiền'], ['nguoi', 'Người trong nhà'], ['ct', 'Nhà và công trình']];
+  function theoThe(el, truoc) {
+    const nut = [...el.querySelectorAll('button'), ...(el.matches('button') ? [el] : [])], ma = nut.map(b => b.dataset.nha || b.id || '').join(' '), chu = el.textContent.trim();
+    if (/(^| )(thue|sa|ttchu|hoc|xin|lamviec|nghi)/.test(ma) || /Thuê (hộ|gia|tuỳ|người)|^(Người cùng nhà|Người làm|Hộ viện|Gia sư|Tuỳ tùng|Người hầu)|gia đinh/.test(chu)) return 'nguoi';
+    if (/(^| )(ban|nang|xay|mua_nha|muanha)/.test(ma) || /^(Nhà |Vốn đã bỏ|Trại|Vườn|Xưởng|Quán)|Dựng |thuế/.test(chu)) return 'ct';
+    if (/^(Kho|Quỹ)|phần lương|bạc/.test(chu)) return 'kho';
+    return truoc;
+  }
+  function theNha(nt) {
+    const goc = nt.querySelector('.gd-ct2'); if (!goc || goc.querySelector('.nha-the')) return;
+    const the = { kho: [], nguoi: [], ct: [], so: [] }; let cuoi = 'ct', so = false;
+    [...goc.childNodes].forEach(n => {
+      if (n.nodeType === 3) { if (n.textContent.trim()) the[cuoi].push(n); return; }
+      if (/^Hồ sơ nhà$/.test(n.textContent.trim())) { so = true; n.remove(); return; }
+      cuoi = so ? 'so' : theoThe(n, cuoi); the[cuoi].push(n);
+    });
+    const luoi = document.createElement('div'); luoi.className = 'nha-the';
+    THE_NHA.forEach(([k, ten]) => { if (!the[k].length) return; const c = document.createElement('section'); c.innerHTML = `<h4>${ten}</h4>`; c.append(...the[k]); luoi.appendChild(c); });
+    goc.appendChild(luoi);
+    if (the.so.length) { const d = document.createElement('details'); d.className = 'cg-pop nha-so'; d.innerHTML = '<summary class="cg-nut">Hồ sơ nhà</summary><div></div>'; d.lastChild.append(...the.so); goc.appendChild(d); }
+  }
   function ganHs(nt) {
+    if (U.st.tabHs === 'nha') theNha(nt);
+    nt.querySelectorAll('[data-cstab]').forEach(b => b.onclick = () => { U.st.csTab = b.dataset.cstab; U.ngan.ve(); nt.scrollTop = 0; });
     nt.querySelectorAll('[data-cg]').forEach(b => b.onclick = () => { U.st.cgXem = b.dataset.cg === 'dp' ? 'dp' : ''; U.ngan.ve(); nt.scrollTop = 0; });
     nt.querySelectorAll('[data-gd]').forEach(b => b.onclick = () => { U.st.gdHs = b.dataset.gd; U.st.tabHs = 'chi_so'; U.ngan.ve(); nt.scrollTop = 0; });
     const hang = nt.querySelector('#b_at') && nt.querySelector('#b_at').closest('.row'); if (!hang || hang.querySelector('.gd-chon')) return;
