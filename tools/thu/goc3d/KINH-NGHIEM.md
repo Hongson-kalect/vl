@@ -83,5 +83,18 @@ Người dùng nhìn chuyển động ra lỗi mà ảnh tĩnh không lộ (rung
 - Nhảy: treo trên không mà tay chân đứng yên là hai người soát đều chê. Cho tay đi tiếp, co chân trước, rồi duỗi ra đáp.
 - Nối đòn: hai lưỡi gần ngược hướng thì quay đường ngắn nhất đổi phía giữa chừng (75 độ một khung). Đổi bên dần qua phía trên, trải cả đoạn nối; lưỡi không gập quá vuông góc với cẳng tay.
 - Ảnh chéo dễ đánh lừa độ cao: hai Sonnet chê quét chưa sát đất, đo ra mũi cách đất 5 đến 18 cm. Đo trước khi sửa thêm.
+- Đáp đất sau khi bay ngang: thân ngồi dậy bao nhiêu độ thì tay phải hạ bấy nhiêu cùng lúc. Thân nhanh hơn tay là mũi kiếm hất lên 30 độ rồi mới hạ (phi xoay đâm). Hai Sonnet trái ý nhau ở chỗ này, đo độ chếch mũi kiếm từng khung mới rõ ai đúng.
 - Máy đo ra toàn số 0 thì thử lại bằng một đòn biết chắc có lỗi (bỏ `TRANH` của `kd_dam_giua`: 200 mm).
+
+## Lô 2: thế thở, xoay liên hoàn, công pháp (2026-12-27)
+- Xoay trên không: đặt hai bàn chân theo hướng THÂN lúc đó (bên phải thân = góc xoay trừ 90 độ), không theo hướng địch. Đặt theo địch thì giữa vòng hai cẳng bắt chéo; lỗi này nằm sẵn ở «Xoay lướt chém» lô 1. Đo khoảng cách hai trục cẳng chân từng khung: dưới khoảng 75 mm là xuyên nhau. Đòn cũ `kd_xoay` chưa đo.
+- Xoay lùi: hông không được đi trước chân đang trụ, không thì người đổ. Chân nối gót thì hông mới qua.
+- Tay không đang đổi hướng lòng bàn tay gần nửa vòng: trộn thẳng hai hướng có khung lật 60 độ. Mang lòng bàn tay đi dọc đúng đường cẳng tay đang đi (chia 12 đoạn nhỏ), phần lệch còn lại xoay dần quanh cẳng và nhớ chiều đã chọn. Đừng dùng phép xoay ngắn nhất từ hướng đầu tới hướng cuối: hai hướng gần đối nhau thì trục xoay đổi chiều giữa chừng, lật 91 độ.
+- Tay quật duỗi gần thẳng: cẳng luôn trễ hơn bắp về cùng một phía. Cẳng vượt qua bắp là khuỷu đổi bên, bắp tay xoắn 57 độ.
+- Giữ thế sau cú nện hoặc lúc gồng không được đứng im: cho nảy một nhịp rồi lún lại, hoặc dồn dần hai ba nhịp nhỏ.
+- Gồng phải đọc được bằng dáng: hai nắm đấm rút về hông, ngực mở; chỉ nắm tay trước bụng thì không ai thấy.
+- Chân sau khi đẩy chưởng: hông lao xa thì kéo bàn chân sau theo, không để nhón tít hoặc hổng đất.
+- Máy quay bám theo người nên người soát không thấy lùi, tiến bao xa. Nói trước cho Sonnet biết.
+- `doHet` trong `do_noi.js` đo thanh kiếm; ở đòn tay không kiếm đang ẩn nên số độ và số chạm đất đều sai (báo 45 độ mà tay không lật, và bỏ sót 147 độ lật thật). Đòn tay không thì dùng `doTay`.
+- Tay đi từ hướng này sang hướng gần đối diện trong lúc cả hai đòn còn đang chạy: «đường ngắn nhất» đổi bên giữa chừng. Nhớ trục xoay khi góc quá 90 độ và đi tiếp bên đã chọn (`trucNho`); dưới 90 độ thì cập nhật trục liên tục, vì lúc hai hướng còn gần trùng nhau trục chưa có nghĩa.
 

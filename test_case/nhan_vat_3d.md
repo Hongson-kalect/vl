@@ -138,3 +138,21 @@ Trang xem (`thu_tran_3d/xem_dong_tac.html`), hai nhóm cuối danh sách. Đo c�
 | Nối 10 đòn này với mọi đòn kiếm, nối vào mọi đòn trái | kiếm không lật, chân không trượt, mũi không chạm đất | ✅ `do_noi.js`, 2.204 lượt nam + nữ, 0 lỗi |
 | Người dùng xem | | ⬜ |
 
+## Lô 2: thế thở, xoay, công pháp (2026-12-27)
+Trang xem, động tác 88 đến 97. Đo cả nam và nữ, hai Sonnet soát hai lượt.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Nện cả cây xuống đất | giơ quá đầu, quỳ thấp, cả lưỡi nằm sát đất, nảy một nhịp | ✅ đo: chuôi và mũi cách đất khoảng 5 đến 15 cm |
+| Xoay chéo liên hoàn | hai vòng, vòng hai bật lên, chốt chéo xuống; hai cẳng chân không xuyên nhau | ✅ hai trục cẳng cách ≥ 77 mm; ◐ chân phải trượt 18 mm một khung lúc bật |
+| Xoay né | lùi khoảng một mét, kiếm dựng sát người | ✅ ảnh; ◐ chân phải trượt 19 mm một khung lúc đặt |
+| Thủ thế, đứng nghỉ có thở (kiếm, tay không) | thở nhẹ, đầu và cuối đoạn lặp trùng nhau | ✅ một lượt; ⬜ lặp nhiều vòng (trang xem chỉ phát một lượt) |
+| Vận khí | tay vòng lên, ép xuống, rút nắm đấm về hông gồng | ✅ ảnh, hai Sonnet |
+| Xoay người đấm lưng tay | lấy đà ngược, xoay một vòng, lưng nắm đấm tới địch | ✅ ảnh, hai cẳng tay không chạm nhau |
+| Chưởng công pháp một tay | tụ khí ở hông trái, bước dài, chân sau bám đất | ✅ đo chân sau sát đất |
+| Xoay lướt chém (lô 1, sửa) | hai cẳng chân không xuyên nhau khi trên không | ✅ trước 6 mm, giờ trên 95 mm |
+| Kiếm xiên người | không | ✅ 0 mm |
+| Nối đòn kiếm lô 2 | kiếm không lật | ✅ 1.032 lượt, lớn nhất 34 độ mỗi 0,01 giây |
+| Nối mọi cặp tay không (35 × 35, bấm ở giây 0,3 và 0,75) | hai bàn tay không lật | ◐ 4.900 lượt, còn 1 cặp: chỏ ngang sang đá nổ, khuỷu trái đổi mặt một khung (khoảng 125 độ) |
+| Nối kiếm với tay không | rút, cất kiếm rồi mới đánh | ⬜ chờ rút kiếm, cất kiếm ở lô 3 |
+| Người dùng xem | | ⬜ |

@@ -51,7 +51,7 @@
 ## Việc tiếp
 1. Chờ góp ý từng đòn của đợt 2, sửa theo kho ghi chú.
 2. Áo: người dùng chưa chọn hướng; hỏi khi tới lượt.
-3. Lô 1 xong 2026-12-27 (4 đòn trái + 6 đòn kiếm). Kế: lô 2 = nện cả cây, xoay chéo liên hoàn, 8 động tác «Chung». Làm tiếp theo lô 10, thứ tự và quy trình hai Sonnet ở `DANH-SACH.md`.
+3. Lô 1 xong 2026-12-27 (4 đòn trái + 6 đòn kiếm). Lô 2 xong cùng ngày: nện cả cây, xoay chéo liên hoàn, xoay né, hai thế thở cầm kiếm (`goc_chieu.js`); hai thế thở tay không, vận khí, xoay đấm lưng tay, chưởng một tay (`goc_can.js`, `lap` = đoạn lặp, `xo()` = xoay cả tư thế). Kế: lô 3 = 6 động tác «Chung» còn lại (đi hùng hổ, rút kiếm, cất kiếm, chưởng hai tay, kết ấn, điểm chỉ) + 4 của phần 2. Làm tiếp theo lô 10, thứ tự và quy trình hai Sonnet ở `DANH-SACH.md`.
 4. Đưa vào trận 3D và đo trên điện thoại thật: **chỉ khi người dùng bảo.**
 
 ## Người dùng đã chốt

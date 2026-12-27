@@ -7,8 +7,8 @@ Không làm lại: lùi gấp, áp nhanh, tiến thủ thế (người dùng đ�
 
 ## Phần 1. Còn thiếu so với 2D, kiếm và chung (22) + lấy đà từ trái (7)
 - **Lấy đà từ trái (7, thêm 2026-12-27):** ✅ chém lên, ✅ chéo xuống, ✅ quét ngang, ✅ quét sát đất, ✅ đâm giữa, ✅ nhảy chém lên, ✅ xoay người chém ngược chiều (`goc_trai.js`).
-- **Kiếm (8):** ✅ nện đầu xuống đất (kd_nen_dau), ✅ xoay tròn lướt chém (xoay_toi), ✅ phi xoay đâm ngang (phi_xoay_dam), ✅ đâm ba nhát (dam_ba), ✅ bổ kiếm khí (kk_nhe), ✅ gồng lực trảm (kk_manh) (`goc_chieu.js`, lô 1); còn nện cả cây (kd_nen_ca), xoay chéo liên hoàn (thanh_phong) cho lô 2.
-- **Chung (14):** đứng nghỉ và thủ thế có nhịp thở, kiếm và tay không (tho, thu, tho_quyen, thu_quyen); đi hùng hổ (di_hung); xoay né (ne_xoay); vận khí (van_khi); rút kiếm; cất kiếm; xoay người đấm lưng tay (gd_xoay_lung); chưởng công pháp một tay, hai tay (cp_chuong_mot, cp_chuong_hai); kết ấn (cp_an); điểm chỉ (cp_chi).
+- **Kiếm (8):** ✅ nện đầu xuống đất (kd_nen_dau), ✅ xoay tròn lướt chém (xoay_toi), ✅ phi xoay đâm ngang (phi_xoay_dam), ✅ đâm ba nhát (dam_ba), ✅ bổ kiếm khí (kk_nhe), ✅ gồng lực trảm (kk_manh) (`goc_chieu.js`, lô 1); ✅ nện cả cây (kd_nen_ca), ✅ xoay chéo liên hoàn (thanh_phong) (lô 2). Đủ.
+- **Chung (14):** ✅ đứng nghỉ và thủ thế có nhịp thở, kiếm và tay không (tho, thu, tho_quyen, thu_quyen), ✅ xoay né, ✅ vận khí, ✅ xoay người đấm lưng tay (q_xoay_lung), ✅ chưởng công pháp một tay (q_chuong_mot) (lô 2). Còn 6, cho lô 3: đi hùng hổ (di_hung); rút kiếm; cất kiếm; chưởng công pháp hai tay (cp_chuong_hai); kết ấn (cp_an); điểm chỉ (cp_chi).
 
 ## Nối đòn: không làm động tác nối riêng
 Chỗ nối do máy trộn từ thế cuối đòn trước sang thế lấy đà đòn sau (`moiNoi`, 0,13 đến 0,26 giây). Cái quyết định dài hay ngắn là đòn sau **lấy đà ở bên nào**. Vì vậy mỗi đòn cần thì có hai bản, từ phải (bản gốc) và từ trái (`TRO` trong `goc_trai.js`); máy đo rồi chọn bản gần kiếm hơn.

@@ -27,6 +27,16 @@ export async function doHet(G, L = [.1], tu = h2.DON_NOI.filter(k => !/^tr_/.tes
     } await new Promise(x => setTimeout(x));
   } G.dung = false; return window.KQ_DO = [lan, JSON.stringify(mx), JSON.stringify(dem), r.length, ...r.slice(0, 40)].join('\n');
 }
+// nối tay không: đo góc hai BÀN TAY quay mỗi 0,01 giây trong đoạn nối (doHet đo thanh kiếm, ở đòn tay không là kiếm đang ẩn). Cả 35 x 35 cặp, nam nữ khoảng 25 giây. Đọc window.KQ_TAY
+export async function doTay(G, luc = .3, tu, den, nguong = 38) {
+  const ds = h2.DON_NOI.filter(k => /^q_|_quyen$|^van_khi/.test(k)), r = []; let lan = 0, mx = 0; window.KQ_TAY = null; G.dung = true;
+  for (const n of G.NV) for (const a of tu || ds) for (const b of den || ds) {
+    const d = h2.dienDon(n.ai), q0 = {}; d.bam(a); let t = 0, bam = false, w = 0, luc_ = '';
+    while (t < luc + 1.3) { if (!bam && t >= luc) { d.bam(b); bam = true; } d.buoc(H); t += H; if (!bam) continue; if (!d.noi) { if (luc_) break; continue; }
+      n.giai(d.khung(n)); n.g.updateMatrixWorld(true); for (const s of ['Left', 'Right']) { const q = n.B[s + 'Hand'].getWorldQuaternion(new THREE.Quaternion()), g = q0[s] ? q.angleTo(q0[s]) * 57.3 : 0; q0[s] = q; if (g > w) { w = g; luc_ = s[0] + t.toFixed(2); } } }
+    lan++; mx = Math.max(mx, w); if (w > nguong) r.push([n.ai, a, '>', b, Math.round(w), luc_].join(' ')); if (lan % 20 === 0) await new Promise(x => setTimeout(x));
+  } G.dung = false; return window.KQ_TAY = [lan + ' lượt, lớn nhất ' + Math.round(mx), ...r].join('\n');
+}
 // từng động tác một mình: tốc độ tay lớn nhất (phải, trái), kiếm quay mỗi 0,01 giây, mũi kiếm thấp nhất, chân thấp nhất, chân trượt, hông giật
 export async function doDon(G, ds = h2.DON_NOI) {
   G.dung = true; const ra = [];

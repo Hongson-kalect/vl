@@ -1647,3 +1647,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-27: chữ menu nhỏ hơn, sửa vạch dưới tiêu đề méo, chân dung ngoài và trong khớp nhau (test C38).
 - [x] 2026-12-27: ẩn thanh cuộn, làm mờ nền và hoa văn menu (test C39).
 - [x] 2026-12-27: Đạo tu về menu Nhân vật, chỉ xem; tĩnh toạ ở nhà; hỏi xác nhận + bảng kết quả (test C40–C42). Chờ chốt: tách các tab Sổ thiên cơ.
+- [x] 2026-12-27: nhân vật 3D lô 2: nện cả cây, xoay chéo liên hoàn, xoay né, bốn thế thở, vận khí, xoay đấm lưng tay, chưởng một tay; sửa chân Xoay lướt chém và bàn tay lật khi nối đòn tay không. Kế: lô 3 (6 động tác chung còn lại + 4 của phần bổ sung).
