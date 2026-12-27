@@ -146,27 +146,42 @@
     });
     h.after(luoi);
   }
-  // «Nhà, tiền»: nha_*.js đổ ra một cột dòng chữ và hàng nút; chuyển nguyên phần tử (giữ tay bấm) vào ba thẻ, hồ sơ nhà vào nút bật
-  const THE_NHA = [['kho', 'Kho và tiền'], ['nguoi', 'Người trong nhà'], ['ct', 'Nhà và công trình']];
-  function theoThe(el, truoc) {
-    const nut = [...el.querySelectorAll('button'), ...(el.matches('button') ? [el] : [])], ma = nut.map(b => b.dataset.nha || b.id || '').join(' '), chu = el.textContent.trim();
-    if (/(^| )(thue|sa|ttchu|hoc|xin|lamviec|nghi)/.test(ma) || /Thuê (hộ|gia|tuỳ|người)|^(Người cùng nhà|Người làm|Hộ viện|Gia sư|Tuỳ tùng|Người hầu)|gia đinh/.test(chu)) return 'nguoi';
-    if (/(^| )(ban|nang|xay|mua_nha|muanha)/.test(ma) || /^(Nhà |Vốn đã bỏ|Trại|Vườn|Xưởng|Quán)|Dựng |thuế/.test(chu)) return 'ct';
-    if (/^(Kho|Quỹ)|phần lương|bạc/.test(chu)) return 'kho';
-    return truoc;
-  }
+  // «Nhà, tiền» chỉ để xem và quản người (chốt 2026-12-27): việc phải đi làm (mua bán, xây, thuê, kho, vườn) nằm ở địa điểm trên bản đồ (ui/nha_ngoai.js).
+  // Nút quản lý lấy nguyên từ NHA.html() (giữ tay bấm đã gắn), nút ngoài bản đồ thì bỏ.
+  const VAI = { lam: 'Người làm', vien: 'Hộ viện', hau: 'Người hầu', hau2: 'Người hầu', hau3: 'Người hầu', su: 'Gia sư', tt: 'Tuỳ tùng' };
+  const mat = id => `<span class="nha-mat"><span class="cdp" data-cd="${id}" data-k="bust"></span></span>`;
   function theNha(nt) {
-    const goc = nt.querySelector('.gd-ct2'); if (!goc || goc.querySelector('.nha-the')) return;
-    const the = { kho: [], nguoi: [], ct: [], so: [] }; let cuoi = 'ct', so = false;
-    [...goc.childNodes].forEach(n => {
-      if (n.nodeType === 3) { if (n.textContent.trim()) the[cuoi].push(n); return; }
-      if (/^Hồ sơ nhà$/.test(n.textContent.trim())) { so = true; n.remove(); return; }
-      cuoi = so ? 'so' : theoThe(n, cuoi); the[cuoi].push(n);
-    });
-    const luoi = document.createElement('div'); luoi.className = 'nha-the';
-    THE_NHA.forEach(([k, ten]) => { if (!the[k].length) return; const c = document.createElement('section'); c.innerHTML = `<h4>${ten}</h4>`; c.append(...the[k]); luoi.appendChild(c); });
-    goc.appendChild(luoi);
-    if (the.so.length) { const d = document.createElement('details'); d.className = 'cg-pop nha-so'; d.innerHTML = '<summary class="cg-nut">Hồ sơ nhà</summary><div></div>'; d.lastChild.append(...the.so); goc.appendChild(d); }
+    const goc = nt.querySelector('.gd-ct2'); if (!goc || goc.querySelector('.nha-the') || !window.NHA) return;
+    const nut = [...goc.querySelectorAll('[data-nha]')], lay = re => nut.filter(b => re.test(b.dataset.nha));
+    const h = S.gd && S.gd.nha && S.gd.nha[S.nhaO], luoi = document.createElement('div'); luoi.className = 'nha-the';
+    const the = (ten, html) => { const c = document.createElement('section'); c.className = 'khung-o'; c.innerHTML = `<h4>${ten}</h4>${html || ''}`; luoi.appendChild(c); return c; };
+    const hangNut = (c, ds, nhan) => { if (!ds.length) return; if (nhan) c.insertAdjacentHTML('beforeend', `<p class="nha-nhan">${nhan}</p>`); const d = document.createElement('div'); d.className = 'nha-nut'; d.append(...ds); c.appendChild(d); };
+    if (!h) the('Nhà cửa', '<p class="nha-nhan">Bạn chưa có nhà. Ra chợ tìm chỗ mua.</p>');
+    else {
+      const ct = h.ct || {}, kho = h.kho || { an: 0, bac: 0 }, tc = [['vuon', 'Vườn'], ['trai', 'Trại'], ['xuong', 'Xưởng'], ['tro', 'Nhà trọ'], ['gac', 'Phòng gác']].filter(x => ct[x[0]]).map(x => x[1]);
+      const nha = the('Nhà cửa', dong('Nơi ở', esc(NODE[h.nut].ten)) + dong('Nền số', h.so) + dong('Mức nhà', h.muc + '/' + (NHA.gioiHan(h.nut)[1] || 1)) + dong('Vốn đã bỏ', (NHA.von ? NHA.von(h) : 0) + ' bạc')
+        + dong('Công trình', tc.join(', ') || 'chưa có') + dong('Kho lương', kho.an + ' phần') + dong('Bạc cất', kho.bac + ' bạc'));
+      hangNut(nha, lay(/^(mo:|ltchon:|vgiu|vbo)/));
+      const nhaNguoi = h.ds.filter(i => i !== 'nc' && NPCS[i] && !NPCS[i].chet);
+      const ng = Object.keys(VAI).filter(k => h[k] != null && NPCS[h[k]]);
+      const nguoi = the('Người trong nhà', `<p class="nha-nhan">${nhaNguoi.length ? 'Người nhà' : 'Người nhà: chỉ mình bạn'}</p>`
+        + nhaNguoi.map(i => `<div class="nha-ng">${mat(i)}<span><b>${esc(NPCS[i].ten)}</b></span></div>`).join('')
+        + `<p class="nha-nhan">${ng.length ? 'Gia đinh' : 'Chưa thuê ai'}</p>`
+        + ng.map(k => `<div class="nha-ng" data-gdinh="${k}">${mat(h[k])}<span><b>${esc(NPCS[h[k]].ten)}</b><small>${VAI[k]}${NHA.luong ? ' · ' + NHA.luong(NPCS[h[k]], k) + ' bạc/tháng' : ''}</small></span></div>`).join(''));
+      ng.forEach(k => { const b = lay(new RegExp('^thoi:' + k + '$'))[0]; if (b) { b.textContent = 'Cho nghỉ'; nguoi.querySelector(`[data-gdinh="${k}"]`).appendChild(b); } });
+      const sai = the('Phân việc', '');
+      const coHau = ng.some(k => k.startsWith('hau'));
+      hangNut(sai, lay(/^(vsai:|vmua:|vban|vtin)/), 'Sai người hầu');
+      if (!coHau) sai.insertAdjacentHTML('beforeend', '<p class="nha-nhan">Chưa có người hầu để sai.</p>');
+      else if (h.sai) sai.insertAdjacentHTML('beforeend', '<p class="nha-nhan">Người hầu đang đi, tháng sau về.</p>');
+      else if (S.node !== h.nut) sai.insertAdjacentHTML('beforeend', '<p class="nha-nhan">Về nhà mới sai được.</p>');
+      hangNut(sai, lay(/^ttchu:/), 'Tuỳ tùng theo ai');
+      hangNut(sai, lay(/^hoc:/), 'Gia sư dạy ai');
+      // đề xuất của người nhà, quỹ chung, ở nhờ, việc đang làm thuê: giữ nguyên dòng chữ kèm nút
+      const khac = [...new Set(lay(/^(qn_(?!o:)|xin_du|xin_nua|xin_khong|nghilam)/).map(b => b.closest('.row, .m') || b))].filter(x => !x.closest('.nha-the'));
+      if (khac.length) the('Việc trong nhà', '').append(...khac);
+    }
+    goc.innerHTML = ''; goc.appendChild(luoi);
   }
   function ganHs(nt) {
     if (U.st.tabHs === 'nha') theNha(nt);

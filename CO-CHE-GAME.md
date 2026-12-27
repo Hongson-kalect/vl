@@ -248,7 +248,7 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 | **Hẹn gặp** | Hẹn nơi và tháng; lỡ hẹn thì giận | Hộp thoại | chung | ✅ | `hen_nc.js` | [137](the_gioi/137-so-cho-gap-nhau-theo-gio.md) |
 | **Gia đình xấu đi** | Ghen, cãi vã, bỏ nhau, ép cưới, từ mặt | Tin tức | chung | ✅ | `gd_xau.js` | [132](the_gioi/132-gia-dinh-gia-dinh-nhan.md) |
 | **Thù và ơn kéo theo gia đình** | Hại một người thì cả nhà ghi thù | Thẻ NPC | riêng | ✅ | `gia_pha_keo.js` | [132](the_gioi/132-gia-dinh-gia-dinh-nhan.md) |
-| **Nhà cửa** | Mua, nâng, bán nhà; kho lương và bạc; xưởng, nhà trọ, phòng gác, gia đinh | Hồ sơ → Nhà | chung | ✅ | `nha_cua.js`, `nha_h2.js`, `nha_so.js` | [132](the_gioi/132-gia-dinh-gia-dinh-nhan.md), [135](the_gioi/135-nha-cua-kinh-te-quan-he.md) |
+| **Nhà cửa** | Mua, nâng, bán nhà; kho lương và bạc; xưởng, nhà trọ, phòng gác, gia đinh | Làm ở địa điểm (nhà mình, chợ, quán trọ); xem và quản người ở Hồ sơ → Nhà | chung | ✅ | `nha_cua.js`, `nha_h2.js`, `nha_so.js`, `ui/nha_ngoai.js` (bảng việc nhà ở địa điểm; Hồ sơ → Nhà chỉ xem và quản người), `ui/nha_ngoai.js` | [132](the_gioi/132-gia-dinh-gia-dinh-nhan.md), [135](the_gioi/135-nha-cua-kinh-te-quan-he.md) |
 | **Vườn dược, người hầu** | Trồng theo ô, bán chợ hoặc luyện đan; sai hầu đi hái | Bảng nhà | chung | ✅ | `vuon.js` | [132](the_gioi/132-gia-dinh-gia-dinh-nhan.md) |
 | **Quỹ nhà, quyền gia chủ** | Con lớn góp tiền; việc lớn do gia chủ quyết | Bảng nhà | chung | ✅ | `quy_gia_dinh.js`, `quyen_nha.js` | [132](the_gioi/132-gia-dinh-gia-dinh-nhan.md) |
 | **Đến nhà nhau** | Mời cơm, ở nhờ; khách có thể trộm | Bảng nhà | riêng | ✅ | `nha_den.js` | [138](the_gioi/138-tien-do-quan-he-npc.md) |
