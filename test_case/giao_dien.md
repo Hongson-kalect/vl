@@ -229,3 +229,5 @@ Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên 
 | C40 Menu Nhân vật → Đạo tu | Có ở menu chính, không còn trong Hệ thống; không có nút hành động | ✅ |
 | C41 «Nhà của bạn» → «Tĩnh toạ, tu luyện» | Chọn thanh, tĩnh toạ được; hiện bảng «Kết quả» (tinh lực, tiến độ) | ✅ tĩnh toạ; ⬜ phá quan, luyện hoá |
 | C42 Bấm mua món đắt | Hỏi trước, chưa trừ bạc; «Đồng ý» mới mua rồi báo kết quả | ✅ hỏi; ⬜ sang tháng, cho nghỉ, góp vốn |
+| C43 Bấm nút «Nhật ký» | Mở bảng «Nhật ký» có hai tab Nhật ký, Tin tức | ✅ |
+| C44 Menu chính | Có mục «Việc đã làm», «Sổ tay»; không còn nút «Hệ thống»; «Mô phỏng» mở bảng riêng | ✅ |

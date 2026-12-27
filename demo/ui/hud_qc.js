@@ -8,7 +8,7 @@
   const kh = U.el.khung, E = id => { const e = document.createElement('div'); e.id = id; kh.appendChild(e); return e; };
   const nut = (k, ic, ten) => `<button data-qc="${k}" title="${ten}"><span><img src="xem/truyen/ic_${ic}.webp" alt="" draggable="false"></span><em>${ten}</em></button>`;
   const hang = E('qc-hang'), to = E('qc-to'), ten = E('qc-ten'), sach = E('qc-sach');
-  hang.innerHTML = nut('hd', 'quyen', 'Hành động') + nut('kn', 'cong_phap', 'Công pháp') + nut('cg', 'tu_hanh', 'Cảnh giới') + nut('tui', 'tui_do', 'Túi đồ') + nut('so', 'thien_co', 'Hệ thống');
+  hang.innerHTML = nut('hd', 'quyen', 'Hành động') + nut('kn', 'cong_phap', 'Công pháp') + nut('cg', 'tu_hanh', 'Cảnh giới') + nut('tui', 'tui_do', 'Túi đồ');
   to.innerHTML = nut('mp', 'mo_phong', 'Mô phỏng') + nut('thang', 'thang', 'Sang tháng');
   sach.innerHTML = nut('nk', 'nhat_ky', 'Nhật ký');
   hang.onclick = to.onclick = e => {
@@ -25,7 +25,7 @@
   let hen = 0, cuoi = U.el.nk.textContent;
   const loe = () => { kh.classList.add('qc-loe'); clearTimeout(hen); hen = setTimeout(() => kh.classList.remove('qc-loe'), 5000); };
   new MutationObserver(() => { if (U.el.nk.textContent !== cuoi) { cuoi = U.el.nk.textContent; loe(); } }).observe(U.el.nk, { childList: true });
-  sach.onclick = () => { kh.classList.remove('qc-loe'); kh.classList.toggle('qc-nk'); };
+  sach.onclick = () => { kh.classList.remove('qc-loe'); U.st.tabSo = 'nk'; U.mo('so'); };
   // buff, debuff: tối đa hai hàng cạnh chân dung (hàng tốt, hàng xấu); quá nhiều thì gộp «+N»
   const bang = E('qc-tt'), thang = het => Math.max(1, Math.ceil((het - S.ngay) / 30));
   function trangThai() {

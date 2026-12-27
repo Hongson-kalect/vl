@@ -46,10 +46,10 @@
   const sang = document.createElement('div'); sang.id = 'gd-sang'; kh.appendChild(sang);      // một dòng: tháng, năm + nút nhỏ
   const nut = (k, ic, ten) => `<button data-u="${k}" title="${ten}"><img src="xem/truyen/ic_${ic}.webp" alt="" draggable="false"><em>${ten}</em></button>`;
   // cột trái, dưới nhật ký: «Hệ thống» (Thiên cơ, Mô phỏng) rồi «Tuỳ chọn». Túi đồ, hồ sơ: chạm chân dung.
-  trai.innerHTML = nut('ht', 'thien_co', 'Hệ thống') + nut('menu', 'cai_dat', 'Tuỳ chọn');
+  trai.innerHTML = nut('mp', 'mo_phong', 'Mô phỏng') + nut('menu', 'cai_dat', 'Tuỳ chọn');
   const noi = E('gd-noi');     // tên nơi đang đứng, góc trái dưới
   trai.onclick = phai.onclick = e => { const b = e.target.closest('[data-u]'); if (!b) return;
-    U.mo(b.dataset.u === 'ht' ? 'so' : b.dataset.u); ve(); };
+    U.mo(b.dataset.u); ve(); };
   const tenNoi = () => { const k = ddKhu(), d = S.dd !== 'hub' && k && k.dia_diem.find(x => x.id === S.dd); return d ? d.ten : (NODE[S.node] || {}).ten || ''; };
   sang.onclick = e => { if (e.target.closest('button') && !S.dang) NUTHD.sangThang(); };
   chi.onclick = () => U.mo('hs');

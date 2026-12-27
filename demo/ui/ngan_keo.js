@@ -63,7 +63,17 @@
     if (window.GDN && window.HTR) return GDN.tui(k => k === 'Thuốc cầm máu' ? `<button class="u-btn" data-use="${esc(k)}">Dùng (+30% khí huyết)</button>` : '');
     return `<div class="qty"><span>◆ Bạc</span><b>${S.bac}</b></div>` + (window.HTR ? HTR.htmlTb() + '<h3>Trong túi</h3>' + HTR.htmlTui(k => k === 'Thuốc cầm máu' ? `<button class="u-btn" data-use="${esc(k)}">Dùng (+30% khí huyết)</button>` : '') : '') + (window.HTR ? '' : ks.map(k => `<div class="qty"><span>${esc(k)} <b>x${S.tui[k]}</b></span>${k === 'Thuốc cầm máu' ? `<button class="u-btn" data-use="${esc(k)}">Dùng (+30% khí huyết)</button>` : (window.HTR && HTR.nutVat(k)) || '<span class="m">vật phẩm</span>'}</div>`).join('') || '<p class="m">Túi trống.</p>');
   }
-  function so() { return (U.st.tabSo === 'viec' ? (window.HNC ? HNC.html() : '') + (window.NTD ? NTD.html() : '') : '') + the([['nk', 'Nhật ký'], ['tin', 'Tin tức'], ['viec', 'Việc đã làm']].concat(document.documentElement.classList.contains('gd') ? [] : [['dao_tu', 'Đạo tu']]).concat(window.STY ? [['st', LOI.t('st.the')]] : []), U.st.tabSo, 'data-ts') + `<div>${nd(U.st.tabSo)}</div>`; }
+  // giao diện mới (người dùng 2026-12-27): Sổ thiên cơ tách ra. Nút «Nhật ký» = nhật ký + tin tức; «Việc đã làm», «Sổ tay» nằm trong menu chính
+  function so() {
+    if (document.documentElement.classList.contains('gd')) {
+      const t = U.st.tabSo;
+      if (t === 'viec') return (window.HNC ? HNC.html() : '') + (window.NTD ? NTD.html() : '') + nd('viec');
+      if (t === 'st' && window.STY) return nd('st');
+      if (t !== 'tin') U.st.tabSo = 'nk';
+      return the([['nk', 'Nhật ký'], ['tin', 'Tin tức']], U.st.tabSo, 'data-ts') + `<div>${nd(U.st.tabSo)}</div>`;
+    }
+    return (U.st.tabSo === 'viec' ? (window.HNC ? HNC.html() : '') + (window.NTD ? NTD.html() : '') : '') + the([['nk', 'Nhật ký'], ['tin', 'Tin tức'], ['viec', 'Việc đã làm']].concat([['dao_tu', 'Đạo tu']]).concat(window.STY ? [['st', LOI.t('st.the')]] : []), U.st.tabSo, 'data-ts') + `<div>${nd(U.st.tabSo)}</div>`;
+  }
   function mp() { return window.SH && SH.html ? SH.html() : '<p class="m">Chưa nạp hệ mô phỏng.</p>'; }
   function menu() {
     const slot = s => { const i = LUU.info(s); return i ? (i.bad ? i.bad : mocThang(i.ngay)) : 'trống'; };

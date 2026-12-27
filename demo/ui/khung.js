@@ -50,7 +50,7 @@
 
   // ---------- nhật ký góc ----------
   function veNk() { U.el.nk.innerHTML = S.log.slice(0, 5).map((l, i) => `<p class="${l.c}" style="opacity:${1 - i * 0.16}"><span class="m">[${l.n}]</span> ${U.esc(plain(l.t)).slice(0, 120)}</p>`).join(''); }
-  U.el.nk.onclick = () => U.mo('so');
+  U.el.nk.onclick = () => { U.st.tabSo = 'nk'; U.mo('so'); };
 
   // ---------- toast ----------
   U.toast = (t, c) => {

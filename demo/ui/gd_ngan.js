@@ -5,12 +5,12 @@
   if (!window.UI_MOI || !U || !document.documentElement.classList.contains('gd')) return;
   const GDN = window.GDN = {}, esc = U.esc, ic = n => `xem/truyen/${n}.webp`;
   // cột mục của menu nhân vật
-  const MUC = [['Nhân vật', 'ic_nhan_vat', 'hs', 'chi_so'], ['Quan hệ', 'ic_quan_he', 'hs', 'qh'], ['Nhà, tiền', 'ic_nha_tien', 'hs', 'nha'], ['Túi đồ', 'ic_tui_do', 'tui']];
-  // menu riêng, không nằm trong menu nhân vật (mở bằng nút góc phải dưới): «Hệ thống» có cột mục của nó; «Công pháp», «Cảnh giới», «Tuỳ chọn» không có cột mục
-  const HE = [['Thiên cơ', 'ic_thien_co', 'so'], ['Mô phỏng', 'ic_mo_phong', 'mp']];
-  const rieng1 = () => U.st.ngan === 'menu' ? 'Tuỳ chọn' : U.st.ngan === 'kn' ? 'Công pháp' : U.st.ngan === 'hs' && U.st.tabHs === 'canh_gioi' ? 'Cảnh giới' : '';
-  const nhomMuc = () => rieng1() ? [] : U.st.ngan === 'so' || U.st.ngan === 'mp' ? HE : MUC;
-  const dang = () => nhomMuc().findIndex(m => m[2] === U.st.ngan && (U.st.ngan !== 'hs' || m[3] === (mucHs() === 'cs' ? 'chi_so' : mucHs())));
+  const MUC = [['Nhân vật', 'ic_nhan_vat', 'hs', 'chi_so'], ['Quan hệ', 'ic_quan_he', 'hs', 'qh'], ['Nhà, tiền', 'ic_nha_tien', 'hs', 'nha'], ['Túi đồ', 'ic_tui_do', 'tui'], ['Việc đã làm', 'ic_nhiem_vu', 'so', 'viec'], ['Sổ tay', 'ic_sach', 'so', 'st']];
+  // menu riêng, không nằm trong menu nhân vật: «Nhật ký» (nút góc trên), «Thiên cơ» (mô phỏng), «Công pháp», «Cảnh giới», «Tuỳ chọn»; không có cột mục
+  const soRieng = () => U.st.ngan === 'so' && U.st.tabSo !== 'viec' && U.st.tabSo !== 'st';
+  const rieng1 = () => U.st.ngan === 'menu' ? 'Tuỳ chọn' : U.st.ngan === 'kn' ? 'Công pháp' : U.st.ngan === 'mp' ? 'Mô phỏng' : soRieng() ? 'Nhật ký' : U.st.ngan === 'hs' && U.st.tabHs === 'canh_gioi' ? 'Cảnh giới' : '';
+  const nhomMuc = () => rieng1() ? [] : MUC.filter(m => m[3] !== 'st' || window.STY);
+  const dang = () => nhomMuc().findIndex(m => m[2] === U.st.ngan && (U.st.ngan === 'so' ? m[3] === U.st.tabSo : U.st.ngan !== 'hs' || m[3] === (mucHs() === 'cs' ? 'chi_so' : mucHs())));
   const mucHs = () => { const t = U.st.tabHs; return t === 'gp' ? 'nha' : ['qh', 'nha', 'canh_gioi'].includes(t) ? t : dangTab() === 'cs' ? 'cs' : 'chi_so'; };
   function ray() {
     const hop = U.el.ngan.querySelector('.hop'); if (!hop) return;
@@ -20,12 +20,13 @@
       hop.appendChild(r);
       r.onclick = e => {
         const b = e.target.closest('[data-muc]'); if (!b) return; const m = nhomMuc()[+b.dataset.muc];
+        if (m[2] === 'so') U.st.tabSo = m[3];
         if (m[2] === 'hs') { U.st.gdHs = m[3] === 'cs' ? 'cs' : 'tq'; U.st.tabHs = m[3] === 'cs' ? 'chi_so' : m[3]; U.st.cgXem = ''; }
         if (U.st.ngan === m[2]) U.ngan.ve(); else U.mo(m[2]);
         const nt = U.el.ngan.querySelector('.nt'); if (nt) nt.scrollTop = 0;
       };
     }
-    const ds = nhomMuc(), he = ds === HE;
+    const ds = nhomMuc();
     if (r.dataset.nhom !== String(ds.length)) { r.dataset.nhom = ds.length; r.innerHTML = ds.map((m, i) => `<button data-muc="${i}"><img src="${ic(m[1])}" alt="">${m[0]}</button>`).join(''); }
     hop.classList.toggle('khong-ray', !ds.length);
     // nền riêng theo menu + hoa văn quanh khung (cuon.css)
@@ -33,7 +34,7 @@
     if (!hop.querySelector(':scope>.hv')) hop.insertAdjacentHTML('afterbegin', '<div class="hv" aria-hidden="true"><i class="an"></i><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><i class="mai"></i><i class="truc"></i><i class="vach"></i></div>');
     let tien = hop.querySelector('.cu-tien'); if (!tien) { tien = document.createElement('span'); tien.className = 'cu-tien'; hop.querySelector('.nd').appendChild(tien); }
     tien.textContent = (window.TH && TH.tenLich ? TH.tenLich() + ' · ' : '') + S.bac + ' bạc';
-    const i = dang(), tua = hop.querySelector('.nd b'), ten = he ? 'Hệ thống' : rieng1() || (MUC[i] || [])[0]; if (ten && tua) tua.textContent = ten; r.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i));
+    const i = dang(), tua = hop.querySelector('.nd b'), ten = rieng1() || (MUC[i] || [])[0]; if (ten && tua) tua.textContent = ten; r.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i));
   }
   const ve0 = U.ngan.ve; U.ngan.ve = function () { const x = ve0.apply(this, arguments); if (U.st.ngan) { ray(); gan(); } return x; };
 

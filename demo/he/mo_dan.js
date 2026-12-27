@@ -12,7 +12,7 @@
     phimKhiAn: true,       // 183 §3.6: phím tắt, bấm nhật ký góc vẫn mở được phần chưa hiện, và mở rồi thì nút hiện luôn
   };
   // mã → nơi đặt: nút góc, hoặc ngăn con [ngăn, thuộc tính]. Không có trong đây = luôn hiện.
-  const NUT = { so: 'so', mp: 'mp', kn: 'kn' };
+  const NUT = document.documentElement.classList.contains('gd') ? { mp: 'mp', kn: 'kn' } : { so: 'so', mp: 'mp', kn: 'kn' };   // giao diện mới: «so» là Nhật ký, luôn mở được
   const CON = { canh_gioi: ['hs', 'data-hs'], tu_chat: ['hs', 'data-hs'], danh: ['hs', 'data-hs'], the_hien: ['hs', 'data-the'], tin: ['so', 'data-ts'] };
   const MA = Object.keys(NUT).concat(Object.keys(CON));
   const MD_ = window.MODAN = { CF, MA };
