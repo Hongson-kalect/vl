@@ -6,8 +6,8 @@
 Không làm lại: lùi gấp, áp nhanh, tiến thủ thế (người dùng đã bỏ); đi vòng, bước ngang (game không dùng); đòn 2D trùng đòn đã có (chém vòng, bổ xuống, phi thân trảm, đấm / chưởng / đá cơ bản).
 
 ## Phần 1. Còn thiếu so với 2D, kiếm và chung (22) + lấy đà từ trái (7)
-- **Lấy đà từ trái (7, thêm 2026-12-27):** ✅ chém lên, ✅ chéo xuống, ✅ quét ngang (`goc_trai.js`); còn quét sát đất, đâm giữa, nhảy chém lên, xoay người chém ngược chiều.
-- **Kiếm (8):** nện đầu xuống đất (kd_nen_dau), nện cả cây (kd_nen_ca), xoay tròn lướt chém (xoay_toi), xoay chéo liên hoàn (thanh_phong), phi xoay đâm ngang (phi_xoay_dam), đâm ba nhát (dam_ba), bổ kiếm khí (kk_nhe), gồng lực trảm (kk_manh).
+- **Lấy đà từ trái (7, thêm 2026-12-27):** ✅ chém lên, ✅ chéo xuống, ✅ quét ngang, ✅ quét sát đất, ✅ đâm giữa, ✅ nhảy chém lên, ✅ xoay người chém ngược chiều (`goc_trai.js`).
+- **Kiếm (8):** ✅ nện đầu xuống đất (kd_nen_dau), ✅ xoay tròn lướt chém (xoay_toi), ✅ phi xoay đâm ngang (phi_xoay_dam), ✅ đâm ba nhát (dam_ba), ✅ bổ kiếm khí (kk_nhe), ✅ gồng lực trảm (kk_manh) (`goc_chieu.js`, lô 1); còn nện cả cây (kd_nen_ca), xoay chéo liên hoàn (thanh_phong) cho lô 2.
 - **Chung (14):** đứng nghỉ và thủ thế có nhịp thở, kiếm và tay không (tho, thu, tho_quyen, thu_quyen); đi hùng hổ (di_hung); xoay né (ne_xoay); vận khí (van_khi); rút kiếm; cất kiếm; xoay người đấm lưng tay (gd_xoay_lung); chưởng công pháp một tay, hai tay (cp_chuong_mot, cp_chuong_hai); kết ấn (cp_an); điểm chỉ (cp_chi).
 
 ## Nối đòn: không làm động tác nối riêng

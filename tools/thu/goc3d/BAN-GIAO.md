@@ -21,6 +21,7 @@
 | `goc_nv.js` | nạp nhân vật, `nv.giai(khung)` đặt xương |
 | `goc_trai.js` | đòn kiếm lấy đà từ bên trái (`TRAI`), bảng `TRO` đòn gốc → bản trái; chỗ nối tự chọn (`ben` trong `goc_2d.js`) |
 | `goc_vai.js`, `goc_tay.js` | khớp vai + chia độ xoắn; ngón tay cầm chuôi, nắm đấm, thả lỏng |
+| `goc_chieu.js` | sáu đòn kiếm lớn lô 1 (`CHIEU`): đâm ba, xoay lướt, phi xoay đâm, bổ kiếm khí, gồng lực trảm, nện đầu. `hai` = tay trái nắm chung chuôi (IK trong `goc_nv.js`), `bay` = bay ngang + lăn quanh trục thân |
 | `goc_2d.js` | đòn kiếm (`HAI` từ 2D, chỉnh ở `LUC`, tay ở `tay3`), nối đòn (`CUA`, `NOI`), `dienDon` |
 | `goc_di.js`, `goc_nga.js`, `goc_quyen.js` | đi chạy lùi; trúng đòn, ngã, dậy; đấm đá |
 | `goc_can.js` | 10 đòn cận chiến đặt tay bằng mốc thời gian + kênh (đầu file ghi nghĩa từng kênh), không phải người thật quay |
@@ -50,7 +51,7 @@
 ## Việc tiếp
 1. Chờ góp ý từng đòn của đợt 2, sửa theo kho ghi chú.
 2. Áo: người dùng chưa chọn hướng; hỏi khi tới lượt.
-3. Làm tiếp theo lô 10, thứ tự và quy trình hai Sonnet ở `DANH-SACH.md`.
+3. Lô 1 xong 2026-12-27 (4 đòn trái + 6 đòn kiếm). Kế: lô 2 = nện cả cây, xoay chéo liên hoàn, 8 động tác «Chung». Làm tiếp theo lô 10, thứ tự và quy trình hai Sonnet ở `DANH-SACH.md`.
 4. Đưa vào trận 3D và đo trên điện thoại thật: **chỉ khi người dùng bảo.**
 
 ## Người dùng đã chốt

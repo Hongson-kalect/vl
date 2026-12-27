@@ -120,3 +120,21 @@ Trang xem, chọn «Nối đòn», bấm hai đòn liền nhau.
 | 588 cặp nối vào, ra (nam, nữ) | kiếm không lật, chân không trượt, mũi không chạm đất | ✅ `do_noi.js`, 0 lỗi |
 | Kiếm xiên người | không | ✅ lưỡi kiếm không; ◐ chéo xuống sang chém lên ở nữ: cẳng tay phải chạm bàn tay trái chừng một khung |
 | Người dùng xem | | ⬜ |
+
+## Lô 1: bốn đòn từ trái, sáu đòn kiếm lớn (2026-12-27)
+Trang xem (`thu_tran_3d/xem_dong_tac.html`), hai nhóm cuối danh sách. Đo cả nam và nữ.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Quét sát đất từ trái | người hạ thấp, mũi kiếm sát đất | ✅ đo mũi cách đất 5 đến 18 cm |
+| Đâm từ trái | rút kiếm về hông trái rồi đâm thẳng | ✅ ảnh, hai Sonnet |
+| Nhảy chém lên từ trái, Xoay ngược chém từ trái | tay chân còn chuyển động khi trên không; xoay trọn vòng ngược chiều | ✅ ảnh; ◐ cẳng chân bắt chéo thoáng qua khi xoay |
+| Đâm ba nhát | ba nhát rõ, nhát ba bước dài | ✅ ảnh, chân không trượt |
+| Xoay lướt chém | bật lên, xoay một vòng, đáp chém ngang | ✅ ảnh |
+| Phi xoay đâm | bay ngang, lăn quanh thân, mũi kiếm không hất lên khi đáp | ✅ đo mũi chếch tối đa 18 độ trong lúc đáp (trước 30); ◐ chân phải trượt 21 mm một khung lúc bật |
+| Bổ kiếm khí, Gồng lực trảm | hai tay nắm chuôi, tay trái không ngang mặt | ✅ đo cẳng tay cách tâm đầu 91 mm trở lên (bản đầu 13) |
+| Nện đầu xuống đất | giơ quá đầu, đập mũi xuống sát đất | ✅ ảnh |
+| Kiếm xiên người, cả 10 đòn | không | ✅ 0 mm; máy đo đã thử lại bằng đòn biết chắc có lỗi |
+| Nối 10 đòn này với mọi đòn kiếm, nối vào mọi đòn trái | kiếm không lật, chân không trượt, mũi không chạm đất | ✅ `do_noi.js`, 2.204 lượt nam + nữ, 0 lỗi |
+| Người dùng xem | | ⬜ |
+

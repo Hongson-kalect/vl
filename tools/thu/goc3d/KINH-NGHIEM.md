@@ -76,3 +76,12 @@ Người dùng nhìn chuyển động ra lỗi mà ảnh tĩnh không lộ (rung
 - Cuối cú vung ngược về bên phải, cẳng tay luôn ở phía trong bắp tay chừng 10 độ; duỗi quá là bắp tay vặn.
 - Lúc trộn vào đòn từ trái: giữ đòn sau ở thế lấy đà (`san`) và ghìm đòn trước, nếu không mũi kiếm nảy lên giữa hai đòn.
 - Hai Sonnet cùng báo một chỗ thì gần như chắc là lỗi thật; chỗ chỉ một người ngờ thì đo rồi mới sửa.
+
+## Lô 1: đòn hai tay, đòn bay (2026-12-27)
+- Cầm hai tay: kiếm phải ở giữa thân. Tay phải lệch phải thì cẳng tay trái đi ngang mặt. Cẳng tay quá đỉnh đầu (cao > 90) thì góc ngang đổi dấu: muốn vào giữa phải đặt dương.
+- Góc trong `tay3` tính theo thế giới, không theo ngực. Vai đã vặn sang trái mà bắp tay vẫn chỉ ra trước thì tay chìa ra trước bụng; rút về hông trái cần bắp ngang khoảng -50, cẳng -110.
+- Nhảy: treo trên không mà tay chân đứng yên là hai người soát đều chê. Cho tay đi tiếp, co chân trước, rồi duỗi ra đáp.
+- Nối đòn: hai lưỡi gần ngược hướng thì quay đường ngắn nhất đổi phía giữa chừng (75 độ một khung). Đổi bên dần qua phía trên, trải cả đoạn nối; lưỡi không gập quá vuông góc với cẳng tay.
+- Ảnh chéo dễ đánh lừa độ cao: hai Sonnet chê quét chưa sát đất, đo ra mũi cách đất 5 đến 18 cm. Đo trước khi sửa thêm.
+- Máy đo ra toàn số 0 thì thử lại bằng một đòn biết chắc có lỗi (bỏ `TRANH` của `kd_dam_giua`: 200 mm).
+
