@@ -93,3 +93,16 @@
 | Bay ngửa bật dậy | bay ngang ra sau, áp lưng xuống đất, rồi bật dậy; không nhún đệm | ✅ ảnh từng khung |
 | Kiếm xiên người, toàn bộ | không xiên | ✅ quét nam, nữ; còn noi_9 nam 28, noi_5 nam 49, noi_4 nữ 22, đi nữ 8 mm, mỗi cái 1 khung |
 | Người dùng xem lại | | ⬜ |
+
+## 10 đòn chỏ, gối, chưởng, có người soát (2026-12-27)
+
+Mở `http://localhost:8813/xem_dong_tac.html`, 10 động tác nhóm quyền cước tên Chỏ ngang … Lướt đấm.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Chỏ ngang, hất lên, bổ xuống | khuỷu đi trước, cẳng tay gập; tay không xuyên đầu; đánh xong rút ngay | ✅ ảnh nam, nữ; cổ tay cách tâm đầu ít nhất 192 mm (chỏ hất trước 74) |
+| Thúc gối, gối bay | hai tay ghì xuống khi gối lên, hông đẩy tới | ✅ ảnh; gối bay tiến 0,89 m; ◐ chân trái trượt 21 mm / khung |
+| Đơn chưởng, song chưởng | tay thu cạnh sườn rồi đẩy thẳng, khuỷu không loe | ✅ ảnh; trượt chân tối đa 7 mm / khung |
+| Nhảy đấm bổ, đấm đất | co khuỷu lấy đà, duỗi khi bổ; đấm đất nắm đấm xuống sát sàn | ✅ ảnh; cổ tay cao 119 mm (trước 239) |
+| Lướt đấm | lướt tới 0,67 m rồi đấm | ✅ đo; ◐ nắm đấm hơi lỏng |
+| Người dùng xem lại | | ⬜ |

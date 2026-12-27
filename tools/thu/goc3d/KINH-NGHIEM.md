@@ -43,6 +43,13 @@ Rút từ góp ý của người dùng và các lỗi đã gặp. Số là số 
 
 Người dùng nhìn chuyển động ra lỗi mà ảnh tĩnh không lộ (rung, khựng), nên hai thứ đó phải **đo**, đừng chỉ xem ảnh. Ghi "đã kiểm" sau khi thử thật.
 
+## 6b. Nhờ một AI khác soát (2026-12-27)
+- Người soát chỉ xem ảnh tĩnh. Giỏi thấy: dáng giống phòng thủ, tay xuyên tóc, lấy đà sai, đứng im lâu, nắm đấm chưa tới đất. Không thấy: trượt chân, giật, tốc độ. Mấy thứ đó phải đo.
+- Máy quay chạy theo người làm người soát tưởng đòn «không tiến tới» (gối bay thật ra tiến 0,89 m, lướt đấm 0,67 m). Lỗi về quãng đường phải kiểm bằng số.
+- Đừng sửa thẳng theo báo cáo: kiểm từng lỗi trước. Soát hai lượt có ích, lượt hai bắt được chỗ sửa chưa tới (chỏ hất).
+- Lấy đà mà tay chìa thẳng ra trước hoặc giơ thẳng lên trời là lỗi hay gặp nhất khi đặt tay bằng mốc. Khuỷu phải gập, nắm đấm sau tai hoặc cạnh sườn.
+- Chưởng, đấm thẳng: khuỷu đi sát sườn. Để máy nội suy thẳng từ sau ra trước thì khuỷu loe ngang.
+
 ## 7. Mẹo kỹ thuật
 - Trình duyệt giữ bản cũ: `fetch(f, {cache:'reload'})` mọi file vừa sửa rồi mới `location.reload()`, ở lệnh riêng.
 - Lệnh trong trình duyệt quá khoảng 45 giây thì hết giờ: chạy nền, ghi kết quả vào `window`, đọc sau.

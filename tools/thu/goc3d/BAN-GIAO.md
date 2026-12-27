@@ -1,10 +1,11 @@
-# Bàn giao: nhân vật 3D cho trận (2026-12-25)
+# Bàn giao: nhân vật 3D cho trận (2026-12-27)
 
 Đọc file này rồi `KINH-NGHIEM.md` trước khi làm. `NHAT-KY.md` là lịch sử dài, chỉ `grep`. `DOC.md` là cách dựng thân, xương, màu. Áo: `trang_phuc/THIET-KE.md`.
 
 ## Đang ở đâu
-- Có một nam, một nữ (Tripo nguyên màu, xương Blender) và **64 động tác** trên trang xem: đòn kiếm, đỡ né, trúng đòn, ngã, dậy, đi, chạy, 20 đòn quyền cước; thêm các chuỗi nối đòn.
+- Có một nam, một nữ (Tripo nguyên màu, xương Blender) và **74 động tác** trên trang xem: đòn kiếm, đỡ né, trúng đòn, ngã, dậy, đi, chạy, 20 đòn quyền cước, 10 đòn chỏ gối chưởng; thêm các chuỗi nối đòn.
 - Người dùng đã xem một lượt (42 ghi chú) và một đợt góp ý nữa, đã sửa cả hai. Nhận xét sau đợt 2: **«Đã khá hơn nhiều»**. Từng đòn sửa đợt 2 chưa được đánh Đạt lại.
+- 10 đòn chỏ, gối, chưởng, nhảy đấm, đấm đất, lướt đấm (2026-12-27) làm thử quy trình **có người soát** (mục dưới). Người dùng chưa nhận xét.
 - Mới là bản xem. **Chưa đưa vào game.**
 
 ## Xem và nhận ghi chú
@@ -21,13 +22,23 @@
 | `goc_vai.js`, `goc_tay.js` | khớp vai + chia độ xoắn; ngón tay cầm chuôi, nắm đấm, thả lỏng |
 | `goc_2d.js` | đòn kiếm (`HAI` từ 2D, chỉnh ở `LUC`, tay ở `tay3`), nối đòn (`CUA`, `NOI`), `dienDon` |
 | `goc_di.js`, `goc_nga.js`, `goc_quyen.js` | đi chạy lùi; trúng đòn, ngã, dậy; đấm đá |
+| `goc_can.js` | 10 đòn cận chiến đặt tay bằng mốc thời gian + kênh (đầu file ghi nghĩa từng kênh), không phải người thật quay |
 | `goc_tranh.js` | miếng né để kiếm không xiên người |
 | `tp_vai.js`, `goc_xuong.js`, `goc_kiem.js`, `goc_vet.js` | áo, hiện xương, kiếm, vệt kiếm |
 | `do_dong_tac.html` | **soi, đo, quay** (bảng khung, cận tay, xoắn, giật chân, trượt) |
 | `do_xien.html`, `do_noi.js` | đo kiếm xiên người; đo nối đòn, tốc độ tay |
 | `goc.html`, `goc_don.js`, `goc_dong.js` | bản thử cũ, giữ để so |
 
+## Quy trình soát (thử 2026-12-27)
+1. Làm xong lô, giữ một bản đóng băng (`goc_can_v1.js`, xoá sau) để so.
+2. Quay chậm 3 góc, ghép mỗi đòn mỗi góc một bảng 12 khung, giao một Sonnet xem và nhặt lỗi (kèm giây, mức nặng nhẹ).
+3. Mình kiểm từng lỗi bằng số đo hoặc phóng to, chỉ sửa lỗi xác nhận. Phần Sonnet không thấy được (trượt chân, tốc độ tay, xoắn bắp) thì tự đo.
+4. Cho chính Sonnet đó soát lại một lần. Quay hai bản cạnh nhau bằng `QUAY2` trong `do_dong_tac.html`.
+
 ## Còn sót (đã biết)
+- Chỏ và gối: cổ tay chậm hơn mốc 30 m/s là đúng (khuỷu, gối mới là chỗ đánh). Chưởng 21, song chưởng 16, lướt đấm 19 m/s: vẫn chậm hơn đấm thường.
+- Gối bay: bàn chân trái trượt 21 mm trong một khung.
+- Lướt đấm: nắm đấm nhìn hơi lỏng ở góc chéo trước.
 - Chạy: chân phải trượt tới 56 mm trong một khung lúc chạm đất (nam).
 - Tiến / lùi thủ thế: gối nam còn nhấp 1–2 khung. Người dùng nói trong game chỉ cần thế thủ gốc cộng di chuyển chân.
 - Kiếm chạm người một khung: `noi_5` nam 49 mm, `noi_9` nam 28, `noi_4` nữ 22, `di_kiem` nữ 8.
@@ -37,7 +48,7 @@
 ## Việc tiếp
 1. Chờ góp ý từng đòn của đợt 2, sửa theo kho ghi chú.
 2. Áo: người dùng chưa chọn hướng; hỏi khi tới lượt.
-3. Quyền cước còn thiếu so với 2D: chỏ, gối, chưởng, nhảy đấm bổ, đấm đất, lướt đấm. Rồi vũ khí khác.
+3. Góp ý cho 10 đòn mới; hỏi có giữ quy trình soát cho các lô sau không. Rồi vũ khí khác.
 4. Đưa vào trận 3D và đo trên điện thoại thật: **chỉ khi người dùng bảo.**
 
 ## Người dùng đã chốt

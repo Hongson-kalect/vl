@@ -74,6 +74,7 @@ KEY.tr_lon.k = LON_K(KEY.tr_bat.k);
 const DC = {}; for (const id in KEY) if (KEY[id].k) { const C = DC[id] = {}; for (const [t, o] of KEY[id].k) for (const q in o) (C[q] ||= []).push([t, o[q]]); KEY[id].T = KEY[id].k.at(-1)[0]; for (const q in DUNG) if (!C[q]) C[q] = [[0, DUNG[q]]]; }
 function doc(K, t) { const n = K.length; if (t <= K[0][0]) return K[0][1]; if (t >= K[n - 1][0]) return K[n - 1][1]; let i = 1; while (t > K[i][0]) i++; const h = K[i][0] - K[i - 1][0], u = (t - K[i - 1][0]) / h, d = j => (K[j + 1][1] - K[j][1]) / (K[j + 1][0] - K[j][0]), m = j => { if (j < 1 || j > n - 2) return 0; const a = d(j - 1), b = d(j); return a * b <= 0 ? 0 : Math.sign(a) * Math.min(Math.abs(a + b) / 2, 3 * Math.abs(a), 3 * Math.abs(b)); };
   return (2 * u ** 3 - 3 * u * u + 1) * K[i - 1][1] + (u ** 3 - 2 * u * u + u) * h * m(i - 1) + (3 * u * u - 2 * u ** 3) * K[i][1] + (u ** 3 - u * u) * h * m(i); }
+export const docCong = doc;
 const TRE = { nguc: .008, dau: -.022, bap: -.014, cang: -.032, kiem: -.045 };   // thân bị đánh đi trước, đầu, tay, kiếm văng theo sau
 const xoayBan = (p, a) => eul(p, a, 0);
 function khungKey(id, t, B) {

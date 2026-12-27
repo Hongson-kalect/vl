@@ -2,6 +2,7 @@
    QUYEN[id]: ten, T: dài (giây), vao: lúc đã lấy đà xong (nối đòn vào từ đây), cham: lúc chạm, ra: lúc rời được sang đòn khác, tru: chân trụ */
 import * as THREE from 'three';
 import { banF } from './goc_nga.js';
+import { CAN, khungCan } from './goc_can.js';
 const V3 = (...a) => new THREE.Vector3(...a), Q = (...a) => new THREE.Quaternion(...a), RAD = Math.PI / 180, kep = (x, a, b) => Math.min(b, Math.max(a, x)), em = x => (x = kep(x, 0, 1), x * x * (3 - 2 * x)), SS = ['Left', 'Right'], gan = (a, b, w) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * w;
 const { fps, dt: KHO } = await (await fetch('dong_that/quyen.json')).json();
 const KEY = {
@@ -19,6 +20,7 @@ const THEM = { q_dam_truoc: [[.215, .09, { ny: 12, hy: 6, z: .03, duoi: .7, huon
 const noiK = (K, x, a, b) => { if (x <= K[0][a]) return K[0][b]; const n = K.length; if (x >= K[n - 1][a]) return K[n - 1][b] + x - K[n - 1][a]; let i = 1; while (x > K[i][a]) i++; const d = j => (K[j + 1][b] - K[j][b]) / (K[j + 1][a] - K[j][a]), m = j => j < 1 ? d(0) : j > n - 2 ? d(n - 2) : 2 * d(j - 1) * d(j) / (d(j - 1) + d(j)), h = K[i][a] - K[i - 1][a], u = (x - K[i - 1][a]) / h; return (2 * u ** 3 - 3 * u * u + 1) * K[i - 1][b] + (u ** 3 - 2 * u * u + u) * h * m(i - 1) + (3 * u * u - 2 * u ** 3) * K[i][b] + (u ** 3 - u * u) * h * m(i); };
 const thuc = (id, c) => { if (!NHIP[id]) return c; let a = 0, b = 3; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; noiK(NHIP[id], m, 0, 1) < c ? a = m : b = m; } return a; };   // giây đoạn gốc -> giây thật
 export const QUYEN = {}; for (const id in KEY) { const [ten, k] = KEY[id], F = KHO[k], Tc = (F.n - 1) / fps; QUYEN[id] = { ten, F, Tc, T: thuc(id, Tc) + .10, vao: Math.max(.04, thuc(id, F.moc[0]) - .02), cham: thuc(id, F.moc[1]), ra: Math.max(thuc(id, F.moc[1]) + .10, thuc(id, Tc) - .10), tru: F.chi === 'RightFoot' ? 'Left' : 'Right' }; }
+for (const id in CAN) { const D = CAN[id]; QUYEN[id] = { ten: D.ten, can: 1, T: D.T + .05, vao: D.vao, cham: D.cham, ra: D.ra, tru: 'Right' }; }   // đòn đặt khung tay: goc_can.js
 // thế thủ tay không: trung bình khung đầu của mọi đòn (người nghiêng 45 độ, chân phải trước, hai nắm đấm trước mặt)
 export function thuQuyen(B) { const r = { hong: V3(0, .925, 0), qh: Q(-.04, .373, .007, .927).normalize(), qn: Q(-.008, .364, -.037, .93).normalize(), qd: Q(.149, .027, -.023, .988).normalize(), chan: {}, tay: { Left: { u: V3(.419, -.815, .401).normalize(), v: V3(-.159, .549, .82).normalize(), l: V3(-.975, .035, -.218) }, Right: { u: V3(-.301, -.79, .535).normalize(), v: V3(.396, .394, .829).normalize(), l: V3(.91, .033, -.412) } }, na: { Right: 1, Left: 1 }, vay: 1, bat: 0, dat: 1, nam: 0, tk: 1 };
   for (const [s, x, z, y] of [['Left', .10, -.29, 51], ['Right', -.15, .345, 31]]) r.chan[s] = { p: V3(x, 0, z * B), yaw: y * RAD, chuc: 0, goi: V3(Math.sin(y * RAD), 0, Math.cos(y * RAD)) }; return r; }
@@ -28,7 +30,7 @@ const doi = (k, x, z) => { for (const p of [k.hong, k.chan.Left.p, k.chan.Right.
 const quay = (a, b, w) => { const A = a.clone().normalize(), C = b.clone().normalize(); return A.applyQuaternion(Q().slerp(Q().setFromUnitVectors(A, C), w)); };
 const ngon = c => Q().setFromEuler(new THREE.Euler(-kep(c.chuc, 0, .9) * c.dat, 0, 0));   // nhấc gót lúc còn chạm đất: ngón nằm phẳng
 export function khungQuyen(id, ai, t) {
-  const D = QUYEN[id], F = D.F, B = ai === 'nu' ? .95 : 1; t = kep(t / B, 0, D.T); const k = doc(F, NHIP[id] ? noiK(NHIP[id], t, 0, 1) : t, B), dau = doc(F, 0, B), cuoi = doc(F, D.Tc, B), g0 = thuQuyen(B), g1 = thuQuyen(B), n = D.tru;
+  const D = QUYEN[id], F = D.F, B = ai === 'nu' ? .95 : 1; t = kep(t / B, 0, D.T); if (D.can) return khungCan(id, B, t); const k = doc(F, NHIP[id] ? noiK(NHIP[id], t, 0, 1) : t, B), dau = doc(F, 0, B), cuoi = doc(F, D.Tc, B), g0 = thuQuyen(B), g1 = thuQuyen(B), n = D.tru;
   const x0 = g0.chan[n].p.x - dau.chan[n].p.x, z0 = g0.chan[n].p.z - dau.chan[n].p.z; for (const q of [k, cuoi]) doi(q, x0, z0); doi(g1, cuoi.chan[n].p.x - g1.chan[n].p.x, cuoi.chan[n].p.z - g1.chan[n].p.z);
   const w0 = 1 - em(t / .15), w1 = em((t - (D.T - .26)) / .26), w = Math.max(w0, w1), G = w1 > 0 ? g1 : g0, r = { hong: k.hong.clone().lerp(G.hong, w), chan: {}, tay: {}, na: { Right: 1, Left: 1 }, vay: 1, bat: 0, dat: 1, nam: 0, tk: 1 }; for (const q of ['qh', 'qn', 'qd']) r[q] = k[q].clone().slerp(G[q], w);
   for (const s of SS) { const a = k.chan[s], b = G.chan[s], xa = w1 > 0 ? Math.hypot(cuoi.chan[s].p.x - b.p.x, cuoi.chan[s].p.z - b.p.z) : 0, p = a.p.clone().lerp(b.p, w); if (w0 > 0 && !w1) { const d = dau.chan[s].p, x = Math.hypot(d.x + x0 - b.p.x, d.z + z0 - b.p.z); p.y += Math.sin(Math.PI * w0) * kep((x - .06) * .5, 0, .07); } if (w1 > 0) p.y += Math.sin(Math.PI * w1) * kep((xa - .03) * .5, 0, .08); const f = a.F.clone().slerp(banF(b), w), ft = a.F.clone().multiply(ngon(a)).slerp(banF(b), w); r.chan[s] = { p, yaw: gan(a.yaw, b.yaw, w), chuc: a.chuc * (1 - w), goi: a.goi.clone().lerp(b.goi, w), F: f, Ft: ft, theo: 0 };
