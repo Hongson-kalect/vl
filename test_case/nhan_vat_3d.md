@@ -203,3 +203,16 @@ Trang xem, động tác 118 đến 128. Đo cả nam và nữ, hai Sonnet soát 
 | Nối với đòn kiếm, đòn tay không | không giật | ✅ 184 lượt, lớn nhất 38 độ |
 | Trang xem 128 động tác, nam và nữ | không lỗi | ✅ |
 | Người dùng xem | | ⬜ |
+
+## Lô 6: đao (2026-12-27)
+Trang xem, nhóm «Đao (lô 6)», động tác 129 đến 155. Đo cả nam và nữ, hai Sonnet soát.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| 17 đòn đao, đỡ, 7 đòn từ trái | cầm đao, nặng hơn kiếm, lưỡi sắc đi trước | ✅ ảnh, số đo |
+| Bổ dọc, bổ đất, nện đầu | hai tay nắm chuôi, tay trái không hở | ✅ đo khoảng 3 cm; hai đòn kiếm hai tay cũ cũng hết hở |
+| Đứng nghỉ, thủ thế | cầm đao, có thở | ✅ ảnh |
+| Đánh đao rồi trúng đòn, đi, rồi đánh kiếm | giữ đao, tới đòn kiếm mới đổi | ✅ |
+| Nối đòn đao với đòn đao | không giật | ✅ 128 lượt, lớn nhất 25 độ; ba đòn hai tay đo lại sau khi sửa, lớn nhất 19 độ |
+| Trang xem 155 động tác | không lỗi | ✅ |
+| Người dùng xem | | ⬜ |

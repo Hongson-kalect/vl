@@ -133,3 +133,12 @@ Người dùng nhìn chuyển động ra lỗi mà ảnh tĩnh không lộ (rung
 - Đứng nhìn, giơ kiếm mừng: giữ yên quá 0,3 giây là thành đứng hình. Cho đầu quét hai bên, tay vung hai nhịp.
 - Chọn phía đặt máy quay theo ý động tác: ngoái đầu sang phải mà máy ở bên trái thì chỉ thấy gáy, người soát tưởng thiếu.
 - Bài đo xiên báo 21 đến 28 ở «Quỳ dâng kiếm»: đó là bàn tay trái đỡ lưỡi, đúng ý.
+
+## Lô 6: đao, biến từ đòn kiếm (2026-12-27)
+- Vũ khí mới cùng kiểu cầm: lấy đòn đã duyệt làm gốc, chỉ đổi nhịp (lấy đà lâu hơn 1,22 lần, theo đà sâu) và dồn thân. Đòn nhảy chỉ kéo dài 1,05 lần, nhiều hơn là treo trên không.
+- Đừng thêm thời gian ghì đứng: ghì quá 6 khung là đọc thành đứng hình. Nặng là do lấy đà chậm và người trĩu theo sau chém.
+- Vũ khí một lưỡi: đo hướng lưỡi sắc so với hướng bay. Đòn hất lên thì sống đi trước, phải lật lưỡi lúc lấy đà (`lat`).
+- Cầm hai tay: tay trái với không tới thì hở chuôi 6 đến 20 cm (nam nhiều hơn vì vai rộng). `goc_nv.js` nay tự co tay phải kéo chuôi vào tầm; đo khoảng cách lòng bàn tay trái tới trục chuôi, khoảng 3 cm là đúng. Lỗi này có từ lô 1 mà không bài đo nào thấy.
+- Chuôi hạ về hông phải thì tay trái phải buông (`hai` ra trước lúc thu); giữ lâu là bắp tay trái cắt qua ngực. Nữ thấy rõ hơn nam.
+- Giơ hai tay qua đầu phải đi giữa đỉnh đầu; giơ sau vai phải thì cẳng trái luồn sau gáy.
+- Cẳng tay chạm ngực ở «chéo xuống», «đâm giữa» có sẵn từ đòn kiếm đã duyệt; so với đòn gốc trước khi sửa.

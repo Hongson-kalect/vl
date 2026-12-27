@@ -32,6 +32,8 @@ export const TRANH = {
   dau_hang: [[2.30, 2.62, 0, 12, 0, 26, 0, 0, .14, .16]],   // lô 5
   lon_toi: [[.64, .76, 0, 0, 0, 18, 0, 0, .08, .16]],
   lon_ngang: [[.64, .76, 0, 0, 0, 18, 0, 0, .08, .16]],
+  dao_cheo_xuong: [[.78, .90, 0, 0, 0, 22, 0, 0, .12, .16]],   // đao: chuôi dài hơn kiếm 3 cm
+  dao_nen_ca: [[1.0, 1.12, 0, 0, 0, 10, 0, 0, .14, .16]],
   tr_choang: [[.3, .667, 34, 15, -4, 6, 18, 13, .12, .12], [1.03, 1.88, -1, 16, -1, -8, -9, 1, .12, .12]],
 };
 const quay = (v, ngang, cao) => { v.applyAxisAngle(Y, ngang); const n = V3(v.z, 0, -v.x); if (n.lengthSq() > 1e-6) v.applyAxisAngle(n.normalize(), -cao); };
