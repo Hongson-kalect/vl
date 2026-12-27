@@ -11,7 +11,7 @@
   const MAU = BDO.MAU = { dong_bang: '#cfd6a0', thao_nguyen: '#b3cc86', rung: '#83ab6c', rung_ram: '#5b8a56', nui: '#a99c86', nui_tuyet: '#e2e8ea', nui_lua: '#a4695a', sa_mac: '#ecd692', hoang_mac: '#d8b985', dam_lay: '#7d9c93', ven_bien: '#e0d3a6', dao: '#cbd2a0', oc_dao: '#9cc27c', bang_nguyen: '#d5e4ea', ho: '#7fb4cc', hai: '#6d9fc0', san_ho: '#7fb0bb' };
   const NUOC = '#5d9cc4', TOI = '#2b2721', DUONG = { bo: ['#7a4a1f', []], thuy: ['#1f5f93', [7, 5]], deo: ['#4d4038', [2, 4]] };
   const DON = { T1: 'thanh', T2: 'thanh', KDB: 'thanh', T3: 'lang', T4: 'lang', VY: 'vy' };
-  let mo = false, muc = CF.muc, cam = null, sel = null, kh = null, khAn = null /* đường an toàn, khi khác đường nhanh (4.4b) */, chay = 0, bao = '', kq = null /* chữ kết quả việc vừa làm: không tô đỏ */, cg = false, keo = null, raf = 0;
+  let mo = false, muc = -1 /* lấy CF.muc ở lần vẽ đầu */, cam = null, sel = null, kh = null, khAn = null /* đường an toàn, khi khác đường nhanh (4.4b) */, chay = 0, bao = '', kq = null /* chữ kết quả việc vừa làm: không tô đỏ */, cg = false, keo = null, raf = 0;
 
   // ---------- khung ----------
   const css = document.createElement('style');
@@ -31,7 +31,7 @@
   const el = document.createElement('div'); el.id = 'u-odo'; el.innerHTML = '<div class="l"><canvas></canvas><div class="cn"></div><div class="cg" hidden></div><div class="tt"></div></div>'; U.el.khung.appendChild(el);
   const lop = el.querySelector('.l'), cv = el.querySelector('canvas'), cn = el.querySelector('.cn'), tt = el.querySelector('.tt'), hcg = el.querySelector('.cg');
   let W = 0, H = 0, dpr = 1;
-  const co = () => CF.co[muc];
+  const co = () => CF.co[muc < 0 ? (muc = CF.muc) : muc];
   const dat = () => { const k = U.kui || U.k || 1, kh = U.el.khung, w = Math.round(kh.clientWidth * k), h = Math.round((kh.clientHeight - 46) * k), r = Math.min(2, window.devicePixelRatio || 1); lop.style.transform = `scale(${1 / k})`; lop.style.width = w + 'px'; lop.classList.toggle('thap', h < 460); lop.style.height = h + 'px'; if (w !== W || h !== H || r !== dpr) { W = w; H = h; dpr = r; cv.width = w * r; cv.height = h * r; cv.style.width = w + 'px'; cv.style.height = h + 'px'; } };
 
   // ---------- vẽ ----------
@@ -96,10 +96,10 @@
     if (V) V.duong(g, canhBiet(), P); else {
     g.lineJoin = 'round'; g.globalAlpha = 0.75; for (const [l, d] of canhBiet()) { const z = DUONG[l] || DUONG.bo; g.strokeStyle = L[d[0]] || L[d[d.length - 1]] ? z[0] : '#a58a5f'; g.lineWidth = Math.max(2, s * 0.09); g.setLineDash(z[1]); g.beginPath(); d.forEach((i, k) => (k ? g.lineTo(X(i), Y(i)) : g.moveTo(X(i), Y(i)))); g.stroke(); } g.setLineDash([]); g.globalAlpha = 1; }
     // thứ ngoài nơi
-    if (window.OCH) for (const x of OCH.ds()) { const a = X(x.o), b = Y(x.o); if (a > -s && b > -s && a < W + s && b < H + s && OCH.thay(x)) dau(g, x.loai, a, b, Math.max(8, s * 0.36)); }
+    if (window.OCH) for (const x of OCH.ds()) { const a = X(x.o), b = Y(x.o); if (a > -s && b > -s && a < W + s && b < H + s && OCH.thay(x)) dau(g, x.loai, a, b, Math.max(8, Math.min(window.BDVE ? 17 : 99, s * 0.36))); }
     // chỗ hái lẻ (4.4c, he/hai_le.js): dấu nhỏ, chỉ khi ô trong tầm nhìn
-    if (window.HL) for (const i of ds) if (L[i] === 2 && HL.thay(i)) dauLe(g, HL.tai(i).kieu, X(i), Y(i), Math.max(4, s * 0.17));
-    if (window.TGO) for (const x of TGO.dauThu()) if (L[x.o] === 2) HTG.thu(g, X(x.o) - s * 0.25, Y(x.o) - s * 0.25, Math.max(4, s * 0.15));
+    if (window.HL) for (const i of ds) if (L[i] === 2 && HL.thay(i)) dauLe(g, HL.tai(i).kieu, X(i), Y(i), Math.max(4, Math.min(window.BDVE ? 9 : 99, s * 0.17)));
+    if (window.TGO) for (const x of TGO.dauThu()) if (L[x.o] === 2) HTG.thu(g, X(x.o) - s * 0.25, Y(x.o) - s * 0.25, Math.max(4, Math.min(window.BDVE ? 9 : 99, s * 0.15)));
     // đường dự kiến
     if (khAn && !chay) { g.lineCap = 'round'; for (const [m, w] of [['rgba(255,250,235,.95)', 7], ['#2f7a35', 4]]) { let p = o; g.lineWidth = w; g.strokeStyle = m; g.beginPath(); g.moveTo(X(p), Y(p)); for (const b of khAn.buoc) g.lineTo(X(b.o), Y(b.o)); g.stroke(); } }
     if (kh && kh.buoc && kh.buoc.length) { let p = o; for (const lp of [['rgba(255,250,235,.95)', 7], ['#c0281a', 4]]) { p = o; g.lineWidth = lp[1]; g.strokeStyle = lp[0]; g.lineCap = 'round'; for (const mu of [false, true]) { p = o; g.setLineDash(mu ? [2, 9] : []); g.beginPath(); for (const b of kh.buoc) { if (b.mo === mu) { g.moveTo(X(p), Y(p)); g.lineTo(X(b.o), Y(b.o)); } p = b.o; } g.stroke(); } } g.setLineDash([]); }
@@ -109,7 +109,7 @@
     for (const z of N0) { const x = X(z.o), y = Y(z.o), d = z.k === 2 ? DON[z.n.tier] || 'lang' : 'lang'; if (V && V.noi(g, z, x, y, s)) continue; g.lineWidth = 2; g.setLineDash(z.k === 1 ? [3, 3] : []); hinh(g, d, x, y, d === 'lang' ? r * 0.85 : r); g.fillStyle = z.k !== 2 ? '#8a7a62' : d === 'vy' ? '#a8321f' : '#3a2d1c'; g.fill(); g.strokeStyle = '#fff6df'; g.stroke(); g.setLineDash([]); if (z.k === 2 && window.TGO && TGO.trai(z.n.id)) HTG.trai(g, x + r, y - r, r * 0.7); da.push([x - r, y - r, x + r, y + r]); }
     g.font = `600 ${f}px system-ui,sans-serif`; g.textBaseline = 'middle'; g.lineJoin = 'round';
     for (const z of N0) { const ch = z.k === 2 ? (z.n.ten.length > 20 ? z.n.ten.slice(0, 19) + '…' : z.n.ten) : '?', w = g.measureText(ch).width, x = X(z.o), y = Y(z.o); const r1 = window.BDVE ? s * 0.55 : r; const cho = [[x - w / 2, y + r1 + f * 0.75], [x - w / 2, y - r - f * 0.75], [x + r + 5, y], [x - r - 5 - w, y]]; const q = cho.find(([a, b]) => !da.some(u => a < u[2] && a + w > u[0] && b - f / 2 < u[3] && b + f / 2 > u[1])); if (!q) continue; da.push([q[0], q[1] - f / 2, q[0] + w, q[1] + f / 2]); if (window.BDVE) BDVE.nhan(g, ch, q[0], q[1], w, f); else { g.lineWidth = 4; g.strokeStyle = 'rgba(255,248,230,.95)'; g.strokeText(ch, q[0], q[1]); g.fillStyle = '#1d1710'; g.fillText(ch, q[0], q[1]); } }
-    if (window.TGO) { const V = new Set(ds); veNguoi(g, i => V.has(i), s); }
+    if (window.BDVE) BDVE.nguoi(g, P); else if (window.TGO) { const V = new Set(ds); veNguoi(g, i => V.has(i), s); }
     // bạn
     if (window.BDVE && o != null) BDVE.ban(g, X(o), Y(o), s); else
     if (o != null) { const x = X(o), y = Y(o), b = Math.max(8, s * 0.3); g.lineWidth = 3; g.strokeStyle = '#fff'; g.fillStyle = '#e0531f'; g.beginPath(); g.arc(x, y - b * 0.9, b * 0.45, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.moveTo(x - b * 0.75, y + b * 0.85); g.quadraticCurveTo(x, y - b * 1.1, x + b * 0.75, y + b * 0.85); g.closePath(); g.stroke(); g.fill(); }

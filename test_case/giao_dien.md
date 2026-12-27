@@ -234,3 +234,6 @@ Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên 
 | C45 Bấm Bản đồ | Mở bản đồ ô vẽ tranh: núi, rừng, sông, đường, làng trấn; nơi đang đứng có nhân vật đứng cạnh | ✅ |
 | C46 Chọn một nơi → «Đi» | Đi từng ô, tới nơi thì vào nơi | ✅ một chặng Hạnh Lộ Trang → Nhạn Đài Thôn |
 | C47 «Bản đồ lớn» trong bản đồ ô | Mở bản đồ toàn cảnh cũ | ⬜ |
+| C48 Mở bản đồ | Ô to sẵn (màn cao khoảng chín ô); nút ＋ － đổi mức | ◐ mức mặc định đã xem ở 900 px |
+| C49 Nơi có người quen | Hình người quen cao cảnh giới nhất đứng cạnh làng, chấm «+n»; bạn đứng phía bên kia | ✅ |
+| C50 Người lạ / kẻ thù trên ô | Chấm số; viền đỏ khi có kẻ thù | ⬜ chưa thấy tận mắt chấm viền đỏ |
