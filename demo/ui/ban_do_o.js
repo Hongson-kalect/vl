@@ -97,7 +97,7 @@
     g.lineJoin = 'round'; g.globalAlpha = 0.75; for (const [l, d] of canhBiet()) { const z = DUONG[l] || DUONG.bo; g.strokeStyle = L[d[0]] || L[d[d.length - 1]] ? z[0] : '#a58a5f'; g.lineWidth = Math.max(2, s * 0.09); g.setLineDash(z[1]); g.beginPath(); d.forEach((i, k) => (k ? g.lineTo(X(i), Y(i)) : g.moveTo(X(i), Y(i)))); g.stroke(); } g.setLineDash([]); g.globalAlpha = 1; }
     if (V) V.tranhNoi(g, noi(), P);
     // thứ ngoài nơi
-    if (window.OCH) for (const x of OCH.ds()) { const a = X(x.o), b = Y(x.o); if (a > -s && b > -s && a < W + s && b < H + s && OCH.thay(x)) dau(g, x.loai, a, b, Math.max(8, Math.min(window.BDVE ? 17 : 99, s * 0.36))); }
+    if (window.OCH) for (const x of OCH.ds()) { const a = X(x.o), b = Y(x.o); if (a > -s && b > -s && a < W + s && b < H + s && OCH.thay(x)) dau(g, x.loai, a, b, Math.max(8, Math.min(window.BDVE ? 13 : 99, s * 0.36))); }
     // chỗ hái lẻ (4.4c, he/hai_le.js): dấu nhỏ, chỉ khi ô trong tầm nhìn
     if (window.HL) for (const i of ds) if (L[i] === 2 && HL.thay(i)) dauLe(g, HL.tai(i).kieu, X(i), Y(i), Math.max(4, Math.min(window.BDVE ? 9 : 99, s * 0.17)));
     if (window.TGO) for (const x of TGO.dauThu()) if (L[x.o] === 2) HTG.thu(g, X(x.o) - s * 0.25, Y(x.o) - s * 0.25, Math.max(4, Math.min(window.BDVE ? 9 : 99, s * 0.15)));

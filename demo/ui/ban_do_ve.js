@@ -57,16 +57,20 @@
     }
     g.setLineDash([]); g.globalAlpha = 1;
   };
-  // tranh và khổ đất (ô ngang × ô cao) của một nơi theo cỡ thế lực; nhỏ nhất 4 × 3 (người dùng 2026-12-27; số tạm)
-  const CO = { T1: [8, 6], T2: [7, 5], KDB: [6, 4], T3: [5, 4], T4: [4, 3], VY: [4, 3] };
-  const kieu = n => [/trại/i.test(n.ten) ? 'trai' : /^(T1|T2|KDB)$/.test(n.tier) ? 'thanh' : n.tier === 'T3' ? 'tran' : n.tier === 'VY' ? (/mộ|miếu|tự|cổ/i.test(n.ten) ? 'mieu' : 'hang') : 'thon', CO[n.tier] || CO.T4];
+  // tranh và khổ đất (ô ngang × ô cao) của một nơi theo cỡ thế lực; nơi có người ở nhỏ nhất 4 × 3, nơi hoang, trại, căn cứ ngầm nhỏ hơn
+  // (người dùng 2026-12-27; số tạm). ?noi=thang: bộ tranh chính diện để so
+  const CO = { T1: [8, 6], T2: [7, 5], KDB: [6, 4], T3: [5, 4], T4: [4, 3], VY: [2, 2] }, TRAI = [3, 2];
+  const BO = /[?&]noi=thang/.test(location.search) ? 'thang' : 'cheo';
+  const anhNoi = k => { const q = BO + '_' + k; let i = ANH[q]; if (!i) { i = ANH[q] = new Image(); i.onload = () => BDO.veSau && BDO.veSau(); i.src = 'ui/noi/' + q + '.webp'; } return i; };
+  const kieu = n => [/trại/i.test(n.ten) ? 'trai' : /^(T1|T2|KDB)$/.test(n.tier) ? 'thanh' : n.tier === 'T3' ? 'tran' : n.tier === 'VY' ? (/mộ|miếu|tự|cổ/i.test(n.ten) ? 'mieu' : 'hang') : 'thon', /trại/i.test(n.ten) || n.tier === 'KDB' ? TRAI : CO[n.tier] || CO.T4];
   V.kho = n => kieu(n)[1];
   // tranh nơi vẽ sau đường, trước các dấu (mỏ, thảo dược) để dấu không bị che; nơi phía trên vẽ trước
   V.tranhNoi = (g, ds, p) => {
     const { X, Y, s } = p;
     for (const z of ds.filter(z => z.k).sort((a, b) => Y(a.o) - Y(b.o))) {
-      const [k, [w, h]] = kieu(z.n), i = anh(k), ti = i.naturalWidth ? i.naturalWidth / i.naturalHeight : 1.5;
-      ve1(g, k, X(z.o), Y(z.o) + s * h / 2, s * Math.min(w * 1.2, Math.max(w, h * ti)), z.k === 2 ? 1 : 0.45);
+      const [k, [w, h]] = kieu(z.n), i = anhNoi(k); if (!i.complete || !i.naturalWidth) continue;
+      const ngang = s * Math.min(w * 1.2, Math.max(w, h * i.naturalWidth / i.naturalHeight)), cao = ngang * i.naturalHeight / i.naturalWidth;
+      g.globalAlpha = z.k === 2 ? 1 : 0.45; g.drawImage(i, X(z.o) - ngang / 2, Y(z.o) + s * h / 2 - cao, ngang, cao); g.globalAlpha = 1;
     }
   };
   V.noi = (g, z) => !!z.k;
@@ -147,7 +151,7 @@
   css.textContent = `
 html.gd #u-khung.co-bdve #u-odo{top:0}
 html.gd #u-khung.co-bdve :is(#u-ra,#u-hd,#u-tc,#u-nk){display:none!important}
-html.gd.qc #u-khung.co-bdve #qc-hang [data-qc=hd]{display:none}
+html.gd.qc #u-khung.co-bdve #qc-to [data-qc=hd]{display:none}
 html.gd #u-khung.co-bdve #u-top .chips{display:none}
 html.gd #u-khung.co-bdve #u-top{background:none;border:0;box-shadow:none;pointer-events:none}
 html.gd #u-khung.co-bdve #sm_mini{display:block!important;left:auto;bottom:auto;right:8px;top:8px;width:96px;height:96px;z-index:41}

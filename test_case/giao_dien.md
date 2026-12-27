@@ -243,3 +243,6 @@ Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên 
 | C54 Bản đồ: cỡ nơi | Làng khoảng 4×3 ô, trấn, thành to dần; tên nằm dưới tranh; người chơi cao một ô rưỡi | ✅ làng và kinh thành; ⬜ trấn, trại |
 | C55 Bấm vào khổ đất của một nơi | Chọn đúng nơi đó; bấm vào mỏ, thảo dược trên đó thì vẫn chọn được dấu | ◐ bấm mép phải làng: đúng |
 | C56 Nút góc | Góc trái trên còn «Nhật ký», «Tuỳ chọn»; góc phải dưới có «Hệ thống» (mở mô phỏng) | ✅ |
+| C57 Góc phải dưới | Một hàng: Công pháp, (Cảnh giới khi mở), Túi đồ, Hệ thống, Sang tháng; «Hành động» ở hàng trên khi đang trong nơi, ẩn trên bản đồ | ✅ 1600×900; ⬜ điện thoại |
+| C58 Nơi hoang, mỏ, bí cảnh | Hang, miếu, trại nhỏ hơn làng; dấu mỏ, bí cảnh nhỏ (dưới nửa ô) | ◐ xem hang; ⬜ trại |
+| C59 `?noi=thang` | Bản đồ dùng tranh nơi chính diện để so với bộ chéo | ✅ làng, kinh thành |

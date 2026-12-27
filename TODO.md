@@ -1659,3 +1659,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-27: bản đồ ô: chỉ vẽ người chơi (hình thử), HUD đè bản đồ, sương xám, dải chân dung quanh đây (C51–C53).
 - 2026-12-27: Làm lại đao cho nặng theo góp ý «gần như không khác kiếm»: goc_nang.js (dồn lực, lưỡi kéo người), thế vác đao, tấn rộng, lưỡi to hơn, 3 đòn riêng. Trang xem 158 động tác. Chờ người dùng xem rồi làm đoản.
 - [x] 2026-12-27: bản đồ ô: nơi chốn to theo cỡ, người cao 1,5 ô; bỏ «Mô phỏng» góc trái, trả «Hệ thống» góc phải (C54–C56).
+- [x] 2026-12-28: nút góc phải một hàng; nơi hoang nhỏ lại; bộ tranh nơi chính diện (t319, ?noi=thang) để so (C57–C59). Chờ chọn chéo / chính diện.

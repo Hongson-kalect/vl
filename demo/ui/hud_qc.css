@@ -119,3 +119,7 @@ html.qc #u-khung #gdpho .tabs button.on{font-weight:600}
 @media(min-width:1500px) and (min-height:760px){html.qc :is(#qc-sach,#gd-trai){--n:58px}html.qc :is(#qc-sach em,#u-khung #gd-trai em){font-size:11.5px;line-height:14px}html.qc #u-khung #gd-trai img{padding:12px}html.qc #gd-noi{left:156px;top:24px}html.qc #u-khung #u-nk{top:96px}html.qc #gdpho .tabs{top:6px}html.qc #u-khung #gdpho .tabs button{font-size:15px;line-height:20px;padding:4px 12px}}
 /* «Hệ thống» (mô phỏng) đã có ở hàng nút góc phải dưới (người dùng 2026-12-27) */
 html.qc #gd-trai [data-u=mp]{display:none}
+/* một hàng mục thường trực ở đáy, hành động ở hàng trên */
+html.qc #qc-to{right:12px}
+html.qc #u-khung #qc-hang [data-qc=thang] span{border-color:#e0c36a}
+html.qc #u-khung #qc-hang button:disabled{opacity:.45}

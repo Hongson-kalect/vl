@@ -8,14 +8,15 @@
   const kh = U.el.khung, E = id => { const e = document.createElement('div'); e.id = id; kh.appendChild(e); return e; };
   const nut = (k, ic, ten) => `<button data-qc="${k}" title="${ten}"><span><img src="xem/truyen/ic_${ic}.webp" alt="" draggable="false"></span><em>${ten}</em></button>`;
   const hang = E('qc-hang'), to = E('qc-to'), ten = E('qc-ten'), sach = E('qc-sach');
-  hang.innerHTML = nut('hd', 'quyen', 'Hành động') + nut('kn', 'cong_phap', 'Công pháp') + nut('cg', 'tu_hanh', 'Cảnh giới') + nut('tui', 'tui_do', 'Túi đồ');
-  to.innerHTML = nut('mp', 'thien_co', 'Hệ thống') + nut('thang', 'thang', 'Sang tháng');
+  // hàng dưới: các mục thường trực; hàng trên: hành động và nút đặc biệt (người dùng 2026-12-27)
+  hang.innerHTML = nut('kn', 'cong_phap', 'Công pháp') + nut('cg', 'tu_hanh', 'Cảnh giới') + nut('tui', 'tui_do', 'Túi đồ') + nut('mp', 'thien_co', 'Hệ thống') + nut('thang', 'thang', 'Sang tháng');
+  to.innerHTML = nut('hd', 'quyen', 'Hành động');
   sach.innerHTML = nut('nk', 'nhat_ky', 'Nhật ký');
   hang.onclick = to.onclick = e => {
     const b = e.target.closest('[data-qc]'); if (!b) return; const k = b.dataset.qc;
     if (k === 'hd') {
       e.stopPropagation(); U.el.hd.click(); const pop = document.getElementById('u-pop');     // danh sách hành động nổi ngay trên hàng nút
-      if (pop && pop.classList.contains('mo')) { pop.style.left = (kh.clientWidth - pop.offsetWidth - 10) + 'px'; pop.style.top = Math.max(8, kh.clientHeight - pop.offsetHeight - hang.offsetHeight - 14) + 'px'; }
+      if (pop && pop.classList.contains('mo')) { pop.style.left = (kh.clientWidth - pop.offsetWidth - 10) + 'px'; pop.style.top = Math.max(8, kh.clientHeight - pop.offsetHeight - hang.offsetHeight - to.offsetHeight - 20) + 'px'; }
     }
     else if (k === 'thang') { if (!S.dang) NUTHD.sangThang(); }
     else if (k === 'cg') { U.st.tabHs = 'canh_gioi'; U.st.cgXem = ''; U.mo('hs'); }
@@ -62,6 +63,6 @@
     ve0.apply(this, arguments); if (typeof S === 'undefined' || !S || !S.hero) return;
     trangThai();
     const t = S.hero.ten || S.ten || 'Bạn'; if (ten.textContent !== t) ten.textContent = t;
-    const m = to.querySelector('[data-qc="thang"]'); if (m) m.disabled = !!S.dang;
+    const m = hang.querySelector('[data-qc="thang"]'); if (m) m.disabled = !!S.dang;
   };
 })();
