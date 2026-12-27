@@ -9,6 +9,7 @@
     ['nha_kho', 'Kho nhà', taiNha, /^(an:|cat:|rut:)/],
     ['nha_xay', 'Sửa sang, xây dựng', taiNha, /^(nang|xay:|ltxay)/],
     ['nha_thue', 'Bảng tuyển gia đinh', taiNha, /^(thue:|treo:|gobang:|nhan:)/],
+    ['nha_sai', 'Sai người hầu', taiNha, /^(vsai:|vmua:|vban|vtin)/],
     ['nha_vuon', 'Làm vườn', taiNha, /^(vhat|vgieo|vchon:|vbon|vdoi:|vlay|vo$|vmoi)/],
     ['nha_dat', 'Mua bán nhà', cho, /^(mua$|ban$)/],
     ['nha_xin', 'Làm công, ở nhờ', cho, /^(xin_lam:|xin_hau:|ung:|qn_o:|lamviec)/],

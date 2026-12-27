@@ -172,13 +172,10 @@
       const bang = [...goc.querySelectorAll('.tb-dong')];   // bảng tuyển đang treo: duyệt người ngay trong menu
       if (bang.length) the('Đơn xin việc', '').append(...bang);
       const sai = the('Phân việc', '');
-      const coHau = ng.some(k => k.startsWith('hau'));
-      hangNut(sai, lay(/^(vsai:|vmua:|vban|vtin)/), 'Sai người hầu');
-      if (!coHau) sai.insertAdjacentHTML('beforeend', '<p class="nha-nhan">Chưa có người hầu để sai.</p>');
-      else if (h.sai) sai.insertAdjacentHTML('beforeend', '<p class="nha-nhan">Người hầu đang đi, tháng sau về.</p>');
-      else if (S.node !== h.nut) sai.insertAdjacentHTML('beforeend', '<p class="nha-nhan">Về nhà mới sai được.</p>');
+      if (h.sai) sai.insertAdjacentHTML('beforeend', '<p class="nha-nhan">Người hầu đang đi, tháng sau về.</p>');   // sai người hầu: ở «Nhà của bạn» trên bản đồ (nha_ngoai.js)
       hangNut(sai, lay(/^ttchu:/), 'Tuỳ tùng theo ai');
       hangNut(sai, lay(/^hoc:/), 'Gia sư dạy ai');
+      if (sai.children.length === 1) sai.remove();
       // đề xuất của người nhà, quỹ chung, ở nhờ, việc đang làm thuê: giữ nguyên dòng chữ kèm nút
       const khac = [...new Set(lay(/^(qn_(?!o:)|xin_du|xin_nua|xin_khong|nghilam)/).map(b => b.closest('.row, .m') || b))].filter(x => !x.closest('.nha-the'));
       if (khac.length) the('Việc trong nhà', '').append(...khac);

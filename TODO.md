@@ -1642,3 +1642,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-27: bảng tuyển thêm mặc cả giá + tính đúng giá mất 30 % tinh lực. Chờ chốt lương gốc gia sư (không ai xin) và hộ viện (quá đông).
 - [2026-12-27] Nhân vật 3D: đòn kiếm lấy đà từ trái (chém lên, chéo xuống, quét ngang), chỗ nối tự chọn bên gần kiếm; thêm 25 động tác vào DANH-SACH. Chờ xem.
 - [x] 2026-12-27: việc ở bản đồ trong tab Đạo tu chuyển ra địa điểm (demo/ui/viec_ngoai.js, test C34–C36). Để hỏi: người hầu mua/bán/hỏi tin từ menu Nhà.
+- [x] 2026-12-27: lệnh sai người hầu chuyển khỏi menu về «Nhà của bạn» (test C37).
