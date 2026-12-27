@@ -180,6 +180,7 @@
     kh = DIO.lo(); if (U.veTop) U.veTop(); veTt(); veSau(); setTimeout(() => nhip(ma), CF.nhip);
   };
   BDO.di = (o, an) => { if (o != null) sel = o; if (sel == null || sel === DIO.o()) return; bao = ''; const k = DIO.chan(); if (k) { bao = k; return veTt(); } if (S.o_den !== sel || an) DIO.dat(sel, an); khAn = null; if (U.st.ngan) U.ngan.dong(); chay = Date.now(); nhip(chay); };
+  BDO.chon = o => { sel = o === DIO.o() ? null : o; bao = ''; tinhKh(); veTt(); veSau(); };
   BDO.dung = () => { if (chay) { chay = 0; luu(); bao = t('dung.tay'); if (typeof render === 'function') render(); } };
   BDO.motO = (dx, dy) => { if (chay) return BDO.dung(); const o = DIO.o(), j = OBD.so(OBD.cot(o) + dx, OBD.hang(o) + dy); if (j < 0) return; const r = DIO.buoc(j); if (r.ok) luu(); sel = S.o_den != null ? S.o_den : null; if (r.ok && S.o_den != null) DIO.dat(S.o_den, S.o_an); cam = null; veCho(); if (r.ok && r.nut) mo = false; bao = r.ok ? r.dung || '' : LY(r); if (typeof render === 'function') render(); };
   DIO.sauBuoc = r => { luu(); bao = r.ok ? r.dung || '' : LY(r); cam = null; if (r.ok && !r.dung && S.o_den != null) { sel = S.o_den; mo = true; chay = Date.now(); const ma = chay; setTimeout(() => nhip(ma), CF.nhip); } else if (r.ok && r.nut) mo = false; };   // qua trạm / cổng xong thì đi tiếp chuyến dở
@@ -187,7 +188,7 @@
   BDO.dong = () => { if (DIO.ngoai()) return; mo = false; chay = 0; sel = null; kh = null; bao = ''; BDO.ve(); };
   BDO.dangMo = () => el.classList.contains('mo');
   BDO.ve = () => {
-    const hien = !!S.node && !!S.hero && !S.chet && (mo || DIO.ngoai()), cu = BDO.dangMo(); el.classList.toggle('mo', hien); U.el.khung.classList.toggle('co-odo', hien); if (!hien) return;
+    const hien = !!S.node && !!S.hero && !S.chet && (mo || DIO.ngoai()), cu = BDO.dangMo(); el.classList.toggle('mo', hien); U.el.khung.classList.toggle(window.BDVE ? 'co-bdve' : 'co-odo', hien); if (!hien) return;
     dat(); if (!cu || !cam) { cam = null; veCho(); if (sel == null && S.o_den != null) sel = S.o_den; } if (sel === DIO.o()) sel = null; if (!chay) tinhKh(); veTt(); veSau();
   };
 

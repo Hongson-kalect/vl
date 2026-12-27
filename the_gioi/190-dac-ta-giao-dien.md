@@ -175,6 +175,7 @@ Mẫu bấm được: `demo/xem/mau_giao_dien.html` (cảnh `mau_2d.js`, menu `m
 - *Trong nơi:* mỗi địa điểm là một lô có sân, tường rào, cổng, mái. Dựng khối thô đúng góc rồi cho máy vẽ tô (`tools/anh/t299`), nên mọi nhà cùng góc và thay được từng cái.
 - *Nơi có nhiều địa điểm:* hàm `xep()` chia thành khu × dãy phố, chọn lô vừa khít, dư thì chia làm khe. Kéo để xem; bấm bản đồ nhỏ để nhảy; **Danh sách nơi** xếp theo nhóm (có việc cho bạn, mua bán, chế tác, ăn ở, quyền thế), bấm thì nhảy tới và mở hộp của nơi đó. Mẫu thử 40 địa điểm; nơi đông nhất trong dữ liệu là 33.
 - *Bản đồ lớn:* địa hình vẽ nhạt (trong tầm 62 %, rìa 40 %, ngoài 20 %, tạm), không phủ tối. Nơi chốn vẽ to hơn cụm ô 1,4–1,9 lần. Ô có người: có người thân thì vẽ người **cảnh giới cao nhất** trong số người thân [Claude hiểu chữ «cao nhất»], kèm «+n»; không có người thân thì chỉ một vòng tròn ghi số người.
+  > Đổi 2026-12-27 (người dùng): bản đồ ô phủ sương xám kín chỗ chưa thấy như Quỷ Cốc Bát Hoang; trên ô chỉ vẽ người chơi, người khác là chấm số; HUD đè lên bản đồ, dải chân dung ở đầu (`demo/ui/ban_do_ve.js`).
 - *Trận:* nhân vật nhỏ, quái nhỏ nhưng đông, con chúa to; thanh máu, nội lực, thuốc, chiêu gom một thanh dưới giữa. Cần sửa hướng của 7.2: xem «Kéo theo».
 
 ### 4.0a26 Bản 31 [ND 2026-12-25]: thử phương án đen trắng (chờ người dùng so)

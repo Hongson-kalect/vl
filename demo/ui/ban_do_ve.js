@@ -16,17 +16,20 @@
     rung_ram: [[0.82, 'rung', 1.25]], rung: [[0.5, 'rung', 1.15], [0.68, 'tung_1', 0.75]], thao_nguyen: [[0.22, 'co', 0.65]], dong_bang: [[0.07, 'tung_1', 0.65], [0.13, 'tre_2', 0.65], [0.26, 'co', 0.6]],
     sa_mac: [[0.1, 'cum_da_1', 0.6]], hoang_mac: [[0.18, 'cum_da_1', 0.65]], dam_lay: [[0.4, 'co', 0.7]], ven_bien: [[0.12, 'co', 0.6]], dao: [[0.2, 'tung_1', 0.7]], oc_dao: [[0.3, 'tre_2', 0.7]]
   };
-  const mo = l => (l === 2 ? 1 : l ? 0.62 : 0.22);   // trong tầm / đã thấy / chưa tới (190 §4.0a: vẽ nhạt, không phủ tối)
+  const SUONG = '#8d8f8a';   // chưa thấy: phủ xám kín ô như Quỷ Cốc Bát Hoang (người dùng 2026-12-27, thay «vẽ nhạt» của 190)
 
   V.dat = (g, p) => {
     const { W, H, s, ds, L, X, Y } = p;
-    g.fillStyle = '#d3d3bb'; g.fillRect(0, 0, W, H);
-    for (const i of ds) { if (!L[i]) continue; g.globalAlpha = L[i] === 2 ? 0.75 : 0.4; g.fillStyle = NEN[OBD.dia(i).id] || '#c9ccb0'; g.fillRect(X(i) - s / 2, Y(i) - s / 2, s + 0.6, s + 0.6); }
-    g.globalAlpha = 1;
-    g.strokeStyle = 'rgba(74,64,44,.13)'; g.lineWidth = 1; g.beginPath();
+    g.fillStyle = SUONG; g.fillRect(0, 0, W, H);
+    for (const i of ds) {
+      if (!L[i]) continue; const x = X(i) - s / 2, y = Y(i) - s / 2;
+      g.fillStyle = '#e4e3d2'; g.fillRect(x, y, s + 0.6, s + 0.6); g.globalAlpha = 0.6; g.fillStyle = NEN[OBD.dia(i).id] || '#c9ccb0'; g.fillRect(x, y, s + 0.6, s + 0.6); g.globalAlpha = 1;
+      if (L[i] === 1) { g.fillStyle = 'rgba(96,98,94,.5)'; g.fillRect(x, y, s + 0.6, s + 0.6); }
+    }
+    g.strokeStyle = 'rgba(40,38,30,.16)'; g.lineWidth = 1; g.beginPath();
     for (const i of ds) { const x = X(i) - s / 2, y = Y(i) - s / 2; g.moveTo(x, y + s); g.lineTo(x, y); g.lineTo(x + s, y); } g.stroke();
     // sông: nối các ô nước kề nhau, ba lớp nét
-    const ho = i => OBD.dia(i).id === 'ho', bo = i => ho(i) || OBD.ke(i).some(ho), nc = i => i >= 0 && (OBD.dia(i).nuoc || ho(i)), P = new Path2D();
+    const ho = i => OBD.dia(i).id === 'ho', bo = i => ho(i) || OBD.ke(i).some(ho), nc = i => i >= 0 && L[i] && (OBD.dia(i).nuoc || ho(i)), P = new Path2D();
     for (const i of ds) { if (!nc(i)) continue; const c = OBD.cot(i), h = OBD.hang(i), dg = OBD.so(c + 1, h), dn = OBD.so(c, h + 1), t = [dg, dn]; if (!nc(dg) && !nc(dn)) t.push(OBD.so(c + 1, h + 1)); if (!nc(OBD.so(c - 1, h)) && !nc(dn)) t.push(OBD.so(c - 1, h + 1)); for (const j of t) if (nc(j) && !(bo(i) && bo(j))) { P.moveTo(X(i), Y(i)); P.lineTo(X(j), Y(j)); } }
     g.lineCap = g.lineJoin = 'round';
     for (const [m, w] of [['#7f9aa0', 0.66], ['#9db7bb', 0.52], ['#bdd0ce', 0.2]]) { g.strokeStyle = m; g.lineWidth = s * w; g.stroke(P); }
@@ -35,10 +38,10 @@
   V.cay = (g, p) => {
     const { ds, L, X, Y, s, tranh } = p;
     for (const i of ds) {
-      if (tranh.has(i)) continue; const d = OBD.dia(i); if (d.nuoc || d.id === 'ho') continue;
+      if (!L[i] || tranh.has(i)) continue; const d = OBD.dia(i); if (d.nuoc || d.id === 'ho') continue;
       const c = OBD.cot(i), h = OBD.hang(i), r = bam(c, h), hang = (CAY[d.id] || []).find(z => r < z[0]); if (!hang) continue;
       const q = bam(c * 7, h * 3), k = hang[1] === 'nui' ? 'nui' + (1 + Math.floor(q * 3)) : hang[1] === 'rung' ? 'rung' + (1 + Math.floor(q * 2)) : hang[1];
-      ve1(g, k, X(i) + (q - 0.5) * s * 0.35, Y(i) + s * 0.45, s * hang[2] * (0.85 + bam(h, c) * 0.3), mo(L[i]) * 0.92);
+      ve1(g, k, X(i) + (q - 0.5) * s * 0.35, Y(i) + s * 0.45, s * hang[2] * (0.85 + bam(h, c) * 0.3), L[i] === 2 ? 0.92 : 0.55);
     }
   };
   V.duong = (g, canh, p) => {
@@ -57,21 +60,12 @@
   // tranh và bề ngang (theo cỡ ô) của một nơi
   const kieu = n => (/trại/i.test(n.ten) ? ['trai', 1.9] : /^(T1|T2|KDB)$/.test(n.tier) ? ['thanh', 3.1] : n.tier === 'T3' ? ['tran', 2.5] : n.tier === 'VY' ? [/mộ|miếu|tự|cổ/i.test(n.ten) ? 'mieu' : 'hang', 1.5] : ['thon', 2.1]);
   V.noi = (g, z, x, y, s) => { if (!z.k) return false; const [k, w] = kieu(z.n); ve1(g, k, x, y + s * 0.55, s * w, z.k === 2 ? 1 : 0.45); return true; };
-  // hình người: cả người ghép từ chân dung của chính họ (ghep2 'toan'), dựng một lần rồi giữ
-  const HINH = new Map();
-  const hinh = p => {
-    const k = String(p.id); let c = HINH.get(k);
-    if (c === undefined && window.Ghep2 && window.NpcCD) {
-      HINH.set(k, c = null); if (!p.cd) NpcCD.gan(p);
-      Ghep2.ve(p, 'toan').then(cv => { HINH.set(k, cv); BDO.veSau(); }).catch(() => {});
-    }
-    return c;
-  };
-  const veHinh = (g, p, x, chan, h) => { const c = p && hinh(p); if (c) { const w = h * c.width / c.height; g.drawImage(c, x - w / 2, chan - h, w, h); } return !!c; };
+  // người chơi: hình thử của mẫu, chờ bộ nhân vật riêng; người khác chỉ hiện chấm số (người dùng 2026-12-27)
   V.ban = (g, x, y, s) => {
     g.strokeStyle = '#a8321f'; g.lineWidth = 2; g.strokeRect(x - s / 2 + 1, y - s / 2 + 1, s - 2, s - 2);
     const oNoi = window.DIO && !DIO.ngoai();   // đang ở trong một nơi: đứng lệch sang phải, khỏi che làng
-    veHinh(g, typeof S !== 'undefined' && S.hero, x + (oNoi ? s * 0.75 : 0), y + s * 0.46, s * 1.25);
+    const nu = typeof S !== 'undefined' && S.hero && S.hero.gioi === 'nu';
+    ve1(g, nu ? 'tay_khong.nu.dung_im' : 'kiem.nam.dung_im', x + (oNoi ? s * 0.7 : 0), y + s * 0.46, s * (nu ? 0.55 : 0.8));
   };
   // chấm số người (người dùng): nhỏ, mờ; viền xanh có người quen, đỏ có kẻ thù (cả hai thì đỏ)
   const QUEN = 20, THU = 50, VIEN = { ban: '#3f8f3a', thu: '#c0291a' };   // như gd_pho.js (tạm)
@@ -92,14 +86,14 @@
     const { L, X, Y, s, ds } = p, T = V.theoO(L), thay = new Set(ds), toi = DIO.o();
     for (const [o, ng] of T.O) {
       if (!thay.has(o)) continue;
-      const quen = ng.filter(z => (z.hc || 0) >= QUEN || (z.th || 0) >= THU).sort((a, b) => (b.nac || 0) - (a.nac || 0)), qh = ng.some(z => (z.th || 0) >= THU) ? 'thu' : quen.length ? 'ban' : '';
-      const oNoi = T.noi.has(o), x = X(o) - (oNoi || o === toi ? s * 0.62 : 0), y = Y(o);
-      // có người quen: vẽ người cảnh giới cao nhất trong số đó, còn lại ghi số
-      if (quen.length && veHinh(g, quen[0], x, y + s * 0.42, s * 1.1)) { if (ng.length > 1) cham(g, x - s * 0.3, y - s * 0.5, '+' + (ng.length - 1), qh, s); }
-      else cham(g, x, oNoi ? y - s * 0.42 : y + s * 0.1, String(ng.length), qh, s);
+      const qh = ng.some(z => (z.th || 0) >= THU) ? 'thu' : ng.some(z => (z.hc || 0) >= QUEN) ? 'ban' : '';
+      const goc = T.noi.has(o) || o === toi, x = X(o) - (goc ? s * 0.4 : 0), y = Y(o);
+      cham(g, x, goc ? y - s * 0.42 : y + s * 0.1, String(ng.length), qh, s);
       if (T.danh.has(o) && BDO.HTG) BDO.HTG.danh(g, X(o) + s * 0.34, y - s * 0.34, Math.max(5, Math.min(10, s * 0.14)));
     }
+    V.dai();
   };
+
   // nhãn tên nơi: hộp giấy trắng viền mực
   V.nhan = (g, ch, x, y, w, f) => { g.fillStyle = 'rgba(253,250,240,.95)'; g.strokeStyle = '#3a2e1d'; g.lineWidth = 1; g.beginPath(); g.roundRect(x - 6, y - f * 0.75, w + 12, f * 1.5, 5); g.fill(); g.stroke(); g.fillStyle = '#231b10'; g.fillText(ch, x, y + 1); };
 
@@ -108,9 +102,55 @@
   BDO.CF.muc = BDO.CF.co.reduce((m, v, i, a) => (Math.abs(v - innerHeight / 9) < Math.abs(a[m] - innerHeight / 9) ? i : m), 0);
 
   // ---------- bản đồ ô là bản đồ chính ----------
+  // người quanh đây: đang ở trong nơi thì là người của nơi, đang ngoài đường thì người cùng ô và ô kề
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const quanh = () => (DIO.ngoai() ? (window.TGO ? TGO.quanhDay().map(x => x.p) : []) : NPCS.filter(p => p && !p.chet && p.node === S.node))
+    .sort((a, b) => ((b.th || 0) >= THU) - ((a.th || 0) >= THU) || (b.hc || 0) - (a.hc || 0)).slice(0, 30);
+  // cảnh giới chỉ ghi khi sổ tay đã biết, như hồ sơ
+  const cg = p => { const c = window.STY && STY.ve(p).cg; return c && window.CG ? CG.nhan(c.v).split(/ [-–·] /)[0] : ''; };
+  let hopDai = null, khoaDai = null;
+  V.dai = () => {
+    const goc = document.querySelector('#u-odo .l'); if (!goc) return;
+    if (!hopDai) {
+      hopDai = document.createElement('div'); hopDai.className = 'quanh'; hopDai.setAttribute('aria-label', 'Người quanh đây'); goc.appendChild(hopDai);
+      hopDai.addEventListener('wheel', e => { e.preventDefault(); e.stopPropagation(); hopDai.scrollLeft += e.deltaY + e.deltaX; }, { passive: false });
+      hopDai.addEventListener('pointerdown', e => e.stopPropagation());
+      hopDai.onclick = e => {
+        e.stopPropagation(); const b = e.target.closest('button'); if (!b) return; const id = +b.dataset.ng;
+        if (DIO.ngoai()) { const x = TGO.quanhDay().find(z => z.p.id === id); if (x) BDO.chon(x.o); return; }
+        BDO.dong(); if (window.GDPHO) GDPHO.gap(id);
+      };
+    }
+    const ds = quanh(), khoa = ds.map(p => [p.id, cg(p), (p.hc || 0) >= QUEN, (p.th || 0) >= THU].join(':')).join();
+    if (khoa === khoaDai) return; khoaDai = khoa;
+    hopDai.innerHTML = ds.map(p => `<button data-ng="${p.id}" data-qh="${(p.th || 0) >= THU ? 'thu' : (p.hc || 0) >= QUEN ? 'ban' : ''}" title="${esc(p.ten + (p.cv ? ' · ' + p.cv : ''))}"><span class="mm">${window.cdFull ? `<span class="cdp" data-cd="${p.id}" data-k="bust"></span>` : ''}</span><b><span>${esc(p.ten)}</span><i>${esc(cg(p))}</i></b></button>`).join('');
+  };
+
   V.goc = U.bd.mo.bind(U.bd);
   U.bd.mo = id => BDO.mo(id);
   const css = document.createElement('style');
-  css.textContent = 'html.gd.qc #u-odo .cn{left:84px}';   // chừa nút «Nhật ký» ở góc trên
+  // HUD của màn chính đè lên bản đồ (chân dung, ba thanh, hàng nút góc), ô tin dời sang phải
+  css.textContent = `
+html.gd #u-khung.co-bdve #u-odo{top:0}
+html.gd #u-khung.co-bdve :is(#u-ra,#u-hd,#u-tc,#u-nk){display:none!important}
+html.gd.qc #u-khung.co-bdve #qc-hang [data-qc=hd]{display:none}
+html.gd #u-khung.co-bdve #u-top .chips{display:none}
+html.gd #u-khung.co-bdve #u-top{background:none;border:0;box-shadow:none;pointer-events:none}
+html.gd #u-khung.co-bdve #sm_mini{display:block!important;left:auto;bottom:auto;right:8px;top:8px;width:96px;height:96px;z-index:41}
+html.gd #u-khung.co-bdve #gd-noi{display:none}
+html.gd.qc #u-khung.co-bdve #u-odo .cn{left:176px}
+html.gd #u-khung.co-bdve #u-odo .tt{left:auto;bottom:auto;right:8px;top:114px;width:min(270px,30%);max-height:calc(100% - 250px)}
+html.gd #u-khung.co-bdve #u-odo .cg{right:112px}
+#u-odo .quanh{position:absolute;left:50%;top:6px;transform:translateX(-50%);display:flex;gap:4px;max-width:min(560px,calc(100% - 560px));overflow-x:auto;scrollbar-width:none;padding:4px;background:rgba(38,32,24,.82);border-radius:8px}
+#u-odo .quanh:empty{display:none}
+html.gd #u-khung #u-odo .quanh button{flex:none;width:76px;height:96px;min-width:0;padding:0;border:1px solid #e9dcbc88;border-radius:4px;background:#e9e9df;position:relative;overflow:hidden}
+html.gd #u-khung #u-odo .quanh button[data-qh=ban]{border:2px solid #3f8f3a}
+html.gd #u-khung #u-odo .quanh button[data-qh=thu]{border:2px solid #c0291a}
+#u-odo .quanh .mm{position:absolute;left:0;right:0;top:0;height:68px}
+#u-odo .quanh .mm>*{display:block;width:100%;height:100%}
+#u-odo .quanh b{position:absolute;left:0;right:0;bottom:0;height:24px;font:600 9.5px/1.2 Alegreya,serif;color:#f4eedd;background:#231b10;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+#u-odo .quanh b :is(span,i){display:block;width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#u-odo .quanh b i{font-style:normal;font-weight:400;font-size:8.5px;color:#e8c46a}
+@media(max-height:500px){#u-odo .quanh{display:none}}`;
   document.head.appendChild(css);
 })();

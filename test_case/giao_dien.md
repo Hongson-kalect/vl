@@ -235,5 +235,8 @@ Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên 
 | C46 Chọn một nơi → «Đi» | Đi từng ô, tới nơi thì vào nơi | ✅ một chặng Hạnh Lộ Trang → Nhạn Đài Thôn |
 | C47 «Bản đồ lớn» trong bản đồ ô | Mở bản đồ toàn cảnh cũ | ⬜ |
 | C48 Mở bản đồ | Ô to sẵn (màn cao khoảng chín ô); nút ＋ － đổi mức | ◐ mức mặc định đã xem ở 900 px |
-| C49 Nơi có người quen | Hình người quen cao cảnh giới nhất đứng cạnh làng, chấm «+n»; bạn đứng phía bên kia | ✅ |
+| C49 Bản đồ: người trên ô | Chỉ người chơi hiện hình (hình thử); người khác là chấm số | ✅ |
 | C50 Người lạ / kẻ thù trên ô | Chấm số; viền đỏ khi có kẻ thù | ⬜ chưa thấy tận mắt chấm viền đỏ |
+| C51 Bản đồ: HUD | Chân dung, ba thanh, nút góc, Nhật ký hiện đè lên bản đồ; ô tin nằm bên phải | ✅ 1600×900 |
+| C52 Bản đồ: sương | Chưa thấy phủ xám kín, đã thấy xám nhẹ, trong tầm sáng | ✅ (xám nhẹ ◐) |
+| C53 Dải chân dung | Người quanh đây ở đầu màn, viền xanh/đỏ, chỉ ghi cảnh giới đã biết; bấm thì nói chuyện | ✅ trong nơi; ⬜ ngoài đường |
