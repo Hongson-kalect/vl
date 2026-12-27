@@ -207,5 +207,6 @@ Chưa làm: chưa hiện khi đã vào trong nhà; nơi đã có người thật
 | C20 | Mở menu nhân vật (tab Tổng quan) | Ba cột: khung Thân thế + Người đời bên trái, nhân vật giữa, khung Sức chiến + Trạng thái bên phải; cột mục còn 4 nút (bỏ «Chỉ số») | ✅ |
 | C21 | Bấm «Xem mọi chỉ số» | Tab «Sức mạnh»: khung Thanh chính, Căn cốt (◆ chính, ◇ phụ), Chiến đấu, Tu hành, Nghề; tab «Tư chất»: Hành, Binh khí có thanh theo trần; bấm «Nhân vật» để về | ✅ |
 | C22 | Bấm «Phong thái» | Popup đồ ẩn thân, thế lực, binh khí tu, thể hiện; bấm «Mặc đồ ẩn thân» thì tấn công, phòng ngự giảm | ✅ |
+| C23 | Mở menu Nhân vật, Nhà và tiền, Cảnh giới | Tab ngang nằm đáy ngăn; đỉnh khung nội dung ngang đỉnh cột mục trái | ✅ |
 
 Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên nơi khi mới mở; đèn lồng rộng quá với tên ngắn. Chưa làm: tham ngộ công pháp chọn loại (tăng theo tu luyện / chiến đấu / lượt dùng), đồ ẩn thân thành trang bị của thế lực ám sát.

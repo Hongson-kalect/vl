@@ -1632,3 +1632,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-27] Nút «Thuộc tính» vào trong khung hồ sơ, ô chọn ở Nhân vật đổi kiểu; kiểm: canh_thu 58/58, bot không lỗi.
 - [2026-12-27] Bỏ nút «Quan hệ» góc phải dưới (đã có trong menu nhân vật).
 - [2026-12-27] Màn Nhân vật theo bố cục B (khung ô, nút «Xem mọi chỉ số», popup «Phong thái»); màn chỉ số dựng lại thành khung, hai tab Sức mạnh / Tư chất.
+- [2026-12-27] Tab ngang trong menu chuyển xuống đáy, nội dung căn lên ngang cột mục trái.

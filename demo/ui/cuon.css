@@ -494,3 +494,10 @@ html.gd #u-ngan .cs-chat .cs-o span{flex:0 0 96px}html.gd #u-ngan .cs-chat .cs-o
   html.gd #u-ngan .cs-o i{flex-basis:50px;height:5px}html.gd #u-ngan .cs-chat .cs-o span{flex-basis:64px}
 }
 html.gd #u-ngan .nv-don{margin:3px 0 0;font-size:12.5px;line-height:1.3;color:#6b5128;text-align:center}
+
+/* Tab ngang nằm đáy ngăn; nội dung bắt đầu ngang đỉnh cột mục trái */
+html.gd #u-ngan .gd-nd>.gd-tabs,html.gd #u-ngan .gd-than>.gd-tabs{order:9;padding:8px 0 0;border-bottom:0;border-top:1px solid #2a221933}
+html.gd #u-ngan .gd-than>.gd-tabs{margin-top:auto}
+html.gd #u-ngan .nv-tq .nv-cot{justify-content:flex-start}
+html.gd #u-ngan .gd-than>.cs-man{margin:0;align-content:start}
+@media(max-height:500px){html.gd #u-ngan .gd-nd>.gd-tabs,html.gd #u-ngan .gd-than>.gd-tabs{padding:3px 0 0}}
