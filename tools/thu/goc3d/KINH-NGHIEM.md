@@ -105,5 +105,8 @@ Người dùng nhìn chuyển động ra lỗi mà ảnh tĩnh không lộ (rung
 - Tay đang mở mà sắp nắm chuôi: xoay bàn tay dần trong 0,17 giây trước khi nắm, không thì lật 152 độ ngay khung nắm.
 - Lòng bàn tay đổi từ ngửa hoặc úp sang đẩy ra trước: đi qua phía TRONG (ngón cái lên) như người thật. Đi vòng phía ngoài là quá 180 độ, cẳng tay lật 150 độ.
 - Ngón tay phải dựng đứng (ấn, chưởng, phủ nắm đấm) thì mở kênh `Rc`, `Lc`; ngón tay không tự dựng theo cẳng tay.
+- Rút kiếm bắt đầu tay không nhưng kết thúc ĐANG CẦM KIẾM: `laQuyen` phải biết, không thì bấm đi ngay sau đó là kiếm biến mất. Động tác nào đổi trạng thái cầm vũ khí đều phải đo nối sang đi, chạy, lùi.
+- Thế tụ khí ở hông: xoay thân đủ rồi thì đặt hai tay trước mặt hông, đừng kéo ra sau lưng; tay khuất sau thân nhìn như cụt vai.
+- Vác kiếm lên vai: đo khoảng hở lưỡi với vai (dưới 8 cm), hạ bằng cách ngả lưỡi nằm ngang hơn (`goc`), đừng hạ tay.
 - Ngồi khoanh chân: hông thấp hơn cổ chân, bàn chân nằm nghiêng (`Rs`, `Ls`), gối mở ngang (`Ro`, `Lo` cùng `Rq`, `Lq`). Để bàn chân đặt phẳng thì người lơ lửng khoảng 10 cm; đo điểm thấp nhất của lưới đùi.
 

@@ -52,7 +52,7 @@
 ## Việc tiếp
 1. Chờ góp ý từng đòn của đợt 2, sửa theo kho ghi chú.
 2. Áo: người dùng chưa chọn hướng; hỏi khi tới lượt.
-3. Lô 1 xong 2026-12-27 (4 đòn trái + 6 đòn kiếm). Lô 2 xong cùng ngày: nện cả cây, xoay chéo liên hoàn, xoay né, hai thế thở cầm kiếm (`goc_chieu.js`); hai thế thở tay không, vận khí, xoay đấm lưng tay, chưởng một tay (`goc_can.js`, `lap` = đoạn lặp, `xo()` = xoay cả tư thế). Lô 3 xong cùng ngày: đi hùng hổ (`goc_di.js`); rút, cất kiếm (`goc_can.js` + vỏ ở `goc_vo.js`, vỏ hiện chỉ có trong hai động tác này); chưởng hai tay, kết ấn, điểm chỉ, ôm quyền chào, quỳ thở dốc, uống đan, ngồi vận công (`goc_can.js`). Phần 1 đủ. **Lô 3 còn dở:** đã sửa theo hai Sonnet nhưng chưa đo lại phần nối, chưa soát lại, chưa mở thử trang xem, chưa quay lại video (`tai/lo3.mp4` là bản trước khi sửa), chưa cập nhật artifact (nhớ thêm `goc_vo.js`). Kế sau đó: lô 4 = 10 động tác của phần 2 (còn 21). Làm tiếp theo lô 10, thứ tự và quy trình hai Sonnet ở `DANH-SACH.md`.
+3. Lô 1 xong 2026-12-27 (4 đòn trái + 6 đòn kiếm). Lô 2 xong cùng ngày: nện cả cây, xoay chéo liên hoàn, xoay né, hai thế thở cầm kiếm (`goc_chieu.js`); hai thế thở tay không, vận khí, xoay đấm lưng tay, chưởng một tay (`goc_can.js`, `lap` = đoạn lặp, `xo()` = xoay cả tư thế). Lô 3 xong cùng ngày: đi hùng hổ (`goc_di.js`); rút, cất kiếm (`goc_can.js` + vỏ ở `goc_vo.js`, vỏ hiện chỉ có trong hai động tác này); chưởng hai tay, kết ấn, điểm chỉ, ôm quyền chào, quỳ thở dốc, uống đan, ngồi vận công (`goc_can.js`). Phần 1 đủ. Kế: lô 4 = 10 động tác của phần 2 (còn 21). Làm tiếp theo lô 10, thứ tự và quy trình hai Sonnet ở `DANH-SACH.md`.
 4. Đưa vào trận 3D và đo trên điện thoại thật: **chỉ khi người dùng bảo.**
 
 ## Người dùng đã chốt

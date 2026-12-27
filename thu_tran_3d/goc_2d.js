@@ -128,7 +128,7 @@ for (const id in LUC) if (LUC[id].k && HAI[id]) HAI[id] = { ...HAI[id], k: LUC[i
 for (const id in NGA) HAI[id] = { ten: NGA[id].ten, k: [[0, {}], [NGA[id].T, {}]] };   // trúng đòn, ngã, dậy: khung ở goc_nga.js
 for (const id in DI) HAI[id] = { ten: DI[id].ten, k: [[0, {}], [DI[id].T, {}]] };   // đi, chạy, lùi cầm kiếm: khung ở goc_di.js
 for (const id in QUYEN) HAI[id] = { ten: QUYEN[id].ten, quyen: 1, k: [[0, {}], [QUYEN[id].T, {}]] };   // quyền cước tay không: khung ở goc_quyen.js
-const laQuyen = (T, k) => !!(QUYEN[k] || ((DI[k] || NGA[k]) && T?.q));   // đi, ngã giữ nguyên đang cầm kiếm hay tay không
+const laQuyen = (T, k) => !!(QUYEN[k] || ((DI[k] || NGA[k]) && T?.q && T.id !== 'rut_kiem'));   // rút kiếm xong là đang cầm kiếm; đi, ngã giữ nguyên đang cầm kiếm hay tay không
 const EM = { thang: t => t, muot: em, vao: t => t ** 3, ra: t => 1 - (1 - t) ** 3 };
 const day = o => ({ ...(Object.keys(o).every(k => k === 'gx') ? DUNG : THE), ...o });
 function tai(k, t) {   // như tai() + cong() trong xuong2_dong.js
