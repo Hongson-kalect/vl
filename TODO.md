@@ -1705,3 +1705,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Viết lại 200 theo kho chung (kho – vùng – kệ, giá vùng, độ thông đường, quỹ kho, T1–T4). Chờ duyệt 3 chỗ ở §10, chưa code.
 - [x] 200: chốt vào kho theo độ hiếm, vùng = đất thế lực (tính lại khi có sự kiện), một quỹ cứ tích (bảng việc trả từ quỹ), bán qua Cửa hàng. Chờ lệnh làm T1.
 - [x] 200 T1: kho chung + kệ + vùng + bậc nơi (demo/he/kho_chung.js, ca khochung). Đo: kẹt 31→26 / 39→34; kệ +40 %. Kế: T2 giá vùng, độ thông đường.
+- [x] 200 T1 siết kệ: bậc nơi cần 6 võ giả, dải 3+ mỗi món 1. Kệ về gần mức cũ (+5–7 %); kẹt: làng 31 còn giảm (39→35), làng 12 không (31→33). Chưa làm T2.

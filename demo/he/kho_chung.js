@@ -3,12 +3,13 @@
    - Ra: đầu tháng, nơi thiếu lấy hàng thừa trong vùng trước, còn thiếu xin kho chung, thiếu thì chia theo tỉ lệ cầu.
    - Cầu một nơi = trung bình 3 tháng của số đã bán khỏi kệ + số người kẹt bình cảnh muốn mua mà kệ không có.
    - Vùng = đất của một thế lực (nơi không chủ theo vùng kề), ghi nhớ, tính lại khi đất đổi chủ.
-   - Bậc nơi = đại cảnh giới của võ giả cao nhất ở đó: quyết định kệ bày được tới dải nào (thay cửa dải 2 / thành dải 3).
+   - Bậc nơi = đại cảnh giới mà ít nhất sáu võ giả ở đó đạt: quyết định kệ bày được tới dải nào (thay cửa dải 2 / thành dải 3).
    Trạng thái: S.chung {mã: số}, S.kc {cau, muon, ke, bac}. Nạp ngay sau cho_dai.js. Tắt: ?kc=0. Số TẠM (CF). */
 (function () {
 'use strict';
 if (typeof S === 'undefined' || !window.GV || !window.CHD || !window.NHO || !window.TH || /[?&]kc=0(&|$)/.test(location.search)) return;
-const CF = { bat: true, tranMin: 6 /* mỗi món kho giữ ít nhất ngần này */, tranThang: 6 /* trần = ngần này tháng cầu */, giuTaiCho: 3 /* nơi không cần thì giữ lại ngần này trước khi cho vùng mượn */ };
+const CF = { bat: true, tranMin: 6 /* mỗi món kho giữ ít nhất ngần này */, tranThang: 6 /* trần = ngần này tháng cầu */, giuTaiCho: 3 /* nơi không cần thì giữ lại ngần này trước khi cho vùng mượn */,
+  bacNguoi: 6 /* bậc nơi: cần ít nhất ngần này võ giả đạt đại cảnh giới ấy */, caoKe: 1 /* trần kệ mỗi món dải 3 trở lên (đo 2026-12-28: 6 người, 1 món giữ kệ gần mức trước khi có kho chung) */ };
 const KC = window.KC = { CF, dem: {} };
 const NL = TN.nl, IDS = Object.keys(NL).sort(), dem = (k, n) => { KC.dem[k] = (KC.dem[k] || 0) + (n || 1); };
 const chung = () => S.chung || (S.chung = {}), so = () => S.kc || (S.kc = { cau: {}, muon: {}, ke: {}, bac: {} }), kho = () => S.kho || (S.kho = {});
@@ -30,7 +31,9 @@ KC.vung = n => {
 // ---- bậc nơi ----
 KC.bac = n => so().bac[n] || 0;
 KC.tinhBac = () => {
-  const b = {}; NPCS.forEach(p => { if (p.vo || p.chet || p.dead) return; const d = GC_dai(p.nac); if (!(b[p.node] >= d)) b[p.node] = d; }); so().bac = b;
+  const ds = {}, b = {}; NPCS.forEach(p => { if (p.vo || p.chet || p.dead) return; (ds[p.node] || (ds[p.node] = [])).push(GC_dai(p.nac)); });
+  for (const n in ds) { const d = ds[n].sort((x, y) => y - x)[CF.bacNguoi - 1]; if (d) b[n] = d; }
+  so().bac = b;
 };
 const GC_dai = nac => Math.max(1, Math.min(5, KN.daiNac(nac) || 1));
 const tran0 = CHD.tran, max0 = CHD.max;
@@ -39,7 +42,7 @@ CHD.max = (n, id) => {
   const x = NL[id] || {}, d = x.d || 1;
   if (!CHD.CF.bat || d <= CHD.CF.tran) return max0(n, id);
   if (x.h === 'ky_tran' || d > CHD.tran(n)) return 0;
-  return x.h === 'hiem' ? CHD.CF.khoIt : GV.CF.khoMax;
+  return CF.caoKe;
 };
 // ---- chia ----
 KC.tran = id => { let c = 0; const cau = so().cau; for (const n in cau) c += cau[n][id] || 0; return Math.max(CF.tranMin, Math.ceil(c * CF.tranThang)); };

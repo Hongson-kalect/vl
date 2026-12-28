@@ -34,7 +34,7 @@
   GV.sinhThang = () => {
     const t = TH.idx(), K = kho(); if (window.CHD) CHD.don();
     const them = (node, id, x, tag) => { const n = NL[id], mx = window.CHD ? CHD.max(node, id) : CF.khoMax; if (!n || (!mx && !window.KC)) return; x *= CF.hiem[n.h] != null ? CF.hiem[n.h] : 0; if (!(x > 0)) return; const u = Math.floor(x) + (rb(node, id, t, tag) < x - Math.floor(x) ? 1 : 0); if (!u) return;
-      const o = K[node] || (K[node] = {}), moi = (o[id] || 0) + u; if (window.KC && moi > mx) KC.vao(id, moi - Math.max(mx, o[id] || 0)); if (mx) o[id] = Math.min(mx, moi); };
+      const o = K[node] || (K[node] = {}), moi = (o[id] || 0) + u; if (window.KC && moi > mx) KC.vao(id, mx ? moi - mx : u); if (mx) o[id] = Math.min(mx, moi); };
     TN.diem.forEach(d => (d.nl || []).forEach(([id, w]) => them(d.n, id, d.q * w * CF.sinh, d.id)));
     (TN.dd || []).forEach(d => (d.nl || []).forEach(([id, w]) => them(d.n, id, (d.ns || 0.5) * w * CF.diem * 3, 'dd')));
   };

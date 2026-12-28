@@ -501,8 +501,8 @@ const CA = {
     lai(); S.chung = { [re]: 3 }; S.kho = {}; KC.so().cau = { [n]: { [re]: 6 }, [n2]: { [re]: 6 } }; KC.so().ke = {}; KC.chia();
     y('kho thiếu thì chia theo tỉ lệ cầu, không âm', (S.kho[n] || {})[re] >= 1 && (S.kho[n2] || {})[re] >= 1 && tong() === 0, [(S.kho[n] || {})[re], (S.kho[n2] || {})[re], tong()]);
     lai(); S.chung = { [re]: 1e6 }; KC.so().cau = {}; KC.chia(); y('kho có trần, không phình', S.chung[re] <= KC.tran(re) && KC.tran(re) >= KC.CF.tranMin, [S.chung[re], KC.tran(re)]);
-    lai(); KC.tinhBac(); const truoc = CHD.max(n, cao); const p = NPCS.find(q => !q.vo && !q.chet); p.node = n; p.nac = 17; KC.tinhBac();
-    y('nơi có võ giả bậc cao thì bày được hàng dải cao', truoc === 0 && CHD.max(n, cao) === CHD.CF.khoIt, [truoc, CHD.max(n, cao), KC.bac(n)]);
+    lai(); KC.tinhBac(); const truoc = CHD.max(n, cao); NPCS.filter(q => q.node === n).forEach(q => { q.node = n2; }); const ba = NPCS.filter(q => !q.vo && !q.chet).slice(0, KC.CF.bacNguoi); ba.forEach(q => { q.nac = 17; }); ba[0].node = n; KC.tinhBac(); y('một cao thủ ghé qua chưa làm cả nơi thành bậc cao', CHD.max(n, cao) === 0, KC.bac(n)); ba.forEach(q => { q.node = n; }); KC.tinhBac();
+    y('nơi có võ giả bậc cao thì bày được hàng dải cao', truoc === 0 && CHD.max(n, cao) === KC.CF.caoKe, [truoc, CHD.max(n, cao), KC.bac(n)]);
     lai(); const chu = SHU.chi(n); y('vùng là đất của thế lực giữ nơi đó', !chu || KC.vung(n) === chu, [chu, KC.vung(n)]);
     SHU.doiChi(n, 'THU_VUNG'); y('… đất đổi chủ thì vùng tính lại', KC.vung(n) === 'THU_VUNG', KC.vung(n));
     y('nơi không chủ vẫn thuộc một vùng', Object.keys(NODE).filter(x => NODE[x].tier !== 'VY' && Object.keys(ADJ[x] || {}).length).every(x => !!KC.vung(x)));

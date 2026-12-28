@@ -185,8 +185,8 @@ Cách chạy: `node tools/test/ca.js khochung ?dd=1 0`, `tatdinh`, `luunap`; `?k
 |---|---|---|
 | Người bán hàng khi kệ đã đầy, hoặc hàng nơi ấy chưa bày được | Vào kho chung, không mất; kỳ trân không vào | ✅ ca khochung |
 | Sang tháng, nơi đang cần món | Kệ được bù từ hàng thừa trong vùng rồi từ kho; kho thiếu thì chia theo cầu; không sinh thêm hàng | ✅ ca khochung |
-| Nơi có võ giả đại cảnh giới 3 trở lên | Kệ bày được hàng dải tới bậc đó; mua được hàng dải 4–5 ở đó | ◐ ca kiểm kệ; chưa bấm mua trên màn |
+| Nơi có ít nhất 6 võ giả đại cảnh giới 3 trở lên | Kệ bày được hàng dải tới bậc đó, mỗi món 1 cái; một cao thủ ghé qua thì không | ◐ ca kiểm kệ; chưa bấm mua trên màn |
 | Đất đổi chủ | Vùng tính lại | ✅ ca khochung |
 | Kho lâu dài | Không phình: mỗi món có trần 6 tháng cầu (ít nhất 6) | ◐ đo 108 tháng một làng |
 
-Lỗi đã biết: hàng trên kệ nhiều hơn trước khoảng 40 %.
+Kệ sau khi siết: gần mức trước khi có kho chung (làng 31, 36 tháng: 1.182 so với 1.130).
