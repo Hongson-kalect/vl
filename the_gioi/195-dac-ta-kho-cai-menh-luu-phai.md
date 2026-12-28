@@ -35,7 +35,7 @@ Hiện trạng [mã, `he/cai_menh.js`, `du_lieu/cai_menh.json`]:
 ### 4.1 Ba hạng thẻ
 - **Thường:** các món A, C hiện có (cộng số). Không thuộc phái nào.
 - **Phái (hiếm):** đổi một luật nhỏ hoặc mạnh có điều kiện. Gồm 18 món B cũ chia vào phái (§5.7) và món mới.
-- **Chân mệnh (quý):** đổi lối đánh, luôn **có giá phải trả**. Mỗi người tối đa **một**.
+- **Chân mệnh (quý):** đổi lối đánh, luôn **có giá phải trả**. **Không giới hạn số lượng** (người dùng chốt 2026-12-28).
 
 ### 4.2 Ra thẻ
 - Mỗi ranh hiện **6 thẻ** (2 hàng), chọn **1**: 4 thẻ phái hoặc chân mệnh, 2 thẻ thường.
@@ -143,19 +143,25 @@ Nhị: mị lực +8. Tam: mỗi 6 tháng tự biết một tin mật quanh nơi
 
 ## 7. Chia đợt
 
-| Đợt | Làm | Kiểm được |
+Người dùng chốt: **phần trận đợi trận 3D**; thẻ trận tiếp tục ẩn tới lúc đó.
+
+| Đợt | Khi nào | Làm |
 |---|---|---|
-| 1 | Dữ liệu phái, hạng, bộ; ra 6 thẻ; màn chọn (dùng luôn màn đột phá U5); gieo lại | gieo tất định, nạp lại không đổi |
-| 2 | Móc trận cho Kim Thân, Phá Thế, Huyết Sát trong `chien.js` | mỗi món có ca trận, có dòng nhật ký |
-| 3 | Phong Ảnh, Nội Tức | như trên |
-| 4 | Giang Hồ (ngoài trận), Tẩy Mệnh Đan | ca từng hệ |
-| 5 | NPC chọn, hệ số sức, đo cân bằng §2 | `DOL.chay` đạt, bảng tỉ lệ thắng |
+| 1 | làm được ngay | Dữ liệu phái, hạng, bộ; ra 6 thẻ; màn chọn (cùng màn đột phá U5); gieo lại, Tẩy Mệnh Đan |
+| 2 | làm được ngay | Giang Hồ và các món ngoài trận |
+| 3 | cùng trận 3D | Kim Thân, Phá Thế, Huyết Sát |
+| 4 | cùng trận 3D | Phong Ảnh, Nội Tức |
+| 5 | sau đợt 4 | NPC chọn, hệ số sức, đo cân bằng §2 |
+
+Trước đợt 3 chỉ ra được thẻ Giang Hồ và thẻ thường; nếu không đủ 6 thì hiện ít hơn.
+
+Cột «Móc» ở §5 đang chỉ vào `he/chien.js`; khi làm đợt 3 phải ghi lại theo trận 3D.
 
 Ván đang lưu: thẻ đã chọn giữ nguyên; món bị đổi số thì lấy số mới.
 
-## 8. Câu chờ người dùng
+## 8. Đã chốt và còn chờ (2026-12-28)
 
-1. **Trận nào làm trước?** Đề nghị: móc vào trận đang chơi (`chien.js`) ngay, khi trận 3D thay thì chuyển luật sang (luật đã tách phần vẽ). Cách kia là đợi trận 3D, khi đó thẻ trận tiếp tục ẩn.
-2. **Chân mệnh tối đa một** và **luôn có giá**: đúng ý không, hay muốn mạnh thuần như Quỷ Cốc?
-3. **6 thẻ chọn 1** và gieo lại tối đa 2 lần mỗi ranh: đủ chưa?
-4. Phái nào, món nào bỏ hay muốn thêm?
+1. Trận: **đợi trận 3D**.
+2. Chân mệnh: **không giới hạn lẫn nhau** → bỏ «tối đa một». **Còn chờ:** giá phải trả ở §5 có chỗ triệt nhau (Kim Chung đưa né về 0, làm Vô Ảnh vô dụng) — giữ giá hay bỏ.
+3. 6 thẻ chọn 1, gieo lại 2 lần mỗi ranh: **được**.
+4. Phái và món: **nghiên cứu thêm sau**, danh sách §5 chưa chốt.
