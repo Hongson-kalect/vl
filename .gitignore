@@ -35,3 +35,5 @@ tools/anh/part_lib/
 # graphify: graph sinh lại tự động (git hook), không commit
 graphify-out/
 tools/test/ket_qua.json
+
+tham_khao_ui/

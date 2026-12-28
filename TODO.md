@@ -1670,3 +1670,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-28: 193 bước 1–3: dời món quý / bậc 3 sang nơi thú đủ bậc (x14), bãi có tồn (he/bai.js), hái tại ô, bỏ hái trong nơi. Để sau: thiếu cung (người dùng), mô phỏng «hái thuốc» không còn bãi trong nơi.
 - 2026-12-28: Nhân vật 3D lô 9: 10 động tác côn (goc_con.js), khuỷu tay tự tránh thân khi cầm vũ khí cán (goc_nv.js), hai Sonnet soát hai lượt; phân tích kiếm Nhật, quạt, song kiếm (tools/thu/goc3d/PHONG-CACH-VU-KHI.md). Trang xem 180 động tác. Còn yếu: đuôi côn quẹt nhẹ người 1 đến 3 khung ở vài đòn, thọc sau nối sang trúng đòn trượt chân. Kế: người dùng chọn kiếm Nhật, quạt hay đoản, chùy; song kiếm chưa có võ kĩ.
 - [x] 2026-12-28: 193 bước 3 (NPC cân nhắc bãi theo tồn, thú). Còn: icon vật (46), số đo lại khi cân bằng.
+- [2026-12-28] the_gioi/194: tham khảo giao diện Quỷ Cốc + Taiwu, chia phần U1–U8 để áp; ảnh ở tham_khao_ui/ (tại máy, không commit).
