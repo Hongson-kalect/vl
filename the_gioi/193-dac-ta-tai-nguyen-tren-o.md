@@ -15,6 +15,7 @@
 - Thảo dược lẻ (`hai_le.js`) lấy món từ danh sách chung cả Đại Dực, không theo vùng.
 
 ## 2. Thiết kế
+> **§2.2, §2.5 (vật quý) và §5 được thay bằng §7** (vòng 2, 2026-12-28). §3–§4 là mô phỏng vòng 1.
 
 ### 2.1 Bãi
 Mỗi điểm tài nguyên là một **bãi** trên một ô ngoài khổ đất. Món của bãi = món của điểm (`TN.diem.nl`, đã phân bổ theo vùng, `97`). Bỏ thảo dược lẻ.
@@ -91,3 +92,48 @@ Tối đa vài trăm bãi, cập nhật một lần mỗi tháng; lưu `S.bai[id
 2. Hái tại ô, bỏ hái trong nơi.
 3. NPC chọn bãi qua `CN`; đo thu nhập NPC 24 tháng trước / sau.
 4. Icon và ngưỡng hiện.
+
+## 7. Vòng 2: sinh theo vùng thú, vật quý có tuổi thọ (2026-12-28)
+
+### 7.0 Ý người làm game
+Dược bậc cao bị ăn ít hơn, vật quý phân bổ cực ít thì không bị ăn. Hoặc tăng mức sinh ở ô yêu thú, cao nhất ở tâm rồi lan ra như đàn thú; vật hiếm chỉ sinh khi mức sinh đạt ngưỡng; thêm thời gian tồn tại để vật quý không tràn.
+
+### 7.1 Đính chính vòng 1
+Vòng 1 **có** tính NPC hái, nhưng NPC giữ nguyên bãi cũ, nên bãi không ai tới thì đầy, bãi có người thì cạn. Cho NPC chọn bãi (còn nhiều, gần, ít nguy) thì bãi yên 2,2 và bãi nguy 1,5: chênh lệch 4,3 so với 1,3 ở vòng 1 phần lớn do cách mô phỏng.
+
+### 7.2 Thiết kế
+- `M` = bậc thú cao nhất đang có ở nút (đã lan và yếu dần theo `157`; săn vơi đàn thì `M` hạ).
+- Mức sinh: `r = q × (1 + a × M)`, `a` tạm 1.
+- Ngưỡng: vật bậc 1–2 ở đâu cũng sinh; bậc 3 cần `M ≥ 1`; bậc 4 cần `M ≥ 2`; bậc 5 cần `M ≥ 3`.
+- Bị ăn: bậc 1–2 `k = 0,25`; bậc 3 `k = 0,1`; hiếm / kỳ trân `k = 0`.
+- Vật thường: một con số tồn, héo theo tỉ lệ `1/12` mỗi tháng, vẫn có trần.
+- Vật quý: **từng vật riêng có tháng mọc**, sống 24 tháng rồi mất. Mỗi nguồn: bậc 4 tạm `(M−1)/24` vật mỗi tháng (tối đa trung bình 2), bậc 5 `1/60`. Đứng một chỗ nên báo được «sắp héo», NPC và người chơi giành.
+
+Không ai hái thì tồn vẫn có giới hạn: xấp xỉ mức sinh × tuổi thọ. Vật quý không tràn.
+
+### 7.3 Mô phỏng (39 bãi dược + địa bảo, 120 tháng, 23 lượt hái mỗi tháng, NPC chọn bãi)
+| Cách | Yên (M0) | M1 | M≥2 | Bãi hiện dấu | Cầu được đáp ứng |
+|---|---|---|---|---|---|
+| Cũ, không ai hái | 6,4 | 5,4 | 5,2 | 37 | — |
+| Cũ, NPC chọn bãi | 2,2 | 0,5 | 1,5 | 6 | 63 % |
+| Mới a=0,5, né nguy | 1,0 | 1,4 | 3,2 | 6 | 56 % |
+| **Mới a=1,0, né nguy** | **1,0** | **3,3** | **5,3** | **8** | **62 %** |
+| Mới a=1,0, héo 1/6 | 0,6 | 1,6 | 3,5 | 5 | 59 % |
+
+Hướng đúng ý: càng nguy càng nhiều. Nhóm M≥2 chỉ có 3 bãi có vật thường, mẫu nhỏ.
+Bản đo dùng nhịp sinh vật quý `(M−need+1)/12`, tồn ổn định ~13 vật trên 4 bãi: quá nhiều cho «cực ít», nên §7.2 đã giảm còn một nửa (số này chưa mô phỏng lại). NPC hái vật quý chưa mô phỏng.
+
+### 7.4 Vướng với phân bổ hiện có (`97`)
+- 7 bãi có vật quý: **3 bãi không có thú** nên sẽ không bao giờ sinh, trong đó có nguồn **bậc 5 duy nhất** (`NODE_06`).
+- 6 bãi bậc 3: **5 bãi không có thú**.
+- Phải chọn: (a) dời các món đó sang bãi ở vùng có thú đủ bậc, cùng nước, hợp địa hình; (b) giữ chỗ cũ, miễn ngưỡng cho chúng (coi như có canh giữ riêng); (c) giữ ngưỡng, chờ thú lan tới.
+- Đề xuất (a): đúng luật «quý ở nơi dữ», không phải ngoại lệ.
+
+### 7.5 Còn hở
+- Cung vẫn thấp hơn cầu (~60 %): phải tăng `q` hoặc số bãi rồi đo thu nhập NPC (`150`).
+- Bãi yên còn rất ít (1,0): người mới khó sống bằng hái. Tăng mức sàn cho bậc 1–2 khi cân bằng.
+
+### 7.6 Cần chốt
+1. Vật quý / bậc 3 đang ở bãi không có thú: dời (đề xuất), miễn ngưỡng, hay chờ thú lan?
+2. Vật thường dùng cả trần và héo (đề xuất), hay chỉ héo?
+

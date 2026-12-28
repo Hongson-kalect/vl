@@ -1666,3 +1666,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-28: nơi chốn chiếm trọn khổ đất, tài nguyên chỉ đặt bên ngoài (OBD.vung, C61). Để tinh chỉnh: giờ đi trung bình 1,4 → 2,1.
 - 2026-12-28: Nhân vật 3D lô 8: sửa chỗ yếu của đao, chốt phong cách từng binh khí (tools/thu/goc3d/PHONG-CACH-VU-KHI.md), vẽ 7 binh khí mới (goc_vukhi.js), 10 động tác thương hai tay (goc_can_dai.js). Trang xem 170 động tác. Còn yếu: số tám của đao chưa thật liền, hồi mã thương lúc quay chân còn chéo. Kế: côn, rồi đoản, chùy, cung.
 - [x] 2026-12-28: viết the_gioi/193 (tài nguyên trên ô: mọc, thú ăn, hái) kèm mô phỏng; chờ duyệt, chưa code.
+- [x] 2026-12-28: 193 vòng 2 (sinh theo vùng thú, ngưỡng vật quý, tuổi thọ) kèm mô phỏng; chờ chốt, chưa code.
