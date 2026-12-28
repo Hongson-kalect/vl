@@ -134,6 +134,17 @@ const KEY = {
   tr_day: { ten: 'Đứng dậy', tu: 'ngua', clip: 'ual_day', T: 1.70, ve: 1.0, ra: 1.22 },
 };
 
+// Nằm ngửa lăn dậy. Lăn tới: bật lưng lên ngồi xổm rồi lộn vòng. Lăn lui: chạy ngược đoạn lộn, chân qua đầu, tay chống cạnh tai.
+{ const Z = .20, L0 = LON_TOI.slice(1).map(([t, o]) => { const r = { ...o }; for (const q of ['z', 'rz', 'lz']) if (q in r) r[q] += Z; return [+(t + .27).toFixed(3), r]; });
+  L0[0][1] = { ...L0[0][1], y: .50, z: Z + .10, rz: Z + .315, lz: Z + .05, lp: 34 }; L0[1][1].lz = Z + .05;
+  KEY.tr_lan_toi = { ten: 'Lăn tới đứng dậy', tu: 'ngua', ra: 1.10, k: [[0, NGUA_(0)],
+    [.14, { y: .06, z: -.03, hp: -112, np: -84, dp: -58, rw: 1, lw: 1, rd: -104, rg: 96, ld: -96, lg: 100, rp: -10, lp: -10, u: 10, v: -20, b: 10, f: -20, nam: 1 }],
+    [.27, { y: .24, z: Z - .06, hp: -34, np: 4, dp: 12, rw: 0, lw: 0, rz: Z + .315, ry: 0, rp: 0, lz: Z + .05, ly: 0, lp: 20, u: 70, v: 50, b: 72, f: 52, nam: .3, ph: .5 }], ...L0] };
+  const lui = i => { const r = { ...LON_TOI[i][1] }; for (const q of ['hp', 'np', 'dp', 'u', 'v', 'b', 'f', 'rd', 'ld']) if (q in r) r[q] -= 360; r.z -= 1.12; for (const q of ['rz', 'ry', 'lz', 'ly', 'rp', 'lp']) delete r[q]; return r; }, F = { rz: -.805, ry: 0, ra: -8, rx: -.13, lz: -1.417, ly: 0, la: 48, lx: .13 };
+  const CU = dungO(-1.12); for (const q of ['hp', 'np', 'dp', 'u', 'v', 'b', 'f']) CU[q] -= 360;
+  KEY.tr_lan_lui = { ten: 'Lăn lui đứng dậy', tu: 'ngua', ra: .84, k: [[0, NGUA_(0)],
+    [.13, { ...lui(5), y: .0, hp: -96, np: -80, dp: -56, rd: -100, rg: 100, ld: -92, lg: 106 }], [.24, lui(4)], [.35, lui(3)],
+    [.45, { ...lui(2), ...F, lz: -1.20, rp: 46, lp: 60 }], [.55, { ...lui(1), y: .56, ...F, lz: -1.20, rp: 10, lp: 44 }], [.62, { lz: -1.32, ly: .06 }], [.70, { y: .78, z: -1.10, hp: -348, np: -334, dp: -350, lz: -1.417, ly: 0, lp: 10, rp: 0 }], [.98, CU]] }; }
 KEY.tr_lon.k = LON_K(KEY.tr_bat.k);
 Object.assign(KEY, daKey({ DUNG, dungO, quay180, QUAY, CHONG_DAY: KEY.tr_chong.k }), daKeyB({ DUNG, dungO, vong360, NAM_, SAI, LEN }), kiemKeyA({ DUNG, dungO, vong360 }), kiemKeyB({ DUNG, dungO, vong360, LON_TOI, LT }));   // đá bay, quét, lộn: goc_da.js
 KEY.quay_nguoi.k = [...QUAY, [.76, { dw: 44, ny: 14, y: .92, np: 10 }], [.90, { dw: -34, ny: -10, y: .905, np: 16 }], [1.0, quay180(DUNG, CQ)], ...QUAY.slice(1).map(([t, o]) => [t + 1.0, quay180(o, CQ)])];

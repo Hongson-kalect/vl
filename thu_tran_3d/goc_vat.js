@@ -53,10 +53,16 @@ export const vatSF = ({ D0, dung, R, T, gop }) => {
 import * as THREE from 'three';
 import { bam } from './goc_vo_nhat.js';
 const V3 = (...a) => new THREE.Vector3(...a);
+// người bị quật xong dậy kiểu nào: lăn ra xa người đánh, bật dậy, dậy thường, chống tay (nằm sấp). khungBi ở goc_2d.js
+export const DAY_BI = { vb_om_quat: 'tr_lan_lui', vb_qua_lung: 'tr_lan_toi', vb_dap_hat: 'tr_bat', vb_be_ngua: 'tr_lan_toi', vb_bop_co: 'tr_lan_lui', vb_hut_dich: 'tr_day', vb_ghi_goi: 'tr_bat', vb_giat_vang: 'tr_chong' };
+// đặt người bị ở giây t; H: gốc của đòn (x, z), s: chiều dài chân người đánh. Dùng tiếp khi người đánh đã xong đòn
+export function datBi(nB, id, H, s, t, khungBi) {
+  const g = nB.g, C = VAT[id], rB = khungBi(C.bi, nB.ai, t); g.position.set(0, 0, 0); g.quaternion.identity(); g.updateMatrixWorld(true); nB.kiem.visible = false; nB.giai(rB);
+  g.quaternion.setFromAxisAngle(V3(0, 1, 0), Math.PI); g.position.set(H.x * s, 0, (H.z + C.D) * s); g.updateMatrixWorld(true);
+}
 export function dienCap(nA, nB, r, khungBi) {
-  const X = r.cap, C = X && VAT[X.id]; if (!C) return false; const g = nB.g, s = nA.daiChan, rB = khungBi(C.bi, nB.ai, X.t);
-  g.position.set(0, 0, 0); g.quaternion.identity(); g.updateMatrixWorld(true); nB.kiem.visible = false; nB.giai(rB);
-  const H = X.goc || (X.goc = r.hong.clone().sub(X.h0)); g.quaternion.setFromAxisAngle(V3(0, 1, 0), Math.PI); g.position.set(H.x * s, 0, (H.z + C.D) * s); g.updateMatrixWorld(true);
+  const X = r.cap, C = X && VAT[X.id]; if (!C) return false;
+  const H = X.goc || (X.goc = r.hong.clone().sub(X.h0)); datBi(nB, X.id, H, nA.daiChan, X.t, khungBi);
   const goc = nA.giai; let co = false; for (const [k, ten, w] of [['R', 'Right', X.gr], ['L', 'Left', X.gl]]) if (C.bam[k] && w > .002) { const [x, o] = C.bam[k]; bam(nA, goc, r, ten, nB.B[x].getWorldPosition(V3()).add(V3(...o)), null, Math.min(1, w)); co = true; if (k === 'R') goc.call(nA, sao(r)); }
   if (co) goc.call(nA, r); nA.g.updateMatrixWorld(true); return true;
 }

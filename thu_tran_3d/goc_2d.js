@@ -2,11 +2,11 @@
    2D cho: góc khớp trong mặt phẳng dọc, hai cổ chân, hông, độ vặn thân (xoay), góc kiếm. Chiều sâu dựng thêm: vặn hông / ngực thật theo xoay, chân rộng ngang, khuỷu mở.
    Tay kiếm + chân trước (cx, vẽ gần người xem) = bên PHẢI. Độ dài chân 2D = 539 px.
    Lớp phát lực (2D cho mọi khớp chạy cùng lúc nên đứng riêng sẽ rời rạc): LUC[id] = nén sâu lúc lấy đà, dừng nén một nhịp, rút ngắn đoạn ra đòn; TRE = hông đi trước, rồi ngực, bắp tay, cẳng tay, kiếm. */
-import * as THREE from 'three'; import { NGA, DAY_TU, NGA_RA, khungNga, banF, banFt, khungBoChay, BO_CHAY } from './goc_nga.js';
+import * as THREE from 'three'; import { NGA, tronKhung as tronNga, DAY_TU, NGA_RA, khungNga, banF, banFt, khungBoChay, BO_CHAY } from './goc_nga.js';
 import { TRAI, TRO } from './goc_trai.js'; import { CHIEU } from './goc_chieu.js'; import { DAO, lucDao } from './goc_dao.js'; import { RIENG, khungRieng } from './goc_dao_rieng.js'; import { CANDAI, khungCanDai, theCan, tronCan, tronRoi } from './goc_can_dai.js'; import { VK } from './goc_vukhi.js'; import { tranh } from './goc_tranh.js'; import { nang, theVac, thoVac } from './goc_nang.js'; import { DI, khungDi } from './goc_di.js'; import { QUYEN, khungQuyen, thuQuyen, boKiem } from './goc_quyen.js';
 const V3 = (...a) => new THREE.Vector3(...a), RAD = Math.PI / 180, kep = (x, a, b) => Math.min(b, Math.max(a, x)), em = x => (x = kep(x, 0, 1), x * x * (3 - 2 * x)), PX = 539;
 const eul = (a, b, c) => new THREE.Quaternion().setFromEuler(new THREE.Euler(a * RAD, b * RAD, c * RAD, 'YXZ'));
-import { NGAN, khungNgan } from './goc_ngan.js';
+import { NGAN, khungNgan } from './goc_ngan.js'; import { DAY_BI } from './goc_vat.js';
 const J = await (await fetch('dong_that/don_2d.json')).json(), { DUNG, THE } = J; export const HAI = J.DONG;
 const TRE = { hong: .034, nguc: .018, bap: 0, cang: -.008, kiem: -.016, tudo: -.030 };   // giây 2D, sớm + / trễ -
 // phat: [bắt đầu bung, hết bung] giây 2D; nhanh: rút đoạn đó còn mấy phần; nen: thời gian ghì lại trước khi bung; ghi: chỗ ghì thêm [giây, bao lâu, nửa rộng]
@@ -149,7 +149,8 @@ const BANG = {}; function bang(id) { if (BANG[id]) return BANG[id]; const D = HA
 const KIEU = { nam: { nhip: 1, buoc: 1 }, nu: { nhip: .95, buoc: .95 } };
 export const dai2 = (id, ai) => NOI[id] ? lichNoi(id, ai).dai : (bang(id).dai + .45) * KIEU[ai].nhip;
 export function giay2(id, ai, t) { const { r, h } = bang(id); t /= KIEU[ai].nhip; if (t >= r[r.length - 1]) return (r.length - 1) * h; let a = 0, b = r.length - 1; while (b - a > 1) { const m = (a + b) >> 1; r[m] <= t ? a = m : b = m; } return (a + (t - r[a]) / (r[b] - r[a])) * h; }
-export const khung2 = (id, nv, t, q = NGA[id]?.da ? true : undefined) => CANDAI[id] ? khungCanDai(id, nv.ai, giay2(id, nv.ai, t)) : RIENG[id] ? khungRieng(id, nv.ai, giay2(id, nv.ai, t)) : NGAN[id] ? khungNgan(id, nv.ai, giay2(id, nv.ai, t)) : q || QUYEN[id] ? khungGoc(id, nv, t, q) : DAO[id] ? khungDao(id, nv, t, q) : tranh(id, t / KIEU[nv.ai].nhip, khungGoc(id, nv, t, q));   // q: tay không; tranh: kiếm né thân
+const themGio = (r, id, ai, t) => { if (r.cap) r.cap.t += Math.max(0, t - giay3(id, ai, NGAN[id].T)); return r; };   // vật: người đánh đứng yên rồi thì giờ của người bị vẫn chạy
+export const khung2 = (id, nv, t, q = NGA[id]?.da ? true : undefined) => CANDAI[id] ? khungCanDai(id, nv.ai, giay2(id, nv.ai, t)) : RIENG[id] ? khungRieng(id, nv.ai, giay2(id, nv.ai, t)) : NGAN[id] ? themGio(khungNgan(id, nv.ai, giay2(id, nv.ai, t)), id, nv.ai, t) : q || QUYEN[id] ? khungGoc(id, nv, t, q) : DAO[id] ? khungDao(id, nv, t, q) : tranh(id, t / KIEU[nv.ai].nhip, khungGoc(id, nv, t, q));   // q: tay không; tranh: kiếm né thân
 const rongTan = r => { for (const [c, z, x] of [['Left', -.07, .03], ['Right', .07, -.03]]) { const C = r.chan[c] = { ...r.chan[c], p: r.chan[c].p.clone() }; C.p.z += z; C.p.x += x; } };   // đao đứng tấn rộng hơn kiếm
 function khungDao(id, nv, t, q) {   // đòn kiếm gốc + né thân + sức nặng + thế vác đao ở hai đầu
   const L = LUC[id], D = DAO[id], n = KIEU[nv.ai].nhip, goc = x => tranh(id, x / n, tranh(D.goc, giay3(D.goc, 'nam', giay2(id, nv.ai, x)), khungGoc(id, nv, x, q))), r = goc(t); r.vk = 'dao'; if (!(L.bay || D.bay || L.vongNguoi)) rongTan(r); if (D.yen) { r.hong.y -= id === 'dao_thu' ? .06 : 0; const d = dai2(id, nv.ai); return thoVac(theVac(r, 1, id === 'dao_tho'), t / d * 2, 6); }
@@ -303,3 +304,10 @@ function khungChuoi(S, nv, t) {
 // động tác ghép: độ dài, lúc rời được lấy từ chuỗi đã xếp
 for (const id of ['gat_phan', 'thang_thu', 'dao_cuon', 'dao_keo']) { const L = lichNoi(id, 'nam'), c = L.at(-1); HAI[id] = { ten: NOI[id].ten, k: [[0, {}], [L.dai - .45, {}]] }; CUA[id][1] = c.bd + giay3(c.id, 'nam', CUA[c.id][1]) - c.t0; CUA[id][2] = CUA[c.id][2]; }
 { const T = BO_CHAY(DI.chay_kiem.T); HAI.bo_chay = { ten: 'Quay lưng bỏ chạy', k: [[0, {}], [T, {}]] }; CUA.bo_chay[1] = T - .12; }
+// Người bị quật ở giây t: diễn phần bị quật, nằm một nhịp rồi tự đứng dậy theo DAY_BI (goc_vat.js). daiBi: hết lúc đã đứng thủ
+const CHO_DAY = .35;
+export function khungBi(bi, ai, t) {
+  const a = khungNgan(bi, ai, t), u = t - NGAN[bi].T - CHO_DAY; if (u <= 0) return a; const id = DAY_BI[bi], o = khung2(id, { ai }, 0, true), k = khung2(id, { ai }, u, true), x = a.hong.x - o.hong.x, z = a.hong.z - o.hong.z;
+  for (const p of [k.hong, k.chan.Left.p, k.chan.Right.p]) { p.x += x; p.z += z; } return u < .18 ? tronNga(a, k, em(u / .18)) : k;
+}
+export const daiBi = bi => NGAN[bi].T + CHO_DAY + NGA[DAY_BI[bi]].T + .3;

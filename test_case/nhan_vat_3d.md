@@ -338,4 +338,6 @@ Mở `xem_dong_tac.html`, nhóm «Vật, quật hai người (lô 21)». Ngườ
 | Chạy 8 đòn `vq_*`, nam và nữ | người thứ hai tự hiện, tay bám vào người kia, không chui qua thân | ✅ ảnh khung; ◐ tay lệch tới khoảng 15 cm vài khung lúc vừa túm |
 | Chuyển sang đòn thường | người thứ hai biến mất | ✅ |
 | Nối từ và sang kiếm, quyền, đá, trúng đòn, chùy, kiếm Nhật | không lỗi | ✅ nam |
-| Người bị đứng dậy sau khi bị quật | nối được động tác đứng dậy | ⬜ chưa làm |
+| Người bị đứng dậy sau khi bị quật | nằm một nhịp rồi tự dậy, không đâm vào người đánh, xong mới lặp lại đòn | ✅ ảnh khung 8 đòn |
+| `tr_lan_toi`, `tr_lan_lui` | lăn liền mạch rồi về thế thủ | ✅ ảnh khung nam; ◐ nữ chỉ đo xoắn tay |
+| Bị quật ra sau lưng (cõng quật, đạp hất, uốn ngửa, giật văng), dậy xong | quay lại đối mặt | ⬜ để lúc đưa vào trận |

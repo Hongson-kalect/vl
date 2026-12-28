@@ -246,3 +246,5 @@ Người dùng: «Đao nên nặng hơn, do đó dồn lực và quán tính ph�
 - **Xuyên thân khi quật qua đầu, qua lưng:** hông người bị phải vòng ra ngoài thân người đánh và rơi xa hẳn, đầu người bị cũng ở phía sau đầu người đánh. Bản đầu cho rơi gần nên người bị chui qua bụng người đánh. Tính hông rồi trừ thêm 0,6 chiều dài chân cho đầu.
 - Buông tay khi hông người bị đi quá tầm tay (đo khoảng cách bàn tay tới chỗ bám); giữ lâu hơn thì tay duỗi hụt.
 - Lòng bàn tay tay không: tay đưa trước thì úp vào trong, tay dang ngang thì úp xuống và ra trước. Dùng một hướng cố định thì cẳng tay lật khi hai hướng trùng nhau.
+- Lăn lui = chạy ngược khung của lộn tới (góc trừ 360), không phải dựng lại. Đã đo tốc độ bàn chân ngang với lộn tới.
+- Chọn kiểu dậy theo chỗ nằm: gần chân người đánh thì lăn lui; kiểu dậy thường đi tới nên chỉ dùng khi nằm xa.
