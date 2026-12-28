@@ -71,7 +71,7 @@
     taiNB();
     const u = {};
     const ref = NHQ.luong(p) * CF.heLuong * CF.ngheoGio, bac = p.bac == null ? NHQ.luong(p) * 20 : p.bac;
-    u.ngheo = cl(1 - bac / (2 * ref), 0, 1);
+    u.ngheo = cl(1 - bac / (2 * ref), 0, 1); if (window.KB && KB.canTien) u.ngheo = Math.max(u.ngheo, KB.canTien(p));   // đang để dành mua thứ cần thì vẫn «thiếu tiền»
     u.yeu = cl(((nodeMax[p.node] || p.nac) - p.nac) / CF.yeuBac, 0, 1);
     if (p.kn && window.KN) { const tgt = Math.min(NHQ.CF.knToiDa, 1 + Math.floor(p.nac / 3)), c = Object.keys(p.kn).length; u.thieu_cong_phap = c < tgt ? (tgt - c) / tgt : 0; const t = p.hoc ? null : NHQ.timHoc(p); p.doiKn = t && t.bo ? 1 : 0; if (p.doiKn) u.thieu_cong_phap = Math.max(u.thieu_cong_phap, CF.uDoiKn);
       const l = NHQ.loiTam && NHQ.loiTam(p, t); if (l != null) u.thieu_cong_phap = l > 0 ? Math.max(u.thieu_cong_phap, CF.uTam * l) : 0; }   // tâm pháp: hời thì đi học, không thì để dành tu

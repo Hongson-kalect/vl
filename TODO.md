@@ -1700,3 +1700,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 200 T0 (2026-12-28): đo cung cầu 36 tháng (demo/he/do_cung_cau.js) — dải 1–2 thừa, từ đại 2 kẹt vì thiếu tiền, ~15k bạc/tháng chìm; nguồn dải 1–2 = dân thế lực, 3–5 = võ giả. Kế: T1.
 - [x] 200 §12 (2026-12-28): đo dòng bạc (demo/he/do_dong_bac.js): +5k/tháng; sinh từ hư không: công NPC ~24k, bán đồ ~5k; bạc chìm quay vòng qua nv_canh (đính chính T0). Kế: T1.
 - [x] Công kiếm được +10% mỗi đại cảnh giới (GC.heCong, người dùng 2026-12-28); giá cơm giữ. Còn mở: NPC chỉ đi hái/săn khi bạc < 3 tháng cơm (gia_chuan.js) — chờ quyết.
+- [x] NPC: Mức độ cần tiền (KB.canTien) thay cổng «dưới 3 tháng cơm»; u.ngheo theo nó. Đo: chuyến hái săn ×2, làm thuê ×7, người thiếu tiền gần như không giảm. Còn mở: suất việc / quỹ việc công giữ nguyên; chưa đo tiền NPC chảy đi đâu.

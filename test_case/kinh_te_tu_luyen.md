@@ -165,3 +165,14 @@ Cách chạy: `node tools/test/ca.js viecthue ?dd=1 0`, `kiembac`, `tatdinh`, `l
 | Làm gì | Mong đợi | Đã kiểm |
 |---|---|---|
 | NPC, người chơi đại cảnh giới 2 trở lên làm việc thuê, đi làm, bán đồ hái săn | Nhận hơn 10% mỗi đại cảnh giới (×1,1 / 1,21 / 1,33 / 1,46); giá cơm không đổi | ◐ Claude chạy bốn ca và DOL hai làng đạt; chưa bấm tay, chưa có ca so đúng số tiền |
+
+## Mức độ cần tiền của NPC (2026-12-28)
+
+Cách chạy: `node tools/test/ca.js kiembac ?dd=1 0`, `viecthue`, `tatdinh`, `luunap`, `canh_thu`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| NPC đủ cơm nhưng chưa đủ tiền mua vật đột phá hoặc thuê phòng tu | Vẫn tự cân đi hái, săn, đào, làm thuê; người bị thương, đi ở, trong ngục thì không và không được đỡ đần | ◐ đo hai làng 36 tháng: số chuyến hái săn đào tăng gấp đôi; chưa có ca riêng |
+| NPC đủ tiền cho thứ đang nhắm, không tham | Không đi kiếm thêm | ⬜ |
+
+Lỗi đã biết: số người kẹt vì thiếu tiền gần như không giảm dù đi làm nhiều hơn.

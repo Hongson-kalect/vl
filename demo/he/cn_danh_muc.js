@@ -64,7 +64,8 @@
   const nhSuc = c => 0.4 * Math.max(1, window.GC ? GC.T(GC.dai(c.a.nac)) : L(c.a)) * TUH.CF.giaTri;   // nhiễu nhỏ, cỡ 0,4 % sức
   CN.dangKyHD('cm_chon', { loi: ['suc_tran', 'th_tien_do', 'lay_duoc'], hai: [], nhieu: nhSuc });      // NPC chọn thẻ cải mệnh (cai_menh_npc.js)
   CN.dangKyHD('mua_pb', { loi: ['suc_tran', 'th_tien_do'], hai: ['giu_tien'], nhieu: nhSuc });          // NPC mua, đổi, đặt rèn pháp bảo (phap_bao_npc.js)
-  Y('lay_duoc', { tinh: c => (c.g || 0) * (1 + tuc(c.a)), ghi: 'số bạc lấy được (người túng quý hơn)' });
+  Y('lay_duoc', { tinh: c => (c.g || 0) * (1 + Math.max(tuc(c.a), c.can || 0)),   // can: mức độ cần tiền (kiem_bac.js), việc kiếm bạc mới truyền
+    ghi: 'số bạc lấy được (người túng quý hơn)' });
   Y('nguy_co_lo', { tinh: c => CFD.pLo * (G() * CFD.loChu + Math.max(0, aff(c)) * 0.3 + (c.g || 0) * 0.5), ghi: 'bị lộ: mất chỗ ở, mất hảo cảm, mất lòng tin' });
   Y('luong_tam', { tinh: c => (c.g || 0) * CFD.daoDuc, nhay: { tang: ['chinh_truc', 'trong_nghia', 'hu_vinh', 'nhan_tu'], giam: ['tham', 'co_hoi'] }, ghi: 'giá lương tâm' });
 

@@ -10,7 +10,7 @@
   const KB = window.KB = { dem: {} };
   const CF = KB.CF = { vui: 0.15, duong: 0.1,          // hứng đi săn, công đi mỗi bước đường (× lương tháng)
     nguyThuong: 2, nguyMang: 20,                        // giá một lần bị thương / của mạng (× lương tháng), như nv_canh.js
-    nhieu: 0.05, nhap: 4 /* số trận đánh nháp để lượng sức */, thitTran: 2, gioHai: 4 };              // nhiễu; chạn còn ngần này phần thịt thì thôi săn; giờ thêm của một buổi hái (8 giờ so với 4 giờ làm thuê)
+    nhieu: 0.05, nhap: 4 /* số trận đánh nháp để lượng sức */, thitTran: 2, gioHai: 4, canTham: 0.3 /* kẻ tham, cơ hội: mức cần tiền không xuống dưới ngần này × độ đậm tính */ };              // nhiễu; chạn còn ngần này phần thịt thì thôi săn; giờ thêm của một buổi hái (8 giờ so với 4 giờ làm thuê)
   const dem = k => { KB.dem[k] = (KB.dem[k] || 0) + 1; };
   const L = p => CN.L(p), nh = c => (c.a === S ? 0 : L(c.a) * CF.nhieu), NHOM = { yeu_thu: 'kb_san', duoc_lieu: 'kb_hai', khoang: 'kb_dao' };
   const H = CN.dangKyHD, DI = ['viec_nguy', 'do_duong'];
@@ -33,9 +33,9 @@
   };
   // chuyến đáng nhất trong tầm một bước đường: { o, id, diem } hoặc null
   KB.chuyen = p => {
-    let t = null;
+    let t = null; const can = KB.canTien(p);
     for (const o of VIEC.diemGan(p)) { const u = KB.uocChuyen(p, o), id = NHOM[o.n.g]; if (!(u.g > 0)) continue;
-      const diem = xet(p, id, { g: u.g, nguy: u.nguy, do: L(p) * CF.duong * o.k, khoa: TH.idx() + '|' + o.d.id }).diem; if (!t || diem > t.diem) t = { o, id, diem }; }
+      const diem = xet(p, id, { g: u.g, nguy: u.nguy, do: L(p) * CF.duong * o.k, khoa: TH.idx() + '|' + o.d.id, can }).diem; if (!t || diem > t.diem) t = { o, id, diem }; }
     return t;
   };
   // bán nguyên liệu dư trong túi (không cần để phá cảnh, không phải bảo vật đang giữ) ở nơi đang đứng
@@ -54,12 +54,24 @@
     }
     return v + banPb(p, he);
   };
-  // gia_chuan.js gọi khi NPC không còn đủ ba tháng cơm. Trả true nếu đã tự lo xong tháng này; false → làm thuê
+  // Mức độ cần tiền 0–1 (người dùng 2026-12-28): thiếu bao nhiêu so với số muốn có; kẻ tham lúc nào cũng còn muốn thêm. Không có trần «đủ ăn thì thôi».
+  // Số muốn có = ba tháng cơm + thứ tốn nhất đang nhắm: vật rẻ nhất gỡ được bình cảnh (kể cả phí dùng), hoặc phí phòng tu
+  KB.mucTien = p => {
+    let vat = null; const th = window.BNH ? BNH.thieuNpc(p) : [];
+    if (th.length) for (const id in TN.nl) { if (!(BNH.diem(id, p.nac + 1, th) > 0)) continue; const g = GV.gia(id, p.node) + ((window.DTU && DTU.phiMua(p, TN.nl[id].t)) || 0); if (vat == null || g < vat) vat = g; }
+    const phong = p.nac < NHQ.CF.nacMax && GC.loaiPhong(p.node).length ? GC.phi(p.nac, GC.loaiPhong(p.node)[0]) * GC.CF.duTru : 0;
+    return Math.round(GC.giu(p) + Math.max(vat || 0, phong));
+  };
+  KB.canTien = p => {
+    const muc = KB.mucTien(p), w = p.tag_w || {}, tham = Math.min(1, Math.max(w.tham || 0, w.co_hoi || 0));
+    return Math.max(0, Math.min(1, Math.max(1 - (p.bac || 0) / muc, CF.canTham * tham)));
+  };
+  // gia_chuan.js gọi khi NPC còn cần tiền (KB.canTien > 0). Trả true nếu đã tự lo xong tháng này; false → làm thuê
   KB.tungNpc = (p, cong) => {
     if (p.bt > 0 || (p.giam || 0) > S.ngay || p.chu != null) return false;   // nằm dưỡng thương, trong ngục, đi ở: không đi đâu được, người quen đỡ đần bữa cơm
     if (window.NKH && NKH.hoan && NKH.hoan(p)) { if (!window.THUE) return false; THUE.npc(p); dem('kb_lam_thue'); return true; }
     if (KB.banNpc(p) && (p.bac || 0) >= GC.giu(p)) return true;
-    if (window.THUE) cong = THUE.congNpc(p); const thue = xet(p, 'kb_lam_thue', { g: cong, khoa: TH.idx() }), c = KB.chuyen(p);
+    if (window.THUE) cong = THUE.congNpc(p); const thue = xet(p, 'kb_lam_thue', { g: cong, khoa: TH.idx(), can: KB.canTien(p) }), c = KB.chuyen(p);
     if (!c || c.diem <= thue.diem) { dem('kb_lam_thue'); if (!window.THUE) return false; THUE.npc(p); return true; }
     dem(c.id); p.kbT = TH.idx(); VIEC.di(p, c.o); return true;
   };
