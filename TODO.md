@@ -1678,3 +1678,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-28: Xem nốt toàn bộ vũ khí Shadow Fight 2, danh sách học tập tăng từ 24 lên 120 động tác, đánh số theo 13 nhóm kèm giây video (HOC-SHADOW-FIGHT.md mục 0.7); sửa phần nhịp: chậm là cả trận chạy chậm, không phải lấy đà lâu. Chưa dựng.
 - [2026-12-28] U3 bảng Nhiệm vụ (ui/nhiem_vu_bang.js): đột phá nấc kế + nợ + việc đã nhận, chọn thì chỉ đường.
 - [2026-12-28] Thử 3 mẫu chân dung (khung tròn, nền giấy, vẽ lại) bằng tools/anh/t321_thu_chan_dung.py; chờ chọn, game chưa đổi.
+- 2026-12-28: Lô 10 và 11: 19 đòn đá học từ Shadow Fight (goc_da.js, goc_da_b.js), hai Sonnet soát hai lượt, sửa lật bàn tay và lỗi nối đòn tay không với kiếm; bản thử tốc độ cả trận 100/80/65%, chờ người dùng chọn. Kế: kiếm số 37 đến 50.

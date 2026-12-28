@@ -90,25 +90,25 @@ Người dùng chê bản đầu ít (24 đòn), nên đã xem nốt toàn bộ 
 
 | Số | Động tác | Cách làm | Giây |
 |---|---|---|---|
-| 1 | Quét chân | ngồi thụp chống tay, chân duỗi quét sát đất | 66,8 |
-| 2 | Quét hai vòng | quét xong co người quay tiếp, vòng hai vươn dài | 68,2 – 69,8 |
-| 3 | Xoay bay đá | bật lên quay một vòng, chân vung ngang trên không | v2: 105 |
-| 4 | Đá bay hai nhịp | nhảy đá cao, đáp xuống nối đá xoay cao | 90,1 – 91,9 |
-| 5 | Đá bay thẳng | bật xa, một chân đạp ra trước | 94,8 – 96 |
-| 6 | Chẻ trên không | bật cao, chân giơ quá đầu, bổ gót lúc rơi | 80,4 – 81,5 |
-| 7 | Lộn ngược đá | lộn ra sau, mũi chân hất cằm | 82,4 – 83,9 |
-| 8 | Chống tay đá hậu | quay lưng, hai tay chống đất, chân đạp chéo lên | 72 – 73 |
-| 9 | Bay đạp hai chân | cả người nằm ngang đạp, ngã sấp chống dậy | 60,3 – 61,9 |
-| 10 | Đá xoay rồi trượt sàn | hai cú đá xoay, hạ xuống ngồi trượt đá thấp | v4: 126,1 – 128,8 |
-| 11 | Đá ống chân | đá thấp nhanh vào cẳng chân | 63 – 65 |
-| 12 | Nhảy quay lưng đá | bật, quay lưng trên không, đạp ra sau | 87 – 89 |
-| 13 | Đá kéo | hai chân cắt chéo nhau | 98,8 |
-| 14 | Nhảy đá kéo | như trên, trên không | 100 – 103 |
-| 15 | Chống tay lộn đá | tay chống đất, người lộn ngang, hai chân quất qua | 1453,2 – 1454,1 |
-| 16 | Lộn bổ gót | lộn tới, gót bổ xuống, chống tay đá tiếp | v4: 134,2 – 137 |
-| 17 | Giẫm rồi đạp | giẫm ống chân cho khuỵu, đạp ngực | v4: 7,1 – 9 |
-| 18 | Giẫm giữ, húc vai, dập | giẫm giữ chân địch, húc vai, dập xuống | v4 (Stampede) |
-| 19 | Móc chân hất lên, đá cao | đá thấp nhấc địch lên rồi đá tiếp trên không | v4 (Fling) |
+| 1 ✅ | Quét chân (`da_quet`) | ngồi thụp chống tay, chân duỗi quét sát đất | 66,8 |
+| 2 ✅ | Quét hai vòng (`da_quet_hai`) | quét xong co người quay tiếp, vòng hai vươn dài | 68,2 – 69,8 |
+| 3 ✅ | Xoay bay đá (`da_xoay_bay`) | bật lên quay một vòng, chân vung ngang trên không | v2: 105 |
+| 4 ✅ | Đá bay hai nhịp (`da_bay_hai`) | nhảy đá cao, đáp xuống nối đá xoay cao | 90,1 – 91,9 |
+| 5 ✅ | Đá bay thẳng (`da_bay_thang`) | bật xa, một chân đạp ra trước | 94,8 – 96 |
+| 6 ✅ | Chẻ trên không (`da_che_bay`) | bật cao, chân giơ quá đầu, bổ gót lúc rơi | 80,4 – 81,5 |
+| 7 ✅ | Lộn ngược đá (`da_lon_nguoc`) | lộn ra sau, mũi chân hất cằm | 82,4 – 83,9 |
+| 8 ✅ | Chống tay đá hậu (`da_chong`) | quay lưng, hai tay chống đất, chân đạp chéo lên | 72 – 73 |
+| 9 ✅ | Bay đạp hai chân (`da_hai_chan`) | cả người nằm ngang đạp, ngã sấp chống dậy | 60,3 – 61,9 |
+| 10 ✅ | Đá xoay rồi trượt sàn (`da_truot`) | hai cú đá xoay, hạ xuống ngồi trượt đá thấp | v4: 126,1 – 128,8 |
+| 11 ✅ | Đá ống chân (`da_ong_chan`) | đá thấp nhanh vào cẳng chân | 63 – 65 |
+| 12 ✅ | Nhảy quay lưng đá (`da_nhay_lung`) | bật, quay lưng trên không, đạp ra sau | 87 – 89 |
+| 13 ✅ | Đá kéo (`da_keo`) | hai chân cắt chéo nhau | 98,8 |
+| 14 ✅ | Nhảy đá kéo (`da_nhay_keo`) | như trên, trên không | 100 – 103 |
+| 15 ✅ | Chống tay lộn đá (`da_lon_chong`) | tay chống đất, người lộn ngang, hai chân quất qua | 1453,2 – 1454,1 |
+| 16 ✅ | Lộn bổ gót (`da_lon_bo`) | lộn tới, gót bổ xuống, chống tay đá tiếp | v4: 134,2 – 137 |
+| 17 ✅ | Giẫm rồi đạp (`da_giam_dap`) | giẫm ống chân cho khuỵu, đạp ngực | v4: 7,1 – 9 |
+| 18 ✅ | Giẫm giữ, húc vai, dập (`da_giam_huc`) | giẫm giữ chân địch, húc vai, dập xuống | v4 (Stampede) |
+| 19 ✅ | Móc chân hất lên, đá cao (`da_moc_hat`) | đá thấp nhấc địch lên rồi đá tiếp trên không | v4 (Fling) |
 
 **Vật, quật (8)**: hai người khớp nhau; đã có quật qua vai và túm áo làm nền
 
@@ -375,7 +375,7 @@ Làm một lần, dùng cho cả bảng trên và cho cơ chế rơi vũ khí n�
 
 ## 4. Đề nghị
 Theo số ở mục 0.7, mỗi lô khoảng 10, sắp theo cái dùng được nhiều nhất trước:
-1. Đá, lô A (số 1 – 10), rồi đá lô B (11 – 19).
+1. ✅ Đá, lô A (số 1 – 10) và lô B (11 – 19): xong 2026-12-28, `goc_da.js`, `goc_da_b.js`.
 2. Kiếm (14), chia hai lô, kèm thân pháp (9).
 3. Đao (10), thương (10, trừ phóng thương).
 4. Côn (11) + phóng thương: làm máy «rời tay» trước.

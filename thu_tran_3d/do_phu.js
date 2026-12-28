@@ -1,6 +1,6 @@
 /* Bài soi, đo dùng lại mỗi lô (trước đây chỉ nằm trong bộ nhớ trình duyệt, đóng là mất). Trong do_dong_tac.html:
    const P = await import('./do_phu.js'); await P.san(); rồi P.dung([đòn]) khung đứng yên | P.luoi(đòn) lưỡi sắc có đi trước không | P.quay([đòn]) quay video | P.nap() nạp lại mọi file */
-export const FILE = ['goc_2d', 'goc_can', 'goc_chieu', 'goc_quyen', 'goc_nv', 'goc_di', 'goc_tay', 'goc_kiem', 'goc_vo', 'goc_nga', 'goc_dao', 'goc_dao_rieng', 'goc_vukhi', 'goc_can_dai', 'goc_con', 'goc_vet', 'goc_nang', 'goc_tranh', 'goc_trai', 'do_noi', 'do_phu'].map(f => f + '.js').concat('do_dong_tac.html', 'xem_dong_tac.html', 'do_xien.html');
+export const FILE = ['goc_2d', 'goc_can', 'goc_chieu', 'goc_quyen', 'goc_nv', 'goc_di', 'goc_tay', 'goc_kiem', 'goc_vo', 'goc_nga', 'goc_da', 'goc_da_b', 'goc_dao', 'goc_dao_rieng', 'goc_vukhi', 'goc_can_dai', 'goc_con', 'goc_vet', 'goc_nang', 'goc_tranh', 'goc_trai', 'do_noi', 'do_phu'].map(f => f + '.js').concat('do_dong_tac.html', 'xem_dong_tac.html', 'do_xien.html');
 export const nap = async (trang = 'do_dong_tac.html') => { await Promise.all(FILE.map(f => fetch(f, { cache: 'reload' }))); setTimeout(() => location.href = trang + '?' + Date.now(), 30); return 1; };
 export const san = async () => { for (let i = 0; i < 80 && !window.SAN; i++) await new Promise(r => setTimeout(r, 250)); if (!NVX('nam') || !NVX('nu')) await LAT(['kd_bo']); };
 const h = await import('./goc_2d.js');

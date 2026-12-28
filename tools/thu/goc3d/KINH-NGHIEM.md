@@ -188,3 +188,13 @@ Người dùng: «Đao nên nặng hơn, do đó dồn lực và quán tính ph�
 - Chống côn xuống đất: khai `tru: 1`, đốc tự chạm đất cho cả nam lẫn nữ.
 - Tay phải không chỉ cây ngược ra sau được khi đã với chéo (lệch 40 độ, cây dựng đứng lên): để tay phải ở trước, chỉ tay trái với ra sau, hai tay cách xa (`kd` .68).
 - Thêm kênh mới vào `goc_can_dai.js` phải nhớ đòn thương không có kênh đó: đo lại cả nhóm thương sau mỗi lần sửa chung.
+
+## Đá (lô 10, 11, 2026-12-28)
+- Máy khung thưa nội suy TỪNG KÊNH riêng: `rw`/`lw` (chân đang vung) phải ghim lại 1 ở mốc cuối trước khi hạ về 0, không thì chân tụt dần từ giữa đòn.
+- Co gối trước rồi mới bật cẳng chân. Chân đá cao thì thân phải ngả ra sau; chân dựng gần 180 độ so với chân kia là đùi mọc xuyên bụng.
+- Hướng lòng bàn tay (`l`) không được song song cẳng tay (`v`): gần song song là bàn tay lật 140 độ trong một khung. Lúc nằm sấp tính `l` từ `v` và hướng đầu, đừng đặt cố định «úp xuống».
+- Lòng tay phải đặt cố định trong thế giới thì xoay người là lật: dùng `longR`, xoay theo `qg`.
+- Giữ dáng trúng đòn mà đứng im hẳn thì cả hai Sonnet chê «như tượng» hoặc «như mệt»: thêm nẩy 2 đến 4 cm. Chọn đúng dáng để giữ: giữ lúc gối đang thúc, đừng giữ lúc đã gập người xong.
+- Đòn đất hai vòng: vòng hai phải thấy chân ĐI theo cung; chân co rồi bỗng duỗi ra thì không ai đọc là quét.
+- Bổ gót phải có nhịp chân giơ cao quá đầu rồi mới rơi. Lộn xong duỗi chân ngang là mất đòn.
+- Nối đòn tay không với đòn kiếm: gọi `khung2` phải nói rõ có cầm kiếm không, để mặc định là hỏng (thiếu `song`).

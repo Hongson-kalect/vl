@@ -263,3 +263,14 @@ Trang xem, nhóm «Côn». File `goc_con.js`; phần chung sửa ở `goc_can_da
 | Nối đòn côn với nhau, với đi, trúng đòn, lộn | không giật | ✅ 342 lượt, lớn nhất 41 độ (quét chân sang hất); ◐ thọc gõ và thọc sau sang trúng đòn trượt chân 17 đến 26 cm |
 | Đòn thương cũ sau khi sửa phần chung | như trước | ✅ 10 đòn không xiên người, 32 lượt nối 5 độ |
 | Người dùng xem | | ⬜ |
+
+## Đá lô 10 và 11 (2026-12-28)
+
+Mở `xem_dong_tac.html`, nhóm «Đá quét, đá bay, đá lộn (lô 10)» và «Đá thấp, đá kéo, giẫm (lô 11)».
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Xem 19 đòn, nam và nữ | đọc ra đòn, không xuyên người, không cầm kiếm | ✅ xem từng khung; hai Sonnet soát hai lượt; các đòn sửa sau lượt hai (húc vai, lộn bổ gót, ống chân, quét hai vòng, hai chân) mình xem lại, Sonnet chưa |
+| Bàn tay không lật | xoay dưới 40 độ mỗi 1/120 giây | ✅ lớn nhất 38 |
+| Nối đá với đá, với kiếm, đi, đấm, trúng đòn | không lỗi, không giật | ✅ 1178 lượt không lỗi; ◐ quét hai vòng rồi trúng đòn nhẹ trượt chân 60 cm |
+| Người dùng xem | | ⬜ |

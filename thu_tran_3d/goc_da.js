@@ -1,0 +1,65 @@
+/* Đá bay, đá quét, đá lộn (lô 10, 2026-12-28). Nhịp và tư thế học bằng mắt từ video Shadow Fight 2 (HOC-SHADOW-FIGHT.md mục 0.7), khung tự đặt.
+   Cùng máy khung thưa với goc_nga.js nên chạy được cả tay không lẫn đang cầm vũ khí. Kênh thêm: nm = xoè bàn tay chống đất; ro lo = chân đang vung quay ngang (độ, + sang trái); cu = lăn quanh trục dọc thân (độ).
+   Quay cả người: qg; chân trụ xoay theo nên ra / la cộng cùng qg. k2 + doi: sang đoạn khung thứ hai (người đổi từ ngửa sang sấp). da: 1 = xem riêng thì để tay không */
+export const NAM_ = { u: 98, v: -36, ux: -.30, vx: .16, b: 92, f: -42, bx: .36, fx: -.22, nt: .9, nm: 0 };   // hai nắm đấm che trước ngực
+const CHONG = { u: 66, v: 82, ux: -.34, vx: -.08, b: 66, f: 84, bx: .36, fx: .10, nt: .2, nm: 1 };   // hai tay với xuống đất trước mặt
+export const SAI = { u: 148, v: 122, ux: -.50, vx: -.20, b: 146, f: 118, bx: .52, fx: .22, nt: .9 };   // hai tay vung ra sau lấy đà
+export const LEN = { u: 20, v: -38, ux: -.45, vx: -.05, b: 14, f: -46, bx: .48, fx: .05, nt: .9 };   // hai tay quăng lên
+export function daKey({ DUNG, dungO, quay180, QUAY, CHONG_DAY }) {
+  const het = (z, vong = 0, o = {}) => dungO(z, { qg: vong, ra: DUNG.ra + vong, la: DUNG.la + vong, ...o }), chan = z => ({ rz: z + DUNG.rz, lz: z + DUNG.lz, rx: DUNG.rx, lx: DUNG.lx, ry: 0, ly: 0 });
+  const R = {
+    da_quet: { ten: 'Quét chân', k: [[0, DUNG], [.08, { ...NAM_, y: .84, z: -.05, qg: -24, np: 22, dw: -24, la: 30, rp: 14 }],
+      [.17, { ...CHONG, y: .52, z: -.20, x: .05, qg: -112, hp: 36, np: 58, dp: 30, dw: -62, la: -58, lp: 30, rw: 1, rd: 120, rg: 60 }], [.25, { y: .36, z: -.24, x: .08, qg: -158, hp: 50, np: 74, dp: 28, dw: -40, la: -108, rd: 158, rg: 10 }],
+      [.33, { qg: -214, y: .355, rd: 163, rg: 0, dw: 0, la: -160, lp: 34 }], [.41, { qg: -258, y: .37, rd: 162, rg: 0, dw: 56, la: -206 }], [.50, { ...CHONG, qg: -306, y: .47, hp: 40, np: 58, dp: 24, rd: 136, rg: 56, rw: 1, la: -262, dw: 44 }],
+      [.65, { qg: -340, y: .66, z: -.12, x: .03, hp: 24, np: 40, dp: 16, rw: 0, rz: .30, ry: .07, rx: -.13, ra: -368, rp: 12, la: -306, lp: 14 }], [.73, { ry: 0, rp: 0, rz: .315, y: .75, u: 100, v: 20, b: 98, f: 16 }], [1.04, het(0, -360)]], ra: .70 },
+
+    da_quet_hai: { ten: 'Quét chân hai vòng', k: [[0, DUNG], [.09, { ...NAM_, y: .80, z: .05, qg: 12, np: 28, hp: 14, lp: 20 }],
+      [.19, { ...CHONG, y: .48, z: .20, qg: 30, hp: 34, np: 58, dp: 10, lw: 1, ld: 20, lg: 16, lo: 146, rp: 26, ra: 6 }], [.27, { y: .37, z: .24, qg: -6, lo: 72, ld: 20, lg: 0, hp: 30, np: 58, rp: 36, ra: -14 }], [.34, { qg: -46, lo: 22, ra: -54 }],
+      [.41, { qg: -104, lo: -4, ld: 22, lg: 24, ra: -112, y: .37 }], [.47, { qg: -166, lo: 0, ld: 12, lg: 90, hp: 34, np: 66, dp: 36, ra: -174, u: 70, v: 60, b: 68, f: 58 }], [.53, { qg: -222, lo: 0, ld: 19, lg: 4, ra: -230 }], [.59, { qg: -286, lo: 2, ld: 19, lg: 0, ra: -294 }],
+      [.65, { ...CHONG, qg: -338, lo: 6, ld: 18, lg: 0, y: .37, z: .30, hp: 18, np: 38, dp: 2, ra: -346, rp: 32, u: 84, v: 60, ux: -.70, b: 100, f: 62, bx: .72 }], [.78, { qg: -356, lo: 4, z: .36, y: .355, np: 34 }], [.84, { qg: -362, lo: 6, ld: 18, z: .42, lw: 1, y: .38 }],
+      [.93, { lw: 0, lz: 1.30, lx: .13, ly: 0, la: -318, lp: -6, z: .62, y: .48, hp: 26, np: 44, rp: 44 }], [1.03, { z: 1.02, y: .68, rz: .36, ry: .06, rp: 60, lp: 0 }], [1.13, { rz: 1.18, ry: .13, rp: 30, z: 1.38, y: .82, np: 24 }], [1.23, { rz: 1.915, ry: 0, rp: 0, ra: -368, la: -312, y: .80, z: 1.58 }], [1.49, het(1.6, -360)]], ra: 1.23 },
+
+    da_xoay_bay: { ten: 'Xoay người bay đá', k: [[0, DUNG], [.10, { ...SAI, y: .74, z: .02, qg: -30, np: 28, hp: 12, dw: 24, ra: -20, la: 30 }], [.17, { y: .88, qg: 14, z: .08, rp: 30, lp: 40, ra: -10, la: 40 }],
+      [.24, { ...NAM_, y: 1.10, z: .18, qg: 104, dw: 54, hp: 2, np: 8, rw: 1, lw: 1, rd: 76, rg: 66, ld: 92, lg: 48 }], [.32, { y: 1.33, z: .32, qg: 216, dw: -30, rd: 34, rg: 96, ro: -44, ld: 62, lg: 100 }],
+      [.38, { y: 1.40, z: .42, qg: 286, dw: 40, rd: -8, rg: 44, ro: -46, np: -6, nr: -10 }], [.43, { qg: 326, rd: -16, rg: 0, ro: -8, hp: -8, np: -16, dp: 4, nr: -16, dw: 24, u: 150, v: 160, ux: -.5, b: 70, f: 10, bx: .6 }], [.51, { y: 1.31, z: .56, qg: 356, rd: -12, rg: 0, ro: 26, dw: 0 }],
+      [.60, { y: 1.05, z: .66, qg: 366, rd: 52, rg: 52, ro: 6, ld: 84, lg: 36, np: 8, hp: 4, nr: 0, rw: 1, lw: 1, ...chan(.68) }], [.67, { rw: 0, lw: 0, y: .86, z: .68, rp: 24, lp: 30, ra: 352, la: 408 }], [.76, { ...NAM_, y: .62, np: 34, hp: 16, dp: 6, rp: 0, lp: 14 }], [1.06, het(.68, 360)]], ra: .74 },
+
+    da_bay_hai: { ten: 'Đá bay hai nhịp', k: [[0, DUNG], [.09, { ...SAI, y: .76, np: 26, hp: 10, z: .04 }], [.17, { ...LEN, y: .98, z: .20, rw: 1, rd: 22, rg: 86, lp: 48, np: 8 }], [.25, { y: 1.24, z: .44, lw: 1, ld: 108, lg: 54, rd: -2, rg: 72, np: 0 }],
+      [.31, { y: 1.32, z: .60, rd: -10, rg: 0, ld: 72, lg: 96, hp: -10, np: -8, ...SAI, u: 118, v: 60, b: 128, f: 84 }], [.38, { y: 1.22, z: .76, rd: 12, rg: 4, qg: 18, rw: 1 }], [.47, { y: .92, z: .90, rw: 0, rz: 1.02, rx: -.06, ry: 0, ra: 52, qg: 74, ld: 70, lg: 96, hp: 10, np: 18, ...NAM_ }],
+      [.57, { y: .80, z: .98, qg: 158, ra: 140, ld: 38, lg: 128, hp: 34, np: 52, dp: 30, dw: 60 }], [.65, { y: .92, z: .96, x: -.05, qg: 186, ra: 168, ld: 214, lg: 0, hp: 64, np: 78, dp: 46, dw: 40, u: 70, v: 66, b: 84, f: 60, rp: 10 }], [.70, { ld: 221, y: .94 }], [.78, { ld: 213, y: .91 }], [.88, { ld: 208, lg: 10, y: .89, qg: 194, ra: 176 }],
+      [.99, { ...NAM_, qg: 244, ra: 226, lw: 1, ld: 150, lg: 60, hp: 32, np: 38, dp: 14, y: .82, z: .86, dw: 50 }], [1.10, { lw: 0, qg: 326, ra: 300, lz: .42, lx: .15, ly: .06, lp: 24, la: 396, y: .80, z: .74, hp: 14, np: 24, rp: 14, dw: 16 }], [1.17, { ly: 0, lz: .408, lx: .13, ra: 340, rx: -.10 }], [1.24, { rz: 1.02, rx: -.13, ra: 352, rp: 0 }], [1.44, het(.705, 360)]], ra: 1.16 },
+
+    da_bay_thang: { ten: 'Đá bay thẳng', k: [[0, DUNG], [.12, { ...SAI, y: .70, z: .08, np: 34, hp: 16, dp: -10, lp: 26 }], [.20, { ...LEN, y: .94, z: .34, np: 14, lp: 58, rw: 1, rd: 26, rg: 82 }], [.28, { y: 1.22, z: .68, lw: 1, ld: 116, lg: 62, rd: 0, rg: 112, qg: 26, ro: -26, np: -2 }],
+      [.36, { ...NAM_, y: 1.36, z: 1.02, qg: 58, ro: -58, rd: 2, rg: 40, ld: 34, lg: 128, lo: -20, dw: -44, hp: -8, np: -12, nr: 18 }], [.41, { rd: 4, rg: 0, z: 1.20, nr: 26, hr: 10, u: 132, v: 104, ux: -.6, vx: -.1, b: 100, f: -34, bx: .5, fx: .1 }], [.56, { y: 1.18, z: 1.66, rd: 10, rg: 0, ld: 36, lg: 126, qg: 60, ro: -60, nr: 24, hr: 10 }],
+      [.66, { y: .98, z: 1.86, rd: 44, rg: 20, ld: 78, lg: 56, qg: 34, ro: -30, lo: 0, nr: 8, hr: 0, dw: -20, rw: 1, lw: 1, ...chan(1.95) }], [.73, { rw: 0, lw: 0, y: .82, z: 1.93, qg: 10, ro: 0, rp: -6, lp: 26 }], [.81, { ...NAM_, y: .60, z: 1.97, np: 36, hp: 16, dp: 2, qg: 0, rp: 0, lp: 16, dw: 0, nr: 0 }], [1.10, dungO(1.95)]], ra: .80 },
+
+    da_che_bay: { ten: 'Chẻ gót trên không', k: [[0, DUNG], [.13, { ...SAI, y: .64, z: .02, np: 40, hp: 18, dp: -14 }], [.21, { ...LEN, y: .98, z: .08, np: 4, hp: 0, rp: 44, lp: 44 }], [.28, { y: 1.26, z: .16, rw: 1, lw: 1, rd: 40, rg: 20, ld: 100, lg: 30, np: 2 }],
+      [.35, { y: 1.42, z: .24, rd: -48, rg: 6, ro: -20, ld: 94, lg: 60, np: -22, hp: -18, dp: 0, u: 60, v: 0, b: 60, f: 0, ux: -.66, bx: .66 }], [.41, { y: 1.44, z: .30, rd: -56, rg: 0, np: -26 }], [.48, { y: 1.34, z: .40, rd: -8, rg: 0, ro: -8, np: 10, hp: 4, ld: 110, lg: 66 }], [.54, { y: 1.14, z: .48, rd: 32, rg: 0, ro: 0, np: 40, hp: 20, u: 128, v: 96, b: 128, f: 92, ld: 100, lg: 56, rw: 1, lw: 1, ...chan(.45) }],
+      [.60, { rw: 0, lw: 0, y: .80, z: .48, rp: -4, lp: 30 }], [.68, { y: .50, np: 48, hp: 26, dp: 14, u: 104, v: 70, b: 104, f: 66, rp: 0, lp: 30 }], [.84, { ...NAM_, y: .56, np: 42 }], [1.14, dungO(.45)]], ra: .84 },
+
+    da_lon_nguoc: { ten: 'Lộn ngược đá', k: [[0, DUNG], [.14, { ...SAI, y: .60, z: -.02, np: 40, hp: 20, dp: -18 }], [.22, { y: 1.0, z: -.06, hp: -12, np: -20, dp: -32, u: -34, v: -62, ux: -.35, b: -34, f: -62, bx: .36, rp: 46, lp: 46 }],
+      [.28, { y: 1.25, z: -.15, hp: -50, np: -64, dp: -86, rw: 1, lw: 1, rd: 58, rg: 14, ld: 74, lg: 44, u: -82, v: -104, b: -82, f: -104 }], [.34, { y: 1.40, z: -.28, hp: -96, np: -114, dp: -134, rd: -26, rg: 0, ld: 20, lg: 50 }], [.40, { y: 1.42, z: -.42, hp: -146, np: -164, dp: -186, rd: -84, rg: 0, ld: -40, lg: 40, u: -150, v: -176, b: -150, f: -176 }],
+      [.48, { y: 1.30, z: -.60, hp: -214, np: -236, dp: -262, rd: -176, rg: 74, ld: -166, lg: 80, u: -212, v: -262, b: -212, f: -262 }], [.56, { y: 1.06, z: -.76, hp: -286, np: -306, dp: -326, rd: -272, rg: 40, ld: -262, lg: 44, u: -262, v: -300, b: -262, f: -302, rw: 1, lw: 1, ...chan(-.85) }],
+      [.67, { rw: 0, lw: 0, y: .78, z: -.84, hp: -336, np: -334, dp: -346, rp: 16, lp: 26 }], [.76, { y: .52, z: -.86, hp: -330, np: -308, dp: -340, u: -268, v: -300, b: -268, f: -304, rp: 0, lp: 26 }], [1.09, dungO(-.85, { hp: -353.5, np: -349, dp: -357, u: -258, v: -330, b: -259.5, f: -331.3 })]], ra: .76 },
+
+    da_chong: { ten: 'Chống tay đá hậu', k: [[0, DUNG], [.10, { ...NAM_, y: .80, z: -.08, qg: -52, np: 34, hp: 16, la: 0, dw: -50, rp: 24 }], [.19, { ...CHONG, y: .54, z: -.16, x: .06, qg: -142, hp: 58, np: 92, dp: 76, dw: -30, la: -88, lp: 28, rw: 1, rd: 66, rg: 116 }],
+      [.27, { y: .58, z: -.18, x: .10, qg: -176, hp: 84, np: 116, dp: 110, dw: 0, rd: 46, rg: 128, la: -124, u: 84, v: 72, b: 84, f: 72 }], [.355, { y: .90, z: -.14, hp: 116, np: 142, dp: 128, rd: 220, rg: 6, lp: 16, u: 92, v: 66, b: 92, f: 66 }], [.41, { rd: 234, rg: 0, y: .95 }], [.47, { rd: 226, y: .92 }],
+      [.57, { rd: 223, rg: 4, y: .90, qg: -178, hp: 114, np: 141, dp: 126 }], [.65, { rd: 196, rg: 64, hp: 106, np: 134, dp: 116, y: .84, u: 92, v: 70, b: 92, f: 70, nm: 1 }], [.74, { y: .82, hp: 78, np: 92, dp: 74, rd: 160, rg: 72, qg: -160, la: -112 }], [.85, { ...NAM_, y: .76, z: -.10, x: .04, qg: -74, hp: 28, np: 40, dp: 18, dw: -36, rd: 96, rg: 66, rw: 1, la: -26, lp: 16 }],
+      [.98, { rw: 0, rz: .315, rx: -.13, ry: 0, rp: 0, ra: -8, qg: -18, y: .80, z: -.02, la: 30, lp: 4, dw: -10 }], [1.25, DUNG]], ra: .96 },
+
+    da_hai_chan: { ten: 'Bay đạp hai chân', k: [[0, DUNG], [.12, { ...SAI, y: .72, z: .06, np: 32, hp: 14 }], [.20, { ...LEN, y: 1.0, z: .26, np: 6, hp: 0, lp: 54, rp: 44 }], [.28, { y: 1.30, z: .50, rw: 1, lw: 1, rd: 14, rg: 104, ld: 20, lg: 104, hp: -20, np: -4, cu: 14 }],
+      [.35, { y: 1.42, z: .74, hp: -54, np: -40, dp: -16, rd: -22, rg: 112, ld: -18, lg: 112, cu: 42, u: 60, v: 10, ux: -.1, b: 60, f: 0 }], [.42, { y: 1.38, z: .90, hp: -84, np: -80, dp: -52, rd: -4, rg: 0, ld: -2, lg: 0, cu: 72, u: 100, v: 96, ux: .40, vx: .1, b: 84, f: 60, bx: .3 }], [.53, { y: 1.12, z: 1.08, hp: -90, np: -90, dp: -72, rd: 0, ld: 0, cu: 104, u: 128, v: 104, ux: .70, vx: .1, b: 112, f: 96, bx: 0, fx: 0 }],
+      [.65, { y: .44, z: 1.16, cu: 160, u: 150, v: 140, ux: .72, vx: 0, b: 146, f: 140, bx: -.62, nm: 1, rd: 6, ld: 6 }], [.70, { y: .12, z: 1.17, hp: -90, np: -90, dp: -78, cu: 180, rd: 4, rg: 0, ld: 4, lg: 0, u: 166, v: 176, ux: .72, vx: -.1, b: 164, f: 176, bx: -.74, fx: .2, nam: 1, rw: 1, lw: 1 }]], k2: [], doi: .70, ra: 1.38 },
+
+    da_truot: { ten: 'Xoay đá rồi trượt sàn', k: [[0, DUNG], [.10, { ...SAI, y: .76, qg: -26, np: 24, hp: 10, ra: -18, la: 34, dw: 20 }], [.20, { ...NAM_, y: 1.06, z: .16, qg: 96, rw: 1, lw: 1, rd: 72, rg: 74, ld: 92, lg: 46, dw: 50, np: 8, hp: 2 }], [.30, { y: 1.28, z: .36, qg: 236, rd: 18, rg: 84, ro: -44, ld: 60, lg: 100, dw: -20 }],
+      [.375, { y: 1.30, z: .48, qg: 316, rd: -10, rg: 0, ro: -12, np: -14, hp: -8, nr: -12, dw: 24 }], [.45, { y: 1.18, z: .64, qg: 356, rd: 0, rg: 0, ro: 26, nr: -8 }], [.54, { y: .64, z: .84, qg: 366, ro: -4, rd: 30, rg: 50, ld: 0, lg: 124, hp: -16, np: -6, dp: 8, dw: 0, nr: 0, u: 130, v: 110, ux: -.5, b: 110, f: 40 }],
+      [.66, { y: .05, z: 1.16, qg: 352, rd: 0, rg: 0, ro: 6, ld: -56, lg: 106, lo: 10, nm: 1, hp: -48, np: -38, dp: 2, u: 134, v: 98, ux: -.46, vx: -.2, b: 66, f: -20, bx: .5, fx: -.1, nt: .6 }], [.80, { y: .04, z: 1.62, qg: 350, hp: -50, np: -36 }], [.92, { y: .10, z: 1.78, rd: 2, rg: 4, ld: -44, lg: 116, hp: -36, np: -14 }],
+      [1.03, { ...NAM_, y: .40, z: 1.84, qg: 356, hp: 4, np: 26, dp: 10, rd: 14, rg: 62, ld: 24, lg: 130, lo: 8, rw: 1, lw: 1, ...chan(1.8) }], [1.13, { rw: 0, lw: 0, y: .54, rp: 0, lp: 44, hp: 20, np: 42, ra: 352, la: 408, qg: 360, ro: 0, lo: 0 }], [1.24, { y: .72, np: 32, lp: 18, z: 1.80 }], [1.48, het(1.8, 360)]], ra: 1.18 },
+  };
+  { const Z = 1.17, D = o => quay180({ ...o }, [0, Z]), nhanh = .66, L = CHONG_DAY.filter(([t]) => t < .75), k2 = R.da_hai_chan.k2, t0 = R.da_hai_chan.doi;   // đoạn hai: sấp đầu quay ra sau, chống dậy rồi quay lại phía địch
+    k2.push([t0, { ...D({ ...DUNG, ...L[0][1], qg: 0 }), y: .12 }], [t0 + .06, { y: -.05, z: Z }]);
+    for (const [t, o] of L.slice(1)) k2.push([t0 + .06 + t * nhanh, D(o)]);
+    const t1 = t0 + .06 + .68 * nhanh + .02; for (const [t, o] of QUAY.slice(1)) k2.push([t1 + t, { ...D('qg' in o ? o : { ...o }), ...('y' in o ? { y: Math.min(o.y, .74 + t * .5) } : {}) }]); }
+  for (const id in R) Object.assign(R[id], { chu: 1, da: 1 });
+  return R;
+}

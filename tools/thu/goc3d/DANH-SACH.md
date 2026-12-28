@@ -37,3 +37,6 @@ Phần 1 (3 lô) → phần 2 (3 lô) → đao → **thương → côn → đo�
 2. **Hai Sonnet** soát độc lập, xem khung liền nhau; không cho biết báo cáo của nhau.
 3. Hai bên cùng báo thì kiểm nhanh rồi sửa; **bất đồng thì phiên chính duyệt chi tiết** (phóng to, đo).
 4. Sửa xong so với cả bản đầu, soát lại đúng bản cuối. Xong lô làm lô kế, không đợi duyệt từng đòn.
+
+## Phần thêm: 120 động tác học từ Shadow Fight
+Danh sách và số thứ tự ở `HOC-SHADOW-FIGHT.md` mục 0.7, thứ tự lô ở mục 4. Đá 1 đến 19: ✅ (lô 10, 11). Kiếm 37 đến 50: đang làm.
