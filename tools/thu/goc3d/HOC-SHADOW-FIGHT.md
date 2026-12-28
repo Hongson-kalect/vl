@@ -18,6 +18,7 @@ Video (mã YouTube, giây để tua lại):
 Mỗi vũ khí phần 2 có đúng một bộ: chém, chém đôi, chém nặng, chém mạnh nhất, chém thấp, chém xoay, chém hất. Nhiều cây chỉ thay đòn mạnh nhất. Vậy mỗi loại vũ khí của mình cũng chỉ cần 7 ô này là đủ nhận ra phong cách.
 
 ### 0.2 Nhịp
+**Lưu ý (người dùng nhắc 2026-12-28):** cả trận Shadow Fight 2 chạy như quay chậm, nên các số giây dưới đây là số **đã chậm sẵn**. Không được hiểu là phải lấy đà lâu. So theo tỉ lệ: lấy đà khoảng 1/4 tới 1/3 cả đòn, đòn của mình cũng đúng tỉ lệ đó (0,31 – 0,46 trên 1,3 – 1,6 giây). Muốn có cảm giác chậm như họ thì **giảm tốc cả trận bằng một hệ số**, không kéo dài riêng phần lấy đà. Hệ số chưa biết, phải thử mắt; giữ 1 cho tới khi người dùng xem bản thử.
 - Từ lúc bắt đầu tới lúc trúng khoảng 0,3 – 0,45 giây, cả đòn 1,1 – 1,4 giây.
 - Trúng xong **giữ nguyên dáng 0,3 – 0,45 giây** rồi mới thu. Đòn đâm mạnh nhất của katana giữ cú lao dài khoảng 0,4 giây (1260,7 – 1261,1). Cái «chậm, rõ» nằm nhiều ở đây.
 - Dáng trúng đòn luôn cực rộng: chân sau duỗi thẳng, thân đổ theo hướng đòn, vũ khí ra xa nhất. Nhìn bóng đen vẫn đọc được.
@@ -80,6 +81,197 @@ Ba kiểu khác:
 - **Cắm rồi leo:** chạy đà, cắm cây xuống đất, thân bay ngang đá, đứng hẳn trên đầu cây, rồi **đá cây bay vào địch**, đáp đất, nhặt lại (3: 51 – 53,9).
 - **Bật kiếm khỏi vỏ:** đẩy cho chuôi kiếm lao ra trúng mặt địch, kiếm nảy lên cao, nhảy lên bắt, chém xuống (3: 74,6 – 76,1). Rất hợp kiếm Nhật.
 - **Tung quạt:** hai quạt bay lên xoay tròn, người đứng tấn chờ, bắt lại rồi khép quạt (1: 457,8 – 459,3).
+
+### 0.7 Danh sách đầy đủ: 120 động tác chưa có
+
+Người dùng chê bản đầu ít (24 đòn), nên đã xem nốt toàn bộ vũ khí ở video 1. Đã bỏ những cái mình có rồi. Giây không ghi gì là video 1; v2, v3, v4 là video khác. **Phần lớn vũ khí mới xem 3 – 4 khung mỗi giây: đủ biết đòn gì, chưa đủ để dựng; trước khi dựng phải xem lại dày khung đúng khoảng giây đó.** Bảng 0.3, 0.4 là bản rút gọn, lấy bảng này làm chuẩn.
+
+**Đá (19)**: dùng chung mọi vũ khí
+
+| Số | Động tác | Cách làm | Giây |
+|---|---|---|---|
+| 1 | Quét chân | ngồi thụp chống tay, chân duỗi quét sát đất | 66,8 |
+| 2 | Quét hai vòng | quét xong co người quay tiếp, vòng hai vươn dài | 68,2 – 69,8 |
+| 3 | Xoay bay đá | bật lên quay một vòng, chân vung ngang trên không | v2: 105 |
+| 4 | Đá bay hai nhịp | nhảy đá cao, đáp xuống nối đá xoay cao | 90,1 – 91,9 |
+| 5 | Đá bay thẳng | bật xa, một chân đạp ra trước | 94,8 – 96 |
+| 6 | Chẻ trên không | bật cao, chân giơ quá đầu, bổ gót lúc rơi | 80,4 – 81,5 |
+| 7 | Lộn ngược đá | lộn ra sau, mũi chân hất cằm | 82,4 – 83,9 |
+| 8 | Chống tay đá hậu | quay lưng, hai tay chống đất, chân đạp chéo lên | 72 – 73 |
+| 9 | Bay đạp hai chân | cả người nằm ngang đạp, ngã sấp chống dậy | 60,3 – 61,9 |
+| 10 | Đá xoay rồi trượt sàn | hai cú đá xoay, hạ xuống ngồi trượt đá thấp | v4: 126,1 – 128,8 |
+| 11 | Đá ống chân | đá thấp nhanh vào cẳng chân | 63 – 65 |
+| 12 | Nhảy quay lưng đá | bật, quay lưng trên không, đạp ra sau | 87 – 89 |
+| 13 | Đá kéo | hai chân cắt chéo nhau | 98,8 |
+| 14 | Nhảy đá kéo | như trên, trên không | 100 – 103 |
+| 15 | Chống tay lộn đá | tay chống đất, người lộn ngang, hai chân quất qua | 1453,2 – 1454,1 |
+| 16 | Lộn bổ gót | lộn tới, gót bổ xuống, chống tay đá tiếp | v4: 134,2 – 137 |
+| 17 | Giẫm rồi đạp | giẫm ống chân cho khuỵu, đạp ngực | v4: 7,1 – 9 |
+| 18 | Giẫm giữ, húc vai, dập | giẫm giữ chân địch, húc vai, dập xuống | v4 (Stampede) |
+| 19 | Móc chân hất lên, đá cao | đá thấp nhấc địch lên rồi đá tiếp trên không | v4 (Fling) |
+
+**Vật, quật (8)**: hai người khớp nhau; đã có quật qua vai và túm áo làm nền
+
+| Số | Động tác | Cách làm | Giây |
+|---|---|---|---|
+| 20 | Ôm nhấc quật xuống | ôm, nhấc bổng, cả hai cùng ngã | 104,3 – 106 |
+| 21 | Cõng quật qua lưng | cúi, địch lăn qua lưng rơi ra trước | 110,3 – 111,5 |
+| 22 | Ngã ngửa đạp hất | tự ngã ngửa, chân đạp bụng hất địch qua đầu | 115,5 – 116,8 |
+| 23 | Ôm eo bẻ ngửa | ôm từ sau, uốn người ra sau dập địch | 122,4 – 124 |
+| 24 | Bóp cổ nhấc, quăng | một tay nhấc cổ, giơ lên, ném xuống | 1407,7 – 1410 |
+| 25 | Chân khí hút địch | giơ tay kéo địch từ xa bay về, chém đón | 1419,4 – 1421,7 |
+| 26 | Ghì gối liên hoàn | ghì cổ, thúc gối, đá văng | v3: 27 – 30 |
+| 27 | Chộp giật văng ra sau | tay chộp, kéo địch bay qua người | 428,7 – 429,3 |
+
+**Thân pháp (9)**: né, đổi vị trí, mở màn chiêu
+
+| Số | Động tác | Cách làm | Giây |
+|---|---|---|---|
+| 28 | Bật tường lộn | chạm tường, co người lộn về | 158,5 – 160 |
+| 29 | Chạy lên tường | hai bước trên tường rồi lộn ngược | 167,7 – 169,3 |
+| 30 | Lộn chống tay ra sau | uốn ngửa, tay chống, bật dậy | 146,2 – 147,3 |
+| 31 | Lộn không ra sau | co người lộn trên không | 150 – 151 |
+| 32 | Lộn không tới trước | như trên, về phía trước | 154,8 – 156 |
+| 33 | Lăn lùi | lăn tròn ra sau | 142,4 – 143,5 |
+| 34 | Nhảy cao co gối | né đòn thấp | 151,6 – 152,6 |
+| 35 | Xoay mình phóng thẳng | đạp tường, cả người nằm ngang theo mũi vũ khí | 753,3 – 755,9 |
+| 36 | Ngồi thiền bay lên | xoay ngồi kiết già, bay lên, hai kiếm lơ lửng hai bên | 549,2 – 551 |
+
+**Kiếm (14)**
+
+| Số | Động tác | Cách làm | Giây |
+|---|---|---|---|
+| 37 | Xoay bật nhảy bổ | bước xoay lưng, bật lên, bổ sát đất | 806,7 – 807,7 |
+| 38 | Bổ rồi xoay thấp hai vòng | dưới đất quay tiếp hai nhát quét | 810,3 – 812,4 |
+| 39 | Vòng qua đầu, quét thấp | kiếm vòng sau lưng qua đầu trong lúc quay | 1267,5 – 1268,6 |
+| 40 | Xoay rồi quỳ hất lên | quay lưng, quỳ, kiếm hất dựng, giữ | 1271 – 1272 |
+| 41 | Lao dài đâm thấp | hai bước đà, người rạp theo kiếm | 1259,8 – 1261,3 |
+| 42 | Quay hai vòng rồi hạ chém | người thẳng như trục rồi bất ngờ hạ thấp | 596 – 598 |
+| 43 | Nhảy xoay nằm ngang | thân nằm ngang trên không, chém | 1282,3 – 1283,1 |
+| 44 | Cắm kiếm, lộn qua, bổ tiếp | cắm đất, chống cán lộn người, giật kiếm bổ | 1223,2 – 1224,8 |
+| 45 | Nhảy bổ hai lần liền | bật thấp bổ, bật cao bổ mạnh hơn | 1332,2 – 1334 |
+| 46 | Nhảy xoay, đáp quỳ quét chân | hai nhát, nhát sau sát đất | v3: 63,4 – 65,2 |
+| 47 | Đâm xa, co người, lao rạp qua | đâm, nhảy co, chui thấp qua phía sau địch | 1293 – 1294,6 |
+| 48 | Xoay lướt qua, chém sau lưng | lướt qua bên người địch, kết quay lưng, kiếm dang | 984,8 – 986,8 |
+| 49 | Chuỗi rạp ba nhát | nhảy dang tay, xoay thấp, đâm rạp | 554,6 – 556,1 |
+| 50 | Dang kiếm đâm hai phía | tấn rộng, hai tay mở hết | 981,7 – 982,3 |
+
+**Đao (10)**: lấy từ rìu, đao bản, đại kiếm
+
+| Số | Động tác | Cách làm | Giây |
+|---|---|---|---|
+| 51 | Nhảy bổ rạp đất | bật cao, bổ tới sát đất, người gần nằm | 396 – 396,6 |
+| 52 | Bổ, bật lên một gối, bổ quỳ | hai nhát nối, nhát sau rơi quỳ | 398 – 399,6 |
+| 53 | Quỳ quét rộng, chém ngược | quét hết tầm rồi lật cổ tay chém về | 401 – 401,6 |
+| 54 | Quét vòng quanh người hai lần | đao kéo người quay, kéo lê đất | 1215 – 1217 |
+| 55 | Bổ dài nằm ngang người | bổ hết tầm, giữ dáng lâu | 1231,4 – 1232,3 |
+| 56 | Quét ra sau rồi vặn về | quét quá đà ra sau, dùng đà kéo về | 1237 – 1238,5 |
+| 57 | Gánh vai hất ngược | đao vắt vai, vặn hông hất lên | 1243 – 1244 |
+| 58 | Tì sống đao đẩy đâm | tay trái đè sống đao, đâm nặng | 1209 – 1209,7 |
+| 59 | Rạp móc chân | chém rạp, lưỡi móc cổ chân kéo | 998,5 – 999 |
+| 60 | Xoay thấp, bật chém rơi | hai vòng thấp rồi bật lên chém xuống | 1000,3 – 1002,1 |
+
+**Thương (11)**
+
+| Số | Động tác | Cách làm | Giây |
+|---|---|---|---|
+| 61 | Chạy đà bay đâm | thương ngang vai, bay thẳng theo mũi | 1040,3 – 1041,5 |
+| 62 | Trườn đâm thấp hai nhịp | đâm rạp, đổi chân, đâm rạp lần nữa | 1045,5 – 1047 |
+| 63 | Xoay gạt, một tay đâm xuống | vòng thương, tay kia vung lên cân bằng | 1048,3 – 1049 |
+| 64 | Xoay thụp, vươn đâm | quay lưng ngồi thụp, bật vươn đâm | 1050 – 1050,5 |
+| 65 | Quỳ lao lên đâm cao | thấp gần đất, đâm chéo lên | 1051,7 – 1052,3 |
+| 66 | Vòng đầu cắm chéo, giật lên | xoay trên đầu, cắm đất, giơ dựng | 1019 – 1020 |
+| 67 | Nhảy đâm, đáp quỳ đâm | hai mũi, cao rồi thấp | 1021,5 – 1022,9 |
+| 68 | Rơi thẳng đứng, lao đâm | bật thẳng lên, rơi xuống đâm dài | 1029,2 – 1030 |
+| 69 | Giơ cao cắm xuống | quỳ cắm mũi vào người nằm | 1033,4 – 1034 |
+| 70 | Xoay đầu, co chân đâm hai lần | xoay quá đầu, một chân co, đâm hai mũi | 731,4 – 733 |
+| 71 | Phóng thương, giật về | tự nghĩ thêm, cần máy rời tay | – |
+
+**Côn (11)**: bốn đòn đầu cần máy rời tay
+
+| Số | Động tác | Cách làm | Giây |
+|---|---|---|---|
+| 72 | Đập đất, côn nảy, bắt, đánh xuống | đòn người dùng tả, nhịp ở 0.5 | 1091,95 – 1094,2 |
+| 73 | Cắm côn, đứng lên, đá côn | leo đầu côn rồi đá côn bay vào địch | v3: 51 – 53,9 |
+| 74 | Tung côn, quét chân, bắt lại | tự nghĩ thêm | – |
+| 75 | Đá côn nằm đất bật vào tay | tự nghĩ thêm | – |
+| 76 | Thọc hai nhịp co chân | thọc, co một chân, thọc cao hơn | 1087,3 – 1088,3 |
+| 77 | Xoạc quét dựng | xoạc rộng, côn quét từ đất lên vai | 1099,7 – 1100,6 |
+| 78 | Côn chỉ trời, xoay quét hai vòng | dựng côn, quay lưng, quét thấp | 1101,9 – 1102,9 |
+| 79 | Hất dựng côn | đầu côn vụt thẳng lên trước mặt | 1105,7 – 1106,2 |
+| 80 | Đi tới đổi đầu liên tục | thọc, vòng sau lưng, bổ hai lần | 1107 – 1109 |
+| 81 | Bật xoay bổ ra sau | đang tiến, bật quay, bổ phía sau | 1063 – 1064,6 |
+| 82 | Nhảy xoay chém hai đầu | côn ngang người, quay trên không | 498 – 498,8 |
+
+**Đoản, chủy thủ (10)**: loại này chưa dựng đòn riêng nào
+
+| Số | Động tác | Cách làm | Giây |
+|---|---|---|---|
+| 83 | Đâm, đứng xoay, quỳ cắm | đâm dài, tay giơ cao, quỳ đâm xuống | 585,6 – 586,8 |
+| 84 | Nhảy đá rồi xoạc đâm | đá, rơi xoạc chân, đâm dài | 591,6 – 592,2 |
+| 85 | Nhảy thấp đâm đôi | bật sát đất, đáp rạp, hai mũi | 601,7 – 602,5 |
+| 86 | Nằm rạp chống tay đâm | gần chạm đất, đâm cổ chân | 892,3 – 893 |
+| 87 | Lao bay đâm | cả người bay ngang theo mũi | 890,5 – 891,2 |
+| 88 | Thụp rồi đâm vươn lên | từ rất thấp vươn chéo cao | 897,7 – 898,3 |
+| 89 | Đâm thấp rồi đâm cao | hai nhịp hai tay | 880,5 – 881,5 |
+| 90 | Nhảy đáp trung bình tấn chém | bật cao, rơi xuống tấn | 631,8 – 632,9 |
+| 91 | Quỳ rồi bật hất | ngồi thụp, bật thẳng người hất | 640,1 – 640,4 |
+| 92 | Xoay dang tay, đáp rạp | quay trên không, hai tay dang, đáp thấp | 614,7 – 616,2 |
+
+**Chùy (7)**: loại này chưa dựng đòn riêng nào
+
+| Số | Động tác | Cách làm | Giây |
+|---|---|---|---|
+| 93 | Nhảy nện hai tay | bật, hai chùy quá đầu, nện quỳ sát đất | 540,8 – 541,1 |
+| 94 | Quét rạp rồi nhảy nện | quét thấp, bật lên nện | 542,9 – 544,1 |
+| 95 | Vung hai vòng, bật nện | lấy đà hai vòng quanh người | 443,4 – 445,4 |
+| 96 | Quét hai chiều, xoay hất, nện | bốn nhát nối bằng quán tính | 1345 – 1347,5 |
+| 97 | Vòng qua vai nện | chùy vòng sau lưng qua vai | 1348,7 – 1349,5 |
+| 98 | Nhảy vung tròn bổ | vung một vòng đứng trên không | 975 – 976,1 |
+| 99 | Chống vũ khí ngồi chờ | dáng chờ của kẻ lớn xác | 1356 – 1358 |
+
+**Song kiếm (7)**
+
+| Số | Động tác | Cách làm | Giây |
+|---|---|---|---|
+| 100 | Múa vào thế | khoanh hai kiếm, tấn thấp | 1275 – 1276,9 |
+| 101 | Chém đôi cùng chiều | hai kiếm song song | 1277,2 – 1277,6 |
+| 102 | Bật bổ đôi, rạp | nhảy nhẹ, hai kiếm bổ | 1280,6 – 1281,1 |
+| 103 | Quỳ quét hai bên | quỳ, kiếm mở hai phía | 1286,5 – 1287 |
+| 104 | Rạp hất đôi | bước dài, hai kiếm hất chéo | 1291 – 1291,4 |
+| 105 | Vung lần lượt rồi lao đâm | trái, phải, đâm dài | 1351,2 – 1352,2 |
+| 106 | Chém xoay đi tới ba vòng | người quay liên tục, tiến | 1125 – 1127 |
+
+**Quạt (5)**
+
+| Số | Động tác | Cách làm | Giây |
+|---|---|---|---|
+| 107 | Bật xoè quạt, quét rạp | nhảy nhẹ, hai quạt quét sát đất | 454,5 – 455 |
+| 108 | Tung quạt, bắt, khép | hai quạt xoay trên không, tấn chờ | 457,8 – 459,3 |
+| 109 | Quỳ quạt ngang | quỳ, hai quạt mở hai bên | 463,5 – 464 |
+| 110 | Xoay rạp như cánh chim | quay người, quạt dang sau | 466,6 – 467,2 |
+| 111 | Xoay quỳ thu quạt | dang rồi khép che mặt | 468,5 – 469 |
+
+**Kiếm Nhật (5)**
+
+| Số | Động tác | Cách làm | Giây |
+|---|---|---|---|
+| 112 | Rút lướt chém | rút kiếm lao qua | v3: 56,2 – 57,4 |
+| 113 | Rút bổ quá đầu | rút, giơ, bổ xuống thấp | v3: 54,3 – 55,3 |
+| 114 | Bật kiếm khỏi vỏ | chuôi trúng mặt địch, nhảy bắt, chém xuống | v3: 74,6 – 76,1 |
+| 115 | Vẩy máu, tra vỏ | kết đòn, chậm | v3: 66,5 – 69,8 |
+| 116 | Quỳ ngồi rút kiếm | từ ngồi quỳ rút, đứng dậy | v3: 125 – 132 |
+
+**Ám khí (4)**: đã có phóng ám khí cơ bản
+
+| Số | Động tác | Cách làm | Giây |
+|---|---|---|---|
+| 117 | Vặn mình phóng | xoay hông, ngả hẳn người | 340,6 – 341,9 |
+| 118 | Lao người phóng | một chân trụ, thân ngang | 343 – 343,9 |
+| 119 | Phóng sát đất | cúi thấp, ném lướt mặt đất | 345 – 345,8 |
+| 120 | Tung hứng lúc nghỉ | tung dao lên, bắt lại, dáng nhàn | 362,7 – 368 |
+
+Chưa đưa vào: roi, xích, lưỡi hái, côn nhị khúc (game chưa có loại này; roi và xích cần máy mô phỏng dây).
 
 ### 0.6 Cách người ta làm
 Người làm động tác **tự quay mình diễn trước**, rồi dựng theo và phóng đại dáng (3: 41 – 44,8; 66,5 – 69,8; 120,3 – 122,4). Giống bài học «đòn từ người thật» của mình.
@@ -181,13 +373,16 @@ Hiện vũ khí gắn cứng vào bàn tay phải (`goc_kiem.js`), `goc_nv.js` t
 5. **Nối đòn:** đang bay mà bị đánh trúng thì cây rơi xuống đất, không nhảy về tay. Bản đầu: không cho ngắt ở đoạn cây rời tay.
 Làm một lần, dùng cho cả bảng trên và cho cơ chế rơi vũ khí nếu sau này muốn.
 
-## 4. Đề nghị (theo mục 0)
-1. **Lô 10, đá (10):** quét chân, quét hai vòng, xoay bay đá, đá bay hai nhịp, đá bay thẳng, chẻ trên không, lộn ngược đá, chống tay đá hậu, bay đạp hai chân, đá xoay rồi trượt sàn. Dùng được ngay với máy hiện có, và dùng chung cho mọi vũ khí.
-2. **Lô 11, kiếm xoay (10):** bảy đòn đầu bảng 0.4 (đổi nhảy xoay nằm ngang thành một kiếm), nhảy bổ hai lần, nhảy xoay chém đáp quỳ quét chân, cắm kiếm lộn qua bổ tiếp.
-3. **Lô 12, buông vũ khí:** thêm máy «rời tay» rồi làm đập đất bắt đánh xuống, cắm côn đứng lên đá côn, tung côn quét chân, đá côn nằm đất bật vào tay; thương phóng ra và giật về.
-4. Sửa nhỏ kèm lô nào cũng được: cho nhóm chưa giữ dáng ở 0.2 giữ 0,25 – 0,35 giây, gửi bản so.
-5. Kiếm Nhật, quạt, song kiếm lấy đòn riêng từ 0.4 và 0.5 khi tới lượt.
-6. Không thêm loại vũ khí mới chỉ vì Shadow Fight có: chưa có võ kĩ nào dùng.
+## 4. Đề nghị
+Theo số ở mục 0.7, mỗi lô khoảng 10, sắp theo cái dùng được nhiều nhất trước:
+1. Đá, lô A (số 1 – 10), rồi đá lô B (11 – 19).
+2. Kiếm (14), chia hai lô, kèm thân pháp (9).
+3. Đao (10), thương (10, trừ phóng thương).
+4. Côn (11) + phóng thương: làm máy «rời tay» trước.
+5. Vật, quật (8).
+6. Đoản (10), chùy (7): đang chưa có đòn riêng nào.
+7. Song kiếm, quạt, kiếm Nhật, ám khí khi tới lượt.
+Kèm lô đầu: một bản thử tốc độ cả trận để người dùng chọn hệ số chậm.
 
 ## Nguồn
 - Video: https://www.youtube.com/watch?v=GtTChwLVVdU ; https://www.youtube.com/watch?v=KK3tHTT-fD4 ; https://www.youtube.com/watch?v=5jFJoWegTv8 ; https://www.youtube.com/watch?v=28GUREpbFjk ; https://www.youtube.com/watch?v=thP1mSk_nq4
