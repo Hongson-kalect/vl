@@ -1,113 +1,109 @@
-# 200 — Thị trường: hàng từ đâu, đi đâu, giá bao nhiêu (nền thế giới, chờ duyệt)
+# 200 — Kho chung: hàng từ đâu, chia đi đâu, giá bao nhiêu (nền thế giới, chờ duyệt)
 
-2026-12-28. Chưa code. Mọi số **tạm**. Làm **trước** đất riêng (`198`/`199`): lô chỉ là một nguồn cung và một người mua nữa trong thị trường này.
+2026-12-28. Chưa code. Mọi số **tạm**. Làm **trước** đất riêng (`198`/`199`). Bản trước (mỗi tiệm một quỹ, người mua tự tìm nguồn) đã bỏ, còn trong lịch sử git.
 
-**Người dùng đã chốt:** thuế đất áp cho đất nằm trong thế lực; gác chuyện trộm; dựng nền thế giới trước, hành động là hệ quả.
+**Người dùng đã chốt:** một kho chung cho cả game, chia về nơi bán của các thế lực; giá và số lượng theo vùng và tình trạng giao thương, thay cho mua bán từng người; người buôn bán thẳng với thị trường; hàng cấp thấp do «Dân» ảo của thế lực làm ra, hàng cấp cao do võ giả (chủ động hoặc bị động); thuế đất áp cho đất trong thế lực; gác chuyện trộm.
 
-## 1. Trả lời: nơi mua nguyên liệu có tự đi tìm nguồn không?
+## 1. Vì sao làm
 
-**Không.** Hàng tự mọc trong kho, tiền người mua trả không đến tay người bán nào.
+- Hàng tự mọc trong từng kho, không ai làm ra; tiền người mua không đến tay ai.
+- Dải 1–2 thừa hàng (tồn 446 → 816 sau 36 tháng, §11); nơi khác lại thiếu món rẻ: ở làng 31, 20/55 lượt kẹt vì thiếu tiền sẽ đủ tiền nếu món rẻ có bán gần đó (§13).
+- Không có chỗ nào để chỉnh cung cầu cho cả thế giới.
 
-| Chỗ | Đang làm gì | Mã |
+## 2. Ba lớp
+
+| Lớp | Là gì | Trong mã |
 |---|---|---|
-| Kho mỗi nơi | Mỗi tháng tự sinh từ điểm tài nguyên; không cần ai hái, đào | `gia_vat.js` `GV.sinhThang` |
-| NPC mua | Người bán không nhận; bạc vào «bạc chìm», sau được phát lại làm tiền công việc công | `gia_vat.js` `GV.mua`, `nv_canh.js` |
-| Người chơi bán | Đồ biến mất, bạc tự sinh (khoảng nửa giá) | `sinh_hoat.js` `SH.ban` |
-| Người chơi rèn đồ sắt | Khoáng biến thành bạc ngay | `sinh_hoat.js` `SH.ren` |
-| Giá | Theo tồn kho từng nơi, kẹp 0,6–2,5 lần; trần 8 món mỗi loại | `gia_vat.js`, `GV.gia` |
-| Vườn | Có **mối hàng** thật, thương lái chở tới nơi thiếu | `vuon.js` |
-| Lương, thịt, rượu | Đã gần khép kín: kho theo nước, thương nhân chở, bạc về người làm ra | `luong_thuc.js` |
+| **Kho chung** | Mỗi món một con số, một **quỹ bạc** | mới: `S.chung` |
+| **Vùng** | Mỗi nơi theo trấn, thành lớn gần nhất theo bước đường (khoảng 3–7 vùng) | mới |
+| **Kệ hàng** | Hàng đang bày ở từng nơi | `S.kho` **giữ nguyên** |
 
-Đã thiết kế, **chưa code**: `179` (mỗi thế lực cần hàng gì, có gì) và `180` (thương hội với sổ giá tin đến trễ, đoàn hàng, đơn đặt). `99` đã mô phỏng công thức giá cung–cầu. Bản này **ghép lại**, không dựng mới.
+Vì kệ vẫn là `S.kho`, các chỗ đang mua hàng (phá bình cảnh, luyện đan, dược điếm, màn chợ) không phải viết lại. Chỉ đổi **hàng lên kệ từ đâu** và **giá tính thế nào**.
 
-## 2. Hai luật nền
+Trong kho chung: nguyên liệu, dược dải 1–3 (trần chợ đang có, `cho_dai`). **Đề xuất:** dải 4–5 không vào kho, vẫn đấu giá và tự kiếm. Lương, thịt, rượu giữ hệ riêng (`luong_thuc.js`). Công pháp, vũ khí, pháp bảo, vật quý không vào.
 
-1. **Hàng có nguồn:** mỗi món trong chợ do một người hay một nguồn đưa vào.
-2. **Bạc có chỗ đến:** mỗi lần mua, bạc vào quỹ người bán; mỗi lần bán, bạc ra từ quỹ người mua. Hết quỹ thì ngừng mua.
+## 3. Hàng vào kho
 
-## 3. Chợ của một nơi
+| Nguồn | Dải | Cách | Gắn với thế giới |
+|---|---|---|---|
+| **Dân** của thế lực | 1–2 | Tự sinh mỗi tháng từ điểm tài nguyên, dược điếm trong đất (lấy lại công thức `GV.sinhThang`) | Mất đất, mất dân, đói, loạn thì sinh ít |
+| **Võ giả**, chủ động | 2–3 | Thế lực giao khai thác, săn; NPC tự đi hái, đào khi cần tiền (`kiem_bac`) | Thiếu người, đường nguy thì ít |
+| **Võ giả**, bị động | 2–3 | Phần thu kèm khi săn, tuần tra, vào bí cảnh | Theo việc họ đang làm |
+| **Người buôn, người chơi** | 1–3 | Bán thẳng cho thị trường | — |
 
-Mỗi nơi có một **sổ chợ**. Mỗi món: tồn, giá tháng này, đã bán và còn thiếu tháng trước.
+Kho mỗi món có **trần** bằng 6 tháng cầu; dư thì hỏng, bỏ. Không có trần thì dải 1–2 phình mãi.
 
-| Vai | Ai | Cần gì |
-|---|---|---|
-| Đưa hàng vào | Người hái, đào, săn (đang có `kiem_bac`); vườn, trại, lô; thương hội chở tới; **dân ảo** và **võ giả** của thế lực (§3.1) | — |
-| Lấy hàng ra | Luyện đan (`dan_tu`), đan dược điếm (`dan.js`), phá bình cảnh (`binh_canh`), rèn (`nghe_phu`), ngộ công pháp (`tim_ngo`), thế lực (`179`) | Đây là cầu thật |
-| Giữ quỹ | Dược điếm, tiệm rèn, phường thị, phân đà thế lực | Vốn, sức chứa |
+## 4. Chia hàng về nơi bán (đầu tháng)
 
-**Người mua tự đi tìm nguồn.** Đầu tháng, mỗi nơi có quỹ so tồn với cầu 3 tháng. Thiếu thì cân nhắc (`CN`) theo thứ tự lời lỗ:
-1. **Nâng giá thu mua** để người quanh đó đi hái, đào.
-2. **Treo đơn đặt** lên bảng (đang có việc «kiếm nguyên liệu» ở `nhiem_vu.js`).
-3. **Đặt thương hội** chở từ nơi khác (`180`).
+1. Vùng dùng **hàng làm ra tại chỗ** trước.
+2. Còn thiếu thì xin kho chung. Kho không đủ thì chia theo tỉ lệ cầu giữa các vùng.
+3. Phần xin được nhân với **độ thông đường** của vùng (0–1).
+4. Hàng của vùng chia lên kệ các nơi bán, nơi lớn được nhiều hơn.
 
-Nhờ vậy việc NPC đi hái, đào, buôn là **hệ quả của giá**, không phải thói quen viết sẵn.
+**Độ thông đường** đọc từ thứ đang có: số bước đường tới vùng khác, thổ phỉ trên đường (`tinh_hinh`), thành loạn, phong cổng (`cong_chan`), chiến sự giữa thế lực. Đường bị cắt thì vùng chỉ còn hàng tại chỗ.
 
-### 3.1 Nguồn cung theo dải (người dùng chốt 2026-12-28)
+**Cầu** của một vùng = trung bình 3 tháng của số đã mua **cộng số muốn mua mà không có** (người kẹt bình cảnh cần món đó).
 
-| Dải | Ai làm ra | Cách |
-|---|---|---|
-| 1–2 *(mốc dải là tạm, khớp trần chợ `cho_dai`)* | **Dân ảo của mỗi thế lực** | Tự sinh mỗi tháng theo số dân và điểm tài nguyên trong đất thế lực đó (`148`: 2.000 / 800 / 300 / 100 dân theo bậc nơi). Mất đất, mất dân thì hàng giảm |
-| 3–5 | **Võ giả của thế lực** | *Chủ động:* thế lực giao việc khai thác, săn, treo nhiệm vụ. *Bị động:* phần thu kèm khi đi săn, tuần tra, vào bí cảnh. Người thật, có đi, có rủi ro |
+## 5. Giá
 
-Hàng dải 3 trở lên vào **kho thế lực** trước, dư mới ra chợ. Câu hỏi §9.1 như vậy đã trả lời: dải thấp giữ tự sinh, nhưng **có chủ**, không còn mọc trong kho chợ vô danh.
+- Giá vùng = giá gốc × (cầu 3 tháng ÷ hàng đang có)^0,6, kẹp 0,5–4; giá mới = nửa giá cũ + nửa giá vừa tính (đã thử ở `99`). Thay cho công thức tồn kho từng nơi của `GV.gia`.
+- Đường càng tắc, cộng thêm phí chở.
+- Thị trường **mua vào** bằng 70–80 % giá **bán ra**.
 
-## 4. Giá theo tháng
+Người buôn ăn chênh giá giữa hai vùng: mua nơi rẻ, chở đi, bán nơi đắt. Hàng họ chở tới làm vùng tắc bớt khan. Đường càng nguy, chênh càng lớn, rủi ro càng cao.
 
-- Giá mục tiêu = giá gốc × (cầu 3 tháng ÷ tồn)^0,6, kẹp 0,5–4; giá mới = nửa giá cũ + nửa giá mục tiêu (công thức đã thử ở `99`).
-- Trong tháng, bán dồn một món thì giá thu mua tụt dần theo từng đơn vị.
-- Hai giá: **mua vào** và **bán ra** chênh 10–30%. Uy tín ở nơi đó thu hẹp chênh lệch.
-- Mùa, loạn, đói, cướp đường (`tinh_hinh`) và chính sách nơi (`chinh_sach`) đổi cầu hoặc nguồn, giá tự đổi theo.
+## 6. Bạc
 
-## 5. Người chơi (làm tại phường thị, tiệm trên bản đồ)
+| Lúc | Bạc đi đâu |
+|---|---|
+| Ai đó mua | Vào quỹ kho |
+| Ai đó bán | Quỹ kho trả. Hết quỹ thì chỉ mua theo giá sàn, có hạn mức |
+| Quỹ vượt mức dự trữ (6 tháng thu mua) | Phần dư chia cho **thế lực giữ đất** (thuế chợ) và **việc công** (thay `GV.chim` hiện nay) |
+| Hàng của dân bán được | Như phần dư ở trên |
+
+Nhờ vậy việc công không mất nguồn trả công, và tiền NPC bán đồ không còn tự sinh. Nhìn một con số quỹ là biết thị trường đang hút hay nhả bạc.
+
+**Chưa đụng:** tiền công đi làm của NPC (nguồn sinh bạc lớn nhất, §12), rèn đồ sắt ra bạc (`SH.ren`).
+
+## 7. Người chơi và NPC
 
 | Cách | Được | Giới hạn |
 |---|---|---|
-| **Bán ngay** | Có bạc liền | Giá mua vào; quỹ tiệm; hạn mức theo uy tín |
-| **Ký gửi** (đặt giá, bán dần) | Giá cao hơn | Mỗi tháng bán được theo cầu và độ đắt so giá chợ; phí ký gửi; bạc về sau |
-| **Mua** | Có hàng liền | Chỉ món đang tồn; dải cao có suất tháng (`cho_dai` đang có) |
-| **Đặt mua** (treo giá) | Có món đang thiếu | Đặt cọc; có người cung mới được |
+| Bán ngay | Bạc liền, theo giá mua vào của vùng | Hạn mức mỗi tháng theo uy tín ở vùng |
+| Ký gửi (đặt giá) | Giá cao hơn | Bán dần theo cầu; đặt càng đắt càng chậm; có phí |
+| Mua | Hàng trên kệ | Dải 3 có suất tháng (đang có) |
+| Đặt hàng | Món đang thiếu, giao tháng sau | Đặt cọc; kho chung phải có hàng và đường thông |
 
-Màn hình: một bảng, mỗi dòng món, giá tháng này, mũi tên so tháng trước, tồn, «đang cần».
+NPC cân nhắc bằng `CN` như đang làm: giá cao thì đi hái, đào, buôn; giá thấp thì làm việc khác.
 
-**Biết giá nơi khác:** chỉ biết giá cũ, từ lần mình tới, người đi về kể, hoặc mua tin của thương hội. Buôn chuyến có rủi ro vì tin trễ.
+Màn hình: một bảng tại phường thị: món, giá tháng này, lên hay xuống, còn bao nhiêu, đường thông hay tắc.
 
-## 6. Thuế (trong đất của thế lực)
+## 8. Bảng điều tiết
 
-| Khoản | Mức | Về đâu |
+Một chỗ trong `CF`, theo nhóm hàng × dải: hệ số cung, hệ số cầu, giá sàn, giá trần, trần kho. Muốn dồn hàng cho một vùng hay siết một loại thì chỉnh ở đây.
+
+## 9. Thứ tự làm
+
+| Bước | Làm | Đạt khi |
 |---|---|---|
-| Thuế đất lô riêng | Thôn 5, trấn 15, thành 30 bạc mỗi tháng (mức cũ ở `132`) | Ngân khố thế lực giữ nơi đó |
-| Thuế chợ | % trên giá bán, theo thanh thuế của `chinh_sach` | Như trên |
-| Ngoài đất thế lực | Không thuế, không chợ: phải chở tới chợ | — |
+| T1 | Kho chung, vùng, chia lên kệ. Giá và bạc **giữ như cũ** | Lượt kẹt vì không có hàng giảm; hàng không phình; tất định, nạp lưu đạt |
+| T2 | Giá vùng, độ thông đường | Cắt đường một vùng thì giá vùng đó lên trong 2 tháng rồi NPC, người buôn phản ứng |
+| T3 | Quỹ kho, thuế chợ, việc công lấy từ phần dư | Quỹ không cạn, không phình; NPC phá bình cảnh không chậm đi |
+| T4 | Màn chợ, ký gửi, đặt hàng cho người chơi | Người chơi bấm thử được từ cảnh trong `thu.html` |
 
-## 7. Không qua chợ
+Sau đó mới tới `179`, `180` (thế lực cần hàng, thương hội, đoàn hàng) và đất riêng.
 
-Công pháp (học một lần, do thế lực giữ), vật quý phẩm cao (đấu giá, `vat_quy`), đồ cốt truyện.
+## 10. Chỗ cần bạn duyệt
 
-## 8. Thứ tự làm
+1. Dải 4–5 **không** vào kho chung. Được không?
+2. Vùng chia theo trấn, thành lớn gần nhất, hay theo đất của thế lực (hiện gần như mỗi nơi một thế lực, nên quá vụn)?
+3. Phần dư của quỹ chia cho thế lực giữ đất và việc công, đúng ý chưa?
 
-| Bước | Làm | Cổng kiểm |
-|---|---|---|
-| T0 | **Chỉ đo**, không đổi gì: 36 tháng, mỗi món mỗi nơi sinh bao nhiêu, bị mua bao nhiêu, ai thiếu | Có bảng số để đặt hệ số |
-| T1 | Sổ chợ, quỹ người mua, giá theo tháng; phần dân thường còn nguyên | Tổng bạc không phình; NPC phá bình cảnh không chậm đi |
-| T2 | Người mua tự tìm nguồn; nguồn gắn vào dân và võ giả của thế lực (§3.1) | Không món thiết yếu nào hết quá 3 tháng |
-| T3 | Màn chợ cho người chơi: bán, ký gửi, mua, đặt | Thử trong trình duyệt; bỏ `SH.ban`, `SH.ren` kiểu sinh bạc |
-| T4 | Thương hội và đoàn hàng (`180`) | Giá hai nơi xích lại khi đường thông |
-| Sau | Đất riêng (`198`/`199`) nối vào chợ | — |
+---
 
-**Rủi ro lớn nhất:** đổi nguồn mà đặt sai số thì chợ rỗng, NPC kẹt bình cảnh cả loạt. Vì vậy đo trước (§11) và so sau mỗi bước.
+# Số đo nền
 
-## 9. Chờ người dùng
-
-1. ~~Giữ phần «dân thường» tự cung?~~ Đã chốt ở §3.1.
-2. Người chơi có cả bán ngay lẫn ký gửi *(đề nghị)*, hay một?
-3. Làm chợ (T0–T3) trước đất riêng *(đề nghị)*?
-
-## 10. Tham khảo game khác
-
-Chỉ đọc qua tóm tắt tìm kiếm, nhiều ý kiến người chơi, không phải tài liệu thiết kế chính thức.
-- [Bannerlord, blog phát triển](https://gamebanshee.com/k4cr3): giá theo cung cầu từng loại hàng ở từng thành; tiêu dùng và xưởng kéo giá lên, tồn kho kéo giá xuống.
-- [Patrician III, diễn đàn](https://steamcommunity.com/app/33570/discussions/0/135507855755812062): người chơi cho rằng giá bám theo mức tiêu thụ của thành; có người chê quản lý quá vụn vặt. Bài học: ít dòng, ít thao tác.
-- Taiwu, Quỷ Cốc: lần tìm này không ra thông tin về cách làm giá.
+Các chỗ nhắc §2, §3 và «quỹ người mua» trong phần này là của bản trước.
 
 ## 11. T0 — đo cung cầu (2026-12-28)
 
