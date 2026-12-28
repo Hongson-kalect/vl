@@ -32,7 +32,7 @@
 | `do_xien.html`, `do_noi.js` | đo kiếm xiên người; đo nối đòn, tốc độ tay |
 | `goc.html`, `goc_don.js`, `goc_dong.js` | bản thử cũ, giữ để so |
 
-## Quy trình soát (thử 2026-12-27)
+## Quy trình soát (thử 2026-12-27; người dùng cho dừng 2026-12-28: tốn mà không ổn hơn, không dùng nữa)
 1. Làm xong lô, giữ một bản đóng băng (`goc_can_v1.js`, xoá sau) để so.
 2. Quay chậm 3 góc, ghép mỗi đòn mỗi góc một bảng 12 khung, giao một Sonnet xem và nhặt lỗi (kèm giây, mức nặng nhẹ).
 3. Mình kiểm từng lỗi bằng số đo hoặc phóng to, chỉ sửa lỗi xác nhận. Phần Sonnet không thấy được (trượt chân, tốc độ tay, xoắn bắp) thì tự đo.
@@ -58,6 +58,8 @@ Lô 10 và 11 xong 2026-12-28: 19 đòn đá (`goc_da.js`, `goc_da_b.js`), số 
 
 Lô 12 và 13 xong 2026-12-28: 14 đòn kiếm (số 37 đến 50, `goc_kiem_a.js`, `goc_kiem_b.js`) và 6 thân pháp (30 đến 34, 36, cầm vũ khí nào cũng dùng được); hai Sonnet soát hai lượt. Số 28, 29, 35 cần đạp tường: làm khi có tường trong cảnh. Số 36 mới bay với kiếm trong tay; kiếm lơ lửng hai bên chờ máy «rời tay». Còn yếu: cổ tay vong_dau, quy_hat xoay 65 đến 80 độ trong 1/120 giây; bước xoay sát đất chân lướt 8 đến 13 cm mỗi khung; lộn trên không bị trúng đòn giữa chừng thì chân trượt 16 đến 30 cm. 
 Lô 14 và 15 xong 2026-12-28: 10 đòn đao (51 đến 60, `goc_dao_sf.js`), 10 đòn thương (61 đến 70, `goc_thuong_sf.js`). Lô 16: phóng thương (71) và 11 đòn côn (72 đến 82, `goc_con_sf.js`), có **máy rời tay**: kênh `roi` (0..1 cây tự bay), `ox oy oz` = tâm cây tính từ chỗ đứng, `oe oa` = góc, `wp` / `wl` = tay phải / tay trái có bám không; `goc_can_dai.js` tạo `r.roi`, `goc_nv.js` đặt cây, `goc_2d.js` trộn khi nối đòn. Còn yếu: cẳng, bàn tay trái lật hơn 100 độ trong 1/120 giây ở vài đòn giơ cao rồi bổ (cam_xuong, dap_nay, nhay_dam); chân đao, thương trượt 7 đến 11 cm lúc xoay. **Kế: vật, quật 20 đến 27, rồi đoản 83 đến 92.**
+
+Lô 17 đến 20 xong 2026-12-28, hết phần vũ khí trong danh sách 120: 10 đòn song chủy (`goc_ngan.js` máy vũ khí ngắn và đôi, `goc_doan_sf.js`), 7 đòn chùy (`goc_chuy.js`, dùng máy cán), 7 đòn song kiếm và 5 đòn song phiến (`goc_doi_sf.js`), 4 đòn kiếm Nhật có vỏ và 3 đòn phi đao (`goc_nhat_am.js`, `goc_vo_nhat.js`), mỗi loại một thế thủ. Không qua Sonnet soát, chỉ đo bằng máy; chờ người dùng xem. Người dùng bỏ số 74, 75, 81 (tung côn, đá côn dưới đất, bổ ra sau); mình bỏ thêm 108, 114, 120 vì cùng lý do. Tốc độ trận chốt 100%. Đã sửa gối cho đao `dao_bo_rap`, `dao_bo_dai`, `dao_moc_chan`. **Còn yếu:** lúc nhảy vung chùy (`cy_nhay_vung`) cán sát người một khung ở giây 0,73. **Kế tiếp:** vật, quật 20 đến 27 (cần máy hai người).
 Đang chờ người dùng chọn tốc độ cả trận: video thử 100 / 80 / 65% (`tai/thu_toc_do.mp4`, không commit).
 4. Đưa vào trận 3D và đo trên điện thoại thật: **chỉ khi người dùng bảo.**
 

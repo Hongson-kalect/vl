@@ -72,8 +72,8 @@ export const RIENG = {
       [.88, { x: .02, z: .20, qg: 364, ...tru(352), rp: 0, dw: 0, ny: 26, y: .64, np: 30, nr: -4, ly: .03, lp: 0, la: 404, lx: .24, lz: -.24 }], [.91, { lx: .22, lz: -.282, ly: 0, la: 408 }], [.94, { qg: 384, dw: -20, ny: 44, np: 38, z: .26, lp: 20, b: 104, f: 40, bx: .36 }], [1.06, { x: .08, y: .62, qg: 394, dw: -36, ny: 58, np: 42, nr: 10, z: .26, lp: 36 }], [1.24, { y: .72, qg: 386, ny: 38, np: 30, dw: -26, nr: 2 }], [1.48, { qg: 367, y: .87, np: 16, ny: 14, lp: 4, dw: -4 }], [1.80, dung(.085, .06, { qg: 360, ra: 352, la: 408 })]],
     [[.16, tay([72, -40], [60, 10], [156, 34])], [.32, tay([96, -34], [112, -12], [164, 10])], [.42, tay([102, -32], [122, -14], [170, 2])], [.52, tay([100, -26], [116, -14], [160, -4])], [.65, tay([100, -32], [116, -14], [160, -10])], [.76, tay([96, -32], [108, -14], [150, -10])], [.82, tay([64, -30], [58, -12], [92, -11])], [.865, tay([32, -35], [16, -18], [38, -9])], [.90, tay([8, -38], [-18, -22], [-8, -8])], [.95, tay([-10, -40], [-46, -24], [-50, -7])], [1.06, tay([-20, -40], [-58, -24], [-88, -6])], [1.20, tay([-18, -40], [-54, -20], [-94, -6])]], veVai(1.34, 1)) },
 };
-Object.assign(RIENG, daoSF({ D0, dung, tay, gop }));
-const DC = {}; for (const id in RIENG) { const g = RIENG[id].giu; if (g) RIENG[id].k = ep(RIENG[id].k, ...g); DC[id] = lapKenh(RIENG[id].k, D0); RIENG[id].T = RIENG[id].k.at(-1)[0]; }
+const SF = daoSF({ D0, dung, tay, gop }); Object.assign(RIENG, SF);
+const DC = {}; for (const id in RIENG) { const g = RIENG[id].giu; if (g) RIENG[id].k = ep(RIENG[id].k, ...g); DC[id] = lapKenh(RIENG[id].k, D0); if (SF[id]) DC[id].thang = 1; RIENG[id].T = RIENG[id].k.at(-1)[0]; }
 const TRE = { bap: 0, cang: -.006, luoi: -.014 };
 const quay = (a, b, w) => a.clone().normalize().applyQuaternion(new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(a.clone().normalize(), b.clone().normalize()), w));
 function goc(id, ai, t) {

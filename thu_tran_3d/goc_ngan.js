@@ -1,0 +1,32 @@
+/* Vũ khí ngắn và vũ khí đôi (song chủy, sau này song kiếm, quạt). Kênh thân, chân như goc_nga.js; hai tay đặt bằng hướng như goc_dao_rieng.js:
+   tay phải R([bắp],[cẳng],[lưỡi]), tay trái T([bắp],[cẳng],[lưỡi]); mỗi cặp = [ngang, cao] độ, ngang + = ra NGOÀI phía tay đó, tính theo hướng người đang quay (qg); cao > 90 = vòng qua đỉnh đầu ra sau.
+   Lưỡi và cẳng tay lệch nhau 14 đến 127 độ thì cổ tay mới theo được. */
+import * as THREE from 'three';
+import { DUNG, lapKenh, khungKenh, docCong } from './goc_nga.js'; import { nang } from './goc_nang.js'; import { doanSF } from './goc_doan_sf.js'; import { nhatSF, phiSF } from './goc_nhat_am.js'; import { songKiemSF, quatSF } from './goc_doi_sf.js';
+const V3 = (...a) => new THREE.Vector3(...a), RAD = Math.PI / 180, h = (a, e, s = 1) => V3(-s * Math.sin(a * RAD) * Math.cos(e * RAD), Math.sin(e * RAD), Math.cos(a * RAD) * Math.cos(e * RAD));
+export const R = (a, c, k) => ({ A1: a[0], A2: a[1], C1: c[0], C2: c[1], K1: k[0], K2: k[1] }), T = (a, c, k) => ({ P1: a[0], P2: a[1], Q1: c[0], Q2: c[1], L1: k[0], L2: k[1] });
+export const gop = (...ds) => { const m = new Map(); for (const [t, o] of ds.flat()) { const k = +t.toFixed(3); m.set(k, { ...m.get(k), ...o }); } return [...m].sort((a, b) => a[0] - b[0]); };
+const ep = (k, a, b, s) => k.map(([t, o]) => [+(t <= a ? t : t < b ? a + (t - a) * s : t - (b - a) * (1 - s)).toFixed(3), o]);
+// xoay trên một chân: mũi chân trụ (x, z) đứng yên, chân kia đi vòng cách trụ r. c = 'r' | 'l' chân trụ, cao = nhấc chân kia
+export const xoayTru = (t0, t1, q0, q1, x, z, { c = 'r', r = .5, cao = .06, lech = 180, n = 6, o = {} } = {}) => Array.from({ length: n + 1 }, (_, i) => { const w = i / n, q = q0 + (q1 - q0) * w, k = c === 'r' ? 'l' : 'r', a = q + (c === 'r' ? -8 : 48), g = q + lech, s = Math.sin(w * Math.PI);
+  return [t0 + (t1 - t0) * w, { qg: q, [c + 'a']: a, [c + 'x']: x - .16 * Math.sin(a * RAD), [c + 'z']: z - .16 * Math.cos(a * RAD), [c + 'y']: 0, [c + 'p']: 14 * s, [c + 'w']: 0, [k + 'a']: q + (k === 'l' ? 48 : -8), [k + 'x']: x + r * Math.sin(g * RAD), [k + 'z']: z + r * Math.cos(g * RAD), [k + 'y']: cao * Math.min(1, s * 2), [k + 'p']: 20 * s, [k + 'w']: 0, ...o }]; });
+const D0 = { ...DUNG, y: .85, hp: 12, np: 22, dp: 6, hy: 4, ny: -6, rz: .42, rx: -.15, lz: -.40, lx: .15, lp: 8, ta: 1, ...R([26, -52], [-8, 6], [-8, 28]), ...T([40, -56], [-14, 12], [-26, 46]) };
+const dung = (z = 0, q = 0, o = {}) => ({ ...D0, z, rz: z + D0.rz, lz: z + D0.lz, qg: q, ra: D0.ra + q, la: D0.la + q, ...o });
+// xoay người đi tới: mỗi nửa vòng một chân trụ, chân kia vòng lên trước
+const xoayDi = D => (t0, dt, n, z0, q0, s = .7, nhac = .07) => { const K = [], L = D.rz - D.lz; let z = z0, q = q0, rz = z0 + D.rz, lz = z0 + D.lz; for (let i = 0; i < n; i++) { const P = i % 2 === 0, z1 = z + L * s, a = t0 + dt * i, c = P ? 'l' : 'r', p0 = P ? lz : rz, p1 = z1 + (P ? D.rz : D.rz) * s, of = P ? D.la : D.ra, u = P ? 'r' : 'l', ot = P ? D.ra : D.la;
+  K.push([a + dt * .5, { qg: q + 90, z: z + L * s * .5, [c + 'z']: (p0 + p1) / 2, [c + 'x']: -.30, [c + 'y']: nhac, [c + 'p']: 16, [c + 'a']: of + q + 100, [u + 'a']: ot + q + 70, [u + 'p']: 10 }], [a + dt, { qg: q + 180, z: z1, [c + 'z']: p1, [c + 'x']: P ? .06 : -.10, [c + 'y']: 0, [c + 'p']: 0, [c + 'a']: of + q + 180, [u + 'a']: ot + q + 180, [u + 'p']: 0 }]); z = z1; q += 180; if (P) lz = p1; else rz = p1; } K.z = z; K.q = q; K.rz = rz; K.lz = lz; return K; };
+export const NGAN = {};
+const them = (vk, ds, D = D0) => { for (const id in ds) NGAN[id] = { vk, D0: D, ...ds[id] }; }, the = o => { const D = { ...D0, ...o }; return [D, (z = 0, q = 0, e = {}) => ({ ...D, z, rz: z + D.rz, lz: z + D.lz, qg: q, ra: D.ra + q, la: D.la + q, rw: 0, lw: 0, ry: 0, ly: 0, rp: D.rp, lp: D.lp, x: 0, ...e })]; };
+them('song_chuy', doanSF({ D0, dung, R, T, gop, xoayTru }));
+{ const [D, d] = the({ y: .80, np: 16, hp: 8, ny: 14, hy: 10, rz: .50, lz: -.46, la: 56, ...R([26, -40], [2, 2], [-4, 20]), ...T([62, 26], [16, 52], [-16, 8]) }); them('song_kiem', songKiemSF({ D0: D, dung: d, R, T, gop, xoayTru, xoayDi: xoayDi(D) }), D); }
+{ const [D, d] = the({ y: .83, np: 12, hp: 6, ny: 16, hy: 10, rz: .44, lz: -.42, xr: 1, xl: 0, ...R([26, -36], [4, 18], [-10, 62]), ...T([48, -62], [10, -24], [-20, 36]) }); them('song_quat', quatSF({ D0: D, dung: d, R, T, gop, xoayTru, xoayDi: xoayDi(D) }), D); }
+{ const [D, d] = the({ y: .74, np: 19, hp: 9, ny: 24, hy: 16, dw: -10, dp: 0, rz: .48, lz: -.44, la: 54, w: 1, ru: 0, wl: 1, hai: 0, nt: 1, ...R([-4, -46], [-62, -14], [-150, -10]), ...T([112, -62], [-4, -26], [-60, 10]) }); them('kiem_nhat', nhatSF({ D0: D, dung: d, R, T, gop }), D); }
+{ const [D, d] = the({ y: .84, np: 11, hp: 5, ny: -5, hy: 0, rz: .44, lz: -.40, ...R([30, -52], [10, 20], [-6, 60]), ...T([44, -30], [4, 20], [-20, 60]) }); them('phi_dao', phiSF({ D0: D, dung: d, R, T, gop }), D); }
+const DC = {}; for (const id in NGAN) { const N = NGAN[id]; if (N.giu) N.k = ep(N.k, ...N.giu); DC[id] = lapKenh(N.k, N.D0 || D0); DC[id].thang = 1; N.T = N.k.at(-1)[0]; }
+const TRE = { bap: 0, cang: -.005, luoi: -.010 };
+function goc(id, ai, t) {
+  const C = DC[id], g = (q, d = 0) => docCong(C[q], t + d), r = khungKenh(C, t, ai === 'nu' ? .95 : 1, !!NGAN[id].lan), Y = new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), g('qg') * RAD);
+  for (const [c, s, A, B, K] of [['Right', 1, 'A', 'C', 'K'], ['Left', -1, 'P', 'Q', 'L']]) { const H = (q, d) => h(g(q + 1, d), g(q + 2, d), s).applyQuaternion(Y), u = H(A, TRE.bap), v = H(B, TRE.cang), k = H(K, TRE.luoi), m = k.clone().addScaledVector(v, -k.dot(v)); r.tay[c] = { ...r.tay[c], u, v, song: m.lengthSq() > 1e-6 ? m.normalize() : V3(0, 1, 0), goc: v.angleTo(k) / RAD, vong: true }; }
+  r.vk = NGAN[id].vk; if (C.w) { r.kn = { w: Math.min(1, Math.max(0, g('w'))), ru: Math.max(0, g('ru')), wl: Math.min(1, Math.max(0, g('wl'))) }; r.hai = Math.min(1, Math.max(0, g('hai'))); } { const N = NGAN[id].nem; if (N?.P && t >= N.t && t < N.den) { const x = t - N.t; r.roi = { w: 1, P: V3(N.P[0] + N.v[0] * x, Math.max(-.04, N.P[1] + (N.v[1] - .4 * x) * x), N.P[2] + N.v[2] * x), K: V3(N.v[0] / N.v[2], N.v[1] / N.v[2], 1).normalize(), buong: 1 }; if (x > .45) r.giau = 1; } } if (C.xr) { r.xoe = g('xr'); r.xoe2 = g('xl'); } return r;
+}
+export const khungNgan = (id, ai, t) => { const D = NGAN[id], x = Math.min(D.T, Math.max(0, t)); return nang('ngan_' + id + ai, D.T, u => goc(id, ai, u), x, goc(id, ai, x), D.N || { sau: .03, truoc: .02, lon: 10, got: 0 }); };

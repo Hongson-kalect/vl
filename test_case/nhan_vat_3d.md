@@ -312,3 +312,19 @@ Mở `xem_dong_tac.html`, nhóm «Côn học từ Shadow Fight (lô 16)»; «Th�
 | Bị trúng đòn, đổi đòn khi cây đang bay | cây trở về tay, không lỗi | ✅ 252 lượt nam |
 | Phóng thương trong trận | thương cắm vào địch rồi bay về | ⬜ trang xem chưa có đích nên thấy dừng giữa trời một nhịp |
 | Người dùng xem | | ⬜ |
+
+## Song chủy, chùy, song kiếm, song phiến, kiếm Nhật, phi đao: lô 17 đến 20 (2026-12-28)
+
+Mở `xem_dong_tac.html`, các nhóm có chữ «(lô 17)» đến «(lô 20)». Người dùng chưa xem.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Chạy 10 đòn song chủy `dn_*` | dáng thấp, dài, hai tay cầm hai món, không xuyên người | ✅ đo nam, nữ |
+| Chạy 7 đòn chùy `cy_*` | lấy đà to, nện chạm đất rồi giữ, tay phải trượt trên cán | ✅ đo; ◐ `cy_nhay_vung` cán sát người một khung |
+| Chạy 7 đòn song kiếm `sk_*` | hai lưỡi không cắt người, cẳng tay không lật lúc thu về | ✅ |
+| Chạy 5 đòn song phiến `qt_*` | quạt xoè lúc quét, gập lúc điểm, quỳ thì gối chạm gần đất | ✅ |
+| Chạy 4 đòn kiếm Nhật `nh_*` | thủ thế kiếm trong vỏ; rút, chém, tra vỏ; tay bám đúng chuôi | ✅ lệch tối đa 19 mm |
+| Chạy 3 đòn phi đao `pd_*` | đao rời tay bay về phía địch, sau đó tay lại có đao mới | ✅ ảnh khung; ⬜ trúng địch (chưa vào trận) |
+| Nối từ và sang kiếm, quyền, đá, đao, côn, thương | không lỗi, vũ khí đổi khi chuyển | ✅ 8 đòn mẫu, nam; nữ ⬜ |
+| Đao `dao_bo_rap`, `dao_bo_dai`, `dao_moc_chan` | gối không đổ ngang khi xuống thấp | ✅ đo, chờ người dùng xem lại |
+| Danh sách đòn | không còn `cn_tung_quet`, `cn_da_nhat`, `cn_bo_sau` | ✅ |

@@ -193,83 +193,83 @@ Người dùng chê bản đầu ít (24 đòn), nên đã xem nốt toàn bộ 
 |---|---|---|---|
 | 72 ✅ | Đập đất, côn nảy, bắt, đánh xuống (`cn_dap_nay`) | đòn người dùng tả, nhịp ở 0.5 | 1091,95 – 1094,2 |
 | 73 ✅ | Cắm côn, đứng lên, đá côn (`cn_da_con`) | leo đầu côn rồi đá côn bay vào địch | v3: 51 – 53,9 |
-| 74 ✅ | Tung côn, quét chân, bắt lại (`cn_tung_quet`) | tự nghĩ thêm | – |
-| 75 ✅ | Đá côn nằm đất bật vào tay (`cn_da_nhat`) | tự nghĩ thêm | – |
+| 74 bỏ | Tung côn, quét chân, bắt lại (`cn_tung_quet`): không dùng được khi đấu | tự nghĩ thêm | – |
+| 75 bỏ | Đá côn nằm đất bật vào tay (`cn_da_nhat`): không dùng được khi đấu | tự nghĩ thêm | – |
 | 76 ✅ | Thọc hai nhịp co chân (`cn_thoc_hai`) | thọc, co một chân, thọc cao hơn | 1087,3 – 1088,3 |
 | 77 ✅ | Xoạc quét dựng (`cn_xoac_quet`) | xoạc rộng, côn quét từ đất lên vai | 1099,7 – 1100,6 |
 | 78 ✅ | Côn chỉ trời, xoay quét hai vòng (`cn_chi_troi`) | dựng côn, quay lưng, quét thấp | 1101,9 – 1102,9 |
 | 79 ✅ | Hất dựng côn (`cn_hat_dung`) | đầu côn vụt thẳng lên trước mặt | 1105,7 – 1106,2 |
 | 80 ✅ | Đi tới đổi đầu liên tục (`cn_doi_dau`) | thọc, vòng sau lưng, bổ hai lần | 1107 – 1109 |
-| 81 ✅ | Bật xoay bổ ra sau (`cn_bo_sau`) | đang tiến, bật quay, bổ phía sau | 1063 – 1064,6 |
+| 81 bỏ | Bật xoay bổ ra sau (`cn_bo_sau`): không dùng được khi đấu | đang tiến, bật quay, bổ phía sau | 1063 – 1064,6 |
 | 82 ✅ | Nhảy xoay chém hai đầu (`cn_nhay_xoay`) | côn ngang người, quay trên không | 498 – 498,8 |
 
 **Đoản, chủy thủ (10)**: loại này chưa dựng đòn riêng nào
 
 | Số | Động tác | Cách làm | Giây |
 |---|---|---|---|
-| 83 | Đâm, đứng xoay, quỳ cắm | đâm dài, tay giơ cao, quỳ đâm xuống | 585,6 – 586,8 |
-| 84 | Nhảy đá rồi xoạc đâm | đá, rơi xoạc chân, đâm dài | 591,6 – 592,2 |
-| 85 | Nhảy thấp đâm đôi | bật sát đất, đáp rạp, hai mũi | 601,7 – 602,5 |
-| 86 | Nằm rạp chống tay đâm | gần chạm đất, đâm cổ chân | 892,3 – 893 |
-| 87 | Lao bay đâm | cả người bay ngang theo mũi | 890,5 – 891,2 |
-| 88 | Thụp rồi đâm vươn lên | từ rất thấp vươn chéo cao | 897,7 – 898,3 |
-| 89 | Đâm thấp rồi đâm cao | hai nhịp hai tay | 880,5 – 881,5 |
-| 90 | Nhảy đáp trung bình tấn chém | bật cao, rơi xuống tấn | 631,8 – 632,9 |
-| 91 | Quỳ rồi bật hất | ngồi thụp, bật thẳng người hất | 640,1 – 640,4 |
-| 92 | Xoay dang tay, đáp rạp | quay trên không, hai tay dang, đáp thấp | 614,7 – 616,2 |
+| 83 ✅ | Đâm, đứng xoay, quỳ cắm (`dn_dam_quy`) | đâm dài, tay giơ cao, quỳ đâm xuống | 585,6 – 586,8 |
+| 84 ✅ | Nhảy đá rồi xoạc đâm (`dn_da_xoac`) | đá, rơi xoạc chân, đâm dài | 591,6 – 592,2 |
+| 85 ✅ | Nhảy thấp đâm đôi (`dn_dam_doi`) | bật sát đất, đáp rạp, hai mũi | 601,7 – 602,5 |
+| 86 ✅ | Nằm rạp chống tay đâm (`dn_rap_dam`) | gần chạm đất, đâm cổ chân | 892,3 – 893 |
+| 87 ✅ | Lao bay đâm (`dn_lao_bay`) | cả người bay ngang theo mũi | 890,5 – 891,2 |
+| 88 ✅ | Thụp rồi đâm vươn lên (`dn_thup_vuon`) | từ rất thấp vươn chéo cao | 897,7 – 898,3 |
+| 89 ✅ | Đâm thấp rồi đâm cao (`dn_thap_cao`) | hai nhịp hai tay | 880,5 – 881,5 |
+| 90 ✅ | Nhảy đáp trung bình tấn chém (`dn_nhay_tan`) | bật cao, rơi xuống tấn | 631,8 – 632,9 |
+| 91 ✅ | Quỳ rồi bật hất (`dn_quy_hat`) | ngồi thụp, bật thẳng người hất | 640,1 – 640,4 |
+| 92 ✅ | Xoay dang tay, đáp rạp (`dn_xoay_rap`) | quay trên không, hai tay dang, đáp thấp | 614,7 – 616,2 |
 
 **Chùy (7)**: loại này chưa dựng đòn riêng nào
 
 | Số | Động tác | Cách làm | Giây |
 |---|---|---|---|
-| 93 | Nhảy nện hai tay | bật, hai chùy quá đầu, nện quỳ sát đất | 540,8 – 541,1 |
-| 94 | Quét rạp rồi nhảy nện | quét thấp, bật lên nện | 542,9 – 544,1 |
-| 95 | Vung hai vòng, bật nện | lấy đà hai vòng quanh người | 443,4 – 445,4 |
-| 96 | Quét hai chiều, xoay hất, nện | bốn nhát nối bằng quán tính | 1345 – 1347,5 |
-| 97 | Vòng qua vai nện | chùy vòng sau lưng qua vai | 1348,7 – 1349,5 |
-| 98 | Nhảy vung tròn bổ | vung một vòng đứng trên không | 975 – 976,1 |
-| 99 | Chống vũ khí ngồi chờ | dáng chờ của kẻ lớn xác | 1356 – 1358 |
+| 93 ✅ | Nhảy nện hai tay (`cy_nhay_nen`) | bật, hai chùy quá đầu, nện quỳ sát đất | 540,8 – 541,1 |
+| 94 ✅ | Quét rạp rồi nhảy nện (`cy_quet_nhay`) | quét thấp, bật lên nện | 542,9 – 544,1 |
+| 95 ✅ | Vung hai vòng, bật nện (`cy_hai_vong`) | lấy đà hai vòng quanh người | 443,4 – 445,4 |
+| 96 ✅ | Quét hai chiều, xoay hất, nện (`cy_bon_nhat`) | bốn nhát nối bằng quán tính | 1345 – 1347,5 |
+| 97 ✅ | Vòng qua vai nện (`cy_qua_vai`) | chùy vòng sau lưng qua vai | 1348,7 – 1349,5 |
+| 98 ✅ | Nhảy vung tròn bổ (`cy_nhay_vung`) | vung một vòng đứng trên không | 975 – 976,1 |
+| 99 ✅ | Chống vũ khí ngồi chờ (`cy_cho`) | dáng chờ của kẻ lớn xác | 1356 – 1358 |
 
 **Song kiếm (7)**
 
 | Số | Động tác | Cách làm | Giây |
 |---|---|---|---|
-| 100 | Múa vào thế | khoanh hai kiếm, tấn thấp | 1275 – 1276,9 |
-| 101 | Chém đôi cùng chiều | hai kiếm song song | 1277,2 – 1277,6 |
-| 102 | Bật bổ đôi, rạp | nhảy nhẹ, hai kiếm bổ | 1280,6 – 1281,1 |
-| 103 | Quỳ quét hai bên | quỳ, kiếm mở hai phía | 1286,5 – 1287 |
-| 104 | Rạp hất đôi | bước dài, hai kiếm hất chéo | 1291 – 1291,4 |
-| 105 | Vung lần lượt rồi lao đâm | trái, phải, đâm dài | 1351,2 – 1352,2 |
-| 106 | Chém xoay đi tới ba vòng | người quay liên tục, tiến | 1125 – 1127 |
+| 100 ✅ | Múa vào thế (`sk_vao_the`) | khoanh hai kiếm, tấn thấp | 1275 – 1276,9 |
+| 101 ✅ | Chém đôi cùng chiều (`sk_chem_doi`) | hai kiếm song song | 1277,2 – 1277,6 |
+| 102 ✅ | Bật bổ đôi, rạp (`sk_bo_doi`) | nhảy nhẹ, hai kiếm bổ | 1280,6 – 1281,1 |
+| 103 ✅ | Quỳ quét hai bên (`sk_quy_quet`) | quỳ, kiếm mở hai phía | 1286,5 – 1287 |
+| 104 ✅ | Rạp hất đôi (`sk_hat_doi`) | bước dài, hai kiếm hất chéo | 1291 – 1291,4 |
+| 105 ✅ | Vung lần lượt rồi lao đâm (`sk_lien_dam`) | trái, phải, đâm dài | 1351,2 – 1352,2 |
+| 106 ✅ | Chém xoay đi tới ba vòng (`sk_xoay_ba`) | người quay liên tục, tiến | 1125 – 1127 |
 
 **Quạt (5)**
 
 | Số | Động tác | Cách làm | Giây |
 |---|---|---|---|
-| 107 | Bật xoè quạt, quét rạp | nhảy nhẹ, hai quạt quét sát đất | 454,5 – 455 |
-| 108 | Tung quạt, bắt, khép | hai quạt xoay trên không, tấn chờ | 457,8 – 459,3 |
-| 109 | Quỳ quạt ngang | quỳ, hai quạt mở hai bên | 463,5 – 464 |
-| 110 | Xoay rạp như cánh chim | quay người, quạt dang sau | 466,6 – 467,2 |
-| 111 | Xoay quỳ thu quạt | dang rồi khép che mặt | 468,5 – 469 |
+| 107 ✅ | Bật xoè quạt, quét rạp (`qt_bat_quet`) | nhảy nhẹ, hai quạt quét sát đất | 454,5 – 455 |
+| 108 bỏ | Tung quạt, bắt, khép: không dùng được khi đấu | hai quạt xoay trên không, tấn chờ | 457,8 – 459,3 |
+| 109 ✅ | Quỳ quạt ngang (`qt_quy_ngang`) | quỳ, hai quạt mở hai bên | 463,5 – 464 |
+| 110 ✅ | Xoay rạp như cánh chim (`qt_canh_chim`) | quay người, quạt dang sau | 466,6 – 467,2 |
+| 111 ✅ | Xoay quỳ thu quạt (`qt_xoay_che`) | dang rồi khép che mặt | 468,5 – 469 |
 
 **Kiếm Nhật (5)**
 
 | Số | Động tác | Cách làm | Giây |
 |---|---|---|---|
-| 112 | Rút lướt chém | rút kiếm lao qua | v3: 56,2 – 57,4 |
-| 113 | Rút bổ quá đầu | rút, giơ, bổ xuống thấp | v3: 54,3 – 55,3 |
-| 114 | Bật kiếm khỏi vỏ | chuôi trúng mặt địch, nhảy bắt, chém xuống | v3: 74,6 – 76,1 |
-| 115 | Vẩy máu, tra vỏ | kết đòn, chậm | v3: 66,5 – 69,8 |
-| 116 | Quỳ ngồi rút kiếm | từ ngồi quỳ rút, đứng dậy | v3: 125 – 132 |
+| 112 ✅ | Rút lướt chém (`nh_luot`) | rút kiếm lao qua | v3: 56,2 – 57,4 |
+| 113 ✅ | Rút bổ quá đầu (`nh_bo`) | rút, giơ, bổ xuống thấp | v3: 54,3 – 55,3 |
+| 114 bỏ | Bật kiếm khỏi vỏ: không dùng được khi đấu | chuôi trúng mặt địch, nhảy bắt, chém xuống | v3: 74,6 – 76,1 |
+| 115 ✅ | Vẩy máu, tra vỏ (`nh_vay_mau`) | kết đòn, chậm | v3: 66,5 – 69,8 |
+| 116 ✅ | Quỳ ngồi rút kiếm (`nh_quy_rut`) | từ ngồi quỳ rút, đứng dậy | v3: 125 – 132 |
 
 **Ám khí (4)**: đã có phóng ám khí cơ bản
 
 | Số | Động tác | Cách làm | Giây |
 |---|---|---|---|
-| 117 | Vặn mình phóng | xoay hông, ngả hẳn người | 340,6 – 341,9 |
-| 118 | Lao người phóng | một chân trụ, thân ngang | 343 – 343,9 |
-| 119 | Phóng sát đất | cúi thấp, ném lướt mặt đất | 345 – 345,8 |
-| 120 | Tung hứng lúc nghỉ | tung dao lên, bắt lại, dáng nhàn | 362,7 – 368 |
+| 117 ✅ | Vặn mình phóng (`pd_van_minh`) | xoay hông, ngả hẳn người | 340,6 – 341,9 |
+| 118 ✅ | Lao người phóng (`pd_lao_nguoi`) | một chân trụ, thân ngang | 343 – 343,9 |
+| 119 ✅ | Phóng sát đất (`pd_sat_dat`) | cúi thấp, ném lướt mặt đất | 345 – 345,8 |
+| 120 bỏ | Tung hứng lúc nghỉ: không dùng được khi đấu | tung dao lên, bắt lại, dáng nhàn | 362,7 – 368 |
 
 Chưa đưa vào: roi, xích, lưỡi hái, côn nhị khúc (game chưa có loại này; roi và xích cần máy mô phỏng dây).
 

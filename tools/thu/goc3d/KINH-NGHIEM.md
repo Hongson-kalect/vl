@@ -224,3 +224,18 @@ Người dùng: «Đao nên nặng hơn, do đó dồn lực và quán tính ph�
 - Quét chân: `rw 1, rd 17, rg 2`, hông .38. `rd` 70 là chân gần thẳng đứng, nhìn như ngồi xổm xoay.
 - `oy` tính cao hơn đất khoảng 0,1 (mốc là cổ chân): cây nằm đất đặt oy -.09, dựng đứng đặt .85.
 - Chờ đón cây mà bước: chân nào bước phải có khung chạm đất rồi chân kia mới nhấc, không thì người lướt trên không.
+
+## Vũ khí đôi, chùy, kiếm Nhật, phi đao (lô 17 đến 20, 2026-12-28)
+
+- **Chọn đòn:** người dùng gạt các đòn tung vũ khí lên bắt lại, đá vũ khí nằm đất, đánh ra sau lưng: «gần như không áp dụng vào game». Trước khi dựng hỏi một câu: đòn này có trúng người đứng trước mặt không? Không thì bỏ, trừ dáng chờ và động tác kết trận.
+- **Không nhờ agent soát nữa** (người dùng chốt: tốn, không ổn hơn). Làm cả loạt, đo bằng máy (`QUET`, `LAT`, `GOI`, `do_noi.js`), tự xem ảnh ghép 20 khung một đòn, người dùng xem sau.
+- **Gối đổ ngang khi hạ thấp** (đao 1, 5, 9 của lô 14): hướng gối gần song song với trục chân thì gối chọn bừa một phía. Đòn mới đặt cờ `thang` (khungKenh): gối theo mũi chân, gót nhấc quá 60 độ thì xoay trên ức bàn chân.
+- **Cẳng tay lật một khung khi thu về:** lưỡi đi thẳng hàng với cẳng tay thì hướng xoay cổ tay đảo dấu. Cho lưỡi vòng qua một mốc giữa, cách cẳng tay ít nhất 25 độ, rồi mới về thế thủ. Khuỷu duỗi hẳn cũng vậy: dáng cuối để cẳng tay hơi gập về phía thế thủ.
+- **Kênh thiếu mốc giữ:** kênh chỉ có mốc ở giây 0 và giây 2 thì nó trôi dần suốt quãng giữa (tay bị kéo về vỏ lúc đang vẩy máu). Kênh bật tắt phải có mốc «vẫn bằng 0» ngay trước lúc bật.
+- **Chùy:** cầm vác trên vai, giơ quá đầu, nện chạm đất trong 0,10 giây, tay phải trượt từ gần đầu chùy về sát tay trái lúc nện. Cán để ra ngoài gối khi quỳ, không là cẳng tay xuyên đùi.
+- **Song kiếm:** hai lưỡi đi cùng chiều hoặc thay nhau, đừng đối xứng gương suốt; dáng cuối một tay trước, một tay sau mới dài.
+- **Quạt:** xoè lúc quét và che, gập lúc điểm (kênh `xr`, `xl`). Xoè đúng lúc trúng thì mắt thấy quạt «nổ» ra.
+- **Kiếm Nhật:** thủ thế là kiếm còn trong vỏ. Tay phải bám chuôi, tay trái giữ miệng vỏ bằng cách giải lại cánh tay mỗi khung (`goc_vo_nhat.js`, lệch dưới 2 cm). Rút thì vỏ lùi ra sau 30%, kiếm ra trước 70%.
+- **Ném:** đo chỗ bàn tay lúc buông rồi cho món ném bay từ đúng chỗ đó (`nem` trong `goc_nhat_am.js`). Một chân trụ, chân kia văng ngang ra sau thì cú ném có lực.
+- `do_xien.html` báo «xiên» khoảng 100 mm khi kiếm còn trong vỏ: đó là lưỡi nằm trong nắm tay trái, không phải lỗi.
+- Đặt tên đòn mới phải `grep` tiền tố trước: `kn_` đã dùng cho nhóm kiếm né, đè nhau là mất đòn cũ mà không báo lỗi.
