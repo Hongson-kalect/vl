@@ -1677,3 +1677,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-28] U2 hành trang: thẻ vật khi rê (ui/the_vat.js), so với món đang dùng, viền theo phẩm.
 - 2026-12-28: Xem nốt toàn bộ vũ khí Shadow Fight 2, danh sách học tập tăng từ 24 lên 120 động tác, đánh số theo 13 nhóm kèm giây video (HOC-SHADOW-FIGHT.md mục 0.7); sửa phần nhịp: chậm là cả trận chạy chậm, không phải lấy đà lâu. Chưa dựng.
 - [2026-12-28] U3 bảng Nhiệm vụ (ui/nhiem_vu_bang.js): đột phá nấc kế + nợ + việc đã nhận, chọn thì chỉ đường.
+- [2026-12-28] Thử 3 mẫu chân dung (khung tròn, nền giấy, vẽ lại) bằng tools/anh/t321_thu_chan_dung.py; chờ chọn, game chưa đổi.
