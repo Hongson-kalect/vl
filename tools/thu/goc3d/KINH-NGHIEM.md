@@ -239,3 +239,10 @@ Người dùng: «Đao nên nặng hơn, do đó dồn lực và quán tính ph�
 - **Ném:** đo chỗ bàn tay lúc buông rồi cho món ném bay từ đúng chỗ đó (`nem` trong `goc_nhat_am.js`). Một chân trụ, chân kia văng ngang ra sau thì cú ném có lực.
 - `do_xien.html` báo «xiên» khoảng 100 mm khi kiếm còn trong vỏ: đó là lưỡi nằm trong nắm tay trái, không phải lỗi.
 - Đặt tên đòn mới phải `grep` tiền tố trước: `kn_` đã dùng cho nhóm kiếm né, đè nhau là mất đòn cũ mà không báo lỗi.
+
+## Vật, quật hai người (lô 21, 2026-12-28)
+
+- Máy ở `goc_vat.js`: hai người cùng một mốc giờ, `vq_*` đánh, `vb_*` bị. Diễn người bị trước (đặt về gốc rồi mới xoay cả người lại), xong mới cho tay người đánh bám vào xương người kia (`dienCap`).
+- **Xuyên thân khi quật qua đầu, qua lưng:** hông người bị phải vòng ra ngoài thân người đánh và rơi xa hẳn, đầu người bị cũng ở phía sau đầu người đánh. Bản đầu cho rơi gần nên người bị chui qua bụng người đánh. Tính hông rồi trừ thêm 0,6 chiều dài chân cho đầu.
+- Buông tay khi hông người bị đi quá tầm tay (đo khoảng cách bàn tay tới chỗ bám); giữ lâu hơn thì tay duỗi hụt.
+- Lòng bàn tay tay không: tay đưa trước thì úp vào trong, tay dang ngang thì úp xuống và ra trước. Dùng một hướng cố định thì cẳng tay lật khi hai hướng trùng nhau.

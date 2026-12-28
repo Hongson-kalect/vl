@@ -114,14 +114,14 @@ Người dùng chê bản đầu ít (24 đòn), nên đã xem nốt toàn bộ 
 
 | Số | Động tác | Cách làm | Giây |
 |---|---|---|---|
-| 20 | Ôm nhấc quật xuống | ôm, nhấc bổng, cả hai cùng ngã | 104,3 – 106 |
-| 21 | Cõng quật qua lưng | cúi, địch lăn qua lưng rơi ra trước | 110,3 – 111,5 |
-| 22 | Ngã ngửa đạp hất | tự ngã ngửa, chân đạp bụng hất địch qua đầu | 115,5 – 116,8 |
-| 23 | Ôm eo bẻ ngửa | ôm từ sau, uốn người ra sau dập địch | 122,4 – 124 |
-| 24 | Bóp cổ nhấc, quăng | một tay nhấc cổ, giơ lên, ném xuống | 1407,7 – 1410 |
-| 25 | Chân khí hút địch | giơ tay kéo địch từ xa bay về, chém đón | 1419,4 – 1421,7 |
-| 26 | Ghì gối liên hoàn | ghì cổ, thúc gối, đá văng | v3: 27 – 30 |
-| 27 | Chộp giật văng ra sau | tay chộp, kéo địch bay qua người | 428,7 – 429,3 |
+| 20 ✅ | Ôm nhấc quật xuống (`vq_om_quat`) | ôm, nhấc bổng, cả hai cùng ngã | 104,3 – 106 |
+| 21 ✅ | Cõng quật qua lưng (`vq_qua_lung`) | cúi, địch lăn qua lưng rơi ra trước | 110,3 – 111,5 |
+| 22 ✅ | Ngã ngửa đạp hất (`vq_dap_hat`) | tự ngã ngửa, chân đạp bụng hất địch qua đầu | 115,5 – 116,8 |
+| 23 ✅ | Ôm eo bẻ ngửa (`vq_be_ngua`) | ôm từ sau, uốn người ra sau dập địch | 122,4 – 124 |
+| 24 ✅ | Bóp cổ nhấc, quăng (`vq_bop_co`) | một tay nhấc cổ, giơ lên, ném xuống | 1407,7 – 1410 |
+| 25 ✅ | Chân khí hút địch (`vq_hut_dich`) | giơ tay kéo địch từ xa bay về, chém đón | 1419,4 – 1421,7 |
+| 26 ✅ | Ghì gối liên hoàn (`vq_ghi_goi`) | ghì cổ, thúc gối, đá văng | v3: 27 – 30 |
+| 27 ✅ | Chộp giật văng ra sau (`vq_giat_vang`) | tay chộp, kéo địch bay qua người | 428,7 – 429,3 |
 
 **Thân pháp (9)**: né, đổi vị trí, mở màn chiêu
 

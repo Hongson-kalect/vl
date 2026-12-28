@@ -132,7 +132,7 @@ for (const D of [RIENG, CANDAI, NGAN]) for (const id in D) HAI[id] = { ten: D[id
 for (const id in NGA) HAI[id] = { ten: NGA[id].ten, k: [[0, {}], [NGA[id].T, {}]] };   // trúng đòn, ngã, dậy: khung ở goc_nga.js
 for (const id in DI) HAI[id] = { ten: DI[id].ten, k: [[0, {}], [DI[id].T, {}]] };   // đi, chạy, lùi cầm kiếm: khung ở goc_di.js
 for (const id in QUYEN) HAI[id] = { ten: QUYEN[id].ten, quyen: 1, k: [[0, {}], [QUYEN[id].T, {}]] };   // quyền cước tay không: khung ở goc_quyen.js
-const laQuyen = (T, k) => !NGA[k]?.kiem && !!(QUYEN[k] || (NGA[k]?.da && !T) || ((DI[k] || NGA[k]) && T?.q && T.id !== 'rut_kiem') || ((DI[k] || NGA[k]) && T?.id === 'thang_thu'));   // rút kiếm xong là đang cầm kiếm; đi, ngã giữ nguyên đang cầm kiếm hay tay không
+const laQuyen = (T, k) => !NGA[k]?.kiem && !!(QUYEN[k] || NGAN[k]?.tk || (NGA[k]?.da && !T) || ((DI[k] || NGA[k]) && T?.q && T.id !== 'rut_kiem') || ((DI[k] || NGA[k]) && T?.id === 'thang_thu'));   // rút kiếm xong là đang cầm kiếm; đi, ngã giữ nguyên đang cầm kiếm hay tay không
 const EM = { thang: t => t, muot: em, vao: t => t ** 3, ra: t => 1 - (1 - t) ** 3 };
 const day = o => ({ ...(Object.keys(o).every(k => k === 'gx') ? DUNG : THE), ...o });
 function tai(k, t) {   // như tai() + cong() trong xuong2_dong.js
@@ -204,7 +204,7 @@ for (const id in DAO) CUA[id] = [...CUA[DAO[id].goc]]; CUA.dao_cuon = CUA.dao_ke
 const KHONG_RA = { kd_nhay_hat: [.50, .70], kd_nhay_hat_t: [.50, .70], kn_nhay: [.30, .56] }, KHONG_VAO = { kd_nhay_bo: [.44, .60], kd_cheo_xuong: [.25, .43], kd_quet_giua: [.18, .38], kd_dam_giua: [.15, .34], kd_bo: [.24, .40], kd_dam_khong: [.42, .63] };
 for (const id in DAO) for (const K of [KHONG_RA, KHONG_VAO]) if (K[DAO[id].goc]) K[id] = K[DAO[id].goc];
 // vũ khí của từng động tác; null = động tác chung, giữ vũ khí đang cầm
-export const vuKhi = id => (CANDAI[id] || NGAN[id])?.vk ? (CANDAI[id] || NGAN[id]).vk : DAO[id] || RIENG[id] || id === 'dao_cuon' || id === 'dao_keo' ? 'dao' : (NGA[id] && !NGA[id].an && !NGA[id].kiem && id !== 'dau_hang') || DI[id] || id === 'bo_chay' || (QUYEN[id] && !/kiem/.test(id)) ? null : 'kiem';
+export const vuKhi = id => NGAN[id]?.tk ? null : (CANDAI[id] || NGAN[id])?.vk ? (CANDAI[id] || NGAN[id]).vk : DAO[id] || RIENG[id] || id === 'dao_cuon' || id === 'dao_keo' ? 'dao' : (NGA[id] && !NGA[id].an && !NGA[id].kiem && id !== 'dau_hang') || DI[id] || id === 'bo_chay' || (QUYEN[id] && !/kiem/.test(id)) ? null : 'kiem';
 export const NOI = {
   dao_cuon: { ten: 'Đao: quét rồi xoay chém cuốn theo đà', chuoi: ['dao_quet_giua', 'dao_xoay_t'], ghep: 1 }, dao_keo: { ten: 'Đao: bổ rồi kéo lưỡi hất lên', chuoi: ['dao_bo', 'dao_hat'], ghep: 1 },
   gat_phan: { ten: 'Gạt rồi đâm trả', chuoi: ['kd_gat', 'kd_dam_giua'], ghep: 1 }, thang_thu: { ten: 'Thắng, thu kiếm vào vỏ', chuoi: ['thang_kiem', 'cat_kiem'], ghep: 1 },   // ghép từ động tác đã có, dùng như một động tác
@@ -250,7 +250,7 @@ function lichNoi(id, ai) {
   const c = r[r.length - 1]; r.dai = c.bd + dai2(c.id, ai) - c.t0; return LICH[id + ai] = r;
 }
 // ---- nối theo nút bấm: bam(đòn) lúc nào cũng được. Đang đánh thì xếp chờ tới lúc đánh xong; đang thu về thì rời ngay; đứng thủ thì đánh từ đầu
-export const DON_NOI = Object.keys(CUA).filter(k => !NGA[k]?.an && !CANDAI[k]?.an);
+export const DON_NOI = Object.keys(CUA).filter(k => !NGA[k]?.an && !CANDAI[k]?.an && !NGAN[k]?.an);
 export function dienDon(ai, toiDa = 2) {
   const S = [], cho = []; let t = 0, vk = 'kiem'; const cuoi = () => S[S.length - 1], u = () => cuoi().t0 + t - cuoi().bd, het = () => !S.length || u() >= bang(cuoi().id).dai * KIEU[ai].nhip;
   // trúng đòn, ngã cắt ngang mọi thứ (kể cả trên không). Đang nằm thì phải dậy đã, bấm kiểu dậy lúc đang đứng thì ngã trước
@@ -298,7 +298,7 @@ function khungChuoi(S, nv, t) {
     const P = s.a.chan[c], N = s.b.chan[c], p0 = P.p.clone(); p0.z += T.z; p0.x += T.x || 0; const p1 = N.p.clone(); p1.z += s.z; p1.x += s.x || 0; let cach = Math.hypot(p1.x - p0.x, p1.z - p0.z); if (s.q) { const m = (c, q, i) => q[i] + .16 * (i === 'x' ? Math.sin(c.yaw) : Math.cos(c.yaw)); cach = Math.max(cach, .8 * Math.hypot(m(N, p1, 'x') - m(P, p0, 'x'), m(N, p1, 'z') - m(P, p0, 'z'))); }   // tay không: xoay bàn chân cũng phải nhấc
     const e = em(x / s.tron), tr = (m, n) => m + (n - m) * e; const p = p0.clone().lerp(p1, e); p.y += Math.sin(Math.PI * e) * kep((cach - .03) * .35, 0, .13);
     r.chan[c] = { p, yaw: gocNgan(P.yaw, N.yaw, e), chuc: tr(P.chuc, N.chuc) + Math.sin(Math.PI * e) * kep(cach, 0, .4), goi: a.chan[c].goi.clone().lerp(b.chan[c].goi, e), ...banC(P, N, e) }; }
-  { const nk = q => (a.nk?.[q] || 0) + ((b.nk?.[q] || 0) - (a.nk?.[q] || 0)) * wt; r.nk = { Left: nk('Left'), Right: nk('Right') }; } if (b.vo) r.vo = { ...b.vo, noi: 1 }; r.can = tronCan(a.can, b.can, wt); if (a.kn || b.kn) { const o = { w: 0, ru: .42, wl: 0 }, A = a.kn || o, B_ = b.kn || o; r.kn = { w: A.w + (B_.w - A.w) * wt, ru: A.ru + (B_.ru - A.ru) * wt, wl: A.wl + (B_.wl - A.wl) * wt }; } for (const q of ['xoe', 'xoe2']) r[q] = (a[q] ?? 1) + ((b[q] ?? 1) - (a[q] ?? 1)) * wt; r.roi = tronRoi(a.roi, b.roi, wt); r.hai = (a.hai || 0) + ((b.hai || 0) - (a.hai || 0)) * w; r.lat = (a.lat || 0) + ((b.lat || 0) - (a.lat || 0)) * w; r.dat = a.dat || b.dat; r.nam = (a.nam || 0) + ((b.nam || 0) - (a.nam || 0)) * w; r.bat = s.khong ? b.bat : 0; return r;
+  { const nk = q => (a.nk?.[q] || 0) + ((b.nk?.[q] || 0) - (a.nk?.[q] || 0)) * wt; r.nk = { Left: nk('Left'), Right: nk('Right') }; } if (b.vo) r.vo = { ...b.vo, noi: 1 }; r.can = tronCan(a.can, b.can, wt); if (b.cap) r.cap = { ...b.cap, goc: b.hong.clone().sub(b.cap.h0), gr: b.cap.gr * wt, gl: b.cap.gl * wt }; else delete r.cap; if (a.kn || b.kn) { const o = { w: 0, ru: .42, wl: 0 }, A = a.kn || o, B_ = b.kn || o; r.kn = { w: A.w + (B_.w - A.w) * wt, ru: A.ru + (B_.ru - A.ru) * wt, wl: A.wl + (B_.wl - A.wl) * wt }; } for (const q of ['xoe', 'xoe2']) r[q] = (a[q] ?? 1) + ((b[q] ?? 1) - (a[q] ?? 1)) * wt; r.roi = tronRoi(a.roi, b.roi, wt); r.hai = (a.hai || 0) + ((b.hai || 0) - (a.hai || 0)) * w; r.lat = (a.lat || 0) + ((b.lat || 0) - (a.lat || 0)) * w; r.dat = a.dat || b.dat; r.nam = (a.nam || 0) + ((b.nam || 0) - (a.nam || 0)) * w; r.bat = s.khong ? b.bat : 0; return r;
 }
 // động tác ghép: độ dài, lúc rời được lấy từ chuỗi đã xếp
 for (const id of ['gat_phan', 'thang_thu', 'dao_cuon', 'dao_keo']) { const L = lichNoi(id, 'nam'), c = L.at(-1); HAI[id] = { ten: NOI[id].ten, k: [[0, {}], [L.dai - .45, {}]] }; CUA[id][1] = c.bd + giay3(c.id, 'nam', CUA[c.id][1]) - c.t0; CUA[id][2] = CUA[c.id][2]; }

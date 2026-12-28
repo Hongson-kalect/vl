@@ -1684,3 +1684,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-28: Lô 14, 15, 16: 10 đòn đao (51 đến 60), 11 đòn thương (61 đến 71), 11 đòn côn (72 đến 82) học từ Shadow Fight; máy rời tay (côn, thương bay khỏi tay rồi bắt lại). Hai Sonnet soát, đã sửa. Kế: vật, quật 20 đến 27, rồi đoản 83 đến 92.
 - [2026-12-28] the_gioi/195: nháp kho cải mệnh 6 lưu phái, bộ, gieo lại; CHỜ người dùng duyệt + 4 câu ở §8, chưa code.
 - 2026-12-28: Nhân vật 3D lô 17 đến 20: 36 đòn và 5 thế thủ cho song chủy, chùy, song kiếm, song phiến, kiếm Nhật (có vỏ), phi đao; sửa gối ba đòn đao; bỏ sáu đòn không dùng được khi đấu. Kế tiếp: vật, quật.
+- 2026-12-28: Nhân vật 3D lô 21: 8 đòn vật, quật hai người khớp nhau (`goc_vat.js`), trang xem hiện cả hai. Danh sách 120 động tác xong, trừ ba đòn cần tường và sáu đòn bỏ.

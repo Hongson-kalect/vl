@@ -328,3 +328,14 @@ Mở `xem_dong_tac.html`, các nhóm có chữ «(lô 17)» đến «(lô 20)».
 | Nối từ và sang kiếm, quyền, đá, đao, côn, thương | không lỗi, vũ khí đổi khi chuyển | ✅ 8 đòn mẫu, nam; nữ ⬜ |
 | Đao `dao_bo_rap`, `dao_bo_dai`, `dao_moc_chan` | gối không đổ ngang khi xuống thấp | ✅ đo, chờ người dùng xem lại |
 | Danh sách đòn | không còn `cn_tung_quet`, `cn_da_nhat`, `cn_bo_sau` | ✅ |
+
+## Vật, quật hai người: lô 21 (2026-12-28)
+
+Mở `xem_dong_tac.html`, nhóm «Vật, quật hai người (lô 21)». Người dùng chưa xem.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Chạy 8 đòn `vq_*`, nam và nữ | người thứ hai tự hiện, tay bám vào người kia, không chui qua thân | ✅ ảnh khung; ◐ tay lệch tới khoảng 15 cm vài khung lúc vừa túm |
+| Chuyển sang đòn thường | người thứ hai biến mất | ✅ |
+| Nối từ và sang kiếm, quyền, đá, trúng đòn, chùy, kiếm Nhật | không lỗi | ✅ nam |
+| Người bị đứng dậy sau khi bị quật | nối được động tác đứng dậy | ⬜ chưa làm |
