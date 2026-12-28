@@ -32,6 +32,7 @@
     return BAC[n] || 0;
   };
   const cuong = n => (window.YTO && YTO.muc ? Math.min(1, YTO.muc(n)) : 0);
+  BAI.nguy = d => 0.5 + cuong(d.n);   // nhân vào khả năng bị thương khi hái ở bãi: nơi nhiều thú thì nguy hơn (tạm)
   BAI.mon = d => d.nl.filter(([id]) => NL[id] && bac(d.n) >= nguong(id));
   const thuong = d => BAI.mon(d).filter(([id]) => !QUY(id));
 
@@ -65,7 +66,7 @@
 
   // NPC (viec.js, tu_tim.js…) thấy số lượt theo tồn
   const con0 = TNKT && TNKT.con, lay0 = TNKT && TNKT.lay;
-  if (TNKT) { TNKT.con = d => (BAI.co(d) ? Math.ceil(BAI.ton(d) / CF.luot) : con0(d)); TNKT.lay = d => { if (BAI.co(d)) BAI.lay(d, CF.luot); else lay0(d); }; }
+  if (TNKT) { TNKT.con = d => (BAI.co(d) ? Math.ceil(BAI.ton(d) / CF.luot) : con0(d)); TNKT.lay = d => (BAI.co(d) ? BAI.lay(d, CF.luot).reduce((a, z) => a + z.n, 0) / CF.luot : lay0(d)); }   // bãi: trả phần lấy được so với một lượt đủ
 
   // người chơi hái ở ô: hành động cũ vẫn chạy (chủ điểm, thú, tiến độ), chỉ phần thu lấy từ tồn
   const tung0 = THUTHAP.tung;

@@ -33,12 +33,12 @@
   // đi một chuyến tới điểm o rồi bán; duoc: sổ ai vừa kiếm được (để người tay trắng giành)
   VIEC.di = (p, o, duoc) => {
     const ghi = v => { if (window.TLT) TLT.thue(p, o.d, v); if (duoc) (duoc[p.node] || (duoc[p.node] = [])).push({ p, v }); };
-    TNKT.lay(o.d); delete p.tn; const san = o.n.g === 'yeu_thu';
+    const bai = !!(window.BAI && BAI.co(o.d)), phan = TNKT.lay(o.d), he = bai ? phan : 1; delete p.tn; const san = o.n.g === 'yeu_thu';
     if (san && window.DSAN) { const kq = DSAN.danhVat(p, o.d.n, o.id); if (!kq) { dem(kq === null ? 'san_khong_gap' : 'san_thuong'); return; } ghi(banNhap(p, o, CF.thuSan)); dem('san'); return; }
     if (!san && window.TGO) TGO.ghi([p], 'hai', o.d.n, o.d.id);
-    if (rb('nguy', p.id) < (san ? CF.nguySan : CF.nguyHai)) { dem(san ? 'san_thuong' : 'hai_thuong');
+    if (rb('nguy', p.id) < (san ? CF.nguySan : CF.nguyHai * (bai ? BAI.nguy(o.d) : 1))) { dem(san ? 'san_thuong' : 'hai_thuong');
       if (san && rb('chet', p.id) < CF.chetSan * CF.nguySan && window.KT && KT.choChet) { dem('san_chet'); KT.choChet(p, 'yeu_thu'); return; } p.bt = Math.max(p.bt || 0, 3); return; }
-    ghi(banNhap(p, o, san ? CF.thuSan : CF.thuHai)); dem(san ? 'san' : o.n.g === 'khoang' ? 'dao' : 'hai');
+    ghi(banNhap(p, o, (san ? CF.thuSan : CF.thuHai) * he)); dem(san ? 'san' : o.n.g === 'khoang' ? 'dao' : 'hai');
   };
   // khi tắt kiem_bac.js (?kb=0): thứ tự cũ săn → hái → đào
   const chonCu = p => { const manh = p.nac >= 3 && !(window.DOI && p.nhin > 0) && (w(p, 'dung_cam', 'hieu_thang', 'mo_cuong') > 0 || rb('manh', p.id) < 0.3); return (manh && gan(p, 'yeu_thu')) || gan(p, 'duoc_lieu') || (manh && gan(p, 'khoang')) || null; };

@@ -251,3 +251,4 @@ Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên 
 | C62 Bãi có tồn (cảnh `bai_hai`) | Đứng ở bãi: thẻ ô ghi số vật còn; hái tốn 2 giờ, tồn giảm; dưới 3 vật dấu tắt, hết thì nút mờ | ✅ tự kiểm: tồn 7→5, tốn 2 giờ, nộp phí chủ đất |
 | C63 Trong nơi | Không còn «Hái thuốc / săn thú», «Tìm khoáng», «Khai khoáng», «Leo núi» ở địa điểm | ✅ quét mọi nơi |
 | C64 Tồn qua năm | 51 bãi, 36 tháng: bãi đủ hiện dấu khoảng 14–20, không đầy khắp | ✅ |
+| C65 NPC hái ở bãi | Dùng chung tồn; bãi nhiều thú thì dễ bị thương; bãi còn ít thì được ít bạc | ✅ đo 3 ván × 24 tháng: thu nhập như trước, chuyến hái giảm 1/3 |

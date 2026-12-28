@@ -133,7 +133,7 @@
     const ra = [], dda = k => { const a = act(k), d = a && noiHop(x, a), bai = window.BAI && BAI.co(x.v); if (d) ra.push({ k, gio: bai ? BAI.CF.gio : a.gio, dd: d.id, nhan: nhinNhu(x.n, d.id, () => nhan(a, d)).replace(/\s*\(\d+ giờ\)$/, ''), off: bai && !BAI.ton(x.v) ? t('het_suat') : nhinNhu(x.n, d.id, () => TH.off(Object.assign({}, a, { gio: 0 }), d)), lam: () => { const g0 = a.gio; if (bai) a.gio = BAI.CF.gio; try { ddChay(k); } finally { a.gio = g0; } } }); return !!d; };
     if (NHOM[x.loai]) {
       const con = window.TNKT ? TNKT.con(x.v) : 1; CF.viec[x.loai].some(dda);
-      if (window.NTT && NTT.haiNg) ra.push({ k: 'hai', gio: NTT.CF.tamNg / tl1(), dd: 'hub', nhan: t('v.hai'), off: con > 0 ? '' : t('het_suat'), lam: () => NTT.haiNg() });
+      if (window.NTT && NTT.haiNg) ra.push({ k: 'hai', gio: NTT.CF.tamNg / tl1(), dd: 'hub', nhan: window.BAI && BAI.co(x.v) ? LOI.t('bai.lung') : t('v.hai'), off: con > 0 ? '' : t('het_suat'), lam: () => NTT.haiNg() });
     } else if (x.loai === 'o') {
       const dd = noiO(x), i = OT.oTai(x.n).indexOf(x.v), g = chiSan(2) / tl1();
       if (window.DAUO && i >= 0 && DAUO.song(x.v)) ra.push({ k: 'dau', gio: g, dd, nhan: t('v.dau'), off: '', lam: () => DAUO.sanNg(i) });

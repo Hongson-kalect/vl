@@ -28,7 +28,8 @@
   KB.uocChuyen = (p, o) => {
     const V = VIEC.CF, san = o.n.g === 'yeu_thu', tien = VIEC.giaNhap(p, o, san ? V.thuSan : V.thuHai);
     if (san) { const u = DSAN.uoc(p, o.d.n, o.id); return { g: tien * u.gap * u.thang, nguy: L(p) * u.gap * (1 - u.thang) * (CF.nguyThuong * u.bt + CF.nguyMang * u.chet) }; }
-    return { g: tien * (1 - V.nguyHai), nguy: L(p) * CF.nguyThuong * V.nguyHai };
+    const bai = window.BAI && BAI.co(o.d), h = bai ? BAI.nguy(o.d) : 1, con = bai ? Math.min(1, BAI.ton(o.d) / BAI.CF.luot) : 1;   // bãi (193): còn ít thì được ít, nhiều thú thì nguy
+    return { g: tien * con * (1 - V.nguyHai * h), nguy: L(p) * CF.nguyThuong * V.nguyHai * h };
   };
   // chuyến đáng nhất trong tầm một bước đường: { o, id, diem } hoặc null
   KB.chuyen = p => {

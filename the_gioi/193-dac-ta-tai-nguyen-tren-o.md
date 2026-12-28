@@ -88,6 +88,7 @@ Tối đa vài trăm bãi, cập nhật một lần mỗi tháng; lưu `S.bai[id
 3. Mỏ giữ trữ lượng hữu hạn như cũ, không theo công thức mọc? (đề xuất: giữ)
 
 ## 6. Thứ tự làm (khi duyệt)
+> 2026-12-28: bước 1–3 **đã làm** (`demo/he/bai.js`, theo §7); bước 4 (icon) còn lại. NPC 24 tháng, 3 ván: thu nhập không đổi (trung vị ~211 bạc), chuyến hái giảm 1/3, chuyển sang đào mỏ. Thiếu cung: người dùng cho để nguyên.
 1. Bãi + tồn + công thức tháng; đo lại bảng §3 trong game.
 2. Hái tại ô, bỏ hái trong nơi.
 3. NPC chọn bãi qua `CN`; đo thu nhập NPC 24 tháng trước / sau.
