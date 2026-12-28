@@ -1674,3 +1674,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-28: Tìm hiểu vũ khí, chiêu, nhịp của Shadow Fight 2, 3, 4 và đòn buông vũ khí (tools/thu/goc3d/HOC-SHADOW-FIGHT.md); mới là đề xuất, chưa dựng, chờ người dùng chọn. Danh sách chiêu chưa đủ vì các wiki chặn đọc tự động.
 - [2026-12-28] U1 thẻ thông tin khi rê ô bản đồ (ui/the_o.js); 96 icon vật (t320, demo/ui/vat) gắn vào túi đồ.
 - 2026-12-28: Xem 5 video Shadow Fight trên YouTube, bóc 12 đòn đá, 12 đòn kiếm và xoay, nhịp thật của đòn đập đất bắt côn; đề xuất lô 10 đá, lô 11 kiếm xoay, lô 12 buông vũ khí (HOC-SHADOW-FIGHT.md mục 0, 4). Chưa dựng.
+- [2026-12-28] U2 hành trang: thẻ vật khi rê (ui/the_vat.js), so với món đang dùng, viền theo phẩm.

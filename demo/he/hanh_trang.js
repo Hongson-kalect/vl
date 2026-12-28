@@ -150,7 +150,7 @@
   const tenNac = n => window.CG ? CG.nhan(n) : 'nấc ' + n;
   HTR.htmlTb = () => {
     const t = tb(), phu = o => o === 'nhan' ? '+' + HTR.themO() + ' ô' : o === 'thu_cuoi' ? 'tốc ×' + so(HTR.toc()) : HTR.TEN_MAU[t.vu_khi_mau || 'trang'] + (window.CTC ? ' · ' + CTC.moTaVk() : '');
-    const dong = (o, nhan) => `<div class="qty"${t[o] && o === 'vu_khi' ? ` style="background:${HTR.NEN[t.vu_khi_mau || 'trang']}"` : ''}><span>${nhan}: <b>${t[o] ? esc(t[o]) : '—'}</b>${t[o] ? ` <span class="m">${esc(phu(o))}</span>` : ''}</span>${t[o] ? `<button class="u-btn" data-htr-thao="${o}">Tháo</button>` : '<span class="m">trống</span>'}</div>`;
+    const dong = (o, nhan) => `<div class="qty"${t[o] ? ` data-tbo="${o}" data-mau="${t[o + '_mau'] || 'trang'}"` : ''}${t[o] && o === 'vu_khi' ? ` style="background:${HTR.NEN[t.vu_khi_mau || 'trang']}"` : ''}><span>${nhan}: <b>${t[o] ? esc(t[o]) : '—'}</b>${t[o] ? ` <span class="m">${esc(phu(o))}</span>` : ''}</span>${t[o] ? `<button class="u-btn" data-htr-thao="${o}">Tháo</button>` : '<span class="m">trống</span>'}</div>`;
     return `<div class="qty"><span>◇ Túi</span><b>${HTR.soO()}/${HTR.sucChua()} ô</b></div>` + dong('vu_khi', 'Vũ khí') + dong('thu_cuoi', 'Thú cưỡi') + dong('nhan', 'Nhẫn trữ vật');
   };
   HTR.nutVat = (ten, mau) => { const o = oCuaVat(ten); return o ? `<button class="u-btn" data-htr-deo="${esc(ten)}" data-htr-mau="${mau || ''}">${{ nhan: 'Đeo', thu_cuoi: 'Cưỡi', vu_khi: 'Cầm' }[o]}${S.nac < nacCan(ten) ? ` (cần ${esc(tenNac(nacCan(ten)))})` : ''}</button>` : ''; };
