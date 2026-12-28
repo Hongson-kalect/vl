@@ -1370,6 +1370,13 @@ const CA = {
       y('gần hết món: ít hơn 6, không trùng', a.length === 2 && a[0].ma !== a[1].ma, J(a)); }
     { ve(4); S.cm = { ds: [], qua: { 1: 1 }, cho: [{ r: 1, can_co: 50, lua: [{ ma: 'a01', bac: 0, lan: 0 }, { ma: 'b02', bac: 0, lan: 0 }, { ma: 'c02', bac: 0, lan: 0 }] }] };
       y('mục chờ 3 thẻ kiểu cũ vẫn chọn được', CM.chon(1, 0) && S.cm.ds[0].ma === 'a01'); }
+    { ve(9); const c0 = mx('noi_cong'); S.cm = { ds: [{ r: 1, ma: 'r1b', bac: 0 }, { r: 2, ma: 'b01', bac: 1 }], cho: [], qua: { 1: 1, 2: 1 } };
+      y('một thẻ mỗi phái: chưa có bộ', !!CM.boCong && J(CM.boCong(S.cm.ds)) === '{}' && CM.demPhai(S.cm.ds).noi === 1);
+      CM.MON.c02.phai = 'noi'; S.cm.ds.push({ r: 3, ma: 'c02', bac: 0 });
+      y('đủ 2 Nội Tức: nội lực +20 %', !!CM.boCong && CM.boCong(S.cm.ds).noi_cong === 0.2 && mx('noi_cong') > c0, [c0, mx('noi_cong')]);
+      y('Hồ sơ ghi bộ', /Nội Tức 2/.test(CM.htmlHoSo())); delete CM.MON.c02.phai; }
+    { const L = [{ ma: 'c01', bac: 0, lan: 0 }]; CM.MON.c02.phai = 'ho'; S.cm = { ds: [{ r: 1, ma: 'c02', bac: 0 }], cho: [{ r: 2, can_co: 50, lua: L, lai: 0 }], qua: { 1: 1, 2: 1 } };
+      y('thẻ đang xem ghi bộ sẽ thành', /Giang Hồ 2\/3/.test(CM.htmlThe(2, L[0], 0))); delete CM.MON.c02.phai; }
   },
   dot64tat(search, i) {
     napVao(search == null ? '?dd=1&cm=0' : search, +i || 0); const mx = G('mx'), CM = window.CM; datNac(5); const a = mx('khi_huyet'); CM.lenNac(4); y('?cm=0: qua ranh không có gì', !S.cm && !CM.bat && CM.soCho() === 0); S.cm = { ds: [{ r: 1, ma: 'a01', bac: 2 }], cho: [{ r: 2, can_co: 1, lua: [] }], qua: {} };

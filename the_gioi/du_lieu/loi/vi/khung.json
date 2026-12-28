@@ -1494,6 +1494,11 @@
     "cm.phai.anh": "Phong Ảnh",
     "cm.phai.the": "Phá Thế",
     "cm.phai.noi": "Nội Tức",
-    "cm.phai.ho": "Giang Hồ"
+    "cm.phai.ho": "Giang Hồ",
+    "cm.bo.dong": "{ten} {n}/3",
+    "cm.bo.thanh": "Bộ: {ten} {n}/3",
+    "cm.bo.noi.2": "nội lực tối đa +20 %",
+    "cm.bo.ho.2": "mị lực +8",
+    "cm.bo.cho": "hiệu ứng bộ chờ trận mới"
   }
 }

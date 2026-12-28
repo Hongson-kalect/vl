@@ -8,7 +8,7 @@
   "rieng_he": 2,
   "so_o": 6,
   "o_phai": 4,
-  "phai": { "kim": {"bo": {}}, "huyet": {"bo": {}}, "anh": {"bo": {}}, "the": {"bo": {}}, "noi": {"bo": {}}, "ho": {"bo": {}} },
+  "phai": { "kim": {"bo": {}}, "huyet": {"bo": {}}, "anh": {"bo": {}}, "the": {"bo": {}}, "noi": {"bo": {"2": {"noi_cong": 0.2}}}, "ho": {"bo": {"2": {"mi_luc": 8}}} },
   "npc_quy_them": 0.02,
   "dem": ["ngo", "mi_luc", "tre_nhip", "so_don", "so_lan"],
   "nguyen": ["ngo", "mi_luc", "so_don", "so_lan"],

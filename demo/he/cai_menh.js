@@ -72,7 +72,13 @@
 
   // ---- tác dụng ----
   const cong = (ds, cho) => { const o = {}; ds.forEach(x => { const m = MON[x.ma]; if (m) Object.keys(m.gia || {}).concat(cho ? Object.keys(m.cho || {}) : []).forEach(k => { o[k] = (o[k] || 0) + CM.gia(m, k, x.bac, x.r); }); }); return o; };
-  TRAN.dangKy('cm', ai => { const l = CM.bat && (ai === S ? S.cm && S.cm.ds : window.CMN && CMN.ds(ai)); return l && l.length ? cong(l) : null; });
+  // bộ theo phái (195 §4.3): đếm thẻ đã lấy; đủ 2, 3 thì cộng phần của mốc đó vào bảng trần
+  CM.demPhai = ds => { const o = {}; (ds || []).forEach(x => { const p = MON[x.ma] && MON[x.ma].phai; if (p) o[p] = (o[p] || 0) + 1; }); return o; };
+  CM.boCong = ds => { const o = {}; Object.entries(CM.demPhai(ds)).forEach(([p, n]) => Object.entries(D.phai[p].bo).forEach(([moc, v]) => { if (n >= +moc) Object.entries(v).forEach(([k, x]) => { o[k] = (o[k] || 0) + x; }); })); return o; };
+  const chuBo = (p, moc) => (D.phai[p].bo[moc] ? LOI.t('cm.bo.' + p + '.' + moc) : LOI.t('cm.bo.cho'));
+  const htmlBo = ds => Object.entries(CM.demPhai(ds)).map(([p, n]) => `<p class="m"><b>${LOI.t('cm.bo.dong', { ten: LOI.t('cm.phai.' + p), n })}</b>${n >= 2 ? ': ' + chuBo(p, 2) : ''}</p>`).join('');
+  // người chơi được thêm phần bộ; NPC tính bộ ở đợt 5
+  TRAN.dangKy('cm', ai => { const l = CM.bat && (ai === S ? S.cm && S.cm.ds : window.CMN && CMN.ds(ai)); if (!l || !l.length) return null; const o = cong(l); if (ai === S) Object.entries(CM.boCong(l)).forEach(([k, v]) => { o[k] = (o[k] || 0) + v; }); return o; });
   // thẻ này nếu chọn thì chỉ số nào bị trần cắt: [{ k, duoc }]. Tính cả phần chờ hệ trận mới
   CM.cat = function (r, t) {
     const m = MON[t.ma], con = cong(((S.cm || {}).ds || []).filter(x => x.ma !== t.ma), true);
@@ -116,6 +122,7 @@
     const m = MON[t.ma], cat = CM.cat(r, t), cho = m.cho ? `<p class="m">${LOI.t(m.gia ? 'cm.cho_tran' : 'cm.cho_tran_ca')}</p>` : '';
     return `<div class="cm-the" data-bac="${D.bac[t.bac]}" style="flex:1 1 200px;min-width:180px;border:3px solid ${MAU[t.bac]};box-shadow:0 1px 5px #0006;border-radius:6px;padding:10px 12px;box-sizing:border-box;display:flex;flex-direction:column">`
       + `<div class="m">${m.phai ? LOI.t('cm.phai.' + m.phai) : LOI.t('cm.loai.' + m.loai.toLowerCase())} · ${tenBac(t.bac)}</div><div style="font-size:17px;font-weight:700;color:#7a1f12">${CM.ten(t.ma)}</div><p style="margin:6px 0">${CM.moTa(t.ma, t.bac, r)}</p>`
+      + (m.phai ? `<p class="m">${LOI.t('cm.bo.thanh', { ten: LOI.t('cm.phai.' + m.phai), n: CM.demPhai(((S.cm || {}).ds || []).filter(x => x.ma !== t.ma).concat([{ ma: t.ma }]))[m.phai] })}</p>` : '')
       + (t.nangCap != null ? `<p class="m"><b>${LOI.t('cm.nang', { bac: tenBac(t.nangCap) })}</b></p>` : '') + cat.map(x => `<p class="m" style="color:#a02a2a">${LOI.t('cm.cat', { ten: TRAN.ten(x.k), so: TRAN.so(x.k, x.duoc) })}</p>`).join('') + cho
       + `<div style="margin-top:auto"><button class="u-btn${hoi ? '' : ' son'}" data-c="chon:${i}">${LOI.t('cm.nut.chon')}</button></div></div>`;
   };
@@ -134,7 +141,7 @@
       if (x) { chu = `<b>${CM.ten(x.ma)}</b> <span class="m">(${tenBac(x.bac)})</span>`; m = CM.moTa(x.ma, x.bac, r) + (MON[x.ma].cho ? ' ' + LOI.t(MON[x.ma].gia ? 'cm.cho_tran' : 'cm.cho_tran_ca') : ''); } else if (cho) chu = LOI.t('cm.hs.cho'); else if (sau) chu = LOI.t('cm.hs.thay', { dai: daiMoi(sau.r) });
       h += `<div class="o3"><span>${daiMoi(r)}</span><span>${chu}</span><span class="m">${m}</span></div>`;
     });
-    return h + nutMo() + TRAN.html();
+    return h + htmlBo(o.ds) + nutMo() + TRAN.html();
   };
   CM.bam = function (v) {   // nút trong hộp
     const [a, i] = String(v).split(':'), ds = (S.cm || {}).cho || [], e = ds.find(x => x.r === CM.ui.r) || ds[0];
