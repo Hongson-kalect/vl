@@ -1688,3 +1688,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-28: Nhân vật 3D: thêm lăn tới, lăn lui đứng dậy; người bị vật, quật tự đứng dậy sau 8 đòn (`DAY_BI`, `khungBi`).
 - [2026-12-28] Cải mệnh đợt 1 (195): 6 thẻ, phái, bộ, gieo lại bằng Tẩy Mệnh Đan (cai_menh.js, dan.js); ca dot195.
 - 2026-12-28: Nhân vật 3D: đứng dậy do người chơi chọn (vuốt lùi, vuốt tới, bấm hành động, để yên 2 giây), thử được trên trang xem; bỏ bảng gắn sẵn theo đòn.
+- [2026-12-28] U5 màn đột phá: nền tối + người ngồi thiền cho phá quan và thăng cảnh (ui/dot_pha_man.js/.css, ui/da/toa_thien.webp, t322).

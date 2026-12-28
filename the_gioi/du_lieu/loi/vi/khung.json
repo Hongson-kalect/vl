@@ -1504,6 +1504,22 @@
     "cm.co_dan": "Trong túi: {so} Tẩy Mệnh Đan",
     "cm.nut.mua_dan": "Mua Tẩy Mệnh Đan · {gia} bạc",
     "cm.log.tay": "Uống Tẩy Mệnh Đan: các thẻ đang chờ đã đổi.",
-    "cm.log.mua_dan": "Mua một viên Tẩy Mệnh Đan hết {gia} bạc."
+    "cm.log.mua_dan": "Mua một viên Tẩy Mệnh Đan hết {gia} bạc.",
+    "dp.day": "đầy",
+    "dp.cua": "cửa ải",
+    "dp.thong": "đã thông",
+    "dp.pq.ten": "Phá quan",
+    "dp.pq.dat": "Phá quan đạt",
+    "dp.pq.hong": "Phá quan hỏng",
+    "dp.pq.phu": "{tu} → {den}",
+    "dp.ban_bo": "Bán bộ {ten}",
+    "dp.thang.ten": "Thăng cảnh",
+    "dp.thang.phu": "Bước vào {ten}",
+    "dp.hp": "Khí huyết +{so}",
+    "dp.nc": "Nội lực +{so}",
+    "dp.ngo": "Ngộ tính +{so}",
+    "dp.cho_cm": "Có cải mệnh đang chờ.",
+    "dp.de_sau": "Để sau",
+    "dp.tiep": "Tiếp tục"
   }
 }

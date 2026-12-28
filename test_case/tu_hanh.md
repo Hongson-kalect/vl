@@ -299,3 +299,19 @@ Cách chạy: cảnh `cai_menh` ở `demo/thu.html`; tự động: `node tools/t
 | Đủ 2 thẻ Nội Tức hoặc Giang Hồ | nội lực +20 % hoặc mị lực +8; Hồ sơ ghi bộ | ◐ ca kiểm ép phái; trong ván chưa ra được vì thẻ trận còn ẩn |
 
 Chưa làm: trọng số phái hợp binh khí, luyện đan từ vật quý, bộ 3, thẻ trận (đợi trận 3D), NPC tính bộ.
+
+## Màn đột phá (194 U5, 2026-12-28)
+
+Cách chạy: cảnh `pha_quan` ở `demo/thu.html`. Chỉ có ở giao diện mới nên bộ kiểm `ca.js` không phủ, kiểm trên trình duyệt.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Bấm «Phá quan» | màn tối, người ngồi thiền, ba thanh đầy quanh người, cửa ải viền đứt, độ chắc và nút như cũ | ✅ |
+| Tự vận đạt / hỏng | tiêu đề đổi, màn sáng vàng / tối đỏ; bấm «Xong» thì đóng | ✅ (hỏng: ép gieo) |
+| «Thử tay» | trò nhỏ mở đè lên, thôi thì về lại màn | ✅ |
+| Lên đại cảnh giới | màn «Thăng cảnh» ghi phần được cộng; «Chọn cải mệnh» mới mở sáu thẻ | ✅ gọi thẳng `TUH.lenNac` |
+| «Để sau» | đóng màn, còn nút chọn cải mệnh | ⬜ |
+| Điện thoại nằm ngang (812 × 375) | hình trái, bảng chữ phải, không đè nhau | ✅ ảnh mô phỏng cỡ màn |
+| Nạp lại ván giữa lúc bảng phá quan đang chờ | màn hiện lại, không phạt | ⬜ |
+
+Chưa làm: hình ngồi đổi theo trang phục; bảng «Kết quả» chung vẫn hiện đè lên màn, lặp lại một dòng.
