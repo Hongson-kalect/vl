@@ -108,6 +108,22 @@
     return null;
   };
 
+  // ---- gieo lại (195 §4.4) ----
+  const GL = D.gieo_lai;
+  CM.gieoLai = function (r) {
+    if (!CM.bat || ngam() || CM.mp) return false; const o = S.cm, e = o && o.cho.find(x => x.r === r), lai = e ? e.lai || 0 : 0;
+    if (!e || lai >= GL.toi_da || !(S.tui[GL.vat] > 0)) return false;
+    themVat(GL.vat, -1); e.lai = lai + 1; e.lua = CM.raThe(S, r, e.can_co, daCo(o.ds), e.lai); CM.ui.hoi = -1;
+    log(LOI.t('cm.log.tay'), 'm'); if (window.LUU) LUU.save('auto'); return true;
+  };
+  CM.giaDan = () => { const cho = ((S.cm || {}).cho || []).map(x => x.r), i = D.ranh.findIndex(n => n >= S.nac); return GL.gia * (cho.length ? Math.min(...cho) : i < 0 ? D.ranh.length : i + 1); };
+  const banDan = () => CM.bat && S.nac >= GL.tu_nac && GL.noi.includes(((DATA.dia_diem || {})[S.node] || {}).khuon);
+  CM.banDan = banDan;
+  CM.muaDan = function () {
+    if (!CM.bat || ngam() || !banDan()) return false; const gia = CM.giaDan(); if (S.bac < gia) return false;
+    S.bac -= gia; themVat(GL.vat, 1); log(LOI.t('cm.log.mua_dan', { gia }), 'g'); return true;
+  };
+
   // ---- giao diện ----
   CM.soCho = () => (CM.bat && S.cm ? S.cm.cho.length : 0);
   CM.moHop = function () { if (!CM.soCho()) return; CM.ui.mo = true; CM.ui.hoi = -1; if (!S.cm.cho.some(x => x.r === CM.ui.r)) CM.ui.r = S.cm.cho[0].r; CM.ve(); };
@@ -131,6 +147,7 @@
     return `<h3>${LOI.t('cm.tieu_de')}</h3><p>${LOI.t('cm.mo', { dai: daiMoi(r) })}</p><p class="m">${LOI.t('cm.can_co', { c: Math.round(e.can_co) })}. ${chuTiLe(e.can_co)}.</p>`
       + `<div style="display:flex;gap:12px;flex-wrap:wrap;margin:8px 0">${e.lua.map((x, j) => (CM.an(x) ? '' : CM.htmlThe(r, x, j, !!t))).join('')}</div>`
       + (t ? `<p><b>${LOI.t('cm.hoi', { ten: CM.ten(t.ma) })}</b> <button class="u-btn son" data-c="chac:${i}">${LOI.t('cm.nut.chac')}</button> <button class="u-btn" data-c="lai">${LOI.t('cm.nut.lai')}</button></p>` : `<p><button class="u-btn" data-c="dong">${LOI.t('cm.nut.de_sau')}</button></p>`)
+      + (() => { const n = GL.toi_da - (e.lai || 0), co = S.tui[GL.vat] || 0; return `<p><button class="u-btn" data-c="gieo"${n > 0 && co > 0 ? '' : ' disabled'}>${LOI.t('cm.nut.gieo_lai', { n })}</button> <span class="m">${LOI.t('cm.co_dan', { so: co })}</span></p>`; })()
       + (ds.length > 1 ? `<p class="m">${LOI.t('cm.con', { n: ds.length - 1 })}</p>` : '');
   };
   // Hồ sơ → Cảnh giới: đã chọn gì ở từng ranh, rồi bảng trần
@@ -145,7 +162,7 @@
   };
   CM.bam = function (v) {   // nút trong hộp
     const [a, i] = String(v).split(':'), ds = (S.cm || {}).cho || [], e = ds.find(x => x.r === CM.ui.r) || ds[0];
-    if (a === 'dong' || !e) return CM.dong(); if (a === 'lai') { CM.ui.hoi = -1; return CM.ve(); } if (a === 'chon') { CM.ui.hoi = +i; return CM.ve(); }
+    if (a === 'dong' || !e) return CM.dong(); if (a === 'gieo') { if (CM.gieoLai(e.r)) render(); return CM.ve(); } if (a === 'lai') { CM.ui.hoi = -1; return CM.ve(); } if (a === 'chon') { CM.ui.hoi = +i; return CM.ve(); }
     if (a === 'chac' && +i === CM.ui.hoi) { CM.chon(e.r, +i); CM.ui.hoi = -1; const s = S.cm.cho[0]; if (s) CM.ui.r = s.r; else CM.ui.mo = false; render(); CM.ve(); }
   };
   let el = null;

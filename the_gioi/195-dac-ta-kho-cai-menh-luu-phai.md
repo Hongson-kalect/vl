@@ -154,7 +154,7 @@ Người dùng chốt: **phần trận đợi trận 3D**; thẻ trận tiếp t
 | 4 | cùng trận 3D | Phong Ảnh, Nội Tức |
 | 5 | sau đợt 4 | NPC chọn, hệ số sức, đo cân bằng §2 |
 
-Trước đợt 3 chỉ ra được thẻ Giang Hồ và thẻ thường; nếu không đủ 6 thì hiện ít hơn.
+Trước đợt 3 chỉ ra được thẻ Giang Hồ và thẻ thường; thiếu thẻ phái thì **bù thẻ thường cho đủ 6** (người dùng duyệt 2026-12-28). Đợt 1 đã code (2026-12-28); trọng số hợp binh khí chưa làm; Tẩy Mệnh Đan mới chỉ mua được.
 
 Cột «Móc» ở §5 đang chỉ vào `he/chien.js`; khi làm đợt 3 phải ghi lại theo trận 3D.
 

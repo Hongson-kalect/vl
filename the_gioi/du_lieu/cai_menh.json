@@ -8,6 +8,7 @@
   "rieng_he": 2,
   "so_o": 6,
   "o_phai": 4,
+  "gieo_lai": {"toi_da": 2, "vat": "Tẩy Mệnh Đan", "gia": 600, "noi": ["thanh", "trung_tam"], "tu_nac": 4},
   "phai": { "kim": {"bo": {}}, "huyet": {"bo": {}}, "anh": {"bo": {}}, "the": {"bo": {}}, "noi": {"bo": {"2": {"noi_cong": 0.2}}}, "ho": {"bo": {"2": {"mi_luc": 8}}} },
   "npc_quy_them": 0.02,
   "dem": ["ngo", "mi_luc", "tre_nhip", "so_don", "so_lan"],

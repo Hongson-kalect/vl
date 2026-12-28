@@ -66,6 +66,7 @@
     let r; try { r = goc.apply(this, arguments); } finally { if (h0) CTU.html = h0; }
     const d = document.createElement('div'); d.innerHTML = r;
     for (const v of VIEC) if (v.muc && !v.giu) { const h = [...d.children].find(e => e.tagName === 'H3' && v.muc.test(e.textContent)); if (h) { mucCua(d, v.muc).forEach(e => e.remove()); h.remove(); } }
+    d.querySelectorAll('[data-dtay]').forEach(b => b.parentElement.remove());   // mua Tẩy Mệnh Đan: chỉ ở địa điểm
     d.querySelectorAll(BO + ',[data-dm],[data-dmak]').forEach(b => { const h = b.parentElement; b.remove(); if (h && h !== d && !h.textContent.trim() && !h.querySelector('button')) h.remove(); });
     // mục chỉ toàn việc (tự kiếm, đấu giá): hết nút thì bỏ cả tiêu đề
     const tk = [...d.children].find(e => e.tagName === 'H3' && /^Tự kiếm/.test(e.textContent)); if (tk && !mucCua(d, /^Tự kiếm/).some(e => e.querySelector('button'))) { mucCua(d, /^Tự kiếm/).forEach(e => e.remove()); tk.remove(); }

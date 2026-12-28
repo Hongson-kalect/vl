@@ -134,6 +134,7 @@
     r += '<table class="m">' + Object.keys(LOAI).filter(k => d >= (LOAI[k].min || 1)).map(k => { const ph = 0, hq = DAN.hq(S, k, d, ph), ten = DAN.ten(k, d, ph), so = S.tui[ten] || 0;
       return `<tr><td>${esc(LOAI[k].ten)}</td><td>×${hq.toFixed(2)}</td><td>liều ${DAN.lieu(S, k).toFixed(1)}/${DAN.chiu(S, k).toFixed(1)}</td><td><button data-dm="${k}|${d}|${ph}">Mua ${DAN.gia(k, d, ph)}</button></td><td>${so ? `<button data-dandung="${esc(ten)}">Dùng (×${so})</button>` : ''}</td></tr>`; }).join('') + Object.keys(AK).filter(k => d >= AK[k].min).map(k => { const ten = akTen(k, d), so = S.tui[ten] || 0;
       return `<tr><td>${esc(AK[k].ten)} (ném)</td><td colspan="2">đặt vào Slot ở Chuẩn bị trận${so ? ` · có ${so}` : ''}</td><td><button data-dmak="${k}|${d}">Mua ${CF.akBo} viên ${DAN.giaAk(k, d)}</button></td><td></td></tr>`; }).join('') + '</table>';
+    if (window.CM && CM.banDan()) r += `<p><button class="u-btn" data-dtay="1"${S.bac < CM.giaDan() ? ' disabled' : ''}>${LOI.t('cm.nut.mua_dan', { gia: CM.giaDan() })}</button> <span class="m">${LOI.t('cm.co_dan', { so: S.tui[CM.CF.gieo_lai.vat] || 0 })}</span></p>`;
     return r; };
   // V1.5: thấy kháng đan của người đang nói chuyện
   if (typeof MutationObserver === 'function') new MutationObserver(() => { const p = S.npc != null && NPCS[S.npc]; if (!p || p.vo || !p.lieu) return; document.querySelectorAll('.chon').forEach(c => { if (!c.querySelector('[data-na="chao"]') || c.parentNode.querySelector('[data-dan-npc]')) return;
@@ -141,5 +142,6 @@
   if (DP.gan) { const g1 = DP.gan; DP.gan = function (nt) { g1.apply(this, arguments); const ve = () => { if (window.UI && UI.ngan) UI.ngan.ve(); };
     nt.querySelectorAll('[data-dm]').forEach(b => b.onclick = () => { const [k, d, ph] = b.dataset.dm.split('|'); DAN.muaNg(k, +d, +ph); ve(); });
     nt.querySelectorAll('[data-dmak]').forEach(b => b.onclick = () => { const [k, d] = b.dataset.dmak.split('|'); DAN.muaAk(k, +d); ve(); });
+    nt.querySelectorAll('[data-dtay]').forEach(b => b.onclick = () => { CM.muaDan(); ve(); });
     nt.querySelectorAll('[data-dandung]').forEach(b => b.onclick = () => { DAN.dungNg(b.dataset.dandung); ve(); }); }; }
 })();

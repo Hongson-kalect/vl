@@ -286,3 +286,16 @@ Ca: `dot611`, `dot611b` (M2, M6), `dot611c` (M4, M5), `dot611d` (Luôn tự vậ
 | Bật «Luôn tự vận» ngưỡng | tự gieo, ghi nhật ký, không bảng; bị thương / thiếu tinh lực thì chờ, báo một dòng | ✅ Node |
 | Phá quan khi đang bật | vẫn hỏi | ✅ Node |
 | `?tro=0` | luyện hoá nạp ngay, lên tầng ngay | ✅ Node (`dot611tat`) |
+
+## 195 đợt 1: sáu thẻ, phái, bộ, gieo lại (2026-12-28)
+
+Cách chạy: cảnh `cai_menh` ở `demo/thu.html`; tự động: `node tools/test/ca.js dot195 '?dd=1' 0`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Mở bảng cải mệnh | sáu thẻ, không trùng, không thẻ trận; thẻ phái ghi tên phái và bộ sẽ thành | ✅ ca `dot195` |
+| Gieo lại khi có đan | tốn 1 đan, thẻ đổi; tối đa 2 lần; nạp lại rồi gieo ra cùng thẻ | ✅ ca `dot195` |
+| Mua Tẩy Mệnh Đan ở y quán trong thành | trừ 600 × ranh; ở thôn hoặc thiếu bạc thì không mua được | ✅ ca `dot195`; bấm tay trên y quán trong thành |
+| Đủ 2 thẻ Nội Tức hoặc Giang Hồ | nội lực +20 % hoặc mị lực +8; Hồ sơ ghi bộ | ◐ ca kiểm ép phái; trong ván chưa ra được vì thẻ trận còn ẩn |
+
+Chưa làm: trọng số phái hợp binh khí, luyện đan từ vật quý, bộ 3, thẻ trận (đợi trận 3D), NPC tính bộ.

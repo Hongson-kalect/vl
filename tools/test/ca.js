@@ -1377,9 +1377,19 @@ const CA = {
       y('Hồ sơ ghi bộ', /Nội Tức 2/.test(CM.htmlHoSo())); delete CM.MON.c02.phai; }
     { const L = [{ ma: 'c01', bac: 0, lan: 0 }]; CM.MON.c02.phai = 'ho'; S.cm = { ds: [{ r: 1, ma: 'c02', bac: 0 }], cho: [{ r: 2, can_co: 50, lua: L, lai: 0 }], qua: { 1: 1, 2: 1 } };
       y('thẻ đang xem ghi bộ sẽ thành', /Giang Hồ 2\/3/.test(CM.htmlThe(2, L[0], 0))); delete CM.MON.c02.phai; }
+    { qua(); const a = J(S.cm.cho[0].lua); y('không có đan thì không gieo được', !!CM.gieoLai && !CM.gieoLai(1) && J(S.cm.cho[0].lua) === a);
+      S.tui['Tẩy Mệnh Đan'] = 3; y('gieo lại: tốn 1 đan, thẻ đổi', CM.gieoLai(1) && S.tui['Tẩy Mệnh Đan'] === 2 && J(S.cm.cho[0].lua) !== a, J(S.cm.cho[0].lua));
+      y('tối đa 2 lần', CM.gieoLai(1) && !CM.gieoLai(1) && S.tui['Tẩy Mệnh Đan'] === 1 && /data-c="gieo" disabled/.test(CM.html())); }
+    { qua(); S.tui['Tẩy Mệnh Đan'] = 1; LUU.save('1'); const mot = () => { LUU.load('1'); CM.gieoLai(1); return J(S.cm.cho[0].lua); }; const a = mot(), b = mot(); y('nạp lại rồi gieo lại: cùng thẻ', a === b); }
+    { qua(); S.tui['Tẩy Mệnh Đan'] = 1; const g = G('TG'); CM.mp = true; g.ngam = true; const ok = CM.gieoLai(1); g.ngam = false; CM.mp = false;
+      y('mô phỏng không gieo lại', !ok && S.tui['Tẩy Mệnh Đan'] === 1); }
+    { ve(4); const thanh = Object.keys(DATA.dia_diem).find(n => ['thanh', 'trung_tam'].includes(DATA.dia_diem[n].khuon)), thon = Object.keys(DATA.dia_diem).find(n => DATA.dia_diem[n].khuon === 'thon');
+      S.node = thon; S.bac = 5000; y('ở thôn không mua được', !CM.muaDan() && S.bac === 5000);
+      S.node = thanh; S.bac = 100; y('thiếu bạc không mua được', !CM.muaDan() && !S.tui['Tẩy Mệnh Đan']);
+      S.bac = 5000; y('mua ở thành: trừ 600 × ranh', CM.muaDan() && S.bac === 4400 && S.tui['Tẩy Mệnh Đan'] === 1, [S.bac, CM.giaDan()]); }
   },
   dot64tat(search, i) {
-    napVao(search == null ? '?dd=1&cm=0' : search, +i || 0); const mx = G('mx'), CM = window.CM; datNac(5); const a = mx('khi_huyet'); CM.lenNac(4); y('?cm=0: qua ranh không có gì', !S.cm && !CM.bat && CM.soCho() === 0); S.cm = { ds: [{ r: 1, ma: 'a01', bac: 2 }], cho: [{ r: 2, can_co: 1, lua: [] }], qua: {} };
+    napVao(search == null ? '?dd=1&cm=0' : search, +i || 0); const mx = G('mx'), CM = window.CM; datNac(5); const a = mx('khi_huyet'); CM.lenNac(4); y('?cm=0: qua ranh không có gì', !S.cm && !CM.bat && CM.soCho() === 0); y('?cm=0: không gieo lại, không mua đan', !CM.gieoLai(1) && !CM.muaDan()); S.cm = { ds: [{ r: 1, ma: 'a01', bac: 2 }], cho: [{ r: 2, can_co: 1, lua: [] }], qua: {} };
     y('… cải mệnh có sẵn trong bản lưu cũng không có tác dụng, không có nút', mx('khi_huyet') === a && CM.soCho() === 0 && !/data-cm/.test(TUH.html()) && !/Căn cơ dự tính/.test(TUH.html())); delete S.cm; sauThang(2); y('… chạy 2 tháng', !S.cm);
   },
   // Chân dung (p.cd) và cơ duyên đang làm (p.cdl) là hai ô riêng: người chơi nhìn thấy ai không được đổi việc người ấy làm (sửa 2026-12-24)
