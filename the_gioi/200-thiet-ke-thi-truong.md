@@ -6,12 +6,12 @@
 
 ## 1. Trả lời: nơi mua nguyên liệu có tự đi tìm nguồn không?
 
-**Không.** Hàng tự mọc trong kho, tiền người mua trả thì biến mất.
+**Không.** Hàng tự mọc trong kho, tiền người mua trả không đến tay người bán nào.
 
 | Chỗ | Đang làm gì | Mã |
 |---|---|---|
 | Kho mỗi nơi | Mỗi tháng tự sinh từ điểm tài nguyên; không cần ai hái, đào | `gia_vat.js` `GV.sinhThang` |
-| NPC mua | Bạc vào «bạc chìm», không người bán nào nhận | `gia_vat.js` `GV.mua` |
+| NPC mua | Người bán không nhận; bạc vào «bạc chìm», sau được phát lại làm tiền công việc công | `gia_vat.js` `GV.mua`, `nv_canh.js` |
 | Người chơi bán | Đồ biến mất, bạc tự sinh (khoảng nửa giá) | `sinh_hoat.js` `SH.ban` |
 | Người chơi rèn đồ sắt | Khoáng biến thành bạc ngay | `sinh_hoat.js` `SH.ren` |
 | Giá | Theo tồn kho từng nơi, kẹp 0,6–2,5 lần; trần 8 món mỗi loại | `gia_vat.js`, `GV.gia` |
@@ -131,7 +131,7 @@ Cách đo: `demo/he/do_cung_cau.js`, bản `?dd=1`, 36 tháng, bỏ 12 tháng đ
 | 3 | 4,8 | 0 | 3,5 | 1,3 |
 | 4 | 1,2 | 0 | 1 | 0,1 |
 
-**Bạc:** mỗi tháng khoảng 15.000 bạc vào «bạc chìm» (gần một phần tư tổng bạc NPC đang cầm, khoảng 65.000), mà tổng bạc vẫn đứng yên. Tức là một lượng bạc tương đương đang được sinh ra từ hư không ở chỗ khác.
+**Bạc:** xem §12. *(Đính chính: bản trước viết khoảng 15.000 bạc mỗi tháng biến mất. Sai: phần «bạc chìm» được `nv_canh` phát lại làm tiền công việc công.)*
 
 **Kho thế lực** dải 3–4 dồn tới 50.000–110.000 (tính bằng bạc) sau 36 tháng và không ai dùng hết.
 
@@ -140,4 +140,31 @@ Cách đo: `demo/he/do_cung_cau.js`, bản `?dd=1`, 36 tháng, bỏ 12 tháng đ
 2. Người đại cảnh giới 1 vẫn thiếu món dù tổng tồn cao. Đoán là thừa sai món, chưa kiểm.
 3. Từ đại cảnh giới 2, kẹt chủ yếu vì **thiếu tiền**, không phải thiếu hàng.
 4. Dải 3 dòng chảy rất mỏng (khoảng 1–2 món mỗi tháng cả thế giới): đúng chỗ để võ giả thế lực làm nguồn.
-5. Quỹ người mua và giá (T1) phải đi cùng việc đóng vòng bạc, không thì chỉ đổi chỗ bạc sinh ra.
+5. Quỹ người mua và giá (T1) phải đi cùng việc đóng vòng bạc (§12).
+
+## 12. Dòng bạc (2026-12-28)
+
+Cách đo: `demo/he/do_dong_bac.js`, cùng ba làng, 36 tháng, tính 24 tháng cuối. Mỗi lần một túi bạc đổi số dư thì ghi file và dòng mã gây ra. Phần không ghi được khoảng 200–350 bạc mỗi tháng trên hơn 100.000 luân chuyển. Số là trung bình mỗi tháng, làng 12 (hai làng kia chênh dưới 15%).
+
+| Nhóm | Bạc / tháng | Mã | Bản chất |
+|---|---|---|---|
+| NPC đi làm, đi chợ | **+24.000** | `npc_hq.js` 242–243, trừ bớt ở `viec_thue.js` 29, `viec.js` 27 | **Sinh từ hư không:** không ai trả công |
+| Thế lực thu của dân, trừ chi | **+11.500** | `so_tl.js` 33, 42, 43 | Sinh có chủ ý: dân ảo là nguồn (`148`) |
+| Việc công phát lại «bạc chìm» | +14.800 | `nv_canh.js` 29, 33, 56 | Quay vòng, bằng đúng phần bạc chìm |
+| Bán đồ, bán nguyên liệu | **+5.300** | `kiem_bac.js` 46, 53; `viec.js` 32 | **Sinh từ hư không:** không ai mua |
+| Mua đan, nguyên liệu | −14.400 | `dan.js` 97, `gia_vat.js` 44 | Vào bạc chìm, rồi quay vòng |
+| Bí tịch | −11.900 | `bi_tich.js` 129 | Mất hẳn |
+| Thế lực mua vật, mở rộng | −10.900 | `tl_quyet.js`, `cho_dai.js` | Phần lớn mất hẳn |
+| Ăn uống | −6.200 | `sinh_ke.js` 51 (một phần về người làm ra lương) | Phần lớn mất hẳn |
+| Phí tu hành | −5.500 | `gia_chuan.js`, `tu_hanh.js` 471 | Mất một phần, một phần về thế lực |
+| Khác | −1.700 | chữa thương, bị phạt, việc thưởng | — |
+| **Cộng** | **+5.000** | | Tổng bạc thế giới **tăng** |
+
+**Bạc đọng ở đâu sau 24 tháng:** ngân khố thế lực 190.000 → 272.000; tiền gửi tiền trang 33.000 → 67.000; người đã chết còn giữ 900 → 6.300; bạc NPC đang cầm giảm nhẹ (76.000 → 63.000).
+
+**Hệ quả cho T1:**
+1. Nếu trả tiền mua cho người bán thật, «bạc chìm» cạn và **việc công mất nguồn tiền**. Cần nguồn thay: thuế chợ, thuế đất (đã chốt) vào ngân khố rồi ngân khố trả việc công.
+2. «Đi làm» phải có người trả: chủ tiệm, quỹ nơi, ngân khố thế lực. Đây là chỗ sinh bạc lớn nhất.
+3. Bán đồ phải có quỹ người mua (đúng §2), hết quỹ thì ngừng mua.
+4. Bạc đọng ở ngân khố và tiền trang cần chỗ tiêu: thu mua, đơn đặt, đoàn hàng (`180`) chính là chỗ đó.
+5. Sửa nhỏ, chưa làm: bạc của người chết không về ai.

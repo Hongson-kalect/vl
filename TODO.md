@@ -1698,3 +1698,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [ ] 199 (2026-12-28): ba agent hai vòng bổ sung 198 (lõi «bán tin», trộm kho, tháng vắng nhà, tĩnh thất; 198 sai thuế đất/trộm) — chờ duyệt, 3 câu ở §6.
 - [ ] 200 (2026-12-28): thiết kế thị trường (hàng có nguồn, bạc có chỗ đến, giá theo tháng, người mua tự tìm nguồn) — nền thế giới, làm trước đất riêng; thuế đất trong đất thế lực, gác trộm. Chờ duyệt, 3 câu ở §9.
 - [x] 200 T0 (2026-12-28): đo cung cầu 36 tháng (demo/he/do_cung_cau.js) — dải 1–2 thừa, từ đại 2 kẹt vì thiếu tiền, ~15k bạc/tháng chìm; nguồn dải 1–2 = dân thế lực, 3–5 = võ giả. Kế: T1.
+- [x] 200 §12 (2026-12-28): đo dòng bạc (demo/he/do_dong_bac.js): +5k/tháng; sinh từ hư không: công NPC ~24k, bán đồ ~5k; bạc chìm quay vòng qua nv_canh (đính chính T0). Kế: T1.
