@@ -233,3 +233,18 @@ Trang xem, nhóm «Đao: đòn riêng», động tác 153 đến 160. File `thu_
 | Nối 8 đòn này với nhau và với đòn đao cũ | không giật | ✅ 224 lượt, lớn nhất 17 độ |
 | Trang xem 160 động tác, nam và nữ | không lỗi | ✅ |
 | Người dùng xem | | ⬜ |
+
+## Lô 8: thương hai tay, sửa đao, hình binh khí (2026-12-28)
+Trang xem, nhóm «Thương». File `goc_can_dai.js`, `goc_vukhi.js`. Phong cách từng loại: `tools/thu/goc3d/PHONG-CACH-VU-KHI.md`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Thủ thế, đâm giữa, gạt vòng rồi đâm, đâm ba nhát, ngồi thụp đâm chân, hồi mã thương | cán trượt qua tay trước, tay trước vươn khi đâm hết | ✅ ảnh, góc khuỷu tay trước 107 đến 150 độ, đâm cao thấp nhất |
+| Đè rồi bật lên, quật cán, quét cả cây | cả cây đi theo hông, mũi không chìm đất | ✅ ảnh, số đo |
+| Giơ cán đỡ | cán ngang trên đầu, khuỵu rồi hất ra, không cắt mặt | ✅ ảnh |
+| Cán không xuyên người, tay không rời cán | nam và nữ, 60 khung/giây | ✅ sạch; ◐ tay trái buông cán là cố ý lúc chạy ở hồi mã thương |
+| Nối đòn thương với nhau, với đi, chạy, trúng đòn, lộn | không giật | ✅ 260 lượt, lớn nhất 17 độ; ◐ hai lượt vào trúng đòn nhẹ trượt chân 16 đến 20 cm |
+| Kéo đao quay chém, số tám, lăn chém chân, quấn lưng, xoay (sửa) | chạy thật, không đứng khựng cuối đòn | ✅ ảnh, số đo |
+| Đòn kiếm, đao cũ sau khi đổi `goc_nv.js`, `goc_2d.js` | nối không giật | ✅ kiếm 448 lượt (36 độ), đao 512 lượt (40 độ), kiếm thương đao lẫn nhau 32 lượt |
+| Côn, chùy, chủy thủ, bút, quạt, cung | có hình | ◐ mới xem hình, chưa có đòn |
+| Người dùng xem | | ⬜ |

@@ -165,3 +165,15 @@ Người dùng: «Đao nên nặng hơn, do đó dồn lực và quán tính ph�
 - Lượt soát đầu chê «chỉ tay làm việc»: chuỗi nhiều nhát thì mỗi nhát phải kèm một bước và một lần xoay hông (số tám: phải, trái, phải).
 - Động tác nhỏ như giật thử, giậm chân, bị đè khi đỡ phải làm quá lên: hông nhấc hẳn, chân nhấc hẳn, rồi mới đọc ra ở cỡ hình trong trận.
 - Người soát chỉ thấy một góc máy nên hay báo nhầm «lưỡi xuyên đầu», «tay duỗi thẳng». Trước khi sửa: đo `QUET` ở 60 khung/giây và nhìn thêm một góc khác.
+
+## Vũ khí cán hai tay (lô 8, 2026-12-28)
+- Đặt bằng chỗ hai tay nắm rồi suy ra hướng cán, không đặt góc từng khớp: hai tay luôn trên cán, 10 động tác đọc ra ý ngay lần dựng đầu.
+- Cán trượt qua tay trước là nét riêng của thương: chỉ cần cho hai tay chụm lại lúc đâm.
+- Đâm hết thì khuỷu tay trước phải mở 125 đến 150 độ (đâm giữa: P z .96, G z .71). ĐO GÓC KHUỶU trên xương, đừng tin số khai: lần đầu mình đẩy z từ .68 lên .83 rồi tưởng xong, khuỷu thật vẫn chỉ 106 độ, hai Sonnet chê lại đúng chỗ đó.
+- Tay sau quá tầm thì khuỷu khoá 174 độ và tay rời cán tới 13 cm (`canDo.hut`): kéo G về, giữ P.
+- Đứng lên từ thế ngồi khi cán đang trên đầu: chỗ nắm tính từ hông, nên phải nâng P, G cùng nhịp đầu nhô lên, không thì cán cắt ngang mặt.
+- Quay người cầm vật dài: giữ mũi chĩa về địch, người quay quanh cây. Để cây quay theo người thì mũi đi 90 m/s.
+- Chạy cho ra dáng chạy: chân đang vung dùng góc đùi (`lw`, `ld`, `lg`: gối trước nhấc cao, gót sau đá lên mông), sải khoảng .8 chiều dài chân, tay trái vung NGƯỢC chân trái. Bản cũ tay trái vung cùng chân, sải .5 nên thành rón rén.
+- Nhấc gót tại chỗ thì cổ chân phải tiến theo, nếu không mũi chân bị kéo lùi.
+- Rút ngắn đoạn giữ thế sau nhát chém: khai `giu: [từ, tới, tỉ lệ]` trong `goc_dao_rieng.js`.
+- `do_xien.html` có `QT([đòn])` in gọn đoạn xiên người; vũ khí cán bỏ qua cả hai cẳng tay, bàn tay.
