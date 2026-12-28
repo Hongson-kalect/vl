@@ -1663,3 +1663,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-28: Đao có 8 đòn dựng mới từ đầu (goc_dao_rieng.js), bỏ 6 đòn kiếm không hợp; bài đo dùng lại ở do_phu.js. Trang xem 160 động tác. Còn yếu: dáng chạy ở kéo đao, độ liền của số tám. Kế: đoản, làm đòn riêng trước.
 - [x] 2026-12-28: thêm bộ tranh nơi chính diện nhìn từ trên cao (?noi=cao, C60). Chờ chọn một trong ba.
 - [x] 2026-12-28: tranh nơi chính diện nhìn từ trên cao làm mặc định (người dùng chốt).
+- [x] 2026-12-28: nơi chốn chiếm trọn khổ đất, tài nguyên chỉ đặt bên ngoài (OBD.vung, C61). Để tinh chỉnh: giờ đi trung bình 1,4 → 2,1.

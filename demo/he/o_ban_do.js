@@ -112,6 +112,19 @@
     return tot && tot[1];
   };
   OBD.choNut = choNut;
+  // khổ đất một nơi chiếm (ô ngang × ô cao) theo cỡ thế lực; tranh trên bản đồ vẽ gọn trong khổ này.
+  // Thứ nằm NGOÀI nơi (tài nguyên, ổ thú, nơi kín, cửa bí cảnh) không đặt trong khổ (người dùng 2026-12-28; số tạm)
+  OBD.KHO = { T1: [8, 6], T2: [7, 5], KDB: [3, 2], T3: [5, 4], T4: [4, 3], VY: [2, 2], trai: [3, 2] };
+  OBD.kho = n => (/trại/i.test((n || {}).ten || '') ? OBD.KHO.trai : OBD.KHO[(n || {}).tier] || OBD.KHO.T4);
+  OBD.trongKho = (o, goc, n) => { const [w, h] = OBD.kho(n); return Math.abs(OBD.cot(o) - OBD.cot(goc)) <= w >> 1 && Math.abs(OBD.hang(o) - OBD.hang(goc)) <= h >> 1; };
+  let VUNG = null, vver = -1;
+  OBD.vung = o => {   // ô này thuộc khổ đất của nơi nào; không → null
+    dongBo(); if (vver !== OBD.ver || !VUNG) {
+      vver = OBD.ver; VUNG = new Map(); const theo = new Map(DATA.ban_do.nut.map(u => [u.id, u]));
+      for (const [N, id] of O2N) { const [w, h] = OBD.kho(theo.get(id) || NODE[id]); for (let y = -(h >> 1); y <= h >> 1; y++) for (let x = -(w >> 1); x <= w >> 1; x++) { const j = OBD.so(OBD.cot(N) + x, OBD.hang(N) + y); if (j >= 0) VUNG.set(j, id); } }
+    }
+    return VUNG.get(o) || null;
+  };
   const moDuong = (s, den) => {   // con đường rẻ nhất theo địa hình; không qua nơi khác, không đi trùng bước của đường có sẵn (để giờ của đường cũ không đổi); nước sâu chỉ khi không còn lối
     const N = D.w * D.h, d = new Float64Array(N).fill(Infinity), tr = new Int32Array(N).fill(-1), xong = new Uint8Array(N), H = [[0, s]]; d[s] = 0;
     while (H.length) {

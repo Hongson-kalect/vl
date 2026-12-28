@@ -41,7 +41,7 @@
   const mon = (g, d, he, u) => { const G = coSan()[g]; for (; d >= 1; d--) { const l = G[d]; if (!l) continue; const h = l.filter(id => he.includes(NL[id].e)), c = h.length ? h : l; return c[Math.floor(u * c.length)]; } return null; };
   const bac = (o, a, b) => { const u = bam('d', o); return u < CF.cao ? b : u < CF.cao + CF.thap ? 1 : a; };
   let NHO = { k: '' }; const dat = o => {
-    const d = OBD.dia(o); if (!d || d.id === 'ho' || OBD.nutO(o) || OBD.duong(o).length || (OBD.tranh && OBD.tranh(o))) return null;
+    const d = OBD.dia(o); if (!d || d.id === 'ho' || OBD.vung(o) || OBD.duong(o).length || (OBD.tranh && OBD.tranh(o))) return null;
     let c = CF.dia[d.id]; if (d.nuoc && (!c || c[0] < CF.nuoc[0])) c = CF.nuoc; if (!c || bam('co', o) >= c[0]) return null;
     const [a, b] = daiO(o), g = bam('g', o) < c[1] ? 'khoang' : 'duoc_lieu', id = mon(g, bac(o, a, b), c[2], bam('m', o)); if (!id) return null;
     return { o, id, d: NL[id].d, n: bam('n', o) < CF.hai ? 2 : 1, kieu: g };

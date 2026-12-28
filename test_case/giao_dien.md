@@ -247,3 +247,4 @@ Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên 
 | C58 Nơi hoang, mỏ, bí cảnh | Hang, miếu, trại nhỏ hơn làng; dấu mỏ, bí cảnh nhỏ (dưới nửa ô) | ◐ xem hang; ⬜ trại |
 | C59 `?noi=thang`, `?noi=cheo` | Đổi sang tranh chính diện ngang / góc chéo để so | ✅ làng, kinh thành |
 | C60 Mặc định | Tranh nơi chính diện nhìn từ trên xuống (thấy sân, mái) | ✅ làng, kinh thành |
+| C61 Tài nguyên trên bản đồ ô | Không dấu mỏ, thảo dược, ổ thú, nơi kín nào nằm trong khổ đất một nơi; đi từ nơi ra lâu hơn trước (trung bình ~2 giờ) | ✅ 111 điểm, 0 trong khổ, 0 bị bỏ; dot44, 44b–d đạt |

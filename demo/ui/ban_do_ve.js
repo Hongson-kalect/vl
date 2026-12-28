@@ -59,23 +59,22 @@
   };
   // tranh và khổ đất (ô ngang × ô cao) của một nơi theo cỡ thế lực; nơi có người ở nhỏ nhất 4 × 3, nơi hoang, trại, căn cứ ngầm nhỏ hơn
   // (người dùng 2026-12-27; số tạm). mặc định cao (chính diện nhìn từ trên); ?noi=cheo, ?noi=thang: bộ cũ để so
-  const CO = { T1: [8, 6], T2: [7, 5], KDB: [6, 4], T3: [5, 4], T4: [4, 3], VY: [2, 2] }, TRAI = [3, 2];
   const BO = (/[?&]noi=(cheo|thang)/.exec(location.search) || [0, 'cao'])[1];
   const anhNoi = k => { const q = BO + '_' + k; let i = ANH[q]; if (!i) { i = ANH[q] = new Image(); i.onload = () => BDO.veSau && BDO.veSau(); i.src = 'ui/noi/' + q + '.webp'; } return i; };
-  const kieu = n => [/trại/i.test(n.ten) ? 'trai' : /^(T1|T2|KDB)$/.test(n.tier) ? 'thanh' : n.tier === 'T3' ? 'tran' : n.tier === 'VY' ? (/mộ|miếu|tự|cổ/i.test(n.ten) ? 'mieu' : 'hang') : 'thon', /trại/i.test(n.ten) || n.tier === 'KDB' ? TRAI : CO[n.tier] || CO.T4];
+  const kieu = n => [/trại/i.test(n.ten) ? 'trai' : /^(T1|T2|KDB)$/.test(n.tier) ? 'thanh' : n.tier === 'T3' ? 'tran' : n.tier === 'VY' ? (/mộ|miếu|tự|cổ/i.test(n.ten) ? 'mieu' : 'hang') : 'thon', OBD.kho(n)];   // khổ đất ở OBD: tài nguyên đặt ngoài khổ
   V.kho = n => kieu(n)[1];
   // tranh nơi vẽ sau đường, trước các dấu (mỏ, thảo dược) để dấu không bị che; nơi phía trên vẽ trước
   V.tranhNoi = (g, ds, p) => {
     const { X, Y, s } = p;
     for (const z of ds.filter(z => z.k).sort((a, b) => Y(a.o) - Y(b.o))) {
       const [k, [w, h]] = kieu(z.n), i = anhNoi(k); if (!i.complete || !i.naturalWidth) continue;
-      const ngang = s * Math.min(w * 1.2, Math.max(w, h * i.naturalWidth / i.naturalHeight)), cao = ngang * i.naturalHeight / i.naturalWidth;
+      const ngang = s * Math.min(2 * (w >> 1) + 1, Math.max(w, h * i.naturalWidth / i.naturalHeight)), cao = ngang * i.naturalHeight / i.naturalWidth;
       g.globalAlpha = z.k === 2 ? 1 : 0.45; g.drawImage(i, X(z.o) - ngang / 2, Y(z.o) + s * h / 2 - cao, ngang, cao); g.globalAlpha = 1;
     }
   };
   V.noi = (g, z) => !!z.k;
   // ô nằm trong khổ đất của một nơi
-  V.trongKho = (o, goc, n) => { const [w, h] = V.kho(n), dc = OBD.cot(o) - OBD.cot(goc), dh = OBD.hang(o) - OBD.hang(goc); return Math.abs(dc) <= w / 2 && Math.abs(dh) <= h / 2; };
+  V.trongKho = (o, goc, n) => OBD.trongKho(o, goc, n);
   // người chơi: hình thử của mẫu, cao một ô rưỡi; người khác chỉ hiện chấm số (người dùng 2026-12-27)
   V.ban = (g, x, y, s) => {
     const id = !DIO.ngoai() && S.node, n = id && DATA.ban_do.nut.find(u => u.id === id), [w, h] = n ? V.kho(n) : [0, 0];

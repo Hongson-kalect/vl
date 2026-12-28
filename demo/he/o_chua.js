@@ -19,7 +19,7 @@
   if (!OBD || !DIO || !window.TN || !window.THUTHAP || typeof S === 'undefined' || /[?&]och=0(&|$)/.test(location.search)) return;
   const OCH = window.OCH = { tai: null };
   const CF = OCH.CF = {
-    xa: [1, 3], xaRong: 5,          // cách ô nút chủ (ô 12,5 km); không còn chỗ thì nới tới 5 (tạm)
+    xa: [1, 3], xaRong: 5,          // cách mép khổ đất của nút chủ (ô 12,5 km); không còn chỗ thì nới tới 5 (tạm)
     phat: { dia: 8, duong: 20, gio: 4, le: 0.5 },   // chấm chỗ: sai địa hình, nằm trên đường, mỗi giờ đi quá CF.gan, xê dịch theo hạt (tính bằng ô) (tạm)
     gan: 1.5, diXa: 4,              // đi bộ tới trong 1,5 giờ thì cả đi lẫn về nằm gọn trong công 4 giờ; xa quá 4 giờ thì không đặt (tạm)
     vong: 1.25,                     // đi vòng thêm tới bấy nhiêu lần lối ngắn nhất vẫn tính là đường đi làm (tạm)
@@ -53,9 +53,10 @@
   // ô hợp nhất quanh nút n: gần đích (hướng dx, dy tính bằng ô) nhất, đúng địa hình, ngoài đường, chưa ai lấy
   const cho = (id, n, loai, dx, dy, ban) => {
     const N = OBD.nut(n); if (N == null) return null; const c0 = OBD.cot(N), h0 = OBD.hang(N); let d = Math.hypot(dx, dy); if (d < 0.5) { const g = RNG.bam('och|huong|' + id) * GOC; dx = Math.cos(g); dy = Math.sin(g); d = 1; }
-    const f = Math.max(CF.xa[0], Math.min(CF.xa[1], d)) / d, tx = c0 + dx * f, ty = h0 + dy * f, di = quanh(n);
-    for (const m of [CF.xa[1], CF.xaRong]) { let tot = null; for (let y = -m; y <= m; y++) for (let x = -m; x <= m; x++) {
-      const r = Math.hypot(x, y); if (r < CF.xa[0] || r > m + 0.3 || !trongLuoi(c0 + x, h0 + y)) continue; const i = OBD.so(c0 + x, h0 + y), dia = OBD.dia(i).id; if (OBD.CF.ngoai[dia] == null || OBD.nutO(i) || !di.has(i) || ban(i)) continue;
+    const [w, h] = OBD.kho(NODE[n]), a = w >> 1, b = h >> 1, ux = dx / d, uy = dy / d, mep = Math.min(a / (Math.abs(ux) || 1e-9), b / (Math.abs(uy) || 1e-9));   // từ tâm ra mép khổ theo hướng đó
+    const f = mep + Math.max(CF.xa[0], Math.min(CF.xa[1], d)), tx = c0 + ux * f, ty = h0 + uy * f, di = quanh(n);
+    for (const m of [CF.xa[1], CF.xaRong]) { let tot = null; for (let y = -m - b; y <= m + b; y++) for (let x = -m - a; x <= m + a; x++) {
+      const r = Math.hypot(Math.max(0, Math.abs(x) - a), Math.max(0, Math.abs(y) - b)); if (r < CF.xa[0] || r > m + 0.3 || !trongLuoi(c0 + x, h0 + y)) continue; const i = OBD.so(c0 + x, h0 + y), dia = OBD.dia(i).id; if (OBD.CF.ngoai[dia] == null || OBD.vung(i) || !di.has(i) || ban(i)) continue;
       const s = Math.hypot(c0 + x - tx, h0 + y - ty) + (CF.dia[loai].includes(dia) ? 0 : CF.phat.dia) + (OBD.duong(i).length ? CF.phat.duong : 0) + Math.max(0, di.get(i) - CF.gan) * CF.phat.gio + RNG.bam('och|le|' + id + '|' + i) * CF.phat.le; if (!tot || s < tot[0]) tot = [s, i];
     } if (tot) return tot[1]; }
     return null;
@@ -65,7 +66,7 @@
     if (TINH) return TINH; const ds = [], o = new Map(), ban = i => o.has(i), them = x => { if (x.o == null) { (OCH.hut = OCH.hut || []).push(x.id); return; } ds.push(x); o.set(x.o, x); };
     TINH = { ds, o };   // OBD.tranh hỏi lại trong lúc đang đặt thì thấy phần đã xong
     for (const v of (window.DD_DIA_HINH && DD_DIA_HINH.cho) || []) {   // 7a: đúng toạ độ; ô có nơi, có đường hay nước sâu thì dời sang ô gần nhất
-      const P = OBD.tai(v.x, v.y); if (P < 0) continue; let tot = null; for (let i = 0; i < OBD.w * OBD.h; i++) { const d = OBD.xa(P, i); if (d > OBD.o * 3 || OBD.nutO(i) || o.has(i) || OBD.CF.ngoai[OBD.dia(i).id] == null) continue; const s = d + (OBD.duong(i).length ? OBD.o : 0); if (!tot || s < tot[0]) tot = [s, i]; }
+      const P = OBD.tai(v.x, v.y); if (P < 0) continue; let tot = null; for (let i = 0; i < OBD.w * OBD.h; i++) { const d = OBD.xa(P, i); if (d > OBD.o * 6 || OBD.vung(i) || o.has(i) || OBD.CF.ngoai[OBD.dia(i).id] == null) continue; const s = d + (OBD.duong(i).length ? OBD.o : 0); if (!tot || s < tot[0]) tot = [s, i]; }
       const co = DATA.ban_do.nut.filter(n => (n.dia_hinh || []).some(z => z.ten === v.ten)).sort((a, b) => Math.hypot(a.x - v.x, a.y - v.y) - Math.hypot(b.x - v.x, b.y - v.y))[0]; them({ id: '7a:' + v.ten, loai: '7a', n: co ? co.id : null, o: tot && tot[1], v });
     }
     const lech = (n, x, y) => { const N = OBD.nut(n), p = OBD.td(N); return [(x - p.x) / DD_O.u, (y - p.y) / DD_O.u]; };
