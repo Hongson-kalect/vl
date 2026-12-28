@@ -23,13 +23,14 @@
   // khuân vác: đủ tiền cơm rẻ nhất, kể cả lúc lương thực đắt lên
   THUE.congCuu = ai => Math.max(CUU.cong, ai && window.SK && SK.gia ? SK.gia(ai, 0) : 0);
   THUE.conNpc = p => !!totNpc(p);
-  THUE.congNpc = p => { const x = totNpc(p); return x ? x.j.cong : THUE.congCuu(p); };
-  THUE.npc = p => { const x = totNpc(p); if (x) nhan(p.node, x); else dem('cuu'); p.bac = (p.bac || 0) + (x ? x.j.cong : THUE.congCuu(p)); return x; };
+  const heCong = p => (window.GC && GC.heCong ? GC.heCong(p.nac) : 1), congJ = (p, j) => Math.round(j.cong * heCong(p));
+  THUE.congNpc = p => { const x = totNpc(p); return x ? congJ(p, x.j) : THUE.congCuu(p); };
+  THUE.npc = p => { const x = totNpc(p); if (x) nhan(p.node, x); else dem('cuu'); p.bac = (p.bac || 0) + (x ? congJ(p, x.j) : THUE.congCuu(p)); return x; };
   if (window.VIEC) { VIEC.CF.thuHai = CF.npcHai; VIEC.CF.thuSan = CF.npcSan; }
-  if (window.NHQ) { const ap0 = NHQ.ap; NHQ.ap = function (p, a) { const b = p.bac || 0, r = ap0.apply(this, arguments); if (a === 'lam_viec' && CF.npc !== 1 && p.bac > b) p.bac = b + Math.round((p.bac - b) * CF.npc); return r; }; }
+  if (window.NHQ) { const ap0 = NHQ.ap; NHQ.ap = function (p, a) { const b = p.bac || 0, r = ap0.apply(this, arguments); if (a === 'lam_viec' && CF.npc !== 1 && p.bac > b) p.bac = b + Math.round((p.bac - b) * CF.npc * heCong(p)); return r; }; }
 
   // ---- người chơi ----
-  const cong = j => Math.round((j.cuu ? THUE.congCuu(S) : j.cong) * (window.CY ? CY.luong() : 1));
+  const cong = j => Math.round((j.cuu ? THUE.congCuu(S) : j.cong * heCong(S)) * (window.CY ? CY.luong() : 1));
   THUE.daLam = () => !!so().ng || !!(S.lamThue && S.lamThue.th === TH.idx());
   // việc nhận được ở nơi d: việc còn suất trả cao nhất → khuân vác → việc đã hết suất (nút khoá, nói lý do)
   THUE.o = d => { const L = noi(S.node).filter(x => x.d.id === d.id).map(x => Object.assign({ con: THUE.con(S.node, x.d, x.j) }, x)).sort((a, b) => b.j.cong - a.j.cong); return L.find(x => x.con > 0) || L[0] || null; };

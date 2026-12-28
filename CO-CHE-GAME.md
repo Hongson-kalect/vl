@@ -126,7 +126,7 @@ Dùng chung hai bản: 488 kĩ năng (188 công pháp, 159 võ kĩ, 141 tâm ph�
 | **Tổ đội săn** | Rủ tối đa 4 người, chia phần | Vùng thú | chung | ◐ hiếm khi xảy ra | `to_doi.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
 | **Ăn uống, mức sống** | Bốn mức ăn; đói thì tu chậm rồi có thể chết; nấc cao cần linh thực; tích cốc đan | Hồ sơ, quán | chung | ✅ | `sinh_ke.js`, `doi.js` | [128](the_gioi/128-ra-soat-npc-song.md) |
 | **Lương thực theo vùng** | Lương, thịt, rượu do dân làm ra; thiếu thì có người không mua được | Quán, chợ | chung | ✅ | `luong_thuc.js` | [134](the_gioi/134-ho-dan-theo-canh-gioi-de-xuat.md) |
-| **Việc thuê có tên, có suất** | 11 việc theo loại nơi, NPC và người chơi giành chung suất; hết suất thì khuân vác | Hành động ở nơi | chung | ✅ | `viec_thue.js`, `viec.js` | [test: kinh_te_tu_luyen](test_case/kinh_te_tu_luyen.md) |
+| **Việc thuê có tên, có suất** | 11 việc theo loại nơi, NPC và người chơi giành chung suất; hết suất thì khuân vác. Tiền kiếm được (việc thuê, đi làm, bán đồ hái săn) hơn 10% mỗi đại cảnh giới, giá cơm không đổi (`GC.heCong`) | Hành động ở nơi | chung | ✅ | `viec_thue.js`, `viec.js` | [test: kinh_te_tu_luyen](test_case/kinh_te_tu_luyen.md) |
 | **Việc theo cảnh giới** | Việc trả cao hơn cho người nấc cao | Tiệm, bảng nhiệm vụ | chung | ✅ | `nv_canh.js` | [150](the_gioi/150-dac-ta-kinh-te-tu-luyen.md) |
 | **Kiếm bạc khi túng** | Tự cân nhắc làm thuê, săn, hái, đào, bán đồ | (NPC, mô phỏng) | riêng | ✅ | `kiem_bac.js` | [test: kinh_te_tu_luyen](test_case/kinh_te_tu_luyen.md) |
 | **Tiền trang** | Gửi lấy lãi, vay có hạn | Trấn, thành | chung | ✅ tiền gửi còn phình | `tien_trang.js` | [128](the_gioi/128-ra-soat-npc-song.md) |

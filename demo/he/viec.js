@@ -28,7 +28,7 @@
   const gan = (p, nhom) => { let t = null; for (const d of (TN.diemSong ? TN.diemSong() : TN.diem)) { const id = d.nl && d.nl[0] && d.nl[0][0], n = id && TN.nl[id]; if (!n || n.g !== nhom || n.d > dai(p.nac) || TNKT.con(d) <= 0 || (window.TLT && TLT.cam(p, d))) continue; const k = NHO.hop(p.node, d.n); if (k <= 1 && (!t || n.d > t.n.d || (n.d === t.n.d && k < t.k))) t = { d, id, n, k }; } return t; };
   // các điểm săn / hái / đào trong tầm một bước đường mà người này được vào và còn lượt (kiem_bac.js cân nhắc)
   VIEC.diemGan = p => { const r = []; for (const d of (TN.diemSong ? TN.diemSong() : TN.diem)) { const id = d.nl && d.nl[0] && d.nl[0][0], n = id && TN.nl[id]; if (!n || !/^(yeu_thu|duoc_lieu|khoang)$/.test(n.g) || n.d > dai(p.nac) || TNKT.con(d) <= 0) continue; const k = NHO.hop(p.node, d.n); if (k <= 1 && !(window.TLT && TLT.cam(p, d))) r.push({ d, id, n, k }); } return r; };
-  VIEC.giaNhap = (p, o, he) => Math.round(SK.luong(p) * he * Math.max(0.5, Math.min(1.5, GV.gia(o.id, p.node) / Math.max(1, GV.goc(o.id)))));
+  VIEC.giaNhap = (p, o, he) => Math.round(SK.luong(p) * (window.GC && GC.heCong ? GC.heCong(p.nac) : 1) * he * Math.max(0.5, Math.min(1.5, GV.gia(o.id, p.node) / Math.max(1, GV.goc(o.id)))));
   const banNhap = (p, o, he) => { const v = VIEC.giaNhap(p, o, he); p.bac = (p.bac || 0) + v; CHD.nhap(p.node, o.id, 1, p); return v; };
   // đi một chuyến tới điểm o rồi bán; duoc: sổ ai vừa kiếm được (để người tay trắng giành)
   VIEC.di = (p, o, duoc) => {

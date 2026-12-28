@@ -157,3 +157,11 @@ Chạy: `node tools/test/ca.js dot23 '?dd=1' 0`. Tắt luật chợ để so: th
 - 10 năm đầu nhanh hơn một chút, sau 30 năm chậm hơn khoảng nửa nấc: vật dải 3–4 giờ chỉ còn ở kho thế lực. Để đo lại sau đợt 3.
 - Cách đo khác bảng 2.1 (ở đó chỉ tính người có từ đầu ván), nên không so số hai bảng với nhau.
 - Tán tu vượt dải 3 khó hẳn: còn hắc thị, thành, tự săn, đấu giá, bảng đăng tìm. Hai làng còn 1–4 người ngoài thế lực, một làng không còn ai, nên chưa đủ mẫu để kết luận.
+
+## Công tăng theo đại cảnh giới (2026-12-28)
+
+Cách chạy: `node tools/test/ca.js viecthue ?dd=1 0`, `kiembac`, `tatdinh`, `luunap`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| NPC, người chơi đại cảnh giới 2 trở lên làm việc thuê, đi làm, bán đồ hái săn | Nhận hơn 10% mỗi đại cảnh giới (×1,1 / 1,21 / 1,33 / 1,46); giá cơm không đổi | ◐ Claude chạy bốn ca và DOL hai làng đạt; chưa bấm tay, chưa có ca so đúng số tiền |

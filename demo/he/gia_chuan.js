@@ -4,7 +4,8 @@
   if (typeof S === 'undefined' || !window.NHQ || !window.SK || !window.KN || /[?&]gc=0(&|$)/.test(location.search) || (window.sessionStorage && sessionStorage.getItem('gc0'))) return;
   const GC = window.GC = { dem: {} };
   const CF = GC.CF = {
-    congNhat: 10,                                   // công một việc vặt, mọi cảnh giới
+    congNhat: 10,                                   // công gốc một việc vặt
+  congTang: 0.1,                                  // mỗi đại cảnh giới công kiếm được hơn bậc dưới 10% (người dùng 2026-12-28); giá cơm không đổi
     T: [150, 270, 480, 870, 1575],                  // thước giá tu luyện theo đại cảnh giới
     vat: { pho_thong: 0.5, it_gap: 1, hiem: 4, rat_hiem: 12 },   // phá căn cơ / tăng ngộ: rất đắt
     dan: [4, 6, 9, 12, 16], duoc: [5, 8, 12, 18, 25], thu: [6.5, 10.5, 16, 23, 33], trum: [30, 45, 60, 80, 100], khac: [3, 4, 5, 6, 8],   // nhân vào giá cũ
@@ -17,6 +18,7 @@
   GC.T = d => CF.T[kep(d) - 1];
   GC.gia = (nac, bac) => Math.round(GC.T(dai(nac)) * (CF.vat[bac] || 1));
   GC.dai = dai;
+GC.heCong = nac => Math.pow(1 + CF.congTang, dai(nac) - 1);   // nhân vào tiền KIẾM được (việc thuê, đi làm, bán đồ hái săn)
   GC.giu = p => 3 * SK.gia(p, 0);   // NPC chừa 3 tháng cơm trước khi tiêu cho tu luyện
 
   NHQ.CF.luongDai = [CF.congNhat, CF.congNhat, CF.congNhat, CF.congNhat, CF.congNhat];
@@ -49,7 +51,7 @@
 
   // không còn đủ ba tháng cơm: tự cân nhắc bán đồ dư, đi săn, hái, đào hay làm thuê một tháng (kiem_bac.js); không có gì hơn thì làm thuê
   const an0 = SK.thang; SK.thang = function () {
-    for (const p of NPCS) if (!p.chet && !p.dead && !p.vo && (p.bac || 0) < GC.giu(p)) { if (window.KB && KB.tungNpc(p, CF.congNhat * 15)) continue; p.bac = (p.bac || 0) + (window.KB && window.THUE ? THUE.congCuu(p) : CF.congNhat * 15); GC.dem.lam_thue = (GC.dem.lam_thue || 0) + 1; }
+    for (const p of NPCS) if (!p.chet && !p.dead && !p.vo && (p.bac || 0) < GC.giu(p)) { if (window.KB && KB.tungNpc(p, CF.congNhat * 15)) continue; p.bac = (p.bac || 0) + (window.KB && window.THUE ? THUE.congCuu(p) : Math.round(CF.congNhat * 15 * GC.heCong(p.nac))); GC.dem.lam_thue = (GC.dem.lam_thue || 0) + 1; }
     return an0.apply(this, arguments);
   };
 
