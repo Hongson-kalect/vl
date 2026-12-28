@@ -1488,6 +1488,12 @@
     "nv.bang.o_noi": "Lần cuối ở {noi}",
     "nv.bang.gom": "Gom {mon}: {co}/{so}",
     "nv.bang.chua_biet_cho": "Chưa biết chỗ nào có.",
-    "nv.bang.toi_noi": "Bạn đang ở đúng nơi."
+    "nv.bang.toi_noi": "Bạn đang ở đúng nơi.",
+    "cm.phai.kim": "Kim Thân",
+    "cm.phai.huyet": "Huyết Sát",
+    "cm.phai.anh": "Phong Ảnh",
+    "cm.phai.the": "Phá Thế",
+    "cm.phai.noi": "Nội Tức",
+    "cm.phai.ho": "Giang Hồ"
   }
 }

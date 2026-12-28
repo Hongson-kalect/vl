@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   if (typeof S === 'undefined' || !window.TUH || !window.TRAN || !(window.DATA_HE || {}).cai_menh) return;
-  const D = DATA_HE.cai_menh, CF = D, MON = {}, LOAI = ['A', 'B', 'C'], NGUYEN = new Set(D.nguyen); D.mon.forEach(m => { MON[m.ma] = m; });
+  const D = DATA_HE.cai_menh, CF = D, MON = {}, NGUYEN = new Set(D.nguyen); D.mon.forEach(m => { MON[m.ma] = m; });
   const CM = window.CM = { CF, MON, bat: !/[?&]cm=0(&|$)/.test(location.search), ui: { mo: false, r: 0, hoi: -1 } };
   const dam = () => S.cm || (S.cm = { ds: [], cho: [], qua: {} }), ngam = () => !!(window.TG && TG.ngam), khoa = () => ngam() && !CM.mp;   // khoa: chạy ngầm mà không phải mô phỏng
   const maAi = ai => (ai === S ? 'nc' : 'p' + ai.id), dai = r => TUH.CF.dai[r - 1], daiMoi = r => (window.CG ? CG.dai(D.ranh[r - 1] + 1).replace(/^\d+\.\s*/, '') : '');
@@ -29,16 +29,32 @@
   const khoaMon = m => Object.keys(m.gia || {}).concat(Object.keys(m.cho || {})), coBac = (m, b) => CM.gia(m, khoaMon(m)[0], b, m.ranh[0]) != null;
   const daCo = ds => { const o = {}; (ds || []).forEach(x => { o[x.ma] = x.bac; }); return o; };
   // gieo một ô: bậc theo căn cơ, rồi món theo trọng số trong các món hợp lệ (đúng ranh, có bậc đó, chưa có ở bậc bằng hoặc cao hơn)
-  CM.gieo = function (ai, r, loai, lan, c, co) {
-    const k = ['cm', window.NPC_SEED || 1, maAi(ai), r, loai, lan].join('|') + (CM.mp && ai === S ? '|mp' + RNG.hatLech : ''), t = CM.tiLe(c), u = RNG.bam(k + '|bac');
+  const gieoTu = (k, r, c, co, loc, nhan) => {
+    const t = CM.tiLe(c), u = RNG.bam(k + '|bac');
     const goc = u < t[2] ? 2 : u < t[2] + t[1] ? 1 : 0;
     for (const b of [2, 1, 0].filter(x => x <= goc).concat([1, 2].filter(x => x > goc))) {   // không có món ở bậc này thì hạ một bậc; hạ hết mới lên
-      const ds = D.mon.filter(m => m.loai === loai && r >= m.ranh[0] && r <= m.ranh[1] && coBac(m, b) && !(co[m.ma] >= b)); if (!ds.length) continue;
-      const w = m => m.trong * (m.rieng ? D.rieng_he : 1); let x = RNG.bam(k + '|mon') * ds.reduce((a, m) => a + w(m), 0), m = ds[ds.length - 1];
+      const ds = D.mon.filter(m => loc(m) && r >= m.ranh[0] && r <= m.ranh[1] && coBac(m, b) && !(co[m.ma] >= b)); if (!ds.length) continue;
+      const w = m => m.trong * (m.rieng ? D.rieng_he : 1) * (nhan ? nhan(m) : 1); let x = RNG.bam(k + '|mon') * ds.reduce((a, m) => a + w(m), 0), m = ds[ds.length - 1];
       for (const y of ds) { x -= w(y); if (x < 0) { m = y; break; } }
-      const o = { ma: m.ma, bac: b, lan }; if (co[m.ma] != null) o.nangCap = co[m.ma]; return o;
+      const o = { ma: m.ma, bac: b, lan: 0 }; if (co[m.ma] != null) o.nangCap = co[m.ma]; return o;
     }
     return null;
+  };
+  const khoaGieo = (ai, r, loai, lan) => ['cm', window.NPC_SEED || 1, maAi(ai), r, loai, lan].join('|') + (CM.mp && ai === S ? '|mp' + RNG.hatLech : '');
+  CM.gieo = function (ai, r, loai, lan, c, co, loc) {
+    const o = gieoTu(khoaGieo(ai, r, loai, lan), r, c, co, m => m.loai === loai && (!loc || loc(m))); if (o) o.lan = lan; return o;
+  };
+  // ---- bàn thẻ của người chơi (195 đợt 1): tối đa o_phai ô thẻ phái, còn lại thẻ thường; lai = đã gieo lại mấy lần ----
+  const gieoPhai = (ai, r, lan, c, co, loc) => {
+    const n = {}; Object.keys(co).forEach(ma => { const p = MON[ma] && MON[ma].phai; if (p) n[p] = (n[p] || 0) + 1; });
+    const o = gieoTu(khoaGieo(ai, r, 'P', lan), r, c, co, m => m.phai && !CM.an({ ma: m.ma }) && loc(m), m => Math.pow(2, n[m.phai] || 0)); if (o) o.lan = lan; return o;
+  };
+  const gieoThuong = (ai, r, loai, lan, c, co, loc) => CM.gieo(ai, r, loai, lan, c, co, m => !m.phai && !CM.an({ ma: m.ma }) && loc(m));
+  CM.raThe = function (ai, r, c, co, lai) {
+    const ra = [], dung = new Set(), moi = m => !dung.has(m.ma), goc = (lai || 0) * 10, them = o => { if (o) { ra.push(o); dung.add(o.ma); } return !!o; };
+    for (let j = 0; j < D.o_phai; j++) if (!them(gieoPhai(ai, r, goc + j, c, co, moi))) break;
+    for (let j = ra.length; j < D.so_o; j++) { const L = j % 2 ? ['C', 'A'] : ['A', 'C']; if (!them(gieoThuong(ai, r, L[0], goc + j, c, co, moi)) && !them(gieoThuong(ai, r, L[1], goc + j, c, co, moi))) break; }
+    return ra;
   };
 
   // ---- qua ranh ----
@@ -46,7 +62,7 @@
   CM.quaRanh = function (r) {
     if (!CM.bat || khoa() || !D.ranh[r - 1]) return false;
     const o = dam(); if (o.qua[r]) return false; o.qua[r] = 1;
-    const c = CM.canCo(S, r), co = daCo(o.ds); o.cho.push({ r, can_co: c, lua: LOAI.map(l => CM.gieo(S, r, l, 0, c, co)).filter(Boolean) }); if (ngam()) { o.cho[o.cho.length - 1].mp = 1; return true; }
+    const c = CM.canCo(S, r), co = daCo(o.ds); o.cho.push({ r, can_co: c, lua: CM.raThe(S, r, c, co, 0), lai: 0 }); if (ngam()) { o.cho[o.cho.length - 1].mp = 1; return true; }
     CM.ui.mo = true; CM.ui.r = r; CM.ui.hoi = -1; henLuu(); return true;
   };
   const cacRanh = (n0, n1) => D.ranh.map((n, i) => (n0 <= n && n1 > n ? i + 1 : 0)).filter(Boolean);
@@ -73,7 +89,7 @@
     o.cho = o.cho.filter(x => x !== e);
     log(LOI.t('cm.log.chon', { ten: CM.ten(t.ma), bac: tenBac(t.bac), mo_ta: CM.moTa(t.ma, t.bac, r) }), 'a');
     // món vừa lấy không còn hợp lệ ở mục chờ khác: gieo lại đúng ô đó
-    const co = daCo(o.ds); o.cho.forEach(x => x.lua.forEach((y, j) => { if (y.ma !== t.ma) return; const z = CM.gieo(S, x.r, MON[y.ma].loai, y.lan + 1, x.can_co, co); if (z) { x.lua[j] = z; log(LOI.t('cm.log.gieo_lai', { ten: CM.ten(y.ma), moi: CM.ten(z.ma) }), 'm'); } }));
+    const co = daCo(o.ds); o.cho.forEach(x => x.lua.forEach((y, j) => { if (y.ma !== t.ma) return; const khac = m => !x.lua.some((w, k) => k !== j && w.ma === m.ma), M = MON[y.ma], z = M.phai ? gieoPhai(S, x.r, y.lan + 1, x.can_co, co, khac) : gieoThuong(S, x.r, M.loai, y.lan + 1, x.can_co, co, khac); if (z) { x.lua[j] = z; log(LOI.t('cm.log.gieo_lai', { ten: CM.ten(y.ma), moi: CM.ten(z.ma) }), 'm'); } }));
     const ngo = Math.round(TRAN.cua('ngo')); if (ngo !== (o.ngo || 0)) { TUH.themNgo(ngo - (o.ngo || 0), LOI.t('cm.hs.ten')); o.ngo = ngo; }
     TH3.forEach(([k, s], j) => { S[s] += Math.max(0, mx(k) - cu[j]); });   // trần tăng bao nhiêu thì đầy thêm bấy nhiêu
     if (window.LUU && !ngam()) LUU.save('auto'); return true;
@@ -99,7 +115,7 @@
   CM.htmlThe = function (r, t, i, hoi) {
     const m = MON[t.ma], cat = CM.cat(r, t), cho = m.cho ? `<p class="m">${LOI.t(m.gia ? 'cm.cho_tran' : 'cm.cho_tran_ca')}</p>` : '';
     return `<div class="cm-the" data-bac="${D.bac[t.bac]}" style="flex:1 1 200px;min-width:180px;border:3px solid ${MAU[t.bac]};box-shadow:0 1px 5px #0006;border-radius:6px;padding:10px 12px;box-sizing:border-box;display:flex;flex-direction:column">`
-      + `<div class="m">${LOI.t('cm.loai.' + m.loai.toLowerCase())} · ${tenBac(t.bac)}</div><div style="font-size:17px;font-weight:700;color:#7a1f12">${CM.ten(t.ma)}</div><p style="margin:6px 0">${CM.moTa(t.ma, t.bac, r)}</p>`
+      + `<div class="m">${m.phai ? LOI.t('cm.phai.' + m.phai) : LOI.t('cm.loai.' + m.loai.toLowerCase())} · ${tenBac(t.bac)}</div><div style="font-size:17px;font-weight:700;color:#7a1f12">${CM.ten(t.ma)}</div><p style="margin:6px 0">${CM.moTa(t.ma, t.bac, r)}</p>`
       + (t.nangCap != null ? `<p class="m"><b>${LOI.t('cm.nang', { bac: tenBac(t.nangCap) })}</b></p>` : '') + cat.map(x => `<p class="m" style="color:#a02a2a">${LOI.t('cm.cat', { ten: TRAN.ten(x.k), so: TRAN.so(x.k, x.duoc) })}</p>`).join('') + cho
       + `<div style="margin-top:auto"><button class="u-btn${hoi ? '' : ' son'}" data-c="chon:${i}">${LOI.t('cm.nut.chon')}</button></div></div>`;
   };
