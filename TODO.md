@@ -1703,3 +1703,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] NPC: Mức độ cần tiền (KB.canTien) thay cổng «dưới 3 tháng cơm»; u.ngheo theo nó. Đo: chuyến hái săn ×2, làm thuê ×7, người thiếu tiền gần như không giảm. Còn mở: suất việc / quỹ việc công giữ nguyên; chưa đo tiền NPC chảy đi đâu.
 - [x] Đo thu chi người kẹt đại 3 (200 §13): để dành ngắn hạn (trung vị 2 tháng, ròng +130/tháng); làng 31 kẹt một phần do thiếu hàng rẻ. Chưa sửa luật.
 - [x] Viết lại 200 theo kho chung (kho – vùng – kệ, giá vùng, độ thông đường, quỹ kho, T1–T4). Chờ duyệt 3 chỗ ở §10, chưa code.
+- [x] 200: chốt vào kho theo độ hiếm, vùng = đất thế lực (tính lại khi có sự kiện), một quỹ cứ tích (bảng việc trả từ quỹ), bán qua Cửa hàng. Chờ lệnh làm T1.
