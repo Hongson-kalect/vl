@@ -1672,3 +1672,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-28: 193 bước 3 (NPC cân nhắc bãi theo tồn, thú). Còn: icon vật (46), số đo lại khi cân bằng.
 - [2026-12-28] the_gioi/194: tham khảo giao diện Quỷ Cốc + Taiwu, chia phần U1–U8 để áp; ảnh ở tham_khao_ui/ (tại máy, không commit).
 - 2026-12-28: Tìm hiểu vũ khí, chiêu, nhịp của Shadow Fight 2, 3, 4 và đòn buông vũ khí (tools/thu/goc3d/HOC-SHADOW-FIGHT.md); mới là đề xuất, chưa dựng, chờ người dùng chọn. Danh sách chiêu chưa đủ vì các wiki chặn đọc tự động.
+- [2026-12-28] U1 thẻ thông tin khi rê ô bản đồ (ui/the_o.js); 96 icon vật (t320, demo/ui/vat) gắn vào túi đồ.

@@ -252,3 +252,5 @@ Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên 
 | C63 Trong nơi | Không còn «Hái thuốc / săn thú», «Tìm khoáng», «Khai khoáng», «Leo núi» ở địa điểm | ✅ quét mọi nơi |
 | C64 Tồn qua năm | 51 bãi, 36 tháng: bãi đủ hiện dấu khoảng 14–20, không đầy khắp | ✅ |
 | C65 NPC hái ở bãi | Dùng chung tồn; bãi nhiều thú thì dễ bị thương; bãi còn ít thì được ít bạc | ✅ đo 3 ván × 24 tháng: thu nhập như trước, chuyến hái giảm 1/3 |
+| C66 Thẻ ô (cảnh `the_o`) | Rê chuột lên ô: thẻ cạnh con trỏ, có viền ô; bãi ghi số vật còn + icon, nguy hiểm, chủ, tâm lực đi; ô đang đứng ghi «Bạn đang ở đây»; rời chuột hay bấm thì tắt; ô chưa biết không lộ đất, tài nguyên | ◐ đã thử bãi và làng; ô chưa biết, mép màn chưa thử; chạm (điện thoại) không có thẻ |
+| C67 Icon vật | Túi đồ: dược liệu, khoáng, phụ liệu, phần yêu thú hiện icon riêng, không dùng hình chung | ✅ thử 8 món; người dùng chưa soát đủ 96 |

@@ -43,6 +43,14 @@
   // hình theo tên món (ui/da/vp_*.webp); không khớp tên thì theo nhóm
   const HINH_TEN = [[/nội đan|yêu đan|tinh hạch|ngọc|tinh thạch/i, 'ngoc'], [/kiếm|đao$|thương$|côn$|chuỳ$|chùy$/i, 'vukhi'], [/thịt/i, 'thit'], [/bí kíp|sách|quyển|phổ/i, 'sach'], [/đan$|đan |hoàn$|thuốc|tán$|cao$/i, 'dan'], [/quặng|sắt|đồng|thiết|khoáng|đá/i, 'khoang'], [/gỗ|mộc|trúc/i, 'go'], [/da |^da|lông|bì/i, 'da'], [/nội đan|yêu đan|tinh hạch|ngọc|tinh thạch/i, 'ngoc'], [/gạo|lúa|lương|ngô|khoai/i, 'luong'], [/rượu|tửu/i, 'ruou'], [/áo|giáp|bào|y phục|giày/i, 'ao'], [/cỏ|thảo|sâm|chi$|hoa|lá|gừng|huyết kiệt|căn|rễ/i, 'thao']];
   const NHOM_HINH = { mac: 'vukhi', thuoc: 'dan', lieu: 'thao', sach: 'sach', khac: 'tui' };
+  // icon riêng của vật trong TN (ui/vat, t320); phần yêu thú chung icon theo bộ phận (chữ đầu tên)
+  const BO_PHAN = { Vảy: 'vay', Mật: 'mat', Huyết: 'huyet', Nọc: 'noc', Hạch: 'hach', Bì: 'bi', Cốt: 'cot', Chưởng: 'chuong', Vũ: 'vu', Trảo: 'trao', Nhãn: 'nhan', Tâm: 'tam', Vuốt: 'vuot', Giáp: 'giap', Dịch: 'dich' };
+  let TEN_MA = null;
+  const iconVat = GDN.iconVat = k => {
+    if (!window.TN || !TN.nl) return null;
+    if (!TEN_MA) { TEN_MA = {}; for (const id in TN.nl) TEN_MA[TN.nl[id].t] = id.replace(/^NL-/, ''); }
+    const m = TEN_MA[k]; return !m ? null : `ui/vat/${m[0] === 'Y' ? 'BP_' + BO_PHAN[k.split(' ')[0]] : m}.webp`;
+  };
   const hinhVat = (k, nhom) => { if (nhom === 'mac' && /kiếm|đao|thương|côn|gậy|chuỳ|chùy/i.test(k)) return 'vukhi'; const h = HINH_TEN.find(x => x[0].test(k)); return `ui/da/vp_${h ? h[1] : NHOM_HINH[nhom] || 'tui'}.webp`; };
   const nhomCua = k => HTR.oCuaVat(k) ? 'mac' : /đan|thuốc|tán$|hoàn$/i.test(k) ? 'thuoc' : HTR.laNL(k) ? 'lieu' : /bí kíp|sách|quyển/i.test(k) ? 'sach' : 'khac';
   GDN.tui = nutKhac => {
@@ -51,7 +59,7 @@
     const loc = U.st.gdLoc || '', hien = vat.filter(v => !loc || v.nhom === loc || (loc === 'khac' && v.nhom === 'sach'));
     let chon = hien.findIndex(v => v.k + '|' + v.m === U.st.gdVat); if (chon < 0) chon = 0;
     const coMau = v => v.m !== 'trang' || HTR.laNL(v.k);
-    const o = hien.map((v, i) => `<button class="gd-vat${i === chon ? ' on' : ''}" data-ov="${i}" data-kv="${esc(v.k + '|' + v.m)}" title="${esc(v.k)}" style="${coMau(v) ? 'background-color:' + HTR.NEN[v.m] : ''}"><img src="${hinhVat(v.k, v.nhom)}" alt=""><i>${coMau(v) ? '•'.repeat(v.bac) : ''}</i><em>${esc(v.k)}</em>${v.so > 1 ? `<b>${v.so}</b>` : ''}</button>`).join('');
+    const o = hien.map((v, i) => `<button class="gd-vat${i === chon ? ' on' : ''}" data-ov="${i}" data-kv="${esc(v.k + '|' + v.m)}" title="${esc(v.k)}" style="${coMau(v) ? 'background-color:' + HTR.NEN[v.m] : ''}"><img ${iconVat(v.k) ? 'class="vi" ' : ''}src="${iconVat(v.k) || hinhVat(v.k, v.nhom)}" alt=""><i>${coMau(v) ? '•'.repeat(v.bac) : ''}</i><em>${esc(v.k)}</em>${v.so > 1 ? `<b>${v.so}</b>` : ''}</button>`).join('');
     const trong = '<span class="gd-vat rong"></span>'.repeat(Math.max(0, Math.min(HTR.sucChua(), 18) - hien.length));
     const ct = hien.map((v, i) => `<div class="gd-ct" data-ct="${i}"${i === chon ? '' : ' hidden'}><span><b>${esc(v.k)}</b>${coMau(v) ? ` <span class="m">· ${esc(HTR.tenMau(v.k, v.m))}</span>` : ''} <b>x${v.so}</b></span>${(nutKhac && nutKhac(v.k, v.m)) || HTR.nutVat(v.k, v.m) || '<span class="m">vật phẩm</span>'}</div>`).join('');
     return `<div class="gd-tl"><div class="cd">${toan()}</div><div class="gd-o">${HTR.htmlTb()}</div></div>

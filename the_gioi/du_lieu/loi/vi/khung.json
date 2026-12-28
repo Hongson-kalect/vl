@@ -1407,6 +1407,19 @@
     "tgo.cg.viec": "Người đang săn, hái",
     "tgo.cg.danh": "Đang đánh thú",
     "tgo.cg.thu": "Dấu chân thú",
-    "tgo.cg.trai": "Sơn trại"
+    "tgo.cg.trai": "Sơn trại",
+    "o.the.tai_nguyen": "Tài nguyên",
+    "o.the.con": "còn {con} th",
+    "o.the.nguy": "Nguy hiểm",
+    "o.the.nguy.0": "Ít thú, hái yên.",
+    "o.the.nguy.1": "Có thú quanh quẩn.",
+    "o.the.nguy.2": "Thú dữ nhiều, dễ bị thương.",
+    "o.the.chu": "Chủ đất",
+    "o.the.o_day": "Ở đây",
+    "o.the.duong": "Đường đi",
+    "o.the.thu": "Yêu thú",
+    "o.the.nguoi": "Người",
+    "o.the.dang_o": "Bạn đang ở đây",
+    "o.the.di": "Cách {buoc} ô · tốn {can} tâm lực (còn {con})"
   }
 }

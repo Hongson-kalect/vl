@@ -441,3 +441,4 @@ html.gd #u-khung #u-nk{font-size:9px;height:60px}
 /* ✕ và ô số người to hơn */
 html.gd #u-khung #u-ra,html.gd #u-khung #u-ra.thoat{width:46px;min-width:46px;height:46px;min-height:46px;font-size:24px;line-height:42px;border-width:2.5px}
 @media(max-height:500px){html.gd #u-khung #u-ra,html.gd #u-khung #u-ra.thoat{width:40px;min-width:40px;height:40px;min-height:40px;font-size:20px;line-height:36px}}
+html.gd .gd-vat img.vi{width:36px;height:36px;margin-top:-4px}
