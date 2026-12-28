@@ -126,11 +126,11 @@
 
   // ---------- việc ở ô ----------
   const act = k => DD_ACT.find(a => a.k === k), nhan = (a, d) => (typeof a.label === 'function' ? a.label(d) : a.label), chiSan = i => DSAN.CF.tam[i] * (window.NHA && NHA.heTam ? NHA.heTam() : 1);
-  const noiHop = (x, a) => nhinNhu(x.n, 'hub', () => noiN(x.n).find(d => a.ok(d) && ddLo(d) && ddQuyen(d).ok) || null);   // đúng nơi mà ở nút cũng được làm việc này
+  const noiHop = (x, a) => nhinNhu(x.n, 'hub', () => noiN(x.n).find(d => (a.okGoc || a.ok)(d) && ddLo(d) && ddQuyen(d).ok) || null);   // đúng nơi mà ở nút cũng được làm việc này
   const noiO = x => (noiN(x.n).some(d => d.id === 'o_thu') ? 'o_thu' : 'hub'); OCH.noiO = noiO;
   const viec = x => {
     if (OCH.viecThem[x.loai]) return OCH.viecThem[x.loai](x);
-    const ra = [], dda = k => { const a = act(k), d = a && noiHop(x, a); if (d) ra.push({ k, gio: a.gio, dd: d.id, nhan: nhinNhu(x.n, d.id, () => nhan(a, d)).replace(/\s*\(\d+ giờ\)$/, ''), off: nhinNhu(x.n, d.id, () => TH.off(Object.assign({}, a, { gio: 0 }), d)), lam: () => ddChay(k) }); return !!d; };
+    const ra = [], dda = k => { const a = act(k), d = a && noiHop(x, a), bai = window.BAI && BAI.co(x.v); if (d) ra.push({ k, gio: bai ? BAI.CF.gio : a.gio, dd: d.id, nhan: nhinNhu(x.n, d.id, () => nhan(a, d)).replace(/\s*\(\d+ giờ\)$/, ''), off: bai && !BAI.ton(x.v) ? t('het_suat') : nhinNhu(x.n, d.id, () => TH.off(Object.assign({}, a, { gio: 0 }), d)), lam: () => { const g0 = a.gio; if (bai) a.gio = BAI.CF.gio; try { ddChay(k); } finally { a.gio = g0; } } }); return !!d; };
     if (NHOM[x.loai]) {
       const con = window.TNKT ? TNKT.con(x.v) : 1; CF.viec[x.loai].some(dda);
       if (window.NTT && NTT.haiNg) ra.push({ k: 'hai', gio: NTT.CF.tamNg / tl1(), dd: 'hub', nhan: t('v.hai'), off: con > 0 ? '' : t('het_suat'), lam: () => NTT.haiNg() });
@@ -144,7 +144,7 @@
     else if (window.HL) ra.push(...HL.viec7a(x));   // 4.4c: hai_le.js
     return ra;
   };
-  const bu1 = (x, v) => (v.tai ? 0 : buDuoc(x, v.gio));   // tai (4.4c): việc chỉ có ở ô này, không phải việc của nút nên không trừ đường đi
+  const bu1 = (x, v) => (v.tai || (window.BAI && NHOM[x.loai]) ? 0 : buDuoc(x, v.gio));   // BAI (193): hái, đào, săn tốn riêng công đi và công làm   // tai (4.4c): việc chỉ có ở ô này, không phải việc của nút nên không trừ đường đi
   OCH.viec = x => viec(x).map(v => { const g = v.gio - bu1(x, v), off = v.off || (g > 0 && TH.chi(g) > S.tam + 1e-9 ? t('thieu', { can: Math.round(TH.chi(g)), con: Math.floor(S.tam) }) : ''); return { k: v.k, nhan: v.nhan, tl: g > 0 ? Math.max(1, Math.round(TH.chi(g))) : 0, off }; });
   OCH.lam = (x, k) => {
     const kh = DIO.chan(); if (kh) return { t: kh }; if (!x || !DIO.ngoai() || DIO.o() !== x.o || !OCH.thay(x)) return { t: t('chua_toi') };
@@ -189,7 +189,8 @@
     const ra = [];
     if (NHOM[x.loai]) {
       const mon = (x.v.nl || []).slice().sort((a, b) => b[1] - a[1]).map(z => TN.nl[z[0]]).filter(Boolean), bac = Math.max(1, ...mon.map(n => n.d)), k = window.TLT && TLT.chu ? TLT.chu(x.v.id) : null, con = window.TNKT ? Math.max(0, TNKT.con(x.v)) : null;
-      ra.push({ t: t('mon', { mon: mon.slice(0, 3).map(n => n.t).join(', '), bac }) }, { t: k ? t(k === S.k || (S.thanh_vien && S.thanh_vien[k]) ? 'chu_minh' : 'chu', { ten: FACT(k) }) : t('vo_chu'), canh: !!k && k !== S.k }, { t: phan(THUTHAP.con(x.v)) + (con == null ? '' : ' ' + t('suat', { con })) });
+      ra.push({ t: t('mon', { mon: mon.slice(0, 3).map(n => n.t).join(', '), bac }) }, { t: k ? t(k === S.k || (S.thanh_vien && S.thanh_vien[k]) ? 'chu_minh' : 'chu', { ten: FACT(k) }) : t('vo_chu'), canh: !!k && k !== S.k }, { t: window.BAI && BAI.co(x.v) ? LOI.t('bai.ton', { con: BAI.ton(x.v) }) : phan(THUTHAP.con(x.v)) + (con == null ? '' : ' ' + t('suat', { con })) });
+      if (window.BAI && BAI.co(x.v)) BAI.quy(x.v).forEach(q => ra.push({ t: LOI.t('bai.quy', { mon: TN.nl[q.id].t, con: q.con }), canh: q.con <= 6 }));
     } else if (x.loai === 'o') { const nac = OT.nacDau(x.v), song = !window.DAUO || DAUO.song(x.v); ra.push({ t: song ? t('dau', { ten: OT.ten(x.v), nac, canh: CG.nhan(nac) }) : (window.KHT ? KHT.trong(x.v) : LOI.t('dauo.vua_ha', { loai: x.v.loai })) }); if (song && nac > S.nac) ra.push({ t: t('qua_suc', { nac: S.nac }), canh: true }); }
     else if (x.loai === 'kin') { const ro = BIET.noi(S, x.n, x.dd) === 2, k = ro && BIET.chuNoi(x.n, x.v); ra.push({ t: t(!ro ? 'kin_nghe' : 'kin_biet', { noi: ten(x.n) }) }); if (k) ra.push({ t: t('chu', { ten: FACT(k) }) }); }
     else if (x.loai === 'bc') { const b = x.v; ra.push({ t: t(BC.pha(b) === 'mo_cua' ? 'bc_mo' : 'bc_cho', { mo: mocThang(b.ngayMo), dong: mocThang(b.ngayDong) }) }, { t: t('bc_suat', { co: b.suat.length, cho: b.cho, a: b.nac[0], b: b.nac[1] }) }); if (S.nac < b.nac[0]) ra.push({ t: t('qua_suc', { nac: S.nac }), canh: true }); }

@@ -248,3 +248,6 @@ Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên 
 | C59 `?noi=thang`, `?noi=cheo` | Đổi sang tranh chính diện ngang / góc chéo để so | ✅ làng, kinh thành |
 | C60 Mặc định | Tranh nơi chính diện nhìn từ trên xuống (thấy sân, mái) | ✅ làng, kinh thành |
 | C61 Tài nguyên trên bản đồ ô | Không dấu mỏ, thảo dược, ổ thú, nơi kín nào nằm trong khổ đất một nơi; đi từ nơi ra lâu hơn trước (trung bình ~2 giờ) | ✅ 111 điểm, 0 trong khổ, 0 bị bỏ; dot44, 44b–d đạt |
+| C62 Bãi có tồn (cảnh `bai_hai`) | Đứng ở bãi: thẻ ô ghi số vật còn; hái tốn 2 giờ, tồn giảm; dưới 3 vật dấu tắt, hết thì nút mờ | ✅ tự kiểm: tồn 7→5, tốn 2 giờ, nộp phí chủ đất |
+| C63 Trong nơi | Không còn «Hái thuốc / săn thú», «Tìm khoáng», «Khai khoáng», «Leo núi» ở địa điểm | ✅ quét mọi nơi |
+| C64 Tồn qua năm | 51 bãi, 36 tháng: bãi đủ hiện dấu khoảng 14–20, không đầy khắp | ✅ |
