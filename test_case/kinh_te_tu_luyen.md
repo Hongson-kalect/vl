@@ -176,3 +176,17 @@ Cách chạy: `node tools/test/ca.js kiembac ?dd=1 0`, `viecthue`, `tatdinh`, `l
 | NPC đủ tiền cho thứ đang nhắm, không tham | Không đi kiếm thêm | ⬜ |
 
 Lỗi đã biết: số người kẹt vì thiếu tiền gần như không giảm dù đi làm nhiều hơn.
+
+## Kho chung, bước T1 (2026-12-28)
+
+Cách chạy: `node tools/test/ca.js khochung ?dd=1 0`, `tatdinh`, `luunap`; `?kc=0` để tắt.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Người bán hàng khi kệ đã đầy, hoặc hàng nơi ấy chưa bày được | Vào kho chung, không mất; kỳ trân không vào | ✅ ca khochung |
+| Sang tháng, nơi đang cần món | Kệ được bù từ hàng thừa trong vùng rồi từ kho; kho thiếu thì chia theo cầu; không sinh thêm hàng | ✅ ca khochung |
+| Nơi có võ giả đại cảnh giới 3 trở lên | Kệ bày được hàng dải tới bậc đó; mua được hàng dải 4–5 ở đó | ◐ ca kiểm kệ; chưa bấm mua trên màn |
+| Đất đổi chủ | Vùng tính lại | ✅ ca khochung |
+| Kho lâu dài | Không phình: mỗi món có trần 6 tháng cầu (ít nhất 6) | ◐ đo 108 tháng một làng |
+
+Lỗi đã biết: hàng trên kệ nhiều hơn trước khoảng 40 %.

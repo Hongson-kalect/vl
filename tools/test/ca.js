@@ -487,6 +487,27 @@ const CA = {
     const kv = () => G('ap')({ loai: 'hao_cam', diem: 3 }, { loai: 'khong_lap_lai' }); kv(); y('hảo cảm khu vực: người ở đó +3, nơi khác không đổi', p.hc === 3 && q.hc === 0, `${p.hc} / ${q.hc}`); for (let j = 0; j < 9; j++) kv(); y('… chỉ tới mức thân thiện, không kéo tụt người đã thân', p.hc === 10 && (!cung || cung.hc === 40), p.hc);
     p.hc = 0; S.tag.push('an_than'); kv(); y('… ẩn thân thì không ai hay', p.hc === 0); TG.khoiPhuc(m0);
   },
+  // Kho chung (200, bước T1): hàng thừa vào kho, chia về kệ theo cầu; bậc nơi mở hàng dải cao; vùng = đất thế lực
+  khochung(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
+    const KC = G('window.KC'); y('có kho chung', !!KC); if (!KC) return;
+    const m0 = TG.chup(), lai = () => TG.khoiPhuc(m0), NL = TN.nl, ids = Object.keys(NL), tong = () => Object.values(S.chung || {}).reduce((a, b) => a + b, 0);
+    const re = ids.find(k => NL[k].h === 'pho_thong' && NL[k].d === 1), ky = ids.find(k => NL[k].h === 'ky_tran'), cao = ids.find(k => NL[k].h === 'hiem' && NL[k].d === 4);
+    const n = TN.diem[0].n, n2 = TN.diem.find(d => d.n !== n).n;
+    lai(); S.chung = {}; S.kho = {}; CHD.nhap(n, re, 100); y('hàng quá trần kệ thì vào kho chung, không mất', S.kho[n][re] === CHD.max(n, re) && S.chung[re] === 100 - CHD.max(n, re), [S.kho[n][re], S.chung[re]]);
+    KC.vao(ky, 5); y('kỳ trân không vào kho chung', !S.chung[ky]);
+    lai(); S.chung = { [re]: 10 }; S.kho = {}; KC.so().cau = { [n]: { [re]: 3 } }; KC.so().ke = {}; KC.chia();
+    y('kho chia về kệ nơi đang cần, tổng hàng giữ nguyên', (S.kho[n] || {})[re] > 0 && (S.kho[n][re] || 0) + tong() === 10, [(S.kho[n] || {})[re], tong()]);
+    lai(); S.chung = { [re]: 3 }; S.kho = {}; KC.so().cau = { [n]: { [re]: 6 }, [n2]: { [re]: 6 } }; KC.so().ke = {}; KC.chia();
+    y('kho thiếu thì chia theo tỉ lệ cầu, không âm', (S.kho[n] || {})[re] >= 1 && (S.kho[n2] || {})[re] >= 1 && tong() === 0, [(S.kho[n] || {})[re], (S.kho[n2] || {})[re], tong()]);
+    lai(); S.chung = { [re]: 1e6 }; KC.so().cau = {}; KC.chia(); y('kho có trần, không phình', S.chung[re] <= KC.tran(re) && KC.tran(re) >= KC.CF.tranMin, [S.chung[re], KC.tran(re)]);
+    lai(); KC.tinhBac(); const truoc = CHD.max(n, cao); const p = NPCS.find(q => !q.vo && !q.chet); p.node = n; p.nac = 17; KC.tinhBac();
+    y('nơi có võ giả bậc cao thì bày được hàng dải cao', truoc === 0 && CHD.max(n, cao) === CHD.CF.khoIt, [truoc, CHD.max(n, cao), KC.bac(n)]);
+    lai(); const chu = SHU.chi(n); y('vùng là đất của thế lực giữ nơi đó', !chu || KC.vung(n) === chu, [chu, KC.vung(n)]);
+    SHU.doiChi(n, 'THU_VUNG'); y('… đất đổi chủ thì vùng tính lại', KC.vung(n) === 'THU_VUNG', KC.vung(n));
+    y('nơi không chủ vẫn thuộc một vùng', Object.keys(NODE).filter(x => NODE[x].tier !== 'VY' && Object.keys(ADJ[x] || {}).length).every(x => !!KC.vung(x)));
+    lai();
+  },
   // Kiếm bạc khi túng: làm thuê / săn / hái / đào / bán đồ dư cùng một phép cân nhắc (kiem_bac.js)
   kiembac(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();

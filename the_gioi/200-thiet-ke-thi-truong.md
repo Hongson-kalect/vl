@@ -105,6 +105,8 @@ Một chỗ trong `CF`, theo loại hàng × độ hiếm: hệ số cung, hệ 
 | T3 | Quỹ kho thay `GV.chim`; bán đồ lấy bạc từ quỹ | Quỹ không cạn, không phình; NPC phá bình cảnh không chậm đi |
 | T4 | Màn chợ, ký gửi, đặt hàng cho người chơi | Người chơi bấm thử được từ cảnh trong `thu.html` |
 
+**T1 xong (2026-12-28, `demo/he/kho_chung.js`).** Đo hai làng, tháng 25–36, mỗi tháng, trước → sau: kẹt bình cảnh 31 → 26 và 39 → 34; không có hàng trong 3 bước 1,5 → 2,2 và 8 → 4; có hàng mà thiếu tiền 21 → 14 và 24 → 20. Hàng trên kệ nhiều hơn trước khoảng 40 % (108 tháng: 1.514 → 2.174, tăng chậm dần); kho chung giữ quanh 350, phần quá trần bỏ đi. Vùng mới dùng để mượn hàng thừa; độ thông đường, giá vùng là T2.
+
 Sau đó mới tới `179`, `180` (thế lực cần hàng, thương hội, đoàn hàng) và đất riêng.
 
 ## 10. Đã duyệt

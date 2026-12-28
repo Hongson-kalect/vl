@@ -21,9 +21,9 @@
   // p bán `so` món id ở nút n (tiền người bán do nơi gọi trả). Trả 'cho' | 'kho' | 'di'
   CHD.nhap = (n, id, so, p) => {
     const x = NL[id]; if (!x) return null; const m = CHD.max(n, id);
-    if (m > 0) { const K = S.kho || (S.kho = {}), o = K[n] || (K[n] = {}); o[id] = Math.max(o[id] || 0, Math.min(m, (o[id] || 0) + so)); return 'cho'; }
+    if (m > 0) { const K = S.kho || (S.kho = {}), o = K[n] || (K[n] = {}), co = o[id] || 0; o[id] = Math.max(co, Math.min(m, co + so)); if (window.KC) KC.vao(id, co + so - o[id]); return 'cho'; }
     const g = GV.goc(id) * so, tra = Math.round(g * (window.KTE && KTE.CF.thuMua || 0.5)), k = nguoiMua(n, x.d, tra, p);
-    if (!k) { dem('cho_di', so); return 'di'; }
+    if (!k) { if (window.KC) { KC.vao(id, so); return 'chung'; } dem('cho_di', so); return 'di'; }
     const s = S.tgx.tl[k]; s.bac = Math.round(s.bac - tra); (s.kho || (s.kho = {}))[x.d] = Math.round((s.kho[x.d] || 0) + g); dem('vao_kho', so); return 'kho';
   };
   // ván lưu trước 2.3: hàng vượt trần rời chợ (một lần)
@@ -33,10 +33,10 @@
   CHD.con = (n, d) => { if (!CF.bat || d <= CF.tran) return Infinity; if (d > CHD.tran(n)) return 0; const x = (S.tiemDai || {})[n]; return goi(n) - (x && x[0] === idx() ? x[1] : 0); };
   CHD.tru = (n, d) => { if (!CF.bat || d <= CF.tran) return; const o = S.tiemDai || (S.tiemDai = {}), x = o[n], t = idx(); o[n] = [t, (x && x[0] === t ? x[1] : 0) + 1]; };
   let ds = null, dsV = -1;
-  const noiBan = () => { if (!ds || dsV !== DATA.ban_do.nut.length) { dsV = DATA.ban_do.nut.length; ds = DATA.ban_do.nut.filter(n => CHD.tran(n.id) > CF.tran).map(n => n.id); } return ds; };
+  const noiBan = () => { const v = DATA.ban_do.nut.length + '|' + (window.KC ? idx() + '|' + JSON.stringify(KC.so().bac) : ''); if (!ds || dsV !== v) { dsV = v; ds = DATA.ban_do.nut.filter(n => CHD.tran(n.id) > CF.tran).map(n => n.id); } return ds; };
   // nơi NPC mua được món dải d: { n, phu } hoặc null
   CHD.noiMua = (p, d) => {
-    if (!CF.bat || d <= CF.tran) return { n: null, phu: 1 }; if (d > CF.tranThanh) return null; let t = null;
+    if (!CF.bat || d <= CF.tran) return { n: null, phu: 1 }; if (d > CF.tranThanh && !window.KC) return null; let t = null;
     for (const n of noiBan()) { if (CHD.con(n, d) <= CF.chua) continue; const k = n === p.node ? 0 : NHO.hop(p.node, n, CF.tam + 1); if (k <= CF.tam && (!t || k < t.k)) t = { n, k }; }
     return t && { n: t.n, phu: 1 + CF.xa * t.k };
   };

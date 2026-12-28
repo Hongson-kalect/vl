@@ -1704,3 +1704,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Đo thu chi người kẹt đại 3 (200 §13): để dành ngắn hạn (trung vị 2 tháng, ròng +130/tháng); làng 31 kẹt một phần do thiếu hàng rẻ. Chưa sửa luật.
 - [x] Viết lại 200 theo kho chung (kho – vùng – kệ, giá vùng, độ thông đường, quỹ kho, T1–T4). Chờ duyệt 3 chỗ ở §10, chưa code.
 - [x] 200: chốt vào kho theo độ hiếm, vùng = đất thế lực (tính lại khi có sự kiện), một quỹ cứ tích (bảng việc trả từ quỹ), bán qua Cửa hàng. Chờ lệnh làm T1.
+- [x] 200 T1: kho chung + kệ + vùng + bậc nơi (demo/he/kho_chung.js, ca khochung). Đo: kẹt 31→26 / 39→34; kệ +40 %. Kế: T2 giá vùng, độ thông đường.
