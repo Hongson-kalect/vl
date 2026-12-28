@@ -75,3 +75,14 @@ Lô 21 xong 2026-12-28: 8 đòn vật, quật hai người (20 đến 27, `goc_v
 
 ## Giấy phép phải kiểm trước khi phát hành
 Tripo gói miễn phí (thân); Universal Animation Library 2 (CC0); Ohio State mocap (CC BY 3.0, phải ghi tên). Nguồn: `thu_tran_3d/dong_that/NGUON.md`.
+
+## Trang thử hai người đánh (2026-12-28)
+
+`thu_tran_3d/dau_2nguoi.html` (hình, thao tác) + `goc_dau.js` (máy trận, luật; không đụng giao diện). Chưa nối game. Mở `http://localhost:8813/dau_2nguoi.html`.
+
+- **Hệ toạ độ:** máy khung không chịu được người đã xoay sẵn, nên mỗi người giải khung ở gốc rồi mới đặt ra sân bằng `{ x, z, h }`; `neo()` đặt lại hệ sau khi quay người, bị quật xong. Vật: tính người bị trong hệ người đánh (`neoCap`) rồi đưa cả hai ra sân.
+- **Trúng đòn đo bằng hình:** lưỡi kiếm, bàn tay, bàn chân đi đủ nhanh và quét trúng thân. Phải quét cả đoạn đường giữa hai lát: mũi kiếm có lúc đi 0,5 m mỗi lát nên xét từng điểm thì xuyên qua. Tên đòn có đuôi `_t` (bản lấy đà trái) phải bỏ đuôi trước khi tra bảng `DON`.
+- **Giữ đỡ** = dừng đồng hồ của riêng người đó ở `GIU` giây. Hình khựng lúc trúng = dừng đồng hồ cả hai.
+- **Số tạm (chưa chốt):** `CF`, bảng `DON` (máu, Thế, kiểu ngã). Trúng đòn thường có giật người; luật ở the_gioi/122 chốt cho trận nhìn từ trên là không khựng, phải hỏi khi nối game.
+- **Máy đối thủ:** `mayNghi` chấm điểm từng việc rồi chọn, không qua `CN` vì là phản xạ trong trận.
+- **Còn thiếu:** đòn của các vũ khí khác, bước ngang, hai người cùng túm nhau, áo, tiếng; đứng dậy sát người kia thì hai bên trượt nhẹ ra.

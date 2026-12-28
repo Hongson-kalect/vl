@@ -346,3 +346,20 @@ Mở `xem_dong_tac.html`, nhóm «Vật, quật hai người (lô 21)». Ngườ
 | Nằm sấp mà vuốt | lăn riêng cho nằm sấp | ⬜ chưa có, đang dùng chống tay dậy |
 | `tr_lan_toi`, `tr_lan_lui` | lăn liền mạch rồi về thế thủ | ✅ ảnh khung nam; ◐ nữ chỉ đo xoắn tay |
 | Bị quật ra sau lưng (cõng quật, đạp hất, uốn ngửa, giật văng), dậy xong | quay lại đối mặt | ⬜ để lúc đưa vào trận |
+
+## Trang thử hai người đánh (2026-12-28)
+
+Mở `dau_2nguoi.html`, chọn vũ khí, kiểu đối thủ, tốc độ, bấm «Vào trận». Người dùng chưa chơi thử.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Chạm liên tiếp | chuỗi bốn đòn, đòn cuối làm ngã | ✅ |
+| Vuốt tới, lùi, lên, xuống | đòn lao, né lùi, hất, quét chân | ✅ |
+| Vuốt rồi giữ; giữ yên | đi; đỡ, thả ra là thôi | ✅ |
+| Bị đánh lúc đang đỡ | không mất máu (đòn nặng lọt ít), tụt Thế; cạn Thế thì vỡ đỡ | ✅ trừ cạn Thế ◐ |
+| «Vật» khi gần, khi cách khoảng 2 m, khi xa | quật; hút lại rồi chưởng; báo lại gần hơn | ✅ |
+| Đang nằm: vuốt, chạm, để yên | lăn đúng phía, bật dậy, tự dậy sau 2 giây | ✅ |
+| Bị quật ra sau lưng | dậy xong hai bên tự quay lại đối mặt | ✅ |
+| Hết máu | gục, báo thắng thua, «Đấu lại» | ◐ máy đấu máy |
+| Máy đấu máy 28 trận | không lỗi, không kẹt | ✅ 15 đến 55 giây một trận |
+| Điện thoại thật | mượt, bấm đúng | ⬜ |

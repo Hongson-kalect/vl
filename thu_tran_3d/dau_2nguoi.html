@@ -1,0 +1,96 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Thử hai người đánh</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#e9e2cf;font:16px/1.4 "Segoe UI",system-ui,sans-serif;color:#2a2016;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#san{position:fixed;inset:0;touch-action:none}canvas{display:block;position:absolute;inset:0}
+button{font:inherit;font-weight:600;color:#2a2016;background:#fbf4e2;border:1.5px solid #2a2016;min-height:44px;padding:4px 12px;cursor:pointer;touch-action:manipulation}
+button.on{background:#2a2016;color:#fbf4e2}button:focus-visible{outline:3px solid #8c2f1f;outline-offset:1px}
+[hidden]{display:none!important}
+#tren{position:fixed;z-index:2;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));top:calc(8px + env(safe-area-inset-top));display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:start;pointer-events:none}
+#tren button{pointer-events:auto}
+.tt b{display:block;font-size:15px;line-height:1.2;margin-bottom:3px}.tt:last-child{text-align:right}
+.v{height:12px;background:#d3c7a8;border:1.5px solid #2a2016;position:relative;overflow:hidden}.v i{position:absolute;inset:0;background:#8c2f1f;transform-origin:left}.v.t{height:7px;border-top:0}.v.t i{background:#33586a}.tt:last-child i{transform-origin:right}
+#nut{position:fixed;z-index:2;right:max(10px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px}
+#nut button{width:76px;height:76px;padding:0;touch-action:none}
+#day{position:fixed;z-index:2;left:max(10px,env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));font-size:15px;max-width:44vw;pointer-events:none}
+#nhac{position:fixed;z-index:3;left:50%;top:26%;transform:translateX(-50%);background:#fbf4e2;border:1.5px solid #2a2016;padding:6px 14px;text-align:center;pointer-events:none}
+#bang{position:fixed;z-index:5;inset:0;overflow:auto;background:rgba(233,226,207,.95);padding:16px}
+#bang>div{max-width:560px;margin:0 auto;display:grid;gap:12px}
+#bang h1{font-size:22px;margin:0}#bang table{border-collapse:collapse;width:100%}#bang td{border-top:1px solid #b7a884;padding:5px 8px 5px 0;vertical-align:top}#bang td:first-child{font-weight:600;white-space:nowrap}
+.hang{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.hang span{min-width:84px}
+#vao{background:#8c2f1f;border-color:#8c2f1f;color:#fff;font-size:18px;min-height:52px}
+#het{position:fixed;z-index:4;left:50%;top:38%;transform:translate(-50%,-50%);background:#fbf4e2;border:1.5px solid #2a2016;padding:14px 22px;text-align:center;display:grid;gap:10px;font-size:20px;font-weight:700}
+#tai{position:fixed;z-index:9;inset:0;display:grid;place-items:center;background:#e9e2cf;padding:24px;text-align:center}
+</style>
+<div id="san"></div>
+<div id="tren"><div class="tt"><b>Bạn</b><div class="v"><i id="mA"></i></div><div class="v t"><i id="tA"></i></div></div><button id="menu">Cài đặt</button><div class="tt"><b>Đối thủ</b><div class="v"><i id="mB"></i></div><div class="v t"><i id="tB"></i></div></div></div>
+<div id="nut"><button id="bDo">Đỡ</button><button id="bVat">Vật</button><button id="bDanh">Đánh</button></div>
+<div id="day" role="status" hidden></div><div id="nhac" role="status" hidden></div>
+<div id="het" hidden><div id="hetC"></div><button id="lai">Đấu lại</button></div>
+<div id="bang"><div>
+  <h1>Thử hai người đánh</h1>
+  <div class="hang" id="cVk"><span>Vũ khí</span></div><div class="hang" id="cMay"><span>Đối thủ</span></div><div class="hang" id="cNhip"><span>Tốc độ</span></div>
+  <button id="vao">Vào trận</button>
+  <table><tbody>
+    <tr><td>Chạm</td><td>đánh, chạm liên tiếp thành chuỗi bốn đòn. Phím J</td></tr>
+    <tr><td>Vuốt tới</td><td>đòn lao. Phím U</td></tr>
+    <tr><td>Vuốt lùi</td><td>né lùi. Phím cách</td></tr>
+    <tr><td>Vuốt lên, xuống</td><td>đòn hất, quét chân. Phím W, S</td></tr>
+    <tr><td>Vuốt rồi giữ</td><td>đi tới hoặc lùi. Phím A, D</td></tr>
+    <tr><td>Giữ yên</td><td>đỡ, cũng là nút «Đỡ». Phím K</td></tr>
+    <tr><td>Nút «Vật»</td><td>vật khi đứng gần, tay không. Phím L</td></tr>
+    <tr><td>Đang nằm</td><td>vuốt ngang để lăn, chạm để bật dậy, để yên 2 giây thì tự dậy</td></tr>
+  </tbody></table>
+</div></div>
+<div id="tai">Đang tải nhân vật…</div>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script>delete window.createImageBitmap; window.createImageBitmap = undefined;   // để GLTFLoader nạp ảnh bằng thẻ img</script>
+<script type="module">
+/* Trang thử hai người đánh: hình, thao tác. Luật và máy trận ở goc_dau.js. Chưa nối với game. */
+import * as THREE from 'three'; import { napNV, vien } from './goc_nv.js'; import { ganKiem } from './goc_kiem.js'; import { vetKiem } from './goc_vet.js'; import { Tran } from './goc_dau.js';
+const $ = i => document.getElementById(i), tai = $('tai'); try {
+const R = new THREE.WebGLRenderer({ antialias: true }), san = $('san'); san.append(R.domElement); R.setPixelRatio(Math.min(devicePixelRatio, 2));
+const S = new THREE.Scene(); S.background = new THREE.Color(0xe9e2cf); S.fog = new THREE.Fog(0xe9e2cf, 14, 34); const cam = new THREE.PerspectiveCamera(30, 1, .1, 100);
+S.add(new THREE.HemisphereLight(0xf2f4ff, 0x8a86a8, 1.9)); const D = new THREE.DirectionalLight(0xfff1dc, 2.1); D.position.set(-4, 5, -1.5); S.add(D);
+{ const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#cdbf9f'; x.fillRect(0, 0, 256, 256); x.strokeStyle = '#b7a884'; x.lineWidth = 3; x.strokeRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(70, 70); t.anisotropy = 8; t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), new THREE.MeshBasicMaterial({ map: t })); m.rotation.x = -Math.PI / 2; S.add(m); }
+const NV = await Promise.all(['nam', 'nu'].map(ai => napNV({ ai, x: 0, nguyen: true, than: `nv/goc_${ai}.glb` }))); vien.forEach(v => v.visible = false);
+for (const n of NV) { S.add(n.g); ganKiem(S, n); n.vet ||= vetKiem(S, n.kiem); n.g.traverse(o => o.frustumCulled = false); n.bong = new THREE.Mesh(new THREE.CircleGeometry(.34, 28), new THREE.MeshBasicMaterial({ color: 0x5a4a2c, transparent: true, opacity: .28, depthWrite: false })); n.bong.rotation.x = -Math.PI / 2; S.add(n.bong); }
+// chớp khi chạm: vòng mực nở ra; trúng thân đỏ, đỡ xanh, kiếm chạm kiếm vàng
+const CHOP = Array.from({ length: 8 }, () => { const m = new THREE.Mesh(new THREE.RingGeometry(.55, 1, 24), new THREE.MeshBasicMaterial({ transparent: true, depthTest: false, side: THREE.DoubleSide })); m.visible = false; m.renderOrder = 9; S.add(m); return { m, t: 9 }; }); let iC = 0;
+const MAU = { trung: 0x8c2f1f, do: 0x33586a, kiem: 0xb98a2c, dat: 0x7a6844 };
+let nhacT = 0; const nhac = (c, s = 1.2) => { $('nhac').textContent = c; $('nhac').hidden = false; nhacT = s; };
+const T = new Tran(NV[0], NV[1], { cham(p, loai, nang) { const c = CHOP[iC++ % CHOP.length]; c.m.position.copy(p); c.m.material.color.set(MAU[loai]); c.to = nang ? .34 : .20; c.t = 0; c.m.visible = true; if (loai === 'dat') c.to = .5; }, nhac(f, c) { if (f === T.A) nhac(c); }, het(f) { $('hetC').textContent = f === T.A ? 'Bạn thắng' : 'Bạn thua'; setTimeout(() => $('het').hidden = !T.het, 1500); } });
+let chay = false, nhip = 1; const A = T.A, B = T.B, moi = () => { T.moi(); $('het').hidden = true; };
+const chon = (id, ds, f) => { const bs = ds.map(([v, c], i) => { const b = document.createElement('button'); b.textContent = c; b.onclick = () => { bs.forEach(x => x.classList.toggle('on', x === b)); f(v); }; if (!i) b.className = 'on'; $(id).append(b); return b; }); };
+chon('cVk', [['tay', 'Tay không'], ['kiem', 'Kiếm']], v => { T.vk = v; $('bVat').hidden = v !== 'tay'; moi(); }); chon('cMay', [['danh', 'Đánh lại'], ['do', 'Chỉ đỡ'], ['yen', 'Đứng yên']], v => T.may = v); chon('cNhip', [[1, '100%'], [.5, '50%']], v => nhip = v);
+$('vao').onclick = () => { $('bang').hidden = true; chay = true; }; $('menu').onclick = () => { $('bang').hidden = false; $('vao').textContent = 'Tiếp tục'; chay = false; }; $('lai').onclick = moi;
+
+// ---- thao tác: bên phải màn hình là +z; tới hay lùi tính theo phía đối thủ đang đứng
+const phia = () => Math.sign(B.hz - A.hz) || 1, lan = dx => A.nam ? T.day(A, Math.sign(dx) === A.nhin() ? 'toi' : 'lui') : null; A.nhin = () => A.bi ? (Math.cos(A.bi.goc?.h ?? 0) > 0 ? -1 : 1) : A.mat;
+let cham = null; const E_ = R.domElement;
+E_.addEventListener('pointerdown', e => { if (cham) return; try { E_.setPointerCapture(e.pointerId); } catch { } cham = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0, t: performance.now(), kieu: null }; });
+E_.addEventListener('pointermove', e => { if (cham?.id === e.pointerId) { cham.dx = e.clientX - cham.x; cham.dy = e.clientY - cham.y; } });
+const tha = (e, bo) => { if (cham?.id !== e.pointerId) return; const c = cham; cham = null; if (c.kieu === 'do') { A.muonDo = phimDo || nutDo; return; } if (c.kieu === 'di') { A.huong = phimDi(); return; } if (bo) return; const ax = Math.abs(c.dx), ay = Math.abs(c.dy);
+  if (Math.max(ax, ay) < 24) T.lenh(A, 'thuong'); else if (A.nam) { if (ax >= 24) lan(c.dx); else T.day(A, 'bam'); } else if (ay > ax) T.lenh(A, c.dy < 0 ? 'len' : 'xuong'); else T.lenh(A, Math.sign(c.dx) === phia() ? 'lao' : 'ne'); };
+E_.addEventListener('pointerup', e => tha(e)); E_.addEventListener('pointercancel', e => tha(e, 1));
+let phimDo = false, nutDo = false; const PH = new Set(), phimDi = () => { const s = (PH.has('d') || PH.has('arrowright') ? 1 : 0) - (PH.has('a') || PH.has('arrowleft') ? 1 : 0); return s * phia(); };
+const giuCham = () => { if (cham && !A.nam) { const g = performance.now() - cham.t; if (!cham.kieu && g > 230) cham.kieu = Math.abs(cham.dx) >= 24 ? 'di' : 'do'; if (cham.kieu === 'do') A.muonDo = true; if (cham.kieu === 'di') A.huong = Math.abs(cham.dx) < 14 ? 0 : Math.sign(cham.dx) * phia(); } else if (PH.size) A.huong = phimDi(); };
+addEventListener('keydown', e => { const k = e.key.toLowerCase(); if ([' ', 'arrowleft', 'arrowright', 'arrowup', 'arrowdown'].includes(k) && chay) e.preventDefault(); if (e.repeat || !chay) return; PH.add(k); const di = 'a d arrowleft arrowright'.split(' ').includes(k); if (A.nam && di) return lan(k === 'd' || k === 'arrowright' ? 1 : -1); if (k === 'k') A.muonDo = phimDo = true; else if (di) A.huong = phimDi(); else { const l = { j: 'thuong', u: 'lao', ' ': 'ne', w: 'len', arrowup: 'len', s: 'xuong', arrowdown: 'xuong', l: 'vat' }[k]; if (l) T.lenh(A, l); } });
+addEventListener('keyup', e => { const k = e.key.toLowerCase(); PH.delete(k); if (k === 'k') { phimDo = false; A.muonDo = nutDo; } if ('a d arrowleft arrowright'.split(' ').includes(k)) A.huong = phimDi(); }); addEventListener('blur', () => { PH.clear(); phimDo = nutDo = false; A.muonDo = false; A.huong = 0; });
+$('bDanh').addEventListener('pointerdown', () => T.lenh(A, 'thuong')); $('bVat').addEventListener('pointerdown', () => T.lenh(A, 'vat'));
+$('bDo').addEventListener('pointerdown', e => { if (A.nam) return T.lenh(A, 'thuong'); nutDo = A.muonDo = true; $('bDo').setPointerCapture(e.pointerId); }); for (const s of ['pointerup', 'pointercancel']) $('bDo').addEventListener(s, () => { nutDo = false; A.muonDo = phimDo; }); addEventListener('contextmenu', e => e.preventDefault());
+
+const co = () => { const w = innerWidth, h = innerHeight; R.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }; addEventListener('resize', co); co();
+let cz = 0, cr = 7;
+function ve(d) {
+  if (chay && d > 0) { giuCham(); T.mayNghi(B, d * nhip); T.buoc(d * nhip); }
+  for (const c of CHOP) if (c.m.visible) { c.t += d; const x = c.t / .22; if (x >= 1) c.m.visible = false; else { const s = c.to * (.35 + .65 * (1 - (1 - x) ** 3)); c.m.scale.set(s, s, 1); c.m.material.opacity = .85 * (1 - x); c.m.quaternion.copy(cam.quaternion); } }
+  for (const f of [A, B]) { f.n.bong.position.set(f.hx, .004, f.hz); f.n.bong.material.opacity = .28 * Math.max(.3, 1 - Math.max(0, f.hy - .8)); }
+  const giua = (A.hz + B.hz) / 2, cach = Math.abs(A.hz - B.hz), r = Math.max(5.2, (cach / 2 + .95) / (Math.tan(Math.PI / 12) * cam.aspect)), w = 1 - Math.exp(-d * 5); cz += (giua - cz) * w; cr += (r - cr) * w; const a = -1.42; cam.position.set(Math.sin(a) * cr, 1.25 + cr * .05, cz + Math.cos(a) * cr); cam.lookAt(0, cam.aspect < 1 ? .8 : .92, cz); S.fog.near = cr + 9; S.fog.far = cr + 26; R.render(S, cam);
+  for (const [f, i] of [[A, 'A'], [B, 'B']]) { $('m' + i).style.transform = `scaleX(${f.mau / 100})`; $('t' + i).style.transform = `scaleX(${f.the / 100})`; }
+  const nm = A.nam && !A.chet && !T.het; if ($('day').hidden === !!nm) $('day').hidden = !nm; if (nm) $('day').textContent = 'Vuốt để lăn, chạm để bật dậy'; if (nhacT > 0 && (nhacT -= d) <= 0) $('nhac').hidden = true;
+}
+tai.remove(); window.DAU = { T, ve, dung: false, get chay() { return chay; }, set chay(v) { chay = v; }, cam, R }; let t0 = performance.now(); (function vong(t) { if (!DAU.dung) ve(Math.max(0, Math.min(.05, ((t || t0) - t0) / 1000))); t0 = t || t0; requestAnimationFrame(vong); })();
+} catch (e) { tai.textContent = 'Không tải được: ' + e.message + '. Thử tải lại trang.'; throw e; }
+</script></html>
