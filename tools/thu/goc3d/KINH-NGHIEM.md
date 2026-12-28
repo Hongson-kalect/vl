@@ -247,4 +247,4 @@ Người dùng: «Đao nên nặng hơn, do đó dồn lực và quán tính ph�
 - Buông tay khi hông người bị đi quá tầm tay (đo khoảng cách bàn tay tới chỗ bám); giữ lâu hơn thì tay duỗi hụt.
 - Lòng bàn tay tay không: tay đưa trước thì úp vào trong, tay dang ngang thì úp xuống và ra trước. Dùng một hướng cố định thì cẳng tay lật khi hai hướng trùng nhau.
 - Lăn lui = chạy ngược khung của lộn tới (góc trừ 360), không phải dựng lại. Đã đo tốc độ bàn chân ngang với lộn tới.
-- Chọn kiểu dậy theo chỗ nằm: gần chân người đánh thì lăn lui; kiểu dậy thường đi tới nên chỉ dùng khi nằm xa.
+- Đứng dậy, né, lùi là thao tác của người chơi: dựng động tác xong thì gắn vào thao tác, đừng gắn sẵn vào đòn của đối thủ (người dùng nhắc 2026-12-28).

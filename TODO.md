@@ -1686,3 +1686,5 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-28: Nhân vật 3D lô 17 đến 20: 36 đòn và 5 thế thủ cho song chủy, chùy, song kiếm, song phiến, kiếm Nhật (có vỏ), phi đao; sửa gối ba đòn đao; bỏ sáu đòn không dùng được khi đấu. Kế tiếp: vật, quật.
 - 2026-12-28: Nhân vật 3D lô 21: 8 đòn vật, quật hai người khớp nhau (`goc_vat.js`), trang xem hiện cả hai. Danh sách 120 động tác xong, trừ ba đòn cần tường và sáu đòn bỏ.
 - 2026-12-28: Nhân vật 3D: thêm lăn tới, lăn lui đứng dậy; người bị vật, quật tự đứng dậy sau 8 đòn (`DAY_BI`, `khungBi`).
+- [2026-12-28] Cải mệnh đợt 1 (195): 6 thẻ, phái, bộ, gieo lại bằng Tẩy Mệnh Đan (cai_menh.js, dan.js); ca dot195.
+- 2026-12-28: Nhân vật 3D: đứng dậy do người chơi chọn (vuốt lùi, vuốt tới, bấm hành động, để yên 2 giây), thử được trên trang xem; bỏ bảng gắn sẵn theo đòn.

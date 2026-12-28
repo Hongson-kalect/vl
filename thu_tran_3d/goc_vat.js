@@ -53,8 +53,8 @@ export const vatSF = ({ D0, dung, R, T, gop }) => {
 import * as THREE from 'three';
 import { bam } from './goc_vo_nhat.js';
 const V3 = (...a) => new THREE.Vector3(...a);
-// người bị quật xong dậy kiểu nào: lăn ra xa người đánh, bật dậy, dậy thường, chống tay (nằm sấp). khungBi ở goc_2d.js
-export const DAY_BI = { vb_om_quat: 'tr_lan_lui', vb_qua_lung: 'tr_lan_toi', vb_dap_hat: 'tr_bat', vb_be_ngua: 'tr_lan_toi', vb_bop_co: 'tr_lan_lui', vb_hut_dich: 'tr_day', vb_ghi_goi: 'tr_bat', vb_giat_vang: 'tr_chong' };
+// quật xong nằm thế nào (không ghi là nằm ngửa). Dậy kiểu nào do người điều khiển chọn: DAY trong goc_nga.js
+export const NAM_BI = { vb_giat_vang: 'sap' };
 // đặt người bị ở giây t; H: gốc của đòn (x, z), s: chiều dài chân người đánh. Dùng tiếp khi người đánh đã xong đòn
 export function datBi(nB, id, H, s, t, khungBi) {
   const g = nB.g, C = VAT[id], rB = khungBi(C.bi, nB.ai, t); g.position.set(0, 0, 0); g.quaternion.identity(); g.updateMatrixWorld(true); nB.kiem.visible = false; nB.giai(rB);

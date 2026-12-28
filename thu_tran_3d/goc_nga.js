@@ -199,7 +199,9 @@ export function tronKhung(a, b, w) {
 }
 const DAU = { ngua: B => khungClip(KEY.tr_day, 0, B) };   // thế nằm ngửa chung: khung đầu của đoạn đứng dậy
 export const NGA = {}; for (const id in KEY) { const D = KEY[id]; NGA[id] = { ten: D.ten, T: D.T, nam: D.nam, tu: D.tu, ra: D.ra ?? D.ve ?? D.T, phan: !D.tu && !D.chu, an: D.an, da: D.da }; }
-export const DAY_TU = { ngua: 'tr_day', sap: 'tr_chong' }, NGA_RA = { ngua: 'tr_ngua', sap: 'tr_sap' };   // nằm rồi mà bấm đòn khác: tự đứng dậy trước; bấm kiểu dậy lúc đang đứng: tự ngã trước
+// Đứng dậy do người điều khiển chọn: vuốt lùi, vuốt tới, bấm hành động; để yên DOI_DAY giây thì tự đứng dậy. Nằm sấp tạm dùng một kiểu chống tay
+export const DAY = { ngua: { lui: 'tr_lan_lui', toi: 'tr_lan_toi', bam: 'tr_bat', tu: 'tr_day' }, sap: { lui: 'tr_chong', toi: 'tr_chong', bam: 'tr_chong', tu: 'tr_chong' } }, DOI_DAY = 2;   // tạm 2 giây
+export const NGA_RA = { ngua: 'tr_ngua', sap: 'tr_sap' };   // nằm rồi mà bấm đòn khác: tự đứng dậy trước; bấm kiểu dậy lúc đang đứng: tự ngã trước
 export function khungNga(id, ai, t) {
   const D = KEY[id], B = ai === 'nu' ? .95 : 1; t = kep(t / (ai === 'nu' ? .95 : 1), 0, D.T);
   // cuc: hướng khuỷu quay đều; không có nó thì lúc tay gần thẳng khuỷu lật phắt 60 độ
