@@ -1693,3 +1693,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-28: Trang thử hai người đánh bản võ hiệp: lướt, nhảy vút, hất tung rồi bay theo đập xuống, đánh bay xa, hiệu ứng khí (`goc_hieu_ung.js`), áo dài vải thật, nền núi mực. Bỏ nhảy đá. Chờ người dùng chơi thử.
 - [x] U6 bước 1/4 (2026-12-28): màn «Cơ nghiệp» + vườn dược (ui/co_nghiep.js). Kế: trọ, xưởng — docs/superpowers/plans/2026-12-28-co-nghiep.md
 - [ ] 196 (2026-12-28): nháp thiết kế cơ ngơi riêng (hướng 1) — chờ người dùng duyệt + 4 câu ở §8; chưa code.
+- [ ] 197 (2026-12-28): ba agent phản biện bản đồ + đất riêng; hướng chốt = lô trong nút, lưới chỉ trong lô — chờ người dùng duyệt, chưa code.

@@ -1,5 +1,7 @@
 # 196 — Cơ ngơi riêng: dựng đất của mình, người thật làm (NHÁP, đã sửa theo góp ý 2026-12-28)
 
+> **Đã thay bằng `197`** (2026-12-28): không đặt đất riêng ngoài đồng; đất là một lô trong trấn, thành.
+
 2026-12-28. Chưa code. Mọi con số là **tạm**.
 
 ## 1. Muốn gì
