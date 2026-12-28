@@ -257,3 +257,20 @@ Lỗi đã biết: hộp nhật ký góc trái có thể đè đèn lồng tên 
 | C68 Thẻ vật trong túi (cảnh `gd_tui`) | Viền ô theo phẩm; rê chuột: tên, phẩm, công dụng, giá bán ở đây; vũ khí, thú, nhẫn so với món đang dùng (▲▼) hoặc ghi ô trống; rê ô trang bị thấy «Đang dùng»; bấm thì thẻ tắt | ◐ đã thử vũ khí (lam so trắng), thú vào ô trống, nguyên liệu; nhẫn, đan, ám khí, giá bán chưa thử; không có trên điện thoại |
 | C69 Bảng Nhiệm vụ (cảnh `nvu`) | Đột phá đứng đầu, ghi các thanh còn thiếu; nợ ghi hạn, bạc; bấm nợ thì vẽ đường tới nơi có tiền trang gần nhất; bấm đột phá mở Đạo tu; bấm tiêu đề thì thu gọn; mở menu, trận, vào trong nơi thì ẩn | ◐ đã thử đột phá, nợ; việc nhận ở bảng treo (yêu thú, truy bắt, gom liệu) và thu gọn chưa thử |
 | C70 Thẻ chân dung nền giấy | Dải người trên bản đồ và thẻ ở Hồ sơ → Quan hệ có nền giấy, viền nâu; người thân thiện / thù vẫn viền xanh / đỏ; mặt giữ nguyên | ◐ đã xem hai chỗ; viền xanh, đỏ và điện thoại chưa thử |
+
+## Màn «Cơ nghiệp», bước 1: vườn dược (2026-12-28, cảnh `co_nghiep`)
+
+Mở: ở nhà mình có vườn, bấm «Làm vườn» (thay hộp nút cũ, C26). Kế hoạch: `docs/superpowers/plans/2026-12-28-co-nghiep.md`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Mở «Làm vườn» | Tranh vườn + số bên trái; người làm, mối hàng, thẻ ô đất bên phải | ✅ |
+| Bấm một ô | Ô viền đỏ; nút bón / đổi đất theo ô đó | ✅ |
+| Bón đất | Trừ bạc, bảng «Kết quả», màn vẫn mở | ✅ |
+| Mua giống, gieo | Thẻ ô hiện cây, thanh lớn, số tháng còn lại | ✅ |
+| Ô «+ Treo bảng thuê» | Mở «Bảng tuyển gia đinh»; treo rồi thì thẻ ghi «Đang treo bảng» (hoặc số đơn) | ✅ |
+| Có người làm | Thẻ có chân dung, «chăm n ô», vườn thêm ô | ✅ (gán thẳng, chưa thuê qua đơn) |
+| 812×375 | Hai cột cuộn riêng, không lộ thanh cuộn | ✅ |
+| Tìm mối, thôi mối, lấy vào túi, mở thêm ô, sang tháng thu hoạch | Như mã vườn cũ | ⬜ |
+
+Chưa làm: trọ, xưởng, nhà ở, công trình NPC (bước 2–4); dải chuyển công trình ở đáy hiện từ bước 2.
