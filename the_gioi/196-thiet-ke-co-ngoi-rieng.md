@@ -1,4 +1,4 @@
-# 196 — Cơ ngơi riêng: dựng đất của mình, người thật làm (NHÁP, chờ duyệt)
+# 196 — Cơ ngơi riêng: dựng đất của mình, người thật làm (NHÁP, đã sửa theo góp ý 2026-12-28)
 
 2026-12-28. Chưa code. Mọi con số là **tạm**.
 
@@ -16,16 +16,34 @@ Người chơi chiếm một ô hoang ngoài bản đồ lớn, dựng cơ ngơi
 | 2. Lô trong trấn | Gần chợ, gần người | Chật, đụng cách vẽ phố hiện có | Bỏ |
 | 3. Dựng cả trấn (khi làm chủ) | Tầm chơi lớn | Cần luật làm chủ trấn | Để sau, dùng lại màn ô của hướng 1 |
 
-## 3. Luật cốt lõi (đề xuất)
+## 3. Luật cốt lõi
 
-**Chiếm đất**
-- Đứng tại một ô ngoài đồng, không có nơi nào sẵn, không phải ổ thủ lĩnh yêu thú → «Dựng cơ ngơi» (tạm 500 bạc).
-- Ô thuộc điểm tài nguyên đang có thế lực giữ thì theo luật hiện có: nộp phần, thù sâu thì bị cấm (`the_luc_them.js`).
-- Đợt đầu **chỉ một cơ ngơi**.
+### 3.1 Chỗ ở (người dùng chốt 2026-12-28)
+
+- **Bỏ «mỗi người một nhà».** Áp cho cả người chơi và NPC.
+- Người thuộc thế lực nào thì ở **nơi ở chung** của thế lực đó. Làng, trấn, thành, tông môn đều tính là thế lực.
+- Không thuộc đâu thì **không có nhà** (ngủ trọ, ngủ ngoài trời theo luật hiện có).
+- Thành, trấn, làng, tông môn **tạm giữ cách hiển thị như hiện tại**.
+
+### 3.2 Đất riêng (người dùng chốt)
+
+- Muốn có đất riêng thì **tự mua**, rồi phát triển dần qua bốn bậc.
+- Các **thế gia** đang có cũng là cơ ngơi cùng kiểu màn ô (đã dựng sẵn, chủ là NPC).
+
+| Bậc | Lưới (tạm) | Có gì (tạm) |
+|---|---|---|
+| Nghèo | 8 × 8 | lều, một mảnh ruộng |
+| Trung | 12 × 12 | nhà ở, kho, vườn |
+| Giàu | 16 × 16 | xưởng, phòng gác, thêm người |
+| Thế gia | 20 × 20 | võ trường, môn khách; mở được thế lực (mục 5) |
+
+Lên bậc cần đủ bạc, đủ người, đủ công trình (ngưỡng viết ở kế hoạch bước đó).
+
+**Mua đất** (đề xuất): mua một ô ngoài đồng từ thế lực đang giữ vùng ấy, sau đó nộp thuế hằng tháng. Ô của điểm tài nguyên có thế lực giữ thì theo luật hiện có (`the_luc_them.js`). Không mua được ổ thủ lĩnh yêu thú.
 
 **Màn ô**
-- Lưới 16 × 16; công trình chiếm 2×2 hoặc 3×3; đặt, dời tự do, dời không mất tiền.
-- **Sảnh** đặt trước, cấp sảnh quyết số công trình và cỡ đất dùng được.
+- Lưới theo bậc (bảng trên); công trình chiếm 2×2 hoặc 3×3; đặt, dời tự do, dời không mất tiền.
+- **Sảnh** đặt trước; bậc của cơ ngơi quyết số công trình và cỡ đất.
 
 **Công trình đợt đầu**
 
@@ -63,27 +81,37 @@ Sảnh đủ cấp và đủ người → đặt tên, xin lập môn hoặc ban
 
 ## 6. Đụng gì trong mã
 
-- Hiện mỗi người **một nhà** (`S.nhaO`) và **một người làm** cho cả nhà (`h.lam`). Cơ ngơi là bản ghi riêng (`S.gd.coNgoi`), công trình là danh sách có toạ độ, mỗi cái có chỗ làm. Nhà trong trấn giữ nguyên.
-- Phần tính vườn, xưởng, lương đang gắn với bản ghi nhà: tách thành hàm nhận «công trình» để dùng chung.
-- Màn mới: lưới ô nhìn từ trên, kéo để dời; điện thoại kéo cả bản đồ. Tranh công trình có sẵn trong `demo/anh_nen/dd/`.
-- NPC chưa lập cơ ngơi ở đợt đầu.
+Bỏ nhà riêng là thay đổi **lớn**: khoảng 40 file `demo/he`, `demo/ui` đang đọc nhà (`nhaO`, `S.gd.nha`, `NHA.`), nhiều nhất là `nha_h2.js`, `nha_cua.js`, `thue_bang.js`, `vuon.js`. Những thứ đang treo vào nhà và phải chuyển chỗ:
+
+| Đang treo vào nhà | Chuyển sang |
+|---|---|
+| Chỗ ngủ, hao tinh lực | nơi ở chung của thế lực, quán trọ, ngoài trời |
+| Kho lương, bạc; trộm | người không đất: đeo theo người; có đất: Kho của cơ ngơi |
+| Vợ chồng, con nhỏ chung nhà | ở chung nơi của thế lực hoặc cơ ngơi |
+| Vườn, xưởng, trọ, trại của người chơi và NPC | câu hỏi 1 |
+| Người làm, hộ viện, gia sư, tuỳ tùng | công trình trên cơ ngơi |
+| Màn «Cơ nghiệp» (U6 bước 1) | mở khi bấm công trình trên cơ ngơi |
+
+Phần tính vườn, xưởng, lương tách thành hàm nhận «công trình» để dùng chung. Cơ ngơi là bản ghi riêng (`S.gd.coNgoi`). Ván lưu cũ: nhà đổi ra bạc (bán theo giá hiện có).
 
 ## 7. Chia bước
 
 | Bước | Làm | Thử được |
 |---|---|---|
-| C1 | Chiếm ô, màn ô, đặt và dời Sảnh, Nhà ở, Kho | Dựng, dời, lưu rồi nạp lại đúng chỗ |
-| C2 | Người làm + Vườn, Ruộng, Xưởng | Thuê, qua vài tháng có sản lượng; cắt lương thì bỏ đi |
-| C3 | Phòng gác, trộm, thú | Ô dữ bị phá nhiều hơn |
-| C4 | Lập thế lực (thiết kế riêng) | — |
+| C1 | Mua đất, màn ô, đặt và dời công trình (bậc nghèo) | Mua, dựng, dời, lưu rồi nạp lại đúng chỗ. Nhà cũ **chưa** bỏ |
+| C2 | Người làm + ruộng, vườn, xưởng; lên bậc | Thuê, qua vài tháng có sản lượng; cắt lương thì bỏ đi |
+| C3 | Bỏ nhà riêng: nơi ở chung, chuyển các thứ ở mục 6 | Bot chạy không lỗi; NPC không kẹt chỗ ngủ, không đói hàng loạt |
+| C4 | NPC mua đất; thế gia có sẵn cơ ngơi | Sau vài năm có cơ ngơi mới của NPC |
+| C5 | Trộm, thú; rồi lập thế lực (thiết kế riêng) | — |
 
-## 8. Bốn câu chờ quyết
+Làm cơ ngơi chạy được trước, rồi mới gỡ nhà cũ, để game không gãy giữa chừng.
+
+## 8. Câu chờ quyết
 
 | # | Câu | Mình đề xuất |
 |---|---|---|
-| 1 | Xây có mất thời gian không? | Có, 1–3 tháng, cần thợ |
-| 2 | Nhà trong trấn còn giữ song song? | Giữ, làm chỗ ở khi xuống trấn |
-| 3 | Điều kiện dựng cơ ngơi? | Chỉ cần bạc; khó nằm ở nuôi người |
-| 4 | Được mấy cơ ngơi? | Một; chi nhánh để khi có thế lực |
+| 1 | Vườn, xưởng, quán, trọ **trong trấn thành** của người và NPC đi đâu? | Vườn, xưởng chỉ còn trên đất riêng; quán, trọ trong trấn thuộc thế lực, người ta vào làm thuê |
+| 2 | Xây có mất thời gian không? | Có, 1–3 tháng, cần thợ |
+| 3 | Được mấy cơ ngơi? | Một; chi nhánh để khi có thế lực |
 
-Màn «Cơ nghiệp» (U6, `docs/superpowers/plans/2026-12-28-co-nghiep.md`) dùng tiếp được: bấm vào công trình nào thì mở nó.
+Đã chốt: cơ ngơi riêng trước (hướng 1); bỏ mỗi người một nhà; đất phải tự mua; bốn bậc nghèo → thế gia; trấn, thành, làng, tông môn giữ hiển thị.
