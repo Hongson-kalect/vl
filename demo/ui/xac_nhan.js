@@ -38,6 +38,7 @@
     if (!doi.length) return;
     const i = a.dau ? S.log.indexOf(a.dau) : S.log.length;
     const dong = S.log.slice(0, i < 0 ? 4 : i).slice(0, 6).reverse().map(x => String(x.t).replace(/<[^>]*>/g, ''));
+    if (window.MANDP && MANDP.nhan(doi, dong)) return;   // màn đột phá đang mở: dòng thay đổi nằm trong màn (ui/dot_pha_man.js)
     hop('Kết quả', dong.map(t => `<p>${UI.esc(t)}</p>`).join('') + `<ul>${doi.map(d => `<li><span>${UI.esc(d[0])}</span><b class="${d[1][0] === '+' ? 'them' : 'bot'}">${d[1]}</b></li>`).join('')}</ul>`, [['Xong']]);
   }
   window.addEventListener('click', e => {

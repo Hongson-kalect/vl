@@ -310,8 +310,10 @@ Cách chạy: cảnh `pha_quan` ở `demo/thu.html`. Chỉ có ở giao diện m
 | Tự vận đạt / hỏng | tiêu đề đổi, màn sáng vàng / tối đỏ; bấm «Xong» thì đóng | ✅ (hỏng: ép gieo) |
 | «Thử tay» | trò nhỏ mở đè lên, thôi thì về lại màn | ✅ |
 | Lên đại cảnh giới | màn «Thăng cảnh» ghi phần được cộng; «Chọn cải mệnh» mới mở sáu thẻ | ✅ gọi thẳng `TUH.lenNac` |
-| «Để sau» | đóng màn, còn nút chọn cải mệnh | ⬜ |
+| «Để sau» | đóng màn, còn nút chọn cải mệnh | ✅ |
+| Bảng «Kết quả» khi màn đang mở | không bật; số thay đổi nằm trong bảng chữ của màn (phá quan giữ thêm dòng nhật ký chưa có trên màn) | ✅ đạt và thăng cảnh |
+| Việc làm ngoài màn đột phá | bảng «Kết quả» vẫn bật như cũ | ✅ |
 | Điện thoại nằm ngang (812 × 375) | hình trái, bảng chữ phải, không đè nhau | ✅ ảnh mô phỏng cỡ màn |
 | Nạp lại ván giữa lúc bảng phá quan đang chờ | màn hiện lại, không phạt | ⬜ |
 
-Chưa làm: hình ngồi đổi theo trang phục; bảng «Kết quả» chung vẫn hiện đè lên màn, lặp lại một dòng.
+Chưa làm: hình ngồi đổi theo trang phục; 

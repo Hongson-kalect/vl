@@ -40,3 +40,7 @@
   .dp-n0, .dp-n1 { left: 1%; } .dp-n2, .dp-n3 { right: 1%; }
   .dp-man > .u-giay { width: 44% !important; max-height: 92vh !important; font-size: 14px; }
 }
+/* dòng thay đổi (thay cho bảng «Kết quả») */
+.dp-them ul { list-style: none; margin: 6px auto; padding: 0; max-width: 300px; }
+.dp-them li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #0002; padding: 2px 0; }
+.dp-them b.them { color: #2e6b32; } .dp-them b.bot { color: #a02a2a; }
