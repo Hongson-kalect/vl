@@ -86,3 +86,15 @@ Tripo gói miễn phí (thân); Universal Animation Library 2 (CC0); Ohio State 
 - **Số tạm (chưa chốt):** `CF`, bảng `DON` (máu, Thế, kiểu ngã). Trúng đòn thường có giật người; luật ở the_gioi/122 chốt cho trận nhìn từ trên là không khựng, phải hỏi khi nối game.
 - **Máy đối thủ:** `mayNghi` chấm điểm từng việc rồi chọn, không qua `CN` vì là phản xạ trong trận.
 - **Còn thiếu:** đòn của các vũ khí khác, bước ngang, hai người cùng túm nhau, áo, tiếng; đứng dậy sát người kia thì hai bên trượt nhẹ ra.
+
+### Tầng khinh công và hiệu ứng (2026-12-28, bản hai)
+
+Người dùng xem bản đầu: «khá thường dân»; muốn bay nhảy như chim, đòn nhanh mạnh, đánh bay xa, lướt đi lướt đến, nhảy cao vút, có effect. Nhảy đá xấu nên đã bỏ khỏi bộ đòn (`da_bay_thang`, `q_goi_bay`, `q_da_ngang`).
+
+- **Không dựng động tác mới**: `goc_dau.js` thêm độ cao `y`, `vy` và quãng `v` cho cả người, dáng lấy từ kho. `CHAM` = giây chạm của từng đòn; `nhipDon()` chỉnh vận tốc mỗi lát để đúng giây đó thì vừa tầm, địch chạy hay bay thì bám theo; còn xa thì giữ dáng bay (nhịp .12).
+- **`KHONG`** = đoạn rời đất của động tác: còn trên cao thì động tác chậm lại, vừa kịp lúc đáp. Nhờ vậy `tr_van`, `tr_khong`, `tp_khong_sau`, `kn_nhay` dùng được với mọi độ cao.
+- **`bay: [ngang, lên]`** trong `DON`: vận tốc đánh bay. Địch đang bị hất tung thì bấm tiếp là bay theo, đập xuống đất.
+- `dienDon().cat(id)`: cắt ngang sang động tác khác ngay (đang trên không thì bổ xuống, thu đòn thì chuyển sang đỡ).
+- **`goc_hieu_ung.js`**: hạt, vòng sóng khí, chớp, vệt khí (đường cong Catmull-Rom qua mốc 1/120 s), tàn ảnh (chụp ma trận xương), nứt đất, rung và nhấn máy quay. Chỉ vẽ, không biết luật.
+- Áo `tp_truong_bao`: `n.vai()` phải gọi SAU khi đặt người ra sân, gọi ở gốc thì vạt áo nằm lại giữa sân.
+- Số tạm mới trong `CF`: g, nhay, voi, luot, xaLao, masat, nhanh.

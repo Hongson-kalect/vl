@@ -248,3 +248,9 @@ Người dùng: «Đao nên nặng hơn, do đó dồn lực và quán tính ph�
 - Lòng bàn tay tay không: tay đưa trước thì úp vào trong, tay dang ngang thì úp xuống và ra trước. Dùng một hướng cố định thì cẳng tay lật khi hai hướng trùng nhau.
 - Lăn lui = chạy ngược khung của lộn tới (góc trừ 360), không phải dựng lại. Đã đo tốc độ bàn chân ngang với lộn tới.
 - Đứng dậy, né, lùi là thao tác của người chơi: dựng động tác xong thì gắn vào thao tác, đừng gắn sẵn vào đòn của đối thủ (người dùng nhắc 2026-12-28).
+
+## Chất võ hiệp nằm ở quãng, độ cao và nhịp (2026-12-28)
+
+- Dáng từ người thật giữ nguyên được; cái làm trận «thường dân» là người chỉ nhích vài chục phân, trúng đòn chỉ giật. Thêm lướt 17 m/s, nhảy gần 3 m, đánh bay 4 đến 7 m là đổi hẳn chất mà không cần động tác mới.
+- Đòn nhanh hơn thì đỡ phải cắt ngang được lúc thu đòn, không thì không ai kịp đỡ.
+- Sửa bằng script: đừng chèn `//` vào giữa dòng còn lệnh phía sau (đã làm hai người đứng yên cả trận, cú pháp vẫn đúng nên `node --check` không báo). Đổi máy trận xong phải đếm số lần trúng của cả hai loại vũ khí.

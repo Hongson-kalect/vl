@@ -354,7 +354,10 @@ Mở `dau_2nguoi.html`, chọn vũ khí, kiểu đối thủ, tốc độ, bấm
 | Làm gì | Mong đợi | Đã kiểm |
 |---|---|---|
 | Chạm liên tiếp | chuỗi bốn đòn, đòn cuối làm ngã | ✅ |
-| Vuốt tới, lùi, lên, xuống | đòn lao, né lùi, hất, quét chân | ✅ |
+| Vuốt tới, lùi, xuống | lướt tới đánh (xa tới 9 m), lộn bay lùi, quét chân | ✅ |
+| Vuốt lên khi gần, vuốt lên tiếp | hất tung, bay theo đập xuống đất | ✅ |
+| Vuốt lên khi xa, chạm lúc trên cao | nhảy vút gần 3 m, bổ nhào xuống địch | ✅ |
+| Đòn cuối chuỗi, đòn lao trúng | địch văng 4 đến 7 m, trượt đất, có chớp, bụi, tàn ảnh | ✅ |
 | Vuốt rồi giữ; giữ yên | đi; đỡ, thả ra là thôi | ✅ |
 | Bị đánh lúc đang đỡ | không mất máu (đòn nặng lọt ít), tụt Thế; cạn Thế thì vỡ đỡ | ✅ trừ cạn Thế ◐ |
 | «Vật» khi gần, khi cách khoảng 2 m, khi xa | quật; hút lại rồi chưởng; báo lại gần hơn | ✅ |

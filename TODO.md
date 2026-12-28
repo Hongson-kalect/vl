@@ -1690,3 +1690,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-28: Nhân vật 3D: đứng dậy do người chơi chọn (vuốt lùi, vuốt tới, bấm hành động, để yên 2 giây), thử được trên trang xem; bỏ bảng gắn sẵn theo đòn.
 - [2026-12-28] U5 màn đột phá: nền tối + người ngồi thiền cho phá quan và thăng cảnh (ui/dot_pha_man.js/.css, ui/da/toa_thien.webp, t322).
 - 2026-12-28: Nhân vật 3D: trang thử hai người đánh `thu_tran_3d/dau_2nguoi.html` + máy trận `goc_dau.js` (tay không, kiếm; đánh, đỡ, né, vật, ngã, đứng dậy; đối thủ máy). Máy đấu máy 28 trận không lỗi. Chưa nối game, chờ người dùng chơi thử.
+- 2026-12-28: Trang thử hai người đánh bản võ hiệp: lướt, nhảy vút, hất tung rồi bay theo đập xuống, đánh bay xa, hiệu ứng khí (`goc_hieu_ung.js`), áo dài vải thật, nền núi mực. Bỏ nhảy đá. Chờ người dùng chơi thử.
