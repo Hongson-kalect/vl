@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { CHUOI } from './goc_tay.js';
 export const VK = {   // dai: cả vũ khí | s: đốc tới tay phải lúc thủ | trai: đốc tới tay trái
   thuong: { ten: 'Thương', can: 1, dai: 2.10, s: .80, trai: .12, lam: lamThuong },
-  con: { ten: 'Côn', can: 1, dai: 1.72, s: .88, trai: .30, lam: lamCon },
+  con: { ten: 'Côn', can: 1, dai: 1.72, s: .945, trai: .42, lam: lamCon },
   chuy: { ten: 'Chùy', can: 1, dai: 1.18, s: .50, trai: .10, lam: lamChuy },
   chuy_thu: { ten: 'Chủy thủ', dai: .30, lam: lamChuyThu },
   but: { ten: 'Phán quan bút', dai: .25, lam: lamBut },

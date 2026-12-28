@@ -248,3 +248,18 @@ Trang xem, nhóm «Thương». File `goc_can_dai.js`, `goc_vukhi.js`. Phong các
 | Đòn kiếm, đao cũ sau khi đổi `goc_nv.js`, `goc_2d.js` | nối không giật | ✅ kiếm 448 lượt (36 độ), đao 512 lượt (40 độ), kiếm thương đao lẫn nhau 32 lượt |
 | Côn, chùy, chủy thủ, bút, quạt, cung | có hình | ◐ mới xem hình, chưa có đòn |
 | Người dùng xem | | ⬜ |
+
+## Lô 9: côn (2026-12-28)
+Trang xem, nhóm «Côn». File `goc_con.js`; phần chung sửa ở `goc_can_dai.js`, `goc_nv.js` (khuỷu tránh thân, đốc chạm đất).
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Thủ thế, thọc rồi gõ, quay thấp quét chân, chống côn đá, xoay trên đầu quật ngang | đọc ra ý, tay không rời côn | ✅ hai Sonnet soát lượt hai đều cho đạt hoặc đạt tạm |
+| Đánh hai đầu, thọc ra sau, vòng từ đất hất lên | đốc và đầu côn đi hết đường, đầu côn sát đất dưới 6 cm lúc hất | ◐ sửa thêm sau lượt soát hai, mình xem lại bằng ảnh và số đo, Sonnet chưa soát lại |
+| Gạt hai bên rồi đẩy | một bên cao, một bên thấp, đẩy chéo | ◐ như trên |
+| Múa kín hai bên | vai hông xoay theo, tiến hai bước | ✅ đạt tạm; hai bên chưa khác nhau nhiều |
+| Côn không xuyên người | nam và nữ, 30 khung/giây | ◐ còn quẹt nhẹ 1 đến 3 khung ở vài đòn (đuôi côn chạm đùi, ngực, vai) |
+| Khuỷu, bắp tay không lún vào thân | nam và nữ | ✅ ảnh phóng to, Sonnet B xác nhận |
+| Nối đòn côn với nhau, với đi, trúng đòn, lộn | không giật | ✅ 342 lượt, lớn nhất 41 độ (quét chân sang hất); ◐ thọc gõ và thọc sau sang trúng đòn trượt chân 17 đến 26 cm |
+| Đòn thương cũ sau khi sửa phần chung | như trước | ✅ 10 đòn không xiên người, 32 lượt nối 5 độ |
+| Người dùng xem | | ⬜ |

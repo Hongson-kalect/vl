@@ -177,3 +177,14 @@ Người dùng: «Đao nên nặng hơn, do đó dồn lực và quán tính ph�
 - Nhấc gót tại chỗ thì cổ chân phải tiến theo, nếu không mũi chân bị kéo lùi.
 - Rút ngắn đoạn giữ thế sau nhát chém: khai `giu: [từ, tới, tỉ lệ]` trong `goc_dao_rieng.js`.
 - `do_xien.html` có `QT([đòn])` in gọn đoạn xiên người; vũ khí cán bỏ qua cả hai cẳng tay, bàn tay.
+
+## Côn (lô 9, 2026-12-28)
+- Vật xoay nhiều vòng thì đặt bằng TÂM hai tay + GÓC cây (`goc_con.js`), không đặt từng tay: hai tay không dính vào nhau, xoay ba vòng vẫn liền.
+- Tay với chéo qua người thì KHUỶU VÀ BẮP TAY lún vào ngực. Số đo cây côn không báo, một Sonnet nhìn ra. Đã có `tranhThan` trong `goc_nv.js`: tự xoay khuỷu ra ngoài thân (chỉ bật khi `ne: 2`). Đo vũ khí sạch chưa phải là người sạch: phải nhìn cả vai, bắp tay.
+- Bản đầu bị chê 9/10 dù số đo gần sạch. Lý do chung: côn đi sát thân, biên độ nhỏ, người đứng im cho tay làm. Cách chữa: thân xoay theo từng nửa vòng (`ny`, `hy`), lấy đà NGƯỢC hướng đánh trước (thọc sau thì đẩy côn ra trước đã), mỗi đòn có một khung mà cây hiện gần hết chiều dài.
+- Muốn đánh bằng đầu nào thì để đầu đó thò dài (`tr` lớn: đốc dài; `tr` nhỏ: đầu côn dài). Nhát đốc chỉ đọc ra khi đốc thò 1 m.
+- Hất từ đất: đầu côn phải thật sự cách đất dưới 5 cm (CANDO cột `day`), 20 cm là mắt thấy thành «nâng lên».
+- Gạt hai bên trái phải nhìn ngang không phân biệt được: đổi thành một bên cao, một bên thấp.
+- Chống côn xuống đất: khai `tru: 1`, đốc tự chạm đất cho cả nam lẫn nữ.
+- Tay phải không chỉ cây ngược ra sau được khi đã với chéo (lệch 40 độ, cây dựng đứng lên): để tay phải ở trước, chỉ tay trái với ra sau, hai tay cách xa (`kd` .68).
+- Thêm kênh mới vào `goc_can_dai.js` phải nhớ đòn thương không có kênh đó: đo lại cả nhóm thương sau mỗi lần sửa chung.

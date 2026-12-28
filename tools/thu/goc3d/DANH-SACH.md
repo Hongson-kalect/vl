@@ -25,7 +25,7 @@ Chỗ nối do máy trộn từ thế cuối đòn trước sang thế lấy đ�
 | Đao | 17 | 4 | 2 | 1 | 24 | ✅ xong lô 6 (`goc_dao.js`): 17 đòn, đỡ, 2 thế đứng, 7 đòn từ trái thay cho 4 đòn nối, thêm 3 đòn riêng (quấn đầu chém, quét rồi xoay chém, bổ rồi kéo hất). Lô 7 (`goc_dao_rieng.js`): 8 đòn dựng mới; bỏ đâm từ trái, nện cả cây, nhảy chém lên (2 bản), gạt cổ tay, xoay chém bản cũ |
 | Đoản | 14 | 4 | 2 | 1 | 21 | như trên, tầm ngắn hơn |
 | Thương | 16 | 4 | 2 | 1 | 23 | ◐ lô 8 (`goc_can_dai.js`): 10 động tác hai tay dựng mới; bảng 2D chỉ để tham khảo, đòn còn thiếu ở `PHONG-CACH-VU-KHI.md` |
-| Côn | 18 | 4 | 2 | 1 | 25 | cầm hai tay |
+| Côn | 18 | 4 | 2 | 1 | 25 | ◐ lô 9 (`goc_con.js`): 10 động tác hai đầu dựng mới; bảng 2D chỉ để tham khảo |
 | Chùy | 16 | 4 | 2 | 1 | 23 | cầm hai tay, nặng |
 | Cung | 18 | 0 | 2 | 1 | 21 | dây co, mũi tên |
 
