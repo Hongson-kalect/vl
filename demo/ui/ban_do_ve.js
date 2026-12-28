@@ -160,7 +160,8 @@ html.gd #u-khung.co-bdve #u-odo .tt{left:auto;bottom:auto;right:8px;top:114px;wi
 html.gd #u-khung.co-bdve #u-odo .cg{right:112px}
 #u-odo .quanh{position:absolute;left:50%;top:6px;transform:translateX(-50%);display:flex;gap:4px;max-width:min(560px,calc(100% - 560px));overflow-x:auto;scrollbar-width:none;padding:4px;background:rgba(38,32,24,.82);border-radius:8px}
 #u-odo .quanh:empty{display:none}
-html.gd #u-khung #u-odo .quanh button{flex:none;width:76px;height:96px;min-width:0;padding:0;border:1px solid #e9dcbc88;border-radius:4px;background:#e9e9df;position:relative;overflow:hidden}
+html.gd #u-khung #u-odo .quanh button{flex:none;width:76px;height:96px;min-width:0;padding:0;border:2px solid #2e2214;border-radius:4px;background:radial-gradient(ellipse 120% 95% at 50% 45%,#f0e4c6 55%,#cdb88e);position:relative;overflow:hidden}
+#u-odo .quanh button::after{content:"";position:absolute;inset:2px;border:1px solid #96743e;border-radius:2px;pointer-events:none;z-index:2}
 html.gd #u-khung #u-odo .quanh button[data-qh=ban]{border:2px solid #3f8f3a}
 html.gd #u-khung #u-odo .quanh button[data-qh=thu]{border:2px solid #c0291a}
 #u-odo .quanh .mm{position:absolute;left:0;right:0;top:0;height:68px}

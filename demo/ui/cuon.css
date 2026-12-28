@@ -243,7 +243,7 @@ html.cuon-canh #hoi-tham .ds{right:calc(5vw + 370px)}
 html.gd #u-ngan .cu-luoi{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:6px 0}
 html.gd #u-khung #u-ngan .cu-the{position:relative;width:132px;border:0;padding:7px 7px 9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muc);background:linear-gradient(#f3ebd4,#cdbc90);box-shadow:inset 0 0 0 3px #5a4a30,inset 0 0 0 5px #e0d2ac,0 4px 8px #0006}
 html.gd #u-khung #u-ngan .cu-the:hover{transform:translateY(-3px)}
-html.gd #u-ngan .cu-mat{position:relative;width:100%;height:124px;overflow:hidden;background:#e9e0c6}
+html.gd #u-ngan .cu-mat{position:relative;width:100%;height:124px;overflow:hidden;background:radial-gradient(ellipse 120% 95% at 50% 45%,#f0e4c6 55%,#cdb88e);box-shadow:0 0 0 2px #2e2214}
 html.gd #u-ngan .cu-mat .cdp{position:absolute!important;inset:0;width:auto!important;height:auto!important}
 html.gd #u-ngan .cu-the b{width:100%;text-align:center;font:700 13.5px/1.5 Alegreya,serif;color:#f7eed6;background:var(--vet) center/100% 100% no-repeat;white-space:nowrap;overflow:hidden}
 html.gd #u-ngan .cu-the small{font-size:11.5px}
