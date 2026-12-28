@@ -1682,3 +1682,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-28] Chân dung mẫu B: thẻ nền giấy viền nâu (dải người trên bản đồ, thẻ Quan hệ); mặt giữ nguyên.
 - 2026-12-28: Lô 12 và 13: 14 đòn kiếm (37 đến 50) và 6 thân pháp (30 đến 34, 36) học từ Shadow Fight (goc_kiem_a.js, goc_kiem_b.js), hai Sonnet soát hai lượt. Lô 14 đao đã dựng, đang soát. Kế: thương 61 đến 70.
 - 2026-12-28: Lô 14, 15, 16: 10 đòn đao (51 đến 60), 11 đòn thương (61 đến 71), 11 đòn côn (72 đến 82) học từ Shadow Fight; máy rời tay (côn, thương bay khỏi tay rồi bắt lại). Hai Sonnet soát, đã sửa. Kế: vật, quật 20 đến 27, rồi đoản 83 đến 92.
+- [2026-12-28] the_gioi/195: nháp kho cải mệnh 6 lưu phái, bộ, gieo lại; CHỜ người dùng duyệt + 4 câu ở §8, chưa code.
