@@ -1696,3 +1696,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [ ] 197 (2026-12-28): ba agent phản biện bản đồ + đất riêng; hướng chốt = lô trong nút, lưới chỉ trong lô — chờ người dùng duyệt, chưa code.
 - [ ] 198 (2026-12-28): thiết kế đất riêng (công trình, người làm, cơ chế; quán hệ thống không mua được; trại ngoài) — chờ duyệt, chưa code.
 - [ ] 199 (2026-12-28): ba agent hai vòng bổ sung 198 (lõi «bán tin», trộm kho, tháng vắng nhà, tĩnh thất; 198 sai thuế đất/trộm) — chờ duyệt, 3 câu ở §6.
+- [ ] 200 (2026-12-28): thiết kế thị trường (hàng có nguồn, bạc có chỗ đến, giá theo tháng, người mua tự tìm nguồn) — nền thế giới, làm trước đất riêng; thuế đất trong đất thế lực, gác trộm. Chờ duyệt, 3 câu ở §9.
