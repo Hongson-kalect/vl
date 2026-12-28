@@ -19,6 +19,7 @@ Hiện trạng [mã, `he/cai_menh.js`, `du_lieu/cai_menh.json`]:
 
 **Đo đạt** (chạy `ai_thang` / trận tự diễn, cùng nấc, cùng công pháp):
 - Người có bộ 3 thắng người không có cải mệnh 70–80 %.
+- Người lấy 5 chân mệnh thắng người lấy 5 thẻ hiếm không quá 75 %.
 - Giữa sáu lưu phái, mọi cặp nằm trong 35–65 %.
 - Trong một trận, mỗi thẻ đổi luật hiện ít nhất một dòng nhật ký khi nó chạy.
 
@@ -35,7 +36,7 @@ Hiện trạng [mã, `he/cai_menh.js`, `du_lieu/cai_menh.json`]:
 ### 4.1 Ba hạng thẻ
 - **Thường:** các món A, C hiện có (cộng số). Không thuộc phái nào.
 - **Phái (hiếm):** đổi một luật nhỏ hoặc mạnh có điều kiện. Gồm 18 món B cũ chia vào phái (§5.7) và món mới.
-- **Chân mệnh (quý):** đổi lối đánh, luôn **có giá phải trả**. **Không giới hạn số lượng** (người dùng chốt 2026-12-28).
+- **Chân mệnh (quý):** đổi lối đánh, **mạnh thuần, không có giá phải trả** (người dùng chốt 2026-12-28). Không giới hạn số lượng, lấy bao nhiêu cũng cộng được; thẻ này không làm thẻ khác mất tác dụng.
 
 ### 4.2 Ra thẻ
 - Mỗi ranh hiện **6 thẻ** (2 hàng), chọn **1**: 4 thẻ phái hoặc chân mệnh, 2 thẻ thường.
@@ -69,8 +70,8 @@ Nhị: Thế đầu trận +20 điểm. Tam: khi còn Thế trên nửa, miễn 
 | Phản Chấn | H | 20 % sát thương bị đỡ dội lại người đánh | **mới** |
 | Trụ Địa | H | không bị đẩy lùi, choáng giảm một nửa | `khang` |
 | Hậu Phát | H | 4 giây đầu không đánh; sau đó tấn công +35 % tới hết trận | **mới** |
-| Kim Chung | Q | phòng ngự gấp đôi. **Giá:** né tránh bằng 0 | chỉ số |
-| Bất Khuất (cũ) | Q | về 0 khí huyết một lần thì còn 30 %, Thế hồi nửa | **mới** |
+| Kim Chung | Q | phòng ngự +50 % | chỉ số |
+| Bất Khuất (cũ) | Q | về 0 khí huyết một lần thì còn 25 %, Thế hồi nửa | **mới** |
 
 ### 5.2 Huyết Sát — càng nguy càng mạnh
 Nhị: hút máu +5 %. Tam: hạ một người thì sát khí thành 1 % tấn công mỗi 10 điểm trong 6 tháng (trần 15 %).
@@ -81,8 +82,8 @@ Nhị: hút máu +5 %. Tam: hạ một người thì sát khí thành 1 % tấn 
 | Ẩm Huyết (cũ) | H | hút máu +8 % | `hut_mau` |
 | Liệt Sang | H | đòn chí mạng gây chảy máu 3 giây | trạng thái `dot` |
 | Truy Mệnh | H | địch dưới 25 % khí huyết: đòn chắc trúng | `chac` |
-| Huyết Đổi Kình | Q | mỗi đòn đánh mất 3 % khí huyết, sát thương +60 %. **Giá:** tự bào mòn | **mới** |
-| Tử Đấu | Q | tấn công tăng theo khí huyết đã mất, tới +80 %. **Giá:** thua thì không được xin tha | **mới**, `ket_tran` |
+| Huyết Đổi Kình | Q | mỗi đòn đánh trúng thêm sát thương bằng 2 % khí huyết tối đa của mình | **mới** |
+| Tử Đấu | Q | tấn công tăng theo khí huyết đã mất, tới +40 % | **mới** |
 
 ### 5.3 Phong Ảnh — nhanh, né, phản
 Nhị: nhịp đánh nhanh 8 %. Tam: né được thì đòn kế chắc chí mạng.
@@ -93,8 +94,8 @@ Nhị: nhịp đánh nhanh 8 %. Tam: né được thì đòn kế chắc chí m�
 | Lưu Ảnh Bộ | H | 3 giây đầu né tránh gấp đôi | chỉ số có giờ |
 | Liên Hoàn | H | đánh trúng liền 3 đòn thì ra thêm một đòn thường | **mới** |
 | Thoát Thân | H | thua trận thì thoát đi được, không phải xin tha; bị truy sát luôn lẩn được | `ket_tran`, `truy_sat.js` |
-| Vô Ảnh | Q | né tránh +50 % giá trị đang có, mỗi lần né đánh trả ngay. **Giá:** khí huyết tối đa −25 % | **mới** |
-| Khoái Đao Loạn Ma | Q | nhịp đánh nhanh 40 %. **Giá:** mỗi đòn nhẹ đi 20 %, không dùng được chiêu công pháp nặng | nhịp, **mới** |
+| Vô Ảnh | Q | né tránh +25 % giá trị đang có; né được thì 30 % đánh trả ngay | **mới** |
+| Khoái Đao Loạn Ma | Q | nhịp đánh nhanh 20 % | nhịp |
 
 ### 5.4 Phá Thế — đập vỡ thế đỡ
 Nhị: đòn của mình khó bị đỡ hơn 10 điểm. Tam: địch vỡ Thế bị choáng thêm 1 giây.
@@ -105,8 +106,8 @@ Nhị: đòn của mình khó bị đỡ hơn 10 điểm. Tam: địch vỡ Th�
 | Xuyên Tâm (cũ) | H | 15 % sát thương bỏ qua phòng ngự | `xuyen_giap` |
 | Đoạt Khí (cũ) | H | địch vỡ Thế vì mình: hồi 12 % khí huyết | `brkT` |
 | Thừa Hư | H | đánh người đang vỡ Thế: sát thương +50 % | `brkT` |
-| Nhất Lực Giáng Thập Hội | Q | đòn của mình không đỡ được. **Giá:** nhịp chậm 25 % | đường đỡ Thế |
-| Trấn Sơn | Q | đầu trận địch mất nửa Thế. **Giá:** Thế của mình không tự hồi | `batDau`, `hoi` |
+| Nhất Lực Giáng Thập Hội | Q | 35 % đòn của mình không đỡ được | đường đỡ Thế |
+| Trấn Sơn | Q | đầu trận địch mất 30 % Thế | `batDau` |
 
 ### 5.5 Nội Tức — dùng công pháp
 Nhị: nội lực tối đa +20 %. Tam: chiêu đầu tiên mỗi trận không tốn gì.
@@ -117,8 +118,8 @@ Nhị: nội lực tối đa +20 %. Tam: chiêu đầu tiên mỗi trận không
 | Liên Chiêu | H | dùng chiêu xong 30 % không phải chờ hồi | `cd` |
 | Kình Thấu | H | chiêu cùng hành với tâm pháp: sát thương +30 % | `kinh` |
 | Hộ Thể Chân Khí | H | nội lực đỡ thay 25 % sát thương | **mới** |
-| Chu Thiên Bất Tận | Q | hồi chiêu giảm một nửa. **Giá:** đòn thường gần như vô dụng (×0,3) | `cd`, `thuongHs` |
-| Tán Công Nhất Kích | Q | chiêu đầu dồn hết nội lực, sát thương tăng theo lượng dồn. **Giá:** sau đó cạn nội | **mới** |
+| Chu Thiên Bất Tận | Q | hồi chiêu công pháp giảm 25 % | `cd` |
+| Tán Công Nhất Kích | Q | chiêu đầu mỗi trận thêm sát thương theo nội lực đang có, tới +50 % | **mới** |
 
 ### 5.6 Giang Hồ — mạnh ngoài trận
 Nhị: mị lực +8. Tam: mỗi 6 tháng tự biết một tin mật quanh nơi đang ở.
@@ -129,15 +130,15 @@ Nhị: mị lực +8. Tam: mỗi 6 tháng tự biết một tin mật quanh nơi
 | Ngộ Đạo (cũ, nâng) | H | ngộ tính +10, lĩnh hội nhanh 30 % | `ngo`, `linh_hoi` |
 | Đan Thánh | H | luyện đan thành +20 %, có 15 % ra hai viên | `che_tac.js` |
 | Lục Lâm Bằng Hữu | H | qua ổ cướp, cổng chặn không mất tiền | `cong_chan.js`, **mới** |
-| Thiên Sát Cô Tinh | Q | đánh một mình: mọi chỉ số +20 %. **Giá:** không có tuỳ tùng, hộ vệ; hảo cảm khó tăng | **mới** |
-| Danh Chấn | Q | địch yếu hơn hẳn thì tự xin tha, việc thuê trả gấp rưỡi. **Giá:** kẻ thù nhiều lên, không giấu được tung tích | `ket_tran`, `viec_thue.js`, `truy_sat.js` |
+| Thiên Sát Cô Tinh | Q | đánh một mình: mọi chỉ số +12 % | **mới** |
+| Danh Chấn | Q | địch yếu hơn hẳn thì tự xin tha; việc thuê trả thêm 30 % | `ket_tran`, `viec_thue.js` |
 
 ### 5.7 Món cũ còn lại
 - A, C giữ làm thẻ thường. Món R (riêng ranh), Q cảnh giới giữ, xếp vào Nội Tức hoặc Phá Thế theo tác dụng; chia cụ thể lúc làm đợt 1.
 
 ## 6. Trần và NPC
 
-- Phần **cộng phần trăm** vẫn đi qua bảng trần `182` §3.6. Phần **đổi luật** không qua trần; giá phải trả là cái giữ cân bằng.
+- Phần **cộng phần trăm** vẫn đi qua bảng trần `182` §3.6. Phần **đổi luật** và thẻ chân mệnh không qua trần; cân bằng giữ bằng con số vừa phải, vì năm lần chọn có thể ra cả năm chân mệnh. Các phần trăm cùng loại **cộng**, không nhân.
 - NPC chọn qua `CN` như `182` §3.7, thêm lợi khi hoàn thành bộ. Mỗi món khai một hệ số sức cho trận NPC (`ai_thang.js`), đo bằng trận tự diễn chứ không đặt tay.
 - Người chơi xem được thẻ của đối thủ khi đã biết người đó đủ rõ.
 
@@ -162,6 +163,6 @@ Ván đang lưu: thẻ đã chọn giữ nguyên; món bị đổi số thì l�
 ## 8. Đã chốt và còn chờ (2026-12-28)
 
 1. Trận: **đợi trận 3D**.
-2. Chân mệnh: **không giới hạn lẫn nhau** → bỏ «tối đa một». **Còn chờ:** giá phải trả ở §5 có chỗ triệt nhau (Kim Chung đưa né về 0, làm Vô Ảnh vô dụng) — giữ giá hay bỏ.
+2. Chân mệnh: **không giới hạn lẫn nhau** → bỏ «tối đa một». **Bỏ giá phải trả**, chân mệnh mạnh thuần, cộng được hết; số đã hạ (§5).
 3. 6 thẻ chọn 1, gieo lại 2 lần mỗi ranh: **được**.
 4. Phái và món: **nghiên cứu thêm sau**, danh sách §5 chưa chốt.
