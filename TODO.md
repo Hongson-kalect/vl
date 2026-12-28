@@ -1676,3 +1676,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-28: Xem 5 video Shadow Fight trên YouTube, bóc 12 đòn đá, 12 đòn kiếm và xoay, nhịp thật của đòn đập đất bắt côn; đề xuất lô 10 đá, lô 11 kiếm xoay, lô 12 buông vũ khí (HOC-SHADOW-FIGHT.md mục 0, 4). Chưa dựng.
 - [2026-12-28] U2 hành trang: thẻ vật khi rê (ui/the_vat.js), so với món đang dùng, viền theo phẩm.
 - 2026-12-28: Xem nốt toàn bộ vũ khí Shadow Fight 2, danh sách học tập tăng từ 24 lên 120 động tác, đánh số theo 13 nhóm kèm giây video (HOC-SHADOW-FIGHT.md mục 0.7); sửa phần nhịp: chậm là cả trận chạy chậm, không phải lấy đà lâu. Chưa dựng.
+- [2026-12-28] U3 bảng Nhiệm vụ (ui/nhiem_vu_bang.js): đột phá nấc kế + nợ + việc đã nhận, chọn thì chỉ đường.

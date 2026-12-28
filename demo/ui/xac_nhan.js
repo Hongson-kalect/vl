@@ -41,7 +41,7 @@
     hop('Kết quả', dong.map(t => `<p>${UI.esc(t)}</p>`).join('') + `<ul>${doi.map(d => `<li><span>${UI.esc(d[0])}</span><b class="${d[1][0] === '+' ? 'them' : 'bot'}">${d[1]}</b></li>`).join('')}</ul>`, [['Xong']]);
   }
   window.addEventListener('click', e => {
-    const b = e.target.closest && e.target.closest('button'); if (!b || b.disabled || b.closest('#u-xn,#start,#canh_thu,#u-bando,#u-odo') || typeof S === 'undefined' || !S || !S.hero) return;
+    const b = e.target.closest && e.target.closest('button'); if (!b || b.disabled || b.closest('#u-xn,#start,#canh_thu,#u-bando,#u-odo,#u-nvu') || typeof S === 'undefined' || !S || !S.hero) return;
     if (!b.dataset.dongy) {
       const q = cauHoi(b);
       if (q) { e.preventDefault(); e.stopImmediatePropagation(); hop('Xác nhận', `<p>${UI.esc(q)}</p>`, [['Đồng ý', () => { b.dataset.dongy = '1'; b.click(); delete b.dataset.dongy; }], ['Thôi']]); return; }
