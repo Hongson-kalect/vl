@@ -58,9 +58,9 @@
     g.setLineDash([]); g.globalAlpha = 1;
   };
   // tranh và khổ đất (ô ngang × ô cao) của một nơi theo cỡ thế lực; nơi có người ở nhỏ nhất 4 × 3, nơi hoang, trại, căn cứ ngầm nhỏ hơn
-  // (người dùng 2026-12-27; số tạm). ?noi=thang (chính diện), ?noi=cao (chính diện nhìn từ trên): bộ tranh để so
+  // (người dùng 2026-12-27; số tạm). mặc định cao (chính diện nhìn từ trên); ?noi=cheo, ?noi=thang: bộ cũ để so
   const CO = { T1: [8, 6], T2: [7, 5], KDB: [6, 4], T3: [5, 4], T4: [4, 3], VY: [2, 2] }, TRAI = [3, 2];
-  const BO = (/[?&]noi=(thang|cao)/.exec(location.search) || [0, 'cheo'])[1];
+  const BO = (/[?&]noi=(cheo|thang)/.exec(location.search) || [0, 'cao'])[1];
   const anhNoi = k => { const q = BO + '_' + k; let i = ANH[q]; if (!i) { i = ANH[q] = new Image(); i.onload = () => BDO.veSau && BDO.veSau(); i.src = 'ui/noi/' + q + '.webp'; } return i; };
   const kieu = n => [/trại/i.test(n.ten) ? 'trai' : /^(T1|T2|KDB)$/.test(n.tier) ? 'thanh' : n.tier === 'T3' ? 'tran' : n.tier === 'VY' ? (/mộ|miếu|tự|cổ/i.test(n.ten) ? 'mieu' : 'hang') : 'thon', /trại/i.test(n.ten) || n.tier === 'KDB' ? TRAI : CO[n.tier] || CO.T4];
   V.kho = n => kieu(n)[1];
