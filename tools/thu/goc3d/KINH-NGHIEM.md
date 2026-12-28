@@ -198,3 +198,13 @@ Người dùng: «Đao nên nặng hơn, do đó dồn lực và quán tính ph�
 - Đòn đất hai vòng: vòng hai phải thấy chân ĐI theo cung; chân co rồi bỗng duỗi ra thì không ai đọc là quét.
 - Bổ gót phải có nhịp chân giơ cao quá đầu rồi mới rơi. Lộn xong duỗi chân ngang là mất đòn.
 - Nối đòn tay không với đòn kiếm: gọi `khung2` phải nói rõ có cầm kiếm không, để mặc định là hỏng (thiếu `song`).
+
+## Kiếm xoay, thân pháp lộn (lô 12, 13, 2026-12-28)
+- Quay người không thành nhát chém: tay phải dang NGANG (`ux` khoảng -.75, `vx` -.88) và lưỡi gần nằm ngang (v khoảng 10 đến 20). Để v 60 đến 100 thì mũi chúc xuống đất, nhìn như ngồi xoay cầm theo kiếm.
+- Hết vòng quay phải có nhát chốt: vai và hông vặn từ `ny` -35 sang +50, kiếm từ phải sang trái, trong 0,1 giây. Không có thì hai Sonnet đều nói «không thấy chém».
+- Mỗi đòn một dáng kết riêng. Cùng một dáng quỳ giữ kiếm thấp cho sáu đòn là nhìn như một đòn: đổi hướng kiếm, độ cao, thân thẳng hay rạp.
+- Kiếm kéo ra sau người thì góc nhìn bên kia mất kiếm: nâng tay cao hơn lưng để lưỡi lộ ra trên thân.
+- Khuỷu gập đổi chiều (dấu của u trừ v đổi) là bắp tay xoắn 130 độ. Tay phải: giữ u lớn hơn v suốt đòn; tay thẳng cũng phải lệch ít nhất 10 độ. `goc` không dưới 4.
+- Lấy đà đâm: khuỷu kéo hẳn ra sau lưng (u khoảng 170, dang `ux` -.74 để cẳng tay không lún sườn). Chỉ để kiếm ở hông chĩa sẵn là «không có lực».
+- Lăn lùi lấy từ lộn tới chạy ngược thời gian, góc trừ 360: chạm đất đúng luôn, chỉ cần co ngắn đoạn ngồi xuống đầu đòn.
+- Treo lơ lửng quá nửa giây phải nhấp nhô 8 đến 15 cm và tay chuyển động; 4 cm thì nhìn như tượng.

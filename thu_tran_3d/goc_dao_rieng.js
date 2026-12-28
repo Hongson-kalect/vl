@@ -2,7 +2,7 @@
    A1 A2 bắp tay, C1 C2 cẳng tay, K1 K2 lưỡi = [ngang (+ sang phải), cao] độ, tính theo hướng người đang quay (qg). Góc ngang viết liền; cao > 90 = vòng qua đỉnh đầu ra sau.
    hai 0..1 hai tay cầm chuôi | ti 0..1 lòng tay trái tì sống đao, ty chỗ tì dọc lưỡi (m) | lat 0..1 lật lưỡi sắc lên trên | ta 0..1 tay phải theo A C K (0 = theo kênh u v của goc_nga.js) */
 import * as THREE from 'three';
-import { DUNG, LON_TOI, LT, lapKenh, khungKenh, docCong } from './goc_nga.js'; import { nang } from './goc_nang.js';
+import { DUNG, LON_TOI, LT, lapKenh, khungKenh, docCong } from './goc_nga.js'; import { nang } from './goc_nang.js'; import { daoSF } from './goc_dao_sf.js';
 const V3 = (...a) => new THREE.Vector3(...a), RAD = Math.PI / 180, h = (a, e) => V3(-Math.sin(a * RAD) * Math.cos(e * RAD), Math.sin(e * RAD), Math.cos(a * RAD) * Math.cos(e * RAD));
 const VAC = { A1: 48, A2: -48, C1: 14, C2: 48, K1: 158, K2: 48, ta: 1, hai: 0, ti: 0, ty: .40, lat: 0 };
 const D0 = { ...DUNG, rz: .385, rx: -.16, lz: -.367, lx: .16, ...VAC };
@@ -72,6 +72,7 @@ export const RIENG = {
       [.88, { x: .02, z: .20, qg: 364, ...tru(352), rp: 0, dw: 0, ny: 26, y: .64, np: 30, nr: -4, ly: .03, lp: 0, la: 404, lx: .24, lz: -.24 }], [.91, { lx: .22, lz: -.282, ly: 0, la: 408 }], [.94, { qg: 384, dw: -20, ny: 44, np: 38, z: .26, lp: 20, b: 104, f: 40, bx: .36 }], [1.06, { x: .08, y: .62, qg: 394, dw: -36, ny: 58, np: 42, nr: 10, z: .26, lp: 36 }], [1.24, { y: .72, qg: 386, ny: 38, np: 30, dw: -26, nr: 2 }], [1.48, { qg: 367, y: .87, np: 16, ny: 14, lp: 4, dw: -4 }], [1.80, dung(.085, .06, { qg: 360, ra: 352, la: 408 })]],
     [[.16, tay([72, -40], [60, 10], [156, 34])], [.32, tay([96, -34], [112, -12], [164, 10])], [.42, tay([102, -32], [122, -14], [170, 2])], [.52, tay([100, -26], [116, -14], [160, -4])], [.65, tay([100, -32], [116, -14], [160, -10])], [.76, tay([96, -32], [108, -14], [150, -10])], [.82, tay([64, -30], [58, -12], [92, -11])], [.865, tay([32, -35], [16, -18], [38, -9])], [.90, tay([8, -38], [-18, -22], [-8, -8])], [.95, tay([-10, -40], [-46, -24], [-50, -7])], [1.06, tay([-20, -40], [-58, -24], [-88, -6])], [1.20, tay([-18, -40], [-54, -20], [-94, -6])]], veVai(1.34, 1)) },
 };
+Object.assign(RIENG, daoSF({ D0, dung, tay, gop }));
 const DC = {}; for (const id in RIENG) { const g = RIENG[id].giu; if (g) RIENG[id].k = ep(RIENG[id].k, ...g); DC[id] = lapKenh(RIENG[id].k, D0); RIENG[id].T = RIENG[id].k.at(-1)[0]; }
 const TRE = { bap: 0, cang: -.006, luoi: -.014 };
 const quay = (a, b, w) => a.clone().normalize().applyQuaternion(new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(a.clone().normalize(), b.clone().normalize()), w));

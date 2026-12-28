@@ -1680,3 +1680,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-28] Thử 3 mẫu chân dung (khung tròn, nền giấy, vẽ lại) bằng tools/anh/t321_thu_chan_dung.py; chờ chọn, game chưa đổi.
 - 2026-12-28: Lô 10 và 11: 19 đòn đá học từ Shadow Fight (goc_da.js, goc_da_b.js), hai Sonnet soát hai lượt, sửa lật bàn tay và lỗi nối đòn tay không với kiếm; bản thử tốc độ cả trận 100/80/65%, chờ người dùng chọn. Kế: kiếm số 37 đến 50.
 - [2026-12-28] Chân dung mẫu B: thẻ nền giấy viền nâu (dải người trên bản đồ, thẻ Quan hệ); mặt giữ nguyên.
+- 2026-12-28: Lô 12 và 13: 14 đòn kiếm (37 đến 50) và 6 thân pháp (30 đến 34, 36) học từ Shadow Fight (goc_kiem_a.js, goc_kiem_b.js), hai Sonnet soát hai lượt. Lô 14 đao đã dựng, đang soát. Kế: thương 61 đến 70.

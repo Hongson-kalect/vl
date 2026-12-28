@@ -129,32 +129,32 @@ Người dùng chê bản đầu ít (24 đòn), nên đã xem nốt toàn bộ 
 |---|---|---|---|
 | 28 | Bật tường lộn | chạm tường, co người lộn về | 158,5 – 160 |
 | 29 | Chạy lên tường | hai bước trên tường rồi lộn ngược | 167,7 – 169,3 |
-| 30 | Lộn chống tay ra sau | uốn ngửa, tay chống, bật dậy | 146,2 – 147,3 |
-| 31 | Lộn không ra sau | co người lộn trên không | 150 – 151 |
-| 32 | Lộn không tới trước | như trên, về phía trước | 154,8 – 156 |
-| 33 | Lăn lùi | lăn tròn ra sau | 142,4 – 143,5 |
-| 34 | Nhảy cao co gối | né đòn thấp | 151,6 – 152,6 |
+| 30 ✅ | Lộn chống tay ra sau (`tp_chong_sau`) | uốn ngửa, tay chống, bật dậy | 146,2 – 147,3 |
+| 31 ✅ | Lộn không ra sau (`tp_khong_sau`) | co người lộn trên không | 150 – 151 |
+| 32 ✅ | Lộn không tới trước (`tp_khong_toi`) | như trên, về phía trước | 154,8 – 156 |
+| 33 ✅ | Lăn lùi (`tp_lan_lui`) | lăn tròn ra sau | 142,4 – 143,5 |
+| 34 ✅ | Nhảy cao co gối (`tp_nhay_co`) | né đòn thấp | 151,6 – 152,6 |
 | 35 | Xoay mình phóng thẳng | đạp tường, cả người nằm ngang theo mũi vũ khí | 753,3 – 755,9 |
-| 36 | Ngồi thiền bay lên | xoay ngồi kiết già, bay lên, hai kiếm lơ lửng hai bên | 549,2 – 551 |
+| 36 ✅ | Ngồi thiền bay lên (`tp_ngoi_bay`) | xoay ngồi kiết già, bay lên, hai kiếm lơ lửng hai bên | 549,2 – 551 |
 
 **Kiếm (14)**
 
 | Số | Động tác | Cách làm | Giây |
 |---|---|---|---|
-| 37 | Xoay bật nhảy bổ | bước xoay lưng, bật lên, bổ sát đất | 806,7 – 807,7 |
-| 38 | Bổ rồi xoay thấp hai vòng | dưới đất quay tiếp hai nhát quét | 810,3 – 812,4 |
-| 39 | Vòng qua đầu, quét thấp | kiếm vòng sau lưng qua đầu trong lúc quay | 1267,5 – 1268,6 |
-| 40 | Xoay rồi quỳ hất lên | quay lưng, quỳ, kiếm hất dựng, giữ | 1271 – 1272 |
-| 41 | Lao dài đâm thấp | hai bước đà, người rạp theo kiếm | 1259,8 – 1261,3 |
-| 42 | Quay hai vòng rồi hạ chém | người thẳng như trục rồi bất ngờ hạ thấp | 596 – 598 |
-| 43 | Nhảy xoay nằm ngang | thân nằm ngang trên không, chém | 1282,3 – 1283,1 |
-| 44 | Cắm kiếm, lộn qua, bổ tiếp | cắm đất, chống cán lộn người, giật kiếm bổ | 1223,2 – 1224,8 |
-| 45 | Nhảy bổ hai lần liền | bật thấp bổ, bật cao bổ mạnh hơn | 1332,2 – 1334 |
-| 46 | Nhảy xoay, đáp quỳ quét chân | hai nhát, nhát sau sát đất | v3: 63,4 – 65,2 |
-| 47 | Đâm xa, co người, lao rạp qua | đâm, nhảy co, chui thấp qua phía sau địch | 1293 – 1294,6 |
-| 48 | Xoay lướt qua, chém sau lưng | lướt qua bên người địch, kết quay lưng, kiếm dang | 984,8 – 986,8 |
-| 49 | Chuỗi rạp ba nhát | nhảy dang tay, xoay thấp, đâm rạp | 554,6 – 556,1 |
-| 50 | Dang kiếm đâm hai phía | tấn rộng, hai tay mở hết | 981,7 – 982,3 |
+| 37 ✅ | Xoay bật nhảy bổ (`sf_xoay_bo`) | bước xoay lưng, bật lên, bổ sát đất | 806,7 – 807,7 |
+| 38 ✅ | Bổ rồi xoay thấp hai vòng (`sf_bo_xoay_thap`) | dưới đất quay tiếp hai nhát quét | 810,3 – 812,4 |
+| 39 ✅ | Vòng qua đầu, quét thấp (`sf_vong_dau`) | kiếm vòng sau lưng qua đầu trong lúc quay | 1267,5 – 1268,6 |
+| 40 ✅ | Xoay rồi quỳ hất lên (`sf_quy_hat`) | quay lưng, quỳ, kiếm hất dựng, giữ | 1271 – 1272 |
+| 41 ✅ | Lao dài đâm thấp (`sf_lao_dam`) | hai bước đà, người rạp theo kiếm | 1259,8 – 1261,3 |
+| 42 ✅ | Quay hai vòng rồi hạ chém (`sf_truc`) | người thẳng như trục rồi bất ngờ hạ thấp | 596 – 598 |
+| 43 ✅ | Nhảy xoay nằm ngang (`sf_ngang_xoay`) | thân nằm ngang trên không, chém | 1282,3 – 1283,1 |
+| 44 ✅ | Cắm kiếm, lộn qua, bổ tiếp (`sf_cam_lon`) | cắm đất, chống cán lộn người, giật kiếm bổ | 1223,2 – 1224,8 |
+| 45 ✅ | Nhảy bổ hai lần liền (`sf_bo_doi`) | bật thấp bổ, bật cao bổ mạnh hơn | 1332,2 – 1334 |
+| 46 ✅ | Nhảy xoay, đáp quỳ quét chân (`sf_nhay_quy_quet`) | hai nhát, nhát sau sát đất | v3: 63,4 – 65,2 |
+| 47 ✅ | Đâm xa, co người, lao rạp qua (`sf_dam_rap`) | đâm, nhảy co, chui thấp qua phía sau địch | 1293 – 1294,6 |
+| 48 ✅ | Xoay lướt qua, chém sau lưng (`sf_luot_lung`) | lướt qua bên người địch, kết quay lưng, kiếm dang | 984,8 – 986,8 |
+| 49 ✅ | Chuỗi rạp ba nhát (`sf_ba_rap`) | nhảy dang tay, xoay thấp, đâm rạp | 554,6 – 556,1 |
+| 50 ✅ | Dang kiếm đâm hai phía (`sf_dang_kiem`) | tấn rộng, hai tay mở hết | 981,7 – 982,3 |
 
 **Đao (10)**: lấy từ rìu, đao bản, đại kiếm
 

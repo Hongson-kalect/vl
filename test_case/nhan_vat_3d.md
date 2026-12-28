@@ -274,3 +274,15 @@ Mở `xem_dong_tac.html`, nhóm «Đá quét, đá bay, đá lộn (lô 10)» v�
 | Bàn tay không lật | xoay dưới 40 độ mỗi 1/120 giây | ✅ lớn nhất 38 |
 | Nối đá với đá, với kiếm, đi, đấm, trúng đòn | không lỗi, không giật | ✅ 1178 lượt không lỗi; ◐ quét hai vòng rồi trúng đòn nhẹ trượt chân 60 cm |
 | Người dùng xem | | ⬜ |
+
+## Kiếm, thân pháp lô 12 và 13 (2026-12-28)
+
+Mở `xem_dong_tac.html`, nhóm «Kiếm xoay, kiếm lao (lô 12)» và «Kiếm rạp, thân pháp lộn nhảy (lô 13)».
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Xem 20 đòn, nam và nữ | đọc ra đòn, mỗi đòn một dáng kết | ✅ hai Sonnet soát hai lượt; bảy đòn sửa sau lượt hai mình xem lại từng khung |
+| Kiếm không xiên người | 0 mm | ✅ cả nam lẫn nữ |
+| Bàn tay, cẳng tay không lật | dưới 45 độ mỗi 1/120 giây | ◐ còn 5 đòn 50 đến 80 lúc vung nhanh |
+| Nối với kiếm, đao, thương, đấm, đá, trúng đòn | không lỗi | ✅ 320 lượt nam; ◐ trúng đòn giữa cú lộn thì chân trượt tới 30 cm |
+| Người dùng xem | | ⬜ |

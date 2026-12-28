@@ -3,7 +3,7 @@
    Kênh: x y z hông (đơn vị chiều dài chân) | hp np dp cúi hông, ngực, đầu (độ, + = cúi, -90 = nằm ngửa) | hy ny dw xoay | hr nr dr nghiêng | dq đầu xoay quanh cổ
    chân R / L: rz ry rx cổ chân, rp nhấc gót, ra hướng mũi; rw 0..1 = theo góc đùi rd + gập gối rg (góc 2D: 0 trước, 90 xuống, -90 lên, 180 sau)
    tay phải: u v góc bắp, cẳng; ux vx phần ngang; goc kiếm so với cẳng tay; ph 1 = kiếm nằm ngang chĩa phải, -1 = ngang trước người chĩa trái | tay trái: b f bx fx | om 0..1 tay trái ôm bụng | nt nắm tay trái, nu 0..1 ngửa bàn tay trái | pn độ chếch lưỡi khi ph = -1 | qg xoay cả người trừ chỗ đặt bàn chân (độ, + = sang trái) | nam 0..1: thân tự nằm lên mặt đất (goc_nv.js) */
-import * as THREE from 'three';
+import { kiemKeyA } from './goc_kiem_a.js'; import { kiemKeyB } from './goc_kiem_b.js'; import * as THREE from 'three';
 import { daKey, NAM_, SAI, LEN } from './goc_da.js'; import { daKeyB } from './goc_da_b.js';
 const V3 = (...a) => new THREE.Vector3(...a), Q = () => new THREE.Quaternion(), RAD = Math.PI / 180, kep = (x, a, b) => Math.min(b, Math.max(a, x)), em = x => (x = kep(x, 0, 1), x * x * (3 - 2 * x));
 const eul = (a, b, c) => Q().setFromEuler(new THREE.Euler(a * RAD, b * RAD, c * RAD, 'YXZ')), tia = (a, n) => { const m = Math.sqrt(Math.max(0, 1 - n * n)); return V3(n, -Math.sin(a * RAD) * m, Math.cos(a * RAD) * m); };
@@ -135,7 +135,7 @@ const KEY = {
 };
 
 KEY.tr_lon.k = LON_K(KEY.tr_bat.k);
-Object.assign(KEY, daKey({ DUNG, dungO, quay180, QUAY, CHONG_DAY: KEY.tr_chong.k }), daKeyB({ DUNG, dungO, vong360, NAM_, SAI, LEN }));   // đá bay, quét, lộn: goc_da.js
+Object.assign(KEY, daKey({ DUNG, dungO, quay180, QUAY, CHONG_DAY: KEY.tr_chong.k }), daKeyB({ DUNG, dungO, vong360, NAM_, SAI, LEN }), kiemKeyA({ DUNG, dungO, vong360 }), kiemKeyB({ DUNG, dungO, vong360, LON_TOI, LT }));   // đá bay, quét, lộn: goc_da.js
 KEY.quay_nguoi.k = [...QUAY, [.76, { dw: 44, ny: 14, y: .92, np: 10 }], [.90, { dw: -34, ny: -10, y: .905, np: 16 }], [1.0, quay180(DUNG, CQ)], ...QUAY.slice(1).map(([t, o]) => [t + 1.0, quay180(o, CQ)])];
 { const A = -82 * RAD, c = Math.cos(A), sn = Math.sin(A), S1 = 1.38, LX = S1 * sn, LZ = S1 * c, cham = sg => ({ x: (S1 + .04) * sn + sg * .11 * c, z: (S1 + .04) * c - sg * .11 * sn }), R = cham(-1), L = cham(1), K = KEY.lon_ngang.k = [];   // đi về bên phải (x âm): xoay hông sang, lộn, hai chân đáp theo hướng lộn rồi lần lượt bước về thế thủ
   for (const [t, o] of LON_TOI) { if (t > .70) break; const r = { ...o }, z = (o.z || 0) * .92; for (const q of ['rz', 'lz', 'ly', 'ry', 'lp', 'rp']) if (t > .4) delete r[q]; if (t && 'z' in o) { r.x = z * sn; r.z = z * c; } if (t === .10) r.qg = -46; if (t === .19) r.qg = -80;
