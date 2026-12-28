@@ -14,15 +14,21 @@
   const dsVat = o => Object.entries(o || {}).map(([id, n]) => `${TN.nl[id].t} ×${n}`).join(', ');
   const dong2 = (a, b) => `<div class="cnp-dong"><span>${a}</span><b>${b}</b></div>`;
 
+  // thẻ người cùng kiểu dải «người đang ở đây»: chân dung + tên trong khung, số liệu để ngoài khung
+  const khungNg = p => `<span class="cnp-the"><span class="mm">${window.cdFull ? `<span class="cdp" data-cd="${p.id}" data-k="bust"></span>` : ''}</span><b>${p.ten}</b></span>`;
+  const cot = (khung, ghi) => `<div class="cnp-cot">${khung}${ghi ? `<small>${ghi}</small>` : ''}</div>`;
+  const trongNg = (thuoc, dau) => `<button class="cnp-the cnp-trong" ${thuoc}><s>${dau}</s></button>`;
   function theNguoi(h) {
-    const p = NPCS[h.lam];
-    if (p && !p.chet) return `<div class="cnp-nguoi"><span class="mm">${window.cdFull ? `<span class="cdp" data-cd="${p.id}" data-k="bust"></span>` : ''}</span><b>${p.ten}</b><small>${V.cham(h) ? t('nguoi.cham', { n: V.cham(h) }) : ''}</small></div>`;
-    if (h.nc === 'lam') return `<div class="cnp-nguoi"><b>${t('nguoi.minh')}</b></div>`;
+    const p = NPCS[h.lam], cham = V.cham(h) ? t('nguoi.cham', { n: V.cham(h) }) : '';
+    if (p && !p.chet) return cot(khungNg(p), cham);
+    if (h.nc === 'lam') return cot(khungNg({ id: 'nc', ten: S.hero.ten }), `${t('nguoi.minh')}<br>${cham}`);
     const bang = window.TBANG && TBANG.bang(S.nhaO, 'lam');
-    if (bang) return `<button class="cnp-nguoi cnp-trong" data-thue><s>${bang.don.length || '…'}</s><small>${t('nguoi.cho')}</small></button>`;
+    if (bang) return cot(trongNg('data-thue', bang.don.length || '…'), t('nguoi.cho'));
     const tb = DD_ACT.find(a => a.k === 'nha_thue'), duoc = tb && tb.ok(NODE[S.node].dd ? NODE[S.node] : { id: 'nha_rieng' });
-    return `<button class="cnp-nguoi cnp-trong" data-thue ${duoc ? '' : 'disabled'}><s>+</s><small>${t('nguoi.thue')}</small></button>`;
+    return cot(trongNg(`data-thue ${duoc ? '' : 'disabled'}`, '+'), t('nguoi.thue'));
   }
+  const theMoi = q => q ? cot(khungNg(q), `${t('moi.co', { n: CF.moiHan })}<span data-cho="moi"></span>`)
+    : cot(trongNg('data-moi', '+'), `${t('moi.chua')}<span data-cho="moi"></span>`);
   function theO(h, i, sel) {
     const d = CF.dat ? V.dat(h, i) : null, c = (h.o || [])[i];
     let than = `<s>+</s><small>${t('o.gieo')}</small>`;
@@ -41,12 +47,13 @@
       <aside><img src="anh_nen/dd/duoc_vien.webp" alt=""><h4>${t('vuon.ten')}</h4>
         ${dong2(t('vuon.so_o'), n)}${dong2(t('vuon.tay'), t('vuon.bac', { b: V.tay(h) }))}${dong2(t('vuon.hat'), dsVat(h.hat) || t('het'))}${dong2(t('vuon.kho'), dsVat(h.duoc) || t('trong'))}</aside>
       <section><div class="cnp-hang"><div><h5>${t('nguoi')}</h5>${theNguoi(h)}</div>
-        <div><h5>${t('moi')}</h5><div class="cnp-moi"><b>${q ? q.ten : t('moi.chua')}</b>${q ? `<small>${t('moi.co', { n: CF.moiHan })}</small>` : ''}<p data-cho="moi"></p></div></div></div>
+        <div><h5>${t('moi')}</h5>${theMoi(q)}</div></div>
         <h5>${t('o')}</h5><div class="cnp-luoi">${Array.from({ length: n }, (_, i) => theO(h, i, sel)).join('')}</div>
         ${CF.dat ? `<h5>${t('o.chon', { i: sel + 1 })}</h5><div class="cnp-nut" data-cho="o"></div>` : ''}
         <h5>${t('ca_vuon')}</h5><div class="cnp-nut" data-cho="vuon"></div></section></div>`;
     const dat = (cho, lenh) => { const o = man.querySelector(`[data-cho="${cho}"]`), b = goc.get(lenh); if (!o || !b) return; b.className = 'cnp-b' + (lenh === 'vgieo' ? ' son' : ''); b.onclick = () => { NHA.lam(lenh); ve(); }; o.appendChild(b); };
     dat('moi', 'vmoi'); dat('moi', 'vbo');
+    const tm = man.querySelector('[data-moi]'); if (tm) tm.onclick = () => { NHA.lam('vmoi'); ve(); };
     dat('o', 'vbon');
     const doi = [...goc.keys()].filter(k => /^vdoi:/.test(k)), oNut = man.querySelector('[data-cho="o"]');
     if (oNut && doi.length) oNut.insertAdjacentHTML('beforeend', `<span class="cnp-nhan">${t('o.doi')}</span>`);

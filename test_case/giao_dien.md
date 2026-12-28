@@ -271,6 +271,8 @@ Mở: ở nhà mình có vườn, bấm «Làm vườn» (thay hộp nút cũ, C
 | Ô «+ Treo bảng thuê» | Mở «Bảng tuyển gia đinh»; treo rồi thì thẻ ghi «Đang treo bảng» (hoặc số đơn) | ✅ |
 | Có người làm | Thẻ có chân dung, «chăm n ô», vườn thêm ô | ✅ (gán thẳng, chưa thuê qua đơn) |
 | 812×375 | Hai cột cuộn riêng, không lộ thanh cuộn | ✅ |
-| Tìm mối, thôi mối, lấy vào túi, mở thêm ô, sang tháng thu hoạch | Như mã vườn cũ | ⬜ |
+| Người làm, mối hàng | Thẻ chân dung + tên như dải «người đang ở đây»; số liệu, nút nằm ngoài khung; ô «+» ở mối hàng là «Tìm mối» | ✅ |
+| Tìm mối | Người làm mối hiện thành thẻ | ✅ |
+| Thôi mối, lấy vào túi, mở thêm ô, sang tháng thu hoạch | Như mã vườn cũ | ⬜ |
 
 Chưa làm: trọ, xưởng, nhà ở, công trình NPC (bước 2–4); dải chuyển công trình ở đáy hiện từ bước 2.
