@@ -1,5 +1,7 @@
 # 198 — Đất riêng: công trình, người làm, cơ chế (chờ duyệt)
 
+> Chỗ sai và cơ chế bổ sung: xem `199` (2026-12-28).
+
 2026-12-28. Tiếp `197`, thay `196`. Chưa code. **Mọi con số là tạm** (vào `CF` khi làm), trừ số ghi «đang có».
 
 ## 1. Chốt nền
