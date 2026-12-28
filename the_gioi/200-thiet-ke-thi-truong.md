@@ -168,3 +168,28 @@ Cách đo: `demo/he/do_dong_bac.js`, cùng ba làng, 36 tháng, tính 24 tháng 
 3. Bán đồ phải có quỹ người mua (đúng §2), hết quỹ thì ngừng mua.
 4. Bạc đọng ở ngân khố và tiền trang cần chỗ tiêu: thu mua, đơn đặt, đoàn hàng (`180`) chính là chỗ đó.
 5. Sửa nhỏ, chưa làm: bạc của người chết không về ai.
+
+## 13. Đo thu chi người kẹt đại cảnh giới 3 (2026-12-28, chưa sửa luật)
+
+Cách đo: hai làng (12, 31), tháng 25–36. Đầu mỗi tháng chọn người đại 3 đang kẹt bình cảnh mà món rẻ nhất **đang có hàng trong 3 bước đường** đắt hơn bạc trừ 3 tháng cơm; ghi mọi lần cộng, trừ bạc của họ trong tháng đó theo dòng mã.
+
+| | Làng 12 | Làng 31 |
+|---|---|---|
+| Lượt người·tháng / số người | 47 / 17 | 55 / 22 |
+| Số tháng kẹt, trung vị | 2 | 2 |
+| Bạc trong túi, trung vị | 117 | 157 |
+| Giá món rẻ nhất có hàng | 179 | 835 |
+| Đủ tiền nếu món rẻ nhất (mọi loại) có hàng | 7 / 47 | 20 / 55 |
+
+Mỗi người mỗi tháng (bạc, khoảng theo hai làng):
+
+| Thu | | Chi | |
+|---|---|---|---|
+| Đi làm (sau hệ số 0,45) | 140–175 | Ăn, ở | 60–85 |
+| Bảng việc | 130–175 | Mua vật, đan | 45–100 |
+| Bán đồ hái săn | 30–55 | Phòng tu | 37–42 |
+| Khác | khoảng 25 | Chữa thương và khác | 30–50 |
+
+Ròng dương khoảng 125–135 bạc mỗi tháng.
+
+Đọc ra: phần lớn là đang để dành, không phải túng kéo dài. Ở làng 31, hơn một phần ba lượt kẹt là do món rẻ không có hàng quanh đó (vấn đề nguồn cung), đẩy giá phải trả lên nhiều lần. Con số «khoảng 1.000 bạc» ở lần đo trước không lặp lại ở làng 12; lần đó đo trước khi có mức độ cần tiền.
