@@ -2,6 +2,7 @@
    kx ky kz = điểm giữa hai tay, tính từ giữa hông (đơn vị chiều dài chân, theo hướng người quay qg) | ke = góc cao của đầu côn (0 chĩa địch, 90 dựng lên, 180 ra sau, 270 = -90 chúc xuống; xoay mấy vòng cũng được)
    ka = góc ngang (+ sang trái) | kd = khoảng cách hai tay | tr = từ đốc tới tay trái (m): .66 là nắm giữa cây, .15 là nắm sát đốc để lấy tầm | wl tay trái có bám không */
 import { DUNG } from './goc_nga.js'; import { RIENG } from './goc_dao_rieng.js';
+import { conSF } from './goc_con_sf.js';
 const RAD = Math.PI / 180, cn = (kx, ky, kz, ka, ke, o = {}) => ({ kx, ky, kz, ka, ke, ...o });
 const THU = cn(.13, .30, .36, -34, 36, { kd: .62, tr: .47 });   // cầm chia ba, cây chéo ngang trước thân (thương thì đốc ở hông, mũi chĩa địch)
 export const D0C = { ...DUNG, y: .86, np: 9, hp: 5, hy: 26, ny: 34, dw: 4, dp: 2, rz: .44, rx: -.12, lz: -.42, lx: .16, la: 60, ra: -4, wl: 1, tru: 0, ...THU };
@@ -57,4 +58,5 @@ export const CON = {
     [[0, D0C], [.10, { y: .87, z: -.04, ny: 4, hy: 14, ...cn(-.10, .44, .44, -52, 62, { kd: .50, tr: .56 }) }], [.19, { y: .74, z: -.08, ny: 66, hy: 40, np: 14, x: .05, nr: 6, dw: -14, lp: 0, rp: 8, ...cn(.34, .60, .60, 20, 58, { kd: .48, tr: .50 }) }], [.25, { y: .72, ny: 72, ...cn(.40, .60, .58, 26, 52) }], [.33, { y: .84, ny: 30, hy: 20, dw: 0, rp: 0, ...cn(.0, .66, .74, 2, 24, { kd: .34, tr: .24 }) }], [.41, { y: .72, z: -.02, ny: -42, hy: -14, np: 14, x: -.05, nr: -6, dw: 18, lp: 18, ...cn(-.42, .42, .50, 10, -40, { kd: .42, tr: .62 }) }], [.47, { y: .70, ny: -48, ...cn(-.46, .40, .48, 14, -46) }],
       [.60, { y: .78, z: -.14, x: 0, nr: 0, ny: -4, hy: 4, dw: 0, np: 0, lp: 0, rp: 14, ...cn(-.08, .52, .54, -66, 20, { kd: .58, tr: .50 }) }], [.535, cn(-.28, .48, .76, -16, -22, { kd: .40, tr: .22 })], [.65, { rz: .60, ry: .10, rp: 4, z: -.02 }], [.71, { y: .70, z: .34, np: 24, hp: 12, ny: 4, hy: 8, rz: .94, ry: 0, rp: 0, lp: 46, ...cn(-.02, .58, .74, -62, 34, { kd: .64, tr: .58 }) }], [.80, { y: .70, z: .36, ...cn(-.02, .58, .75, -62, 34) }], [.96, { y: .80, np: 12, hp: 6, ny: 24, hy: 20, lz: -.42, ly: 0, lp: 24, ...cn(.06, .42, .50, -48, 32, { kd: .62, tr: .50 }) }], [1.05, { lz: -.20, ly: .06 }], [1.14, { lz: .0, ly: 0, lp: 0 }], [1.38, dung(.42)]]) },
 };
+Object.assign(CON, conSF({ D0C, dung, cn, gop }));   // lô 16
 for (const id in CON) { CON[id].vk = 'con'; CON[id].ne ??= 2; }   // ne 2: goc_nv.js đẩy cán ra khỏi thân, đầu, chân theo hướng NGẮN NHẤT (thương thì chỉ đẩy ra trước)

@@ -2,7 +2,7 @@
    P = tay phải (tay trước), G = tay trái (tay sau, giữ gần đốc) = [x (+ sang trái), y, z (+ phía địch)], tính từ giữa hông, đơn vị chiều dài chân, theo hướng người đang quay (qg).
    Cán đi qua hai tay: hai tay xa nhau = cán rút về, hai tay chụm lại = cán trượt qua tay trước lao ra. tr: đốc tới tay trái (m) | wl 0..1 tay trái có bám cán không (0 thì G chỉ còn là điểm ngắm) */
 import * as THREE from 'three';
-import { DUNG, lapKenh, khungKenh, docCong } from './goc_nga.js'; import { nang } from './goc_nang.js'; import { RIENG } from './goc_dao_rieng.js'; import { VK } from './goc_vukhi.js'; import { CON, D0C } from './goc_con.js';
+import { DUNG, lapKenh, khungKenh, docCong } from './goc_nga.js'; import { nang } from './goc_nang.js'; import { RIENG } from './goc_dao_rieng.js'; import { VK } from './goc_vukhi.js'; import { CON, D0C } from './goc_con.js'; import { thuongSF } from './goc_thuong_sf.js';
 const V3 = (...a) => new THREE.Vector3(...a), Q = () => new THREE.Quaternion(), RAD = Math.PI / 180, kep = (x, a, b) => Math.min(b, Math.max(a, x));
 const tay = (p, g, o = {}) => ({ px: p[0], py: p[1], pz: p[2], gx: g[0], gy: g[1], gz: g[2], ...o });
 const THU = tay([.10, .20, .50], [.24, .10, -.22]);
@@ -58,7 +58,7 @@ export const CANDAI = {
     [[0, D0], [.12, { y: .84, ny: 30, hy: 20 }], [.24, { y: .88, ny: 8, hy: 10, np: 2, dp: -10 }], [.30, { y: .89, np: 0 }], [.35, { y: .70, z: -.07, np: 14, hp: 10, dp: 0, lp: 10 }], [.40, { y: .62, z: -.10, np: 22, hp: 16 }], [.46, { y: .68, np: 16 }], [.53, { y: .61, np: 24, z: -.11 }], [.60, { y: .63, np: 22 }], [.60, { y: .60, np: 25, z: -.12 }], [.69, { y: .93, z: .10, np: 10, hp: 6, dp: -4, ny: 8, lp: 30 }], [.76, { y: .92, z: .11, np: 12, lp: 32 }], [.90, { y: .88, z: .03, np: 8, ny: 34, lp: 10 }], [1.10, D0]],
     [[.12, tay([-.14, .70, .50], [.34, .60, .36], { tr: .30 })], [.23, tay([-.34, 1.20, .30], [.34, 1.18, .30], { tr: .55 })], [.30, tay([-.35, 1.28, .28], [.35, 1.26, .28], { tr: .56 })], [.35, tay([-.36, 1.16, .32], [.36, 1.13, .32])], [.40, tay([-.37, 1.08, .36], [.37, 1.05, .36])], [.46, tay([-.36, 1.17, .33], [.36, 1.14, .33])], [.53, tay([-.37, 1.07, .37], [.37, 1.04, .37])], [.60, tay([-.38, 1.03, .34], [.38, 1.0, .34], { tr: .56 })], [.65, tay([-.37, 1.21, .32], [.36, 1.19, .32], { tr: .56 })], [.70, tay([-.35, 1.22, .42], [.35, 1.20, .42], { tr: .55 })], [.755, tay([-.42, .98, .60], [.24, 1.20, .42], { tr: .50 })], [.82, tay([-.28, .64, .66], [.31, .82, .30], { tr: .38 })], [.91, tay([-.04, .52, .58], [.30, .38, .12], { tr: .24 })], [1.0, tay([.08, .28, .50], [.25, .16, -.16], { tr: .14 })]]) },
 };
-Object.assign(CANDAI, CON);   // côn: tâm + góc cây, xem goc_con.js
+Object.assign(CANDAI, CON, thuongSF({ D0, dung, tay, gop, NHE, NANG_ }));   // côn: tâm + góc cây, xem goc_con.js
 // tâm + góc -> chỗ hai tay nắm
 const haiTay = (x, y, z, a, e, d) => { a *= RAD; e *= RAD; const k = V3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)).multiplyScalar(d / 2), c = V3(x, y, z); return [c.clone().add(k), c.sub(k)]; };
 const THUC = { con: haiTay(D0C.kx, D0C.ky, D0C.kz, D0C.ka, D0C.ke, D0C.kd) }, thuTay = vk => THUC[vk] || [V3(THU.px, THU.py, THU.pz), V3(THU.gx, THU.gy, THU.gz)];
@@ -69,8 +69,11 @@ function ganTay(r, C) { const K = C.P.clone().sub(C.G).normalize(), v = (x, y, z
 function goc(id, ai, t) {
   const C = DC[id], g = (q, d = 0) => docCong(C[q], t + d), r = khungKenh(C, t, ai === 'nu' ? .95 : 1, false), Y = Q().setFromAxisAngle(V3(0, 1, 0), g('qg') * RAD), o = d => V3(g(d + 'x', -.004), g(d + 'y', -.004), g(d + 'z', -.004)).applyQuaternion(Y);
   const [P, G] = CON[id] ? haiTay(...['kx', 'ky', 'kz', 'ka', 'ke', 'kd'].map(q => g(q, -.004))).map(p => p.applyQuaternion(Y)) : [o('p'), o('g')];
-  const wl = kep(g('wl'), 0, 1), b = r.tay.Left; ganTay(r, { w: 1, P, G, ne: CANDAI[id].ne, tru: CON[id] ? g('tru') : 0, tr: g('tr'), wl, k: CANDAI[id].khuyu && V3(...CANDAI[id].khuyu).applyQuaternion(r.qn) }); if (wl < 1) for (const q of ['u', 'v']) r.tay.Left[q] = b[q].clone().normalize().lerp(r.tay.Left[q], wl).normalize(); r.vk = CANDAI[id].vk; return r;
+  const wl = kep(g('wl'), 0, 1), wp = C.wp ? kep(g('wp'), 0, 1) : 1, b = r.tay.Left, bp = r.tay.Right; ganTay(r, { w: wp, P, G, ne: CANDAI[id].ne, tru: CON[id] ? g('tru') : 0, tr: g('tr'), wl, k: CANDAI[id].khuyu && V3(...CANDAI[id].khuyu).applyQuaternion(r.qn) }); if (wl < 1) for (const q of ['u', 'v']) r.tay.Left[q] = b[q].clone().normalize().lerp(r.tay.Left[q], wl).normalize(); if (wp < 1) for (const q of ['u', 'v']) r.tay.Right[q] = bp[q].clone().normalize().lerp(r.tay.Right[q], wp).normalize();
+  if (C.roi) { const w = kep(g('roi', -.004), 0, 1); if (w > .001) { const a = g('oa') * RAD, e = g('oe') * RAD; r.roi = { w, buong: 1 - wp, P: V3(g('ox'), g('oy'), g('oz') * (ai === 'nu' ? .95 : 1)), K: V3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)) }; } }   // rời tay: cây tự bay, P = tâm cây tính từ chỗ đứng, oe oa = góc như ke ka
+  r.vk = CANDAI[id].vk; return r;
 }
+export const tronRoi = (a, b, w) => !a && !b ? undefined : !a ? { ...b, w: b.w * w } : !b ? { ...a, w: a.w * (1 - w) } : { w: a.w + (b.w - a.w) * w, buong: a.buong + (b.buong - a.buong) * w, P: a.P.clone().lerp(b.P, w), K: a.K.clone().lerp(b.K, w).normalize() };
 export const khungCanDai = (id, ai, t) => { const D = CANDAI[id], x = kep(t, 0, D.T); return D.yen ? goc(id, ai, x) : nang('can_' + id + ai, D.T, u => goc(id, ai, u), x, goc(id, ai, x), D.N); };
 // động tác chung (đi, trúng đòn...) khi đang cầm vũ khí cán: w 1 = hai tay thủ thế, 0 = một tay phải giữ giữa cán
 export function theCan(r, w, vk) { r.vk = vk; if (w <= 0) return r; const Y = Q().setFromAxisAngle(V3(0, 1, 0), 40 * RAD * w), Yh = Q().setFromAxisAngle(V3(0, 1, 0), 22 * RAD * w), W = r.tay; r.qn = r.qn.clone().premultiply(Y); r.qh = r.qh.clone().premultiply(Yh); const [P, G] = thuTay(vk); ganTay(r, { w, P, G, tr: VK[vk].trai, wl: 1 });

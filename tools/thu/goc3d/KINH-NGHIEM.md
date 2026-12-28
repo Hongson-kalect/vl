@@ -208,3 +208,19 @@ Người dùng: «Đao nên nặng hơn, do đó dồn lực và quán tính ph�
 - Lấy đà đâm: khuỷu kéo hẳn ra sau lưng (u khoảng 170, dang `ux` -.74 để cẳng tay không lún sườn). Chỉ để kiếm ở hông chĩa sẵn là «không có lực».
 - Lăn lùi lấy từ lộn tới chạy ngược thời gian, góc trừ 360: chạm đất đúng luôn, chỉ cần co ngắn đoạn ngồi xuống đầu đòn.
 - Treo lơ lửng quá nửa giây phải nhấp nhô 8 đến 15 cm và tay chuyển động; 4 cm thì nhìn như tượng.
+
+## Đao, thương, côn học từ Shadow Fight (lô 14 đến 16, 2026-12-28)
+- Bổ hai tay: giữ hai tay tới lúc chạm rồi mới buông; buông sớm nhìn như một tay ném đao.
+- Tay tì sống đao: tay phải phải co, đao gần ngực. Tay phải duỗi hết là tay trái với không tới, lòng bàn tay trôi về chuôi. Đo khoảng cách khớp giữa bàn tay tới trục lưỡi: 5 đến 9 cm là chạm.
+- Bắp và cẳng gần song song thì khuỷu lật: tách hai hướng ít nhất 10 độ.
+- «Gánh» là đao nằm sau vai phải, một tay. Giơ hai tay quá đầu thì đọc ra lấy đà bổ tiếp.
+- Thương, côn đổi bên: đưa tâm cây RA TRƯỚC (kz .6 đến .75) rồi mới xoay góc; xoay tại chỗ sát bụng thì đốc quét xuyên người.
+- Côn quét sát đất: đổi góc ngang `ka`, giữ `ke` khoảng -12. Đổi `ke` qua 270 thì cây cắm thẳng xuống đất.
+- Rời tay: lúc bắt thì cầm giữa cây (`GIUA`) để tâm cây trùng giữa hai tay; cho hai tay vươn tới trước 0,1 giây, `roi` về 0 trong 0,05 giây.
+- Gán đòn mới vào bảng TRƯỚC vòng đặt loại vũ khí, không thì đòn cầm nhầm kiếm mà không báo lỗi.
+- Đứng im sau đòn quá 0,35 giây là cả hai người soát đều chê; ép đoạn giữ còn khoảng 0,3.
+- Côn nhảy cóc trong một khung: tay phải nắm xuôi, không cầm được cây chúc ngược ra sau. Đổi đường: đưa đầu côn vòng qua TRÊN đầu, hoặc nắm gần giữa cây (tr .6 đến .7) khi cây đi qua phương đứng. Đo bằng quãng đầu côn đi mỗi 1/120 giây: quá 60 cm là nhảy.
+- Cắm cây làm trụ: bật `roi` ngay lúc cắm (tay vẫn bám) thì gốc cây đứng yên tuyệt đối; để cây theo tay thì gốc trượt 40 cm.
+- Quét chân: `rw 1, rd 17, rg 2`, hông .38. `rd` 70 là chân gần thẳng đứng, nhìn như ngồi xổm xoay.
+- `oy` tính cao hơn đất khoảng 0,1 (mốc là cổ chân): cây nằm đất đặt oy -.09, dựng đứng đặt .85.
+- Chờ đón cây mà bước: chân nào bước phải có khung chạm đất rồi chân kia mới nhấc, không thì người lướt trên không.

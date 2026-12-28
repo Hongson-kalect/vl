@@ -160,48 +160,48 @@ Người dùng chê bản đầu ít (24 đòn), nên đã xem nốt toàn bộ 
 
 | Số | Động tác | Cách làm | Giây |
 |---|---|---|---|
-| 51 | Nhảy bổ rạp đất | bật cao, bổ tới sát đất, người gần nằm | 396 – 396,6 |
-| 52 | Bổ, bật lên một gối, bổ quỳ | hai nhát nối, nhát sau rơi quỳ | 398 – 399,6 |
-| 53 | Quỳ quét rộng, chém ngược | quét hết tầm rồi lật cổ tay chém về | 401 – 401,6 |
-| 54 | Quét vòng quanh người hai lần | đao kéo người quay, kéo lê đất | 1215 – 1217 |
-| 55 | Bổ dài nằm ngang người | bổ hết tầm, giữ dáng lâu | 1231,4 – 1232,3 |
-| 56 | Quét ra sau rồi vặn về | quét quá đà ra sau, dùng đà kéo về | 1237 – 1238,5 |
-| 57 | Gánh vai hất ngược | đao vắt vai, vặn hông hất lên | 1243 – 1244 |
-| 58 | Tì sống đao đẩy đâm | tay trái đè sống đao, đâm nặng | 1209 – 1209,7 |
-| 59 | Rạp móc chân | chém rạp, lưỡi móc cổ chân kéo | 998,5 – 999 |
-| 60 | Xoay thấp, bật chém rơi | hai vòng thấp rồi bật lên chém xuống | 1000,3 – 1002,1 |
+| 51 ✅ | Nhảy bổ rạp đất (`dao_bo_rap`) | bật cao, bổ tới sát đất, người gần nằm | 396 – 396,6 |
+| 52 ✅ | Bổ, bật lên một gối, bổ quỳ (`dao_bo_quy`) | hai nhát nối, nhát sau rơi quỳ | 398 – 399,6 |
+| 53 ✅ | Quỳ quét rộng, chém ngược (`dao_quy_quet`) | quét hết tầm rồi lật cổ tay chém về | 401 – 401,6 |
+| 54 ✅ | Quét vòng quanh người hai lần (`dao_quanh_nguoi`) | đao kéo người quay, kéo lê đất | 1215 – 1217 |
+| 55 ✅ | Bổ dài nằm ngang người (`dao_bo_dai`) | bổ hết tầm, giữ dáng lâu | 1231,4 – 1232,3 |
+| 56 ✅ | Quét ra sau rồi vặn về (`dao_qua_da`) | quét quá đà ra sau, dùng đà kéo về | 1237 – 1238,5 |
+| 57 ✅ | Gánh vai hất ngược (`dao_ganh_hat`) | đao vắt vai, vặn hông hất lên | 1243 – 1244 |
+| 58 ✅ | Tì sống đao đẩy đâm (`dao_ti_dam`) | tay trái đè sống đao, đâm nặng | 1209 – 1209,7 |
+| 59 ✅ | Rạp móc chân (`dao_moc_chan`) | chém rạp, lưỡi móc cổ chân kéo | 998,5 – 999 |
+| 60 ✅ | Xoay thấp, bật chém rơi (`dao_thap_roi`) | hai vòng thấp rồi bật lên chém xuống | 1000,3 – 1002,1 |
 
 **Thương (11)**
 
 | Số | Động tác | Cách làm | Giây |
 |---|---|---|---|
-| 61 | Chạy đà bay đâm | thương ngang vai, bay thẳng theo mũi | 1040,3 – 1041,5 |
-| 62 | Trườn đâm thấp hai nhịp | đâm rạp, đổi chân, đâm rạp lần nữa | 1045,5 – 1047 |
-| 63 | Xoay gạt, một tay đâm xuống | vòng thương, tay kia vung lên cân bằng | 1048,3 – 1049 |
-| 64 | Xoay thụp, vươn đâm | quay lưng ngồi thụp, bật vươn đâm | 1050 – 1050,5 |
-| 65 | Quỳ lao lên đâm cao | thấp gần đất, đâm chéo lên | 1051,7 – 1052,3 |
-| 66 | Vòng đầu cắm chéo, giật lên | xoay trên đầu, cắm đất, giơ dựng | 1019 – 1020 |
-| 67 | Nhảy đâm, đáp quỳ đâm | hai mũi, cao rồi thấp | 1021,5 – 1022,9 |
-| 68 | Rơi thẳng đứng, lao đâm | bật thẳng lên, rơi xuống đâm dài | 1029,2 – 1030 |
-| 69 | Giơ cao cắm xuống | quỳ cắm mũi vào người nằm | 1033,4 – 1034 |
-| 70 | Xoay đầu, co chân đâm hai lần | xoay quá đầu, một chân co, đâm hai mũi | 731,4 – 733 |
-| 71 | Phóng thương, giật về | tự nghĩ thêm, cần máy rời tay | – |
+| 61 ✅ | Chạy đà bay đâm (`th_bay_dam`) | thương ngang vai, bay thẳng theo mũi | 1040,3 – 1041,5 |
+| 62 ✅ | Trườn đâm thấp hai nhịp (`th_truon`) | đâm rạp, đổi chân, đâm rạp lần nữa | 1045,5 – 1047 |
+| 63 ✅ | Xoay gạt, một tay đâm xuống (`th_gat_xuong`) | vòng thương, tay kia vung lên cân bằng | 1048,3 – 1049 |
+| 64 ✅ | Xoay thụp, vươn đâm (`th_xoay_thup`) | quay lưng ngồi thụp, bật vươn đâm | 1050 – 1050,5 |
+| 65 ✅ | Quỳ lao lên đâm cao (`th_quy_lao`) | thấp gần đất, đâm chéo lên | 1051,7 – 1052,3 |
+| 66 ✅ | Vòng đầu cắm chéo, giật lên (`th_cam_cheo`) | xoay trên đầu, cắm đất, giơ dựng | 1019 – 1020 |
+| 67 ✅ | Nhảy đâm, đáp quỳ đâm (`th_nhay_dam`) | hai mũi, cao rồi thấp | 1021,5 – 1022,9 |
+| 68 ✅ | Rơi thẳng đứng, lao đâm (`th_roi_dam`) | bật thẳng lên, rơi xuống đâm dài | 1029,2 – 1030 |
+| 69 ✅ | Giơ cao cắm xuống (`th_cam_xuong`) | quỳ cắm mũi vào người nằm | 1033,4 – 1034 |
+| 70 ✅ | Xoay đầu, co chân đâm hai lần (`th_co_chan`) | xoay quá đầu, một chân co, đâm hai mũi | 731,4 – 733 |
+| 71 ✅ | Phóng thương, giật về (`th_phong`) | tự nghĩ thêm, cần máy rời tay | – |
 
 **Côn (11)**: bốn đòn đầu cần máy rời tay
 
 | Số | Động tác | Cách làm | Giây |
 |---|---|---|---|
-| 72 | Đập đất, côn nảy, bắt, đánh xuống | đòn người dùng tả, nhịp ở 0.5 | 1091,95 – 1094,2 |
-| 73 | Cắm côn, đứng lên, đá côn | leo đầu côn rồi đá côn bay vào địch | v3: 51 – 53,9 |
-| 74 | Tung côn, quét chân, bắt lại | tự nghĩ thêm | – |
-| 75 | Đá côn nằm đất bật vào tay | tự nghĩ thêm | – |
-| 76 | Thọc hai nhịp co chân | thọc, co một chân, thọc cao hơn | 1087,3 – 1088,3 |
-| 77 | Xoạc quét dựng | xoạc rộng, côn quét từ đất lên vai | 1099,7 – 1100,6 |
-| 78 | Côn chỉ trời, xoay quét hai vòng | dựng côn, quay lưng, quét thấp | 1101,9 – 1102,9 |
-| 79 | Hất dựng côn | đầu côn vụt thẳng lên trước mặt | 1105,7 – 1106,2 |
-| 80 | Đi tới đổi đầu liên tục | thọc, vòng sau lưng, bổ hai lần | 1107 – 1109 |
-| 81 | Bật xoay bổ ra sau | đang tiến, bật quay, bổ phía sau | 1063 – 1064,6 |
-| 82 | Nhảy xoay chém hai đầu | côn ngang người, quay trên không | 498 – 498,8 |
+| 72 ✅ | Đập đất, côn nảy, bắt, đánh xuống (`cn_dap_nay`) | đòn người dùng tả, nhịp ở 0.5 | 1091,95 – 1094,2 |
+| 73 ✅ | Cắm côn, đứng lên, đá côn (`cn_da_con`) | leo đầu côn rồi đá côn bay vào địch | v3: 51 – 53,9 |
+| 74 ✅ | Tung côn, quét chân, bắt lại (`cn_tung_quet`) | tự nghĩ thêm | – |
+| 75 ✅ | Đá côn nằm đất bật vào tay (`cn_da_nhat`) | tự nghĩ thêm | – |
+| 76 ✅ | Thọc hai nhịp co chân (`cn_thoc_hai`) | thọc, co một chân, thọc cao hơn | 1087,3 – 1088,3 |
+| 77 ✅ | Xoạc quét dựng (`cn_xoac_quet`) | xoạc rộng, côn quét từ đất lên vai | 1099,7 – 1100,6 |
+| 78 ✅ | Côn chỉ trời, xoay quét hai vòng (`cn_chi_troi`) | dựng côn, quay lưng, quét thấp | 1101,9 – 1102,9 |
+| 79 ✅ | Hất dựng côn (`cn_hat_dung`) | đầu côn vụt thẳng lên trước mặt | 1105,7 – 1106,2 |
+| 80 ✅ | Đi tới đổi đầu liên tục (`cn_doi_dau`) | thọc, vòng sau lưng, bổ hai lần | 1107 – 1109 |
+| 81 ✅ | Bật xoay bổ ra sau (`cn_bo_sau`) | đang tiến, bật quay, bổ phía sau | 1063 – 1064,6 |
+| 82 ✅ | Nhảy xoay chém hai đầu (`cn_nhay_xoay`) | côn ngang người, quay trên không | 498 – 498,8 |
 
 **Đoản, chủy thủ (10)**: loại này chưa dựng đòn riêng nào
 

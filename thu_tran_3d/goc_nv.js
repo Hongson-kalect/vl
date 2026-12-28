@@ -111,7 +111,7 @@ export async function napNV({ ai = 'nam', ao = null, toc = null, x = 0, than: te
       return r;
     },
     chep(F, t, o = {}) { const r = nv.khung(F, t); r.na = { Left: o.na ?? 1, Right: o.na ?? 1 }; nv.giai(r); },
-    giai(r) { chiNgon = r.nk || {};
+    giai(r) { chiNgon = r.nk || {}; if (nv.roiCu) { nv.kiem.position.copy(nv.roiCu.p); nv.kiem.quaternion.copy(nv.roiCu.q); nv.roiCu = null; }
       const dat = u => u.clone().multiplyScalar(daiChan).add(V3(x, coChan, P0.Hips.z)), { qh, qn } = r; let qd = r.qd; { const lc = qn.angleTo(qd), het = 82 * RAD; if (lc > het) qd = qn.clone().slerp(qd, het / lc); }   // cổ người không vặn quá 82 độ so với ngực
       g.position.set(x, 0, 0); g.updateMatrixWorld(true); DAT(B.Hips, qh.clone().multiply(R0.Hips)); const m = V(B.LeftUpLeg).add(V(B.RightUpLeg)).multiplyScalar(.5); B.Hips.position.copy(B.Hips.parent.worldToLocal(V(B.Hips).add(dat(r.hong).sub(m)))); B.Hips.updateMatrixWorld(true);
       for (const [n, k] of [['Spine', .33], ['Spine1', .7], ['Spine2', 1]]) DAT(B[n], qh.clone().slerp(qn, k).multiply(R0[n])); DAT(B.Neck, qn.clone().slerp(qd, .5).multiply(R0.Neck)); DAT(B.Head, qd.clone().multiply(R0.Head));
@@ -146,6 +146,9 @@ export async function napNV({ ai = 'nam', ao = null, toc = null, x = 0, than: te
       // tay trái tì sống đao: lòng bàn tay áp vào sống, đẩy về phía lưỡi sắc (ti: 0..1, ty: chỗ tì dọc lưỡi)
       if (r.ti > .001 && nv.kiem) { const c = CO.Left, w = r.ti, k = nv.kiem; g.updateMatrixWorld(true); k.updateWorldMatrix(true, false); const cu = V(B.LeftHand), co = V(B.LeftArm), O = k.localToWorld(V3(0, 0, 0)), y = k.localToWorld(V3(0, 1, 0)).sub(O).normalize(), E = k.localToWorld(V3(r.lat > .5 ? -1 : 1, 0, 0)).sub(O).normalize(), P = O.clone().addScaledVector(y, r.ty || .4).addScaledVector(E, -.022), dd = V3().crossVectors(y, E), cai = y.clone(); if (r.tiNguoc) { dd.negate(); cai.negate(); } const dich = P.addScaledVector(dd, -.07).addScaledVector(E, -.032);
         const cuc = V3(.75, -.6, .1).applyQuaternion(qn), qa = W(B.LeftHand); haiDot(B.LeftArm, B.LeftForeArm, c.c, c.d, c.bap, c.cam, cu.lerp(dich, w), cuc); banDat('Left', dd, cai); DAT(B.LeftHand, qa.slerp(W(B.LeftHand), w)); ngon('Left', (r.na.Left || 0) * (1 - w) + .12 * w); }
+      // vũ khí rời tay: r.roi = { w, P: tâm cây, K: hướng, buong: tay phải xoè }; đặt cây theo quỹ đạo riêng, khung sau trả về tay
+      if (r.roi?.w > .001 && nv.kiem && VK[r.vk]) { const R = r.roi, k = nv.kiem, W_ = VK[r.vk], s = W_.dai / 2; g.updateMatrixWorld(true); k.updateWorldMatrix(true, false); const O = k.localToWorld(V3()), y = k.localToWorld(V3(0, 1, 0)).sub(O).normalize(), giua = O.clone().addScaledVector(y, s + (k.userData.duoi || 0)), qk = k.getWorldQuaternion(Q()), K = R.K.clone().normalize(), P = dat(R.P); P.y = Math.max(P.y, .018 + Math.abs(K.y) * s);
+        const quay = Q().slerp(Q().setFromUnitVectors(y, K), R.w); nv.roiCu = { p: k.position.clone(), q: k.quaternion.clone() }; giua.lerp(P, R.w); nv.doiVu(r.vk, s); k.position.copy(k.parent.worldToLocal(giua)); k.quaternion.copy(k.parent.getWorldQuaternion(Q()).invert().multiply(quay.multiply(qk))); if (R.buong > .01) ngon('Right', .85 - .6 * R.buong); }
       khopVai.dat(); g.updateMatrixWorld(true);
     },
     // ---- thế đặt tay: P = { h:[x,y,z] dời hông (m), hr:[cúi,xoay,nghiêng] độ, th:[..] thân so với hông, da:[..] đầu so với thế nhìn trước,

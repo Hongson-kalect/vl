@@ -286,3 +286,29 @@ Mở `xem_dong_tac.html`, nhóm «Kiếm xoay, kiếm lao (lô 12)» và «Kiế
 | Bàn tay, cẳng tay không lật | dưới 45 độ mỗi 1/120 giây | ◐ còn 5 đòn 50 đến 80 lúc vung nhanh |
 | Nối với kiếm, đao, thương, đấm, đá, trúng đòn | không lỗi | ✅ 320 lượt nam; ◐ trúng đòn giữa cú lộn thì chân trượt tới 30 cm |
 | Người dùng xem | | ⬜ |
+
+## Đao, thương lô 14 và 15 (2026-12-28)
+
+Mở `xem_dong_tac.html`, nhóm «Đao học từ Shadow Fight (lô 14)» và «Thương học từ Shadow Fight (lô 15)».
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Xem 20 đòn, nam và nữ | đọc ra đòn, mỗi đòn một dáng kết | ✅ hai Sonnet soát; các chỗ sửa sau đó mình xem lại từng khung |
+| Vũ khí không xiên người | 0 mm | ◐ còn vài khung lẻ dưới 7 cm (tì đâm, bay đâm) |
+| Hai tay bám cán, tay tì chạm sống đao | trong 9 cm | ✅ tì đâm: chạm tới giây 0,8, rời dần lúc rút |
+| Nối với kiếm, đấm, đá, trúng đòn, đi | không lỗi | ✅ 360 lượt nam |
+| Người dùng xem | | ⬜ |
+
+## Phóng thương, côn lô 16 (2026-12-28)
+
+Mở `xem_dong_tac.html`, nhóm «Côn học từ Shadow Fight (lô 16)»; «Thương: phóng đi, giật về» nằm cuối nhóm thương lô 15.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Đập đất bắt côn, đá côn, tung côn quét chân, hất côn từ đất, phóng thương | cây rời tay, bay, về đúng tay, không nhảy cóc | ✅ hai Sonnet soát; sau khi sửa mình xem khung và đo lại |
+| Bảy đòn côn còn lại, nam và nữ | đọc ra đòn | ✅ như trên |
+| Đầu côn không nhảy trong một khung | dưới 60 cm mỗi 1/120 giây (nhát bổ nhanh nhất) | ✅ đo cả 12 đòn, nam nữ |
+| Cán không xiên người | 0 mm | ◐ còn vài khung lẻ 3 đến 18 cm lúc đổi bên nhanh (đập đất, đổi đầu, bổ ra sau) |
+| Bị trúng đòn, đổi đòn khi cây đang bay | cây trở về tay, không lỗi | ✅ 252 lượt nam |
+| Phóng thương trong trận | thương cắm vào địch rồi bay về | ⬜ trang xem chưa có đích nên thấy dừng giữa trời một nhịp |
+| Người dùng xem | | ⬜ |
