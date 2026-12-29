@@ -1738,3 +1738,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 203: hiện trạng gia tộc, đất, bản đồ, trấn + tự phản biện để đem hỏi (chưa đổi mã).
 - [x] 203 §9: chốt gia tộc như thế gia, thuế đất trong trấn/thành, xây dựng trước, tạm bỏ trộm.
 - [x] 204: đặc tả xây dựng cho gia tộc (gộp 198, 199, 203), chưa code; 4 câu chờ chốt ở §13.
+- [x] Thử trấn 3D: demo/pho_3d.html (bộ mảnh nhà, viền nét, vuốt/xoay), trang riêng, chưa vào game; chờ xem.
