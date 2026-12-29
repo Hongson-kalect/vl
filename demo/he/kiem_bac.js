@@ -8,7 +8,7 @@
   'use strict';
   if (typeof S === 'undefined' || !window.CN || !window.VIEC || !window.DSAN || !window.GV || /[?&]kb=0(&|$)/.test(location.search)) return;
   const KB = window.KB = { dem: {} };
-  const CF = KB.CF = { xa: 2 /* đi hái xa nhất mấy bước đường */, gioChuyen: 12 /* giờ đi ô tính bằng một bước đường */, vui: 0.15, duong: 0.1,          // hứng đi săn, công đi mỗi bước đường (× lương tháng)
+  const CF = KB.CF = { tamHai: 30, tamSan: 45 /* như người chơi */, tamChang: 0.1 /* phần tâm lực một chặng đường */, maxChuyen: 5, xa: 2 /* đi hái xa nhất mấy bước đường */, gioChuyen: 12 /* giờ đi ô tính bằng một bước đường */, vui: 0.15, duong: 0.1,          // hứng đi săn, công đi mỗi bước đường (× lương tháng)
     nguyThuong: 2, nguyMang: 20,                        // giá một lần bị thương / của mạng (× lương tháng), như nv_canh.js
     nhieu: 0.05, nhap: 4 /* số trận đánh nháp để lượng sức */, thitTran: 2, gioHai: 4, canTham: 0.3 /* kẻ tham, cơ hội: mức cần tiền không xuống dưới ngần này × độ đậm tính */ };              // nhiễu; chạn còn ngần này phần thịt thì thôi săn; giờ thêm của một buổi hái (8 giờ so với 4 giờ làm thuê)
   const dem = k => { KB.dem[k] = (KB.dem[k] || 0) + 1; };
@@ -27,10 +27,11 @@
   // một chuyến tới điểm d: bạc mong được và mối nguy, tính từ chính luật kết quả ở viec.js / di_san.js
   KB.uocChuyen = (p, o) => {
     const V = VIEC.CF, san = o.n.g === 'yeu_thu', bai = !san && window.BAI && BAI.co(o.d);
-    // tiền mong được = số món đem về × giá thu mua thật (món đang cần thì bằng giá phải bỏ ra mua)
-    const gia = id => (window.NTT && NTT.can(p, id) ? GV.gia(id, p.node) : VIEC.giaThu(p, id)), ds = bai ? BAI.mon(o.d) : [[o.id, 1]], tong = ds.reduce((a, x) => a + x[1], 0);
-    const tien = !window.QT ? VIEC.giaNhap(p, o, san ? V.thuSan : V.thuHai)
-      : (tong ? ds.reduce((a, [id, w]) => a + w * gia(id), 0) / tong : 0) * (bai ? Math.min(VIEC.soMon(p, o), BAI.ton(o.d)) : VIEC.soMon(p, o));
+    // tiền mong được = lượng trung bình (nửa trần) × giá thu mua thật (món đang cần thì bằng giá phải bỏ ra mua)
+    const gia = id => (window.NTT && NTT.can(p, id) ? GV.gia(id, p.node) : VIEC.giaThu(p, id));
+    const ds = (bai ? BAI.mon(o.d) : [[o.id, 1]]).filter(([id]) => VIEC.hsGiai(p, TN.nl[id].d) > 0);
+    const nang = ds.reduce((a, [id, w]) => a + w * VIEC.nang(id), 0), moiNang = nang ? ds.reduce((a, [id, w]) => a + w * gia(id), 0) / nang : 0;
+    const tien = !window.QT ? VIEC.giaNhap(p, o, san ? V.thuSan : V.thuHai) : moiNang * Math.min(VIEC.tranO(p, o) / 2, bai ? BAI.ton(o.d) * (nang / Math.max(1e-9, ds.reduce((a, z) => a + z[1], 0))) : Infinity);
     if (san) { const u = DSAN.uoc(p, o.d.n, o.id); return { g: tien * u.gap * u.thang, nguy: L(p) * u.gap * (1 - u.thang) * (CF.nguyThuong * u.bt + CF.nguyMang * u.chet) }; }
     const h = bai ? BAI.nguy(o.d) : 1;   // bãi (193): nhiều thú thì nhiều đồ mà cũng nguy hơn
     return { g: tien * (1 - V.nguyHai * h), nguy: L(p) * CF.nguyThuong * V.nguyHai * h };
@@ -84,7 +85,21 @@
     if (KB.banNpc(p) && (p.bac || 0) >= GC.giu(p)) return true;
     if (window.THUE) cong = THUE.congNpc(p); const thue = xet(p, 'kb_lam_thue', { g: cong, khoa: TH.idx(), can: KB.canTien(p) }), c = KB.chuyen(p);
     if (!c || c.diem <= thue.diem) { dem('kb_lam_thue'); if (!window.THUE) return false; THUE.npc(p); return true; }
-    dem(c.id); p.kbT = TH.idx(); VIEC.di(p, c.o); return true;
+    dem(c.id); p.kbT = TH.idx(); KB.lamThang(p, c.o); return true;
+  };
+  // tâm lực một chuyến (phần của một tháng): công cố định + đường đi (người làm game 2026-12-29)
+  KB.phi = (p, o) => (o.n.g === 'yeu_thu' ? CF.tamSan : CF.tamHai) / 100 + gioO(o.d) / 24 + o.k * CF.tamChang;
+  // một tháng đi được mấy chuyến thì đi, tới khi hết tâm lực hoặc không còn chuyến đáng đi
+  KB.lamThang = (p, dau, duoc) => {
+    let con = 1, o = dau;
+    for (let i = 0; o && i < CF.maxChuyen; i++) {
+      const phi = KB.phi(p, o); if (i && phi > con) break;
+      p.luotT = i; if (window.DSAN) DSAN.lan = i || '';
+      VIEC.di(p, o, duoc); con -= phi; if (i) dem('chuyen_them');
+      if (p.bt > 0 || p.chet || p.dead) break;
+      const c = con >= CF.tamHai / 100 ? KB.chuyen(p) : null; o = c && c.diem > 0 ? c.o : null;
+    }
+    delete p.luotT; if (window.DSAN) DSAN.lan = '';
   };
   // viec.js gọi cho người thất nghiệp: chuyến đáng đi nhất, hoặc null (tay trắng → giành phần / đổi nơi như cũ)
   VIEC.chon = p => { if (p.kbT === TH.idx()) return { roi: 1 }; const c = KB.chuyen(p), t = window.THUE && THUE.conNpc(p) ? xet(p, 'kb_lam_thue', { g: THUE.congNpc(p), khoa: TH.idx() }).diem : 0; if (t > 0 && !(c && c.diem > t)) { p.kbT = TH.idx(); THUE.npc(p); dem('kb_lam_thue'); return { roi: 1 }; } if (!c || !(c.diem > 0)) return null; dem(c.id); return c.o; };

@@ -1721,3 +1721,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 201 §10: NPC đi thu thập bán theo giá thu mua (không theo lương), 6 món/chuyến, chọn bãi theo lời–đường–nguy. Còn: chưa đi trên ô; giai 1 chưa về mức cũ. Kế: V1.
 - [x] 201 §11: số món một chuyến theo cường độ thú, sức người, bầy (quanh 6). Kế: V1.
 - [ ] 202: đặc tả thu thập (đan nhiều món, trần theo cảnh giới + sức + trữ lượng) — chờ duyệt.
+- [x] 202: trần thu thập theo cảnh giới/sức/trữ lượng, NPC nhiều chuyến theo tâm lực. Còn: chia nhỏ nguyên liệu + đan 40–80.

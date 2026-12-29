@@ -73,3 +73,12 @@ Như bãi, thay «đang còn» bằng trữ lượng mỏ. Mỏ không mọc l�
 - **Hệ số lô** áp cho phần lớn nguyên liệu. Không áp cho vật bậc cao, quý: nội đan, xương, công pháp, linh tuyền, nước quý và các món cùng loại.
 - «0 đến trần»: giữ đúng.
 - Còn mở: tâm lực một chuyến (đang: người chơi trả đường đi theo ô + công cố định, hái 30, săn 45 / 70 / 100; NPC không trả, mỗi tháng một chuyến).
+
+## 9. Đã vào mã (2026-12-29): cách đi thu thập
+
+- Công thu thập và săn cố định (hái 30, săn 45), cộng đường đi. NPC đi nhiều chuyến mỗi tháng tới khi hết tâm lực (tối đa 5).
+- Trần = sức mang (4, 6, 9, 13, 18 theo giai, tính trọng số) × (0,5 + cường độ thú) × tiếp cận × độ dày; lấy thật 0..trần. Trọng số: thường 1, ít gặp 2, hiếm 5, kỳ trân 10. Món hơn người một giai được nửa, hơn hai giai không lấy được. So với mục 2 mình giữ thêm (0,5 + cường độ thú), vì người dùng đã duyệt «vùng dữ nhiều hơn».
+- Người chơi hái ở ô và «lùng» ở bãi dùng chung công thức.
+- Đo ba làng (mỗi tháng), so với trước: chuyến 36–38 → 44–46 (13–14 chuyến là chuyến thêm); món bán 67–77 → 60–64; giai 1 26–28 → 18–20; người kẹt 21,8–23,1 → 20,3–22,7; hỏng 6–7 → 4–6.
+- **Chưa làm:** chia nhỏ nguyên liệu (hệ số lô) và bảng đan 40–80; người chơi đào mỏ, săn vẫn lấy số như cũ; hái ở điểm không phải bãi của người chơi vẫn tối đa 2.
+

@@ -302,3 +302,12 @@ Cách chạy: `node tools/test/ca.js diha ?dd=1 0`.
 |---|---|---|
 | Đi nơi nhiều thú so với nơi không thú | Đem về gấp hơn hai lần | ✅ ca diha |
 | Người cao giai đi hái món thấp | Được nhiều hơn | ✅ |
+
+## Cách đi thu thập (202, 2026-12-29)
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Người giai thấp nhắm món cao hơn hai giai | Không lấy được | ✅ ca diha |
+| Người yếu hơn thú quanh bãi | Chỉ lấy được phần rìa | ✅ |
+| NPC còn tâm lực | Đi thêm chuyến trong tháng, có hạn | ✅ |
+| Người chơi hái ở ô | 0 đến trần, bãi giảm đúng bằng số đem về | ✅ ca dot44; chưa bấm trên màn |

@@ -559,9 +559,16 @@ const CA = {
     V.CF.nguyHai = 0; V.di(p, o); V.CF.nguyHai = nguy0; const lay = t0 - B.ton(o.d), giu = Object.values(p.tui).reduce((a, b) => a + b, 0), kho = Object.values(S.kho[p.node] || {}).reduce((a, b) => a + b, 0) + Object.values(S.chung).reduce((a, b) => a + b, 0), tra = tl0 - tong() + q0 - S.quyTT;
     y('đem về bao nhiêu món thì bán hoặc giữ bấy nhiêu', lay > 0 && giu + kho === lay, [lay, giu, kho]);
     y('tiền nhận đúng bằng tiền người mua trả, không phải tiền công', p.bac > 0 && p.bac === tra, [p.bac, tra]);
-    lai(); p = NPCS[id]; const muc0 = YTO.muc, so = c => { YTO.muc = () => c; return V.soMon(p, o); }; const a0 = so(0), a1 = so(1); YTO.muc = muc0;
+    lai(); p = NPCS[id]; const muc0 = YTO.muc, so = c => { YTO.muc = () => c; return V.tranO(p, o); }; const a0 = so(0), a1 = so(1); YTO.muc = muc0;
     y('nơi nhiều thú thì một chuyến đem về nhiều hơn', a1 > a0 * 2, [a0, a1]);
-    const nac0 = p.nac, b0 = V.soMon(p, o); p.nac = 30; const b1 = V.soMon(p, o); p.nac = nac0; y('người cao hơn món thì lấy được nhiều hơn', b1 > b0, [b0, b1]);
+    const nac0 = p.nac, b0 = V.tranO(p, o); p.nac = 30; const b1 = V.tranO(p, o); p.nac = nac0; y('người cao hơn món thì lấy được nhiều hơn', b1 > b0, [b0, b1]);
+    lai(); p = NPCS[id]; p.nac = 1; const h1 = V.hsGiai(p, 3); p.nac = 30; const h2 = V.hsGiai(p, 3); p.nac = nac0;
+    y('món quá cao so với người thì không lấy được', h1 === 0 && h2 === 1, [h1, h2]);
+    const sm0 = XH.sm; XH.sm = c => (c.id === -1 ? 100 : 1); const yeu = V.tiepCan(p, o.d.n); XH.sm = c => (c.id === -1 ? 1 : 100); const manh = V.tiepCan(p, o.d.n); XH.sm = sm0;
+    y('yếu hơn thú quanh đó thì chỉ lấy được phần rìa', manh === 1 && yeu <= manh, [yeu, manh]);
+    lai(); p = NPCS[id]; S.kho = {}; S.chung = {}; S.quyTT = 1e6; Q.gom(); const d0 = Object.assign({}, V.dem); V.CF.nguyHai = 0; K.lamThang(p, o); V.CF.nguyHai = nguy0;
+    const di = ['hai', 'san', 'dao', 'san_thuong', 'san_khong_gap', 'hai_thuong'].reduce((a, x) => a + (V.dem[x] || 0) - (d0[x] || 0), 0);
+    y('còn tâm lực thì một tháng đi nhiều chuyến, nhưng có hạn', di >= 1 && di <= K.CF.maxChuyen && K.phi(p, o) > 0.29, [di, Math.round(K.phi(p, o) * 100)]);
     NTT.can = can0;
   },
   sobac(search, i) {
@@ -2929,7 +2936,7 @@ const CA = {
       y('đi ra, làm, về: công làm tính riêng, không trừ vào giờ đi (193)', day.length > 30 && !xau.length, `${day.length} điểm, ${day.filter(v => v < 1e-6).length} khớp hẳn, ${xa} điểm xa hơn công, dư nhiều nhất ${Math.max(...day).toFixed(1)} giờ`, xau.slice(0, 5)); DIO.moc.splice(DIO.moc.indexOf(mc), 1); }
     { const x = DS0.find(z => z.loai === 'duoc' && OCH.gioDi(z.n, z.o) > 0.5); toi(x); thang(1); const m = S.tam; OCH.lam(x, 'ngoai'); const c1 = m - S.tam, m2 = S.tam; OCH.lam(x, 'ngoai'); thang(0); const G = TH.chi(window.BAI && BAI.co(x.v) ? BAI.CF.gio : 4); y('mỗi lượt tốn đủ công thu hoạch', window.BAI ? gan(c1, G) : c1 < G - 1e-6 && gan(m2 - S.tam, G), c1.toFixed(1) + ' rồi ' + (m2 - S.tam).toFixed(1)); y('… vẫn đứng ở ô, còn S.o', DIO.ngoai() && DIO.o() === x.o && S.dd === 'hub'); }
     // dùng chung suất, trữ lượng, chủ
-    { const x = DS0.find(z => z.loai === 'duoc' && TNKT.con(z.v) >= 1 && z.v.nl.some(([n]) => TN.nl[n].d <= 1)); toi(x); const c = TNKT.con(x.v), khac = TN.diem.filter(d => d.n === x.n && d.id !== x.v.id).map(d => TNKT.con(d)).join(), m = S.tam; const r = OCH.lam(x, 'hai'); y('lùng kỹ: trừ đúng một lượt của đúng điểm đó', r.ok && TNKT.con(x.v) === c - 1 && khac === TN.diem.filter(d => d.n === x.n && d.id !== x.v.id).map(d => TNKT.con(d)).join() && S.tam < m, r.t);
+    { const x = DS0.find(z => z.loai === 'duoc' && TNKT.con(z.v) >= 1 && z.v.nl.some(([n]) => TN.nl[n].d <= 1)); toi(x); const c = TNKT.con(x.v), khac = TN.diem.filter(d => d.n === x.n && d.id !== x.v.id).map(d => TNKT.con(d)).join(), m = S.tam; const bai = window.BAI, t0 = bai ? bai.ton(x.v) : 0, tu = () => Object.values(S.tui || {}).reduce((a, v) => a + (+v || 0), 0), u0 = tu(); const r = OCH.lam(x, 'hai'); y('lùng kỹ: chỉ trừ điểm đó, đúng bằng số đem về', r.ok && (bai && bai.co(x.v) ? t0 - bai.ton(x.v) === tu() - u0 && tu() >= u0 : TNKT.con(x.v) === c - 1) && khac === TN.diem.filter(d => d.n === x.n && d.id !== x.v.id).map(d => TNKT.con(d)).join() && S.tam < m, r.t);
       if (window.BAI) S.bai.d[x.v.id] = [0, []]; else S.khai.da[x.v.id] = 99; y('… hết lượt thì nút khoá, không trừ tinh lực', (() => { const t = S.tam, q = OCH.lam(x, 'hai'); return !q.ok && !!q.t && S.tam === t; })());
       const k = Object.keys(DATA.thu_the_luc).find(z => z !== S.k); toi(x); (S.chuDiem = S.chuDiem || {})[x.v.id] = { k, t: 0, t0: 0 }; thang(1); const b = S.bac; OCH.lam(x, 'ngoai'); thang(0); y('điểm có chủ: nộp phần như ở nút', !TLT.CF || S.bac < b, b - S.bac); y('… bảng ghi đúng chủ', OCH.moTa(x).some(d => d.t.includes(FACT(k)))); }
     { const x = DS0.find(z => z.loai === 'mo' && z.n === 'PL-DR-T3-001'); toi(x); thang(1); let k = 0; for (; k < 6 && !((S.tn || {}).mo || {})[x.v.id]; k++) { S.tam = MXT; OCH.lam(x, 'tn_tim_khoang'); } for (let z = 0; z < 6; z++) { S.tam = MXT; OCH.lam(x, 'tn_tim_khoang'); } thang(0); const mo = Object.keys((S.tn || {}).mo || {}); y('đào ở ô: chỉ vơi đúng mỏ đó', mo.length === 1 && mo[0] === x.v.id && THUTHAP.con(x.v) < 1, mo.join() + ' ' + THUTHAP.con(x.v).toFixed(3)); }
