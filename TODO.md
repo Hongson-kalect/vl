@@ -1747,3 +1747,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Trang thành 3D: «Kho mẫu» đủ loại công trình (thêm ~29 mẫu + 11 của đất riêng) và màn «Xây đất của bạn» (lưới, đặt/dời/phá, sang tháng, 4 bậc đất, giới hạn người, lưu localStorage); trang thử, chưa nối game.
 - [x] Trang thành 3D, màn xây: hiện hình ngay khi đặt (mái mờ, tên trên đầu, ghi «đang dựng»), thêm vẽ/xoá đường (15 bạc/ô, tạm).
 - [x] Trang thành 3D, màn xây: bỏ vẽ đường; mỗi nhà tự giữ một hàng lối đi trước cửa (ruộng, vườn thì không).
+- [x] Trang thành 3D, màn xây: giữ đường (bỏ lối tự chiếm), chia mỗi ô thành 4 ô nhỏ (đường hẹp một nửa, 5 bạc/ô tạm), nhà giữ cỡ cũ.

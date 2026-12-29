@@ -397,16 +397,17 @@ const XD = {
 const gianGiao = (w, d) => M => { khoi(M, C.than, w * 2 - .4, .1, d * 2 - .4, 0, 0, 0); for (const x of [-w + .5, w - .5]) for (const z of [-d + .5, d - .5]) khoi(M, C.go, .14, 2, .14, x, 0, z); for (const y of [1, 1.95]) { for (const z of [-d + .5, d - .5]) khoi(M, C.go, w * 2 - .9, .09, .09, 0, y, z); for (const x of [-w + .5, w - .5]) khoi(M, C.go, .09, .09, d * 2 - .9, x, y, 0); } for (let i = 0; i < 3; i++) dat_('kien', M, -.8 + i * .8, 0, 1, i); };
 
 // ================= đất của bạn =================
+const O_ = .5, oS = id => XD[id].s.map(v => v / O_), oB = () => { const b = BAC[DD.cap]; return { n: b.n / O_, lech: b.lech / O_ }; };
 const L_ = 150, BAC = [{ ten: 'Nghèo', n: 6, lech: 5, nguoi: 3, len: 0 }, { ten: 'Trung', n: 10, lech: 3, nguoi: 6, len: 8 }, { ten: 'Giàu', n: 13, lech: 1, nguoi: 10, len: 16, can: 'tuduong' }, { ten: 'Thế gia', n: 16, lech: 0, nguoi: 15, len: 30 }];
-const moiDat = () => ({ bac: 5000, thang: 1, cap: 0, ds: [] });
-let DD = moiDat(); try { const d = JSON.parse(localStorage.getItem('thu_dat_3d')); if (d && d.ds) { DD = d; if (d.duong) { d.bac += d.duong.length * 15; delete d.duong; } } } catch (e) { }
+const moiDat = () => ({ bac: 5000, thang: 1, cap: 0, ds: [], duong: [], o: 2 });
+let DD = moiDat(); try { const d = JSON.parse(localStorage.getItem('thu_dat_3d')); if (d && d.ds) { if (d.o !== 2) { for (const c of d.ds) { c.x *= 2; c.z *= 2; } d.bac += (d.duong || []).length * 15; d.duong = []; d.o = 2; } DD = d; } } catch (e) { }
 const luuDat = () => localStorage.setItem('thu_dat_3d', JSON.stringify(DD));
 const coNguoi = () => { let con = BAC[DD.cap].nguoi; return DD.ds.map(o => { const can = XD[o.id].n; if (o.xong > DD.thang || !can) return true; if (can > con) return false; con -= can; return true; }); };
 function veDat(M) {
   const b = BAC[DD.cap], giua = b.lech + b.n / 2 - 8, G = nhom(M, giua, 0, giua), ds = coNguoi();
   san_(G, b.n, b.n); rao(G, -b.n / 2, -b.n / 2, b.n / 2, -b.n / 2, .6); for (const s of [-1, 1]) rao(G, s * b.n / 2, -b.n / 2, s * b.n / 2, b.n / 2, .6); rao(G, -b.n / 2, b.n / 2, -1, b.n / 2, .6); rao(G, 1, b.n / 2, b.n / 2, b.n / 2, .6);
   DD.ds.forEach((o, i) => {
-    const t = XD[o.id], x = o.x + t.s[0] / 2 - 8, z = o.z + t.s[1] / 2 - 8, m = nhom(M, x, 0, z).multiply(new THREE.Matrix4().makeScale(.5, .5, .5));
+    const t = XD[o.id], x = o.x * O_ + t.s[0] / 2 - 8, z = o.z * O_ + t.s[1] / 2 - 8, m = nhom(M, x, 0, z).multiply(new THREE.Matrix4().makeScale(.5, .5, .5));
     if (o.xong > DD.thang && CHE !== 'xay') K('gian' + t.s.join('x'), m, gianGiao(t.s[0], t.s[1]));
     else { MO_MAI = CHE === 'xay'; K('xd_' + o.id, m, t.ve); if (!ds[i]) la_co(nhom(M, x, 0, z), -.3, 0, C.vaiDo, 2.2, '!'); else if (o.xong <= DD.thang && t.n && !XA) for (let k = 0; k < t.n; k++) { const g = nhom(M, x - .4 + k * .5, 0, z + t.s[1] / 2 - .2).multiply(new THREE.Matrix4().makeScale(.55, .55, .55)); dat_(k % 2 ? 'nguoi2' : 'nguoi', g, 0, 0); } }
     MO_MAI = false;
@@ -561,11 +562,11 @@ function co() { ren.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / 
 // ---- điều khiển
 const el = ren.domElement; let keo = null;
 const kep = () => { const n = CHE === 'kho' ? 90 : NUA; V.x = Math.max(-n, Math.min(n, V.x)); V.z = Math.max(-n, Math.min(n, V.z)); V.cao = Math.max(.45, Math.min(1.5, V.cao)); V.cach = Math.max(18, Math.min(460, V.cach)); };
-el.onpointerdown = e => { keo = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, di: false, xoay: e.button === 2 || e.shiftKey }; el.setPointerCapture(e.pointerId); };
-el.onpointermove = e => { if (CHE === 'xay') { const o = oChuot(e); if (String(o) !== String(oO)) { oO = o; veBong(); } } if (!keo) return; if (Math.hypot(e.clientX - keo.x0, e.clientY - keo.y0) > 5) keo.di = true; if (!keo.di) return; const dx = e.clientX - keo.x, dy = e.clientY - keo.y, k = V.cach * .39 / innerHeight; keo.x = e.clientX; keo.y = e.clientY;
+el.onpointerdown = e => { if (CHE === 'xay' && chon === 'duong' && e.button === 0 && !e.shiftKey) { const o = oChuot(e); keo = { duong: true, xoa: !!o && DD.duong.includes(o.join(',')) }; el.setPointerCapture(e.pointerId); return keoDuong(o); } keo = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, di: false, xoay: e.button === 2 || e.shiftKey }; el.setPointerCapture(e.pointerId); };
+el.onpointermove = e => { if (CHE === 'xay') { const o = oChuot(e); if (String(o) !== String(oO)) { oO = o; veBong(); } } if (!keo) return; if (keo.duong) return keoDuong(oChuot(e)); if (Math.hypot(e.clientX - keo.x0, e.clientY - keo.y0) > 5) keo.di = true; if (!keo.di) return; const dx = e.clientX - keo.x, dy = e.clientY - keo.y, k = V.cach * .39 / innerHeight; keo.x = e.clientX; keo.y = e.clientY;
   if (keo.xoay) { V.goc -= dx * .005; V.cao += dy * .004; } else { const c = Math.cos(V.goc), s = Math.sin(V.goc), sau = dy / Math.sin(V.cao); V.x -= (c * dx + s * sau) * k; V.z += (s * dx - c * sau) * k; }
   kep(); ve(); };
-el.onpointerup = e => { if (CHE === 'xay' && keo && !keo.di && !keo.xoay) { oO = oChuot(e); bamO(oO); } keo = null; };
+el.onpointerup = e => { if (CHE === 'xay' && keo && !keo.duong && !keo.di && !keo.xoay) { oO = oChuot(e); bamO(oO); } keo = null; };
 el.onpointercancel = () => keo = null;
 el.oncontextmenu = e => e.preventDefault();
 el.onwheel = e => { e.preventDefault(); V.cach *= e.deltaY > 0 ? 1.1 : .91; if (CHE === 'xay') V.cach = Math.min(V.cach, 80); kep(); ve(); };
@@ -588,57 +589,70 @@ $('toan').onclick = () => { Object.assign(V, { x: 0, z: 4, goc: 0, cao: .85, cac
 // ================= màn xây dựng và kho mẫu =================
 let CHE = 'thanh', cam_ = null, chon = null, nhac = -1, oO = null;   // chế độ; góc nhìn cũ; loại đang đặt; công trình đang nhấc; ô dưới chuột
 const DK = KHU.find(k => k.ve.dat);
-const veLaiDat = () => { bo(DK.gan); bo(DK.xa); DK.gan = DK.xa = null; bongLai = true; luoi(); bangXay(); dungTen(); veLoi(); ve(); };
+const veLaiDat = () => { bo(DK.gan); bo(DK.xa); DK.gan = DK.xa = null; bongLai = true; luoi(); bangXay(); dungTen(); veDuong(); ve(); };
 const luoiG = new THREE.Group(); canh.add(luoiG); luoiG.visible = false;
 const bong_ = new THREE.Mesh(new THREE.BoxGeometry(1, .15, 1), new THREE.MeshBasicMaterial({ color: 0x3a9a4a, transparent: true, opacity: .5, depthWrite: false })); canh.add(bong_); bong_.visible = false;
 function luoi() {
   luoiG.children.forEach(c => c.geometry.dispose()); luoiG.clear();
   const b = BAC[DD.cap], x0 = DK.x - 8, z0 = DK.z - 8, pos = [];
-  for (let i = 0; i <= b.n; i++) { const a = b.lech + i; pos.push(x0 + a, .12, z0 + b.lech, x0 + a, .12, z0 + b.lech + b.n, x0 + b.lech, .12, z0 + a, x0 + b.lech + b.n, .12, z0 + a); }
+  for (let i = 0; i <= b.n / O_; i++) { const a = b.lech + i * O_; pos.push(x0 + a, .12, z0 + b.lech, x0 + a, .12, z0 + b.lech + b.n, x0 + b.lech, .12, z0 + a, x0 + b.lech + b.n, .12, z0 + a); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   luoiG.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x5a4330, transparent: true, opacity: .55, depthTest: false })));
 }
-// nhà quay một mặt (phía nam) nên tự giữ một hàng ô trước cửa làm lối đi; ruộng, vườn không có cửa thì không
-const cho_ = id => [XD[id].s[0], XD[id].s[1] + (id === 'ruong' || id === 'vuon' ? 0 : 1)];
-const de = (id, x, z, bo_ = -1) => { const [w, d] = cho_(id), b = BAC[DD.cap]; return x >= b.lech && z >= b.lech && x + w <= b.lech + b.n && z + d <= b.lech + b.n && !DD.ds.some((o, i) => { if (i === bo_) return false; const [ow, od] = cho_(o.id); return x < o.x + ow && x + w > o.x && z < o.z + od && z + d > o.z; }); };
+const GIA_DUONG = 5;   // tạm, mỗi ô nhỏ
+const de = (id, x, z, bo_ = -1) => { const [w, d] = oS(id), b = oB(); return x >= b.lech && z >= b.lech && x + w <= b.lech + b.n && z + d <= b.lech + b.n && !DD.duong.some(k => { const [a, c] = k.split(',').map(Number); return a >= x && a < x + w && c >= z && c < z + d; }) && !DD.ds.some((o, i) => { if (i === bo_) return false; const [ow, od] = oS(o.id); return x < o.x + ow && x + w > o.x && z < o.z + od && z + d > o.z; }); };
 const bao = t => { $('bao').textContent = t; };
 function bangXay() {
   const b = BAC[DD.cap], len = BAC[DD.cap + 1], ds = coNguoi(), can = DD.ds.reduce((s, o) => s + (o.xong > DD.thang ? 0 : XD[o.id].n), 0), dung = ds.filter(x => !x).length;
-  $('tt').textContent = `Tháng ${DD.thang} · ${DD.bac} bạc\nBậc ${b.ten} ${b.n}×${b.n} · người ${Math.min(can, b.nguoi)}/${b.nguoi}\nChỗ ở ${DD.ds.filter(o => o.id === 'nhao' && o.xong <= DD.thang).length * 3} · đứng vì thiếu người: ${dung}`;
-  $('mon').innerHTML = Object.entries(XD).map(([id, t]) => `<button data-id="${id}" class="${chon === id ? 'on' : ''}" ${DD.bac < t.l * L_ ? 'disabled' : ''}>${t.ten}<small>${t.s[0]}×${t.s[1]} · ${t.l * L_} bạc${t.n ? ' · ' + t.n + ' người' : ''}</small></button>`).join('');
-  $('mon').querySelectorAll('button').forEach(e => e.onclick = () => { chon = chon === e.dataset.id ? null : e.dataset.id; nhac = -1; bao(chon ? 'Bấm vào ô trống để đặt. Hàng trước cửa để làm lối đi. Esc để thôi.' : ''); bangXay(); veBong(); });
+  $('tt').textContent = `Tháng ${DD.thang} · ${DD.bac} bạc\nBậc ${b.ten} ${b.n / O_}×${b.n / O_} · người ${Math.min(can, b.nguoi)}/${b.nguoi}\nChỗ ở ${DD.ds.filter(o => o.id === 'nhao' && o.xong <= DD.thang).length * 3} · đứng vì thiếu người: ${dung}`;
+  $('mon').innerHTML = Object.entries(XD).map(([id, t]) => `<button data-id="${id}" class="${chon === id ? 'on' : ''}" ${DD.bac < t.l * L_ ? 'disabled' : ''}>${t.ten}<small>${t.s[0] / O_}×${t.s[1] / O_} · ${t.l * L_} bạc${t.n ? ' · ' + t.n + ' người' : ''}</small></button>`).join('') + `<button data-id="duong" class="${chon === 'duong' ? 'on' : ''}">Đường<small>1×1 · ${GIA_DUONG} bạc · kéo để vẽ</small></button>`;
+  $('mon').querySelectorAll('button').forEach(e => e.onclick = () => { chon = chon === e.dataset.id ? null : e.dataset.id; nhac = -1; bao(chon === 'duong' ? 'Kéo trên đất để vẽ đường; bắt đầu kéo từ ô có đường thì xoá. Esc để thôi.' : chon ? 'Bấm vào ô trống để đặt. Esc để thôi.' : ''); bangXay(); veBong(); });
   $('len').textContent = len ? `Nâng lên ${len.ten} (${len.len * L_} bạc)` : 'Đã bậc cao nhất';
   $('len').disabled = !len || DD.bac < len.len * L_;
 }
 function veBong() {
   const id = nhac >= 0 ? DD.ds[nhac].id : chon;
   bong_.visible = CHE === 'xay' && !!id && !!oO;
-  if (bong_.visible) { const t = XD[id], [w, d] = cho_(id), x = oO[0] - (t.s[0] >> 1), z = oO[1] - (t.s[1] >> 1); bong_.scale.set(w, 1, d); bong_.position.set(DK.x - 8 + x + w / 2, .2, DK.z - 8 + z + d / 2); bong_.material.color.set(de(id, x, z, nhac) ? 0x3a9a4a : 0xc0392b); }
+  if (bong_.visible) { const [w, d] = id === 'duong' ? [1, 1] : oS(id), x = oO[0] - (w >> 1), z = oO[1] - (d >> 1); bong_.scale.set(w * O_, 1, d * O_); bong_.position.set(DK.x - 8 + (x + w / 2) * O_, .2, DK.z - 8 + (z + d / 2) * O_); bong_.material.color.set((id === 'duong' ? trongDat(oO) && !coCong(...oO) : de(id, x, z, nhac)) ? 0x3a9a4a : 0xc0392b); }
   ve();
 }
 const tia = new THREE.Raycaster(), mp = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), diem = new THREE.Vector3();
-function oChuot(e) { tia.setFromCamera({ x: e.clientX / innerWidth * 2 - 1, y: -e.clientY / innerHeight * 2 + 1 }, cam); if (!tia.ray.intersectPlane(mp, diem)) return null; return [Math.floor(diem.x - DK.x + 8), Math.floor(diem.z - DK.z + 8)]; }
+function oChuot(e) { tia.setFromCamera({ x: e.clientX / innerWidth * 2 - 1, y: -e.clientY / innerHeight * 2 + 1 }, cam); if (!tia.ray.intersectPlane(mp, diem)) return null; return [Math.floor((diem.x - DK.x + 8) / O_), Math.floor((diem.z - DK.z + 8) / O_)]; }
 function bamO(o) {
   if (!o) return;
   const id = nhac >= 0 ? DD.ds[nhac].id : chon;
   if (id) {
-    const t = XD[id], x = o[0] - (t.s[0] >> 1), z = o[1] - (t.s[1] >> 1);
-    if (!de(id, x, z, nhac)) return bao('Không đặt được: ra ngoài đất, hoặc đè lên nhà hay lối đi của nhà khác.');
+    const t = XD[id], [w, d] = oS(id), x = o[0] - (w >> 1), z = o[1] - (d >> 1);
+    if (!de(id, x, z, nhac)) return bao('Không đặt được: ra ngoài đất hoặc chồng công trình khác.');
     if (nhac >= 0) { DD.ds[nhac].x = x; DD.ds[nhac].z = z; nhac = -1; bao('Đã dời (không tốn tiền).'); }
     else { if (DD.bac < t.l * L_) return bao('Không đủ bạc.'); DD.bac -= t.l * L_; DD.ds.push({ id, x, z, xong: DD.thang + 1 }); bao(`Đang dựng ${t.ten}, xong tháng sau.`); if (DD.bac < t.l * L_) chon = null; }
     luuDat(); veLaiDat(); veBong(); return;
   }
-  const i = DD.ds.findIndex(c => o[0] >= c.x && o[0] < c.x + XD[c.id].s[0] && o[1] >= c.z && o[1] < c.z + XD[c.id].s[1]);
+  const i = DD.ds.findIndex(c => o[0] >= c.x && o[0] < c.x + oS(c.id)[0] && o[1] >= c.z && o[1] < c.z + oS(c.id)[1]);
   if (i >= 0) { nhac = i; bao(`Đang cầm ${XD[DD.ds[i].id].ten}: bấm chỗ mới để dời, Delete để phá, Esc để thôi.`); veBong(); }
 }
 function pha() { if (nhac < 0) return bao('Bấm vào một công trình trước.'); const o = DD.ds[nhac], t = XD[o.id], hoan = o.xong > DD.thang; if (hoan) DD.bac += t.l * L_; DD.ds.splice(nhac, 1); nhac = -1; bao(hoan ? `Huỷ ${t.ten}, hoàn đủ tiền.` : `Đã phá ${t.ten}.`); luuDat(); veLaiDat(); veBong(); }
-// ---- lối đi trước cửa: nằm riêng nên không phải dựng lại công trình
-const loiG = new THREE.InstancedMesh(new THREE.BoxGeometry(1, .05, 1), new THREE.MeshToonMaterial({ color: 0x8d8578, gradientMap: bac, map: VAN.da }), 256);
-loiG.receiveShadow = true; loiG.frustumCulled = false; canh.add(loiG);
-function veLoi() {
-  let n = 0;
-  for (const o of DD.ds) { const [w, d] = cho_(o.id); if (d === XD[o.id].s[1]) continue; for (let k = 0; k < w; k++) loiG.setMatrixAt(n++, new THREE.Matrix4().makeTranslation(DK.x - 8 + o.x + k + .5, .045, DK.z - 8 + o.z + d - .5)); }
-  loiG.count = n; loiG.instanceMatrix.needsUpdate = true; ve();
+// ---- đường: tô ô 1×1, nằm riêng nên vẽ không phải dựng lại công trình
+const duongG = new THREE.InstancedMesh(new THREE.BoxGeometry(O_, .05, O_), new THREE.MeshToonMaterial({ color: 0x8d8578, gradientMap: bac, map: VAN.da }), 1024);
+duongG.receiveShadow = true; duongG.frustumCulled = false; canh.add(duongG);
+function veDuong() {
+  DD.duong.forEach((k, i) => { const [x, z] = k.split(',').map(Number); duongG.setMatrixAt(i, new THREE.Matrix4().makeTranslation(DK.x - 8 + (x + .5) * O_, .045, DK.z - 8 + (z + .5) * O_)); });
+  duongG.count = DD.duong.length; duongG.instanceMatrix.needsUpdate = true; ve();
+}
+const trongDat = ([x, z]) => { const b = oB(); return x >= b.lech && z >= b.lech && x < b.lech + b.n && z < b.lech + b.n; };
+const coCong = (x, z) => DD.ds.some(c => x >= c.x && x < c.x + oS(c.id)[0] && z >= c.z && z < c.z + oS(c.id)[1]);
+function toDuong(o, xoa) {
+  if (!o || !trongDat(o)) return;
+  const k = o.join(','), i = DD.duong.indexOf(k);
+  if (xoa) { if (i < 0) return; DD.duong.splice(i, 1); DD.bac += GIA_DUONG; }
+  else { if (i >= 0 || coCong(...o)) return; if (DD.bac < GIA_DUONG) return bao('Không đủ bạc.'); DD.duong.push(k); DD.bac -= GIA_DUONG; }
+  luuDat(); bangXay(); veDuong();
+}
+function keoDuong(o) {   // nối liền từ ô trước tới ô này, đi từng ô theo cạnh
+  if (!o) return;
+  let p = keo.o || o;
+  while (p[0] !== o[0] || p[1] !== o[1]) { p = Math.abs(o[0] - p[0]) >= Math.abs(o[1] - p[1]) ? [p[0] + Math.sign(o[0] - p[0]), p[1]] : [p[0], p[1] + Math.sign(o[1] - p[1])]; toDuong(p, keo.xoa); }
+  toDuong(o, keo.xoa); keo.o = o;
 }
 // ---- tên trên đầu công trình
 let nhanXD = [];
@@ -650,7 +664,7 @@ function dungTen() {
     const t = XD[o.id], e = document.createElement('div'); e.className = 'ten c3';
     e.textContent = t.ten + (o.xong > DD.thang ? ' · đang dựng' : coN[i] ? '' : ' · thiếu người');
     if (o.xong > DD.thang) e.style.opacity = .75; else if (!coN[i]) e.style.color = '#a2241a';
-    document.body.appendChild(e); nhanXD.push({ e, x: DK.x - 8 + o.x + t.s[0] / 2, z: DK.z - 8 + o.z + t.s[1] / 2 });
+    document.body.appendChild(e); nhanXD.push({ e, x: DK.x - 8 + o.x * O_ + t.s[0] / 2, z: DK.z - 8 + o.z * O_ + t.s[1] / 2 });
   });
 }
 // ---- kho mẫu (rời màn thì trả lại bộ nhớ)
@@ -679,7 +693,7 @@ function doiChe(che) {
   if (che === 'xay') { luoi(); bangXay(); Object.assign(V, { x: DK.x + 3, z: DK.z + .6, goc: 0, cao: 1.15, cach: 20 + BAC[DD.cap].n * 2.2 }); }
   else if (che === 'kho') Object.assign(V, { x: -19, z: -48, goc: 0, cao: .85, cach: 190 });
   else Object.assign(V, cam_);
-  bo(DK.gan); bo(DK.xa); DK.gan = DK.xa = null; loiG.visible = che !== 'kho'; dungTen();
+  bo(DK.gan); bo(DK.xa); DK.gan = DK.xa = null; duongG.visible = che !== 'kho'; dungTen();
   bongLai = true; veBong(); ve();
 }
 $('mo_xay').onclick = () => doiChe('xay'); $('mo_kho').onclick = () => doiChe('kho'); $('ve').onclick = () => doiChe('thanh');
@@ -724,8 +738,8 @@ addEventListener('resize', co);
 const heap = () => performance.memory ? +(performance.memory.usedJSHeapSize / 1048576).toFixed(0) : 0;
 const h0 = heap(), t0 = performance.now();
 thanhG = dungNhom(veThanh, 0, 0, false, 5); thanhG.visible = true;
-veLoi(); co(); khung();
+veDuong(); co(); khung();
 const MO = { ms: Math.round(performance.now() - t0), heapTruoc: h0, heapSau: heap(), khuon: KHUON.size, mb: +boNho().toFixed(1) };
-window.TH3D = { doiChe, MAU_KHO, XD, get DD() { return DD; }, oMan: (x, z) => { v3.set(DK.x - 8 + x + .5, 0, DK.z - 8 + z + .5).project(cam); return [Math.round((v3.x + 1) / 2 * innerWidth), Math.round((1 - v3.y) / 2 * innerHeight)]; }, MO, V, ve, O, toi, NHAN, doTatCa, KHU, loai: Object.keys(CT).length + 1, card: () => { const g = ren.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?'; } };
+window.TH3D = { doiChe, MAU_KHO, XD, get DD() { return DD; }, oMan: (x, z) => { v3.set(DK.x - 8 + (x + .5) * O_, 0, DK.z - 8 + (z + .5) * O_).project(cam); return [Math.round((v3.x + 1) / 2 * innerWidth), Math.round((1 - v3.y) / 2 * innerHeight)]; }, MO, V, ve, O, toi, NHAN, doTatCa, KHU, loai: Object.keys(CT).length + 1, card: () => { const g = ren.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?'; } };
 </script>
 </body></html>
