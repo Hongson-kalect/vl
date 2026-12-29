@@ -284,3 +284,14 @@ Cách chạy: `node tools/test/ca.js dancung ?dd=1 0`.
 | Cầu vắng vài tháng | Sản lượng giảm dần, không tụt ngay | ✅ |
 | Võ giả đi thu thập bù phần thiếu | Số món NPC bán tăng | ❌ chưa tăng |
 | Chợ có vắng hàng quá không | Chơi thử | ⬜ chưa bấm trên màn |
+
+## Đi thu thập theo giá thu mua (2026-12-29)
+
+Cách chạy: `node tools/test/ca.js diha ?dd=1 0`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Kệ và kho đầy món của bãi | Chuyến đi không còn đáng | ✅ ca diha |
+| NPC đi một chuyến | Vật bị lấy khỏi bãi bằng số bán cộng số giữ | ✅ |
+| Tiền nhận | Đúng bằng tiền người mua trả | ✅ |
+| Hàng khan thì nhiều người đi hơn | Theo dõi nhiều tháng | ◐ đo tổng số món tăng, chưa đo riêng từng món |

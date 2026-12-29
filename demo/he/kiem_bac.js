@@ -8,7 +8,7 @@
   'use strict';
   if (typeof S === 'undefined' || !window.CN || !window.VIEC || !window.DSAN || !window.GV || /[?&]kb=0(&|$)/.test(location.search)) return;
   const KB = window.KB = { dem: {} };
-  const CF = KB.CF = { vui: 0.15, duong: 0.1,          // hứng đi săn, công đi mỗi bước đường (× lương tháng)
+  const CF = KB.CF = { xa: 2 /* đi hái xa nhất mấy bước đường */, gioChuyen: 12 /* giờ đi ô tính bằng một bước đường */, vui: 0.15, duong: 0.1,          // hứng đi săn, công đi mỗi bước đường (× lương tháng)
     nguyThuong: 2, nguyMang: 20,                        // giá một lần bị thương / của mạng (× lương tháng), như nv_canh.js
     nhieu: 0.05, nhap: 4 /* số trận đánh nháp để lượng sức */, thitTran: 2, gioHai: 4, canTham: 0.3 /* kẻ tham, cơ hội: mức cần tiền không xuống dưới ngần này × độ đậm tính */ };              // nhiễu; chạn còn ngần này phần thịt thì thôi săn; giờ thêm của một buổi hái (8 giờ so với 4 giờ làm thuê)
   const dem = k => { KB.dem[k] = (KB.dem[k] || 0) + 1; };
@@ -26,16 +26,27 @@
   // ================= NPC =================
   // một chuyến tới điểm d: bạc mong được và mối nguy, tính từ chính luật kết quả ở viec.js / di_san.js
   KB.uocChuyen = (p, o) => {
-    const V = VIEC.CF, san = o.n.g === 'yeu_thu', tien = VIEC.giaNhap(p, o, san ? V.thuSan : V.thuHai);
+    const V = VIEC.CF, san = o.n.g === 'yeu_thu', bai = !san && window.BAI && BAI.co(o.d);
+    // tiền mong được = số món đem về × giá thu mua thật (món đang cần thì bằng giá phải bỏ ra mua)
+    const gia = id => (window.NTT && NTT.can(p, id) ? GV.gia(id, p.node) : VIEC.giaThu(p, id)), ds = bai ? BAI.mon(o.d) : [[o.id, 1]], tong = ds.reduce((a, x) => a + x[1], 0);
+    const tien = !window.QT ? VIEC.giaNhap(p, o, san ? V.thuSan : V.thuHai)
+      : (tong ? ds.reduce((a, [id, w]) => a + w * gia(id), 0) / tong : 0) * (bai ? Math.min(V.mon, BAI.ton(o.d)) : V.mon);
     if (san) { const u = DSAN.uoc(p, o.d.n, o.id); return { g: tien * u.gap * u.thang, nguy: L(p) * u.gap * (1 - u.thang) * (CF.nguyThuong * u.bt + CF.nguyMang * u.chet) }; }
-    const bai = window.BAI && BAI.co(o.d), h = bai ? BAI.nguy(o.d) : 1, con = bai ? Math.min(1, BAI.ton(o.d) / BAI.CF.luot) : 1;   // bãi (193): còn ít thì được ít, nhiều thú thì nguy
-    return { g: tien * con * (1 - V.nguyHai * h), nguy: L(p) * CF.nguyThuong * V.nguyHai * h };
+    const h = bai ? BAI.nguy(o.d) : 1;   // bãi (193): nhiều thú thì nhiều đồ mà cũng nguy hơn
+    return { g: tien * (1 - V.nguyHai * h), nguy: L(p) * CF.nguyThuong * V.nguyHai * h };
   };
-  // chuyến đáng nhất trong tầm một bước đường: { o, id, diem } hoặc null
+  // giờ đi từ nơi của điểm ra ô bãi (không phải bãi: 0)
+  let OT = null, otT = -1;
+  const gioO = d => {
+    if (!window.OCH || !window.BAI || !BAI.co(d)) return 0;
+    if (otT !== TH.idx()) { otT = TH.idx(); OT = new Map(OCH.ds().filter(x => x.v && x.v.id && (x.loai === 'duoc' || x.loai === 'bao')).map(x => [x.v.id, x])); }
+    const x = OT.get(d.id); return x ? OCH.gioDi(x.n, x.o) : 0;
+  };
+  // chuyến đáng nhất trong tầm: { o, id, diem } hoặc null. Cân lời, đường xa, nguy hiểm
   KB.chuyen = p => {
     let t = null; const can = KB.canTien(p);
-    for (const o of VIEC.diemGan(p)) { const u = KB.uocChuyen(p, o), id = NHOM[o.n.g]; if (!(u.g > 0)) continue;
-      const diem = xet(p, id, { g: u.g, nguy: u.nguy, do: L(p) * CF.duong * o.k, khoa: TH.idx() + '|' + o.d.id, can }).diem; if (!t || diem > t.diem) t = { o, id, diem }; }
+    for (const o of VIEC.diemGan(p, CF.xa)) { const u = KB.uocChuyen(p, o), id = NHOM[o.n.g]; if (!(u.g > 0)) continue;
+      const diem = xet(p, id, { g: u.g, nguy: u.nguy, do: L(p) * CF.duong * (o.k + Math.min(2, gioO(o.d) / CF.gioChuyen)), khoa: TH.idx() + '|' + o.d.id, can }).diem; if (!t || diem > t.diem) t = { o, id, diem }; }
     return t;
   };
   // bán nguyên liệu dư trong túi (không cần để phá cảnh, không phải bảo vật đang giữ) ở nơi đang đứng

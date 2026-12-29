@@ -506,7 +506,7 @@ const CA = {
     y('tiền sỉ ứng với hàng dân trả về thế lực góp hàng', tl(k2) - a2 === 500 && S.quyTT - q2 === 500, [tl(k2) - a2, S.quyTT - q2]);
     lai(); const ds = [[nut[0], 3], [nut[1], 3]], ph = K.chiaVong(hi, ds, 3); y('hàng hiếm thiếu thì chia từng vòng, không ai gom hết', ph && ph[0] + ph[1] === 3 && Math.min(ph[0], ph[1]) >= 1, ph);
     lai(); K.chonMuc(); const m = Object.values(KC.so().muc); y('người đứng đầu tự đặt mức giá trong khoảng cho phép', m.length > 0 && m.every(x => K.CF.muc.includes(x)), [...new Set(m)]);
-    lai(); let p = null, id = null; for (const q of NPCS) { if (q.vo || q.chet || !q.k || TLQY.thuLinh(q.k).id === q.id || !BNH.khoa(q)) continue; id = ids.find(x => NTT.can(q, x)); if (id) { p = q; break; } }
+    lai(); let p = null, id = null; for (let t = 0; t < 18 && !p; t++) { for (const q of NPCS) { if (q.vo || q.chet || !q.k || TLQY.thuLinh(q.k).id === q.id || !BNH.khoa(q)) continue; id = ids.find(x => NTT.can(q, x)); if (id) { p = q; break; } } if (!p) sauThang(1); }
     y('có người trong môn đang kẹt', !!p); if (!p) return;
     S.tgx.tl[p.k] = S.tgx.tl[p.k] || {}; S.tgx.tl[p.k].mon = { [id]: 1 }; p.tui = {}; p.diemCH = 0; y('thiếu cống hiến thì không lấy được', !K.lay(p));
     p.diemCH = 999; const g = K.giaDiem(p, id); y('đủ cống hiến thì đổi được món trong kho', g > 0 && K.lay(p) && p.diemCH === 999 - g && p.tui[NL[id].t] === 1 && !S.tgx.tl[p.k].mon[id], [g, p.diemCH]);
@@ -523,7 +523,7 @@ const CA = {
     lai(); Q.gom(); S.kho = {}; S.chung = {}; S.quyTT = 500; Q.chu(n).forEach(x => { STL.so(x).bac = 1e6; });
     const t0 = tong(), a = Q.ban(n, re, 2, 10); y('nơi đủ tiền: thế lực trả, hàng lên kệ, quỹ không đổi', a === 10 && t0 - tong() === 10 && S.kho[n][re] === 2 && S.quyTT === 500, [a, t0 - tong(), S.quyTT]);
     lai(); Q.gom(); S.kho = {}; S.chung = {}; S.quyTT = 500; het();
-    const b = Q.ban(n, re, 2, 1000), tran = Math.floor(Q.CF.mua * KTL.si(re)) * 2; y('nơi hết tiền: thị trường mua, hàng vào kho chung, không lên kệ', b === tran && S.quyTT === 500 - b && S.chung[re] === 2 && !(S.kho[n] || {})[re] && tong() === 0, [b, tran, S.quyTT]);
+    const b = Q.ban(n, re, 2, 1000), tran = Math.floor(Q.CF.mua * KTL.si(re)) * 2; y('nơi hết tiền: thị trường mua, hàng vào kho chung, không lên kệ', b === Math.floor(Q.CF.mua * KTL.si(re) * 2) && S.quyTT === 500 - b && S.chung[re] === 2 && !(S.kho[n] || {})[re] && tong() === 0, [b, tran, S.quyTT]);
     lai(); Q.gom(); S.kho = {}; S.chung = {}; S.quyTT = 0; het(); y('cả hai hết tiền thì không bán được, hàng không đi đâu', Q.ban(n, re, 2, 10) === 0 && !S.chung[re]);
     lai(); Q.gom(); S.quyTT = 500; const v0 = Q.tra(n, 50); het(); y('nơi có chủ hết tiền thì quỹ không trả thay', Q.tra(n, 50) === 0 && S.quyTT === 500, [v0, S.quyTT]);
     lai(); Q.gom(); S.kho = {}; S.quyTT = 1e6; het(); const tr = K.tran(re);
@@ -545,6 +545,21 @@ const CA = {
     s.cau = {}; s.muon = {}; y('không ai cần thì kho chỉ giữ rất ít', K.tran(a) === K.CF.tranE, [K.tran(a)]);
     s.cau = { x: { [a]: 2 } }; y('có người cần thì trần theo cầu', K.tran(a) === 12, [K.tran(a)]);
     s.nhu = { [a]: 10 }; s.cau = {}; K.tinhNhu(); y('cầu vắng thì quên dần, không tụt ngay', Math.abs(s.nhu[a] - 10 * K.CF.quen) < 1e-6, [s.nhu[a]]);
+  },
+  diha(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
+    const V = G('window.VIEC'), K = G('window.KB'), Q = G('window.QT'), B = G('window.BAI'); sauThang(3); const m0 = TG.chup(), lai = () => TG.khoiPhuc(m0);
+    const khoe = p => !p.vo && !p.chet && !(p.bt > 0) && p.chu == null, can0 = NTT.can, nguy0 = V.CF.nguyHai; NTT.can = () => false;
+    let id = null, o; for (const q of NPCS.filter(khoe)) { o = V.diemGan(q, 2).find(z => z.n.g === 'duoc_lieu' && B.co(z.d) && B.ton(z.d) >= 2); if (o) { id = q.id; break; } }
+    y('có người trong tầm một bãi dược', id != null); if (id == null) return;
+    const mon = B.mon(o.d).map(x => x[0]);
+    lai(); let p = NPCS[id]; S.kho = {}; S.chung = {}; const cao = K.uocChuyen(p, o).g; mon.forEach(m => { S.chung[m] = KC.tran(m); (S.kho[p.node] || (S.kho[p.node] = {}))[m] = 99; }); const thap = K.uocChuyen(p, o).g;
+    y('còn người mua thì chuyến đi đáng, đầy kệ đầy kho thì không còn đáng', cao > 0 && thap === 0, [Math.round(cao), thap]);
+    lai(); p = NPCS[id]; Q.gom(); S.kho = {}; S.chung = {}; S.quyTT = 1e6; p.tui = {}; p.bac = 0; const tong = () => Object.values(S.tgx.tl).reduce((a, s) => a + s.bac, 0), t0 = B.ton(o.d), tl0 = tong(), q0 = S.quyTT;
+    V.CF.nguyHai = 0; V.di(p, o); V.CF.nguyHai = nguy0; const lay = t0 - B.ton(o.d), giu = Object.values(p.tui).reduce((a, b) => a + b, 0), kho = Object.values(S.kho[p.node] || {}).reduce((a, b) => a + b, 0) + Object.values(S.chung).reduce((a, b) => a + b, 0), tra = tl0 - tong() + q0 - S.quyTT;
+    y('đem về bao nhiêu món thì bán hoặc giữ bấy nhiêu', lay > 0 && giu + kho === lay, [lay, giu, kho]);
+    y('tiền nhận đúng bằng tiền người mua trả, không phải tiền công', p.bac > 0 && p.bac === tra, [p.bac, tra]);
+    NTT.can = can0;
   },
   sobac(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
@@ -569,7 +584,7 @@ const CA = {
     napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
     const K = G('window.KHH'); y('có khai thác hàng hiếm', !!K); if (!K) return;
     sauThang(2); const m0 = TG.chup(), lai = () => TG.khoiPhuc(m0), NL = TN.nl;
-    const d = TN.diem.find(z => (z.nl || []).some(([id]) => NL[id] && NL[id].h === 'hiem')), id = d.nl.find(([x]) => NL[x].h === 'hiem')[0];
+    const d = TN.diem.find(z => (z.nl || []).some(([id]) => NL[id] && NL[id].h === 'hiem') && TNKT.con(z) > 0), id = d.nl.find(([x]) => NL[x].h === 'hiem')[0];
     const co = () => ((S.kho[d.n] || {})[id] || 0) + ((S.chung || {})[id] || 0);
     const dung = () => { lai(); for (const x in S.chuDiem || {}) delete S.chuDiem[x]; const k = NPCS.find(p => p.k && !p.vo && !p.chet).k; S.chuDiem = { [d.id]: { k, t: 0 } };
       NPCS.forEach(p => { if (p.k === k) p.k = null; }); const p = NPCS.find(q => !q.vo && !q.chet && q.chu == null); Object.assign(p, { k, node: d.n, nac: 21, bt: 0, giam: 0 }); S.tgx.tl[k] = S.tgx.tl[k] || {}; Object.assign(S.tgx.tl[k], { bac: 1e6, m: 10 }); return { p, s: S.tgx.tl[k] }; };

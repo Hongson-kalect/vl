@@ -1718,3 +1718,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [ ] 201 (2026-12-29): thiết kế việc thuê có tác dụng cho thế lực + thị trường biết từ chối; chờ chốt 3 câu §7, chưa code.
 - [x] 201 V0: thị trường không mua món đầy trần, giá thu giảm theo độ đầy. Kế: V1 (tác dụng cho việc, đăng theo nhu cầu).
 - [x] 201 §9: dân làm theo cầu (giai 1 40%), trần theo cầu; hỏng 30→3/tháng. CHƯA: võ giả không thu thập bù (giá chuyến đi theo lương, 1 chuyến/tháng) — làm tiếp.
+- [x] 201 §10: NPC đi thu thập bán theo giá thu mua (không theo lương), 6 món/chuyến, chọn bãi theo lời–đường–nguy. Còn: chưa đi trên ô; giai 1 chưa về mức cũ. Kế: V1.

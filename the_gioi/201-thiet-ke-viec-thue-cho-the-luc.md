@@ -118,3 +118,10 @@ Thị trường không mua món đã đầy trần, giá thu giảm theo độ �
 - **Chưa đạt:** võ giả KHÔNG đi thu thập nhiều hơn (bán ra 47–50 → 46–49 món). Lượng tiêu thụ giai 1 giảm 35–38 → 17–21, tức thiếu hàng mà không ai bù. Người kẹt bình cảnh: 23,8 / 21,5 / 23,3 → 22,3 / 24,3 / 23,3.
 - Nguyên nhân đã thấy trong mã: tiền một chuyến hái tính theo lương, giá tại chỗ chỉ làm nó đổi trong khoảng 0,5–1,5 lần; mỗi người đi tối đa một chuyến mỗi tháng (`viec.js`). Cần sửa ở bước sau.
 
+## 10. Đi thu thập theo giá thu mua (2026-12-29, người dùng chốt)
+
+- **[CHỐT]** Chuyến đi không trả theo lương mà theo đúng hàng đem về. Người chọn chỗ (bãi trên ô: gần yêu thú thì nhiều đồ mà nguy hơn), không chọn ngẫu nhiên. Đi nhiều khi **giá thu mua** cao; hàng khan là một lý do làm giá cao.
+- Đã làm: lấy vật thật khỏi bãi, bán từng món theo giá thu tại chỗ, món đang cần thì giữ; chọn điểm trong 2 bước đường theo tiền mong được, giờ đi ra ô, nguy hiểm, so với làm thuê và bảng việc. Một chuyến (một tháng) đem về 6 món (tạm; người chơi hái ô vẫn 2). Khai thác hàng hiếm do thế lực cử đi vẫn trả công theo lương.
+- Đo ba làng, so với trước bước này: món NPC bán 46–49 → 69–74 mỗi tháng; lượng giai 1 bán được 17–21 → 23–26 (trước khi dân làm theo cầu: 35–38); người kẹt 22,3 / 24,3 / 23,3 → 22,6 / 22,9 / 20,7; số chuyến 55 → 35 (nhiều người chuyển sang làm thuê).
+- Còn hở: NPC chưa thật sự đi trên ô (chỉ tính giờ đi khi cân nhắc); lượng giai 1 chưa về mức cũ.
+
