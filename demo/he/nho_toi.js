@@ -70,7 +70,7 @@
   });
   const daGap = p => { (S.nhoD || (S.nhoD = {}))[p.id] = S.ngay; };   // chỉ khi gặp được (nhận / từ chối) mới giãn 3 tháng
   const tuChoi = (p, a) => { if (!a.la) hc(p, CF.tuChoi); return `Bạn từ chối. ${p.ten} ${a.la ? 'gật đầu, đi tìm người khác' : 'không giấu được vẻ thất vọng'}.`; };
-  const nhanCoc = (p, a) => { const coc = Math.min(Math.round(p.bac || 0), Math.round(a.gia * CF.coc)); p.bac = (p.bac || 0) - coc; S.bac += coc; return coc; };
+  const nhanCoc = (p, a) => { const coc = Math.min(Math.floor(p.bac || 0), Math.round(a.gia * CF.coc)); p.bac = (p.bac || 0) - coc; S.bac += coc; return coc; };
   const thich = () => { const t = S.tag_w || {}; return (t.hieu_thang || 0) + (t.dung_cam || 0) > 0.4; };
   TIM.tuChonThem = Object.assign(TIM.tuChonThem || {}, { kiem_do: () => { const t = S.tag_w || {}; return (t.hao_phong || 0) + (t.nhan_tu || 0) > 0.4 ? 'nhan' : 'tu_choi'; }, ru_san: () => thich() ? 'nhan' : 'tu_choi', danh_ho: () => { const t = S.tag_w || {}; return (t.hieu_thang || 0) > 0.4 && !((t.chinh_truc || 0) > 0.4) ? 'nhan' : 'tu_choi'; } });
   TIM.giaiThem = Object.assign(TIM.giaiThem || {}, {
@@ -100,7 +100,7 @@
   NTD.duocGiao = v => { const p = NPCS[v.npc]; return v.loai === 'do' && p && !p.chet && p.node === S.node && (S.tui[v.mon] || 0) >= v.so; };
   NTD.giao = i => { const v = ds()[i]; if (!v || !NTD.duocGiao(v)) return false; themVat(v.mon, -v.so); ds().splice(i, 1); xong(v); return true; };
   const xong = v => {
-    const p = NPCS[v.npc], X = NPCS[v.x], tra = Math.min(Math.round(p.bac || 0), v.gia - v.coc);
+    const p = NPCS[v.npc], X = NPCS[v.x], tra = Math.min(Math.floor(p.bac || 0), v.gia - v.coc);
     p.bac = (p.bac || 0) - tra; S.bac += tra; hc(p, CF.xong); if (window.TQ && TQ.an) TQ.an(p, CF.anViec, 'bạn làm xong việc họ nhờ');   // N14d: ơn để họ đáp lại
     log(`Việc ${p.ten} nhờ đã xong${X ? ` (${X.ten} bị đánh bại)` : ` (giao ${slMon(v.mon, v.so)} ${v.mon})`}: nhận ${tra} bạc${tra < v.gia - v.coc ? ' — họ không đủ trả hết' : ''}.`, 'g');
   };

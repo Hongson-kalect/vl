@@ -214,7 +214,7 @@
     else if (k === 'tro_chuyen') { hc(p, H.chat); if (window.TCG) TCG.themQuen(p.id, H.quenChat); const s = window.BIET ? BIET.nghe(S.node, 1) : 0; m = `Bạn ngồi trò chuyện với ${p.ten} một lúc.${s ? ' Họ còn kể một chuyện về người trong vùng (ghi vào Sổ tin).' : ''}`; }
     else if (k === 'bieu_qua') {
       if (id === 'tu_choi') { hc(p, tr0(p, 'chinh_truc') ? 2 : H.tuChoiQua); m = `Bạn khéo từ chối quà của ${p.ten}.`; }
-      else { const g = Math.min(Math.round(p.bac || 0), Math.round(luong(p) * (CF.quaLuong[0] + rr('qua', p.id) * (CF.quaLuong[1] - CF.quaLuong[0])))); p.bac = Math.max(0, (p.bac || 0) - g); S.bac += g;
+      else { const g = Math.min(Math.floor(p.bac || 0), Math.round(luong(p) * (CF.quaLuong[0] + rr('qua', p.id) * (CF.quaLuong[1] - CF.quaLuong[0])))); p.bac = Math.max(0, (p.bac || 0) - g); S.bac += g;
         if (id === 'dap_le') { const d = Math.min(S.bac, Math.round(g / 2)); S.bac -= d; p.bac += d; hc(p, H.dapLe); TIM.viec('dap_le', p); m = `${p.ten} biếu bạn ${g} bạc; bạn đáp lễ ${d} bạc. Hai bên đều vui.`; }
         else { hc(p, H.nhan); m = `${p.ten} dúi cho bạn ${g} bạc, bảo "để lúc cần dùng".`; } }
     } else if (k === 'nho_va') {

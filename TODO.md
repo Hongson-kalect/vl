@@ -1759,3 +1759,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] X1b: người làm tự cân nhắc đến xin lô (công 68–220), Vườn phẩm 1–2 và Ruộng ra hàng vào kho lô, bán chợ; sửa luật đường lệch toạ độ. Đo: công đủ để có người thì lô phẩm 1 lỗ.
 - [x] Lô thuê hiện trên bản đồ nút 3D với công trình và đường đã xây; bấm tên mở bảng lô.
 - [x] Sửa ca kiểm dot65: cấp đủ nguyên liệu (công thức nay cần số lượng lớn).
+- [x] Sửa lỗi bạc âm: các chỗ «cho / lấy nhiều nhất bằng số đang có» làm tròn lên (xa_hoi, ket_tran, nho_toi, tim_den). Ca batbien: bạc người chết chuyển đi (thừa kế, về quỹ) là đúng, chỉ bắt khi đổi nơi, nấc hoặc nhận thêm.

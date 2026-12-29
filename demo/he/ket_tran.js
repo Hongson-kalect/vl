@@ -56,7 +56,7 @@
   KT.giai = id => {
     const a = S.ay, p = NPCS[a.npc]; S.ay = null; let m;
     if (id === 'kt_giet') {
-      const g = Math.min(Math.round(p.bac || 0), a.ls); p.bac = Math.max(0, (p.bac || 0) - g); S.bac += g;
+      const g = Math.min(Math.floor(p.bac || 0), a.ls); p.bac = Math.max(0, (p.bac || 0) - g); S.bac += g;
       m = `Bạn kết liễu ${p.ten} và lục soát được ${g} bạc.`;
       if ((typeof rK === 'function' ? rK('kt', p.id) : Math.random()) < CF.thuoc && typeof themVat === 'function') { themVat('Thuốc cầm máu', 1); m += ' Trong người hắn còn một lọ thuốc cầm máu.'; }
       if (window.PBN) { const L = PBN.lucSoat(p); if (L.length) m += ' ' + LOI.t('pb.npc.luc_soat', { ds: L.join(', ') }); }   // cả pháp bảo đang đeo
@@ -70,7 +70,7 @@
     } else {
       if (id === 'kt_vat') { const v = KT.vatQuy(p); if (v) { const b = bauPb(p).find(x => x.ten === v); if (b) { p.bau = p.bau.filter(x => x !== b); PBN.choToi(b); } else { p.tui[v]--; if (p.tui[v] <= 0) delete p.tui[v]; themVat(v, 1); } } p.th = (p.th || 0) + CF.vatTh; m = v ? `${p.ten} miễn cưỡng trao ${v} rồi lủi đi.` : `${p.ten} chẳng còn gì quý, đành lủi đi.`; }
       else if (id === 'kt_tin') { p.th = (p.th || 0) + CF.tinTh; m = `${p.ten} khai: ${KT.khaiTin(p)}`; }
-      else if (id === 'kt_gia') { const g = Math.min(Math.round(p.bac || 0), a.gia); p.bac = Math.max(0, (p.bac || 0) - g); S.bac += g; p.th = (p.th || 0) + (a.plea === 'defy' || tr(p, ...CF.kieu) >= CF.nguong ? CF.giaThKieu : CF.giaTh); m = `${p.ten} nhăn nhó móc ${g} bạc rồi lủi đi.`; }
+      else if (id === 'kt_gia') { const g = Math.min(Math.floor(p.bac || 0), a.gia); p.bac = Math.max(0, (p.bac || 0) - g); S.bac += g; p.th = (p.th || 0) + (a.plea === 'defy' || tr(p, ...CF.kieu) >= CF.nguong ? CF.giaThKieu : CF.giaTh); m = `${p.ten} nhăn nhó móc ${g} bạc rồi lủi đi.`; }
       else if (a.plea === 'defy') { if (tr(p, ...CF.ne) >= CF.nguong) { p.hc = (p.hc || 0) + CF.thaNe; m = `Bạn tha cho ${p.ten}. Hắn im lặng hồi lâu rồi chắp tay: "Ân này ta nhớ."`; } else { p.th = (p.th || 0) + CF.thaDefy; m = `Bạn tha cho ${p.ten}. Hắn coi đó là sỉ nhục, mối hận càng sâu.`; } }
       else { p.hc = (p.hc || 0) + CF.thaBeg; m = `Bạn tha mạng cho ${p.ten}. Hắn rối rít cảm tạ rồi rời đi.`; }
       if (window.CY && CY.an()) CY.lo('giao thủ với ' + p.ten + ' mà hắn còn sống');   // L5: đối thủ còn sống → lộ

@@ -143,7 +143,7 @@
   const che = (A, B, node) => { const o = bond(B, A); o.h = cl(o.h + 6, 0, 100); dtThem(B, -CF.che.dt * (1 + 0.5 * trS(B, 'hu_vinh', 'ai_ky'))); dem('che', A, B, node); ghi(`${A.ten} buông lời châm chọc ${B.ten} giữa đám đông, ${B.ten} mất mặt.`, node); };
   const hoa = (A, B, node) => { const o = bond(A, B), o2 = bond(B, A); o.h = Math.max(0, o.h - CF.hoa.giam[0]); o2.h = Math.max(0, o2.h - CF.hoa.giam[1]); dem('hoa', A, B, node); ghi(`${A.ten} chủ động hoà giải với ${B.ten}, mối hiềm khích dịu bớt.`, node); };
   const giup = (A, B, node) => {
-    const G = CF.giup, g = Math.min(Math.round(A.bac || 0), G.bac[0] + Math.round(rr('gg', A.id, B.id) * (G.bac[1] - G.bac[0]))); if (g < 5) return;
+    const G = CF.giup, g = Math.min(Math.floor(A.bac || 0), G.bac[0] + Math.round(rr('gg', A.id, B.id) * (G.bac[1] - G.bac[0]))); if (g < 5) return;
     A.bac -= g; B.bac = (B.bac || 0) + g; const o = bond(B, A); o.a = cl(o.a + 10, 0, 100); o.h = Math.max(0, o.h - 5); dem('giup', A, B, node);
     if (window.BIET) BIET.su(A, 'cham_soc', 0.5); ghi(`${A.ten} giúp ${B.ten} ${g} bạc lúc túng thiếu.`, node);
   };

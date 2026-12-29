@@ -2607,7 +2607,7 @@ const CA = {
       if (!so(S.bac) || S.bac < 0) ghi('bạc người chơi', S.bac);
       for (const p of NPCS) {
         if (!p) continue;
-        if (p.chet || p.dead) { const v = JSON.stringify([p.node, p.nac, p.bac]); if (chetCu.has(p.id) && chetCu.get(p.id) !== v) ghi('người chết vẫn đổi (nút, nấc, bạc)', p.id + ' ' + chetCu.get(p.id) + ' → ' + v); chetCu.set(p.id, v); continue; }
+        if (p.chet || p.dead) { const v = JSON.stringify([p.node, p.nac]), c = chetCu.get(p.id); if (c && (c[0] !== v || (p.bac || 0) > c[1])) ghi('người chết vẫn đổi (nút, nấc) hoặc nhận thêm bạc', p.id + ' ' + c + ' → ' + v + ' ' + p.bac); chetCu.set(p.id, [v, p.bac || 0]); continue; }   // bạc người chết giảm là thừa kế / về quỹ (so_bac.js, gia_dinh.js)
         if (p.bac !== undefined && (!so(p.bac) || p.bac < 0)) ghi('bạc NPC hỏng hoặc âm', p.id + ':' + p.bac);
         if (p.th != null && !so(p.th) || p.hc != null && !so(p.hc)) ghi('thù / hảo cảm với người chơi không phải số', p.id + ':' + JSON.stringify(p.th).slice(0, 40));
         if (!Number.isInteger(p.nac) || p.nac < 1 || p.nac > 19) ghi('nấc NPC ngoài 1–19', p.id + ':' + p.nac);
