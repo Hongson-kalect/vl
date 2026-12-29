@@ -273,3 +273,9 @@ Nguồn: bản mẫu miễn phí của BluSky Studio (itch.io, được dùng th
 - Kẹp dải khỏi mặt đất bằng `max` thì gãy góc, dùng đường cong mềm.
 - Vệt mảnh cũ vẽ cùng dải lớn thì thành mảng xanh cụt đầu: đang ra chiêu thì tắt vệt mảnh.
 - Lỗi cũ của máy trận: trong 0,1 giây khựng hình, cú văng còn nằm trong hàng chờ, lệnh né hay đỡ của người trúng xoá mất nó. Nay `choNga` chặn mọi lệnh cho tới khi cú văng bắt đầu.
+
+## Mưa kiếm: nhiều vật bay cùng lúc (2026-12-29)
+- Mỗi thanh có bốn trạng thái: tụ, rơi, cắm, tan. Luật chỉ báo «thả loạt này xuống chỗ này, bao lâu tới đất», phần vẽ tự lo đường bay; nhờ vậy sát thương khớp lúc kiếm chạm đất.
+- Đồng hồ của đàn kiếm phải chạy theo lát của máy trận (`nap`), không theo khung hình, không thì lúc khựng hình kiếm vẫn rơi.
+- Kiếm lớn phải tự đặt hướng bản lưỡi (`makeBasis`); để `setFromUnitVectors` thì có lúc chỉ thấy cạnh mỏng.
+- Chiêu trên cao thì máy quay lùi theo độ cao của chiêu, không chỉ theo hai người.

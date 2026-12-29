@@ -1733,3 +1733,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Trận 3D: xem mẫu miễn phí Hydro Blink (BluSky), ghi cách dựng dải khí lớn vào tools/thu/goc3d/KINH-NGHIEM.md; chưa dựng chiêu.
 - [x] 200 T6: người buôn bỏ vốn, mua lô, đặt hàng, ký gửi, màn chợ (thuong_mai.js, cho_man.js); cảnh thử tm_cho.
 - [x] Trận 3D: chiêu «Lướt chém ba nhát» với dải kiếm khí lớn (goc_dai_khi.js) ở trang thử hai người; sửa lỗi lệnh né, đỡ xoá mất cú văng lúc khựng hình.
+- [x] Trận 3D: tuyệt chiêu «Mưa kiếm» (goc_mua_kiem.js) ở trang thử hai người; hồi chiêu riêng từng chiêu.

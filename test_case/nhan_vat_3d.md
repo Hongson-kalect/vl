@@ -360,10 +360,14 @@ Mở `dau_2nguoi.html`, chọn vũ khí, kiểu đối thủ, tốc độ, bấm
 | Đòn cuối chuỗi, đòn lao trúng | địch văng 4 đến 7 m, trượt đất, có chớp, bụi, tàn ảnh | ✅ |
 | Vuốt rồi giữ; giữ yên | đi; đỡ, thả ra là thôi | ✅ |
 | Bị đánh lúc đang đỡ | không mất máu (đòn nặng lọt ít), tụt Thế; cạn Thế thì vỡ đỡ | ✅ trừ cạn Thế ◐ |
-| Nút «Chiêu» (kiếm) | lướt xuyên qua địch ba nhát, dải khí lớn cuộn quanh, cảnh tối đi | ✅ |
-| «Chiêu» vào người đang đỡ | nhát đầu bị chặn, mình bật lùi, không mất máu | ✅ |
-| «Chiêu» khi đang hồi | nút tô tối dần, bấm không ra chiêu, có báo còn mấy giây | ◐ chưa xem dòng báo |
-| «Chiêu» sát mép sân | không ra ngoài, không kẹt | ✅ |
+| Nút «Lướt chém» (kiếm) | lướt xuyên qua địch ba nhát, dải khí lớn cuộn quanh, cảnh tối đi | ✅ |
+| «Lướt chém» vào người đang đỡ | nhát đầu bị chặn, mình bật lùi, không mất máu | ✅ |
+| Chiêu khi đang hồi | nút tô tối dần, bấm không ra chiêu, có báo còn mấy giây | ✅ |
+| Nút «Mưa kiếm» | tụ kiếm trên trời, trút tám loạt, thanh lớn giáng xuống đánh văng | ✅ |
+| Lao tới đánh người đang tụ kiếm | vỡ chiêu, kiếm tan, người tụ bị văng | ✅ |
+| Đỡ mưa kiếm | mất Thế, thanh lớn lọt ít máu, bị đẩy lùi | ✅ |
+| Lộn bay lùi lúc kiếm đang trút | lộn sớm chỉ mất ít máu, lộn trễ thì vẫn trúng | ✅ |
+| «Lướt chém» sát mép sân | không ra ngoài, không kẹt | ✅ |
 | «Vật» khi gần, khi cách khoảng 2 m, khi xa | quật; hút lại rồi chưởng; báo lại gần hơn | ✅ |
 | Đang nằm: vuốt, chạm, để yên | lăn đúng phía, bật dậy, tự dậy sau 2 giây | ✅ |
 | Bị quật ra sau lưng | dậy xong hai bên tự quay lại đối mặt | ✅ |
