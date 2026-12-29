@@ -1749,3 +1749,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Trang thành 3D, màn xây: bỏ vẽ đường; mỗi nhà tự giữ một hàng lối đi trước cửa (ruộng, vườn thì không).
 - [x] Trang thành 3D, màn xây: giữ đường (bỏ lối tự chiếm), chia mỗi ô thành 4 ô nhỏ (đường hẹp một nửa, 5 bạc/ô tạm), nhà giữ cỡ cũ.
 - [x] Trang thành 3D: «Địa điểm riêng» 218 nơi (23 địa danh vẽ tay, còn lại ghép theo kiểu suy từ tên; 142 hình khác nhau); danh sách ở demo/thanh_3d_rieng.js.
+- [x] Trang thành 3D, màn xây: nền trơn; đặt/dời/phá/vẽ đường chỉ là bản nháp có ghi tiền, «Áp dụng» mới xây và trừ tiền; công cụ «Phá» xoá được cả đường.
