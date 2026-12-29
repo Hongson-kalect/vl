@@ -91,6 +91,6 @@ Chạy tất cả: mỗi ca `node tools/test/ca.js <tên> "?dd=1" 0`. 73 đạt,
 
 | Nhóm | Ca | Ghi chú |
 |---|---|---|
-| Ca «tắt cờ» (`…tat`) | dot36tat, dot38tat, dot50tat, dot62tat, dot63tat, dot64tat, dot65tat, dot69tat, dot610tat, dot611tat | Đường cũ sau cờ tắt không còn giữ đúng. Cần quyết: bỏ cờ cũ hay giữ |
+| Ca «tắt cờ» (`…tat`) | dot36tat, dot38tat, dot50tat, dot62tat, dot63tat, dot64tat, dot65tat, dot69tat, dot610tat, dot611tat | Đã xử (2026-12-29). Phần lớn do lệnh chạy: truyền `"?dd=1"` đè mất cờ tắt mặc định của ca. **Chạy ca `…tat` không tham số**: `node tools/test/ca.js dot36tat`. Riêng dot610tat: ca cũ (nút sàn đấu giá gộp phải còn) và lỗi thật nhỏ (`?pb=0` + bản lưu còn món chờ nhận thì bấm «Nhận» ném lỗi), đã sửa |
 | Kiểm mã tĩnh | dot04 | Hai file cùng dùng một `data-*`, mỗi file chỉ bắt trong khung của mình; có vẻ cảnh báo giả, chưa xác minh từng cặp |
 | Chưa phân loại | dot12, dot13, dot14, dot15, dot16, dot23, dot31, dot33, dot38, dot44b, dot44e0, dot45, dot67, dot610, mau189 | Chưa đọc. |

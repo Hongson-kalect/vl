@@ -19,7 +19,7 @@ G.raGia = (loai, id, g) => {
   if (!ok) log(t('khong_duoc'), 'b');
   return ok;
 };
-const cho = () => ((S.npb || {}).gui || []), banDuoc = () => (window.VQ && VQ.banNg ? (S.bau || []).filter(b => b.q && S.tui[b.ten] > 0) : []);
+const cho = () => (window.NPB && NPB.bat ? (S.npb || {}).gui || [] : []), banDuoc = () => (window.VQ && VQ.banNg ? (S.bau || []).filter(b => b.q && S.tui[b.ten] > 0) : []);
 let goc = null, loc = '', hoi = null;
 const dong = () => { if (goc) goc.remove(); goc = null; hoi = null; };
 const nut = (k, chu, tat) => `<button data-dg="${k}" ${tat ? 'disabled' : ''}>${esc(chu)}</button>`;

@@ -1831,7 +1831,8 @@ const CA = {
   },
   dot610tat(search, i) {
     napVao(search == null ? '?dd=1&pb=0' : search, +i || 0); const N = window.NPB; sauThang(1); S.thanh_vien = { [Object.keys(S.tgx.tl)[0]]: true }; const L = []; Object.keys(NODE).forEach(n => ((DATA.dia_diem[n] || {}).dia_diem || []).forEach(d => { S.node = n; S.dd = d.id; L.push(...N.hangTiem(d)); }));
-    y('?pb=0: không nơi nào có pháp bảo, không có việc mới', !L.length && !N.hangKho().length && !N.hangCT().length && !N.daugia().length && !N.thue('Huyết Ngọc Bội (Sơ)') && !N.muaTiem('Huyết Ngọc Bội (Sơ)', 'trang') && !N.raGia(0, 9999) && !DD_ACT.some(a => ['mua_pb', 'thue_pb', 'dg_pb'].includes(a.k)));
+    y('?pb=0: không nơi nào có pháp bảo, không có việc mới', !L.length && !N.hangKho().length && !N.hangCT().length && !N.daugia().length && !N.thue('Huyết Ngọc Bội (Sơ)') && !N.muaTiem('Huyết Ngọc Bội (Sơ)', 'trang') && !N.raGia(0, 9999) && !DD_ACT.some(a => ['mua_pb', 'thue_pb'].includes(a.k)) && !window.DG_MAN.ds().some(x => x.loai === 'pb'));   // dg_pb ở lại: sàn chung còn vật bình cảnh, vật quý (200 §19)
+    S.npb = { gui: [{ ten: 'Huyết Ngọc Bội (Sơ)', mau: 'trang' }] }; window.DG_MAN.mo(); y('… bản lưu còn món chờ nhận: sàn không hiện nút nhận', !/data-dg="nhan"/.test(document.body.children[document.body.children.length - 1].innerHTML)); delete S.npb;
     G('themVat')('Huyết Ngọc Bội (Cao)', 1, 'vang'); y('… món vàng không vào S.bau, giá đỏ như trước', !(S.bau || []).length && window.CTC.gia('Huyết Ngọc Bội (Cao)', 'do') === window.CTC.gia('Huyết Ngọc Bội (Cao)', 'trang')); sauThang(1); y('… chạy thêm 1 tháng', !S.npb);
   },
   // Bước 6.3 (185 T0–T1): độ chắc chung, Tự vận, phá quan hai bước
