@@ -71,14 +71,15 @@
       for (const q of NPCS) { if (q.chet || q.vo || q === ban || !canDung(q, e.vat) || hopN(q.node, e.nut) > CF.tamDg) continue; const g = tra(e, q); if (g >= e.khoi) gia.push({ q, g }); }
       if (e.ng && e.ng >= e.khoi && S.bac >= e.ng) gia.push({ q: null, g: e.ng });
       gia.sort((a, b) => b.g - a.g);
-      if (!gia.length) { if (ban && !ban.chet) { them(ban, ten, 1); ban.dgCho = t + CF.dgCho; } dem('dg_e'); continue; }
+      if (!gia.length) { if (e.tl) KTL.traDau(e.tl, e.vat); else if (ban && !ban.chet) { them(ban, ten, 1); ban.dgCho = t + CF.dgCho; } dem('dg_e'); continue; }
       const w = gia[0], p = Math.round(Math.max(e.khoi, gia.length > 1 ? Math.min(w.g, gia[1].g + 1) : e.khoi));
       if (w.q) { w.q.bac -= p; them(w.q, ten, 1); BNH.muaDung(w.q); } else { S.bac -= p; themVat(ten, 1); if (typeof themTin === 'function') themTin({ t: `Bạn trúng đấu giá «${ten}» với ${p} bạc.`, nguon: 'chung_kien', ro: true, node: e.nut, khoa: 'dg_' + e.id }); }
-      if (ban && !ban.chet) ban.bac = (ban.bac || 0) + Math.round(p * (1 - CF.phiDg)); GV.chim += Math.round(p * CF.phiDg); dem('dg_ban');
+      if (e.tl) STL.thu(e.tl, Math.round(p * (1 - CF.phiDg))); else if (ban && !ban.chet) ban.bac = (ban.bac || 0) + Math.round(p * (1 - CF.phiDg)); GV.chim += Math.round(p * CF.phiDg); dem('dg_ban');
     }
     S.dg = [];
   };
   NTT.gui = () => {
+    if (window.KTL && KTL.dauGia) KTL.dauGia((k, id, khoi, nut) => ds().push({ id: S.dgId = (S.dgId || 0) + 1, chu: -1, tl: k, vat: id, khoi, nut, ng: null }));
     for (const q of NPCS) { if (q.chet || q.vo || !q.tui || ds().length >= 30 || q.dgCho > TH.idx()) continue;
       for (const ten in q.tui) { const id = GV.idTheoTen(ten); if (!id || canDung(q, id) || NL[id].h === 'pho_thong') continue;
         them(q, ten, -1); ds().push({ id: S.dgId = (S.dgId || 0) + 1, chu: q.id, vat: id, khoi: Math.round(GV.goc(id) * CF.khoiDg), nut: q.node, ng: null }); dem('dg_gui'); break; } }
@@ -120,7 +121,7 @@
   const dh = DP.htmlDaoTu; if (dh) DP.htmlDaoTu = function () {
     let r = dh.apply(this, arguments); if (!CF.bat) return r; const d = dai(S.nac);
     r += `<h3>Tự kiếm & đấu giá</h3><p><button data-nh="1">Đi hái / săn ở đây (${CF.tamNg} tinh lực)</button></p>`;
-    r += ds().length ? ds().slice(0, 6).map(e => `<p class="m">Đấu giá: ${esc(NL[e.vat].t)} (khởi ${e.khoi})${e.ng ? ` · bạn đã ra ${e.ng}` : ` <button data-ndg="${e.id}|${Math.round(e.khoi * 1.3)}">Ra ${Math.round(e.khoi * 1.3)}</button>`}</p>`).join('') : '<p class="m">Chưa có vật đấu giá.</p>';
+    r += ds().length ? ds().slice(0, 6).map(e => `<p class="m">Đấu giá: ${esc(NL[e.vat].t)} (khởi ${e.khoi}${e.tl ? ' · ' + esc(FACT(e.tl)) + ' gửi' : ''})${e.ng ? ` · bạn đã ra ${e.ng}` : ` <button data-ndg="${e.id}|${Math.round(e.khoi * 1.3)}">Ra ${Math.round(e.khoi * 1.3)}</button>`}</p>`).join('') : '<p class="m">Chưa có vật đấu giá.</p>';
     if (NTT.coLuyen(S, d)) r += '<p class="m">Nhờ thầy lang luyện (2 dược liệu dải ' + d + '):</p>' + ['tang_tu', 'dot_pha', 'hoi_phuc'].map(k => `<button data-nl="${k}">${esc(DAN.LOAI[k].ten)} (phí ${Math.round(DAN.gia(k, d, 0) * CF.luyenPhi)})</button>`).join(' ');
     return r; };
   if (DP.gan) { const g1 = DP.gan; DP.gan = function (nt) { g1.apply(this, arguments); const ve = () => { if (window.UI && UI.ngan) UI.ngan.ve(); };

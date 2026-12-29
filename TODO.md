@@ -1729,3 +1729,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 202 §15: màn mua chọn số lượng; mua lẻ trừ hàng chợ.
 - [x] 202 §16: kệ, kho, vườn, nhật ký, việc gom hiện số theo món.
 - [x] 202 §17: nguyên liệu lưu lẻ tới từng món, công thức / việc / thưởng số riêng; sửa kho làng âm làm lệch nạp lưu.
+- [x] 200 §17: đầu ra kho món hiếm — đấu giá, thưởng, người chơi đổi cống hiến; kho đo thấy gần trống, chưa chỉnh nguồn.

@@ -621,6 +621,32 @@ const CA = {
     lai(); const p = NPCS.find(q => q.k && !q.vo && !q.chet); p.chet = true; p.bac = 400; const b0 = tl(p.k); Q.thua(); y('bạc người chết về ngân khố', p.bac === 0 && tl(p.k) - b0 === 400, [p.bac, tl(p.k) - b0]);
     lai(); const q = NPCS.find(z => !z.vo && !z.chet && z.node === n) || NPCS[0]; q.node = n; q.bac = 1e5; const kho = (S.kho[n] || (S.kho[n] = {})), id = Object.keys(TN.nl).find(x => TN.nl[x].h === 'pho_thong' && TN.nl[x].d === 1); kho[id] = 3; const t1 = tong() + q.bac; GV.mua(q, id, 1, n); y('NPC mua lẻ: tổng bạc người và ngân khố không đổi', tong() + q.bac === t1 && q.bac < 1e5, [t1 - tong() - q.bac]);
   },
+  khodau(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
+    const K = G('window.KTL'), N = G('window.NTT'); y('có đầu ra của kho', !!(K && K.dauGia && K.thuong && K.doiNc && N)); if (!K) return;
+    sauThang(2); const m0 = TG.chup(), lai = () => TG.khoiPhuc(m0), NL = TN.nl;
+    const id = Object.keys(NL).find(x => NL[x].h === 'hiem'), t = NL[id].t;
+    const k = Object.keys(S.tgx.tl).sort().find(z => G('window.TLQY').nguoi(z));
+    const can0 = N.can, can = f => { N.can = (p, x) => x === id && f(p); };
+    const dat = so => { lai(); S.dg = []; const s = S.tgx.tl[k]; s.mon = { [id]: so }; s.bac = 100000; return s; };
+    let s = dat(3); can(p => p.k !== k && !p.chet && !p.vo);
+    N.gui(); const lo = (S.dg || []).find(e => e.tl === k && e.vat === id);
+    y('kho dư món hiếm, có người cần: người đứng đầu gửi đấu giá, kho bớt một', !!lo && s.mon[id] === 2, lo ? lo.khoi : null);
+    s = dat(2); can(() => false); N.gui(); y('không ai cần thì không gửi', !(S.dg || []).some(e => e.tl === k) && s.mon[id] === 2);
+    s = dat(1); S.dg = [{ id: 1, chu: -1, tl: k, vat: id, khoi: 1e9, nut: S.node, ng: null }]; const truoc = s.mon[id]; can(() => false); N.chot(G('TH').idx());
+    y('ế thì món về lại kho', s.mon[id] === truoc + 1, s.mon[id]);
+    can(p => p.k !== k && !p.chet && !p.vo); S.dg = []; s.mon[id] = 3; N.gui(); y('vừa ế thì chưa gửi lại ngay', !(S.dg || []).some(e => e.tl === k), s.dauCho);
+    s = dat(1); delete s.mon; s.mon = {}; S.bac = 100000; S.tui = {}; S.dg = [{ id: 1, chu: -1, tl: k, vat: id, khoi: 100, nut: S.node, ng: 500 }]; const b0 = s.bac; can(() => false); N.chot(G('TH').idx());
+    y('người chơi trúng: trả tiền, nhận món, ngân khố thế lực thu trừ phí', S.tui[t] === 1 && S.bac === 99900 && s.bac === b0 + 95, [S.bac, s.bac - b0]);
+    s = dat(1); S.thanh_vien = { [k]: true }; S.ch = { [k]: 0 }; S.tui = {}; let x = K.dsNc(k)[0];
+    y('màn kho hiện món hiếm, thiếu cống hiến thì khoá', !!x && x.gia > 0 && !!x.off && K.doiNc(k, id) === false, x && [x.gia, x.off]);
+    S.ch[k] = x.gia + 5; delete S.suatKho; y('đủ cống hiến thì đổi được, trừ điểm, kho bớt', K.doiNc(k, id) === true && S.ch[k] === 5 && S.tui[t] === 1 && !s.mon[id], [S.ch[k]]);
+    S.thanh_vien = {}; s.mon = { [id]: 1 }; y('người ngoài môn không thấy kho', K.dsNc(k).length === 0);
+    s = dat(2); const id2 = Object.keys(NL).filter(z => NL[z].h === 'it_gap').sort((p, q) => G('GV').goc(p) - G('GV').goc(q))[0], t2 = NL[id2].t; s.mon = { [id2]: 2 }; s.m = 2000; S.tui = {}; const r = K.thuong(k, G('S'));
+    y('xong việc cho thế lực, ngân khố khá: được thưởng một món trong kho', r === id2 && S.tui[t2] === 1 && s.mon[id2] === 1, r);
+    s = dat(2); s.m = 100; y('món quá quý so với chi tiêu của thế lực thì không thưởng', K.thuong(k, G('S')) === null && s.mon[id] === 2);
+    N.can = can0;
+  },
   khaihiem(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
     const K = G('window.KHH'); y('có khai thác hàng hiếm', !!K); if (!K) return;

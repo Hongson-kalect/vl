@@ -335,3 +335,15 @@ Cách chạy: `node tools/test/ca.js chianho ?dd=1 0`.
 | Xem công thức đan, chế tác; việc gom, việc nhờ | Mỗi công thức, mỗi việc một số món riêng, nhiều món một lần, không phải bội của 20 | ◐ ca chianho kiểm cách ra số; chưa xem từng màn |
 | Dùng 38 trong 45 món | Còn đúng 7 món | ✅ ca chianho |
 | Chạy 12 tháng ở ba làng, nạp lưu giữa chừng | Kho không âm, chỉ số khan không hỏng, kết quả y chạy thẳng | ✅ DOL làng 12, 31, 5 |
+
+## Đầu ra của kho món hiếm (200 §17, 2026-12-29)
+
+Cách chạy: `node tools/test/ca.js khodau '?dd=1' 0`; cảnh thử `kc_doi`, `kc_dau`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Kho dư món hiếm, ngoài môn có người cần | Gửi đấu giá, kho bớt một | ✅ ca |
+| Ế | Món về kho, chưa gửi lại ngay | ✅ ca |
+| Người chơi ra giá cao nhất | Trả bạc, nhận món, ngân khố thu trừ phí | ✅ ca |
+| Màn kho: đổi món bằng cống hiến | Trừ điểm, tốn một suất; thiếu điểm hoặc hết suất thì khoá | ✅ ca · ⬜ bấm trên màn |
+| Xong việc cho thế lực khá giả | Được thưởng một món trong kho | ✅ ca · ⬜ chơi thật (kho thường trống) |

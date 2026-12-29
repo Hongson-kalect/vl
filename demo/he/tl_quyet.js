@@ -141,6 +141,7 @@
     const st = TLC.st(k); st.ut += 8; S.ch[k] = (S.ch[k] || 0) + 6;
     const tien = TLC.tra(k, TLC.luong(k)); dem('viec_nc');
     log(`Xong việc ${VIEC[x.v]} cho ${ten(k)}: uy tín +8, cống hiến +6, ${tien}.`, 'g');
+    const th = window.KTL && KTL.thuong ? KTL.thuong(k, S) : null; if (th) log(LOI.t('kc.thuong', { tl: ten(k), so: slMon(TN.nl[th].t, 1), mon: TN.nl[th].t }), 'g');
     return true;
   };
   // ngăn «Trong thế lực»: điểm, việc đang cần người
@@ -150,6 +151,7 @@
         const k = (U.st.tlc || {}).k; let h = ve0.apply(this, arguments); if (!k || !TLC.st(k)) return h;
         const x = Q.viecCua(k);
         h += `<h3>Kho vật tu hành</h3><p class="m">Cống hiến: ${(S.ch || {})[k] || 0}. Đổi vật ở mục Tu hành.</p><p class="m">${TLV.dong(k)}</p>`;
+        const hiem = window.KTL && KTL.dsNc ? KTL.dsNc(k) : []; if (hiem.length) h += `<p class="m">${LOI.t('kc.kho', { ds: hiem.map(y => y.ten + ' (' + y.gia + ')').join(', ') })}</p>`;
         if (x) h += `<h3>Việc đang cần người</h3><p>${VIEC[x.v]} ở ${String(tenNut(x.nut)).replace(/</g, '&lt;')} <span class="m">còn ${x.han - TH.idx()} tháng · làm mất 1 tháng</span> ` +
           (S.node === x.nut ? '<button class="u-btn son" data-tlq-viec="1">Làm</button>' : '<span class="m">(phải tới nơi)</span>') + '</p>';
         return h;

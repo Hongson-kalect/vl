@@ -11,7 +11,8 @@ if (!window.KC || !window.QT || !window.STL || !window.TLQY || !window.CN || !wi
 if (/[?&]ktl=0/.test(location.search)) return;
 
 const CF = { chenh: 1.25, sanLe: 0.9, thuCho: 0.7, mu: 0.6, khanMin: 0.8, khanMax: 1.5, giaMin: 0.5, giaMax: 4,
-  diem: { vo: 0.4, mua: 0.3, can: 0.3 }, muc: [0.5, 0.8, 1, 1.25, 1.5, 2], heMuc: 0.2 /* đổi một bậc mức giá đáng ngần này tháng chi */, ky: 3, du: 1 };
+  diem: { vo: 0.4, mua: 0.3, can: 0.3 },
+  dau: { khoi: 0.8 /* giá khởi theo giá gốc */, vong: 1.6 /* giá trúng mong đợi khi có từ hai người cần */, phi: 0.05, nghi: 6 /* ế thì chờ bấy nhiêu tháng mới gửi lại */ }, thuong: { dk: 5 /* giữ người có công đáng chừng một tháng chi */, ton: 0.5 } /* tạm */, muc: [0.5, 0.8, 1, 1.25, 1.5, 2], heMuc: 0.2 /* đổi một bậc mức giá đáng ngần này tháng chi */, ky: 3, du: 1 };
 const KTL = window.KTL = { CF, dem: {} };
 const NL = TN.nl, dem = (k, n) => { KTL.dem[k] = (KTL.dem[k] || 0) + (n || 1); };
 const kep = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -110,6 +111,51 @@ KTL.chonMuc = () => {
     }
     muc[k] = tot.m;
   }
+};
+
+// ---- đầu ra của kho (200 §7.3–7.4): đấu giá món dư, thưởng người làm việc cho thế lực, người chơi đổi cống hiến ----
+if (!CN.hd.kc_dau) { CN.dangKyHD('kc_dau', { loi: ['tl_thu'], hai: ['tl_ton'] }); CN.dangKyHD('kc_thuong', { loi: ['tl_doan_ket'], hai: ['tl_ton'] }); }
+const quyMon = id => !!NL[id] && (NL[id].h === 'hiem' || NL[id].h === 'it_gap');
+const mucM = k => Math.max(1, STL.so(k).m || 0) * CF.heMuc;
+const boMon = (m, id) => { m[id]--; if (!(m[id] > 1e-6)) delete m[id]; };
+// gui(k, id, khoi, nut): tu_tim.js đưa vào phiên đấu giá chung. Mỗi thế lực nhiều nhất một món một phiên
+KTL.dauGia = gui => {
+  if (!CN.yt.tl_thu || !window.NTT || !S.tgx || !S.tgx.tl) return;
+  for (const k of Object.keys(S.tgx.tl).sort()) {
+    const m = S.tgx.tl[k].mon, a = m && TLQY.nguoi(k); if (!a || S.tgx.tl[k].dauCho > TH.idx()) continue;
+    let tot = null;
+    for (const id of Object.keys(m).sort()) {
+      if (NL[id].h !== 'hiem' || !(m[id] - soCan(k, id) >= 1)) continue;   // «đấu giá khi món hiếm»; món ít gặp để lại cho người trong môn
+      const n = NPCS.filter(p => p.k !== k && !p.chet && !p.vo && NTT.can(p, id)).length; if (!n) continue;
+      const khoi = Math.max(1, Math.round(GV.goc(id) * CF.dau.khoi)), vong = n >= 2 ? GV.goc(id) * CF.dau.vong : khoi;
+      const d = CN.xet(a, 'kc_dau', { M: mucM(k), thu: vong - KTL.si(id) * CF.chenh, ton: vong * CF.dau.phi, khoa: k + '|' + id }).diem;
+      if (d > 0 && (!tot || d > tot.d)) tot = { id, khoi, d };
+    }
+    if (tot) { boMon(m, tot.id); gui(k, tot.id, tot.khoi, a.node); dem('dau_gui'); }
+  }
+};
+KTL.traDau = (k, id) => { const m = monCua(k); if (m) { m[id] = (m[id] || 0) + 1; S.tgx.tl[k].dauCho = TH.idx() + CF.dau.nghi; } };
+// xong một việc cho thế lực: người đứng đầu cân việc giữ người có công với giá món
+KTL.thuong = (k, ai) => {
+  const m = S.tgx && S.tgx.tl && S.tgx.tl[k] && S.tgx.tl[k].mon, a = m && CN.yt.tl_doan_ket && TLQY.nguoi(k); if (!a || a === ai) return null;
+  const id = Object.keys(m).filter(x => m[x] >= 1 && quyMon(x) && (ai === S || (window.NTT && NTT.can(ai, x)))).sort((x, y) => GV.goc(y) - GV.goc(x) || (x < y ? -1 : 1))[0]; if (!id) return null;
+  if (!(CN.xet(a, 'kc_thuong', { M: mucM(k), dk: mucM(k) * CF.thuong.dk, ton: GV.goc(id) * CF.thuong.ton, khoa: k + '|' + id }).diem > 0)) return null;
+  boMon(m, id); dem('thuong_mon');
+  if (ai === S) themVat(NL[id].t, 1); else { const t = NL[id].t, tui = ai.tui || (ai.tui = {}); tui[t] = (tui[t] || 0) + 1; }
+  return id;
+};
+// người chơi trong môn đổi món hiếm của kho bằng cống hiến, theo suất cấp bậc
+KTL.dsNc = k => {
+  const m = S.tgx && S.tgx.tl && S.tgx.tl[k] && S.tgx.tl[k].mon; if (!m || !(S.thanh_vien || {})[k] || !window.TLV) return [];
+  return Object.keys(m).sort().filter(id => m[id] >= 1 && NL[id]).map(id => {
+    const gia = KTL.giaDiem({ k, nac: S.nac, id: 'nc' }, id);
+    return { id, ten: NL[id].t, gia, off: !(TLV.suat(k) > 0) ? LOI.t('kc.doi.suat') : ((S.ch || {})[k] || 0) < gia ? LOI.t('kc.doi.thieu') : '' };
+  });
+};
+KTL.doiNc = (k, id) => {
+  const x = KTL.dsNc(k).find(y => y.id === id); if (!x || x.off) return false;
+  if (x.gia) S.ch[k] -= x.gia; TLV.truSuat(); boMon(S.tgx.tl[k].mon, id); themVat(x.ten, 1); dem('nc_doi');
+  log(LOI.t('kc.doi.xong', { diem: x.gia, so: slMon(x.ten, 1), mon: x.ten, tl: FACT(k) }), 'g'); return true;
 };
 
 const sinh0 = GV.sinhThang;

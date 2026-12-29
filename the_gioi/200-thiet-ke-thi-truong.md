@@ -268,7 +268,7 @@ Ba con số tách nhau:
 | T2 | Giá vùng, đường thông, người buôn | Cắt đường thì giá lên trong 2 tháng | xong |
 | T3 | Nguồn hàng hiếm; NPC giữ món cần; đếm ba loại nhu cầu từng món | Hàng hiếm đủ để chia; NPC không bán rồi mua lại | xong (đếm mới có «cần dùng»; hai số kia theo kho thế lực ở T5) |
 | T4 | Sổ bạc: quỹ, bảng tiền, cọc, bạc người chết, bảng việc trả bằng ngân khố thế lực | Không bạc tự sinh ở mua bán; không thế lực nào tắt hẳn bảng việc; phá bình cảnh không chậm đi | xong (cọc làm cùng đơn đặt ở T6) |
-| T5 | Kho thế lực, mua sỉ, giá hai tầng, quyền người đứng đầu | Ế thì rẻ, khan thì đắt; thế lực yếu vẫn có hàng; không in tiền được bằng mua đi bán lại | xong; đấu giá, phần thưởng từ kho thế lực và điểm công hiến trên màn chơi chưa làm |
+| T5 | Kho thế lực, mua sỉ, giá hai tầng, quyền người đứng đầu | Ế thì rẻ, khan thì đắt; thế lực yếu vẫn có hàng; không in tiền được bằng mua đi bán lại | xong (đầu ra kho ở §17) |
 | T6 | Thương nhân bỏ vốn, mua lô, đặt hàng, ký gửi, màn chợ | Người chơi bấm thử được từ cảnh trong `thu.html` | chưa |
 | T7 | Sách, vũ khí, pháp bảo quay lại chợ; gộp đấu giá | Sách không bị nhân bản | chưa |
 
@@ -405,3 +405,10 @@ Ba làng, tháng 13–36, tắt T5 → bật:
 - Đo ba làng sau sửa: quỹ còn 3–66 bạc ở tháng 36 (vẫn gần cạn: thị trường mua của người bán 550–600 món, bán sỉ ra 8.000–9.000 bạc); ngân khố 96.000–110.000; việc công 680–690 mỗi năm; kẹt bình cảnh 18–23; lượt thế lực·tháng còn không quá một tháng chi 14–16 %.
 - **[CHỐT, chưa làm]** Việc làm thuê cho thế lực phải có tác dụng thật cho thế lực (kho lương, phòng thủ, hàng vào kho, an ninh). Số suất mỗi nơi mỗi tháng đang có: T1 16, T2 10, T3 6, T4 3, khác 4; ngân khố mỏng thì còn ít nhất một phần tư.
 
+## 17. Đầu ra của kho món hiếm (2026-12-29, làm nốt T5)
+
+- **Đấu giá:** người đứng đầu gửi món **hiếm** dư (trên số người trong môn cần) vào phiên đấu giá vật bình cảnh đang có, khi giá trúng mong đợi hơn bán lẻ sau phí (cân nhắc `kc_dau`). Mỗi thế lực nhiều nhất một món một phiên; ế thì về kho, 6 tháng sau mới gửi lại. Tiền (trừ 5 % phí) về ngân khố.
+- **Thưởng:** người chơi xong «việc đang cần người», hoặc NPC đi lấy hàng hiếm về, người đứng đầu cân việc giữ người (chừng một tháng chi) với nửa giá món rồi mới thưởng (`kc_thuong`).
+- **Người chơi trong môn** đổi món của kho bằng cống hiến ở màn kho, tốn một suất; ngăn «Trong thế lực» ghi kho đang có gì.
+- Số tạm ở `KTL.CF.dau`, `KTL.CF.thuong`.
+- **Đo 36 tháng (làng 12, 5):** kho món hiếm gần như luôn trống (làng 12 nhận 2 món, làng 5 không món nào), chưa lần thưởng nào. Nguồn vào kho còn quá ít; chưa chỉnh.

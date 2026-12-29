@@ -143,7 +143,8 @@
   VIEC.kho = d => { const k = HDC.chu(d); if (!k || !S.thanh_vien[k]) return log(`Kho này của ${k ? FACT(k) : 'người khác'}: chỉ người trong môn nộp hay lĩnh được.`, 'b');
     HDC.mo(() => ({ tit: 'Kho ' + FACT(k), mo: `Cống hiến của bạn: ${(S.ch || {})[k] || 0}. Nộp nguyên liệu lấy cống hiến, đổi cống hiến lấy nguyên liệu có trong kho tháng này.`, ds:
       nguyenLieu().map(t => ({ ten: `Nộp ${t} x${slMon(t, S.tui[t])}`, phu: `đáng ${String(Math.round(diemNop(KTE.giaVat(t) * S.tui[t]) * 100) / 100).replace('.', ',')} cống hiến, phần lẻ cộng dồn`, nut: 'Nộp', run: () => HDC.nop(k, t) }))
-        .concat(HDC.hangKho(k).map(t => { const g = giaLinh(t), c = TLV.diem(S.nac, g); return { ten: `Lĩnh ${t}`, phu: `${c} cống hiến`, nut: 'Lĩnh', off: !TLV.coHang(k, g, daiVat(t)) ? 'Kho đang cạn' : laTu(t) && !(TLV.suat(k) > 0) ? LOI.t('kho.vi.suat') : ((S.ch || {})[k] || 0) < c ? 'Thiếu cống hiến' : '', run: () => HDC.linh(k, t) }; })) })); };
+        .concat(HDC.hangKho(k).map(t => { const g = giaLinh(t), c = TLV.diem(S.nac, g); return { ten: `Lĩnh ${t}`, phu: `${c} cống hiến`, nut: 'Lĩnh', off: !TLV.coHang(k, g, daiVat(t)) ? 'Kho đang cạn' : laTu(t) && !(TLV.suat(k) > 0) ? LOI.t('kho.vi.suat') : ((S.ch || {})[k] || 0) < c ? 'Thiếu cống hiến' : '', run: () => HDC.linh(k, t) }; }))
+        .concat(window.KTL && KTL.dsNc ? KTL.dsNc(k).map(x => ({ ten: LOI.t('kc.doi.ten', { so: slMon(x.ten, 1), mon: x.ten }), phu: LOI.t('kc.doi.phu', { diem: x.gia }), nut: LOI.t('kc.doi.nut'), off: x.off, run: () => KTL.doiNc(k, x.id) })) : []) })); };
 
   // ---------- nhà dân: thăm, giúp việc, ngủ nhờ ----------
   // người có chức vụ, quan lớn không ở khu nhà dân: muốn gặp thì đưa thiếp (bai_kien)
