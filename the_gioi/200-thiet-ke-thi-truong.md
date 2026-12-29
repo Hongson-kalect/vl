@@ -174,7 +174,7 @@ Ba con số tách nhau:
 | Đan dược | Được nếu chưa dùng | **[ĐỀ XUẤT]** |
 | Sách công pháp, võ kĩ | Được; học thì mất sách | **[CHỐT]** |
 | Công pháp của thế lực | Chỉ bán lại cho thế lực ấy | **[CHỐT]** |
-| Vũ khí, pháp bảo | Được, giá thu mua thấp (game chưa có độ bền) | **[HỎI]**, đề xuất cho bán |
+| Vũ khí, pháp bảo | Được, giá thu mua thấp (game chưa có độ bền) | **[CHỐT]** cho bán; mức giá đề xuất |
 | Đồ lặt vặt khác | Bán xong biến mất | **[CHỐT]** (chốt trước) |
 | Kỳ trân, vật quý | Đấu giá, không qua mua sỉ | **[ĐỀ XUẤT]** |
 
@@ -200,7 +200,9 @@ Ba con số tách nhau:
 | Việc thuê tư | người thuê → người làm |
 
 - **Quỹ cạn thì giảm rồi ngừng thu mua. Không tự sinh bạc.** Vốn đầu của quỹ lấy từ «bạc chìm» đang có.
-- **Rủi ro chưa kiểm, phải chạy thử ở T4 trước khi chốt:** bảng việc đang trả khoảng 14.800 bạc mỗi tháng bằng tiền NPC mua đan, nguyên liệu. Chuyển bảng việc sang ngân khố thì ước tính thô ngân khố hụt khoảng 8.000 mỗi tháng, cạn sau chừng 3 năm, còn quỹ thị trường cứ phình. **Phương án dự phòng:** bảng việc vẫn lấy từ quỹ thị trường như đang làm, ngân khố bù khi quỹ thiếu.
+- **[CHỐT]** Bảng việc công do **ngân khố thế lực** trả.
+- **[ĐỀ XUẤT]** Thế lực đăng việc theo số bạc mình có: ngân khố thấp thì bớt việc, bớt thù lao; hết thì không đăng.
+- **Rủi ro, đo ở T4:** bảng việc đang trả khoảng 14.800 bạc mỗi tháng bằng tiền NPC mua đan, nguyên liệu. Ước tính thô ngân khố hụt khoảng 8.000 mỗi tháng, cạn sau chừng 3 năm, còn quỹ thị trường cứ phình. Nút chỉnh: số việc, thù lao, giá mua sỉ, mức người đứng đầu đặt.
 - Chưa đụng: công đi làm của NPC (nguồn sinh bạc lớn nhất), bí tịch, ăn uống, rèn đồ sắt ra bạc.
 
 ## 12. Người chơi
@@ -247,7 +249,7 @@ Ba con số tách nhau:
 | T1 | Kho chung, vùng, chia lên kệ | Kẹt vì không có hàng giảm; hàng không phình | xong |
 | T2 | Giá vùng, đường thông, người buôn | Cắt đường thì giá lên trong 2 tháng | xong |
 | T3 | Nguồn hàng hiếm; NPC giữ món cần; đếm ba loại nhu cầu từng món | Hàng hiếm đủ để chia; NPC không bán rồi mua lại | chưa |
-| T4 | Sổ bạc: quỹ, bảng tiền, nguồn trả bảng việc (đo cả hai phương án) | Không bạc tự sinh ở mua bán; quỹ, ngân khố không cạn; phá bình cảnh không chậm đi | chưa |
+| T4 | Sổ bạc: quỹ, bảng tiền, bảng việc trả bằng ngân khố thế lực | Không bạc tự sinh ở mua bán; quỹ, ngân khố không cạn; phá bình cảnh không chậm đi | chưa |
 | T5 | Kho thế lực, mua sỉ, giá hai tầng, quyền người đứng đầu | Ế thì rẻ, khan thì đắt; thế lực yếu vẫn có hàng; không in tiền được bằng mua đi bán lại | chưa |
 | T6 | Thương nhân bỏ vốn, mua lô, đặt hàng, ký gửi, màn chợ | Người chơi bấm thử được từ cảnh trong `thu.html` | chưa |
 | T7 | Sách, vũ khí, pháp bảo quay lại chợ; gộp đấu giá | Sách không bị nhân bản | chưa |
@@ -256,9 +258,7 @@ Giá hai tầng làm ở T5 chứ không để T6, vì thế lực mua sỉ cầ
 
 ## 16. Còn hỏi
 
-1. Vũ khí, pháp bảo có bán lại được không (§10)?
-2. Các số tạm ở §7–§9 (trọng số điểm, chênh lẻ 1,25, ngưỡng lô, ngưỡng lấy kho 20 %) chỉnh sau khi đo.
-3. Bảng việc trả bằng ngân khố hay quỹ: quyết sau số đo T4.
+Không còn câu lớn. Các số tạm ở §7–§11 (trọng số điểm, chênh lẻ 1,25, ngưỡng lô, ngưỡng lấy kho 20 %, số việc và thù lao bảng việc) chỉnh sau khi đo.
 
 ---
 
