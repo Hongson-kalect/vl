@@ -1552,6 +1552,16 @@
     "cn.o.con": "còn {t} tháng",
     "cn.o.chin": "chín",
     "cn.o.chon": "Ô {i} đang chọn",
-    "cn.ca_vuon": "Cả vườn"
+    "cn.ca_vuon": "Cả vườn",
+    "ban.tieu": "Bán nguyên liệu",
+    "ban.nhanh": "Chọn nhanh",
+    "ban.dong": "Đóng",
+    "ban.goi": "Bấm một món để chọn số lượng. Nhấn giữ để chọn nhiều món.",
+    "ban.goi_nhieu": "Tích các món muốn bán, mỗi ô bán hết số đang có.",
+    "ban.trong": "Trong túi không có món nào bán được ở đây.",
+    "ban.ban_chon": "Bán {n} ô đã chọn (khoảng {tien})",
+    "ban.gia": "Giá thu khoảng {tien} một món",
+    "ban.ban": "Bán",
+    "ban.thoi": "Thôi"
   }
 }

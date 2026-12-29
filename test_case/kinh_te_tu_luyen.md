@@ -325,3 +325,7 @@ Cách chạy: `node tools/test/ca.js chianho ?dd=1 0`.
 | Hái một lượt ở bãi | Hàng chục món, bãi vơi ít | ✅ |
 | Đan căn cốt giai 1 | Cần 40 món | ◐ phần lấy món; chưa bấm trên màn |
 | NPC đi hái về bán | Bán đúng từng món, chỉ giữ phần chỗ mua không còn nhận | ✅ ca diha |
+| Bấm «Bán nguyên liệu», bấm một món, gõ 7, Enter | Bán đúng 7 món, tinh lực giữ nguyên | ✅ bấm trên màn |
+| Nhấn giữ một ô, tích thêm, bấm «Bán n ô đã chọn» | Bán hết số của các ô đã tích | ✅ bấm trên màn (nhấn giữ giả lập bằng sự kiện; điện thoại thật ⬜) |
+| Bán 1 món giá lẻ | Nhận đúng số đồng | ✅ ca chianho |
+| Mua 1 món | Không tốn tinh lực | ✅ |

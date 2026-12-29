@@ -104,7 +104,7 @@
   };
   const gtri = SH.gtri = ten => { for (const k of Object.keys(DATA.nguyen_lieu)) { if (DATA.nguyen_lieu[k].indexOf(ten) >= 0) { const d = +k.split('|')[1]; return Math.round(DATA.gia_base[d] * CF.nl * CF.nlBan); } } return 0; };
   SH.laNL = ten => gtri(ten) > 0;
-  SH.ban = () => { let t = 0, n = 0; Object.keys(S.tui).forEach(k => { const v = window.KTE ? KTE.thuMua(k) : gtri(k); if (v > 0) { t += v * S.tui[k]; n += S.tui[k]; delete S.tui[k]; } }); if (!n) { log('Trong túi không có nguyên liệu để bán.', 'm'); return 0; } if (window.TP) t = Math.round(t * TP.fx('sellMul')); S.bac += t; SH.themLai(t); log(`Bán nguyên liệu trong túi: +${tien(t)}.`, 'g'); return t; };
+  SH.ban = () => { let t = 0, n = 0; Object.keys(S.tui).forEach(k => { const v = window.KTE ? KTE.thuMua(k) : gtri(k); if (v > 0) { t += v * S.tui[k]; n += S.tui[k]; delete S.tui[k]; } }); if (!n) { if (!SH._le) log('Trong túi không có nguyên liệu để bán.', 'm'); return 0; } if (window.TP) t = Math.round(t * TP.fx('sellMul')); S.bac += t; SH.themLai(t); log(`Bán nguyên liệu trong túi: +${tien(t)}.`, 'g'); return t; };
   SH.soKhoang = () => Object.keys(S.tui).filter(k => (DATA.nguyen_lieu['khoang|1'].concat(DATA.nguyen_lieu['khoang|2'] || [], DATA.nguyen_lieu['khoang|3'] || [], DATA.nguyen_lieu['khoang|4'] || [], DATA.nguyen_lieu['khoang|5'] || [])).indexOf(k) >= 0);
   SH.demKhoang = () => SH.soKhoang().reduce((t, k) => t + S.tui[k], 0);
   SH.dungKhoang = n => { let c = n; SH.soKhoang().forEach(k => { while (c > 0 && S.tui[k] > 0) { themVat(k, -1); c--; } }); };

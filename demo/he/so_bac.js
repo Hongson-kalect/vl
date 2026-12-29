@@ -86,8 +86,8 @@ if (window.SH && SH.ban) { const b0 = SH.ban; SH.ban = function () {
 // món lẻ: bán theo giá từng món, nơi đó trả được thì mới bán
 if (window.SH && SH.ban && window.LO) { const b0 = SH.ban; SH.ban = function () {
   let v = 0, so = 0;
-  for (const t in S.le || {}) { const g = LO.tron((window.KTE ? KTE.thuMua(t) : 0) / LO.so(t) * S.le[t]); if (!(g > 0) || !QT.coViec(S.node, g)) continue; const tra = QT.tra(S.node, g); v += tra; so += S.le[t]; delete S.le[t]; }
-  const r = b0.apply(this, arguments);
+  for (const t in S.le || {}) { const g = LO.tron((window.KTE ? KTE.thuMua(t) : 0) / LO.so(t) * S.le[t]); if (!(g > 0) || !QT.coViec(S.node, g)) continue; const tra = Math.min(g, QT.tra(S.node, Math.ceil(g))); if (!(tra > 0)) continue; v = LO.tron(v + tra);   /* người chơi nhận đúng tới đồng, ngân khố trả tròn lên */ so += S.le[t]; delete S.le[t]; }
+  SH._le = v > 0; let r; try { r = b0.apply(this, arguments); } finally { SH._le = false; }
   if (v) { S.bac = LO.tron(S.bac + v); log(`Bán ${so} món lẻ: +${LO.tien(v)}.`, 'g'); }
   return (r || 0) + v;
 }; }

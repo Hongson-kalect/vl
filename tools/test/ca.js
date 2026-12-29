@@ -581,6 +581,15 @@ const CA = {
     L.bot(ten, 40, mau); y('dùng 40 món thì còn đúng 5', (S.tui[ten] || 0) * 20 + (S.le[ten] || 0) === 5, [S.tui[ten] || 0, S.le[ten] || 0]);
     y('tiền hiện theo vàng, bạc, đồng', L.tien(0.5) === '50 đồng' && L.tien(121.2) === '1 vàng 21 bạc 20 đồng', [L.tien(0.5), L.tien(121.2)]);
     { const SH_ = G('window.SH'); S.tui = {}; S.le = {}; S.bac = 1000; const o = SH_.chao('duoc_lieu'), so = L.so(o.ten); if (so > 1 && o.con > 0) { SH_.muaLe('duoc_lieu', 1); y('mua lẻ một món, trả đúng giá một món', S.le[o.ten] === 1 && Math.abs(1000 - S.bac - L.tron(o.gia / so)) < 0.001, [o.ten, o.gia, S.bac]); } }
+    { const BM = G('window.BAN_MAN'); y('có màn bán', !!BM); y('mua, bán đồ không tốn tinh lực', G('DD_ACT').filter(a => /^(ban_nl|mua|mua_duoc|mua_khoang3?|le_duoc_lieu|le_khoang|hd_cai_trang)$/.test(a.k)).every(a => !a.gio)); if (BM) {
+      S.tui = {}; S.le = {}; S.tuiMau = {}; S.bac = 0; themVat(ten, 3); S.le[ten] = 5; const m = BM.ds().find(o => o.ten === ten);
+      y('ô bán ghi số món gồm cả món lẻ', !!m && m.max === 65, m && m.max);
+      S.tgx && Object.values(S.tgx.tl).forEach(s => { s.bac = 1e6; }); S.quyTT = 1e6; S.kho = {}; S.chung = {};
+      const tong = () => (S.tui[ten] || 0) * 20 + (S.le[ten] || 0), t0 = tong(); BM.ban([{ ten, mau: m.mau, so: 7 }]);
+      y('bán 7 món thì còn đúng 58', t0 - tong() === 7 && S.bac > 0, [tong(), S.bac]);
+      y('bán món lẻ được đúng giá tới đồng, không làm tròn lên bạc', (() => { const o = BM.ds().find(z => z.ten === ten), b = S.bac, g = G('LO').tron(G('KTE').thuMua(ten) / 20); BM.ban([{ ten, mau: o.mau, so: 1 }]); return Math.abs(S.bac - b - g) < 0.005; })(), S.bac);
+      const o2 = BM.ds().find(o => o.ten === ten); BM.ban([{ ten, mau: o2.mau, so: o2.max }]); y('bán hết ô thì không còn món nào', tong() === 0, tong());
+    } }
     const B = G('window.BAI'), d = TN.diem.find(z => B.co(z) && B.ton(z) >= 3 && B.mon(z).some(([x]) => L.so(x) > 1));
     if (!d) return y('có bãi đủ đồ để thử', false); S.nac = 9; const t0 = B.ton(d), ra = B.lay(d, 4, S), so = ra.reduce((a, z) => a + z.n, 0);
     y('một lượt ở bãi ra hàng chục món mà bãi chỉ vơi vài bó', so >= 20 && t0 - B.ton(d) <= so / 20 + 5, [so, t0 - B.ton(d)]);

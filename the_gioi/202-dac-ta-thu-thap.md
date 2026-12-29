@@ -109,3 +109,9 @@ Như bãi, thay «đang còn» bằng trữ lượng mỏ. Mỏ không mọc l�
 - NPC bán đúng số món đang có, không đợi đủ 20; kho và kệ chứa được số lẻ (bước 1/20). Chỗ mua đã đầy thì giữ lại. Bạc NPC vẫn làm tròn tới bạc một lần bán, nên lô quá nhỏ (dưới nửa bạc) thì chờ gom thêm.
 - Người mua (NPC, người chơi mua ở kệ có chủ) chỉ lấy khi còn đủ 20 món.
 
+## 14. Màn bán, mua bán không tốn tinh lực (2026-12-29, người làm game chốt)
+
+- Nút «Bán nguyên liệu» mở màn bán (`demo/ui/ban_man.js`): bấm một ô → hỏi số lượng (để trống = hết); «Chọn nhanh» hoặc nhấn giữ một ô → tích nhiều ô → bán hết số đang có của các ô đã tích.
+- Mua và bán đồ không tốn tinh lực (mua lẻ, mua lô, mua thuốc, khoáng liệu, áo cải trang, bán nguyên liệu). Mua tin giữ nguyên.
+- Món lẻ bán ra trả đúng tới đồng (trước làm tròn lên bạc).
+

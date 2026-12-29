@@ -51,7 +51,7 @@
     if (!TEN_MA) { TEN_MA = {}; for (const id in TN.nl) TEN_MA[TN.nl[id].t] = id.replace(/^NL-/, ''); }
     const m = TEN_MA[k]; return !m ? null : `ui/vat/${m[0] === 'Y' ? 'BP_' + BO_PHAN[k.split(' ')[0]] : m}.webp`;
   };
-  const hinhVat = (k, nhom) => { const o = HTR.oCuaVat(k); if (o === 'thu_cuoi') return ic('d_ngua'); if (o === 'vu_khi') return 'ui/da/vp_vukhi.webp'; if (o === 'nhan') return ic('ic_nhan'); if (nhom === 'mac' && /kiếm|đao|thương|côn|gậy|chuỳ|chùy/i.test(k)) return 'vukhi'; const h = HINH_TEN.find(x => x[0].test(k)); return `ui/da/vp_${h ? h[1] : NHOM_HINH[nhom] || 'tui'}.webp`; };
+  const hinhVat = GDN.hinhVat = (k, nhom) => { const o = HTR.oCuaVat(k); if (o === 'thu_cuoi') return ic('d_ngua'); if (o === 'vu_khi') return 'ui/da/vp_vukhi.webp'; if (o === 'nhan') return ic('ic_nhan'); if (nhom === 'mac' && /kiếm|đao|thương|côn|gậy|chuỳ|chùy/i.test(k)) return 'vukhi'; const h = HINH_TEN.find(x => x[0].test(k)); return `ui/da/vp_${h ? h[1] : NHOM_HINH[nhom] || 'tui'}.webp`; };
   const nhomCua = k => HTR.oCuaVat(k) ? 'mac' : /đan|thuốc|tán$|hoàn$/i.test(k) ? 'thuoc' : HTR.laNL(k) ? 'lieu' : /bí kíp|sách|quyển/i.test(k) ? 'sach' : 'khac';
   GDN.tui = nutKhac => {
     const vat = [];

@@ -1725,3 +1725,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 202 §11: chia món/bó (bó 20), đan giai 1–3 cần 40/50/60 món. Còn: chữ «bó» ở các màn, món chỉ có lẻ chưa hiện.
 - [x] 202 §12: bỏ «bó», hiện theo món, tiền vàng/bạc/đồng, mua lẻ. Còn: kệ/kho/vườn/nhật ký còn số đơn vị cũ.
 - [x] 202 §13: NPC bán từng món, kho chứa số lẻ.
+- [x] 202 §14: màn bán chọn số lượng / tích nhiều ô; mua bán đồ không tốn tinh lực.
