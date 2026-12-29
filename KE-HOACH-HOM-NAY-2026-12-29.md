@@ -6,7 +6,7 @@
 
 **Bước kế (X1, theo thứ tự):**
 1. Đo trên điện thoại (đóng APK thử bằng Capacitor, hoặc mở preview qua mạng nhà) — quyết định có bật 3D mặc định không.
-2. ✅ X1a + X1b: thuê lô, xây, người làm, Vườn + Ruộng ra hàng, bán chợ. Đo: công đủ có người (150+) thì lỗ (204 §16). Còn: lô hiện trên bản đồ nút, mua đất, bậc, Từ đường.
+2. ✅ X1a + X1b: thuê lô, xây, người làm, Vườn + Ruộng ra hàng, bán chợ. Đo: công đủ có người (150+) thì lỗ (204 §16). Lô đã hiện trên bản đồ nút. Còn: mua đất, bậc, Từ đường.
 3. Hàng của đất ra chợ nơi đó; công 0,45 L (tạm); đất riêng chỉ trồng phẩm 1–2 (204 §15).
 
 **Người dùng cần xem:** 204 §13 còn bốn câu (định nghĩa gia tộc, thôn chịu thuế, thuê lô, luật vị trí — luật đường đang để «đề xuất»).

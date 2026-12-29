@@ -1757,3 +1757,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Test case test_case/gia_toc_3d.md + bàn giao KE-HOACH-HOM-NAY-2026-12-29.md.
 - [x] X1a: thuê lô ở trấn/thành trong ván (?3d=1), cọc 150, tô 30/tháng, xây bằng bạc thật; he/dat_rieng.js, cảnh thử dat_rieng.
 - [x] X1b: người làm tự cân nhắc đến xin lô (công 68–220), Vườn phẩm 1–2 và Ruộng ra hàng vào kho lô, bán chợ; sửa luật đường lệch toạ độ. Đo: công đủ để có người thì lô phẩm 1 lỗ.
+- [x] Lô thuê hiện trên bản đồ nút 3D với công trình và đường đã xây; bấm tên mở bảng lô.

@@ -59,11 +59,12 @@ Code: `demo/thanh_3d.html`, `demo/ui/nut_3d.js`, `demo/ui/gd_pho.js` · Đặc t
 | D6 | «Lấy vào túi», «Cho nghỉ», đổi cây trồng | Đúng như nhãn | ⬜ |
 | D7 | Kho đầy | Báo, người làm nghỉ tay | ✅ |
 | D8 | Không đủ công 2 tháng liền | Người làm bỏ đi | ⬜ |
+| D10 | Lô thuê trên bản đồ nút | Hiện đúng công trình, đường; bấm tên mở bảng lô | ✅ |
 | D9 | Người làm bị bắt / chết | Có dòng báo, chỗ trống lại | ◐ đã gặp bị bắt, dòng báo chưa thử |
 
 ## Chưa làm / đã biết
 
-- Lô thuê trong ván chưa có mua đất, bậc, xưởng; lô chưa hiện thành công trình trên bản đồ nút; người làm chưa bỏ việc theo tâm trạng.
+- Lô thuê trong ván chưa có mua đất, bậc, xưởng; người làm chưa bỏ việc theo tâm trạng.
 - Cân bằng: công phải ≥150 mới có người đang tu đến xin, mà ở mức đó vườn và ruộng phẩm 1 không có lãi (lỗ công). Chưa chỉnh số.
 - Trang thử `thanh_3d.html` (không qua game) vẫn dùng tiền thử.
 - Chưa đo trên máy yếu và điện thoại.

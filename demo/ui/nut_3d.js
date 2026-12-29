@@ -38,9 +38,12 @@
   const gui = () => { const W = F.contentWindow; if (cho && W && W.NUT3D) W.NUT3D.dat(cho); };
   window.NUT3DG = {
     san: () => setTimeout(gui, 0),
+    lo() { nut.onclick(); },
     sanXay: () => setTimeout(moXay, 0),
     dong() { if (X) X.hidden = true; UI.canh.sig = ''; UI.ve(); veBang(); },
-    ve(d) { cho = d; F.hidden = false; const t = window.DATR && DATR.nhan(); nut.hidden = !t; nut.textContent = t || ''; document.documentElement.classList.add('gd3d'); gui(); },
+    ve(d) { const L = typeof S !== 'undefined' && S.dat;   // lô của bạn đứng ngay trên bản đồ nút
+      if (L && L.nut === d.node) d = Object.assign({}, d, { ds: d.ds.concat({ id: 'dat_cua_ban', ten: LOI.t('dat.vao'), tab: 'dan', so: 0, lo: { ds: L.ds.map(o => ({ id: o.id, x: o.x, z: o.z, xong: o.xong <= TH.idx() + 1 })), duong: L.duong } }) });
+      cho = d; F.hidden = false; const t = window.DATR && DATR.nhan(); nut.hidden = !t; nut.textContent = t || ''; document.documentElement.classList.add('gd3d'); gui(); },
     an() { F.hidden = true; nut.hidden = true; B.hidden = true; document.documentElement.classList.remove('gd3d'); }
   };
   GDPHO.ve();
