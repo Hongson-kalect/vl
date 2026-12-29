@@ -110,3 +110,11 @@ Thị trường không mua món đã đầy trần, giá thu giảm theo độ �
 - Người kẹt bình cảnh: 23,3 / 17,8 / 22,5 → 23,8 / 21,5 / 23,3 (xấu đi nhẹ ở một làng).
 - Quỹ vẫn mỏng (10–82 bạc).
 
+## 9. Dân làm theo cầu (2026-12-29, người dùng chốt)
+
+- **[CHỐT]** Dân chỉ đáp ứng khoảng 40 % cầu món giai thấp, ít dần với giai cao dù phẩm vẫn là phẩm trắng; món phẩm cao chủ yếu do võ giả tự đi thu thập, đánh quái.
+- Số đang đặt (tạm): theo giai 40 / 25 / 12 / 5 / 0 %; theo độ hiếm: thường ×1, ít gặp ×0,4, hiếm và kỳ trân ×0. Cầu nhớ lâu (quên 10 % mỗi tháng) để không tụt dây chuyền. Trần kho: món không ai cần 2, món có người cần ít nhất 3. Tắt `?dc=0`.
+- Đo ba làng, trước → sau (mỗi tháng): hàng hỏng 30–33 → 3; hàng trên kệ 1.130–1.180 → 710–730; kho chung 290 → 90–110.
+- **Chưa đạt:** võ giả KHÔNG đi thu thập nhiều hơn (bán ra 47–50 → 46–49 món). Lượng tiêu thụ giai 1 giảm 35–38 → 17–21, tức thiếu hàng mà không ai bù. Người kẹt bình cảnh: 23,8 / 21,5 / 23,3 → 22,3 / 24,3 / 23,3.
+- Nguyên nhân đã thấy trong mã: tiền một chuyến hái tính theo lương, giá tại chỗ chỉ làm nó đổi trong khoảng 0,5–1,5 lần; mỗi người đi tối đa một chuyến mỗi tháng (`viec.js`). Cần sửa ở bước sau.
+

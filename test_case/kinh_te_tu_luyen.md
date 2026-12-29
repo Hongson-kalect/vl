@@ -272,3 +272,15 @@ Cách chạy: `node tools/test/ca.js qtban ?dd=1 0`.
 | Bán món mà kho gần đầy | Giá thấp hơn lúc kho rỗng | ✅ |
 | Bán món đã đầy trần | Không bán được | ✅; ⬜ chưa bấm trên màn |
 | Bán nhiều hơn chỗ trống | Mua phần còn chỗ, giữ lại phần dư | ✅ |
+
+## Dân làm theo cầu (2026-12-29)
+
+Cách chạy: `node tools/test/ca.js dancung ?dd=1 0`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Món giai cao, hiếm hơn | Dân lo phần ít hơn | ✅ ca dancung |
+| Món không ai cần | Dân không làm, kho giữ 2 | ✅ |
+| Cầu vắng vài tháng | Sản lượng giảm dần, không tụt ngay | ✅ |
+| Võ giả đi thu thập bù phần thiếu | Số món NPC bán tăng | ❌ chưa tăng |
+| Chợ có vắng hàng quá không | Chơi thử | ⬜ chưa bấm trên màn |

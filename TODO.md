@@ -1717,3 +1717,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 200: sửa dòng tiền (không chơi chịu, hàng bán cho thị trường vào kho chung, bỏ trừ hai lần). Kế: việc thuê phải có tác dụng cho thế lực (kho lương, phòng thủ). Còn: ca dot23 trượt từ trước T3; quỹ vẫn mỏng.
 - [ ] 201 (2026-12-29): thiết kế việc thuê có tác dụng cho thế lực + thị trường biết từ chối; chờ chốt 3 câu §7, chưa code.
 - [x] 201 V0: thị trường không mua món đầy trần, giá thu giảm theo độ đầy. Kế: V1 (tác dụng cho việc, đăng theo nhu cầu).
+- [x] 201 §9: dân làm theo cầu (giai 1 40%), trần theo cầu; hỏng 30→3/tháng. CHƯA: võ giả không thu thập bù (giá chuyến đi theo lương, 1 chuyến/tháng) — làm tiếp.

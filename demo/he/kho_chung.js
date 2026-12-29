@@ -11,7 +11,7 @@
 (function () {
 'use strict';
 if (typeof S === 'undefined' || !window.GV || !window.CHD || !window.NHO || !window.TH || /[?&]kc=0(&|$)/.test(location.search)) return;
-const CF = { bat: true, tranMin: 6 /* mỗi món kho giữ ít nhất ngần này */, tranThang: 6 /* trần = ngần này tháng cầu */, giuTaiCho: 3 /* nơi không cần thì giữ lại ngần này trước khi cho vùng mượn */,
+const CF = { bat: true, danGiai: [0.4, 0.25, 0.12, 0.05, 0] /* dân lo ngần này phần cầu theo giai */, danPham: { pho_thong: 1, it_gap: 0.4, hiem: 0, ky_tran: 0 }, quen: 0.9, tranE: 2 /* món không ai cần */, tranMin: 3 /* món có người cần: giữ ít nhất ngần này */, tranThang: 6 /* trần = ngần này tháng cầu */, giuTaiCho: 3 /* nơi không cần thì giữ lại ngần này trước khi cho vùng mượn */,
   bacNguoi: 6 /* bậc nơi: cần ít nhất ngần này võ giả đạt đại cảnh giới ấy */, caoKe: 1 /* trần kệ mỗi món dải 3 trở lên (đo 2026-12-28: 6 người, 1 món giữ kệ gần mức trước khi có kho chung) */,
   mu: 0.6, giaMin: 0.5, giaMax: 4, phiCho: 0.5 /* giá thêm khi đường tắc hẳn */,
   thongMin: 0.2, xaMoi: 0.05 /* mỗi bước đường xa thành trấn lớn */, phi: 7 /* thổ phỉ quanh đó từ ngần này (đo 2026-12-29: khoảng một phần năm số nơi) */, thongPhi: 0.5, thongLoan: 0.4, thongOn: 0.7,
@@ -117,7 +117,24 @@ KC.buon = () => {
   }
 };
 // ---- chia ----
-KC.tran = id => { let c = 0; const cau = so().cau; for (const n in cau) c += cau[n][id] || 0; return Math.max(CF.tranMin, Math.ceil(c * CF.tranThang)); };
+const cauTong = id => { const s = so(); let c = 0; for (const o of [s.cau, s.muon]) for (const n in o) c += o[n][id] || 0; return c; };
+KC.tran = id => { const c = cauTong(id); return c < 0.05 ? CF.tranE : Math.max(CF.tranMin, Math.ceil(c * CF.tranThang)); };   // không ai cần thì gần như không giữ
+// ---- dân làm theo cầu (201 §9): dân chỉ lo một phần nhu cầu, giai càng cao càng ít; phần còn lại để võ giả đi thu thập. Tắt: ?dc=0 ----
+const theoCau = !/[?&]dc=0(&|$)/.test(location.search);
+let CAP = null;   // sức làm tối đa mỗi tháng của dân cho từng món (tính từ điểm tài nguyên, không lưu)
+KC.sucDan = id => {
+  if (!CAP) { CAP = {}; const them = (i, x) => { const n = NL[i]; if (n) CAP[i] = (CAP[i] || 0) + x * (GV.CF.hiem[n.h] || 0); };
+    TN.diem.forEach(d => (d.nl || []).forEach(([i, w]) => them(i, d.q * w * GV.CF.sinh)));
+    (TN.dd || []).forEach(d => (d.nl || []).forEach(([i, w]) => them(i, (d.ns || 0.5) * w * GV.CF.diem * 3))); }
+  return CAP[id] || 0;
+};
+// nhu cầu nhớ lâu: tăng ngay theo thực tế, giảm chậm (kẻo thiếu hàng → bán ít → dân làm ít → càng thiếu)
+KC.tinhNhu = () => {
+  const s = so(), nhu = s.nhu || (s.nhu = {});
+  IDS.forEach(id => { const cap = KC.sucDan(id); if (!cap) return; const cu = nhu[id] == null ? cap : nhu[id]; nhu[id] = Math.round(Math.max(cauTong(id), cu * CF.quen) * 1000) / 1000; });
+};
+KC.phanDan = id => { const n = NL[id]; return n ? (CF.danGiai[n.d - 1] || 0) * (CF.danPham[n.h] || 0) : 0; };
+KC.heDan = id => { if (!theoCau) return 1; const cap = KC.sucDan(id), v = (so().nhu || {})[id]; return !cap ? 0 : Math.min(1, KC.phanDan(id) * (v == null ? cap : v) / cap); };
 // số đã bán khỏi kệ từ lần chia trước: gọi trước khi sinh hàng tháng này
 const demBan = () => {
   const s = so(), K = kho(), moi = {};
@@ -179,5 +196,5 @@ KC.chia = () => {
   s.ke = {}; for (const n in K) { for (const id in K[n]) if (!K[n][id]) delete K[n][id]; if (Object.keys(K[n]).length) s.ke[n] = Object.assign({}, K[n]); }
 };
 const sinh0 = GV.sinhThang;
-GV.sinhThang = () => { demBan(); KC.tinhBac(); KC.tinhThong(); sinh0(); KC.chia(); KC.tinhGia(); KC.buon(); };
+GV.sinhThang = () => { demBan(); KC.tinhBac(); KC.tinhThong(); KC.tinhNhu(); sinh0(); KC.chia(); KC.tinhGia(); KC.buon(); };
 })();

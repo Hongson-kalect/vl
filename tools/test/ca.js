@@ -532,8 +532,19 @@ const CA = {
     S.chung = { [re]: tr - 2 }; const g2 = Q.cho(re, 5, 1e6); y('còn chỗ bao nhiêu thì mua bấy nhiêu', g2 > 0 && Q.daBan === 2 && S.chung[re] === tr, [Q.daBan]);
     S.chung = { [re]: tr - 2 }; S.node = n; S.tui = { [NL[re].t]: 5 }; SH.ban(); y('người chơi bán quá chỗ trống thì giữ lại phần dư', S.tui[NL[re].t] === 3, [S.tui[NL[re].t]]);
     lai(); const k0 = tong(); C.nhap(n, re, 100, null, true); y('hàng đã trả tiền rồi thì không thế lực nào bị trừ thêm', tong() === k0);
-    lai(); Q.gom(); S.node = n; S.tui = { [NL[re].t]: 3 }; S.chung = {}; S.quyTT = 500; het(); const bn = S.bac, r = SH.ban();
+    lai(); Q.gom(); S.node = n; S.tui = { [NL[re].t]: 3 }; S.chung = {}; S.quyTT = 500; het(); KC.so().cau = { [n]: { [re]: 5 } }; const bn = S.bac, r = SH.ban();
     y('người chơi bán khi nơi hết tiền: thị trường trả, hàng vào kho chung', r > 0 && S.bac - bn === r && S.chung[re] === 3 && !S.tui[NL[re].t], [r, S.chung[re]]);
+  },
+  dancung(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
+    const K = G('window.KC'), NL = TN.nl, ids = Object.keys(NL); sauThang(3);
+    const co = (d, h) => ids.find(x => NL[x].d === d && NL[x].h === h && K.sucDan(x) > 0), a = co(1, 'pho_thong'), b = co(2, 'pho_thong'), c = co(1, 'it_gap');
+    y('giai càng cao, phẩm càng hiếm thì dân lo càng ít', K.phanDan(a) === 0.4 && (!b || K.phanDan(b) < K.phanDan(a)) && (!c || K.phanDan(c) < K.phanDan(a)), [K.phanDan(a), b && K.phanDan(b), c && K.phanDan(c)]);
+    const s = K.so(), cap = K.sucDan(a); s.nhu = { [a]: cap }; y('cầu bằng sức làm thì dân chỉ làm phần của mình', Math.abs(K.heDan(a) - 0.4) < 1e-9, [K.heDan(a)]);
+    s.nhu = { [a]: 0 }; y('không ai cần thì dân không làm', K.heDan(a) === 0);
+    s.cau = {}; s.muon = {}; y('không ai cần thì kho chỉ giữ rất ít', K.tran(a) === K.CF.tranE, [K.tran(a)]);
+    s.cau = { x: { [a]: 2 } }; y('có người cần thì trần theo cầu', K.tran(a) === 12, [K.tran(a)]);
+    s.nhu = { [a]: 10 }; s.cau = {}; K.tinhNhu(); y('cầu vắng thì quên dần, không tụt ngay', Math.abs(s.nhu[a] - 10 * K.CF.quen) < 1e-6, [s.nhu[a]]);
   },
   sobac(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
@@ -589,7 +600,7 @@ const CA = {
     y('kho chia về kệ nơi đang cần, tổng hàng giữ nguyên', (S.kho[n] || {})[re] > 0 && (S.kho[n][re] || 0) + tong() === 10, [(S.kho[n] || {})[re], tong()]);
     lai(); S.chung = { [re]: 3 }; S.kho = {}; KC.so().cau = { [n]: { [re]: 6 }, [n2]: { [re]: 6 } }; KC.so().ke = {}; KC.chia();
     y('kho thiếu thì chia theo tỉ lệ cầu, không âm', (S.kho[n] || {})[re] >= 1 && (S.kho[n2] || {})[re] >= 1 && tong() === 0, [(S.kho[n] || {})[re], (S.kho[n2] || {})[re], tong()]);
-    lai(); S.chung = { [re]: 1e6 }; KC.so().cau = {}; KC.chia(); y('kho có trần, không phình', S.chung[re] <= KC.tran(re) && KC.tran(re) >= KC.CF.tranMin, [S.chung[re], KC.tran(re)]);
+    lai(); S.chung = { [re]: 1e6 }; KC.so().cau = {}; KC.chia(); y('kho có trần, không phình', S.chung[re] <= KC.tran(re) && KC.tran(re) === KC.CF.tranE, [S.chung[re], KC.tran(re)]);
     lai(); KC.tinhBac(); const truoc = CHD.max(n, cao); NPCS.filter(q => q.node === n).forEach(q => { q.node = n2; }); const ba = NPCS.filter(q => !q.vo && !q.chet).slice(0, KC.CF.bacNguoi); ba.forEach(q => { q.nac = 17; }); ba[0].node = n; KC.tinhBac(); y('một cao thủ ghé qua chưa làm cả nơi thành bậc cao', CHD.max(n, cao) === 0, KC.bac(n)); ba.forEach(q => { q.node = n; }); KC.tinhBac();
     y('nơi có võ giả bậc cao thì bày được hàng dải cao', truoc === 0 && CHD.max(n, cao) === KC.CF.caoKe, [truoc, CHD.max(n, cao), KC.bac(n)]);
     lai(); const chu = SHU.chi(n); y('vùng là đất của thế lực giữ nơi đó', !chu || KC.vung(n) === chu, [chu, KC.vung(n)]);
