@@ -39,7 +39,7 @@
     return t;
   };
   // bán nguyên liệu dư trong túi (không cần để phá cảnh, không phải bảo vật đang giữ) ở nơi đang đứng
-  KB.duNpc = (p, he) => Object.keys(p.tui || {}).map(ten => { const so = p.tui[ten], id = so > 0 && GV.idTheoTen(ten); return !id || (window.NTT && NTT.can(p, id)) || (window.KHH && KHH.giu(p, id)) || (p.bau || []).some(b => b.ten === ten) ? null : { ten, so, id, g: Math.round(GV.gia(id, p.node) * he) * so }; }).filter(x => x && x.g > 0);
+  KB.duNpc = (p, he0) => { const he = window.KTL ? Math.min(he0, KTL.CF.thuCho) : he0; return Object.keys(p.tui || {}).map(ten => { const so = p.tui[ten], id = so > 0 && GV.idTheoTen(ten); return !id || (window.NTT && NTT.can(p, id)) || (window.KHH && KHH.giu(p, id)) || (p.bau || []).some(b => b.ten === ten) ? null : { ten, so, id, g: Math.round(GV.gia(id, p.node) * he) * so }; }).filter(x => x && x.g > 0); };
   // pháp bảo không đeo trong p.bau (184 §3.7 mục 6): cùng phép cân nhắc, giá theo dải và màu
   const banPb = (p, he) => {
     let v = 0; if (!window.PBN || !PB.bat || !(p.bau || []).some(PBN.la)) return 0;

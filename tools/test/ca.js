@@ -488,6 +488,31 @@ const CA = {
     p.hc = 0; S.tag.push('an_than'); kv(); y('… ẩn thân thì không ai hay', p.hc === 0); TG.khoiPhuc(m0);
   },
   // Kho chung (200, bước T1): hàng thừa vào kho, chia về kệ theo cầu; bậc nơi mở hàng dải cao; vùng = đất thế lực
+  muasi(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
+    const K = G('window.KTL'); y('có kho thế lực, mua sỉ', !!K); if (!K) return;
+    sauThang(3); const m0 = TG.chup(), lai = () => TG.khoiPhuc(m0), NL = TN.nl, ids = Object.keys(NL);
+    const re = ids.find(k => NL[k].h === 'pho_thong' && NL[k].d === 1), hi = ids.find(k => NL[k].h === 'hiem'), nut = TN.diem.map(d => d.n).filter((n, i, a) => a.indexOf(n) === i && QT.chu(n).length);
+    const n = nut[0], k = QT.chu(n)[0], tl = x => STL.so(x).bac, tongTL = () => Object.keys(S.tgx.tl).reduce((a, x) => a + tl(x), 0);
+    lai(); KC.so().cau = { [n]: { [re]: 4 } }; KC.so().muon = {}; S.kho = {}; S.chung = { [re]: 100 }; KC.so().si = {}; K.tinhSi(); const e = K.si(re);
+    KC.so().cau = { [n]: { [re]: 20 } }; S.chung = {}; KC.so().si = {}; K.tinhSi(); y('ế thì sỉ rẻ, khan thì sỉ đắt', e < GV.goc(re) && K.si(re) > GV.goc(re), [e, GV.goc(re), K.si(re)]);
+    lai(); KC.so().muc[k] = 0.5; y('người đứng đầu đặt giá thấp mấy cũng không dưới 0,9 sỉ', GV.gia(re, n) >= Math.ceil(0.9 * K.si(re)), [GV.gia(re, n), K.si(re)]);
+    lai(); nut.forEach(x => { KC.so().muc[QT.chu(x)[0]] = 0.5; }); let ho = 0; for (const x of nut) for (const id of ids) { const g = GV.gia(id, x); if (g < 4) continue; S.node = x; if (Math.min(KTE.thuMua(NL[id].t) || 0, g) >= g || K.CF.thuCho * g >= g || 0.8 * K.si(id) >= g) ho++; }
+    y('không nơi nào mua rồi bán ngay mà có lãi', ho === 0, [ho]);
+    lai(); QT.gom(); STL.so(k).bac = 1e6; KC.so().dan = {}; KC.so().ngoai = 1; const q0 = S.quyTT, t0 = tongTL(), v = K.muaSi(n, re, 5), gia = 5 * Math.max(1, Math.round(K.si(re)));
+    y('mua sỉ: ngân khố trả vào quỹ đúng số', v === 5 && S.quyTT - q0 === gia && t0 - tongTL() === gia, [v, S.quyTT - q0, gia]);
+    lai(); QT.chu(n).forEach(x => { STL.so(x).bac = 0; }); y('ngân khố cạn thì không mua được', K.muaSi(n, re, 5) === 0);
+    lai(); QT.gom(); const k2 = Object.keys(S.tgx.tl).find(x => x !== k); KC.so().dan = { [k2]: 100 }; KC.so().ngoai = 100; const a2 = tl(k2), q2 = S.quyTT; K.chiaTien(1000);
+    y('tiền sỉ ứng với hàng dân trả về thế lực góp hàng', tl(k2) - a2 === 500 && S.quyTT - q2 === 500, [tl(k2) - a2, S.quyTT - q2]);
+    lai(); const ds = [[nut[0], 3], [nut[1], 3]], ph = K.chiaVong(hi, ds, 3); y('hàng hiếm thiếu thì chia từng vòng, không ai gom hết', ph && ph[0] + ph[1] === 3 && Math.min(ph[0], ph[1]) >= 1, ph);
+    lai(); K.chonMuc(); const m = Object.values(KC.so().muc); y('người đứng đầu tự đặt mức giá trong khoảng cho phép', m.length > 0 && m.every(x => K.CF.muc.includes(x)), [...new Set(m)]);
+    lai(); let p = null, id = null; for (const q of NPCS) { if (q.vo || q.chet || !q.k || TLQY.thuLinh(q.k).id === q.id || !BNH.khoa(q)) continue; id = ids.find(x => NTT.can(q, x)); if (id) { p = q; break; } }
+    y('có người trong môn đang kẹt', !!p); if (!p) return;
+    S.tgx.tl[p.k] = S.tgx.tl[p.k] || {}; S.tgx.tl[p.k].mon = { [id]: 1 }; p.tui = {}; p.diemCH = 0; y('thiếu cống hiến thì không lấy được', !K.lay(p));
+    p.diemCH = 999; const g = K.giaDiem(p, id); y('đủ cống hiến thì đổi được món trong kho', g > 0 && K.lay(p) && p.diemCH === 999 - g && p.tui[NL[id].t] === 1 && !S.tgx.tl[p.k].mon[id], [g, p.diemCH]);
+    y('người đứng đầu lấy không mất điểm', K.giaDiem({ id: TLQY.thuLinh(p.k).id, k: p.k, nac: 9 }, id) === 0);
+    lai(); delete S.quyTT; QT.gom(); y('quỹ có vốn đầu', S.quyTT === GV.chim + QT.CF.von, [S.quyTT]);
+  },
   sobac(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
     const Q = G('window.QT'); y('có sổ bạc', !!Q); if (!Q) return;
@@ -581,7 +606,7 @@ const CA = {
     TG.khoiPhuc(m0);
     // bán đồ dư, giữ vật cần phá cảnh
     { const q = NPCS.find(khoe), ids = Object.keys(TN.nl).filter(k => TN.nl[k].d <= 2), can0 = NTT.can, a = ids[0], b = ids.find(k => TN.nl[k].t !== TN.nl[a].t); q.tui = { [TN.nl[a].t]: 2, [TN.nl[b].t]: 1 }; q.bau = []; q.bac = 0; q.tag_w = {}; NTT.can = (x, id) => id === b; const v = KB.banNpc(q); NTT.can = can0; y('túng thì bán đồ dư, giữ vật đang cần', v > 0 && q.bac === v && !q.tui[TN.nl[a].t] && q.tui[TN.nl[b].t] === 1, v);
-      q.tui = { [TN.nl[a].t]: 2 }; q.bac = 1e6; q.tag_w = { tham: 1 }; y('… giàu thì không bán lỗ', KB.banNpc(q) === 0); q.bac = 0; q.bt = 3; y('… người bị thương không bị đẩy đi kiếm ăn', KB.tungNpc(q, 150) === false); }
+      q.tui = { [TN.nl[a].t]: 2 }; q.bac = 1e6; q.tag_w = { tham: 1 }; y('… giàu thì không bán lỗ', KB.banNpc(q, 0.3) === 0); q.bac = 0; q.bt = 3; y('… người bị thương không bị đẩy đi kiếm ăn', KB.tungNpc(q, 150) === false); }
     TG.khoiPhuc(m0);
     // --- mô phỏng ---
     const lai = n => { TG.khoiPhuc(m0); S.ay = null; S.dang = null; S.mp_ngay = null; S.mp_bao = null; S.khi_van = 80; S.tam = mx('tam_luc'); S.hp = mx('khi_huyet'); S.node = n; S.dd = 'hub'; S.tui = {}; S.x_tag = {}; };

@@ -233,3 +233,20 @@ Cách chạy: `node tools/test/ca.js sobac ?dd=1 0`, `tatdinh`, `luunap`.
 | Người chết còn bạc | Về ngân khố | ✅ |
 
 Lỗi đã biết: quỹ gần rỗng tới khi có mua sỉ (T5); nơi nghèo nhiều lúc không mua hàng của NPC.
+
+## Bước T5: mua sỉ, giá hai tầng (2026-12-29)
+
+Cách chạy: `node tools/test/ca.js muasi ?dd=1 0`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Kho ế / khan | Giá sỉ thấp / cao hơn giá gốc | ✅ ca muasi |
+| Người đứng đầu đặt giá thấp nhất | Giá lẻ không dưới 0,9 sỉ | ✅ |
+| Mua ở chợ rồi bán ngay | Không lãi ở bất kì nơi nào | ✅ |
+| Mua sỉ | Ngân khố trả vào quỹ; cạn thì không mua được | ✅ |
+| Có hàng dân góp | Phần tiền tương ứng về thế lực góp | ✅ |
+| Hàng hiếm thiếu | Chia từng vòng | ✅ |
+| Đổi món trong kho thế lực | Trừ cống hiến; người đứng đầu lấy không | ✅ ca; ⬜ người chơi chưa có nút |
+| Chơi thử giá ở chợ | Đắt, rẻ đổi theo tháng | ⬜ chưa bấm trên màn |
+
+Lỗi đã biết: quỹ gần rỗng; hàng dân chỉ chiếm khoảng 3 % tiền sỉ.

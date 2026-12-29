@@ -21,7 +21,7 @@ const NL = TN.nl, IDS = Object.keys(NL).sort(), dem = (k, n) => { KC.dem[k] = (K
 const chung = () => S.chung || (S.chung = {}), so = () => { const s = S.kc || (S.kc = {}); for (const k of ['cau', 'muon', 'ke', 'bac', 'gia', 'thong']) if (!s[k]) s[k] = {}; return s; }, kho = () => S.kho || (S.kho = {});
 KC.so = so;
 const vaoDuoc = id => NL[id] && NL[id].h !== 'ky_tran';
-KC.vao = (id, n) => { if (!vaoDuoc(id) || !(n > 0)) return; const c = chung(); c[id] = (c[id] || 0) + n; dem('vao', n); };
+KC.vao = (id, n, node) => { if (!vaoDuoc(id) || !(n > 0)) return; if (window.KTL) KTL.ghiVao(id, n, node);   /* node: hàng dân làm ra (gia_vat); không có: người bán */ const c = chung(); c[id] = (c[id] || 0) + n; dem('vao', n); };
 // ---- vùng ----
 let nho = null, khoaNho = null;
 const coChu = () => Object.keys(NODE).filter(n => NODE[n].tier !== 'VY' && Object.keys(ADJ[n] || {}).length).sort();
@@ -87,7 +87,7 @@ KC.tinhGia = () => {
   });
   s.gia = moi;
 };
-GV.gia = (id, node) => { const g = GV.goc(id); if (!g) return 0; return Math.max(1, Math.round(g * KC.he(node, id) * (1 + CF.phiCho * (1 - KC.thong(node))) * (window.CSN ? CSN.heGia(node) : 1))); };
+GV.gia = (id, node) => { if (window.KTL) return KTL.gia(id, node); const g = GV.goc(id); if (!g) return 0; return Math.max(1, Math.round(g * KC.he(node, id) * (1 + CF.phiCho * (1 - KC.thong(node))) * (window.CSN ? CSN.heGia(node) : 1))); };
 // ---- người buôn ----
 const rk = (...a) => RNG.bam(['kc', TH.idx()].concat(a).join('|'));
 KC.buon = () => {
@@ -166,10 +166,11 @@ KC.chia = () => {
     });
     // rồi xin kho chung, thiếu thì chia theo tỉ lệ
     const tong = ds.reduce((a, x) => a + x[1], 0), co = Math.min(c[id] || 0, tong); if (!(co > 0)) return;
-    let con = co; const phan = ds.map(x => { const v = Math.floor(co * x[1] / tong); con -= v; return v; });
+    let con = co; let phan = ds.map(x => { const v = Math.floor(co * x[1] / tong); con -= v; return v; });
     for (let i = 0; con > 0 && i < ds.length; i++) if (phan[i] < ds[i][1]) { phan[i]++; con--; }
+    if (window.KTL) phan = KTL.chiaVong(id, ds, co) || phan;
     // đường tắc: chỉ tới được phần thông, phần còn lại nằm lại kho
-    let toi = 0; ds.forEach((x, i) => { if (!phan[i]) return; const t = phan[i] * KC.thong(x[0]), v = Math.floor(t) + (rk(x[0], id) < t - Math.floor(t) ? 1 : 0); if (v) { lay(x[0], id, v); toi += v; } });
+    let toi = 0; ds.forEach((x, i) => { if (!phan[i]) return; const t = phan[i] * KC.thong(x[0]), v0 = Math.floor(t) + (rk(x[0], id) < t - Math.floor(t) ? 1 : 0), v = window.KTL ? KTL.muaSi(x[0], id, v0) : v0; if (v) { lay(x[0], id, v); toi += v; } });
     c[id] -= toi; dem('chia', toi);
   });
   // trần kho, rồi ghi lại kệ để tháng sau đếm số bán

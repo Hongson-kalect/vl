@@ -9,11 +9,11 @@
 if (typeof NPCS === 'undefined' || !window.STL || !window.SHU || !window.GV || !window.TH) return;
 if (/[?&]qt=0/.test(location.search)) return;
 
-const CF = { giu: 1 /* mua hàng, trả việc chỉ tiêu phần trên ngần này tháng chi, để lương người trong môn vẫn đủ */, du: 3 /* ngân khố đủ ngần này tháng chi thì bảng việc đủ suất, đủ thù lao */, suatMin: 0.25, traMin: 0.6 };
+const CF = { von: 8000 /* vốn đầu của quỹ (200 §11) */, giu: 1 /* mua hàng, trả việc chỉ tiêu phần trên ngần này tháng chi, để lương người trong môn vẫn đủ */, du: 3 /* ngân khố đủ ngần này tháng chi thì bảng việc đủ suất, đủ thù lao */, suatMin: 0.25, traMin: 0.6 };
 const QT = window.QT = { CF, dem: {} };
 const dem = (k, n) => { QT.dem[k] = (QT.dem[k] || 0) + (n || 1); };
 const gom = () => {
-  if (S.quyTT == null) { S.quyTT = GV.chim; S.quyMoc = GV.chim; return; }
+  if (S.quyTT == null) { S.quyTT = GV.chim + CF.von; S.quyMoc = GV.chim; return; }
   if (GV.chim > S.quyMoc) S.quyTT += GV.chim - S.quyMoc;
   S.quyMoc = GV.chim;
 };
@@ -22,6 +22,7 @@ QT.chu = n => [SHU.chi(n), SHU.hc(n)].filter((k, i, a) => k && a.indexOf(k) === 
 const du = k => { const s = STL.so(k); return Math.max(0, Math.floor(s.bac - CF.giu * (s.m || 0))); };
 const tong = n => QT.chu(n).reduce((a, k) => a + STL.so(k).bac, 0), tongDu = n => QT.chu(n).reduce((a, k) => a + du(k), 0);
 
+QT.du = du;
 QT.thu = (n, v) => { if (!(v > 0)) return; const k = QT.chu(n)[0]; if (k) STL.thu(k, v); else { gom(); S.quyTT += Math.round(v); } dem('thu', v); };
 // trả tiền mua hàng: ngân khố trước, quỹ sau; trả về số thật trả được
 QT.tra = (n, v) => {

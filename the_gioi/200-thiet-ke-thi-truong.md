@@ -1,6 +1,6 @@
 # 200 — Thị trường: hàng từ đâu, qua tay ai, giá bao nhiêu (nền thế giới)
 
-Cập nhật 2026-12-29 (đã gộp hai bản phản biện). **Đã code:** T1–T4 (§2, §15). **Phần còn lại chưa code.** Mọi số **tạm**. Làm trước đất riêng (`198`/`199`). Các bản trước còn trong lịch sử git.
+Cập nhật 2026-12-29 (đã gộp hai bản phản biện). **Đã code:** T1–T5 (§2, §15). **Phần còn lại chưa code.** Mọi số **tạm**. Làm trước đất riêng (`198`/`199`). Các bản trước còn trong lịch sử git.
 
 ## 0. Cách đọc (cho người phản biện)
 
@@ -214,6 +214,9 @@ Ba con số tách nhau:
 | Việc công | ngân khố thế lực đăng việc → người làm |
 | Việc thuê tư | người thuê → người làm |
 
+- **[CHỐT]** **Hàng dân làm ra không phải tự nhiên mà có:** thị trường ghi mỗi thế lực đã góp bao nhiêu (theo giá trị, gộp một số mỗi thế lực, không theo món). Khi bán sỉ được, phần tiền ứng với hàng dân trả về các thế lực theo tỉ lệ góp. Quỹ chỉ giữ phần của hàng mua từ người bán. Hàng ế thì chưa ai được trả.
+- **[CHỐT]** Quỹ có **vốn đầu nhỏ** (8.000 bạc, tạm) để mua của người bán trong mấy tháng đầu.
+- **[CÓ]** Thuế dân đã tăng theo tình hình: ngân khố thiếu thì người đứng đầu cân nhắc tăng, bù lại dân oán. Không thêm cơ chế.
 - **Quỹ cạn thì giảm rồi ngừng thu mua. Không tự sinh bạc.** Vốn đầu của quỹ lấy từ «bạc chìm» đang có.
 - **[CHỐT]** Bảng việc công do **ngân khố thế lực** trả.
 - **[ĐỀ XUẤT]** Thế lực đăng việc theo số bạc mình có: ngân khố thấp thì bớt việc, bớt thù lao; hết thì không đăng.
@@ -265,7 +268,7 @@ Ba con số tách nhau:
 | T2 | Giá vùng, đường thông, người buôn | Cắt đường thì giá lên trong 2 tháng | xong |
 | T3 | Nguồn hàng hiếm; NPC giữ món cần; đếm ba loại nhu cầu từng món | Hàng hiếm đủ để chia; NPC không bán rồi mua lại | xong (đếm mới có «cần dùng»; hai số kia theo kho thế lực ở T5) |
 | T4 | Sổ bạc: quỹ, bảng tiền, cọc, bạc người chết, bảng việc trả bằng ngân khố thế lực | Không bạc tự sinh ở mua bán; không thế lực nào tắt hẳn bảng việc; phá bình cảnh không chậm đi | xong (cọc làm cùng đơn đặt ở T6) |
-| T5 | Kho thế lực, mua sỉ, giá hai tầng, quyền người đứng đầu | Ế thì rẻ, khan thì đắt; thế lực yếu vẫn có hàng; không in tiền được bằng mua đi bán lại | chưa |
+| T5 | Kho thế lực, mua sỉ, giá hai tầng, quyền người đứng đầu | Ế thì rẻ, khan thì đắt; thế lực yếu vẫn có hàng; không in tiền được bằng mua đi bán lại | xong; đấu giá, phần thưởng từ kho thế lực và điểm công hiến trên màn chơi chưa làm |
 | T6 | Thương nhân bỏ vốn, mua lô, đặt hàng, ký gửi, màn chợ | Người chơi bấm thử được từ cảnh trong `thu.html` | chưa |
 | T7 | Sách, vũ khí, pháp bảo quay lại chợ; gộp đấu giá | Sách không bị nhân bản | chưa |
 
@@ -384,4 +387,14 @@ Ba làng, tháng 13–36, tắt sổ bạc → bật:
 - Quỹ thị trường gần như rỗng (0–12 bạc): chưa có ai trả vào ngoài phí lẻ; thế lực mua sỉ ở T5 mới đổ vào. Vì vậy nơi hết ngân khố thì người bán nhận ít hoặc không bán được (khoảng 2.700–3.000 lần trong 36 tháng).
 
 Đo đầu tiên chưa giữ lại phần chi: triều đình từ hơn 110.000 xuống còn khoảng 500 bạc.
+
+### A8. Sau T5 (2026-12-29)
+
+Ba làng, tháng 13–36, tắt T5 → bật:
+- Việc công mỗi năm: 642–660 → 661–681. Người kẹt bình cảnh: 22–25 → 20–24.
+- Ngân khố tổng: 115.000–156.000 → 118.000–132.000 (không đổi rõ). Bạc NPC: 50.000–53.000 → 49.000–57.000.
+- Mua sỉ trong 36 tháng: 170–207 món, 6.800–8.500 bạc; 12–14 món không mua được vì ngân khố cạn.
+- **Hàng dân chỉ chiếm khoảng 3 % tiền sỉ** (220–270 bạc): phần lớn hàng dân bày thẳng lên kệ nơi làm ra, bạc bán lẻ đã về thế lực ở đó; thứ vào kho chung chủ yếu là hàng người bán.
+- **Quỹ vẫn gần rỗng** (6–9 bạc) dù có vốn đầu 8.000: khi ngân khố cạn, quỹ bù trả người bán nên tiền sỉ đi ra ngay.
+- Giá lẻ = sỉ × 1,25 (tạm), nên chợ đắt hơn trước và NPC bán được giá hơn.
 
