@@ -38,6 +38,7 @@
   };
   // giờ đi từ nơi của điểm ra ô bãi (không phải bãi: 0)
   let OT = null, otT = -1;
+  (window.QUEN = window.QUEN || []).push(() => { otT = -1; });
   const gioO = d => {
     if (!window.OCH || !window.BAI || !BAI.co(d)) return 0;
     if (otT !== TH.idx()) { otT = TH.idx(); OT = new Map(OCH.ds().filter(x => x.v && x.v.id && (x.loai === 'duoc' || x.loai === 'bao')).map(x => [x.v.id, x])); }

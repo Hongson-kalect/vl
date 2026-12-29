@@ -30,6 +30,7 @@
     Object.keys(DATA.dia_diem).forEach(k => { if (!(k in c.dd)) delete DATA.dia_diem[k]; else if (c.dd[k] >= 0 && DATA.dia_diem[k].dia_diem.length > c.dd[k]) DATA.dia_diem[k].dia_diem.length = c.dd[k]; });
     // khu ẩn đã mở: nút trong DATA trỏ lại đúng đối tượng trong S.khu_an (mo, toạ độ…)
     DATA.ban_do.nut.forEach((n, i) => { const k = S.khu_an && S.khu_an[n.id]; if (k && k !== n) { DATA.ban_do.nut[i] = k; NODE[n.id] = k; } });
+    (window.QUEN || []).forEach(f => f());   // bộ nhớ tạm ngoài S (thầy đan, ổ thú…): thế giới vừa thay thì dựng lại
   };
 
   // ---------- G0.2 chế độ ngầm: chạy logic mà không chạm màn hình, không tự lưu ----------

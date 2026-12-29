@@ -1761,3 +1761,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Sửa ca kiểm dot65: cấp đủ nguyên liệu (công thức nay cần số lượng lớn).
 - [x] Sửa lỗi bạc âm: các chỗ «cho / lấy nhiều nhất bằng số đang có» làm tròn lên (xa_hoi, ket_tran, nho_toi, tim_den). Ca batbien: bạc người chết chuyển đi (thừa kế, về quỹ) là đúng, chỉ bắt khi đổi nơi, nấc hoặc nhận thêm.
 - [x] Chạy 105 ca kiểm, phân loại ca không đạt vào test_case/kiem_tu_dong.md.
+- [x] Sửa lỗi nạp lại thế giới ra khác: bộ nhớ tạm ngoài S (thầy đan theo nút, giờ đi ổ thú) giờ được xoá khi khôi phục (TG.khoiPhuc gọi QUEN). Ca dot34, dot34b đạt.
