@@ -71,7 +71,7 @@
     return r;
   };
   if (typeof battle === 'function') { const b0 = window.battle; window.battle = battle = function () { tran = 1; return b0.apply(this, arguments); }; }
-  const duoc = () => { const g = window.KB && KB.canGiu ? KB.canGiu() : new Set(); return (DATA.nguyen_lieu['duoc_lieu|1'] || []).map(x => x.ten || x).find(t => (S.tui[t] || 0) > 0 && !g.has(t)) || null; };
+  const duoc = () => { const g = window.KB && KB.canGiu ? KB.canGiu() : new Set(); return (DATA.nguyen_lieu['duoc_lieu|1'] || []).map(x => x.ten || x).find(t => !g.has(t) && (S.tui[t] || 0) >= slCan(t, 1, 'tu') - 1e-6) || null; };
   const boc = a => {
     const run0 = a.run, lb0 = a.label;
     a.run = function (d) {
@@ -83,7 +83,7 @@
       if (v) S.bac += 1e6; let r; try { r = run0.apply(this, arguments); } finally { if (v) S.bac = bac0; }
       const lam = a.k === 'viec' ? !da0 && THUE.daLam() : /^(dau$|san_)/.test(a.k) ? tran : !(window.CS && CS._khong);
       if (!lam || S.chet) return r;
-      if (v) { themVat(v, -Math.min(slCan(v, 1, 'tu'), S.tui[v] || 0)); log(LOI.t('tu.dung_duoc', { vat: v }), 'm'); }
+      if (v) { themVat(v, -slCan(v, 1, 'tu')); log(LOI.t('tu.dung_duoc', { vat: v }), 'm'); }
       CTU.tien(x, mot(gio)); return r;
     };
     a.label = function (d) { const t = typeof lb0 === 'function' ? lb0.apply(this, arguments) : lb0, x = d && CTU.xet(a.k, d); if (!x) return t; const p = phi(a.k, d), v = x.c && x.c.duoc && duoc(); return t + (v ? ' ' + LOI.t('tu.duoc', { vat: v }) : '') + ' · ' + LOI.t('tu.nhan', { hs: so(x.hs) }) + (p ? ' · ' + LOI.t('tu.nhan_phi', { bac: p }) : ''); };

@@ -296,7 +296,7 @@
   // ---------- dữ liệu nạp muộn ----------
   DD.sauTN = () => {
     if (!window.TN) return;
-    const them = [], src = TN.diem.filter(d => d.n === CF.nguonCanh);   // vùng săn: mượn điểm thu thập (bãi thú đổi sang đồ dã thú)
+    const them = [], src = TN.diem.filter(d => d.n === CF.nguonCanh && d.id.startsWith('TN-' + CF.nguonCanh + '-')).map(d => Object.assign({}, d, { nl: d.nl.filter(([id]) => TN.nl[id].d <= 2) }));   // chỉ điểm gốc: món bậc ≥3 dời tới VY-14 (x14, 193) không nhân ra 4 vùng lõi;   // vùng săn: mượn điểm thu thập (bãi thú đổi sang đồ dã thú)
     CF.vungSan.forEach(v => src.forEach(d => them.push(Object.assign({}, d, { id: d.id + '@' + v.id, n: v.id, x: NM[v.id].x, y: NM[v.id].y, r: 3, nl: d.l === 'bai_thu' ? CF.nlMoi.map((t, i) => ['NL-DD0' + (i + 1), i < 3 ? 0.5 : 0.1]) : d.nl }))));
     CF.nlMoi.forEach(([ten, hiem], i) => { TN.nl['NL-DD0' + (i + 1)] = { t: ten, d: 1, h: hiem, e: 'moc', m: ['trang'], g: 'yeu_thu' }; });
     const con = TN.diem.filter(d => !goc[d.n] || M[d.n]); con.forEach(d => { const o = DOI[d.n]; if (o) { d.x += o[0]; d.y += o[1]; } if (M[d.n]) d.n = M[d.n]; });

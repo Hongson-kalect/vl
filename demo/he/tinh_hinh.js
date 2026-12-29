@@ -42,7 +42,7 @@
   CO.nguon('phi_hoanh', (t, c) => coCuop(c.nut));
   CO.nguon('het_cho', (t, c) => coQuan(c.nut) && oQuan(c) && THI.con(c.nut) <= 0);
   CO.nguon('dong_cua', (t, c) => !!noi(c) && oQuan(c) && !!CO.nut(c.nut).hon_loan);            // thành loạn thì chủ quán đóng cửa; không ai trông, bỏ hoang: cap_noi.js
-  CO.nguon('can_hang', (t, c) => coCho(c.nut) && Object.values(kho(c.nut)).filter(x => x > 0).length < CF.itHang);
+  CO.nguon('can_hang', (t, c) => coCho(c.nut) && Object.values(kho(c.nut)).filter(x => x >= 1).length < CF.itHang);
   CO.nguon('hang_dat', (t, c) => c.ai === S && !!S.thi && S.thi.dat.some(o => o.ai === 'nc' && o.nut === c.nut && o.t <= idx()));
   CO.nguon('bi_canh_mo', (t, c) => !!(window.BC && BC.ds && BC.ds().some(b => b.node === c.nut && BC.pha(b) === 'mo_cua')));
   CO.nguon('co_danh', (t, c) => (c.ai === S ? !!(window.DV && DV.tong && DV.tong() >= CF.dvDanh) : (c.ai.dt || 0) >= CF.dvDanh));
@@ -80,7 +80,7 @@
   THI.sapTien = () => sap().reduce((s, x) => s + x[1] * x[2], 0);
   VIEC.bay_sap = () => { const r = sap(), v = THI.sapTien(); if (!v) return log(t('sap.trong') + '.', 'b'); ghi('bay_sap'); r.forEach(([x, n]) => themVat(x, -n)); S.bac += v; if (SH.themLai) SH.themLai(v); dem('nc_sap'); log(t('sap.xong', { so: r.reduce((s, x) => s + x[1], 0), bac: v }), 'g'); };
   const muaKho = (id, g) => { const k = kho(S.node); if (!(k[id] >= 1) || S.bac < g) return false; k[id]--; if (!(k[id] > 1e-6)) delete k[id]; S.bac -= g; if (window.QT) QT.thu(S.node, g); else GV.chim += g; themVat(ten(id), 1); log(t('mua.xong', { vat: ten(id), bac: g }), 'g'); return true; };
-  const hang = (ids, he, k) => ids.filter(id => kho(S.node)[id] > 0 && NL[id].d <= daiNg() + 1).map(id => { const g = Math.max(1, Math.round(GV.gia(id, S.node) * he)); return { ten: ten(id), phu: t('mua.phu', { dai: NL[id].d, bac: g, con: kho(S.node)[id] }), nut: t('mua.nut'), off: S.bac < g ? t('khoa.bac', { bac: g }) : '', run: () => { if (muaKho(id, g)) dem(k); } }; });
+  const hang = (ids, he, k) => ids.filter(id => kho(S.node)[id] >= 1 && NL[id].d <= daiNg() + 1).map(id => { const g = Math.max(1, Math.round(GV.gia(id, S.node) * he)); return { ten: ten(id), phu: t('mua.phu', { dai: NL[id].d, bac: g, con: kho(S.node)[id] }), nut: t('mua.nut'), off: S.bac < g ? t('khoa.bac', { bac: g }) : '', run: () => { if (muaKho(id, g)) dem(k); } }; });
   VIEC.khach_xa = () => HDC.mo(() => ({ tit: t('xa.tit'), mo: t('xa.mo'), rong: t('xa.rong'), ds: hang(d().xa[S.node] || [], 1, 'nc_xa') }));
   VIEC.mua_quang = () => HDC.mo(() => ({ tit: t('mo.tit'), mo: t('mo.mo'), rong: t('mo.rong'), ds: hang(Object.keys(kho(S.node)).filter(id => NL[id].g === 'khoang'), CF.heMo, 'nc_mo') }));
   // hàng có thật ở nơi khác, nơi còn nhiều nhất
@@ -88,7 +88,7 @@
   const layXa = (id, n) => { const m = nguon(id, n); if (!m) return null; S.kho[m][id]--; if (!(S.kho[m][id] > 1e-6)) delete S.kho[m][id]; return m; };
   const giaDat = id => Math.max(1, Math.round(GV.goc(id) * CF.heDat));
   const datHang = (ai, id, n) => { const m = layXa(id, n); if (!m) return false; const g = giaDat(id), xa = DS.km(m, n) > 300 ? 2 : 1; ai.bac -= g; if (window.QT) QT.thu(n, g); else GV.chim += g; d().dat.push({ ai: ai === S ? 'nc' : ai.id, id, nut: n, t: idx() + xa }); return xa; };
-  const thieu = n => { const k = kho(n), r = new Set(); for (const m of Object.keys(S.kho || {})) if (m !== n) for (const id in S.kho[m]) if (S.kho[m][id] > 0 && !(k[id] > 0) && NL[id]) r.add(id); return [...r].sort(); };
+  const thieu = n => { const k = kho(n), r = new Set(); for (const m of Object.keys(S.kho || {})) if (m !== n) for (const id in S.kho[m]) if (S.kho[m][id] >= 1 && !(k[id] >= 1) && NL[id]) r.add(id); return [...r].sort(); };
   VIEC.dat_hang = () => HDC.mo(() => { const toi = d().dat.filter(o => o.ai === 'nc' && o.nut === S.node), can = window.KB && KB.canGiu ? KB.canGiu() : new Set();
     return { tit: t('dat.tit'), mo: t('dat.mo'), rong: t('dat.rong'), ds: toi.map(o => ({ ten: ten(o.id), phu: o.t <= idx() ? t('dat.toi') : t('dat.cho', { so: o.t - idx() }), nut: t('dat.lay'), off: o.t <= idx() ? '' : t('dat.chua'), run: () => { const i = d().dat.indexOf(o); if (i < 0) return; d().dat.splice(i, 1); themVat(ten(o.id), 1); dem('nc_lay'); log(t('dat.nhan', { vat: ten(o.id) }), 'g'); } }))
       .concat(!CO.co('can_hang', { nut: S.node }) ? [] : thieu(S.node).filter(id => NL[id].d <= daiNg() && NL[id].d >= daiNg() - 1).sort((a, b) => can.has(ten(b)) - can.has(ten(a)) || NL[b].d - NL[a].d || GV.goc(a) - GV.goc(b)).slice(0, 8).map(id => ({ ten: ten(id), phu: t('dat.phu', { dai: NL[id].d, bac: giaDat(id) }), nut: t('dat.nut'), off: S.bac < giaDat(id) ? t('khoa.bac', { bac: giaDat(id) }) : '', run: () => { const x = datHang(S, id, S.node); if (x) { dem('nc_dat'); log(t('dat.xong', { vat: ten(id), so: x }), 'g'); } } }))) }; });
