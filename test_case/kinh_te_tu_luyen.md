@@ -362,3 +362,18 @@ Cách chạy: `node tools/test/ca.js thuongmai '?dd=1' 0`; cảnh thử `tm_cho`
 | Ký gửi giá bằng giá chợ / đắt hơn | Bán dần, thu sau phí / không ai mua | ✅ ca · gửi đã bấm trên màn |
 | Người buôn hết vốn | Không đi chuyến | ✅ ca |
 | Điện thoại | Màn chợ không vỡ | ⬜ |
+
+## Sách, đồ cũ, sàn đấu giá T7 (200 §19, 2026-12-29)
+
+Cách chạy: `node tools/test/ca.js chodo '?dd=1' 0`; cảnh thử `cd_sach`, `dg_san`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Mua cất một cuốn sách ở chợ | Trừ bạc, chợ bớt một bản, chưa học | ✅ ca và trên màn |
+| Đọc / bán lại | Đọc thì mất sách; bán lại thu 40 % | ✅ ca · đọc đã bấm trên màn, bán lại mới qua ca |
+| Mua đến hết bản, sang tháng | Không mua được; tháng sau có thêm 6 | ✅ ca |
+| Sách môn ở tàng thư (mua cất, trả lại) | Trả lại đúng thứ đã đổi | ⬜ |
+| Bán vũ khí, mở tab Đồ cũ | Món nằm lại nơi bán, mua lại được | ✅ ca · mua lại đã bấm trên màn |
+| NPC mua pháp bảo cũ | Trừ bạc, chợ bớt | ✅ ca |
+| Sàn đấu giá: lọc, ra giá | Ba loại một danh sách; ra giá được | ✅ ca và trên màn (ra giá vật bình cảnh, pháp bảo) |
+| Điện thoại | Hai màn không vỡ | ⬜ |

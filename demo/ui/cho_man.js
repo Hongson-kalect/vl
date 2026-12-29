@@ -43,11 +43,30 @@ const gui = () => {
   const a = THM.kyGui().map((z, i) => `<div class="cm-dong"><span><b>${esc(mon(z.id, z.x) + ' ' + NL[z.id].t)}</b><small>${esc(t('gui_dong', { noi: NODE[z.nut].ten, gia: tien(z.gia / L(z.id)), cho: tien(THM.gia(z.id, z.nut) / L(z.id)) }))}</small></span>${nut('rut|' + i, t('rut'), S.node !== z.nut)}</div>`).join('');
   return `<p class="cm-goi">${esc(t('gui_goi', { phi: Math.round(THM.CF.kg.phi * 100) }))}</p>${a || `<p>${esc(t('gui_trong'))}</p>`}`;
 };
+// ---------- sách, đồ cũ (he/cho_do.js) ----------
+const tlDay = () => (window.BT1 && d_ ? BT1.chuNoi(d_) : null);
+const sachDs = () => {
+  const tl = tlDay(), cap = Math.max(KN.tranNac(), S.nac || 1);
+  return Object.values(KN.BY).filter(k => k.kich_hoat !== false && k.pham !== 'than' && (k.nac_bat_dau || 1) <= cap && !S.kn[k.id] && (CHODO.pho(k) || (tl && k.the_luc === tl && (S.thanh_vien || {})[tl])))
+    .sort((a, b) => !!b.the_luc - !!a.the_luc || (a.nac_bat_dau || 1) - (b.nac_bat_dau || 1) || (a.ten < b.ten ? -1 : 1)).slice(0, 40);
+};
+const dongS = (ten, phu, nuts) => `<div class="cm-dong"><span><b>${esc(ten)}</b><small>${esc(phu)}</small></span>${nuts}</div>`;
+const sach = () => {
+  const tl = tlDay(), cua = CHODO.cua().map((e, i) => { const k = KN.get(e.id), thu = CHODO.giaThu(e);
+    return dongS(k.ten, t('sach_cua', { loai: KN.LOAI_TEN[k.loai] }), nut('sdoc|' + i, t('sach_doc')) + (e.tl && e.tl !== tl ? '' : nut('sban|' + i, t('sach_thu', { gia: e.tl && e.tra === 'diem' ? t('diem', { so: thu }) : tien(thu) })))); }).join('');
+  const hang = sachDs().map(k => { const g = k.the_luc ? BT1.giaTl(k, tl) : CHODO.gia(k), c = k.the_luc ? BT1.cachTraNc(k, tl) : S.bac >= g ? 'bac' : null;
+    return dongS(k.ten, t(k.the_luc ? 'sach_mon' : 'sach_pho', { loai: KN.LOAI_TEN[k.loai], con: CHODO.con(k.id) }), nut('smua|' + k.id, c === 'diem' ? t('diem', { so: BT1.diemNc(k, tl) }) : tien(g), !c || (!k.the_luc && CHODO.con(k.id) < 1))); }).join('');
+  return `<p class="cm-goi">${esc(t('sach_goi'))}</p>${cua}${hang}`;
+};
+const cu = () => {
+  const a = CHODO.tai(S.node).map((e, i) => dongS(e.ten + ' (' + HTR.TEN_MAU[e.mau] + ')', t('cu_dong'), nut('cmua|' + i, tien(CHODO.giaCu(e)), S.bac < CHODO.giaCu(e)))).join('');
+  return `<p class="cm-goi">${esc(t('cu_goi', { thang: CHODO.CF.cu.han }))}</p>${a || `<p>${esc(t('cu_trong'))}</p>`}`;
+};
 const ve = () => {
   if (!goc) return; const thong = Math.round(KC.thong(S.node) * 100);
   goc.innerHTML = `<div class="cm-hop"><div class="cm-dau"><b>${esc(t('ten', { noi: NODE[S.node].ten }))}</b><span>${esc(tien(S.bac))}</span><small class="${thong < 70 ? 'khan' : ''}">${esc(t(thong < 70 ? 'duong_tac' : 'duong_thong', { pt: thong }))}</small>${nut('dong', t('dong'))}</div>
-    <div class="cm-tab">${['hang', 'don', 'gui'].map(k => `<button data-cm="tab|${k}" class="${tab === k ? 'on' : ''}">${esc(t('tab.' + k))}</button>`).join('')}${window.BAN_MAN ? nut('ban', t('ban')) : ''}</div>
-    <div class="cm-than">${tab === 'hang' ? hang() : tab === 'don' ? don() : gui()}</div>${hop()}</div>`;
+    <div class="cm-tab">${['hang', 'don', 'gui'].concat(window.CHODO ? ['sach', 'cu'] : []).map(k => `<button data-cm="tab|${k}" class="${tab === k ? 'on' : ''}">${esc(t('tab.' + k))}</button>`).join('')}${window.BAN_MAN ? nut('ban', t('ban')) : ''}</div>
+    <div class="cm-than">${tab === 'hang' ? hang() : tab === 'don' ? don() : tab === 'sach' ? sach() : tab === 'cu' ? cu() : gui()}</div>${hop()}</div>`;
 };
 const bam = k => {
   const [a, b] = k.split('|'), so = () => Math.floor(+((goc.querySelector('#cm-so') || {}).value) || 0);
@@ -59,18 +78,20 @@ const bam = k => {
     if (a === 'mua' || a === 'lo') ok = THM.mua(chon, so(), a === 'lo');
     else if (a === 'dat') ok = THM.dat(chon, so());
     else if (a === 'gui') ok = THM.gui(chon, Math.min(so(), Math.floor(mon(chon, trongTui(chon)))), (+goc.querySelector('#cm-gia').value || 0) / 100 * L(chon));
+    else if (a === 'smua') ok = CHODO.muaSach(b, tlDay()); else if (a === 'sdoc') ok = CHODO.doc(+b); else if (a === 'sban') ok = CHODO.banSach(+b, tlDay()); else if (a === 'cmua') ok = CHODO.muaCu(CHODO.tai(S.node)[+b]);
     else if (a === 'nhan') ok = THM.nhan(+b); else if (a === 'huy') ok = THM.huy(+b); else if (a === 'rut') ok = THM.rut(+b);
     if (ok) { chon = null; if (typeof render === 'function') render(); }
   }
   ve();
 };
-CM.mo = d => {
-  dong(); d_ = d; tab = 'hang'; goc = document.createElement('div'); goc.id = 'choman'; document.body.appendChild(goc);
+CM.mo = (d, tab0) => {
+  dong(); d_ = d; tab = tab0 || 'hang'; goc = document.createElement('div'); goc.id = 'choman'; document.body.appendChild(goc);
   goc.addEventListener('click', e => { e.stopPropagation(); const n = e.target.closest('[data-cm]'); if (n && !n.disabled) bam(n.dataset.cm); });
   goc.addEventListener('keydown', e => e.stopPropagation()); ve();
 };
 const tuDong = () => /[?&]bot=/.test(location.search) || (window.TG && TG.ngam);
 DD_ACT.push({ k: 'cho_man', gio: 0, ok: d => !tuDong() && !!d && ddRe(d, /(phuong_thi|^cho_)/), get label() { return t('mo'); }, tip: '', run: d => CM.mo(d) });
+if (window.CHODO && window.BT1) DD_ACT.push({ k: 'sach_tl', gio: 0, ok: d => { const k = !tuDong() && d && BT1.chuNoi(d); return !!k && !!(S.thanh_vien || {})[k]; }, get label() { return t('sach_tl'); }, tip: '', run: d => CM.mo(d, 'sach') });
 const css = document.createElement('style');
 css.textContent = `#choman{position:fixed;inset:0;z-index:9000;background:#0008;display:flex;align-items:center;justify-content:center}
 #choman .cm-hop{position:relative;width:min(640px,96vw);height:min(560px,90vh);display:flex;flex-direction:column;gap:6px;background:#f4ecd8;color:#2a2219;border:2px solid #6b4a2b;border-radius:12px;padding:12px}

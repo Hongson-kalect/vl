@@ -647,6 +647,36 @@ const CA = {
     s = dat(2); s.m = 100; y('món quá quý so với chi tiêu của thế lực thì không thưởng', K.thuong(k, G('S')) === null && s.mon[id] === 2);
     N.can = can0;
   },
+  chodo(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
+    const D = G('window.CHODO'); y('có sách, đồ cũ trong chợ', !!D); if (!D) return;
+    sauThang(3); const m0 = TG.chup(), lai = () => TG.khoiPhuc(m0), KN = G('window.KN'), CTC = G('window.CTC'), PB = G('window.PB'), PBN = G('window.PBN'), HTR = G('window.HTR');
+    const k = Object.values(KN.BY).find(x => D.pho(x) && (x.nac_bat_dau || 1) <= 2 && !S.kn[x.id] && !KN.lyDoKhongHoc(x).length);
+    lai(); S.bac = 100000; S.sachTui = []; S.sachKho = {}; const g = D.gia(k), tong = () => D.con(k.id) + D.cua().filter(e => e.id === k.id).length;
+    y('mua cất: trừ bạc, chợ bớt một bản, chưa học', D.muaSach(k.id) === true && D.con(k.id) === D.CF.sach.ton - 1 && !S.kn[k.id] && !(S.kn_hoc || {})[k.id] && Math.abs(100000 - g - S.bac) < 0.011, [g, D.con(k.id)]);
+    y('số bản không đổi khi mua cất', tong() === D.CF.sach.ton);
+    const b1 = S.bac; y('bán lại: chợ lại đủ bản, thu ít hơn giá mua', D.banSach(0) === true && D.con(k.id) === D.CF.sach.ton && S.bac - b1 > 0 && S.bac - b1 < g, [S.bac - b1, g]);
+    D.muaSach(k.id); const doc = D.doc(0);
+    y('đọc: sách mất, vào lĩnh hội hoặc đã biết', doc === true && !D.cua().length && !!(S.kn[k.id] || (S.kn_hoc || {})[k.id]), doc);
+    y('đã đọc thì không quay lại chợ', D.con(k.id) === D.CF.sach.ton - 1);
+    let n = 0; S.sachTui = []; while (D.muaSach(k.id)) n++; y('hết bản thì không mua được', n === D.CF.sach.ton - 1 && D.con(k.id) === 0, n);
+    D.chep(); y('tháng sau chép thêm', D.con(k.id) === D.CF.sach.chep);
+    // đồ cũ
+    lai(); S.doCu = []; S.bac = 100000; const vk = Object.values(CTC.SP).find(c => c.loai === 'vu_khi' && CTC.gia(c.ten, 'trang') > 0);
+    G('themVat')(vk.ten, 1, 'trang'); y('bán vũ khí: nằm lại chợ', CTC.ban(vk.ten, 'trang') === true && D.tai(S.node).length === 1);
+    const e = D.tai(S.node)[0], b2 = S.bac; y('mua lại được, chợ hết', D.muaCu(e) === true && S.tui[vk.ten] === 1 && !D.tai(S.node).length && Math.abs(b2 - D.giaCu(e) - S.bac) < 0.011);
+    const p = NPCS.find(q => q && !q.chet && !q.vo && PBN.soO(q) && q.pb !== undefined);
+    const pb = p && Object.values(CTC.SP).find(c => c.loai === 'phap_bao' && PB.cua(c.ten) && PB.cua(c.ten).nac <= p.nac);
+    if (pb) { D.dua(pb.ten, 'trang', p.node); const x = PBN.duong(p).find(z => z.duong === 'cu'); p.bac = 1e6; y('NPC thấy đồ cũ như một đường mua', !!x); if (x) { x.lay(x.e); y('NPC mua: trừ bạc, chợ bớt', p.bac === 1e6 - x.gia && !D.tai(p.node).length); } }
+    else y('có NPC, pháp bảo để thử đồ cũ', false);
+    D.dua(vk.ten, 'trang', S.node); sauThang(13); y('quá hạn thì đồ cũ hết', !D.doCu().some(z => z.nut === S.node && TH.idx() - z.t >= D.CF.cu.han));
+    // sàn đấu giá
+    const DG = G('window.DG_MAN'); if (DG) { lai(); let L = DG.ds(); for (let t = 0; t < 6 && !L.length; t++) { sauThang(1); L = DG.ds(); } S.bac = 1e6; const x = L.find(z => !z.ng && !z.minh && !z.chot);
+      y('sàn gộp có món để ra giá', !!x, L.map(z => z.loai)); if (x) y('ra giá được từ sàn gộp', DG.raGia(x.loai, x.id, x.khoi + 1) === true && DG.ds().find(z => z.loai === x.loai && z.id === x.id).ng === x.khoi + 1, x); }
+    // NPC học sách qua nhiều tháng: số bản không chặn quá nhiều
+    lai(); S.sachKho = {}; D.dem = {}; const BT = G('window.BT1'), a0 = BT.dem.npc_sach_pb || 0; sauThang(12);
+    const mua = (BT.dem.npc_sach_pb || 0) - a0; y('12 tháng: NPC vẫn học được sách, ít khi hết bản', mua > 0 && (D.dem.het || 0) < 4 * mua, [mua, D.dem.het || 0, Object.keys(S.sachKho).length]);
+  },
   thuongmai(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
     const THM = G('window.THM'); y('có mua lô, đặt hàng, ký gửi', !!THM); if (!THM) return;

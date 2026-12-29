@@ -120,8 +120,7 @@
   const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const dh = DP.htmlDaoTu; if (dh) DP.htmlDaoTu = function () {
     let r = dh.apply(this, arguments); if (!CF.bat) return r; const d = dai(S.nac);
-    r += `<h3>Tự kiếm & đấu giá</h3><p><button data-nh="1">Đi hái / săn ở đây (${CF.tamNg} tinh lực)</button></p>`;
-    r += ds().length ? ds().slice(0, 6).map(e => `<p class="m">Đấu giá: ${esc(NL[e.vat].t)} (khởi ${e.khoi}${e.tl ? ' · ' + esc(FACT(e.tl)) + ' gửi' : ''})${e.ng ? ` · bạn đã ra ${e.ng}` : ` <button data-ndg="${e.id}|${Math.round(e.khoi * 1.3)}">Ra ${Math.round(e.khoi * 1.3)}</button>`}</p>`).join('') : '<p class="m">Chưa có vật đấu giá.</p>';
+    r += `<h3>Tự kiếm</h3><p><button data-nh="1">Đi hái / săn ở đây (${CF.tamNg} tinh lực)</button></p>`;
     if (NTT.coLuyen(S, d)) r += '<p class="m">Nhờ thầy lang luyện (2 dược liệu dải ' + d + '):</p>' + ['tang_tu', 'dot_pha', 'hoi_phuc'].map(k => `<button data-nl="${k}">${esc(DAN.LOAI[k].ten)} (phí ${Math.round(DAN.gia(k, d, 0) * CF.luyenPhi)})</button>`).join(' ');
     return r; };
   if (DP.gan) { const g1 = DP.gan; DP.gan = function (nt) { g1.apply(this, arguments); const ve = () => { if (window.UI && UI.ngan) UI.ngan.ve(); };

@@ -222,8 +222,6 @@
     const r = [], p = s => r.push('<p class="m">' + s + '</p>'), nut = (k, v, chu, off) => ` <button class="u-btn" data-vq="${k}" data-v="${esc(v)}"${off ? ' disabled' : ''}>${esc(chu)}</button>`;
     for (const id in S.vqCho || {}) if (S.vqCho[id].n === S.node) p(esc(t('ui.cho', { mon: VQ.ten(S.vqCho[id]) })) + nut('khai', id, t('ui.khai', { tam: CF.khai.tamNg })));
     for (const k in S.thanh_vien || {}) if (S.thanh_vien[k]) (VQ.khoCua(k) || []).forEach((b, i) => p(esc(t('ui.kho', { the_luc: tenK(k), mon: VQ.ten(b) })) + nut('doi', k + '|' + i, t('ui.doi', { diem: CF.diem[b.mau] }), ((S.ch || {})[k] || 0) < CF.diem[b.mau])));
-    (S.dgq || []).slice(0, 12).forEach(e => { const g = Math.round(Math.max(e.khoi, e.ng * 1.2)); p(esc(t(e.ban.nc ? 'ui.dg_minh' : e.ng ? 'ui.dg_ra' : 'ui.dg', { mon: VQ.ten(e.b), khoi: e.khoi, ng: e.ng })) + (e.ban.nc ? '' : [g, Math.round(g * 1.6)].map(x => nut('ra', e.id + '|' + x, t('ui.ra', { bac: x }), S.bac < x)).join(''))); });
-    (S.bau || []).filter(b => b.q && S.tui[b.ten] > 0).forEach(b => p(esc(t('ui.co', { mon: VQ.ten(b) })) + nut('ban', b.ten + '|' + b.mau, t('ui.ban'))));
     return '<h3>' + esc(t('ui.tieu_de')) + '</h3>' + (r.length ? r.join('') : '<p class="m">' + esc(t('ui.trong')) + '</p>');
   };
   VQ.bam = (k, v) => { const a = v.split('|'); if (k === 'khai') VQ.khaiNg(v); else if (k === 'doi') VQ.doiKho(a[0], +a[1]); else if (k === 'ra') VQ.raGia(+a[0], +a[1]); else if (k === 'ban') VQ.banNg(a[0], a[1]); };

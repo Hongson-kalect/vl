@@ -270,7 +270,7 @@ Ba con số tách nhau:
 | T4 | Sổ bạc: quỹ, bảng tiền, cọc, bạc người chết, bảng việc trả bằng ngân khố thế lực | Không bạc tự sinh ở mua bán; không thế lực nào tắt hẳn bảng việc; phá bình cảnh không chậm đi | xong (cọc làm cùng đơn đặt ở T6) |
 | T5 | Kho thế lực, mua sỉ, giá hai tầng, quyền người đứng đầu | Ế thì rẻ, khan thì đắt; thế lực yếu vẫn có hàng; không in tiền được bằng mua đi bán lại | xong (đầu ra kho ở §17) |
 | T6 | Thương nhân bỏ vốn, mua lô, đặt hàng, ký gửi, màn chợ | Người chơi bấm thử được từ cảnh trong `thu.html` | xong (§18); thương đoàn làm cùng `180` |
-| T7 | Sách, vũ khí, pháp bảo quay lại chợ; gộp đấu giá | Sách không bị nhân bản | chưa |
+| T7 | Sách, vũ khí, pháp bảo quay lại chợ; gộp đấu giá | Sách không bị nhân bản | xong (§19) |
 
 Giá hai tầng làm ở T5 chứ không để T6, vì thế lực mua sỉ cần có giá sỉ. Sau đó mới tới `179`, `180` và đất riêng.
 
@@ -424,3 +424,15 @@ Ba làng, tháng 13–36, tắt T5 → bật:
 - **Màn chợ:** nút «Xem chợ» ở chợ phường và chợ; lọc dải, độ hiếm; nhãn Dư / Cân bằng / Khan, giá, xu hướng 3 tháng, đường thông.
 - **Khác thiết kế:** đơn «đặt hàng» cũ khi nơi thiếu hàng (`tinh_hinh.js`) vẫn còn, chạy song song. Thương đoàn thành tổ chức riêng chưa làm (cùng `180`). Đơn của thế lực chưa có.
 - **Đo làng 12, 36 tháng:** người buôn chở 84 đơn vị, lãi 1.227 bạc; NPC đặt 40 đơn, nhận 36; bạc trung bình người buôn 492.
+
+## 19. Đã làm ở T7 (2026-12-29)
+
+`demo/he/cho_do.js`, `demo/ui/cho_man.js` (tab Sách, Đồ cũ), `demo/ui/dau_gia_man.js`; số tạm ở `CHODO.CF`.
+
+- **Sách phổ biến có số bản:** mỗi cuốn 12 bản, mỗi tháng chép thêm 6. NPC và người chơi mua học đều trừ bản.
+- **Sách cất:** mua mà chưa đọc; đọc thì mất sách (được phần lĩnh hội như sách mua trước đây); bán lại thu 40 % giá, chợ thêm một bản.
+- **Sách môn:** người trong môn lấy cất và trả lại tại tàng thư môn đó; trả lại đúng thứ đã đổi (bạc hoặc cống hiến), 40 %.
+- **Đồ cũ:** vũ khí, pháp bảo người chơi bán đi nằm lại nơi bán, tối đa 8 món một nơi, quá 12 tháng thì hết. Người chơi mua lại theo giá lẻ; NPC cân nhắc mua pháp bảo cũ như một đường mua khác.
+- **Sàn đấu giá:** một màn cho pháp bảo, vật bình cảnh, vật quý, có bộ lọc và chỗ gửi vật quý. Luật từng loại giữ nguyên. Bỏ ba danh sách đấu giá cũ ở màn Tu hành và việc «Đấu giá, bán vật».
+- **Chưa làm:** NPC không cất, không bán lại sách (NPC mua là học ngay); vũ khí cũ chỉ người chơi mua vì NPC không mua vũ khí.
+- **Đo làng 12:** 12 tháng NPC mua 336 cuốn phổ biến, không lần nào hết bản.

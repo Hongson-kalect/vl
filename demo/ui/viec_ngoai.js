@@ -17,7 +17,6 @@
     { k: 'vn_dan', ten: 'Mua đan dược', o: Y, muc: /^Đan dược/, giu: '[data-dandung]' },
     { k: 'vn_luyen', ten: 'Nhờ luyện đan', o: Y, nut: '[data-nl],[data-dtu]' },
     { k: 'vn_hai', ten: 'Đi hái, đi săn', o: DA, nut: '[data-nh],[data-san],[data-dauo],[data-sandoi],[data-vq="khai"]', muc: /^Thịt & đi săn/ },
-    { k: 'vn_daugia', ten: 'Đấu giá, bán vật', o: CHO, nut: '[data-ndg],[data-vq="ra"],[data-vq="ban"]' },
     { k: 'vn_doi', ten: 'Đổi cống hiến', o: VP, nut: '[data-doi],[data-vq="doi"]' },
     { k: 'vn_ngheY', ten: 'Luyện y thuật, luyện đan', o: Y, nut: '[data-nghe="y"],[data-nghe="dan"]' },
     { k: 'vn_ngheR', ten: 'Luyện rèn', o: REN, nut: '[data-nghe="ren"]' },
