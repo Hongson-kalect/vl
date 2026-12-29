@@ -1754,3 +1754,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Màn nút 3D vào game sau cờ ?3d=1 (ui/nut_3d.js + thanh_3d.html?nut=1): làng, thành; bấm tên nơi mở bảng việc/cảnh như cũ; tab đưa máy quay tới; chụm hai ngón phóng/xoay (chưa thử trên máy cảm ứng).
 - [x] Trang thành 3D: luật đường ở màn xây (nhà, xưởng cần mặt trước chạm đường nối cổng; ruộng, vườn chạm cạnh nào cũng được); chụm hai ngón phóng/xoay (thử bằng sự kiện giả).
 - [x] 204 §15 (X0): tính lô nghèo bằng giá thật; lãi chỉ khi bán ra chợ và công ~0,45 L; vườn phẩm cao quá lãi.
+- [x] Test case test_case/gia_toc_3d.md + bàn giao KE-HOACH-HOM-NAY-2026-12-29.md.
