@@ -1720,3 +1720,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 201 §9: dân làm theo cầu (giai 1 40%), trần theo cầu; hỏng 30→3/tháng. CHƯA: võ giả không thu thập bù (giá chuyến đi theo lương, 1 chuyến/tháng) — làm tiếp.
 - [x] 201 §10: NPC đi thu thập bán theo giá thu mua (không theo lương), 6 món/chuyến, chọn bãi theo lời–đường–nguy. Còn: chưa đi trên ô; giai 1 chưa về mức cũ. Kế: V1.
 - [x] 201 §11: số món một chuyến theo cường độ thú, sức người, bầy (quanh 6). Kế: V1.
+- [ ] 202: đặc tả thu thập (đan nhiều món, trần theo cảnh giới + sức + trữ lượng) — chờ duyệt.

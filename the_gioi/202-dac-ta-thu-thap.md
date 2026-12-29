@@ -1,0 +1,68 @@
+# 202 — Đặc tả thu thập (chờ duyệt, chưa vào mã)
+
+Người dùng chốt (2026-12-29): đan giai nào cũng tốn nhiều nguyên liệu, lên giai chỉ tốn thêm ít; thu thập chỉ có trần, không có sàn; sức mạnh và cảnh giới người thu thập phải có tác dụng, cùng trữ lượng của ô, thú, quái. Mọi số dưới đây là **tạm**.
+
+## 1. Đan và giá
+
+| Giai | Món một viên căn cốt / ngộ tính (nay → mới) |
+|---|---|
+| 1 | 2 → 40 |
+| 2 | 3 → 50 |
+| 3 | 5 → 60 |
+| 4 | 5 → 70 |
+| 5 | 5 → 80 |
+
+- Hệ số lô = mới ÷ nay (giai 1–5: 20, 17, 12, 14, 16). Giá mỗi món chia cho hệ số này, nên một viên đan vẫn tốn tiền như cũ.
+- Hệ số lô áp cho **mọi nguyên liệu** cùng giai. Vì vậy mọi chỗ đang đếm «1 món» (đột phá, bình cảnh, chế tạo, thần công, nhiệm vụ, kệ, kho, cướp) phải nhân theo. Chỗ nào sót thì chỗ đó rẻ đi 12–20 lần, nên bước đầu là rà hết danh sách này.
+
+## 2. Hái, đào ở ô bãi
+
+**Trần một chuyến = sức mang × tiếp cận × độ dày, không quá số đang còn.** Lấy thật = ngẫu nhiên đều từ 0 đến trần (số theo tháng, tất định).
+
+| Phần | Cách tính | Ý nghĩa |
+|---|---|---|
+| Sức mang | theo cảnh giới người: giai 1–5 = 80, 120, 180, 260, 360 | cảnh giới cao đi xa, gùi nhiều |
+| Tiếp cận | sức người ÷ sức thú đầu vùng (`XH.sm`), kẹp 0,2 – 1 | yếu chỉ hái được rìa, đủ mạnh mới vào ruột bãi |
+| Độ dày | 0,3 + 0,7 × (đang còn ÷ trần trữ) | bãi cạn thì khó kiếm |
+| Món cao hơn người | hơn 1 giai: trần ×0,5; hơn từ 2 giai: không lấy được | không nhận ra, không giữ được dược tính |
+
+Trữ lượng ô: trần trữ và tốc độ mọc nhân hệ số lô; yêu thú càng mạnh mọc càng nhiều (như đang có). Đồ hiếm, kỳ trân vẫn đếm từng cây, không nhân.
+
+Ví dụ món giai 1, bãi đầy (lấy trung bình bằng nửa trần):
+
+| Người | Vùng | Trần | Trung bình | Viên đan / chuyến |
+|---|---|---|---|---|
+| Giai 1, ngang sức thú | yên | 80 | 40 | 1 |
+| Giai 1, bằng nửa sức thú | dữ | 40 | 20 | 0,5 |
+| Giai 3, áp đảo | dữ | 180 | 90 | hơn 2 |
+
+## 3. Săn yêu thú, quái
+
+- Số con gặp không quá số còn ở vùng; mỗi trận thắng thua theo sức (`DSAN.P`) như đang có. Thua hoặc không gặp thì về tay không.
+- Mỗi con hạ được cho 0 đến trần: trần = 30 × hệ số theo bậc con so với người (con hơn người cho nhiều và quý hơn).
+- Bầy đông: hạ được bao nhiêu con thì lấy bấy nhiêu; người mạnh hạ được nhiều con một chuyến.
+- Đi tổ đội: cộng sức để tính tiếp cận, chiến lợi phẩm chia đầu người.
+- Săn làm số con giảm, vùng bị săn nhiều thì cạn (đang có).
+
+## 4. Mỏ
+
+Như bãi, thay «đang còn» bằng trữ lượng mỏ. Mỏ không mọc lại, thú quanh mỏ chỉ ảnh hưởng tiếp cận và nguy hiểm.
+
+## 5. Người chơi và NPC
+
+- Cùng một công thức. NPC: một chuyến = một tháng. Người chơi: một lượt hái 2 giờ = 1/4 chuyến (chọn số này để hái 4 lượt bằng NPC đi một tháng).
+- NPC chọn chỗ theo trung bình mong được (nửa trần) × giá thu, trừ nguy hiểm và đường xa, như đang làm.
+- Nguy hiểm: thú càng mạnh so với người thì càng dễ bị thương (thay mức hiện chỉ theo mật độ thú).
+
+## 6. Làm theo thứ tự
+
+1. Rà và lập danh sách mọi chỗ đếm món.
+2. Hệ số lô: công thức đan, giá, trần kệ, kho, dân làm.
+3. Công thức thu thập (mục 2–5), dùng chung người chơi và NPC.
+4. Đo ba làng (người kẹt, món bán, hỏng, bạc của NPC), ca kiểm, tất định.
+
+## 7. Chỗ cần bạn xem
+
+- Có nhân hệ số lô cho **mọi** nguyên liệu, hay chỉ nguyên liệu làm đan?
+- «0 đến trần»: người mạnh vẫn có chuyến gần trắng tay. Giữ đúng như vậy chứ?
+- Người chơi một lượt = 1/4 chuyến của NPC có ổn không?
