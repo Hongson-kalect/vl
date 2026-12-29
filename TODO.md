@@ -1744,3 +1744,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Trang thành 3D: ô «Chế độ gọn» (bỏ ngói, hoa văn, bớt chi tiết nhà).
 - [x] Trang thành 3D: bóng đổ 4096 → 2048.
 - [x] Trang thành 3D: dựng theo khuôn (công trình, phủ, tường, đại lộ), màu mái tô sau; mở 255→153 ms, heap 62→25 MB.
+- [x] Trang thành 3D: «Kho mẫu» đủ loại công trình (thêm ~29 mẫu + 11 của đất riêng) và màn «Xây đất của bạn» (lưới, đặt/dời/phá, sang tháng, 4 bậc đất, giới hạn người, lưu localStorage); trang thử, chưa nối game.
