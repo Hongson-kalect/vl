@@ -190,3 +190,17 @@ Cách chạy: `node tools/test/ca.js khochung ?dd=1 0`, `tatdinh`, `luunap`; `?k
 | Kho lâu dài | Không phình: mỗi món có trần 6 tháng cầu (ít nhất 6) | ◐ đo 108 tháng một làng |
 
 Kệ sau khi siết: gần mức trước khi có kho chung (làng 31, 36 tháng: 1.182 so với 1.130).
+
+## Kho chung, bước T2: giá vùng, đường, người buôn (2026-12-29)
+
+Cách chạy: `node tools/test/ca.js khochung ?dd=1 0`, `tatdinh`, `luunap`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Mua bán trong tháng | Giá giữ nguyên tới đầu tháng sau | ✅ ca khochung |
+| Một nơi hết hàng | Giá lên dần qua hai tháng | ✅ ca khochung |
+| Thổ phỉ từ 7 người tụ quanh một nơi, hoặc nơi đó loạn | Đường bớt thông, giá lên, hàng từ kho về ít hơn | ✅ ca khochung (thổ phỉ); ◐ loạn chưa có ca |
+| Nơi gần đó đắt hơn hẳn | Thương nhân chở hàng sang, được lãi; qua nơi có thổ phỉ có thể mất hàng | ✅ ca khochung; ◐ mất hàng chưa có ca |
+| Xem giá ở màn chợ | Giá theo vùng | ⬜ chưa bấm trên màn |
+
+Lỗi đã biết: cắt đường ít làm vơi kệ (phần lớn hàng làm tại chỗ); lãi người buôn tự sinh bạc.

@@ -507,6 +507,18 @@ const CA = {
     SHU.doiChi(n, 'THU_VUNG'); y('… đất đổi chủ thì vùng tính lại', KC.vung(n) === 'THU_VUNG', KC.vung(n));
     y('nơi không chủ vẫn thuộc một vùng', Object.keys(NODE).filter(x => NODE[x].tier !== 'VY' && Object.keys(ADJ[x] || {}).length).every(x => !!KC.vung(x)));
     lai();
+    // T2: giá theo vùng mỗi tháng, độ thông đường, người buôn
+    lai(); KC.so().cau = {}; KC.so().gia = {}; KC.so().thong = {}; S.chung = {}; S.kho = { [n]: { [re]: 3 } }; KC.tinhGia(); const g0 = GV.gia(re, n);
+    y('giá theo tháng: trong tháng kệ đổi thì giá chưa đổi', (S.kho[n][re] = 1, GV.gia(re, n) === g0), [g0, GV.gia(re, n)]);
+    S.kho[n][re] = 0; KC.tinhGia(); const g1 = GV.gia(re, n); KC.tinhGia(); const g2 = GV.gia(re, n); y('hết hàng thì giá lên dần qua hai tháng', g1 > g0 && g2 >= g1, [g0, g1, g2]);
+    lai(); NPCS.filter(q => q.node === n || (ADJ[n] || {})[q.node]).forEach(q => { if (/^(son_tac|hai_tac)$/.test(q.tp)) q.tp = 'binh_dan'; }); KC.tinhThong(); const t0 = KC.thong(n); KC.tinhGia(); const h0 = GV.gia(re, n);
+    NPCS.filter(q => !q.vo && !q.chet).slice(0, KC.CF.phi).forEach(q => { q.node = n; q.tp = 'son_tac'; q.giam = 0; }); KC.tinhThong();
+    y('thổ phỉ chặn đường thì đường bớt thông và giá lên', KC.thong(n) < t0 && GV.gia(re, n) > h0, [t0, KC.thong(n), h0, GV.gia(re, n)]);
+    { const chia = tc => { S.chung = { [re]: 10 }; S.kho = {}; KC.so().cau = { [n]: { [re]: 6 } }; KC.so().muon = {}; KC.so().thong = { [n]: tc }; KC.chia(); return (S.kho[n] || {})[re] || 0; }; lai(); const du = chia(1), it = chia(0.3); y('đường tắc thì hàng từ kho về ít', du > it, [du, it]); }
+    { lai(); const n3 = Object.keys(ADJ[n]).find(x => NODE[x] && NODE[x].tier !== 'VY') || n2, b = NPCS.find(q => !q.vo && !q.chet); NPCS.forEach(q => { if (q.tp === 'thuong_nhan') q.tp = 'binh_dan'; });
+      b.tp = 'thuong_nhan'; b.node = n; b.bt = 0; b.giam = 0; b.chu = null; b.bac = 1000; delete b.kbT; S.chung = {}; S.kho = { [n]: { [re]: 8 } }; KC.so().cau = { [n3]: { [re]: 9 } }; KC.so().muon = {}; KC.so().thong = {}; KC.so().gia = {}; KC.tinhGia(); KC.CF.cuop = 0; KC.buon();
+      y('người buôn chở hàng từ nơi rẻ tới nơi đắt và được lãi', ((S.kho[n3] || {})[re] || 0) > 0 && S.kho[n][re] < 8 && b.bac > 1000 && (S.kho[n][re] + S.kho[n3][re]) === 8, [S.kho[n][re], (S.kho[n3] || {})[re], b.bac]); }
+    lai();
   },
   // Kiếm bạc khi túng: làm thuê / săn / hái / đào / bán đồ dư cùng một phép cân nhắc (kiem_bac.js)
   kiembac(search, i) {

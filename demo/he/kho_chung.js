@@ -1,18 +1,24 @@
-/* KC — kho chung (the_gioi/200, bước T1, 2026-12-28): một kho cho cả game, chia về kệ (S.kho) theo cầu. Giá và bạc giữ như cũ.
+/* KC — kho chung (the_gioi/200, bước T1 + T2, 2026-12-29): một kho cho cả game, chia về kệ (S.kho) theo cầu; giá theo vùng mỗi tháng. Bạc giữ như cũ.
+   - Giá = giá gốc × ((3 tháng cầu + mức thường) ÷ (kệ cả vùng + 1))^0,6, kẹp 0,5–4, mỗi tháng đi nửa đường; đường tắc cộng phí chở.
+   - Độ thông đường (0,2–1) mỗi nơi: xa thành trấn lớn, thổ phỉ quanh đó, thành loạn. Kho chung chỉ tới được phần thông. (Game chưa có chiến tranh, phong toả đường.)
+   - Người buôn: thương nhân chở hàng từ kệ nơi mình sang nơi đắt hơn, tự cân nhắc lãi và nguy (CN kc_buon).
    - Vào: hàng quá trần kệ, hàng dải cao nơi chưa đủ bậc bày, hàng người bán mà chợ không nhận. Kỳ trân không vào.
    - Ra: đầu tháng, nơi thiếu lấy hàng thừa trong vùng trước, còn thiếu xin kho chung, thiếu thì chia theo tỉ lệ cầu.
    - Cầu một nơi = trung bình 3 tháng của số đã bán khỏi kệ + số người kẹt bình cảnh muốn mua mà kệ không có.
    - Vùng = đất của một thế lực (nơi không chủ theo vùng kề), ghi nhớ, tính lại khi đất đổi chủ.
    - Bậc nơi = đại cảnh giới mà ít nhất sáu võ giả ở đó đạt: quyết định kệ bày được tới dải nào (thay cửa dải 2 / thành dải 3).
-   Trạng thái: S.chung {mã: số}, S.kc {cau, muon, ke, bac}. Nạp ngay sau cho_dai.js. Tắt: ?kc=0. Số TẠM (CF). */
+   Trạng thái: S.chung {mã: số}, S.kc {cau, muon, ke, bac, gia, thong}. Nạp ngay sau cho_dai.js. Tắt: ?kc=0. Số TẠM (CF). */
 (function () {
 'use strict';
 if (typeof S === 'undefined' || !window.GV || !window.CHD || !window.NHO || !window.TH || /[?&]kc=0(&|$)/.test(location.search)) return;
 const CF = { bat: true, tranMin: 6 /* mỗi món kho giữ ít nhất ngần này */, tranThang: 6 /* trần = ngần này tháng cầu */, giuTaiCho: 3 /* nơi không cần thì giữ lại ngần này trước khi cho vùng mượn */,
-  bacNguoi: 6 /* bậc nơi: cần ít nhất ngần này võ giả đạt đại cảnh giới ấy */, caoKe: 1 /* trần kệ mỗi món dải 3 trở lên (đo 2026-12-28: 6 người, 1 món giữ kệ gần mức trước khi có kho chung) */ };
+  bacNguoi: 6 /* bậc nơi: cần ít nhất ngần này võ giả đạt đại cảnh giới ấy */, caoKe: 1 /* trần kệ mỗi món dải 3 trở lên (đo 2026-12-28: 6 người, 1 món giữ kệ gần mức trước khi có kho chung) */,
+  mu: 0.6, giaMin: 0.5, giaMax: 4, phiCho: 0.5 /* giá thêm khi đường tắc hẳn */,
+  thongMin: 0.2, xaMoi: 0.05 /* mỗi bước đường xa thành trấn lớn */, phi: 7 /* thổ phỉ quanh đó từ ngần này (đo 2026-12-29: khoảng một phần năm số nơi) */, thongPhi: 0.5, thongLoan: 0.4, thongOn: 0.7,
+  chuyen: 3 /* món một chuyến buôn */, xaBuon: 3, lai: 0.7 /* phần chênh giá người buôn giữ */, cuop: 0.15 /* xác suất mất hàng khi qua nơi có thổ phỉ */, nguyCuop: 2 /* × lương tháng */ };
 const KC = window.KC = { CF, dem: {} };
 const NL = TN.nl, IDS = Object.keys(NL).sort(), dem = (k, n) => { KC.dem[k] = (KC.dem[k] || 0) + (n || 1); };
-const chung = () => S.chung || (S.chung = {}), so = () => S.kc || (S.kc = { cau: {}, muon: {}, ke: {}, bac: {} }), kho = () => S.kho || (S.kho = {});
+const chung = () => S.chung || (S.chung = {}), so = () => { const s = S.kc || (S.kc = {}); for (const k of ['cau', 'muon', 'ke', 'bac', 'gia', 'thong']) if (!s[k]) s[k] = {}; return s; }, kho = () => S.kho || (S.kho = {});
 KC.so = so;
 const vaoDuoc = id => NL[id] && NL[id].h !== 'ky_tran';
 KC.vao = (id, n) => { if (!vaoDuoc(id) || !(n > 0)) return; const c = chung(); c[id] = (c[id] || 0) + n; dem('vao', n); };
@@ -43,6 +49,70 @@ CHD.max = (n, id) => {
   if (!CHD.CF.bat || d <= CHD.CF.tran) return max0(n, id);
   if (x.h === 'ky_tran' || d > CHD.tran(n)) return 0;
   return CF.caoKe;
+};
+// ---- độ thông đường ----
+const phiTac = p => /^(son_tac|hai_tac)$/.test(p.tp);
+const coPhi = n => { const g = new Set([n].concat(Object.keys(ADJ[n] || {}))); let c = 0; for (const p of NPCS) if (!p.chet && !p.dead && phiTac(p) && g.has(p.node) && !((p.giam || 0) > S.ngay) && ++c >= CF.phi) return true; return false; };
+const lon = n => /^(T1|T2)$/.test((NODE[n] || {}).tier);
+KC.tinhThong = () => {
+  const xa = {}; let hang = coChu().filter(lon), b = 0; hang.forEach(n => { xa[n] = 0; });
+  while (hang.length) { const sau = []; b++; hang.forEach(x => Object.keys(ADJ[x] || {}).sort().forEach(k => { if (xa[k] == null && NODE[k]) { xa[k] = b; sau.push(k); } })); hang = sau; }
+  const t = {};
+  coChu().forEach(n => {
+    const c = window.CO && CO.nut ? CO.nut(n) : {};
+    let v = 1 - CF.xaMoi * (xa[n] || 0); if (coPhi(n)) v *= CF.thongPhi; v *= c.hon_loan ? CF.thongLoan : c.bat_on ? CF.thongOn : 1;
+    t[n] = Math.round(Math.max(CF.thongMin, Math.min(1, v)) * 100) / 100;
+  });
+  so().thong = t;
+};
+KC.thong = n => { const v = so().thong[n]; return v == null ? 1 : v; };
+// ---- giá theo vùng ----
+const kepGia = x => Math.max(CF.giaMin, Math.min(CF.giaMax, x));
+const heMoi = (cau, hang) => kepGia(Math.pow((3 * cau + GV.CF.khoRef + 1) / (hang + 1), CF.mu));
+const trongVung = v => Object.keys(kho()).concat(Object.keys(so().cau), Object.keys(so().muon)).filter((n, i, a) => a.indexOf(n) === i && KC.vung(n) === v);
+const cong = (ds, bang, id) => ds.reduce((a, n) => a + ((bang[n] || {})[id] || 0), 0);
+KC.he = (n, id) => { const v = KC.vung(n), o = so().gia[v]; if (o && o[id] != null) return o[id]; const ds = trongVung(v); return heMoi(cong(ds, so().cau, id) + cong(ds, so().muon, id), cong(ds, kho(), id)); };
+KC.tinhGia = () => {
+  const s = so(), K = kho(), vung = {};
+  Object.keys(K).concat(Object.keys(s.cau), Object.keys(s.muon)).sort().forEach(n => { const v = KC.vung(n); (vung[v] || (vung[v] = new Set())).add(n); });
+  Object.keys(s.gia).forEach(v => { if (!vung[v]) vung[v] = new Set(); });
+  const moi = {};
+  Object.keys(vung).sort().forEach(v => {
+    const ds = [...vung[v]], cu = s.gia[v] || {}, mon = new Set(Object.keys(cu));
+    ds.forEach(n => [K[n], s.cau[n], s.muon[n]].forEach(o => Object.keys(o || {}).forEach(id => mon.add(id))));
+    [...mon].sort().forEach(id => {
+      const t = heMoi(cong(ds, s.cau, id) + cong(ds, s.muon, id), cong(ds, K, id)), x = cu[id] == null ? t : (cu[id] + t) / 2;
+      (moi[v] || (moi[v] = {}))[id] = Math.round(x * 100) / 100;
+    });
+  });
+  s.gia = moi;
+};
+GV.gia = (id, node) => { const g = GV.goc(id); if (!g) return 0; return Math.max(1, Math.round(g * KC.he(node, id) * (1 + CF.phiCho * (1 - KC.thong(node))) * (window.CSN ? CSN.heGia(node) : 1))); };
+// ---- người buôn ----
+const rk = (...a) => RNG.bam(['kc', TH.idx()].concat(a).join('|'));
+KC.buon = () => {
+  if (!window.CN || !CN.dangKyHD) return;
+  if (!CN.hd.kc_buon) CN.dangKyHD('kc_buon', { loi: ['lay_duoc'], hai: ['viec_nguy'] });
+  const s = so(), K = kho(), noiCan = [...new Set(Object.keys(s.cau).concat(Object.keys(s.muon)))].sort();
+  for (const p of NPCS) {
+    if (p.tp !== 'thuong_nhan' || p.vo || p.chet || p.dead || p.bt > 0 || (p.giam || 0) > S.ngay || p.chu != null || p.kbT === TH.idx()) continue;
+    const tu = K[p.node]; if (!tu) continue;
+    let best = null;
+    for (const den of noiCan) {
+      if (den === p.node || NHO.hop(p.node, den, CF.xaBuon + 1) > CF.xaBuon) continue;
+      for (const id of Object.keys((s.cau[den] || {})).concat(Object.keys(s.muon[den] || {})).sort()) {
+        const cau = Math.ceil(((s.cau[den] || {})[id] || 0) + ((s.muon[den] || {})[id] || 0)), sl = Math.min(tu[id] || 0, CF.chuyen, cau + 1 - ((K[den] || {})[id] || 0), CHD.max(den, id) - ((K[den] || {})[id] || 0));
+        if (!(sl > 0)) continue; const lai = (GV.gia(id, den) - GV.gia(id, p.node)) * sl * CF.lai;
+        if (lai > 0 && (!best || lai > best.lai)) best = { den, id, sl, lai };
+      }
+    }
+    if (!best) continue;
+    const phi = coPhi(best.den) || coPhi(p.node), L = CN.L(p);
+    if (!(CN.xet(p, 'kc_buon', { g: Math.round(best.lai), nguy: L * CF.nguyCuop * (phi ? CF.cuop : 0.01), khoa: best.id }).diem > 0)) continue;
+    p.kbT = TH.idx(); tu[best.id] -= best.sl; if (!tu[best.id]) delete tu[best.id];
+    if (phi && rk('cuop', p.id) < CF.cuop) { dem('buon_mat', best.sl); continue; }
+    lay(best.den, best.id, best.sl); p.bac = (p.bac || 0) + Math.round(best.lai); dem('buon', best.sl); dem('buon_lai', Math.round(best.lai));
+  }
 };
 // ---- chia ----
 KC.tran = id => { let c = 0; const cau = so().cau; for (const n in cau) c += cau[n][id] || 0; return Math.max(CF.tranMin, Math.ceil(c * CF.tranThang)); };
@@ -97,13 +167,14 @@ KC.chia = () => {
     const tong = ds.reduce((a, x) => a + x[1], 0), co = Math.min(c[id] || 0, tong); if (!(co > 0)) return;
     let con = co; const phan = ds.map(x => { const v = Math.floor(co * x[1] / tong); con -= v; return v; });
     for (let i = 0; con > 0 && i < ds.length; i++) if (phan[i] < ds[i][1]) { phan[i]++; con--; }
-    ds.forEach((x, i) => { if (phan[i]) lay(x[0], id, phan[i]); });
-    c[id] -= co - con; dem('chia', co - con);
+    // đường tắc: chỉ tới được phần thông, phần còn lại nằm lại kho
+    let toi = 0; ds.forEach((x, i) => { if (!phan[i]) return; const t = phan[i] * KC.thong(x[0]), v = Math.floor(t) + (rk(x[0], id) < t - Math.floor(t) ? 1 : 0); if (v) { lay(x[0], id, v); toi += v; } });
+    c[id] -= toi; dem('chia', toi);
   });
   // trần kho, rồi ghi lại kệ để tháng sau đếm số bán
   Object.keys(c).forEach(id => { const t = KC.tran(id); if (c[id] > t) { dem('hong', c[id] - t); c[id] = t; } if (!c[id]) delete c[id]; });
   s.ke = {}; for (const n in K) { for (const id in K[n]) if (!K[n][id]) delete K[n][id]; if (Object.keys(K[n]).length) s.ke[n] = Object.assign({}, K[n]); }
 };
 const sinh0 = GV.sinhThang;
-GV.sinhThang = () => { demBan(); KC.tinhBac(); sinh0(); KC.chia(); };
+GV.sinhThang = () => { demBan(); KC.tinhBac(); KC.tinhThong(); sinh0(); KC.chia(); KC.tinhGia(); KC.buon(); };
 })();

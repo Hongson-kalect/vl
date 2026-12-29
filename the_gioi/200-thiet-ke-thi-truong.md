@@ -109,6 +109,8 @@ Một chỗ trong `CF`, theo loại hàng × độ hiếm: hệ số cung, hệ 
 
 **Siết kệ (cùng ngày, theo người dùng).** Phần dư 40 % gần hết là dải 3. Đổi: bậc nơi cần ít nhất 6 võ giả đạt đại cảnh giới ấy; dải 3 trở lên mỗi món 1 cái trên kệ. Kệ sau 36 tháng còn 1.182–1.198 (trước kho chung 1.116–1.130). Mỗi tháng, trước kho chung → sau siết: kẹt bình cảnh 31 → 33 (làng 12), 39 → 35 (làng 31); không có hàng quanh đó 1,5 → 2,9 và 8 → 2; có hàng mà thiếu tiền 21 → 21 và 24 → 25. Nghĩa là mức giảm kẹt đo ở T1 phần lớn do kệ nhiều hàng hơn; còn lại chủ yếu là làng vốn thiếu hàng được bù.
 
+**T2 xong (2026-12-29).** Giá theo vùng, độ thông đường, người buôn. Đường thông đọc từ số bước tới thành trấn lớn, thổ phỉ quanh nơi (từ 7 người, khoảng một phần năm số nơi) và an ninh; game chưa có chiến tranh hay phong toả đường nên chưa xét. Đo hai làng: ép một nơi tắc (thông 0,2) thì sau 2 tháng giá ở đó lên trung vị 1,33 lần; hàng trên kệ không tụt vì phần lớn làm tại chỗ, chỉ phần xin từ kho bị giảm. Giá trung vị 1,52 × giá gốc, biên 0,51–3,0. Người buôn chở 53–84 món trong 36 tháng. Kẹt bình cảnh mỗi tháng 38 và 33 (sau T1 siết: 33 và 35), lên xuống theo làng. Người buôn không đi theo hàng; lãi còn tự sinh, T3 sẽ lấy từ quỹ.
+
 Sau đó mới tới `179`, `180` (thế lực cần hàng, thương hội, đoàn hàng) và đất riêng.
 
 ## 10. Đã duyệt
