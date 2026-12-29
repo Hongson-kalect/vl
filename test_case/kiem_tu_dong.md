@@ -84,13 +84,12 @@ Cách chạy: `node tools/test/kho_luu_that.mjs` (≈ 15 s, Edge / Chrome thật
 - Bạc chìm cộng dồn (`GV.chim`) nằm ngoài S nên không vào bản lưu; quỹ việc công (`nv_canh`) lấy phần tăng của nó → sau khi tải, quỹ lệch, ván tải khác ván chạy thẳng. Sửa: `GV.chim` đọc / ghi `S.gv_chim` (`he/gia_vat.js`); bản lưu cũ thì quỹ lấy mốc mới (`he/nv_canh.js`).
 - Tải ô giữa ván giữ nguyên phần DATA thêm lúc chạy sau lúc lưu (khu ẩn mở sau đó vẫn hiện trên bản đồ, đường vẫn đi được; địa điểm bí cảnh). Sửa: `luu.js` giữ bản DATA lúc nạp trang và cắt về đó trước khi tải (`LUU.veGoc`).
 
-## Ca đang không đạt (chạy toàn bộ 105 ca ngày 2026-12-29)
+## Ca đang không đạt (chạy toàn bộ 105 ca ngày 2026-12-29, sau đợt soát)
 
-Chạy tất cả: mỗi ca `node tools/test/ca.js <tên>` **không tham số** (đợt đầu 2026-12-29 truyền `"?dd=1" 0` nên các ca tắt cờ hỏng oan): 73 đạt, 32 không; 32 ca này hỏng y hệt trên bản mã `dd259e0b` (trước màn 3D và đất riêng).
-Đã xử: `dot65` (ca cũ cấp thiếu nguyên liệu), `batbien` (bạc người chết chuyển đi là đúng), `dot17` (bạc NPC âm, lỗi thật, đã sửa), `dot34`, `dot34b` (nạp lại ra khác, lỗi thật, đã sửa). `luu3_moi` cần tham số file, không phải lỗi.
+Chạy tất cả: mỗi ca `node tools/test/ca.js <tên>` không tham số; ca nào hỏng vì thiếu tham số (vd `dot39`, `dot45`) thì chạy lại `<tên> "?dd=1" 0`.
 
-| Nhóm | Ca | Ghi chú |
-|---|---|---|
-| Ca «tắt cờ» (`…tat`) | dot36tat, dot38tat, dot50tat, dot62tat, dot63tat, dot64tat, dot65tat, dot69tat, dot610tat, dot611tat | Đã xử (2026-12-29). Phần lớn do lệnh chạy: truyền `"?dd=1"` đè mất cờ tắt mặc định của ca. **Chạy ca `…tat` không tham số**: `node tools/test/ca.js dot36tat`. Riêng dot610tat: ca cũ (nút sàn đấu giá gộp phải còn) và lỗi thật nhỏ (`?pb=0` + bản lưu còn món chờ nhận thì bấm «Nhận» ném lỗi), đã sửa |
-| Kiểm mã tĩnh | dot04 | Hai file cùng dùng một `data-*`, mỗi file chỉ bắt trong khung của mình; có vẻ cảnh báo giả, chưa xác minh từng cặp |
-| Chưa phân loại | dot12, dot13, dot14, dot15, dot16, dot23, dot31, dot33, dot38, dot44b, dot44e0, dot45, dot67, dot610, mau189 | Chưa đọc. |
+| Ca | Vì sao còn không đạt |
+|---|---|
+| `luu3_moi` | Cần tham số là file, không phải lỗi |
+| `dot31` | Chờ chốt: `TN-NODE_38-dia_bao` (dải 4) đang ở trung du; 193 §7.4 cho dời, 172 và ca kiểm đòi dải biên |
+| `dot62` (mục «khớp hầu hết») | NPC lệch 19–23/201, ngưỡng 10% (20). Trước khi sửa vùng săn Đại Dực (09ad56ae) là 15–17. Mục khớp tuyệt đối vẫn đạt; chưa xem NPC lệch do đâu |
