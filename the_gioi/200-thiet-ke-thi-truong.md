@@ -108,6 +108,8 @@ Không theo dõi từng kiện; mỗi chỗ là một bộ đếm theo món, m�
 
 **Chia từng vòng:** mỗi bên lấy một món theo thứ tự điểm, hết lượt thì quay lại đầu. Bên mạnh được trước và được nhiều khi hàng dư, nhưng không gom sạch khi hàng khan.
 
+**[ĐỀ XUẤT]** **Hàng thế lực tự khai thác** ở điểm đang giữ vào thẳng kho thế lực cho đủ mức cần bổ kho, không qua chia vòng; phần thừa mới bán vào thị trường. Người đi khai thác được ngân khố trả công. Người ngoài tự hái, săn thì bán ở đâu tuỳ họ. Chia vòng chỉ áp cho hàng đã nằm trong thị trường.
+
 ### 7.2 Muốn mua bao nhiêu (mỗi thế lực, mỗi món, mỗi tháng)
 
 Ba con số tách nhau:
@@ -148,6 +150,9 @@ Ba con số tách nhau:
 - **D** là nhu cầu **có tiền trả**, tính theo **một tháng** (trung bình 3 tháng: đã mua + muốn mua, đủ tiền mà hết hàng). Người không có tiền không đẩy giá lên, nếu không hàng ế vẫn đắt.
 - **S** là tồn thị trường. Trần kho 6 tháng nhu cầu nên S có thể gấp 6 lần D, đủ để giá xuống sàn (sàn đạt khi S gấp hơn 3 lần D). Nếu lỡ lấy D là tổng 3 tháng thì giá không xuống nổi quá 0,66.
 - Hai cái sàn giữ cho thu mua < mua lô ≤ mua lẻ, kể cả khi người đứng đầu đặt giá 0,5. Không có sàn thì mua lẻ rồi bán lại ngay là in tiền. Điểm bán thu mua 0,7 để thấp hơn cả giá lô giảm sâu nhất (0,75 × lẻ): mua lô rồi bán ngay tại chỗ không có lãi; chở sang nơi đắt hơn mới lãi.
+- **Luật phải giữ, có ca kiểm:** cùng một tháng, không nơi nào mua rồi bán ngay (vào thị trường hoặc tại chỗ) mà có lãi, kể cả sau phí. Lãi chỉ đến từ chở sang nơi khác hoặc chờ giá lên.
+- Đổi cống hiến lấy vật rồi bán lấy bạc thì được: đó là công đã bỏ ra, bị chặn bởi suất theo cấp bậc.
+- Giá thấp làm người bán thu ít đi. Bán đồ chỉ là phần nhỏ thu nhập (30–55 bạc so với 140–175 đi làm, A3), T5 đo lại.
 - Phần giá của T2 (theo hàng trên kệ) chuyển thành «khan tại chỗ».
 - **[CHỐT]** Trần kho giữ nguyên, dư thì bỏ (6 tháng nhu cầu, tạm). Không thêm đốt hay chế biến hàng ế.
 
@@ -165,6 +170,14 @@ Ba con số tách nhau:
 
 - **[ĐỀ XUẤT]** Điểm xếp đơn: mỗi yếu tố quy về 0–1 (cọc, giá đưa, quan hệ, uy tín và sức mạnh), cộng 0,1 cho mỗi tháng đã chờ, để người yếu chờ đủ lâu cũng tới lượt. Thương nhân đặt trọng số theo tính cách: kẻ tham chuộng giá, người trọng nghĩa chuộng quan hệ.
 - **[ĐỀ XUẤT]** Mua lô ở thành lớn; đặt hàng ở mọi thành, trấn. «Thư» là mục thông báo có đánh dấu trong nhật ký, chưa làm hộp thư. Thương đoàn là một tổ chức trung lập có uy tín và tuyến đường (làm cùng `180`).
+
+**[ĐỀ XUẤT]** Hạch toán đơn đặt:
+- Giá chốt lúc đặt; giao thì trả phần còn lại.
+- Cọc **thuộc người đặt** cho tới khi giao; thương nhân giữ hộ, không được tiêu.
+- Quá hạn, thương nhân không giao hoặc thương nhân chết: hoàn cọc.
+- Người đặt tự huỷ, hoặc hàng tới mà không trả nốt: cọc về thương nhân, hàng ở lại thị trường.
+- Người đặt chết: đơn huỷ, cọc vào tài sản người chết (hiện bạc người chết chưa về ai, phải làm ở T4).
+- Đơn của thế lực đi theo thế lực, đổi người đứng đầu vẫn giữ; thế lực tan thì cọc về quỹ thị trường.
 
 ## 10. Các loại hàng quay lại chợ
 
@@ -202,7 +215,7 @@ Ba con số tách nhau:
 - **Quỹ cạn thì giảm rồi ngừng thu mua. Không tự sinh bạc.** Vốn đầu của quỹ lấy từ «bạc chìm» đang có.
 - **[CHỐT]** Bảng việc công do **ngân khố thế lực** trả.
 - **[ĐỀ XUẤT]** Thế lực đăng việc theo số bạc mình có: ngân khố thấp thì bớt việc, bớt thù lao; hết thì không đăng.
-- **Rủi ro, đo ở T4:** bảng việc đang trả khoảng 14.800 bạc mỗi tháng bằng tiền NPC mua đan, nguyên liệu. Ước tính thô ngân khố hụt khoảng 8.000 mỗi tháng, cạn sau chừng 3 năm, còn quỹ thị trường cứ phình. Nút chỉnh: số việc, thù lao, giá mua sỉ, mức người đứng đầu đặt.
+- **Rủi ro, đo ở T4 theo từng thế lực** (con số gộp che mất môn nhỏ, có thể cạn sớm hơn nhiều): bảng việc đang trả khoảng 14.800 bạc mỗi tháng bằng tiền NPC mua đan, nguyên liệu. Ước tính thô ngân khố hụt khoảng 8.000 mỗi tháng, cạn sau chừng 3 năm, còn quỹ thị trường cứ phình. Nút chỉnh: số việc, thù lao, giá mua sỉ, mức người đứng đầu đặt. Chỉnh hết mà môn nhỏ vẫn tắt bảng việc thì hỏi lại chuyện quỹ bù.
 - Chưa đụng: công đi làm của NPC (nguồn sinh bạc lớn nhất), bí tịch, ăn uống, rèn đồ sắt ra bạc.
 
 ## 12. Người chơi
@@ -249,7 +262,7 @@ Ba con số tách nhau:
 | T1 | Kho chung, vùng, chia lên kệ | Kẹt vì không có hàng giảm; hàng không phình | xong |
 | T2 | Giá vùng, đường thông, người buôn | Cắt đường thì giá lên trong 2 tháng | xong |
 | T3 | Nguồn hàng hiếm; NPC giữ món cần; đếm ba loại nhu cầu từng món | Hàng hiếm đủ để chia; NPC không bán rồi mua lại | chưa |
-| T4 | Sổ bạc: quỹ, bảng tiền, bảng việc trả bằng ngân khố thế lực | Không bạc tự sinh ở mua bán; quỹ, ngân khố không cạn; phá bình cảnh không chậm đi | chưa |
+| T4 | Sổ bạc: quỹ, bảng tiền, cọc, bạc người chết, bảng việc trả bằng ngân khố thế lực | Không bạc tự sinh ở mua bán; không thế lực nào tắt hẳn bảng việc; phá bình cảnh không chậm đi | chưa |
 | T5 | Kho thế lực, mua sỉ, giá hai tầng, quyền người đứng đầu | Ế thì rẻ, khan thì đắt; thế lực yếu vẫn có hàng; không in tiền được bằng mua đi bán lại | chưa |
 | T6 | Thương nhân bỏ vốn, mua lô, đặt hàng, ký gửi, màn chợ | Người chơi bấm thử được từ cảnh trong `thu.html` | chưa |
 | T7 | Sách, vũ khí, pháp bảo quay lại chợ; gộp đấu giá | Sách không bị nhân bản | chưa |
