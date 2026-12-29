@@ -52,7 +52,7 @@ KHH.thang = () => {
     if (!tot) { dem(thieuBac ? 'het_bac' : 'khong_nguoi'); continue; }
     const p = tot.p; da.add(p.id); p.banHai = t + 1; if (window.TNKT) TNKT.lay(d);
     if (rk('nguy', p.id, d.id) < tot.nguy) { p.bt = Math.max(p.bt || 0, 2 + Math.floor(rk('bt', p.id) * 2)); dem('thuong'); continue; }
-    s.bac -= tot.cong; p.bac = (p.bac || 0) + tot.cong; if (!(window.KTL && KTL.nhan(c.k, id))) CHD.nhap(d.n, id, 1); dem('lay'); dem('cong', tot.cong);
+    s.bac -= tot.cong; p.bac = (p.bac || 0) + tot.cong; if (!(window.KTL && KTL.nhan(c.k, id))) CHD.nhap(d.n, id, 1, null, true); dem('lay'); dem('cong', tot.cong);
   }
 };
 if (!CN.hd.khai_hiem) CN.dangKyHD('khai_hiem', { loi: ['lay_duoc'], hai: ['viec_nguy'] });

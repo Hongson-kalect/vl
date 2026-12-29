@@ -43,14 +43,14 @@
   // pháp bảo không đeo trong p.bau (184 §3.7 mục 6): cùng phép cân nhắc, giá theo dải và màu
   const banPb = (p, he) => {
     let v = 0; if (!window.PBN || !PB.bat || !(p.bau || []).some(PBN.la)) return 0;
-    for (const b of p.bau.filter(PBN.la)) { const goc = KTE.gia('phap_bao' + (PB.MON[b.ten].ht ? '_ho_than' : ''), PB.MON[b.ten].dai, b.mau), g = Math.round(goc * he); if (!(g > 0) || !(xet(p, 'kb_ban', { g, so: Math.max(0, goc - g) }).diem > 0)) continue; const tra = window.QT ? QT.tra(p.node, g) : g; if (!tra) continue; p.bau = p.bau.filter(x => x !== b); p.bac = (p.bac || 0) + tra; v += tra; dem('ban_pb'); }
+    for (const b of p.bau.filter(PBN.la)) { const goc = KTE.gia('phap_bao' + (PB.MON[b.ten].ht ? '_ho_than' : ''), PB.MON[b.ten].dai, b.mau), g = Math.round(goc * he); if (!(g > 0) || !(xet(p, 'kb_ban', { g, so: Math.max(0, goc - g) }).diem > 0)) continue; const tra = !window.QT ? g : QT.coViec(p.node, g) ? QT.tra(p.node, g) : 0; if (!tra) continue; p.bau = p.bau.filter(x => x !== b); p.bac = (p.bac || 0) + tra; v += tra; dem('ban_pb'); }
     return v;
   };
   KB.banNpc = (p, gia) => {   // gia: hệ số giá bán (phiên chợ bán gần giá thật)
     let v = 0; const he = gia || (window.KTE ? KTE.CF.thuMua : 0.5);
     for (const { ten, so, id, g } of KB.duNpc(p, he)) {
       if (!(xet(p, 'kb_ban', { g, so: Math.max(0, GV.goc(id) * so - g) }).diem > 0)) continue;
-      const tra = window.QT ? QT.tra(p.node, g) : g; if (!tra) continue; delete p.tui[ten]; p.bac = (p.bac || 0) + tra; v += tra; CHD.nhap(p.node, id, so, p); dem('ban');
+      const tra = window.QT ? QT.ban(p.node, id, so, g, p) : g; if (!tra) continue; delete p.tui[ten]; p.bac = (p.bac || 0) + tra; v += tra; if (!window.QT) CHD.nhap(p.node, id, so, p); dem('ban');
     }
     return v + banPb(p, he);
   };

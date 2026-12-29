@@ -398,3 +398,10 @@ Ba làng, tháng 13–36, tắt T5 → bật:
 - **Quỹ vẫn gần rỗng** (6–9 bạc) dù có vốn đầu 8.000: khi ngân khố cạn, quỹ bù trả người bán nên tiền sỉ đi ra ngay.
 - Giá lẻ = sỉ × 1,25 (tạm), nên chợ đắt hơn trước và NPC bán được giá hơn.
 
+### A9. Sửa dòng tiền (2026-12-29, theo người dùng)
+
+- **[CHỐT]** Không chơi chịu: nơi hết ngân khố thì không mua. Người bán bán thẳng cho thị trường (0,8 giá sỉ), quỹ trả, hàng vào kho chung. Bỏ việc quỹ trả thay rồi hàng lại lên kệ thế lực.
+- Bỏ chỗ trừ tiền hai lần: hàng người bán đã được trả thì không thế lực nào bị trừ thêm.
+- Đo ba làng sau sửa: quỹ còn 3–66 bạc ở tháng 36 (vẫn gần cạn: thị trường mua của người bán 550–600 món, bán sỉ ra 8.000–9.000 bạc); ngân khố 96.000–110.000; việc công 680–690 mỗi năm; kẹt bình cảnh 18–23; lượt thế lực·tháng còn không quá một tháng chi 14–16 %.
+- **[CHỐT, chưa làm]** Việc làm thuê cho thế lực phải có tác dụng thật cho thế lực (kho lương, phòng thủ, hàng vào kho, an ninh). Số suất mỗi nơi mỗi tháng đang có: T1 16, T2 10, T3 6, T4 3, khác 4; ngân khố mỏng thì còn ít nhất một phần tư.
+

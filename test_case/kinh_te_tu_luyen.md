@@ -250,3 +250,15 @@ Cách chạy: `node tools/test/ca.js muasi ?dd=1 0`.
 | Chơi thử giá ở chợ | Đắt, rẻ đổi theo tháng | ⬜ chưa bấm trên màn |
 
 Lỗi đã biết: quỹ gần rỗng; hàng dân chỉ chiếm khoảng 3 % tiền sỉ.
+
+## Sửa dòng tiền (2026-12-29)
+
+Cách chạy: `node tools/test/ca.js qtban ?dd=1 0`. Thay mục «quỹ bù» ở bước T4.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Bán ở nơi đủ tiền | Thế lực trả, hàng lên kệ, quỹ không đổi | ✅ ca qtban |
+| Bán ở nơi hết tiền | Thị trường trả, hàng vào kho chung | ✅; ⬜ chưa bấm trên màn |
+| Thế lực và quỹ đều hết tiền | Không bán được, giữ hàng | ✅ |
+
+Lỗi đã biết: ca `dot23` (trần hàng ở chợ) trượt 5 mục từ trước T3, chưa sửa.

@@ -195,14 +195,16 @@
       const d = NL[id].d, tho = [NPCS[h.lam]].concat(chuNha(h)).some(p => p && bac(p, 'dan') >= d);
       if (!tho || h.duoc[id] < CF.danTu) continue;
       const so = Math.floor(h.duoc[id] / CF.danTu), gia = Math.round(DAN.gia('hoi_phuc', d, 0) * CF.danGia);
-      const ban_ = Math.min(so, CF.oToiDa); tien += window.QT ? QT.tra(h.nut, ban_ * gia) : ban_ * gia; bot(h, id, ban_ * CF.danTu); dem('vuon_dan', ban_);
+      const ban_ = Math.min(so, CF.oToiDa); if (window.QT && !QT.coViec(h.nut, ban_ * gia)) continue; tien += window.QT ? QT.tra(h.nut, ban_ * gia) : ban_ * gia; bot(h, id, ban_ * CF.danTu); dem('vuon_dan', ban_);
     }
     tien += banMoi(h, o);
     for (const id of Object.keys(h.duoc || {})) {
-      const mx = CHD.max(h.nut, id); if (!mx) { const n = Math.min(h.duoc[id], CF.moiHan), v = Math.round(n * GV.goc(id) * CF.si); if (CHD.nhap(h.nut, id, n, chu(h)) === 'kho') { tien += window.QT ? QT.tra(h.nut, v) : v; bot(h, id, n); dem('vuon_kho', n); } else dem('vuon_e'); continue; }   // vượt trần chợ: chỉ bán được cho thế lực
+      const mx = CHD.max(h.nut, id); if (!mx) { const n = Math.min(h.duoc[id], CF.moiHan), v = Math.round(n * GV.goc(id) * CF.si); const tra = window.QT ? QT.ban(h.nut, id, n, v, chu(h)) : CHD.nhap(h.nut, id, n, chu(h)) === 'kho' ? v : 0; if (tra) { tien += tra; bot(h, id, n); dem('vuon_kho', n); } else dem('vuon_e'); continue; }   // vượt trần chợ: chỉ bán được cho thế lực
       const n = Math.min(h.duoc[id], Math.max(0, mx * CF.khoNhan - (o[id] || 0))); if (!n) { dem('vuon_e'); continue; }
       let t = 0; for (let k = 0; k < n; k++) { t += GV.gia(id, h.nut) * CF.si; o[id] = (o[id] || 0) + 1; }
-      { const v = Math.round(t * (NHA.canh ? NHA.canh(h, 'vuon') : 1)); tien += window.QT ? QT.tra(h.nut, v) : v; } bot(h, id, n); dem('vuon_ban', n);
+      let v = Math.round(t * (NHA.canh ? NHA.canh(h, 'vuon') : 1));
+      if (window.QT) { if (QT.coViec(h.nut, v)) QT.tra(h.nut, v); else { o[id] -= n; v = QT.cho(id, n, v); if (!v) { dem('vuon_e'); continue; } } }   // nơi hết tiền: bán cho thị trường
+      tien += v; bot(h, id, n); dem('vuon_ban', n);
     }
     h.kho.bac += tien; h.thuKy = (h.thuKy || 0) + tien; if (tien) dem('vuon_tien', tien); return tien;
   };

@@ -19,10 +19,15 @@
     return [p && p.k, chu].find(ok) || ((NODE[n] || {}).the_luc || []).filter(ok).sort((a, b) => T[b].bac - T[a].bac || (a < b ? -1 : 1))[0] || null;
   };
   // p bán `so` món id ở nút n (tiền người bán do nơi gọi trả). Trả 'cho' | 'kho' | 'di'
-  CHD.nhap = (n, id, so, p) => {
+  // thế lực quanh đó mua hàng nơi không bày được, trả đúng số người bán nhận
+  CHD.mua = (n, id, so, tra, p) => {
+    const x = NL[id], k = x && nguoiMua(n, x.d, tra, p); if (!k) return false;
+    const s = S.tgx.tl[k]; s.bac = Math.round(s.bac - tra); (s.kho || (s.kho = {}))[x.d] = Math.round((s.kho[x.d] || 0) + GV.goc(id) * so); dem('vao_kho', so); return true;
+  };
+  CHD.nhap = (n, id, so, p, daTra) => {
     const x = NL[id]; if (!x) return null; const m = CHD.max(n, id);
     if (m > 0) { const K = S.kho || (S.kho = {}), o = K[n] || (K[n] = {}), co = o[id] || 0; o[id] = Math.max(co, Math.min(m, co + so)); if (window.KC) KC.vao(id, co + so - o[id]); return 'cho'; }
-    const g = GV.goc(id) * so, tra = Math.round(g * (window.KTE && KTE.CF.thuMua || 0.5)), k = nguoiMua(n, x.d, tra, p);
+    const g = GV.goc(id) * so, tra = Math.round(g * (window.KTE && KTE.CF.thuMua || 0.5)), k = daTra ? null : nguoiMua(n, x.d, tra, p);   // daTra: người bán đã được trả ở nơi gọi
     if (!k) { if (window.KC) { KC.vao(id, so); return 'chung'; } dem('cho_di', so); return 'di'; }
     const s = S.tgx.tl[k]; s.bac = Math.round(s.bac - tra); (s.kho || (s.kho = {}))[x.d] = Math.round((s.kho[x.d] || 0) + g); dem('vao_kho', so); return 'kho';
   };

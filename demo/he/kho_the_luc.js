@@ -92,7 +92,7 @@ KTL.xaKho = () => {
   const noi = {}; Object.keys(NODE).sort().forEach(n => { const k = chuCua(n); if (k && !noi[k] && Object.keys(ADJ[n] || {}).length) noi[k] = n; });
   for (const k of Object.keys(noi).sort()) {
     const m = S.tgx && S.tgx.tl[k] && S.tgx.tl[k].mon; if (!m) continue;
-    for (const id of Object.keys(m)) { const du = m[id] - soCan(k, id) - CF.du; if (du > 0) { m[id] -= du; CHD.nhap(noi[k], id, du); dem('kho_ban', du); } }
+    for (const id of Object.keys(m)) { const du = m[id] - soCan(k, id) - CF.du; if (du > 0) { m[id] -= du; CHD.nhap(noi[k], id, du, null, true); dem('kho_ban', du); } }
   }
 };
 

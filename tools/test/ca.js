@@ -513,6 +513,23 @@ const CA = {
     y('người đứng đầu lấy không mất điểm', K.giaDiem({ id: TLQY.thuLinh(p.k).id, k: p.k, nac: 9 }, id) === 0);
     lai(); delete S.quyTT; QT.gom(); y('quỹ có vốn đầu', S.quyTT === GV.chim + QT.CF.von, [S.quyTT]);
   },
+  qtban(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
+    const Q = G('window.QT'), C = G('window.CHD'), K = G('window.KC'); sauThang(3); const m0 = TG.chup(), lai = () => TG.khoiPhuc(m0);
+    const NL = TN.nl, nut = TN.diem.map(d => d.n).filter((n, i, a) => a.indexOf(n) === i && Q.chu(n).length);
+    let n, re; for (const x of nut) { re = Object.keys(NL).find(k => NL[k].h === 'pho_thong' && NL[k].d === 1 && C.max(x, k) > 3); if (re) { n = x; break; } }
+    y('có nơi bày được hàng', !!n); const tong = () => Object.values(S.tgx.tl).reduce((a, s) => a + s.bac, 0);
+    const het = () => Object.values(S.tgx.tl).forEach(s => { s.bac = 0; });
+    lai(); Q.gom(); S.kho = {}; S.chung = {}; S.quyTT = 500; Q.chu(n).forEach(x => { STL.so(x).bac = 1e6; });
+    const t0 = tong(), a = Q.ban(n, re, 2, 10); y('nơi đủ tiền: thế lực trả, hàng lên kệ, quỹ không đổi', a === 10 && t0 - tong() === 10 && S.kho[n][re] === 2 && S.quyTT === 500, [a, t0 - tong(), S.quyTT]);
+    lai(); Q.gom(); S.kho = {}; S.chung = {}; S.quyTT = 500; het();
+    const b = Q.ban(n, re, 2, 1000), tran = Math.floor(Q.CF.mua * KTL.si(re)) * 2; y('nơi hết tiền: thị trường mua, hàng vào kho chung, không lên kệ', b === tran && S.quyTT === 500 - b && S.chung[re] === 2 && !(S.kho[n] || {})[re] && tong() === 0, [b, tran, S.quyTT]);
+    lai(); Q.gom(); S.kho = {}; S.chung = {}; S.quyTT = 0; het(); y('cả hai hết tiền thì không bán được, hàng không đi đâu', Q.ban(n, re, 2, 10) === 0 && !S.chung[re]);
+    lai(); Q.gom(); S.quyTT = 500; const v0 = Q.tra(n, 50); het(); y('nơi có chủ hết tiền thì quỹ không trả thay', Q.tra(n, 50) === 0 && S.quyTT === 500, [v0, S.quyTT]);
+    lai(); const k0 = tong(); C.nhap(n, re, 100, null, true); y('hàng đã trả tiền rồi thì không thế lực nào bị trừ thêm', tong() === k0);
+    lai(); Q.gom(); S.node = n; S.tui = { [NL[re].t]: 3 }; S.chung = {}; S.quyTT = 500; het(); const bn = S.bac, r = SH.ban();
+    y('người chơi bán khi nơi hết tiền: thị trường trả, hàng vào kho chung', r > 0 && S.bac - bn === r && S.chung[re] === 3 && !S.tui[NL[re].t], [r, S.chung[re]]);
+  },
   sobac(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
     const Q = G('window.QT'); y('có sổ bạc', !!Q); if (!Q) return;
@@ -521,7 +538,7 @@ const CA = {
     const tong = () => Q.chu(n).reduce((a, x) => a + tl(x), 0), het = () => Q.chu(n).forEach(x => { STL.so(x).bac = 0; });
     lai(); Q.gom(); const a0 = tl(k); Q.thu(n, 500); y('mua ở một nơi: bạc về ngân khố thế lực giữ nơi', tl(k) - a0 === 500, [tl(k) - a0]);
     lai(); Q.gom(); STL.so(k).bac = 1000 + Q.CF.giu * (STL.so(k).m || 0); const q0 = S.quyTT, t0 = tong(), r = Q.tra(n, 300); y('bán hàng: ngân khố trả, không sinh bạc', r === 300 && t0 - tong() === 300 && S.quyTT === q0, [r, t0 - tong()]);
-    lai(); Q.gom(); het(); S.quyTT = 100; const r2 = Q.tra(n, 300); y('ngân khố cạn thì quỹ bù, chỉ trả tới đâu có tới đó', r2 === 100 && S.quyTT === 0, [r2, S.quyTT]);
+    lai(); Q.gom(); het(); S.quyTT = 100; const r2 = Q.tra(n, 300); y('ngân khố cạn thì không chơi chịu, quỹ không trả thay', r2 === 0 && S.quyTT === 100, [r2, S.quyTT]);
     lai(); Q.gom(); het(); S.quyTT = 0; y('cả hai cạn thì không mua được', Q.tra(n, 300) === 0 && !Q.coBan(n));
     lai(); Q.gom(); het(); S.quyTT = 0; Q.chu(n).forEach(x => { STL.so(x).bac = Math.round((STL.so(x).m || 0) * Q.CF.giu); }); y('ngân khố chỉ còn mức giữ lại thì không mua, không trả việc', Q.tra(n, 50) === 0 && Q.traViec(n, 50) === 0 && !Q.coViec(n, 50));
     lai(); Q.gom(); S.quyTT = 1e6; const v0 = tong(); const r3 = Q.traViec(n, 200); y('việc công trả bằng ngân khố, không lấy quỹ', S.quyTT === 1e6 && v0 - tong() === r3, [r3, v0 - tong()]);

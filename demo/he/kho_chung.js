@@ -21,6 +21,7 @@ const NL = TN.nl, IDS = Object.keys(NL).sort(), dem = (k, n) => { KC.dem[k] = (K
 const chung = () => S.chung || (S.chung = {}), so = () => { const s = S.kc || (S.kc = {}); for (const k of ['cau', 'muon', 'ke', 'bac', 'gia', 'thong']) if (!s[k]) s[k] = {}; return s; }, kho = () => S.kho || (S.kho = {});
 KC.so = so;
 const vaoDuoc = id => NL[id] && NL[id].h !== 'ky_tran';
+KC.vaoDuoc = vaoDuoc;
 KC.vao = (id, n, node) => { if (!vaoDuoc(id) || !(n > 0)) return; if (window.KTL) KTL.ghiVao(id, n, node);   /* node: hàng dân làm ra (gia_vat); không có: người bán */ const c = chung(); c[id] = (c[id] || 0) + n; dem('vao', n); };
 // ---- vùng ----
 let nho = null, khoaNho = null;
@@ -109,7 +110,7 @@ KC.buon = () => {
     if (!best) continue;
     const phi = coPhi(best.den) || coPhi(p.node), L = CN.L(p);
     if (!(CN.xet(p, 'kc_buon', { g: Math.round(best.lai), nguy: L * CF.nguyCuop * (phi ? CF.cuop : 0.01), khoa: best.id }).diem > 0)) continue;
-    if (window.QT && !QT.coBan(best.den)) continue;
+    if (window.QT && !QT.coViec(best.den, Math.round(best.lai))) continue;
     p.kbT = TH.idx(); tu[best.id] -= best.sl; if (!tu[best.id]) delete tu[best.id];
     if (phi && rk('cuop', p.id) < CF.cuop) { dem('buon_mat', best.sl); continue; }
     lay(best.den, best.id, best.sl); p.bac = (p.bac || 0) + (window.QT ? QT.tra(best.den, Math.round(best.lai)) : Math.round(best.lai)); dem('buon', best.sl); dem('buon_lai', Math.round(best.lai));

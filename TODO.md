@@ -1714,3 +1714,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 200 T3: thế lực cử người lấy hàng hiếm (khai_hiem.js), NPC giữ món cần, KC.canDung. Bán rồi mua lại giảm còn khoảng một nửa. Kế: T4 sổ bạc.
 - [x] 200 T4: sổ bạc (so_bac.js): mua bán, bảng việc đi qua ngân khố, không sinh bạc; việc công giảm ~1/3, quỹ rỗng tới T5. Kế: T5 kho thế lực, mua sỉ.
 - [x] 200 T5: kho_the_luc.js (mua sỉ, giá hai tầng, chia vòng, kho món hiếm, mức giá người đứng đầu, tiền hàng dân, vốn quỹ 8000). Quỹ vẫn gần rỗng; kho thế lực chưa đấu giá/thưởng, người chơi chưa có nút. Kế: T6.
+- [x] 200: sửa dòng tiền (không chơi chịu, hàng bán cho thị trường vào kho chung, bỏ trừ hai lần). Kế: việc thuê phải có tác dụng cho thế lực (kho lương, phòng thủ). Còn: ca dot23 trượt từ trước T3; quỹ vẫn mỏng.
