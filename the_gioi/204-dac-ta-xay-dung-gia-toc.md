@@ -220,6 +220,25 @@ Trại bên ngoài đặt ở X4 vì **thiếu trộm cướp thì ngoài trấn
 | Trang 3D tải thư viện từ mạng | Đóng gói `demo/lib/three/` (0.160.0, MIT). Phát hành: Electron (Steam), Capacitor (Android) |
 | Máy yếu / điện thoại | Chưa đo: đóng APK thử trước khi coi là xong |
 
+## 15. X0: tính thử lô nghèo (2026-12-29)
+
+Giá đọc từ game đang chạy: L = 150 bạc; dược liệu phổ thông phẩm 1 giá gốc 10, chợ làng 5, chợ trấn đang cạn 25, hiệu thu mua 2; phẩm 2 giá gốc 24; vườn một lứa phẩm 1: 20 đơn vị mỗi ô mỗi 3 tháng, giống bằng 25% giá lứa; lương thực: trại có người làm 90 đơn vị mỗi 4 tháng, giá 6.
+
+Một lô: Vườn 4 ô + Ruộng, 2 người làm, thuê đất (bạc mỗi tháng):
+
+| Bán ở đâu | Thu vườn | Thu ruộng | Công 0,45 L ×2 + tô | Lãi | Công 1 L ×2 + tô | Lãi |
+|---|---|---|---|---|---|---|
+| Hiệu thu mua | ~40 | ~50 | 166 | **−76** | 330 | **−240** |
+| Chợ làng đã đầy | ~100 | ~99 | 166 | +33 | 330 | **−131** |
+| Chợ theo giá gốc | ~200 | ~99 | 166 | +133 | 330 | −31 |
+| Chợ trấn đang thiếu | ~500 | ~99 | 166 | +433 | 330 | +269 |
+
+Kết luận (tính tay từ giá thật, chưa đo bằng cách chạy nhiều tháng):
+1. Lô nghèo **chỉ có lãi khi bán ra chợ** (không bán cho hiệu thu mua) **và công người làm khoảng 0,45 L** (cùng thang tiền công NPC `THUE.CF.npc`). Vốn vào 975 (cọc + Vườn + Ruộng) thu về sau khoảng 7–30 tháng tuỳ chợ.
+2. Công đề nghị ghi vào X1: 0,45 L mỗi người (tạm); hàng của đất riêng ra chợ nơi đó như kho chung.
+3. Cảnh báo: hàm ước lãi của vườn hiện tại (`VUON.uocLai`) cho khoảng 2.200 bạc mỗi tháng với vườn 4 ô khi được chọn giống phẩm cao. Đợt một nên giới hạn đất riêng ở phẩm 1–2, nếu không vườn lấn hết mọi công trình khác.
+4. Phần «thử lập thế lực mới»: đã chốt giữ `S.toc` tách riêng (§14), chưa cần thử.
+
 ## 13. Chờ chốt
 
 1. **Gia tộc = định nghĩa và ba loại người ở §3** có đúng ý không? Nhất là môn khách phải rời thế lực cũ.
