@@ -90,7 +90,7 @@
   const giaiDu = c => { const b = HTR.bk(NL[c.nguyen_lieu_chinh]); return HTR.MAUS.find(m => (b[m] || 0) >= CTC.canChinh(c) - 1e-6) || null; };
   N.lyThue = ten => {
     const c = MON.find(x => x.ten === ten); if (!c) return t('ly.khong_ban'); const p = N.tho(c)[0]; if (!p) return t('ly.khong_tho', { bac: can(c) }); if (conDon(p) <= 0) return t('ly.het_don');
-    if (!giaiDu(c)) return t('ly.thieu', { ten: NL[c.nguyen_lieu_chinh], so: slMon(NL[c.nguyen_lieu_chinh], CTC.canChinh(c)) }); const x = (c.nguyen_lieu_phu || []).find(i => !(S.tui[NL[i]] >= CTC.canPhu(c, i) - 1e-6)); if (x) return t('ly.thieu_phu', { ten: NL[x], so: CTC.CF.slPhu });
+    if (!giaiDu(c)) return t('ly.thieu', { ten: NL[c.nguyen_lieu_chinh], so: slMon(NL[c.nguyen_lieu_chinh], CTC.canChinh(c)) }); const x = (c.nguyen_lieu_phu || []).find(i => !(S.tui[NL[i]] >= CTC.canPhu(c, i) - 1e-6)); if (x) return t('ly.thieu_phu', { ten: NL[x], so: slMon(NL[x], CTC.canPhu(c, x)) });
     const g = N.phiThue(c, bacTho(p)); if (S.bac < g) return t('ly.bac', { gia: g }); return HTR.soO() < HTR.sucChua() ? '' : t('ly.tui');
   };
   N.thue = ten => {

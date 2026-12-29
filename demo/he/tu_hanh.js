@@ -577,7 +577,8 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   const hangTH = () => {
     const m = new Map(), them = (ten, bac, loai) => { if (!m.has(ten)) m.set(ten, { id: 'th:' + ten, ten, do_hiem: bac, loai, gia: giaVat(bac), sao: false }); }, dk = dai(S.nac);   // chỉ bày món của dải mình: trước 2026-12-23 mua sẵn món dải 5 bằng giá dải 1
     for (const k in CF.vat) if (VTH.dai[k] === dk) for (const v of CF.vat[k]) them(Array.isArray(v) ? v[0] : v, Array.isArray(v) ? v[1] : (VP.find(x => x.ten === v) || {}).do_hiem, 'nguyen_lieu');
-    them(danCot(dk), 'rat_hiem', 'ky_tran'); CF.ngoVat.forEach(n => them(n, 'rat_hiem', 'cam_ngo'));
+    const vq = !FULL && window.VQ;   // 188 §3b: căn cốt dải 3+, vật ngộ tính là vật quý, tiệm không bán
+    if (!(vq && VQ.chanMua(dk))) them(danCot(dk), 'rat_hiem', 'ky_tran'); if (!vq) CF.ngoVat.forEach(n => them(n, 'rat_hiem', 'cam_ngo'));
     return [...m.values()];
   };
   const hang0 = DP.hangThuoc; DP.hangThuoc = function () { const cu = hang0.apply(this, arguments), co = new Set(cu.map(x => x.ten)); return cu.concat(!window.CHD || FULL || CHD.con(S.node, dai(S.nac)) > 0 ? hangTH().filter(x => !co.has(x.ten)) : []); };
