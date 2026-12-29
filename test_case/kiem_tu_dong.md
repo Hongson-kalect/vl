@@ -86,7 +86,7 @@ Cách chạy: `node tools/test/kho_luu_that.mjs` (≈ 15 s, Edge / Chrome thật
 
 ## Ca đang không đạt (chạy toàn bộ 105 ca ngày 2026-12-29)
 
-Chạy tất cả: mỗi ca `node tools/test/ca.js <tên> "?dd=1" 0`. 73 đạt, 32 không; 32 ca này hỏng y hệt trên bản mã `dd259e0b` (trước màn 3D và đất riêng).
+Chạy tất cả: mỗi ca `node tools/test/ca.js <tên>` **không tham số** (đợt đầu 2026-12-29 truyền `"?dd=1" 0` nên các ca tắt cờ hỏng oan): 73 đạt, 32 không; 32 ca này hỏng y hệt trên bản mã `dd259e0b` (trước màn 3D và đất riêng).
 Đã xử: `dot65` (ca cũ cấp thiếu nguyên liệu), `batbien` (bạc người chết chuyển đi là đúng), `dot17` (bạc NPC âm, lỗi thật, đã sửa), `dot34`, `dot34b` (nạp lại ra khác, lỗi thật, đã sửa). `luu3_moi` cần tham số file, không phải lỗi.
 
 | Nhóm | Ca | Ghi chú |
