@@ -82,3 +82,9 @@ Như bãi, thay «đang còn» bằng trữ lượng mỏ. Mỏ không mọc l�
 - Đo ba làng (mỗi tháng), so với trước: chuyến 36–38 → 44–46 (13–14 chuyến là chuyến thêm); món bán 67–77 → 60–64; giai 1 26–28 → 18–20; người kẹt 21,8–23,1 → 20,3–22,7; hỏng 6–7 → 4–6.
 - **Chưa làm:** chia nhỏ nguyên liệu (hệ số lô) và bảng đan 40–80; người chơi đào mỏ, săn vẫn lấy số như cũ; hái ở điểm không phải bãi của người chơi vẫn tối đa 2.
 
+
+## 10. Rà soát chia nhỏ (2026-12-29) — chưa đổi mã, chờ chốt giá
+
+- **Chỗ tiêu nguyên liệu:** khoảng 70 dòng trong hơn 30 file: luyện đan (`dan_tu`), chế tạo (`che_tac`, `nguon_phap_bao`, `nghe_phu`), bình cảnh (`binh_canh`, `binh_canh_cp`), nhiệm vụ và việc nhờ (`nhiem_vu`, `nho_toi`, `nv_canh`, `mo_phong`, `demo.js`), công pháp và tu (`than_cong`, `cai_menh`, `cach_tu`, `tu_hanh`), sinh hoạt (`sinh_hoat`, `tu_tim`), bán và cướp (`kiem_bac`, `tranh_doat`, `vat_quy`).
+- **Giá quá nhỏ để chia:** món giai 1 thường giá gốc 10 bạc, giá thu mua 5. Chia 20 còn 0,5 và 0,25 bạc, trong khi bạc là số nguyên và giá tối thiểu 1. Chia thẳng thì món rẻ thành đắt gấp 2–4 lần.
+- **Giai 4–5:** mọi nguyên liệu đều thuộc loại hiếm, kỳ trân, tức là vật quý không nhân. Bảng 70 và 80 món vì vậy không có chỗ áp; thực tế chỉ giai 1–3 (40, 50, 60).
