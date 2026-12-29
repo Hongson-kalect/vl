@@ -83,3 +83,14 @@ Cách chạy: `node tools/test/kho_luu_that.mjs` (≈ 15 s, Edge / Chrome thật
 ## Lỗi tìm ra khi test lưu nạp (2026-12-22, đã sửa)
 - Bạc chìm cộng dồn (`GV.chim`) nằm ngoài S nên không vào bản lưu; quỹ việc công (`nv_canh`) lấy phần tăng của nó → sau khi tải, quỹ lệch, ván tải khác ván chạy thẳng. Sửa: `GV.chim` đọc / ghi `S.gv_chim` (`he/gia_vat.js`); bản lưu cũ thì quỹ lấy mốc mới (`he/nv_canh.js`).
 - Tải ô giữa ván giữ nguyên phần DATA thêm lúc chạy sau lúc lưu (khu ẩn mở sau đó vẫn hiện trên bản đồ, đường vẫn đi được; địa điểm bí cảnh). Sửa: `luu.js` giữ bản DATA lúc nạp trang và cắt về đó trước khi tải (`LUU.veGoc`).
+
+## Ca đang không đạt (chạy toàn bộ 105 ca ngày 2026-12-29)
+
+Chạy tất cả: mỗi ca `node tools/test/ca.js <tên> "?dd=1" 0`. 73 đạt, 32 không; 32 ca này hỏng y hệt trên bản mã `dd259e0b` (trước màn 3D và đất riêng).
+Đã xử: `dot65` (ca cũ cấp thiếu nguyên liệu), `batbien` (bạc người chết chuyển đi là đúng), `dot17` (bạc NPC âm, lỗi thật, đã sửa). `luu3_moi` cần tham số file, không phải lỗi.
+
+| Nhóm | Ca | Ghi chú |
+|---|---|---|
+| Ca «tắt cờ» (`…tat`) | dot36tat, dot38tat, dot50tat, dot62tat, dot63tat, dot64tat, dot65tat, dot69tat, dot610tat, dot611tat | Đường cũ sau cờ tắt không còn giữ đúng. Cần quyết: bỏ cờ cũ hay giữ |
+| Kiểm mã tĩnh | dot04 | Hai file cùng dùng một `data-*`, mỗi file chỉ bắt trong khung của mình; có vẻ cảnh báo giả, chưa xác minh từng cặp |
+| Chưa phân loại | dot12, dot13, dot14, dot15, dot16, dot23, dot31, dot33, dot34, dot34b, dot38, dot44b, dot44e0, dot45, dot67, dot610, mau189 | Chưa đọc. `dot34`, `dot34b` «chạy lại ra y hệt» không đạt: có thể là lỗi tất định, xem trước |

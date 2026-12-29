@@ -1760,3 +1760,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Lô thuê hiện trên bản đồ nút 3D với công trình và đường đã xây; bấm tên mở bảng lô.
 - [x] Sửa ca kiểm dot65: cấp đủ nguyên liệu (công thức nay cần số lượng lớn).
 - [x] Sửa lỗi bạc âm: các chỗ «cho / lấy nhiều nhất bằng số đang có» làm tròn lên (xa_hoi, ket_tran, nho_toi, tim_den). Ca batbien: bạc người chết chuyển đi (thừa kế, về quỹ) là đúng, chỉ bắt khi đổi nơi, nấc hoặc nhận thêm.
+- [x] Chạy 105 ca kiểm, phân loại ca không đạt vào test_case/kiem_tu_dong.md.

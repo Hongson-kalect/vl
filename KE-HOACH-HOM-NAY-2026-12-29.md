@@ -10,3 +10,5 @@
 3. Hàng của đất ra chợ nơi đó; công 0,45 L (tạm); đất riêng chỉ trồng phẩm 1–2 (204 §15).
 
 **Người dùng cần xem:** 204 §13 còn bốn câu (định nghĩa gia tộc, thôn chịu thuế, thuê lô, luật vị trí — luật đường đang để «đề xuất»).
+
+**Việc bảo trì:** 29 ca kiểm còn không đạt (có sẵn từ trước), xem `test_case/kiem_tu_dong.md`; xem `dot34`/`dot34b` (tất định) trước.
