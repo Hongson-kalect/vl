@@ -135,6 +135,8 @@
       (q ? '<div class="mo-nen"></div>' + (q.so ? dai(q) : '') + bang(q).replace('class="bang"', 'class="bang noi-giua"') : '') + (ds ? `<div class="bang ds"><button class="x" data-x="1" aria-label="Đóng">✕</button><h3>Người ở ${esc(n.ten)} · ${nNg}</h3>${dsNguoi().slice(0, 60).map(hangNg).join('')}</div>` : '');
     document.documentElement.classList.toggle('gdpho-bang', !!(q || ds));
     if (window.HOITHAM) HOITHAM.dat(q);
+    // màn 3D (ui/nut_3d.js): vẽ mọi nơi trên một bản đồ, tab chỉ để đưa máy quay tới
+    if (window.NUT3DG) return NUT3DG.ve({ node: S.node, thanh: n.tier !== 'T4', tab, chon, dang: S.dd, ds: L.map(x => ({ id: x.id, ten: x.ten, tab: x.tab, so: x.so, moi: x.moi, khoa: x.khoa })) });
     const V = E.querySelector('.nhin'), w = V.clientWidth, h = V.clientHeight;
     if (!D.length) { V.innerHTML = `<p class="trong">${tab === 'tat' ? 'Chưa có lối tắt: ghim một nơi hoặc ghé vài chỗ.' : 'Ở đây không có nơi nào thuộc mục này.'}</p>`; soTrang = 1; muiTen([]); return; }
     const ne = thap() ? { x: 175, tren: 42, duoi: 58, phai: 52 } : { x: 260, tren: 60, duoi: 90, phai: 80 };      // chỗ chân dung và dòng thời gian
@@ -186,7 +188,7 @@
   const oPho = () => { return typeof S !== 'undefined' && S && S.node && (S.dd === 'hub' || !S.dd) && !U.st.sua && typeof NODE !== 'undefined' && NODE[S.node]; };
   function lam(ep) {
     const mo = !!CO && !!oPho(); E.hidden = !mo; document.documentElement.classList.toggle('gdpho', mo);
-    if (!mo) { sig = ''; document.documentElement.classList.remove('gdpho-bang'); if (window.HOITHAM) HOITHAM.dat(null); return; }
+    if (!mo) { sig = ''; document.documentElement.classList.remove('gdpho-bang'); if (window.HOITHAM) HOITHAM.dat(null); if (window.NUT3DG) NUT3DG.an(); return; }
     const s = [S.node, S.gio, S.bac, S.ngay, innerWidth, innerHeight, ddKhu().dia_diem.filter(ddLo).map(d => d.id + nguoiO(d.id).length).join(','), JSON.stringify((window.DT && DT.dich && DT.dich()) || '')].join('#');
     if (ep || s !== sig) { sig = s; ve(); }
   }

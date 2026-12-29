@@ -5,6 +5,9 @@
   html,body{margin:0;height:100%;overflow:hidden;background:#d9cba6;font-family:"Segoe UI",sans-serif;color:#3a2a1c}
   canvas{display:block;touch-action:none;cursor:grab}
   .ten{position:fixed;left:0;top:0;pointer-events:none;white-space:nowrap;font:600 14px "Times New Roman",serif;background:#f4ead2e8;border:1px solid #5a4330;border-radius:3px;padding:0 7px}
+  .ten.nut{pointer-events:auto;cursor:pointer;font-size:13px}
+  .ten.nut.on{background:#1f2928;color:#f4eee0}
+  .ten.nut.khoa{opacity:.6}
   .ten.c3{font-size:12px;background:#e8dcc0d0}
   #bang{position:fixed;left:8px;top:8px;background:#f4ead2ee;border:1px solid #5a4330;border-radius:6px;padding:8px 10px;font-size:12px;width:215px;z-index:2}
   #bang label{display:block}
@@ -585,6 +588,11 @@ el.onpointermove = e => { if (CHE === 'xay') { const o = oChuot(e); if (String(o
 el.onpointerup = e => { if (CHE === 'xay' && keo && !keo.duong && !keo.di && !keo.xoay) { oO = oChuot(e); bamO(oO); } keo = null; };
 el.onpointercancel = () => keo = null;
 el.oncontextmenu = e => e.preventDefault();
+const ngon = new Map(); let chum = null;
+const haiNgon = () => { const [a, b] = [...ngon.values()]; return { d: Math.hypot(a[0] - b[0], a[1] - b[1]), g: Math.atan2(b[1] - a[1], b[0] - a[0]) }; };
+el.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; ngon.set(e.pointerId, [e.clientX, e.clientY]); if (ngon.size === 2) { chum = haiNgon(); keo = null; } });
+el.addEventListener('pointermove', e => { if (!ngon.has(e.pointerId)) return; ngon.set(e.pointerId, [e.clientX, e.clientY]); if (ngon.size !== 2 || !chum) return; const m = haiNgon(); keo = null; V.cach *= chum.d / Math.max(1, m.d); if (CHE === 'xay') V.cach = Math.min(V.cach, 80); V.goc -= m.g - chum.g; chum = m; kep(); ve(); });
+for (const t of ['pointerup', 'pointercancel']) el.addEventListener(t, e => { ngon.delete(e.pointerId); if (ngon.size < 2) chum = null; });
 el.onwheel = e => { e.preventDefault(); V.cach *= e.deltaY > 0 ? 1.1 : .91; if (CHE === 'xay') V.cach = Math.min(V.cach, 80); kep(); ve(); };
 function doiTuyChon(k, v) {
   O[k] = v; $('o_' + k).checked = v;
@@ -808,7 +816,7 @@ function moKho(che) {
     const e = document.createElement('div'); e.className = 'ten'; e.textContent = (danh ? '★ ' : '') + ten; document.body.appendChild(e); khoNhan.push([e, x, z]);
   });
 }
-const laKho = che => che === 'kho' || che === 'rieng';
+const laKho = che => che === 'kho' || che === 'rieng' || che === 'nut';
 function doiChe(che) {
   if (che === CHE) return;
   if (CHE === 'thanh') cam_ = { ...V };
@@ -835,6 +843,52 @@ $('pha').onclick = pha;
 $('them').onclick = () => { DD.bac += 5000; AD.bac += 5000; luuDat(); bangXay(); };
 $('moi').onclick = () => { DD = moiDat(); nhac = -1; chon = null; nhapCat = null; chot(); bao('Đã làm lại từ đầu.'); veLaiDat(); veBong(); };
 addEventListener('keydown', e => { if (CHE !== 'xay') return; if (e.key === 'Escape') { chon = null; nhac = -1; bao(''); bangXay(); veBong(); } else if (e.key === 'Delete') pha(); });
+
+// ================= màn nút: nhúng trong game (?nut=1), game đưa danh sách nơi, bấm thì gọi lại game
+const MAU_ID = { quan_tro: 'khach', phuong_thi: 'cho', y_quan: 'yquan', y_duong: 'yquan', tiem_ren: 'ren', vo_quan: 'voquan', cong_phap_cac: 'congphap', tran_bao_cac: 'tranbao', dau_truong: 'dautruong', mieu: 'mieu', xuong_che_tac: 'xuong', kho_vat_tu: 'kho', nha_dan: 'nhadan', nha_rieng: 'nhadan', cho_den_an: 'choden', tran_truyen_tong: 'truyentong', nhiem_vu_duong: 'nhiemvu',
+  nha_truong_thon: 'truongthon', bai_dat: 'baidat', dien_vo_truong: 'dienvo', vo_duong: 'voduong', son_mon: 'sonmon', cong_gia_toc: 'conggiatoc', dai_sanh: 'daisanh', dien_chinh: 'dienchinh', sanh_chinh: 'sanhleu', khu_de_tu: 'khudetu', tang_kinh_cac: 'tangkinh', nha_mon: 'nhamon', duoc_vien: 'duocvien', ruong_vuon: 'ruong', mo: 'mo', ben_tau: 'bentau', nghia_dia: 'nghiadia', gieng_nuoc: 'gieng', di_tich: 'ditich', hau_son: 'hauson', cua_vao_an: 'cuaan', bai_ngoai: 'baingoai', vung_ngoai: 'vungngoai', vung_sau: 'vungsau', o_thu: 'othu', diem_thu_thap: 'diemthu' };
+function mauCua({ id, ten }) {
+  const goc = String(id).replace(/_?\d+$/, ''), k = /^vp:C0/.test(id) ? 'nhamon' : /^vp:/.test(id) ? 'vanphong' : MAU_ID[goc];
+  const c = k && (CT[k] || THEM[k]);
+  if (c) return { khoa: k, ve: c[1] };
+  const r = kieuCua([ten]); return { khoa: r.khoa, ve: r.ve };
+}
+const SX = 15, SZ = 17, HANG_NUT = ['tat', 'pho', 'quan', 'dan'];
+let nutDL = null, nutDat = new Map();
+const tenGon = t => { const s = t.replace(/^Văn phòng /, '').replace(/\s*\(.*?\)/g, '').split(' / ')[0]; return s.length > 20 ? s.slice(0, 19).trimEnd() + '…' : s; };
+const vongO = () => { const o = [[0, 0]]; for (let r = 1; o.length < 400; r++) { const v = []; for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) if (Math.max(Math.abs(i), Math.abs(j)) === r) v.push([i, j]); v.sort((a, b) => Math.hypot(...a) - Math.hypot(...b)); o.push(...v); } return o; };
+function tuong(M, hx, hz) {
+  const H = 3;
+  for (const s of [-1, 1]) { khoi(M, C.daXam, 1.6, H, hz * 2, s * hx, 0, 0); khoi(M, C.daXam, hx * 2 + 1.6, H, 1.6, 0, 0, -hz); khoi(M, C.daXam, hx - 4, H, 1.6, s * (hx + 4) / 2, 0, hz); khoi(M, C.daXam, 1.6, H + 1.4, 2.4, s * 3.2, 0, hz); }
+  khoi(M, C.daXam, 6.4, 1.2, 2.4, 0, H, hz); mai(nhom(M, 0, 0, hz), 8, 3.4, 1.3, { y: H + 1.2, mau: C.ngoiDen });
+}
+function datNut(d) {
+  const moi = !nutDL || nutDL.node !== d.node, ky = d.ds.map(x => x.id).join();
+  if (moi || nutDL.ky !== ky) {
+    dongKho(); nutDat = new Map();
+    const o = vongO(), trong_ = d.ds.filter(x => x.tab !== 'dat' && !/^cong(_\d+)?$/.test(x.id)).sort((a, b) => HANG_NUT.indexOf(a.tab) - HANG_NUT.indexOf(b.tab)), ngoai = d.ds.filter(x => x.tab === 'dat'), cong_ = d.ds.find(x => /^cong(_\d+)?$/.test(x.id));
+    let R_ = 0; trong_.forEach((x, n) => { const [i, j] = o[n]; R_ = Math.max(R_, Math.abs(i), Math.abs(j)); nutDat.set(x.id, [i * SX, j * SZ]); });
+    const hx = (R_ + .6) * SX, hz = (R_ + .6) * SZ;
+    let n = 0; for (const [i, j] of o) { if (n >= ngoai.length) break; if (Math.max(Math.abs(i), Math.abs(j)) <= R_ + 1) continue; nutDat.set(ngoai[n++].id, [i * SX, j * SZ]); }
+    if (cong_) nutDat.set(cong_.id, [0, hz]);
+    d.ds.forEach((x, n) => {
+      const p = nutDat.get(x.id); if (!p) return;
+      if (x !== cong_) { const m = mauCua(x), g = dungNhom(M => K('mau_' + m.khoa, M, m.ve), p[0], p[1], false, 100 + n); g.visible = true; khoG.push(g); }
+      const e = document.createElement('div'); e.className = 'ten nut'; e.dataset.id = x.id; e.onclick = () => parent.GDPHO && parent.GDPHO.chon(x.id); document.body.appendChild(e); khoNhan.push([e, p[0], p[1]]);
+    });
+    if (d.thanh && R_) { const g = dungNhom(M => tuong(M, hx, hz), 0, 0, false, 7); g.visible = true; khoG.push(g); }
+    khoRong = [Math.max(...[...nutDat.values()].map(p => Math.abs(p[0]))) + 10, Math.max(...[...nutDat.values()].map(p => Math.abs(p[1]))) + 10];
+    if (moi) Object.assign(V, { x: 0, z: 4, goc: 0, cao: .82, cach: Math.max(80, Math.min(200, (R_ * 2 + 1) * SZ * 2.1)) });
+    bongLai = true;
+  }
+  for (const [e] of khoNhan) { const x = d.ds.find(a => a.id === e.dataset.id); if (!x) continue; e.title = x.ten; e.textContent = tenGon(x.ten) + (x.so ? ` · ${x.so}` : '') + (x.moi ? ' !' : ''); e.classList.toggle('khoa', !!x.khoa); e.classList.toggle('on', x.id === d.chon || x.id === d.dang); }
+  if (!moi && nutDL.tab !== d.tab) { const ds_ = d.ds.filter(x => x.tab === d.tab && nutDat.has(x.id)).map(x => nutDat.get(x.id)); if (ds_.length) { const p = ds_[0]; Object.assign(V, { x: d.tab === 'dat' ? p[0] : 0, z: (d.tab === 'dat' ? p[1] : 0) + 4, cach: Math.min(V.cach, 110) }); } }
+  nutDL = { node: d.node, tab: d.tab, ky }; kep(); ve();
+}
+function vaoNut() {
+  CHE = 'nut'; thanhG.visible = false; for (const k of KHU) { if (k.gan) k.gan.visible = false; if (k.xa) k.xa.visible = false; }
+  for (const id of ['bang', 'xay', 've']) $(id).style.display = 'none'; duongG.visible = boG.visible = false;
+}
 
 // ================= đo =================
 const GOC = { 'Toàn thành': { x: 0, z: 4, goc: 0, cao: .85, cach: 330 }, 'Một góc phố': { x: 0, z: 12, goc: 0, cao: .72, cach: 95 }, 'Sát một khu': { x: -BUOC, z: BUOC, goc: 0, cao: .72, cach: 40 } };
@@ -872,6 +926,7 @@ const h0 = heap(), t0 = performance.now();
 thanhG = dungNhom(veThanh, 0, 0, false, 5); thanhG.visible = true;
 veDuong(); co(); khung();
 const MO = { ms: Math.round(performance.now() - t0), heapTruoc: h0, heapSau: heap(), khuon: KHUON.size, mb: +boNho().toFixed(1) };
+if (/[?&]nut=1/.test(location.search)) { vaoNut(); window.NUT3D = { dat: datNut }; parent !== window && parent.NUT3DG && parent.NUT3DG.san(); }
 window.TH3D = { kieuCua, doiChe, MAU_KHO, XD, get DD() { return DD; }, oMan: (x, z) => { v3.set(DK.x - 8 + (x + .5) * O_, 0, DK.z - 8 + (z + .5) * O_).project(cam); return [Math.round((v3.x + 1) / 2 * innerWidth), Math.round((1 - v3.y) / 2 * innerHeight)]; }, MO, V, ve, O, toi, NHAN, doTatCa, KHU, loai: Object.keys(CT).length + 1, card: () => { const g = ren.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?'; } };
 </script>
 </body></html>

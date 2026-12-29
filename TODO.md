@@ -1751,3 +1751,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Trang thành 3D: «Địa điểm riêng» 218 nơi (23 địa danh vẽ tay, còn lại ghép theo kiểu suy từ tên; 142 hình khác nhau); danh sách ở demo/thanh_3d_rieng.js.
 - [x] Trang thành 3D, màn xây: nền trơn; đặt/dời/phá/vẽ đường chỉ là bản nháp có ghi tiền, «Áp dụng» mới xây và trừ tiền; công cụ «Phá» xoá được cả đường.
 - [x] 204 §14: ghi phản biện + chốt màn 3D cho nút (C10–C13); three.js 0.160.0 đóng gói ở demo/lib/three.
+- [x] Màn nút 3D vào game sau cờ ?3d=1 (ui/nut_3d.js + thanh_3d.html?nut=1): làng, thành; bấm tên nơi mở bảng việc/cảnh như cũ; tab đưa máy quay tới; chụm hai ngón phóng/xoay (chưa thử trên máy cảm ứng).
