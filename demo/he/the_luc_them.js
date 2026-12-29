@@ -70,7 +70,7 @@
     for (const q of NPCS) {
       if (!song(q) || treo()[q.id] || (q.truyNa == null && !q.toiNV) || (q.giam || 0) > S.ngay || !XH.coQuan(q.node)) continue;
       const so = window.STL && SHU.hc(q.node) ? STL.so(SHU.hc(q.node)) : null;   // W1b: nha môn treo bằng ngân khố triều đình
-      const bac = Math.round(Math.min(so ? so.bac : quy[q.node] || 0, luong(q) * CF.thuongHs)); if (bac >= luong(q) && T.treo(q, 'quan', bac)) { if (so) so.bac -= bac; else quy[q.node] -= bac; }
+      const bac = Math.min(Math.floor(so ? so.bac : quy[q.node] || 0), Math.round(luong(q) * CF.thuongHs)); if (bac >= luong(q) && T.treo(q, 'quan', bac)) { if (so) so.bac -= bac; else quy[q.node] -= bac; }
     }
     for (const id of Object.keys(treo())) {
       const x = treo()[id], q = NPCS[id];

@@ -26,7 +26,7 @@
   BAI.co = d => !!d && THEO.has(d.id);
 
   // bậc thú từng nút, tính lại mỗi tháng
-  let BAC = null, bacT = -1;
+  let BAC = null, bacT = -1; (window.QUEN = window.QUEN || []).push(() => { BAC = null; });   // tổng thú theo tháng: thế giới vừa thay thì tính lại
   const bac = n => {
     const t = TH.idx(); if (!BAC || bacT !== t) { BAC = {}; bacT = t; const D = window.DSAN, Y = D && D.dan ? D.dan() : {}; for (const k in Y) { if (!(Y[k][0] > 0)) continue; const i = k.indexOf('|'), m = k.slice(0, i); BAC[m] = Math.max(BAC[m] || 0, D.bacYt(m, k.slice(i + 1))); } }
     return BAC[n] || 0;

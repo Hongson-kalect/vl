@@ -22,14 +22,14 @@
   // thế lực quanh đó mua hàng nơi không bày được, trả đúng số người bán nhận
   CHD.mua = (n, id, so, tra, p) => {
     const x = NL[id], k = x && nguoiMua(n, x.d, tra, p); if (!k) return false;
-    const s = S.tgx.tl[k]; s.bac = Math.round(s.bac - tra); (s.kho || (s.kho = {}))[x.d] = Math.round((s.kho[x.d] || 0) + GV.goc(id) * so); dem('vao_kho', so); return true;
+    const s = S.tgx.tl[k]; s.bac = Math.round((s.bac - tra) * 100) / 100; (s.kho || (s.kho = {}))[x.d] = Math.round((s.kho[x.d] || 0) + GV.goc(id) * so); dem('vao_kho', so); return true;
   };
   CHD.nhap = (n, id, so, p, daTra) => {
     const x = NL[id]; if (!x) return null; const m = CHD.max(n, id);
     if (m > 0) { const K = S.kho || (S.kho = {}), o = K[n] || (K[n] = {}), co = o[id] || 0; o[id] = Math.max(co, Math.min(m, co + so)); if (window.KC) KC.vao(id, co + so - o[id]); return 'cho'; }
     const g = GV.goc(id) * so, tra = Math.round(g * (window.KTE && KTE.CF.thuMua || 0.5)), k = daTra ? null : nguoiMua(n, x.d, tra, p);   // daTra: người bán đã được trả ở nơi gọi
     if (!k) { if (window.KC) { KC.vao(id, so); return 'chung'; } dem('cho_di', so); return 'di'; }
-    const s = S.tgx.tl[k]; s.bac = Math.round(s.bac - tra); (s.kho || (s.kho = {}))[x.d] = Math.round((s.kho[x.d] || 0) + g); dem('vao_kho', so); return 'kho';
+    const s = S.tgx.tl[k]; s.bac = Math.round((s.bac - tra) * 100) / 100; (s.kho || (s.kho = {}))[x.d] = Math.round((s.kho[x.d] || 0) + g); dem('vao_kho', so); return 'kho';
   };
   // ván lưu trước 2.3: hàng vượt trần rời chợ (một lần)
   CHD.don = () => { if (!CF.bat || S.chdDon) return; S.chdDon = 1; for (const n in S.kho || {}) for (const id in S.kho[n]) { const m = CHD.max(n, id); if (S.kho[n][id] > m) { if (m) S.kho[n][id] = m; else delete S.kho[n][id]; } } };

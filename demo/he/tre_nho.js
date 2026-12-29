@@ -58,7 +58,7 @@
     NPCS.forEach(z => { if (z !== p && z.gd && ((c.cha != null && z.gd.cha === c.cha) || (c.me != null && z.gd.me === c.me)) && !p.gd.ae.includes(z.id)) { p.gd.ae.push(z.id); z.gd.ae.push(p.id); REL[relKey(p.id, z.id)] = REL[relKey(p.id, z.id)] || 'gia_dinh'; } });
     for (const pp of song_) {
       const top = Object.entries(pp.tag_w || {}).sort((x, y) => y[1] - x[1])[0]; if (top) { p.tag_w = p.tag_w || {}; p.tag_w[top[0]] = Math.max(p.tag_w[top[0]] || 0, top[1] * 0.7); }
-      const cho = Math.min(Math.round(pp.bac || 0), Math.round(SK.luong(pp) * CF.cho)); pp.bac = (pp.bac || 0) - cho; p.bac = (p.bac || 0) + cho;
+      const cho = Math.min(Math.floor(pp.bac || 0), Math.round(SK.luong(pp) * CF.cho)); pp.bac = (pp.bac || 0) - cho; p.bac = (p.bac || 0) + cho;
       const B = S.bond || {}, dau = pp.id + '>'; for (const k in B) { if (!k.startsWith(dau) || !(B[k].h >= 50)) continue; const X = NPCS[+k.slice(dau.length)]; if (song(X) && X !== p && window.QH) { const z = QH.cap(p, X); z.h = Math.max(z.h || 0, B[k].h * CF.thuTiep); } }
     }
     const pn = song_.find(x => x.nhaO && S.gd.nha && S.gd.nha[x.nhaO]) || null, hid = pn ? pn.nhaO : (pa.includes('nc') ? S.nhaO : null);

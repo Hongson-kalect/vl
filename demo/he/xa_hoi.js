@@ -286,7 +286,7 @@
     },
     mat_trom: (id, p, a) => {
       const T = NPCS[a.thief], c = timBac();
-      if (id === 'tim') { if (S.bac < c) return 'Bạn không đủ bạc để đi dò.'; S.bac -= c; if (T && !T.chet && rr('find', a.thief) < CF.witness.timXs) { const g = Math.min(Math.round(T.bac || 0), a.loot); T.bac -= g; p.bac = (p.bac || 0) + g; hcT(p, 15, 'su_kien'); if (window.TQ) TQ.an(p, 10, 'bạn tìm ra kẻ trộm'); T.th = (T.th || 0) + 12; const o = bond(p, T); o.h = cl(o.h + 15, 0, 100); return `Bạn lần ra ${T.ten} là kẻ trộm và đòi lại ${g} bạc cho ${p.ten}. ${T.ten} ghi hận bạn.`; } return 'Bạn dò la một lúc nhưng không ra manh mối.'; }
+      if (id === 'tim') { if (S.bac < c) return 'Bạn không đủ bạc để đi dò.'; S.bac -= c; if (T && !T.chet && rr('find', a.thief) < CF.witness.timXs) { const g = Math.min(Math.floor(T.bac || 0), a.loot); T.bac -= g; p.bac = (p.bac || 0) + g; hcT(p, 15, 'su_kien'); if (window.TQ) TQ.an(p, 10, 'bạn tìm ra kẻ trộm'); T.th = (T.th || 0) + 12; const o = bond(p, T); o.h = cl(o.h + 15, 0, 100); return `Bạn lần ra ${T.ten} là kẻ trộm và đòi lại ${g} bạc cho ${p.ten}. ${T.ten} ghi hận bạn.`; } return 'Bạn dò la một lúc nhưng không ra manh mối.'; }
       if (id === 'an_ui') { hcT(p, 3, 'tim_chat'); return `Bạn an ủi ${p.ten}, họ thấy nhẹ lòng hơn.`; }
       return 'Bạn không dây vào chuyện của người khác.';
     },

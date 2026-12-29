@@ -37,6 +37,7 @@
   // nhớ theo tháng; thế giới bị chụp / khôi phục (mô phỏng, tải ván) thì bỏ hết
   let nho = new Map(), nhoT = null;
   CO.quen = () => { nho = new Map(); };
+  (window.QUEN = window.QUEN || []).push(CO.quen);   // tải ván (LUU.load) không đi qua TG.khoiPhuc (bọc ở dưới): phải đăng ký QUEN
   CO.nut = id => { const t = thangNam() + '|' + (window.TH ? TH.idx() : 0); if (nhoT !== t) { nhoT = t; nho = new Map(); } let o = nho.get(id); if (!o) nho.set(id, o = tinhNut(id)); return o; };
   if (window.TG) ['khoiPhuc', 'batNgam', 'tatNgam'].forEach(k => { const f = TG[k]; if (f) TG[k] = function () { const r = f.apply(this, arguments); CO.quen(); return r; }; });
 

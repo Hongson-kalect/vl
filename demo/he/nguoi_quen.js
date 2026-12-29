@@ -79,7 +79,7 @@
     dap_on: (id, p, a) => {
       danh('dap', p.id);
       if (id !== 'nhan') { hc(p, CF.hcTu); return `Bạn khéo từ chối. ${p.ten} càng nể người trọng nghĩa như bạn.`; }
-      const g = Math.min(a.qua || NQ.qua(p), Math.round(p.bac || 0)); p.bac = (p.bac || 0) - g; S.bac += g;
+      const g = Math.min(a.qua || NQ.qua(p), Math.floor(p.bac || 0)); p.bac = (p.bac || 0) - g; S.bac += g;
       p.an = Math.max(0, Math.round(((p.an || 0) - CF.anTra) * 10) / 10); hc(p, CF.hcNhan); if (window.TQ && TQ.capNhat) TQ.capNhat(p);
       return `Bạn nhận ${g} bạc ${p.ten} gửi tạ ơn. Hai bên đều nhẹ lòng.`;
     },
