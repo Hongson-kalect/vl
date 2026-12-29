@@ -1743,3 +1743,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Thử thành 3D: demo/thanh_3d.html (23 loại công trình, tường 4 cổng, 16 lô thế gia), bản xa, bỏ khuất, lười dựng, đo; chờ xem.
 - [x] Trang thành 3D: ô «Chế độ gọn» (bỏ ngói, hoa văn, bớt chi tiết nhà).
 - [x] Trang thành 3D: bóng đổ 4096 → 2048.
+- [x] Trang thành 3D: dựng theo khuôn (công trình, phủ, tường, đại lộ), màu mái tô sau; mở 255→153 ms, heap 62→25 MB.

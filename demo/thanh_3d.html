@@ -20,9 +20,10 @@
   <b>Thành thử</b> · kéo: vuốt · chuột phải: xoay, nghiêng · lăn: phóng
   <div id="so"></div>
   <label><input type="checkbox" id="o_gon"> <b>Chế độ gọn</b> (bỏ ngói, hoa văn, chi tiết nhà)</label>
+  <label><input type="checkbox" id="o_khuon" checked> <b>Dựng theo khuôn</b> (mỗi loại một lần)</label>
   <label><input type="checkbox" id="o_xa" checked> Bản đơn giản khi ở xa</label>
   <label><input type="checkbox" id="o_khuat" checked> Bỏ qua khu ngoài khung</label>
-  <label><input type="checkbox" id="o_chung" checked> Đồ giống nhau dùng chung hình</label>
+  <label><input type="checkbox" id="o_chung"> Đồ giống nhau dùng chung hình</label>
   <label><input type="checkbox" id="o_bong" checked> Bóng đổ (tính một lần)</label>
   <label><input type="checkbox" id="o_net" checked> Nét mực</label>
   <label><input type="checkbox" id="o_ten" checked> Tên công trình</label>
@@ -38,7 +39,7 @@ import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 
 const $ = id => document.getElementById(id);
-const O = { gon: false, xa: true, khuat: true, chung: true, bong: true, net: true, ten: true };
+const O = { gon: false, khuon: !/[?&]khuon=0/.test(location.search), xa: true, khuat: true, chung: false, bong: true, net: true, ten: true };
 const ren = new THREE.WebGLRenderer({ antialias: true });
 ren.setPixelRatio(Math.min(1.5, devicePixelRatio)); ren.setClearColor(0xd9cba6);
 ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFShadowMap; ren.shadowMap.autoUpdate = false;
@@ -67,16 +68,40 @@ const VAN = {
 };
 
 // ================= mảnh =================
-const C = { da: 0xbfb4a0, daXam: 0x8d8a80, tuong: 0xeee5cf, tuongVang: 0xe2bd6c, tuongXam: 0xa9a598, go: 0x7a4a34, son: 0xa5402f, ngoi: 0x6b7883, ngoiNau: 0x8a7260, ngoiLuc: 0x5f8a74, ngoiDo: 0xa8503c, ngoiVang: 0xd0a646, ngoiDen: 0x4a4650, ngoiLam: 0x4d6c94,
+const C = { MAI: 0xfffffe, da: 0xbfb4a0, daXam: 0x8d8a80, tuong: 0xeee5cf, tuongVang: 0xe2bd6c, tuongXam: 0xa9a598, go: 0x7a4a34, son: 0xa5402f, ngoi: 0x6b7883, ngoiNau: 0x8a7260, ngoiLuc: 0x5f8a74, ngoiDo: 0xa8503c, ngoiVang: 0xd0a646, ngoiDen: 0x4a4650, ngoiLam: 0x4d6c94,
   toi: 0x3a2a22, cua: 0x5b2f24, san: 0xdccca6, vang: 0xd2a13c, rom: 0xc9ad6a, vaiDo: 0xc4513a, vaiLam: 0x4f7488, vaiKem: 0xe3c98e, vaiLuc: 0x6f9a5a, vaiDen: 0x3d3540, la: 0x8fa05e, laDam: 0x6f854a, than: 0x6d5440, ao1: 0x56708a, ao2: 0x9a5a48, mat: 0xe6bd9a, sat: 0x55565c, lua: 0xffa22e, linh: 0x6fd3ff, dong: 0xb07a3c, ngua: 0x8a5d3b };
 const LOP = new Map(); for (const [k, l] of [['ngoi', ['ngoi', 'ngoiNau', 'ngoiLuc', 'ngoiDo', 'ngoiVang', 'ngoiDen', 'ngoiLam']], ['tuong', ['tuong', 'tuongVang', 'tuongXam']], ['da', ['da', 'daXam', 'san']], ['go', ['go', 'son', 'cua']], ['la', ['la', 'laDam']], ['sang', ['lua', 'linh']]]) for (const m of l) LOP.set(C[m], k);
 const VL = {};
-const vatLieu = k => VL[k] || (VL[k] = k === 'vien' ? new THREE.MeshBasicMaterial({ color: 0x3b2c20, side: THREE.BackSide })
+const vatLieu = (k, to) => k === 'mai' ? VL['mai' + to] || (VL['mai' + to] = new THREE.MeshToonMaterial({ color: to ?? C.ngoi, vertexColors: true, gradientMap: bac, map: O.gon ? null : VAN.ngoi, side: THREE.DoubleSide }))
+  : VL[k] || (VL[k] = k === 'vien' ? new THREE.MeshBasicMaterial({ color: 0x3b2c20, side: THREE.BackSide })
   : k === 'sang' ? new THREE.MeshBasicMaterial({ vertexColors: true })
   : new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: bac, map: VAN[k] || null, side: THREE.DoubleSide }));
 
 let B = null, XA = false;   // B = rổ đang gom, XA = đang dựng bản ở xa
-const roMoi = () => ({ lop: new Map(), net: [], them: [], chung: new Map() });
+const roMoi = () => ({ lop: new Map(), net: [], them: [], chung: new Map(), dat: [] });
+// khuôn: dựng một lần tại gốc, mọi chỗ khác chỉ đặt lại (dùng chung hình, khác ma trận và màu mái)
+const KHUON = new Map();
+const bam = t => { let h = 7; for (const c of t) h = (h * 31 + c.charCodeAt(0)) % 2147483647; return h || 1; };
+function K(ten, M, fn, to) { if (!O.khuon) return fn(M); B.dat.push({ ten, M: M.clone(), fn, to }); }
+function layKhuon(ten, fn) {
+  const k = ten + (XA ? '|xa' : '');
+  let v = KHUON.get(k);
+  if (!v) { const cu = B, h = hat; B = roMoi(); hat = bam(ten); fn(new THREE.Matrix4());
+    v = { lop: [...B.lop].map(([lop, ds]) => { const g = mergeGeometries(ds); g.userData.khuon = 1; ds.forEach(d => d.dispose()); return [lop, g]; }), chung: [], them: B.them, net: null };
+    for (const [c, ms] of B.chung) for (const [lop, geo] of HINH[c]) { const m = new THREE.InstancedMesh(geo, vatLieu(lop), ms.length); ms.forEach((t, i) => m.setMatrixAt(i, t)); m.computeBoundingSphere(); v.chung.push([lop, m]); }
+    for (const m of B.them) m.geometry.userData.khuon = 1;
+    if (B.net.length) { v.net = new LineSegmentsGeometry(); v.net.setPositions(B.net); v.net.userData.khuon = 1; }
+    KHUON.set(k, v); B = cu; hat = h; }
+  return v;
+}
+function datKhuon(g, d) {
+  const v = layKhuon(d.ten, d.fn), bong = m => { m.castShadow = m.receiveShadow = true; };
+  const them = m => { m.matrixAutoUpdate = false; m.matrix.premultiply(d.M); m.matrixWorldNeedsUpdate = true; g.add(m); };
+  for (const [lop, geo] of v.lop) { const m = new THREE.Mesh(geo, vatLieu(lop, d.to)); if (lop !== 'vien' && lop !== 'sang') bong(m); them(m); }
+  for (const [lop, p] of v.chung) { const m = new THREE.InstancedMesh(p.geometry, p.material, p.count); m.instanceMatrix = p.instanceMatrix; m.boundingSphere = p.boundingSphere; if (lop !== 'vien') bong(m); them(m); }
+  if (v.net) { const l = new LineSegments2(v.net, netVL); l.userData.net = 1; them(l); }
+  for (const t of v.them) { const m = new THREE.Mesh(t.geometry, t.material); m.matrix.copy(t.matrix.identity()); them(m); }
+}
 function chieu(h) {
   h.computeVertexNormals(); const p = h.attributes.position, n = h.attributes.normal, uv = new Float32Array(p.count * 2);
   for (let i = 0; i < p.count; i++) { const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i));
@@ -87,7 +112,7 @@ const cTam = new THREE.Color();
 function manh(g, mau, M, x = 0, y = 0, z = 0, ry = 0, vien = 30) {
   const m = new THREE.Matrix4().makeRotationY(ry).setPosition(x, y, z).premultiply(M);
   const h = g.index ? g.toNonIndexed() : g.clone(), rieng = g.userData.uvRieng; if (!rieng) h.deleteAttribute('uv'); h.applyMatrix4(m); if (!rieng) chieu(h);
-  const k = mau === 'vien' ? 'vien' : XA ? 'phang' : LOP.get(mau) || 'tron';
+  const k = mau === 'vien' ? 'vien' : mau === C.MAI ? 'mai' : XA ? 'phang' : LOP.get(mau) || 'tron';
   cTam.set(mau === 'vien' ? 0 : mau);
   const n = h.attributes.position.count, col = new Float32Array(n * 3); for (let i = 0; i < n; i++) col.set([cTam.r, cTam.g, cTam.b], i * 3);
   h.setAttribute('color', new THREE.BufferAttribute(col, 3));
@@ -186,7 +211,7 @@ function bien(M, chu, x, y, z, w = 1.7, vuong = false) {
     g.fillStyle = vuong ? '#f1e2bb' : '#35231a'; g.fillRect(0, 0, c.width, c.height); g.strokeStyle = vuong ? '#5a3a22' : '#d2a13c'; g.lineWidth = 6; g.strokeRect(5, 5, c.width - 10, c.height - 10);
     g.fillStyle = vuong ? '#7a1f12' : '#f1d488'; g.font = `700 ${vuong ? 62 : 42}px "Times New Roman"`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(chu, c.width / 2, c.height / 2 + 3, c.width - 24);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; bia.set(k, new THREE.MeshBasicMaterial({ map: t })); }
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, vuong ? w : w / 4), bia.get(k)); m.applyMatrix4(new THREE.Matrix4().makeTranslation(x, y, z).premultiply(M)); B.them.push(m);
+  const g_ = new THREE.PlaneGeometry(w, vuong ? w : w / 4); g_.applyMatrix4(new THREE.Matrix4().makeTranslation(x, y, z).premultiply(M)); B.them.push(new THREE.Mesh(g_, bia.get(k)));
 }
 const sap = (M, x, z, vai, ry = 0) => { const G = nhom(M, x, 0, z, ry); if (!XA) for (const a of [-.75, .75]) for (const b of [-.45, .45]) manh(tru(.045, 1.25, 5), C.go, G, a, .62, b, 0, 0);
   khoi(G, C.go, 1.5, .5, .7, 0, 0, .05); manh(hop(1.85, .07, 1.3).rotateX(.22), vai, G, 0, 1.34, .05); if (!XA) for (let i = 0; i < 6; i++) manh(cau(.13, 6, 5), i % 2 ? C.vang : C.la, G, -.55 + i * .22, .6, .15, 0, 0); };
@@ -273,22 +298,27 @@ function toaChinh(M) {
   for (const s of [-1, 1]) { nha(nhom(M, s * 5.6, 0, 1.6, -s * Math.PI / 2), 6, 2.2, { mau: C.ngoiVang, cao: 1.3 }); la_co(M, s * 3 - .4, 5.8, C.vang, 4, '官'); su_tu(M, s * 2.6, 8.6); trong(M, s * 3.2, 2.4); nguoi(M, s * 1.6, 8.2, 0); nguoi(M, s * 2, 1, 0); vien_cay(M, [[s * 6, -5.5, 1.5], [s * 6.2, 6, 1.1]]); }
   dam(M, 0, 3, 8, 4); bien(M, 'PHỦ ĐƯỜNG', 0, 1.62, 8.45, 2.6);
 }
-function theGia(M, i, cuaBan) {
-  const w = cuaBan ? 9 : 11 + (i % 3) * 2, d = cuaBan ? 9 : 11 + (i % 4) * 1.4, mau = [C.ngoi, C.ngoiNau, C.ngoiLuc, C.ngoiLam, C.ngoiDo, C.ngoiDen][i % 6], r = 1.9;
+const MAU_PHU = [C.ngoi, C.ngoiNau, C.ngoiLuc, C.ngoiLam, C.ngoiDo, C.ngoiDen], CO_PHU = [[11, 11], [13, 12.4], [15, 13.8], [11, 15.2]], CUA_BAN = [9, 9];
+function thanPhu(M, p, mau) {   // p = 0..3 kiểu bố cục, -1 = đất của bạn
+  const cuaBan = p < 0, [w, d] = cuaBan ? CUA_BAN : CO_PHU[p], r = 1.9;
   san_(M, w, d); quanh(M, w, d, r + .9, 1.1, C.tuong, mau); cong(nhom(M, 0, 0, d / 2), r, mau);
-  nha(nhom(M, 0, 0, -d / 2 + 2.4), w * .48, 2.8, { tang: cuaBan ? 1 : 1 + (i % 2), mau, cao: 1.5 });
-  if (!cuaBan) for (const s of [-1, 1]) if (s < 0 || i % 3) nha(nhom(M, s * (w / 2 - 1.4), 0, .2, -s * Math.PI / 2), d * .4, 1.7, { cao: 1.15, mau });
-  if (i % 4 === 1) for (let k = 0; k < 4; k++) khoi(M, C.laDam, 2.4, .18, .4, w / 2 - 2.6, 0, d / 2 - 1.2 - k * .7);   // luống vườn
-  if (i % 4 === 2) { coc_go(M, -1.6, 1); coc_go(M, 1.6, 1); gia_vk(M, 0, 2.2); }
-  if (i % 4 === 3) { manh(tru(1.5, .1, 12), C.linh, M, w / 4, .08, d / 4, 0, 0); manh(new THREE.TorusGeometry(1.6, .18, 5, 16).rotateX(Math.PI / 2), C.da, M, w / 4, .1, d / 4); }
+  nha(nhom(M, 0, 0, -d / 2 + 2.4), w * .48, 2.8, { tang: cuaBan ? 1 : 1 + (p % 2), mau, cao: 1.5 });
+  if (!cuaBan) for (const s of [-1, 1]) if (s < 0 || p % 3) nha(nhom(M, s * (w / 2 - 1.4), 0, .2, -s * Math.PI / 2), d * .4, 1.7, { cao: 1.15, mau });
+  if (p === 1) for (let k = 0; k < 4; k++) khoi(M, C.laDam, 2.4, .18, .4, w / 2 - 2.6, 0, d / 2 - 1.2 - k * .7);
+  if (p === 2) { coc_go(M, -1.6, 1); coc_go(M, 1.6, 1); gia_vk(M, 0, 2.2); }
+  if (p === 3) { manh(tru(1.5, .1, 12), C.linh, M, w / 4, .08, d / 4, 0, 0); manh(new THREE.TorusGeometry(1.6, .18, 5, 16).rotateX(Math.PI / 2), C.da, M, w / 4, .1, d / 4); }
   vien_cay(M, [[-w / 2 + 1.3, -d / 2 + 1.3], [w / 2 - 1.3, -d / 2 + 1.3]]); for (const s of [-1, 1]) dat_('den', M, s * 1.6, d / 2 - 1.1); dam(M, 0, 1.5, cuaBan ? 2 : 4, 3);
+}
+function theGia(M, i, cuaBan) {
+  const p = cuaBan ? -1 : i % 4, d = cuaBan ? CUA_BAN[1] : CO_PHU[p][1], mau = MAU_PHU[i % 6];
+  K('phu' + p, M, G => thanPhu(G, p, O.khuon ? C.MAI : mau), mau);
   if (!cuaBan) la_co(M, -2.4, d / 2 + .7, [C.vaiDo, C.vaiLam, C.vaiLuc, C.vang][i % 4], 2.6, HO[i][0]);
   bien(M, cuaBan ? 'ĐẤT CỦA BẠN' : HO[i] + ' PHỦ', 0, 1.62, d / 2 + .98, 1.9);
 }
 const HO = ['Thẩm', 'Lâm', 'Triệu', 'Vương', 'Tô', 'Diệp', 'Hàn', 'Tiêu', 'Mộ', 'Đường', 'Bạch', 'Tần', 'Lục', 'Cố', 'Tạ', 'Phó'];
 const loTrong = M => { for (let x = -6; x <= 6; x += 2) for (const z of [-6, 6]) khoi(M, C.go, .16, .8, .16, x, 0, z); for (let z = -4; z <= 4; z += 2) for (const x of [-6, 6]) khoi(M, C.go, .16, .8, .16, x, 0, z);
   bien(M, 'LÔ TRỐNG', 0, 1.1, 6.05, 2.2); khoi(M, C.go, .14, .9, .14, 0, 0, 6); for (let i = 0; i < 16; i++) dat_('bui', M, -5 + R() * 10, -5 + R() * 10, .6 + R()); };
-const daiLo = (M, doc) => { const G = nhom(M, 0, 0, 0, doc ? 0 : Math.PI / 2); san_(G, 6, 18.9, C.da);
+const daiLo = G => { san_(G, 6, 18.9, C.da);
   for (const s of [-1, 1]) for (const z of [-6, 0, 6]) { dat_('cay', G, s * 6, z, 1.2); dat_('den', G, s * 3.6, z + 3); }
   for (const s of [-1, 1]) sap(G, s * 4.8, 3 * s, s > 0 ? C.vaiDo : C.vaiLam, s * Math.PI / 2); dam(G, 0, 0, 10, 5); };
 
@@ -304,15 +334,15 @@ const loiCt = [['cho', 'khach'], ['yquan', 'ren'], ['voquan', 'congphap'], ['tra
   o.sort((a, b) => Math.max(Math.abs(a[0]), Math.abs(a[1])) - Math.max(Math.abs(b[0]), Math.abs(b[1])) || b[1] - a[1] || a[0] - b[0]);
   for (const [i, j] of o) {
     const x = i * BUOC, z = j * BUOC, v = Math.max(Math.abs(i), Math.abs(j)); let ve;
-    const doi = (ds) => { ds.forEach((k, n) => nhan(CT[k][0], x + (n ? 4.1 : -4.1), z + (n ? 4.4 : 2), v <= 1 && k !== 'nhadan' ? 1 : 2)); return M => ds.forEach((k, n) => CT[k][1](nhom(M, n ? 4.1 : -4.1, 0, 0))); };
-    if (!v) { ve = toaChinh; nhan('Phủ đường', x, z, 1); }
-    else if ((!i || !j) && v > 1) ve = M => daiLo(M, !i);
+    const doi = (ds) => { ds.forEach((k, n) => nhan(CT[k][0], x + (n ? 4.1 : -4.1), z + (n ? 4.4 : 2), v <= 1 && k !== 'nhadan' ? 1 : 2)); return M => ds.forEach((k, n) => K(k, nhom(M, n ? 4.1 : -4.1, 0, 0), CT[k][1])); };
+    if (!v) { ve = M => K('chinh', M, toaChinh); nhan('Phủ đường', x, z, 1); }
+    else if ((!i || !j) && v > 1) ve = M => K('daiLo', nhom(M, 0, 0, 0, i ? Math.PI / 2 : 0), daiLo);
     else if (v === 1) ve = doi(loiCt[l++]);
     else if (v === 2) { ve = doi([thu2[p % thu2.length], thu2[(p + 1) % thu2.length]]); p += 2; }
     else {
       const k = lo++;
       if (k === 2) { ve = M => theGia(M, 0, true); nhan('Đất của bạn', x, z + 3, 1); }
-      else if (k % 5 === 4) { ve = loTrong; nhan('Lô trống', x, z, 3); }
+      else if (k % 5 === 4) { ve = M => K('loTrong', M, loTrong); nhan('Lô trống', x, z, 3); }
       else { const n = tg++ % 16; ve = M => theGia(M, n, false); nhan(HO[n] + ' phủ', x, z + 3, 3); }
     }
     KHU.push({ x, z, ve, hat: 1000 + KHU.length * 977, gan: null, xa: null });
@@ -324,18 +354,17 @@ const NUA = 3.5 * BUOC + 2.5;
 VAN.dat.repeat.set(600 / 12, 600 / 12);
 const dat = new THREE.Mesh(new THREE.PlaneGeometry(600, 600).rotateX(-Math.PI / 2), new THREE.MeshToonMaterial({ color: 0xd5c59c, gradientMap: bac, map: VAN.dat }));
 dat.position.y = -.06; dat.receiveShadow = true; canh.add(dat);
-function veThanh(M) {
+function canhTuong(G) {
   const H = 4.2;
-  for (let c = 0; c < 4; c++) {
-    const G = nhom(M, 0, 0, 0, c * Math.PI / 2);   // cạnh phía +z rồi xoay
-    for (const s of [-1, 1]) { const L = NUA - 4; khoi(G, C.daXam, L, H, 2.2, s * (4 + L / 2), 0, NUA); khoi(G, C.da, L, .25, 2.6, s * (4 + L / 2), H, NUA);
-      if (!XA) for (let x = 4.6; x < NUA; x += 1.5) khoi(G, C.daXam, .8, .6, .35, s * x, H + .25, NUA + 1.1); }
-    khoi(G, C.daXam, 1.6, H + 1, 3, -3.4, 0, NUA); khoi(G, C.daXam, 1.6, H + 1, 3, 3.4, 0, NUA); khoi(G, C.daXam, 5.4, 1.8, 3, 0, H - .8, NUA);
-    for (const s of [-1, 1]) khoi(G, C.cua, .3, 3.4, 2.6, s * 2.45, 0, NUA + 1.2);
-    nha(nhom(G, 0, H + 1, NUA), 7, 2.4, { tang: 2, mau: C.ngoiDen, cao: 1.3 });
-    bien(G, ['CỔNG NAM', 'CỔNG ĐÔNG', 'CỔNG BẮC', 'CỔNG TÂY'][c], 0, H + .2, NUA + 1.55, 3.4);
-    khoi(G, C.daXam, 4.2, H + 1.4, 4.2, NUA, 0, NUA); nha(nhom(G, NUA, H + 1.4, NUA), 3, 3, { mau: C.ngoiDen, cao: 1.2 });
-  }
+  for (const s of [-1, 1]) { const L = NUA - 4; khoi(G, C.daXam, L, H, 2.2, s * (4 + L / 2), 0, NUA); khoi(G, C.da, L, .25, 2.6, s * (4 + L / 2), H, NUA);
+    if (!XA) for (let x = 4.6; x < NUA; x += 1.5) khoi(G, C.daXam, .8, .6, .35, s * x, H + .25, NUA + 1.1); }
+  khoi(G, C.daXam, 1.6, H + 1, 3, -3.4, 0, NUA); khoi(G, C.daXam, 1.6, H + 1, 3, 3.4, 0, NUA); khoi(G, C.daXam, 5.4, 1.8, 3, 0, H - .8, NUA);
+  for (const s of [-1, 1]) khoi(G, C.cua, .3, 3.4, 2.6, s * 2.45, 0, NUA + 1.2);
+  nha(nhom(G, 0, H + 1, NUA), 7, 2.4, { tang: 2, mau: C.ngoiDen, cao: 1.3 });
+  khoi(G, C.daXam, 4.2, H + 1.4, 4.2, NUA, 0, NUA); nha(nhom(G, NUA, H + 1.4, NUA), 3, 3, { mau: C.ngoiDen, cao: 1.2 });
+}
+function veThanh(M) {
+  for (let c = 0; c < 4; c++) { const G = nhom(M, 0, 0, 0, c * Math.PI / 2); K('canh', G, canhTuong); bien(G, ['CỔNG NAM', 'CỔNG ĐÔNG', 'CỔNG BẮC', 'CỔNG TÂY'][c], 0, 4.4, NUA + 1.55, 3.4); }
 }
 ['Cổng nam', 'Cổng đông', 'Cổng bắc', 'Cổng tây'].forEach((t, c) => nhan(t, Math.sin(c * Math.PI / 2) * NUA, Math.cos(c * Math.PI / 2) * NUA, 1));
 
@@ -349,10 +378,11 @@ function dungNhom(ve, x, z, xa, hatKhu) {
   for (const [k, ms] of B.chung) for (const [lop, geo] of HINH[k]) { const m = new THREE.InstancedMesh(geo, vatLieu(lop), ms.length); ms.forEach((t, i) => m.setMatrixAt(i, t)); m.computeBoundingSphere(); if (lop !== 'vien') bong(m); g.add(m); }
   if (B.net.length) { const lg = new LineSegmentsGeometry(); lg.setPositions(B.net); const l = new LineSegments2(lg, netVL); l.userData.net = 1; g.add(l); }
   for (const m of B.them) g.add(m);
+  for (const d of B.dat) datKhuon(g, d);
   g.traverse(c => { c.frustumCulled = O.khuat; });
   g.visible = false; canh.add(g); XA = false; return g;
 }
-const bo = g => { if (!g) return; canh.remove(g); g.traverse(c => { if (c.isInstancedMesh) c.dispose(); else if (c.geometry) c.geometry.dispose(); }); };
+const bo = g => { if (!g) return; canh.remove(g); g.traverse(c => { if (c.geometry && !c.geometry.userData.khuon && !c.isInstancedMesh) c.geometry.dispose(); }); };
 let thanhG = null;
 const GIU = 18, NGUONG = 105;   // giữ tối đa bao nhiêu khu chi tiết; gần hơn chừng này thì dùng bản chi tiết
 const chuot = new THREE.Frustum(), cau_ = new THREE.Sphere(), mt = new THREE.Matrix4();
@@ -379,11 +409,13 @@ function capNhat() {
   return doi;
 }
 function dungLai() {
-  for (const [k, m] of Object.entries(VL)) if (VAN[k]) { m.map = O.gon ? null : VAN[k]; m.needsUpdate = true; }
+  for (const [k, m] of Object.entries(VL)) { const v = k.startsWith('mai') ? VAN.ngoi : VAN[k]; if (v) { m.map = O.gon ? null : v; m.needsUpdate = true; } }
   dat.material.map = O.gon ? null : VAN.dat; dat.material.needsUpdate = true;
   for (const k of KHU) { bo(k.gan); bo(k.xa); k.gan = k.xa = null; }
   for (const k in HINH) { HINH[k].forEach(([, g]) => g.dispose()); delete HINH[k]; }
-  bo(thanhG); thanhG = dungNhom(veThanh, 0, 0, false, 5); thanhG.visible = true; bongLai = true;
+  bo(thanhG);
+  for (const v of KHUON.values()) { v.lop.forEach(([, g]) => g.dispose()); v.chung.forEach(([, m]) => m.dispose()); v.them.forEach(m => m.geometry.dispose()); v.net && v.net.dispose(); }
+  KHUON.clear(); thanhG = dungNhom(veThanh, 0, 0, false, 5); thanhG.visible = true; bongLai = true;
 }
 
 // ---- ánh sáng
@@ -444,7 +476,7 @@ el.onwheel = e => { e.preventDefault(); V.cach *= e.deltaY > 0 ? 1.1 : .91; kep(
 function doiTuyChon(k, v) {
   O[k] = v; $('o_' + k).checked = v;
   if (k === 'khuat') canh.traverse(o => { if (o.isMesh) o.frustumCulled = v; });
-  else if (k === 'chung' || k === 'gon') dungLai();
+  else if (k === 'chung' || k === 'gon' || k === 'khuon') dungLai();
   else if (k === 'bong') { ren.shadowMap.enabled = v; troi.castShadow = v; for (const m of Object.values(VL)) m.needsUpdate = true; dat.material.needsUpdate = true; bongLai = true; }
   else if (k === 'net') netVL.visible = v;
   ve();
@@ -459,7 +491,7 @@ $('toan').onclick = () => { Object.assign(V, { x: 0, z: 4, goc: 0, cao: .85, cac
 
 // ================= đo =================
 const GOC = { 'Toàn thành': { x: 0, z: 4, goc: 0, cao: .85, cach: 330 }, 'Một góc phố': { x: 0, z: 12, goc: 0, cao: .72, cach: 95 }, 'Sát một khu': { x: -BUOC, z: BUOC, goc: 0, cao: .72, cach: 40 } };
-const CAU_HINH = [['Bật hết tiết kiệm', {}], ['Tắt bản ở xa', { xa: false }], ['Tắt bỏ khu ngoài khung', { khuat: false }], ['Tắt dùng chung hình', { chung: false }], ['Tắt cả ba', { xa: false, khuat: false, chung: false }], ['Bật hết, bỏ bóng và nét', { bong: false, net: false }], ['Chế độ gọn', { gon: true }]];
+const CAU_HINH = [['Bật hết tiết kiệm', {}], ['Tắt bản ở xa', { xa: false }], ['Tắt bỏ khu ngoài khung', { khuat: false }], ['Bật dùng chung đồ nhỏ', { chung: true }], ['Tắt bản xa và bỏ khuất', { xa: false, khuat: false }], ['Bật hết, bỏ bóng và nét', { bong: false, net: false }], ['Chế độ gọn', { gon: true }], ['Không dùng khuôn', { khuon: false }]];
 function doKhung() {
   datMay(); capNhat();
   const t0 = performance.now(); while (hang.length) { const k = hang.shift(); k.gan = dungNhom(k.ve, k.x, k.z, false, k.hat); } const dung = performance.now() - t0;
@@ -472,7 +504,9 @@ function doTatCa() {
   const cu = { ...V }, cuO = { ...O }, kq = [];
   for (const [ten, c] of CAU_HINH) {
     if (O.gon !== !!c.gon) doiTuyChon('gon', !!c.gon);
-    for (const k of ['xa', 'khuat', 'chung', 'bong', 'net']) if (O[k] !== (c[k] !== false)) doiTuyChon(k, c[k] !== false);
+    if (O.khuon !== (c.khuon !== false)) doiTuyChon('khuon', c.khuon !== false);
+    if (O.chung !== !!c.chung) doiTuyChon('chung', !!c.chung);
+    for (const k of ['xa', 'khuat', 'bong', 'net']) if (O[k] !== (c[k] !== false)) doiTuyChon(k, c[k] !== false);
     for (const [g, v] of Object.entries(GOC)) { dungLai(); Object.assign(V, v); kq.push({ cauHinh: ten, goc: g, ...doKhung() }); }
   }
   for (const k in cuO) if (O[k] !== cuO[k]) doiTuyChon(k, cuO[k]);
@@ -485,8 +519,11 @@ $('do').onclick = () => {
 };
 
 addEventListener('resize', co);
+const heap = () => performance.memory ? +(performance.memory.usedJSHeapSize / 1048576).toFixed(0) : 0;
+const h0 = heap(), t0 = performance.now();
 thanhG = dungNhom(veThanh, 0, 0, false, 5); thanhG.visible = true;
-co();
-window.TH3D = { V, ve, O, toi, NHAN, doTatCa, KHU, loai: Object.keys(CT).length + 1, card: () => { const g = ren.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?'; } };
+co(); khung();
+const MO = { ms: Math.round(performance.now() - t0), heapTruoc: h0, heapSau: heap(), khuon: KHUON.size, mb: +boNho().toFixed(1) };
+window.TH3D = { MO, V, ve, O, toi, NHAN, doTatCa, KHU, loai: Object.keys(CT).length + 1, card: () => { const g = ren.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?'; } };
 </script>
 </body></html>
