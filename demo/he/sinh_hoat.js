@@ -92,15 +92,15 @@
     return { ten, gia, con: Math.max(0, CF.nlGioiHan - da) };
   };
   SH.mua = (nhom, sl) => {
-    const o = SH.chao(nhom); let n = Math.min(sl || 1, o.con); if (n <= 0) { log('Hôm nay chợ hết hàng loại này.', 'b'); return 0; } { const ly = window.KTE ? KTE.chan() : ''; if (ly) { log('Không bán: ' + ly + '.', 'b'); return 0; } } n = Math.min(n, Math.floor(S.bac / o.gia)); if (n <= 0) { log(`Không đủ bạc (${o.gia} bạc/cái).`, 'b'); return 0; }
+    const o = SH.chao(nhom); let n = Math.min(sl || 1, Math.floor(o.con + 1e-6)); if (n <= 0) { log('Hôm nay chợ hết hàng loại này.', 'b'); return 0; } { const ly = window.KTE ? KTE.chan() : ''; if (ly) { log('Không bán: ' + ly + '.', 'b'); return 0; } } n = Math.min(n, Math.floor(S.bac / o.gia)); if (n <= 0) { log(`Không đủ bạc (${o.gia} bạc/cái).`, 'b'); return 0; }
     S.bac -= n * o.gia; SH.chuY(Math.min(30, n * o.gia / CF.chuMua) * (window.TP ? TP.fx('tradeWatch') : 1)); themVat(o.ten, n); S.muaNgay = S.muaNgay || {}; const k = S.node + '|' + nhom + '|' + S.ngay; S.muaNgay[k] = (S.muaNgay[k] || 0) + n; log(`Mua ${o.ten} x${n * soMon(o.ten)} (${tien(n * o.gia)}).`, 'g'); return n;
   };
   // mua lẻ: n món của loại chợ đang bán, giá theo món
   const soMon = ten => (window.LO ? LO.so(ten) : 1), tien = x => (window.LO ? LO.tien(x) : x + ' bạc');
   SH.muaLe = (nhom, so) => {
     const o = SH.chao(nhom), L = soMon(o.ten); if (L === 1) return SH.mua(nhom, so);
-    const gia = LO.tron(o.gia / L * so); if (o.con <= 0) { log('Hôm nay chợ hết hàng loại này.', 'b'); return 0; } if (S.bac < gia) { log(`Không đủ bạc (${tien(gia)}).`, 'b'); return 0; } { const ly = window.KTE ? KTE.chan() : ''; if (ly) { log('Không bán: ' + ly + '.', 'b'); return 0; } }
-    S.bac = LO.tron(S.bac - gia); const bo = LO.dong(S, o.ten, so); if (bo) themVat(o.ten, bo); log(`Mua ${o.ten} x${so} (${tien(gia)}).`, 'g'); return so;
+    const gia = LO.tron(o.gia / L * so); if (o.con * L < so - 1e-6) { log('Hôm nay chợ hết hàng loại này.', 'b'); return 0; } if (window.HTR && ((S.le || {})[o.ten] || 0) + so >= L && HTR.cho(o.ten) < 1) { log('Túi đã đầy.', 'b'); return 0; } if (S.bac < gia) { log(`Không đủ bạc (${tien(gia)}).`, 'b'); return 0; } { const ly = window.KTE ? KTE.chan() : ''; if (ly) { log('Không bán: ' + ly + '.', 'b'); return 0; } }
+    S.bac = LO.tron(S.bac - gia); SH.chuY(Math.min(30, gia / CF.chuMua) * (window.TP ? TP.fx('tradeWatch') : 1)); S.muaNgay = S.muaNgay || {}; { const k = S.node + '|' + nhom + '|' + S.ngay; S.muaNgay[k] = (S.muaNgay[k] || 0) + so / L; } const bo = LO.dong(S, o.ten, so); if (bo) themVat(o.ten, bo); log(`Mua ${o.ten} x${so} (${tien(gia)}).`, 'g'); return so;
   };
   const gtri = SH.gtri = ten => { for (const k of Object.keys(DATA.nguyen_lieu)) { if (DATA.nguyen_lieu[k].indexOf(ten) >= 0) { const d = +k.split('|')[1]; return Math.round(DATA.gia_base[d] * CF.nl * CF.nlBan); } } return 0; };
   SH.laNL = ten => gtri(ten) > 0;

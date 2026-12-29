@@ -329,3 +329,5 @@ Cách chạy: `node tools/test/ca.js chianho ?dd=1 0`.
 | Nhấn giữ một ô, tích thêm, bấm «Bán n ô đã chọn» | Bán hết số của các ô đã tích | ✅ bấm trên màn (nhấn giữ giả lập bằng sự kiện; điện thoại thật ⬜) |
 | Bán 1 món giá lẻ | Nhận đúng số đồng | ✅ ca chianho |
 | Mua 1 món | Không tốn tinh lực | ✅ |
+| Ở chợ bấm «Mua đồ», bấm một món, gõ 25, Enter | Túi thêm 25 món, trả đúng giá, hàng chợ bớt 25 | ✅ bấm trên màn, ca chianho |
+| Gõ số lớn hơn số còn | Chỉ mua được số còn lại | ✅ ca chianho |

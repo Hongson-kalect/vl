@@ -51,6 +51,23 @@
   // mua, bán đồ không tốn tinh lực (người làm game 2026-12-29)
   const KHONG_TON = /^(ban_nl|mua|mua_duoc|mua_khoang3?|le_duoc_lieu|le_khoang|hd_cai_trang)$/;
   if (typeof DD_ACT !== 'undefined') DD_ACT.forEach(a => { if (KHONG_TON.test(a.k)) a.gio = 0; });
+  // ---------- màn mua: gộp các nút mua của một nơi thành một màn, bấm món → chọn số (để trống = tối đa) ----------
+  const NHOM = { thuoc: ['mua'], duoc_lieu: ['mua_duoc', 'le_duoc_lieu'], khoang: ['mua_khoang', 'mua_khoang3', 'le_khoang'] };
+  const giaThuoc = () => (window.KTE ? Math.max(1, Math.round(KTE.gia('dan_hoi_hp', 1) * (window.TP ? TP.fx('potMul') : 1))) : Math.round(DATA.gia_base[dai(S.nac)] * 0.01) + 5);
+  const act = k => (typeof DD_ACT !== 'undefined' ? DD_ACT.find(x => x.k === k) : null);
+  BM.hang = d => Object.keys(NHOM).filter(n => NHOM[n].some(k => { const a = act(k); return a && a.ok(d); })).map(n => {
+    let ten = 'Thuốc cầm máu', gia = giaThuoc(), con = Infinity, k = 1;
+    if (n !== 'thuoc') { const o = SH.chao(n); ten = o.ten; k = L(ten); gia = o.gia / k; con = Math.floor(o.con * k + 1e-6); }
+    let max = Math.max(0, Math.min(con, Math.floor(S.bac / gia + 1e-6)));
+    if (window.HTR) max = Math.min(max, HTR.cho(ten) * k + Math.max(0, k - 1 - le(ten)));   // sức chứa túi
+    return { nhom: n, ten, gia, con, max };
+  });
+  BM.mua = (d, nhom, so) => {
+    const v = BM.hang(d).find(x => x.nhom === nhom); if (!v) return 0; so = Math.max(0, Math.min(v.max, Math.floor(so))); if (!so) return 0;
+    if (nhom === 'thuoc') { const a = act('mua'); let n = 0; while (n < so) { const b = S.bac; a.run(d); if (!(S.bac < b)) break; n++; } return n; }
+    const k = L(v.ten), bo = Math.floor(so / k), x = so - bo * k;
+    if (bo) SH.mua(nhom, bo); if (x) SH.muaLe(nhom, x); return so;
+  };
   if (typeof document === 'undefined' || !document.body) return;
 
   const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -94,6 +111,28 @@
     });
     ve();
   };
+  const veMua = d => {
+    const ds = BM.hang(d), h = hoi != null && ds[hoi];
+    const o = ds.map((v, i) => `<button class="bm-o" data-i="${i}" ${v.max ? '' : 'disabled'} title="${esc(v.ten)}">${anh(v) ? `<img src="${anh(v)}" alt="">` : ''}<em>${esc(v.ten)}</em><b>${v.con === Infinity ? '' : v.con}</b><i>${esc(tien(Math.round(v.gia * 100) / 100))}</i></button>`).join('');
+    goc.innerHTML = `<div class="bm-hop"><div class="bm-dau"><b>${esc(t('mua_tieu'))}</b><span>${esc(tien(S.bac))}</span><button data-bm="dong">${esc(t('dong'))}</button></div>
+      <p class="bm-goi">${esc(t('mua_goi'))}</p><div class="bm-luoi">${o}</div>
+      ${h ? `<div class="bm-hoi"><div><b>${esc(h.ten)}</b><small>${esc(t('mua_gia', { tien: tien(Math.round(h.gia * 100) / 100), max: h.max }))}</small><input type="number" min="1" max="${h.max}" placeholder="${h.max}" inputmode="numeric"><button data-bm="ok">${esc(t('mua'))}</button><button data-bm="thoi">${esc(t('thoi'))}</button></div></div>` : ''}</div>`;
+    const bam = k => {
+      if (k === 'dong') return dong();
+      if (k === 'ok') { const v = goc.querySelector('input').value, i = hoi; hoi = null; if (BM.mua(d, BM.hang(d)[i].nhom, v === '' ? BM.hang(d)[i].max : +v || 0)) { if (typeof render === 'function') render(); if (typeof luu === 'function') luu(); } }
+      if (k === 'thoi') hoi = null;
+      veMua(d);
+    };
+    goc.onclick = e => { e.stopPropagation(); const n = e.target.closest('[data-bm]'); if (n) return bam(n.dataset.bm); const b = e.target.closest('.bm-o'); if (b && !b.disabled) { hoi = +b.dataset.i; veMua(d); } };
+    const inp = goc.querySelector('input'); if (inp) { inp.focus(); inp.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') bam('ok'); if (e.key === 'Escape') bam('thoi'); }; }
+  };
+  BM.moMua = d => { dong(); goc = document.createElement('div'); goc.id = 'banman'; document.body.appendChild(goc); veMua(d); };
+  const tuDong = () => /[?&]bot=/.test(location.search) || (window.TG && TG.ngam) || navigator.webdriver;
+  const GOP = Object.values(NHOM).flat();
+  if (typeof DD_ACT !== 'undefined' && window.ddActs) {
+    DD_ACT.push({ k: 'mua_man', gio: 0, ok: d => !tuDong() && GOP.some(k => { const a = act(k); return a && a.ok(d); }), label: () => t('mua_tieu'), tip: '', run: d => BM.moMua(d) });
+    const a0 = window.ddActs; window.ddActs = ddActs = cur => { const r = a0(cur); return tuDong() ? r : r.filter(x => !GOP.includes(x.k)); };   // nút lẻ ẩn khỏi màn, luật và bot vẫn dùng như cũ
+  }
   const css = document.createElement('style');
   css.textContent = `#banman{position:fixed;inset:0;z-index:9000;background:#0008;display:flex;align-items:center;justify-content:center}
 #banman .bm-hop{position:relative;width:min(560px,94vw);max-height:86vh;display:flex;flex-direction:column;background:#f4ecd8;color:#2a2219;border:2px solid #6b4a2b;border-radius:12px;padding:12px}
@@ -106,6 +145,7 @@
 #banman .bm-o img{width:32px;height:32px;object-fit:contain;margin-top:-8px;pointer-events:none}
 #banman .bm-o em{position:absolute;left:2px;right:2px;bottom:2px;font-style:normal;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #banman .bm-o b{position:absolute;right:4px;top:2px;font-size:11px}#banman .bm-o u{position:absolute;left:4px;top:0;text-decoration:none;font-size:16px}
+#banman .bm-o i{position:absolute;left:3px;top:2px;font-style:normal;font-size:10px;opacity:.75}
 #banman .bm-chan{margin-top:8px;text-align:right}
 #banman .bm-hoi{position:absolute;inset:0;background:#0006;display:flex;align-items:center;justify-content:center;border-radius:10px}
 #banman .bm-hoi>div{background:#f4ecd8;border:2px solid #6b4a2b;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:200px}

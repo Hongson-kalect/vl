@@ -115,3 +115,8 @@ Như bãi, thay «đang còn» bằng trữ lượng mỏ. Mỏ không mọc l�
 - Mua và bán đồ không tốn tinh lực (mua lẻ, mua lô, mua thuốc, khoáng liệu, áo cải trang, bán nguyên liệu). Mua tin giữ nguyên.
 - Món lẻ bán ra trả đúng tới đồng (trước làm tròn lên bạc).
 
+## 15. Màn mua (2026-12-29)
+
+- Ở mỗi nơi bán, các nút mua lẻ / mua lô / mua thuốc gộp thành một nút «Mua đồ»: bấm món → chọn số (để trống = tối đa theo bạc, hàng chợ, sức chứa túi). Bot và phần mô phỏng vẫn dùng các hành động cũ.
+- Sửa lỗi: mua lẻ trước đây không trừ vào số hàng chợ có trong ngày và không gây chú ý; nay tính như mua lô.
+

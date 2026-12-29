@@ -581,7 +581,14 @@ const CA = {
     L.bot(ten, 40, mau); y('dùng 40 món thì còn đúng 5', (S.tui[ten] || 0) * 20 + (S.le[ten] || 0) === 5, [S.tui[ten] || 0, S.le[ten] || 0]);
     y('tiền hiện theo vàng, bạc, đồng', L.tien(0.5) === '50 đồng' && L.tien(121.2) === '1 vàng 21 bạc 20 đồng', [L.tien(0.5), L.tien(121.2)]);
     { const SH_ = G('window.SH'); S.tui = {}; S.le = {}; S.bac = 1000; const o = SH_.chao('duoc_lieu'), so = L.so(o.ten); if (so > 1 && o.con > 0) { SH_.muaLe('duoc_lieu', 1); y('mua lẻ một món, trả đúng giá một món', S.le[o.ten] === 1 && Math.abs(1000 - S.bac - L.tron(o.gia / so)) < 0.001, [o.ten, o.gia, S.bac]); } }
-    { const BM = G('window.BAN_MAN'); y('có màn bán', !!BM); y('mua, bán đồ không tốn tinh lực', G('DD_ACT').filter(a => /^(ban_nl|mua|mua_duoc|mua_khoang3?|le_duoc_lieu|le_khoang|hd_cai_trang)$/.test(a.k)).every(a => !a.gio)); if (BM) {
+    { const BM = G('window.BAN_MAN'); y('có màn bán', !!BM); { const d = { id: 'phuong_thi', nhom: 'hd', ten: 'thử' }; S.bac = 1000; S.tui = {}; S.le = {}; S.tuiMau = {}; S.muaNgay = {};
+        const h = BM.hang(d), v = h.find(x => x.nhom === 'duoc_lieu');
+        y('màn mua có thuốc, dược liệu, khoáng liệu', h.length === 3, h.map(x => [x.nhom, x.max]));
+        const k = G('LO').so(v.ten), co = () => (S.tui[v.ten] || 0) * k + (S.le[v.ten] || 0), b = S.bac; BM.mua(d, 'duoc_lieu', 27);
+        const sau = BM.hang(d).find(x => x.nhom === 'duoc_lieu');
+        y('mua 27 món: túi thêm 27, trả đúng giá, hàng chợ bớt 27', co() === 27 && Math.abs(b - S.bac - v.gia * 27) < 0.05 && v.con - sau.con === 27, [co(), b - S.bac, v.gia * 27, v.con, sau.con]);
+        BM.mua(d, 'duoc_lieu', 99999); y('mua quá số chợ có thì chỉ được số còn lại', co() === v.con && BM.hang(d).find(x => x.nhom === 'duoc_lieu').max === 0, [co(), v.con]); }
+      y('mua, bán đồ không tốn tinh lực', G('DD_ACT').filter(a => /^(ban_nl|mua|mua_duoc|mua_khoang3?|le_duoc_lieu|le_khoang|hd_cai_trang)$/.test(a.k)).every(a => !a.gio)); if (BM) {
       S.tui = {}; S.le = {}; S.tuiMau = {}; S.bac = 0; themVat(ten, 3); S.le[ten] = 5; const m = BM.ds().find(o => o.ten === ten);
       y('ô bán ghi số món gồm cả món lẻ', !!m && m.max === 65, m && m.max);
       S.tgx && Object.values(S.tgx.tl).forEach(s => { s.bac = 1e6; }); S.quyTT = 1e6; S.kho = {}; S.chung = {};

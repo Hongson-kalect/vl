@@ -1562,6 +1562,10 @@
     "ban.ban_chon": "Bán {n} ô đã chọn (khoảng {tien})",
     "ban.gia": "Giá thu khoảng {tien} một món",
     "ban.ban": "Bán",
-    "ban.thoi": "Thôi"
+    "ban.thoi": "Thôi",
+    "ban.mua_tieu": "Mua đồ",
+    "ban.mua_goi": "Bấm một món để chọn số lượng.",
+    "ban.mua_gia": "{tien} một món, mua được tối đa {max}",
+    "ban.mua": "Mua"
   }
 }
