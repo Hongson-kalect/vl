@@ -34,11 +34,11 @@
   const khoTa = k => Object.keys(S.thanh_vien || {}).filter(x => S.thanh_vien[x]).map(x => TNGO.kho(S, x, k)).filter(Boolean).sort((a, b) => (a.vi ? 1 : 0) - (b.vi ? 1 : 0) || a.diem - b.diem)[0] || null;
   TNGO.doiNg = id => {
     const r = BCP.xet(S, id), x = r && r.ke && !r.tn && !r.loi && !r.het ? khoTa(r.k) : null; if (!x || x.vi) return false;
-    TNGO.layKho(S, x); themVat(x.m.ten, x.m.so); log(t('doi_xong', { so: x.diem, mon: `${x.m.ten} ×${x.m.so}`, tl: FACT(x.tl) }), 'g'); return true;
+    TNGO.layKho(S, x); themVat(x.m.ten, x.m.so); log(t('doi_xong', { so: x.diem, mon: `${x.m.ten} ×${slMon(x.m.ten, x.m.so)}`, tl: FACT(x.tl) }), 'g'); return true;
   };
   const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   BCP.htmlKho = r => { if (r.tn || r.loi || r.het) return ''; const x = khoTa(r.k); if (!x) return ''; const vi = x.vi === 'suat' ? LOI.t('kho.vi.suat') : x.vi === 'diem' ? LOI.t('kho.vi.diem', { so: x.diem }) : x.vi ? t('het_' + (x.loai === 'lech' ? 'lech' : 'hop')) : '';
-    return ` · <button class="u-btn" data-bck="${esc(r.k.id)}" ${vi || !r.ke ? 'disabled' : ''}>${esc(t('nut', { mon: `${x.m.ten} ×${x.m.so}`, so: x.diem }))}</button> <span class="m">${esc([x.loai === 'thuong' ? '' : t(x.loai), vi].filter(Boolean).join(' '))}</span>`; };
+    return ` · <button class="u-btn" data-bck="${esc(r.k.id)}" ${vi || !r.ke ? 'disabled' : ''}>${esc(t('nut', { mon: `${x.m.ten} ×${slMon(x.m.ten, x.m.so)}`, so: x.diem }))}</button> <span class="m">${esc([x.loai === 'thuong' ? '' : t(x.loai), vi].filter(Boolean).join(' '))}</span>`; };
   const g0 = BCP.gan; BCP.gan = (nt, ve) => { g0(nt, ve); nt.querySelectorAll('[data-bck]').forEach(b => { b.onclick = () => { TNGO.doiNg(b.getAttribute('data-bck')); ve(); }; }); };
   if (window.TLV && window.NTL) { const d0 = TLV.dong; TLV.dong = k => { const r = d0(k), c = NTL.chuTu(k); return r && c.length ? r + ' ' + t('dong', { he: c.map(x => (x === 'vo' ? t('vo') : NV.TEN_TC[x] || x)).join(', ') }) : r; }; }
 

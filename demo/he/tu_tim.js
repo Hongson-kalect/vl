@@ -114,7 +114,7 @@
     let daLay = false; if (window.BAI && BAI.co(o[0])) { daLay = true; ra.length = 0; BAI.lay(o[0], BAI.luongNg(o[0]), S).forEach(z => { const bo = BAI.vaoTui(z).n; for (let i = 0; i < bo; i++) ra.push([NL[z.id], z.id]); }); }   // bãi có tồn (193): chỉ được thứ đang có
     const lay = daLay ? ra : ra.slice(0, 2); lay.forEach(([n]) => themVat(n.t, 1)); if (window.TNKT && !daLay) o.slice(0, 1).forEach(TNKT.lay);
     if (ra.some(([n]) => n.g === 'yeu_thu') && rk('yt') < CF.nguyYt) { S.hp = Math.max(1, Math.round(S.hp * 0.75)); log('Yêu thú phản công, bạn bị thương nhẹ.', 'b'); }
-    log(lay.length ? `Bạn mang về: ${Object.entries(lay.reduce((a, x) => (a[x[0].t] = (a[x[0].t] || 0) + 1, a), {})).map(([ten, so]) => `${so} ${ten}`).join(', ')}.` : 'Bạn đi cả buổi, tay trắng.', lay.length ? 'g' : 'm'); dem('ng_hai'); return true;
+    log(lay.length ? `Bạn mang về: ${Object.entries(lay.reduce((a, x) => (a[x[0].t] = (a[x[0].t] || 0) + 1, a), {})).map(([ten, so]) => `${slMon(ten, so)} ${ten}`).join(', ')}.` : 'Bạn đi cả buổi, tay trắng.', lay.length ? 'g' : 'm'); dem('ng_hai'); return true;
   };
   const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const dh = DP.htmlDaoTu; if (dh) DP.htmlDaoTu = function () {

@@ -69,6 +69,7 @@
     const d = GC.dai(S.nac), g = window.KB && KB.canGiu ? KB.canGiu() : new Set(), L = Object.keys(S.tui).filter(t => { const v = S.tui[t] > 0 && KTE.vat(t); return v && v.nhom === 'duoc_lieu' && v.d >= d && !(giu && g.has(t)); });
     return L.sort((a, b) => g.has(a) - g.has(b) || KTE.giaVat(a) - KTE.giaVat(b));
   };
+  const monNop = n => n * (window.LO ? LO.CF.so : 1);   // việc nộp dược liệu đếm theo đơn vị: hiện ra theo món
   NVC.soDuoc = giu => NVC.duoc(giu).reduce((s, t) => s + S.tui[t], 0);
   NVC.tran = k => { const tr = k === 'san_trum'; return { kho: tr ? 'kho' : 'vua', ten: CF.viec[k].dich, lv: Math.min(18, S.nac + (tr ? 1 : 0)), loai: k === 'san_thu' || tr ? 'yeu_thu' : 'nguoi' }; };
   NVC.lamNg = k => {
@@ -77,12 +78,12 @@
     if (da.k[k] || !conSuat(S.node)) { log('Tháng này không còn việc đó.', 'b'); return false; }
     const tien = NVC.tien(S.nac, k), phi = Math.round(GC.T(d) * (v.phi || 0));
     if (S.bac < phi) { log('Không đủ bạc đóng phí (' + phi + ').', 'b'); return false; }
-    if (v.nop && NVC.soDuoc() < v.nop) { log(LOI.t('bang.hai.thieu', { viec: v.ten, so: v.nop, co: NVC.soDuoc() }), 'b'); return false; }
+    if (v.nop && NVC.soDuoc() < v.nop) { log(LOI.t('bang.hai.thieu', { viec: v.ten, so: monNop(v.nop), co: monNop(NVC.soDuoc()) }), 'b'); return false; }
     if (!coTien(S.node, tien)) { log('Người thuê ở đây hết tiền trả.', 'b'); return false; }
     if (v.dich && typeof ddHP === 'function' && !ddHP()) { log('Khí huyết dưới 50%: không nên liều.', 'b'); return false; }
     da.k[k] = 1; const q = dauThang(); q.da[S.node] = (q.da[S.node] || 0) + 1; S.viecThang = TH.idx();
     if (phi) { S.bac -= phi; if (window.QT) QT.thu(S.node, phi); else q.quy += phi; }
-    if (v.nop) { let c = v.nop; const ds = []; for (const t of NVC.duoc()) { const n = Math.min(c, S.tui[t]); if (!n) break; themVat(t, -n); c -= n; ds.push(t + ' x' + n); } log(LOI.t('bang.hai.nop', { ds: ds.join(', ') }), 'm'); }
+    if (v.nop) { let c = v.nop; const ds = []; for (const t of NVC.duoc()) { const n = Math.min(c, S.tui[t]); if (!n) break; themVat(t, -n); c -= n; ds.push(t + ' x' + slMon(t, n)); } log(LOI.t('bang.hai.nop', { ds: ds.join(', ') }), 'm'); }
     let thang = true;
     if (v.dich) { const z = NVC.tran(k), r = battle(z.kho, z.ten, z.lv, { loai: z.loai }); thang = !!(r && r.win); }
     if (thang) { const x = chi(S.node, tien); S.bac += x; if (typeof ddLoot === 'function' && (k === 'san_thu' || k === 'san_trum')) ddLoot('yeu_thu', 'Xẻ ' + v.dich.toLowerCase()); log('Xong việc «' + v.ten + '»: +' + x + ' bạc.', 'g'); }
@@ -92,7 +93,7 @@
   NVC.html = () => {
     const d = GC.dai(S.nac), da = S.nvcNg && S.nvcNg.m === TH.idx() ? S.nvcNg.k : {};
     return '<h3>Việc theo cảnh giới</h3>' + Object.entries(CF.viec).filter(([, v]) => v.dai <= d).map(([k, v]) =>
-      '<div style="margin:5px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px"><b>' + v.ten + '</b> <span class="m">~' + NVC.tien(S.nac, k) + ' bạc' + (v.phi ? ', phí ' + Math.round(GC.T(d) * v.phi) : '') + (v.chet ? ', nguy hiểm tính mạng' : '') + (v.nop ? ', ' + LOI.t('bang.hai.can', { so: v.nop, co: NVC.soDuoc() }) : '') + '</span> ' +
+      '<div style="margin:5px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px"><b>' + v.ten + '</b> <span class="m">~' + NVC.tien(S.nac, k) + ' bạc' + (v.phi ? ', phí ' + Math.round(GC.T(d) * v.phi) : '') + (v.chet ? ', nguy hiểm tính mạng' : '') + (v.nop ? ', ' + LOI.t('bang.hai.can', { so: monNop(v.nop), co: monNop(NVC.soDuoc()) }) : '') + '</span> ' +
       (da[k] ? '<span class="m">— đã làm tháng này</span>' : '<button class="u-btn" data-nvc="' + k + '">Làm</button>') + '</div>').join('');
   };
   const boc = b => {

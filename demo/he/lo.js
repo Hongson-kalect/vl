@@ -17,6 +17,7 @@
   LO.bot = (ten, so, mau) => { const L = LO.so(ten), co = le(S)[ten] || 0, bo = Math.max(0, Math.ceil((so - co) / L)), con = co + bo * L - so; if (bo) themVat(ten, -bo, mau); if (con) S.le[ten] = con; else delete S.le[ten]; };
   // số món hiện ra: đang có trọn so đơn vị (và món lẻ của người chơi)
   LO.dem = (ten, so) => so * LO.so(ten) + ((S.le || {})[ten] || 0);
+  LO.mon = (ten, n) => n * LO.so(ten);   // một lô n đơn vị là bao nhiêu món
   LO.chu = (ten, so) => 'x' + LO.dem(ten, so);
   // tiền: 1 vàng = 100 bạc, 1 bạc = 100 đồng; bên trong vẫn một số bạc, lẻ tới đồng
   LO.tron = x => Math.round(x * 100) / 100;

@@ -38,7 +38,7 @@
       const d = x.v, bai = window.BAI && BAI.co(d);
       if (bai) {
         const quy = BAI.quy(d), thuong = BAI.mon(d).filter(([m]) => !['hiem', 'ky_tran'].includes(TN.nl[m].h)).sort((a, b) => b[1] - a[1]).slice(0, 4);
-        h += muc('tai_nguyen', dong(LOI.t('bai.ton', { con: BAI.ton(d) })) + `<div class="mon">${quy.slice(0, 4).map(q => oMon(q.id, true, t('con', { con: q.con }))).join('')}${thuong.map(([m]) => oMon(m)).join('')}</div>`);
+        h += muc('tai_nguyen', dong(LOI.t('bai.ton', { con: BAI.tonMon(d) })) + `<div class="mon">${quy.slice(0, 4).map(q => oMon(q.id, true, t('con', { con: q.con }))).join('')}${thuong.map(([m]) => oMon(m)).join('')}</div>`);
         const n = BAI.nguy(d) - 0.5; h += muc('nguy', dong(t('nguy.' + (n > 0.55 ? 2 : n > 0.2 ? 1 : 0)), n > 0.55));
         h += muc('chu', OCH.moTa(x).slice(1, 2).map(z => dong(z.t, z.canh)).join(''));
       } else h += muc('o_day', OCH.moTa(x).map(z => dong(z.t, z.canh)).join(''));

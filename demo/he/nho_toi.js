@@ -59,8 +59,8 @@
     },
     kiem_do: (p, o) => {
       const m = monCan(p); Object.assign(o, { mon: m.ten, so: m.so, gia: m.gia, la: !than(p) });
-      return [`${p.ten} ${o.la ? 'nghe tiếng bạn hay giúp người, tìm tới' : 'ghé qua'}: «Ta đang cần ${m.so} ${m.ten}. Kiếm giúp được thì ta trả ${m.gia} bạc.»`,
-        [opt('nhan', 'Nhận lời', `cọc ${Math.round(m.gia * CF.coc)} bạc · đang có ${S.tui[m.ten] || 0}/${m.so} · hạn ${CF.han} tháng`), opt('tu_choi', 'Từ chối')]];
+      return [`${p.ten} ${o.la ? 'nghe tiếng bạn hay giúp người, tìm tới' : 'ghé qua'}: «Ta đang cần ${slMon(m.ten, m.so)} ${m.ten}. Kiếm giúp được thì ta trả ${m.gia} bạc.»`,
+        [opt('nhan', 'Nhận lời', `cọc ${Math.round(m.gia * CF.coc)} bạc · đang có ${slTui(m.ten)}/${slMon(m.ten, m.so)} · hạn ${CF.han} tháng`), opt('tu_choi', 'Từ chối')]];
     },
     ru_san: (p, o) => {
       const z = vungThu(); o.noi = z.id; o.la = !than(p);
@@ -87,7 +87,7 @@
       daGap(p);
       if (id !== 'nhan') return tuChoi(p, a);
       const coc = nhanCoc(p, a); ds().push({ loai: 'do', npc: p.id, mon: a.mon, so: a.so, gia: a.gia, coc, han: S.ngay + SU.MO(CF.han) });
-      return `Bạn nhận lời tìm ${a.so} ${a.mon}, cầm ${coc} bạc đặt cọc.`;
+      return `Bạn nhận lời tìm ${slMon(a.mon, a.so)} ${a.mon}, cầm ${coc} bạc đặt cọc.`;
     },
     ru_san: (id, p, a) => {
       daGap(p);
@@ -102,7 +102,7 @@
   const xong = v => {
     const p = NPCS[v.npc], X = NPCS[v.x], tra = Math.min(Math.round(p.bac || 0), v.gia - v.coc);
     p.bac = (p.bac || 0) - tra; S.bac += tra; hc(p, CF.xong); if (window.TQ && TQ.an) TQ.an(p, CF.anViec, 'bạn làm xong việc họ nhờ');   // N14d: ơn để họ đáp lại
-    log(`Việc ${p.ten} nhờ đã xong${X ? ` (${X.ten} bị đánh bại)` : ` (giao ${v.so} ${v.mon})`}: nhận ${tra} bạc${tra < v.gia - v.coc ? ' — họ không đủ trả hết' : ''}.`, 'g');
+    log(`Việc ${p.ten} nhờ đã xong${X ? ` (${X.ten} bị đánh bại)` : ` (giao ${slMon(v.mon, v.so)} ${v.mon})`}: nhận ${tra} bạc${tra < v.gia - v.coc ? ' — họ không đủ trả hết' : ''}.`, 'g');
   };
   const b0 = window.battle;
   // trận với thú khi có bạn săn đi cùng: không giảm thú, chỉ báo cho trận biết ai tham chiến (o.dongDoi); thắng đủ trận ở đúng vùng là xong
@@ -128,7 +128,7 @@
   NTD.html = () => {
     const L = S.nhotoi || []; if (!L.length) return '';
     const con = v => `còn ${Math.max(0, Math.ceil((v.han - S.ngay) / SU.MO(1)))} tháng`, ten = i => NPCS[i].ten;
-    return '<h3>Đã nhận lời</h3>' + L.map((v, i) => v.loai === 'do' ? `<p>Kiếm ${v.so} ${v.mon} (đang có ${S.tui[v.mon] || 0}) cho ${ten(v.npc)} ở ${noi(NPCS[v.npc])} · còn ${v.gia - v.coc} bạc · ${con(v)} ${NTD.duocGiao(v) ? `<button class="u-btn" data-giao="${i}">Giao</button>` : ''}</p>`
+    return '<h3>Đã nhận lời</h3>' + L.map((v, i) => v.loai === 'do' ? `<p>Kiếm ${slMon(v.mon, v.so)} ${v.mon} (đang có ${slTui(v.mon)}) cho ${ten(v.npc)} ở ${noi(NPCS[v.npc])} · còn ${v.gia - v.coc} bạc · ${con(v)} ${NTD.duocGiao(v) ? `<button class="u-btn" data-giao="${i}">Giao</button>` : ''}</p>`
       : v.loai === 'san' ? `<p>Đi săn cùng ${ten(v.npc)} ở ${NODE[v.noi].ten} · còn ${v.con} trận · ${con(v)}</p>`
         : `<p>Đánh ${ten(v.x)} (ở ${noi(NPCS[v.x])}) giúp ${ten(v.npc)} · còn ${v.gia - v.coc} bạc · ${con(v)}</p>`).join('');
   };

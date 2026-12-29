@@ -120,3 +120,7 @@ Như bãi, thay «đang còn» bằng trữ lượng mỏ. Mỏ không mọc l�
 - Ở mỗi nơi bán, các nút mua lẻ / mua lô / mua thuốc gộp thành một nút «Mua đồ»: bấm món → chọn số (để trống = tối đa theo bạc, hàng chợ, sức chứa túi). Bot và phần mô phỏng vẫn dùng các hành động cũ.
 - Sửa lỗi: mua lẻ trước đây không trừ vào số hàng chợ có trong ngày và không gây chú ý; nay tính như mua lô.
 
+## 16. Số trên màn đều theo món (2026-12-29)
+
+- Kho vườn, kệ «Chợ nút này», kho nộp tông môn, túi đồ, việc nhờ, nhiệm vụ gom, nộp dược liệu, vật đột phá, nhật ký nhận / lột / nộp / lấy kho: đổi sang số món (`slMon`, `slTui` trong `demo/demo.js`). Luật bên trong không đổi.
+

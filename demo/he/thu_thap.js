@@ -50,7 +50,7 @@
   const nhan = (ra, ghi) => {
     if (!ra.length) return log(`${ghi}: tìm cả buổi không thấy gì đáng kể.`, 'm');
     const gop = {}; ra.forEach(r => { const k = r.ten + '|' + r.mau; (gop[k] = gop[k] || { ten: r.ten, mau: r.mau, n: 0 }).n += r.n; });
-    Object.values(gop).forEach(g => { themVat(g.ten, g.n, g.mau); log(`${ghi}: nhận ${g.ten} x${g.n}${window.HTR && HTR.laNL(g.ten) ? ' (' + HTR.tenMau(g.ten, g.mau) + ')' : ''}.`, 'g'); });
+    Object.values(gop).forEach(g => { themVat(g.ten, g.n, g.mau); log(`${ghi}: nhận ${g.ten} x${slMon(g.ten, g.n)}${window.HTR && HTR.laNL(g.ten) ? ' (' + HTR.tenMau(g.ten, g.mau) + ')' : ''}.`, 'g'); });
   };
   TH.nhan = nhan;
 

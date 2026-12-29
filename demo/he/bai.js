@@ -52,6 +52,8 @@
   };
   const cua = d => so().d[d.id] || (so().d[d.id] = [0, []]);
   BAI.ton = d => { const x = cua(d); return Math.floor(x[0]) + x[1].length; };
+  // hiện ra màn: phần thường tính theo món (202), vật quý đếm cái
+  BAI.tonMon = d => { const x = cua(d), n = (d.nl || [])[0]; return Math.floor(x[0] * (n ? slMon(TN.nl[n[0]].t, 1) : 1) + 1e-6) + x[1].length; };
   BAI.quy = d => cua(d)[1].map(([id, t]) => ({ id, con: CF.tho - (TH.idx() - t) }));
   BAI.du = x => !x || (x.loai !== 'duoc' && x.loai !== 'bao') || !BAI.co(x.v) || BAI.ton(x.v) >= CF.hien;
 

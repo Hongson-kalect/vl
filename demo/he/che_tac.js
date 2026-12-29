@@ -216,14 +216,14 @@
       tit: 'Mua binh khí',
       ve() {
         const d = ddNay(), L = CTC.hangVk(d), ch = window.KTE ? KTE.chan(d) : ''; let dau = '';
-        return `<p class="m">Bạc ${S.bac}. Túi ${HTR.soO()}/${HTR.sucChua()} ô.${ch ? ' <b>Không bán: ' + esc(ch) + '.</b>' : ''}</p>` + (L.map(c => { const n = c.nac_toi_thieu_dung || c.nac_tu || 1, h = c.dai !== dau ? `<h3>Dải ${c.dai}</h3>` : ''; dau = c.dai; return h + hop(`<b>${esc(c.ten)}</b> <span class="m">dùng từ nấc ${n}${S.nac < n ? ' (chưa đủ)' : ''} · đang có ${S.tui[c.ten] || 0}</span><div style="margin-top:4px"><button class="u-btn" data-vk-mua="${esc(c.ten)}"${ch ? ' disabled' : ''}>Mua · ${esc(window.KTE ? KTE.nhanGia(CTC.gia(c.ten, 'trang'), d) : CTC.gia(c.ten, 'trang') + ' bạc')}</button></div>`); }).join('') || '<p class="m">Nơi này không bán binh khí.</p>');
+        return `<p class="m">Bạc ${S.bac}. Túi ${HTR.soO()}/${HTR.sucChua()} ô.${ch ? ' <b>Không bán: ' + esc(ch) + '.</b>' : ''}</p>` + (L.map(c => { const n = c.nac_toi_thieu_dung || c.nac_tu || 1, h = c.dai !== dau ? `<h3>Dải ${c.dai}</h3>` : ''; dau = c.dai; return h + hop(`<b>${esc(c.ten)}</b> <span class="m">dùng từ nấc ${n}${S.nac < n ? ' (chưa đủ)' : ''} · đang có ${slTui(c.ten)}</span><div style="margin-top:4px"><button class="u-btn" data-vk-mua="${esc(c.ten)}"${ch ? ' disabled' : ''}>Mua · ${esc(window.KTE ? KTE.nhanGia(CTC.gia(c.ten, 'trang'), d) : CTC.gia(c.ten, 'trang') + ' bạc')}</button></div>`); }).join('') || '<p class="m">Nơi này không bán binh khí.</p>');
       },
       gan(nt) { gan(nt, U); }
     };
     T.bsp = {
       tit: 'Bán đồ chế tác',
       ve() {
-        const rows = []; Object.keys(S.tui).filter(k => SP[k]).forEach(k => { const b = HTR.bk(k); MAUS.filter(m => b[m] > 0).forEach(m => rows.push(hop(`<b>${esc(k)}</b> <span class="m">${HTR.TEN_MAU[m]} · x${b[m]}</span> <button class="u-btn" data-ct-ban="${esc(k)}" data-mau="${m}">Bán 1 · ${Math.max(1, Math.round(CTC.gia(k, m) * (window.KTE ? KTE.CF.thuMua : 0.5)))} bạc</button>`, m))); });
+        const rows = []; Object.keys(S.tui).filter(k => SP[k]).forEach(k => { const b = HTR.bk(k); MAUS.filter(m => b[m] > 0).forEach(m => rows.push(hop(`<b>${esc(k)}</b> <span class="m">${HTR.TEN_MAU[m]} · x${slMon(k, b[m])}</span> <button class="u-btn" data-ct-ban="${esc(k)}" data-mau="${m}">Bán 1 · ${Math.max(1, Math.round(CTC.gia(k, m) * (window.KTE ? KTE.CF.thuMua : 0.5)))} bạc</button>`, m))); });
         return rows.join('') || '<p class="m">Không có đồ chế tác trong túi.</p>';
       },
       gan(nt) { gan(nt, U); }

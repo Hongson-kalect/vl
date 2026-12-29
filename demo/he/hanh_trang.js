@@ -74,7 +74,7 @@
     if (n > 0) {
       mau = mau || (HTR.tung && HTR.laNL(ten) ? HTR.tungMau(ten) : HTR.mauGoc(ten));
       const m = Math.min(n, HTR.cho(ten, mau));
-      if (m < n && !(window.TG && TG.ngam)) { log(`Túi đầy (${HTR.soO()}/${HTR.sucChua()} ô): bỏ lại ${ten} x${n - m}.`, 'b'); }
+      if (m < n && !(window.TG && TG.ngam)) { log(`Túi đầy (${HTR.soO()}/${HTR.sucChua()} ô): bỏ lại ${ten} x${slMon(ten, n - m)}.`, 'b'); }
       if (m <= 0) return 0; return dat(ten, m, mau);
     }
     return dat(ten, n, mau);
@@ -158,7 +158,7 @@
   HTR.htmlTui = (nutKhac) => {
     const rows = [];
     Object.keys(S.tui).forEach(k => { const b = HTR.bk(k), ms = HTR.MAUS.filter(m => b[m] > 0), coMau = HTR.laNL(k) || (window.CTC && CTC.laSp(k)) || ms.some(m => m !== 'trang');
-      ms.forEach(m => rows.push(`<div class="qty" style="background:${coMau ? HTR.NEN[m] : 'transparent'};border-radius:5px;padding-left:4px"><span>${esc(k)}${coMau ? ` <span class="m">· ${esc(HTR.tenMau(k, m))}</span>` : ''} <b>x${b[m]}</b></span>${(nutKhac && nutKhac(k, m)) || HTR.nutVat(k, m) || '<span class="m">vật phẩm</span>'}</div>`)); });
+      ms.forEach(m => rows.push(`<div class="qty" style="background:${coMau ? HTR.NEN[m] : 'transparent'};border-radius:5px;padding-left:4px"><span>${esc(k)}${coMau ? ` <span class="m">· ${esc(HTR.tenMau(k, m))}</span>` : ''} <b>x${slMon(k, b[m])}</b></span>${(nutKhac && nutKhac(k, m)) || HTR.nutVat(k, m) || '<span class="m">vật phẩm</span>'}</div>`)); });
     return rows.join('') || '<p class="m">Túi trống.</p>';
   };
   HTR.gan = nt => {

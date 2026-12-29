@@ -342,7 +342,7 @@
       else if (DP.ui.mo) {
         const co = DP.danCo(), chon = DP.danHopLe(DP.ui.chon), p = DP.tiLe(chon);
         h += `<div style="padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:rgba(255,250,235,.5)"><b>Chuẩn bị đột phá</b> <span class="m">(tốn ${CF.gioThu} giờ; thất bại có thể bị thương)</span>`;
-        h += co.length ? co.map(x => `<label class="row" style="gap:6px;align-items:center;margin:3px 0"><input type="checkbox" data-dpc="${esc(x.ten)}" ${chon.includes(x.ten) ? 'checked' : ''}> ${esc(x.ten)} <span class="m">×${x.con} (+${pct(CF.dan * heVat(x.ten))}%, tối đa ${CF.danMax} món)</span></label>`).join('') : '<p class="m">Không có vật phẩm hỗ trợ trong túi (mua ở nơi bán thuốc/đan dược).</p>';
+        h += co.length ? co.map(x => `<label class="row" style="gap:6px;align-items:center;margin:3px 0"><input type="checkbox" data-dpc="${esc(x.ten)}" ${chon.includes(x.ten) ? 'checked' : ''}> ${esc(x.ten)} <span class="m">×${slMon(x.ten, x.con)} (+${pct(CF.dan * heVat(x.ten))}%, tối đa ${CF.danMax} món)</span></label>`).join('') : '<p class="m">Không có vật phẩm hỗ trợ trong túi (mua ở nơi bán thuốc/đan dược).</p>';
         h += `<p style="margin:4px 0">Tỉ lệ thành công: <b>${DP.tiLeChu(p, o.biet >= CF.bietToiDa)}</b></p><div class="row"><button class="u-btn son" id="dp_ok">Xác nhận đột phá</button><button class="u-btn" data-dp="x">Huỷ</button></div></div>`;
       }
       return h;
@@ -398,7 +398,7 @@
         ve() {
           const dk = DP.dk(); if (!dk) return '<p class="m">Bạn đã ở cảnh giới cao nhất.</p>';
           let h = `<p class="m">Lên ${esc(tenNac(S.nac + 1))}: món có ★ hỗ trợ trực tiếp. Bạc ${S.bac}.</p>`; const viCho = window.CHD ? CHD.vi(S.node, dai(S.nac + 1)) : ''; if (viCho) h += `<p class="m">${esc(viCho)}</p>`;
-          DP.hangThuoc().forEach(it => { h += `<div style="margin:5px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:rgba(255,250,235,.5)"><b>${it.sao ? '★ ' : ''}${esc(it.ten)}</b> <span class="m">${esc(LOAI[it.loai] || it.loai)} · ${esc(it.do_hiem)} · có ${S.tui[it.ten] || 0}</span><div class="m">${esc(it.tac_dung || '')}</div><div class="row" style="margin-top:4px"><button class="u-btn son" data-dpm="${it.id}" ${S.bac < it.gia ? 'disabled' : ''}>Mua ${it.gia} bạc</button></div></div>`; });
+          DP.hangThuoc().forEach(it => { h += `<div style="margin:5px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:rgba(255,250,235,.5)"><b>${it.sao ? '★ ' : ''}${esc(it.ten)}</b> <span class="m">${esc(LOAI[it.loai] || it.loai)} · ${esc(it.do_hiem)} · có ${slTui(it.ten)}</span><div class="m">${esc(it.tac_dung || '')}</div><div class="row" style="margin-top:4px"><button class="u-btn son" data-dpm="${it.id}" ${S.bac < it.gia ? 'disabled' : ''}>Mua ${it.gia} bạc</button></div></div>`; });
           return h;
         },
         gan(nt) { nt.querySelectorAll('[data-dpm]').forEach(b => b.onclick = () => { DP.mua(b.dataset.dpm); render(); U.ngan.ve(); }); }

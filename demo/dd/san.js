@@ -9,7 +9,7 @@
   SAN.thuO = (z, dd) => z.loai_thu.filter(t => (t.o || []).includes(dd));
   const roi = sp => {
     if (!sp.roi) { const ds = (DATA.nguyen_lieu['yeu_thu|1'] || []).filter(t => t.includes(sp.ten)), ra = ds.length ? ds : [nlName('yeu_thu', 1)]; ra.forEach(t => themVat(t, 1)); return log(`Lột được ${ra.join(', ')}.`, 'g'); }
-    const ra = []; sp.roi.forEach(([ten, chac, them]) => { const n = chac + (them && rnd() < 0.5 ? 1 : 0); if (n) { themVat(ten, n); ra.push(ten + ' x' + n); } }); log(`Lột được ${ra.join(', ')}.`, 'g');
+    const ra = []; sp.roi.forEach(([ten, chac, them]) => { const n = chac + (them && rnd() < 0.5 ? 1 : 0); if (n) { themVat(ten, n); ra.push(ten + ' x' + slMon(ten, n)); } }); log(`Lột được ${ra.join(', ')}.`, 'g');
   };
   SAN.danh = (sp, kho) => {
     log(`Gặp ${sp.ten} (${sp.da ? 'dã thú' : 'hung thú bậc ' + sp.bac}, nấc ${sp.nac}).`, 'm');

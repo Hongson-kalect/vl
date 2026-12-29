@@ -50,7 +50,7 @@
     else {
       const t = (NODE[S.node] || {}).tier || 'T4', dk = Math.min(dai(window.KTE ? KTE.CF.tranNac[t] || 5 : 5), window.DN ? DN.tranDai(S.node) : 5), ks = Object.keys(DATA.nguyen_lieu).filter(x => /^(duoc_lieu|khoang|yeu_thu)\|/.test(x) && +x.split('|')[1] <= dk);
       const nh = ks[Math.floor(rnd() * ks.length)], L = DATA.nguyen_lieu[nh], ten = L[Math.floor(rnd() * L.length)], so = CF.nlSo[0] + Math.floor(rnd() * (CF.nlSo[1] - CF.nlSo[0] + 1));
-      m = { loai: 'nguyen_lieu', kho: 'de', nl: ten, so, ten: `Gom ${so} ${ten}`, bac: Math.max(1, Math.round((window.KTE ? KTE.giaVat(ten) : 2) * so * CF.nl)) };
+      m = { loai: 'nguyen_lieu', kho: 'de', nl: ten, so, ten: `Gom ${slMon(ten, so)} ${ten}`, bac: Math.max(1, Math.round((window.KTE ? KTE.giaVat(ten) : 2) * so * CF.nl)) };
     }
     Object.assign(m, { id, k, node: S.node, dd: d.id, tt: 'treo', han: S.ngay + CF.hanTreo });
     N.m[id] = m; return id;
@@ -115,7 +115,7 @@
   NVB.duGom = m => m.loai === 'nguyen_lieu' && (S.tui[m.nl] || 0) >= m.so;
   NVB.tra = id => {
     const m = st().m[id]; if (!m) return false;
-    if (m.loai === 'nguyen_lieu') { if (m.tt !== 'nhan' || !NVB.duGom(m)) { log(`Chưa đủ ${m.nl} (${S.tui[m.nl] || 0}/${m.so}).`, 'b'); return false; } themVat(m.nl, -m.so); }
+    if (m.loai === 'nguyen_lieu') { if (m.tt !== 'nhan' || !NVB.duGom(m)) { log(`Chưa đủ ${m.nl} (${slTui(m.nl)}/${slMon(m.nl, m.so)}).`, 'b'); return false; } themVat(m.nl, -m.so); }
     else if (m.tt !== 'xong') return false;
     const v = m.loai === 'bat' && m.giet ? m.bac * CF.gietHs : m.bac, q = m.k && (S.qh[m.k] = S.qh[m.k] || { hc: 0, th: 0 });
     if (q) q.hc += m.loai === 'bat' && !m.giet ? CF.hcGiao : CF.hcThuong;
@@ -198,7 +198,7 @@
     const tien = m.loai === 'bat' ? `~${m.bac} (bắt) / ~${Math.round(m.bac * CF.gietHs)} (giết)` : `~${m.bac}`;
     let t = `<b>${esc(m.ten)}</b> <span class="m">${KHO[m.kho] || ''} · ${esc(tenK(m.k))} · thưởng ${tien} bạc (tông môn trả cống hiến)${m.tt === 'treo' && m.han !== Infinity ? ' · gỡ tháng thứ ' + Math.ceil(m.han / 30) : m.tt !== 'treo' ? ' · hạn tháng thứ ' + Math.ceil(m.han / 30) : ''}</span>`;
     if (m.loai === 'yeu_thu') t += `<div class="m">${m.tt === 'treo' ? `Đàn ${m.sp.ten} (tương đương nấc ${m.lv}).` : m.tt === 'xong' ? 'Đã dọn sạch — trả việc.' : `Ổ thú cạnh ${esc((NODE[m.node] || {}).ten || '')}: còn ${m.con} con.`}</div>`;
-    if (m.loai === 'nguyen_lieu') t += `<div class="m">Trong túi: ${S.tui[m.nl] || 0}/${m.so}.</div>`;
+    if (m.loai === 'nguyen_lieu') t += `<div class="m">Trong túi: ${slTui(m.nl)}/${slMon(m.nl, m.so)}.</div>`;
     if (m.loai === 'bat') { const p = NPCS[m.muc]; t += `<div class="m">${m.tt === 'treo' ? `Tương đương nấc ${p ? p.nac : '?'}. Nhận việc thì hắn sẽ thù bạn.` : m.tt === 'xong' ? (m.giet ? 'Mục tiêu đã chết.' : `Đang trói ${esc(p.ten)} — giao trước tháng thứ ${Math.ceil(((st().giu || {}).han || 0) / 30)}.`) : `Lúc nhận việc hắn ở ${esc(m.noi || '?')}.`}</div>`; }
     return t;
   };

@@ -1727,3 +1727,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 202 §13: NPC bán từng món, kho chứa số lẻ.
 - [x] 202 §14: màn bán chọn số lượng / tích nhiều ô; mua bán đồ không tốn tinh lực.
 - [x] 202 §15: màn mua chọn số lượng; mua lẻ trừ hàng chợ.
+- [x] 202 §16: kệ, kho, vườn, nhật ký, việc gom hiện số theo món.

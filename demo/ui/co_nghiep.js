@@ -11,7 +11,7 @@
   const dong = () => { if (man) { man.remove(); man = null; } };
   const nha = () => { const h = S.gd && S.gd.nha && S.gd.nha[S.nhaO]; return h && S.node === h.nut && h.ct && h.ct.vuon ? h : null; };
   const nutGoc = () => { const d = document.createElement('div'); d.innerHTML = NHA.html(); const m = new Map(); d.querySelectorAll('[data-nha]').forEach(b => m.set(b.dataset.nha, b)); return m; };
-  const dsVat = o => Object.entries(o || {}).map(([id, n]) => `${TN.nl[id].t} ×${n}`).join(', ');
+  const dsVat = o => Object.entries(o || {}).map(([id, n]) => `${TN.nl[id].t} ×${slMon(TN.nl[id].t, n)}`).join(', ');
   const dong2 = (a, b) => `<div class="cnp-dong"><span>${a}</span><b>${b}</b></div>`;
 
   // thẻ người cùng kiểu dải «người đang ở đây»: chân dung + tên trong khung, số liệu để ngoài khung

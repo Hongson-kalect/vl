@@ -331,3 +331,4 @@ Cách chạy: `node tools/test/ca.js chianho ?dd=1 0`.
 | Mua 1 món | Không tốn tinh lực | ✅ |
 | Ở chợ bấm «Mua đồ», bấm một món, gõ 25, Enter | Túi thêm 25 món, trả đúng giá, hàng chợ bớt 25 | ✅ bấm trên màn, ca chianho |
 | Gõ số lớn hơn số còn | Chỉ mua được số còn lại | ✅ ca chianho |
+| Xem túi, kho vườn, kệ, nhật ký, việc gom sau khi có nguyên liệu | Số hiện theo món (một đơn vị cũ = 20) | ◐ mới xem ô túi trên màn |

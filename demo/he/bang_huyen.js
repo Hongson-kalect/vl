@@ -64,7 +64,7 @@
   const dh = DP.htmlDaoTu; if (dh) DP.htmlDaoTu = function () {
     let r = dh.apply(this, arguments); if (!CF.bat) return r;
     const o = (S.kho || {})[S.node] || {}, ds = Object.keys(o).filter(id => BNH.diem(id, S.nac + 1) > 0 || (NL[id].g === 'duoc_lieu' && (S.bt || 0) > 0));
-    r += `<h3>Chợ nút này</h3>` + (ds.length ? ds.slice(0, 12).map(id => `<button data-bhm="${id}">${esc(NL[id].t)} · ${GV.gia(id, S.node)} bạc (còn ${o[id]})</button>`).join(' ') : '<p class="m">Hôm nay chợ không có vật hợp bình cảnh.</p>');
+    r += `<h3>Chợ nút này</h3>` + (ds.length ? ds.slice(0, 12).map(id => `<button data-bhm="${id}">${esc(NL[id].t)} · ${GV.gia(id, S.node)} bạc / ${slMon(NL[id].t, 1)} món (còn ${slMon(NL[id].t, Math.floor(o[id] + 1e-6))})</button>`).join(' ') : '<p class="m">Hôm nay chợ không có vật hợp bình cảnh.</p>');
     const L = bang(), mine = L.filter(e => e.ai === 'ng'), khac = L.filter(e => e.ai !== 'ng' && !e.het);
     r += `<h3>Bảng huyện nha</h3>` + (mine.length ? mine.map(e => `<p>Tin của bạn: ${esc(NL[e.vat].t)}, ngưỡng ${e.nguong} bạc, hạn ${Math.max(0, e.han - idx())} tháng.${e.chao ? ` <b>${esc(NPCS[e.chao.ai].ten)} chào ${e.chao.gia} bạc.</b> <button data-bhy="${e.id}">Đồng ý</button> ${e.tra ? '' : `<button data-bht="${e.id}">Trả giá</button> `}<button data-bhb="${e.id}">Bỏ</button>` : ''}</p>`).join('') : '<p class="m">Bạn chưa đăng tin.</p>');
     const tui = Object.keys(S.tui || {}).filter(t => GV.idTheoTen(t) && BNH.diem(GV.idTheoTen(t), S.nac + 1) > 0 || false);

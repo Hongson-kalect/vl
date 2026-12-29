@@ -285,7 +285,7 @@
       log(n ? `Mua ${n} phần giống cất vào kho (−${tong} bạc).` : het ? 'Chợ giống đã hết hạt cho nhà bạn.' : 'Không đủ bạc mua giống.', 'm'); }
     else if (k === 'vgieo') { const t = trong(h, true); log(t ? `Gieo xong, còn ${t} ô thiếu giống.` : 'Đã gieo các ô trống.', 'm'); }
     else if (k === 'vo') { const so = h.soO || CF.o[h.muc] || 0; if (so >= CF.oToiDa || S.bac < CF.giaO) return log('Chưa mở thêm ô được.', 'b'); S.bac -= CF.giaO; h.soO = Math.min(CF.oToiDa, so + CF.oThem); h.von = NHA.von(h) + CF.giaO; log(`Mở thêm ô vườn (−${CF.giaO} bạc).`, 'm'); }
-    else if (k === 'vlay') { let n = 0; for (const id of Object.keys(h.duoc || {})) { themVat(NL[id].t, h.duoc[id]); n += h.duoc[id]; } h.duoc = {}; log(n ? `Lấy ${n} dược liệu trong kho vào túi.` : 'Kho không có dược.', 'm'); }
+    else if (k === 'vlay') { let n = 0; for (const id of Object.keys(h.duoc || {})) { themVat(NL[id].t, h.duoc[id]); n += slMon(NL[id].t, h.duoc[id]); } h.duoc = {}; log(n ? `Lấy ${n} dược liệu trong kho vào túi.` : 'Kho không có dược.', 'm'); }
     else if (!coHau(h)) return log('Nhà chưa có người hầu.', 'b');
     else if (k === 'vsai') { if (h.sai) return log('Người hầu đang đi rồi.', 'm'); h.sai = { kieu: x, t: TH.idx() }; log('Người hầu lên đường, tháng sau về.', 'm'); }
     else if (k === 'vban') SH.ban();
@@ -297,10 +297,10 @@
   const m0 = NHA.html;
   NHA.html = () => {
     let r = m0(); const h = nha(); if (!h) return r;
-    const tai = S.node === h.nut, kho = Object.entries(h.duoc || {}).map(([id, n]) => `${NL[id].t} ×${n}`).join(', ');
+    const tai = S.node === h.nut, kho = Object.entries(h.duoc || {}).map(([id, n]) => `${NL[id].t} ×${slMon(NL[id].t, n)}`).join(', ');
     if (h.ct && h.ct.vuon) {
       const o = (h.o || []).filter(Boolean), sap = o.length ? Math.max(0, Math.min(...o.map(z => z.xong)) - TH.idx()) : null;
-      r += `<div class="m" style="margin-top:6px">Vườn ${V.soO(h)} ô · tay nghề bậc ${V.tay(h)}${V.cham(h) ? ` · người làm chăm ${V.cham(h)} ô` : ' · không người làm: tự gieo lại'}${sap != null ? ` · lứa gần nhất còn ${sap} tháng` : ''}<br>Giống trong kho: ${Object.entries(h.hat || {}).map(([id, n]) => `${NL[id].t} ×${n}`).join(', ') || 'hết'}<br>Kho dược: ${kho || 'trống'}${CF.hat ? `<br>Chợ giống tháng này: ${Object.entries(V.khoHat(h.nut).k).map(([id, n]) => `${NL[id].t} ×${n}`).join(', ') || 'hết'}` : ''}</div>`;
+      r += `<div class="m" style="margin-top:6px">Vườn ${V.soO(h)} ô · tay nghề bậc ${V.tay(h)}${V.cham(h) ? ` · người làm chăm ${V.cham(h)} ô` : ' · không người làm: tự gieo lại'}${sap != null ? ` · lứa gần nhất còn ${sap} tháng` : ''}<br>Giống trong kho: ${Object.entries(h.hat || {}).map(([id, n]) => `${NL[id].t} ×${slMon(NL[id].t, n)}`).join(', ') || 'hết'}<br>Kho dược: ${kho || 'trống'}${CF.hat ? `<br>Chợ giống tháng này: ${Object.entries(V.khoHat(h.nut).k).map(([id, n]) => `${NL[id].t} ×${slMon(NL[id].t, n)}`).join(', ') || 'hết'}` : ''}</div>`;
       const q = V.moiCua(h); r += `<div class="m">Mối hàng: ${q ? `${q.ten} (tối đa ${CF.moiHan} món mỗi tháng) ${nut('vbo', 'Thôi mối')}` : tai ? nut('vmoi', 'Tìm mối') : 'chưa có'}</div>`;
       if (CF.dat) { const sel = Math.min(h.chon || 0, V.soO(h) - 1), ls = []; for (let i = 0; i < V.soO(h); i++) { const d = V.dat(h, i), c = (h.o || [])[i]; ls.push(`${i + 1}:${TENE[d.e]}·${d.p}${c ? '🌱' : ''}`); }
         r += `<div class="m">Đất (nguyên tố·phẩm): ${ls.join(' ')}</div>`;
