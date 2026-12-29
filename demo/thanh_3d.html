@@ -19,6 +19,7 @@
 <div id="bang">
   <b>Thành thử</b> · kéo: vuốt · chuột phải: xoay, nghiêng · lăn: phóng
   <div id="so"></div>
+  <label><input type="checkbox" id="o_gon"> <b>Chế độ gọn</b> (bỏ ngói, hoa văn, chi tiết nhà)</label>
   <label><input type="checkbox" id="o_xa" checked> Bản đơn giản khi ở xa</label>
   <label><input type="checkbox" id="o_khuat" checked> Bỏ qua khu ngoài khung</label>
   <label><input type="checkbox" id="o_chung" checked> Đồ giống nhau dùng chung hình</label>
@@ -37,7 +38,7 @@ import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 
 const $ = id => document.getElementById(id);
-const O = { xa: true, khuat: true, chung: true, bong: true, net: true, ten: true };
+const O = { gon: false, xa: true, khuat: true, chung: true, bong: true, net: true, ten: true };
 const ren = new THREE.WebGLRenderer({ antialias: true });
 ren.setPixelRatio(Math.min(1.5, devicePixelRatio)); ren.setClearColor(0xd9cba6);
 ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFShadowMap; ren.shadowMap.autoUpdate = false;
@@ -101,7 +102,7 @@ const duong = (M, pts) => { if (XA) return; for (let i = 0; i + 1 < pts.length; 
 const nhom = (cha, x, y, z, ry = 0) => new THREE.Matrix4().makeRotationY(ry).setPosition(x, y, z).premultiply(cha);
 
 function mai(M, W, D, H, { y = 0, song = Math.max(.3, W - D * .9), venh = H * .3, mau = C.ngoi } = {}) {
-  const N = XA ? 4 : 12, K = XA ? 2 : 6;
+  const it = XA || O.gon, N = it ? 4 : 12, K = it ? 2 : 6;
   const P = (mat, s, v) => { const hw = song / 2 + (W / 2 - song / 2) * (1 - v), hd = D / 2 * (1 - v), cy = y + H * Math.pow(v, 1.55) + venh * Math.pow(Math.abs(s), 4) * (1 - v) * (1 - v);
     return mat === 0 ? new THREE.Vector3(s * hw, cy, hd) : mat === 1 ? new THREE.Vector3(-s * hw, cy, -hd) : mat === 2 ? new THREE.Vector3(hw, cy, -s * hd) : new THREE.Vector3(-hw, cy, s * hd); };
   for (let mat = 0; mat < 4; mat++) {
@@ -113,9 +114,9 @@ function mai(M, W, D, H, { y = 0, song = Math.max(.3, W - D * .9), venh = H * .3
     if (!XA) { const mep = []; for (let i = 0; i <= N; i++) mep.push(P(mat, -1 + 2 * i / N, 0)); duong(M, mep); }
   }
   if (!XA) for (const [mat, s] of [[0, 1], [0, -1], [1, 1], [1, -1]]) { const pts = []; for (let j = 0; j <= K; j++) pts.push(P(mat, s, j / K).add(new THREE.Vector3(0, .05, 0)));
-    manh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 6, .07, 4), C.toi, M, 0, 0, 0, 0, 0); duong(M, pts); }
+    if (!O.gon) manh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 6, .07, 4), C.toi, M, 0, 0, 0, 0, 0); duong(M, pts); }
   khoi(M, C.toi, song + .1, .18, .2, 0, y + H - .06, 0);
-  if (!XA) for (const s of [-1, 1]) manh(new THREE.ConeGeometry(.12, .42, 4), C.toi, M, s * (song / 2 + .05), y + H + .3, 0);
+  if (!it) for (const s of [-1, 1]) manh(new THREE.ConeGeometry(.12, .42, 4), C.toi, M, s * (song / 2 + .05), y + H + .3, 0);
 }
 function nha(M, w, d, { cao = 1.5, tang = 1, cot = true, mau = C.ngoi, tuong = C.tuong, son = C.son, cua = true } = {}) {
   khoi(M, C.da, w + .7, .3, d + .7, 0, 0, 0);
@@ -124,7 +125,7 @@ function nha(M, w, d, { cao = 1.5, tang = 1, cot = true, mau = C.ngoi, tuong = C
     const h = t ? cao * .75 : cao;
     khoi(M, tuong, ww - .35, h, dd - .35, 0, y, 0);
     const so = Math.max(2, Math.round(ww / 1.2));
-    if (XA) { if (cua) khoi(M, C.cua, ww * .55, h * .65, .06, 0, y, dd / 2 - .15); }
+    if (XA || O.gon) { if (cua) khoi(M, C.cua, ww * .55, h * .65, .06, 0, y, dd / 2 - .15); }
     else for (let i = 0; i <= so; i++) {
       const x = -ww / 2 + i * ww / so;
       if (cot) for (const z of [-dd / 2, dd / 2]) manh(tru(.09, h, 6), son, M, x, y + h / 2, z, 0, 40);
@@ -378,6 +379,8 @@ function capNhat() {
   return doi;
 }
 function dungLai() {
+  for (const [k, m] of Object.entries(VL)) if (VAN[k]) { m.map = O.gon ? null : VAN[k]; m.needsUpdate = true; }
+  dat.material.map = O.gon ? null : VAN.dat; dat.material.needsUpdate = true;
   for (const k of KHU) { bo(k.gan); bo(k.xa); k.gan = k.xa = null; }
   for (const k in HINH) { HINH[k].forEach(([, g]) => g.dispose()); delete HINH[k]; }
   bo(thanhG); thanhG = dungNhom(veThanh, 0, 0, false, 5); thanhG.visible = true; bongLai = true;
@@ -441,7 +444,7 @@ el.onwheel = e => { e.preventDefault(); V.cach *= e.deltaY > 0 ? 1.1 : .91; kep(
 function doiTuyChon(k, v) {
   O[k] = v; $('o_' + k).checked = v;
   if (k === 'khuat') canh.traverse(o => { if (o.isMesh) o.frustumCulled = v; });
-  else if (k === 'chung') dungLai();
+  else if (k === 'chung' || k === 'gon') dungLai();
   else if (k === 'bong') { ren.shadowMap.enabled = v; troi.castShadow = v; for (const m of Object.values(VL)) m.needsUpdate = true; dat.material.needsUpdate = true; bongLai = true; }
   else if (k === 'net') netVL.visible = v;
   ve();
@@ -456,7 +459,7 @@ $('toan').onclick = () => { Object.assign(V, { x: 0, z: 4, goc: 0, cao: .85, cac
 
 // ================= đo =================
 const GOC = { 'Toàn thành': { x: 0, z: 4, goc: 0, cao: .85, cach: 330 }, 'Một góc phố': { x: 0, z: 12, goc: 0, cao: .72, cach: 95 }, 'Sát một khu': { x: -BUOC, z: BUOC, goc: 0, cao: .72, cach: 40 } };
-const CAU_HINH = [['Bật hết tiết kiệm', {}], ['Tắt bản ở xa', { xa: false }], ['Tắt bỏ khu ngoài khung', { khuat: false }], ['Tắt dùng chung hình', { chung: false }], ['Tắt cả ba', { xa: false, khuat: false, chung: false }], ['Bật hết, bỏ bóng và nét', { bong: false, net: false }]];
+const CAU_HINH = [['Bật hết tiết kiệm', {}], ['Tắt bản ở xa', { xa: false }], ['Tắt bỏ khu ngoài khung', { khuat: false }], ['Tắt dùng chung hình', { chung: false }], ['Tắt cả ba', { xa: false, khuat: false, chung: false }], ['Bật hết, bỏ bóng và nét', { bong: false, net: false }], ['Chế độ gọn', { gon: true }]];
 function doKhung() {
   datMay(); capNhat();
   const t0 = performance.now(); while (hang.length) { const k = hang.shift(); k.gan = dungNhom(k.ve, k.x, k.z, false, k.hat); } const dung = performance.now() - t0;
@@ -468,6 +471,7 @@ function doKhung() {
 function doTatCa() {
   const cu = { ...V }, cuO = { ...O }, kq = [];
   for (const [ten, c] of CAU_HINH) {
+    if (O.gon !== !!c.gon) doiTuyChon('gon', !!c.gon);
     for (const k of ['xa', 'khuat', 'chung', 'bong', 'net']) if (O[k] !== (c[k] !== false)) doiTuyChon(k, c[k] !== false);
     for (const [g, v] of Object.entries(GOC)) { dungLai(); Object.assign(V, v); kq.push({ cauHinh: ten, goc: g, ...doKhung() }); }
   }

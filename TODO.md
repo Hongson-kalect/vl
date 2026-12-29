@@ -1741,3 +1741,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Thử trấn 3D: demo/pho_3d.html (bộ mảnh nhà, viền nét, vuốt/xoay), trang riêng, chưa vào game; chờ xem.
 - [x] Thử trấn 3D thêm vân mái/tường/nền, đồ bày, biển, núi; ?cu=1 xem bản đầu.
 - [x] Thử thành 3D: demo/thanh_3d.html (23 loại công trình, tường 4 cổng, 16 lô thế gia), bản xa, bỏ khuất, lười dựng, đo; chờ xem.
+- [x] Trang thành 3D: ô «Chế độ gọn» (bỏ ngói, hoa văn, bớt chi tiết nhà).
