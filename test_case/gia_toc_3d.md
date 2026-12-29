@@ -61,6 +61,10 @@ Code: `demo/thanh_3d.html`, `demo/ui/nut_3d.js`, `demo/ui/gd_pho.js` · Đặc t
 | D8 | Không đủ công 2 tháng liền | Người làm bỏ đi | ✅ |
 | D10 | Lô thuê trên bản đồ nút | Hiện đúng công trình, đường; bấm tên mở bảng lô | ✅ |
 | D9 | Người làm bị bắt / chết | Có dòng báo, chỗ trống lại | ◐ đã gặp bị bắt, dòng báo chưa thử |
+| D11 | 5 người ở nút khác xin, chỉ có 1 nhà ở: nhận lần lượt | Nhận tối đa 3, người thứ tư báo thiếu nhà | ✅ (node) |
+| D12 | Người làm vốn ở nút khác, qua vài tháng rồi «Cho nghỉ» | Không tự đi «về nhà» khi đang làm; nghỉ thì quê cũ trả lại | ✅ (node) |
+| D13 | «Lấy vào túi» khi túi không còn chỗ | Phần không vào được vẫn nằm trong kho lô | ✅ (node, ép sức chứa) |
+| D14 | Màn xây đang mở mà bạc trong ván đổi, rồi «Áp dụng» | Chỉ trừ tiền công trình, không ghi đè bạc | ✅ (node) |
 
 ## Chưa làm / đã biết
 

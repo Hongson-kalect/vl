@@ -34,7 +34,8 @@
 
   // ---------- người làm ----------
   const cho = d => d.ds.filter(o => CF.lam.includes(o.id) && xong(o) && o.dg && o.tho == null);
-  const thoiViec = (d, o) => { const p = NPCS[o.tho]; if (p) { if (p.gdinh === 'dat') delete p.gdinh; delete p.datXa; } delete o.tho; delete o.no; };
+  const thoiViec = (d, o) => { const p = NPCS[o.tho]; if (p) { if (p.gdinh === 'dat') { delete p.gdinh; if (p.datNha) p.nha = p.datNha; } delete p.datXa; delete p.datNha; } delete o.tho; delete o.no; };
+  const hoVe = p => Object.values(S.hv || {}).some(c => c && c.id === p.id);   // đang làm hộ vệ của bạn
   const muon = (d, p, cong) => {
     if (!window.CN || !CN.hd || !CN.hd.xin_viec_nha_lam || !window.TBANG) return null;
     const r = CN.xet(p, 'xin_viec_nha_lam', { khoa: TH.idx() + '|dat', aff: typeof hcEff === 'function' ? hcEff(p) : p.hc || 0, chu: S, chuNac: S.nac || 1, than: false, cong, xa: p.node !== d.nut, rui: 0, hopNghe: !!(p.ng && Object.keys(p.ng).length) });
@@ -46,7 +47,7 @@
     const gan = new Set(window.NHA && NHA.tb ? NHA.tb.quanh(d.nut) : [d.nut]); gan.add(d.nut);
     const conCho = choO(d) - oXa(d), o = [];
     for (const p of NPCS) {
-      if (!song(p) || p.gdinh != null || p.chu != null || !gan.has(p.node) || (p.node !== d.nut && conCho <= 0)) continue;
+      if (!song(p) || p.gdinh != null || p.chu != null || hoVe(p) || !gan.has(p.node) || (p.node !== d.nut && conCho <= 0)) continue;
       const diem = muon(d, p, d.cong || CF.cong); if (diem != null) o.push([diem, p.id]);
     }
     d.don = o.sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, CF.hien).map(x => x[1]);
@@ -54,9 +55,12 @@
   const nhan = (d, id) => {
     const o = cho(d)[0], p = NPCS[id];
     if (!o) return ghi('dat.het_cho');
-    if (!song(p) || p.gdinh != null) return;
+    if (!song(p) || p.gdinh != null || p.chu != null || hoVe(p)) return;
+    if (p.node !== d.nut && choO(d) - oXa(d) <= 0) return ghi('dat.can_nha');   // bảng đơn dựng từ đầu tháng: chỗ ở có thể đã hết
     o.tho = p.id; o.cong = d.cong || CF.cong; p.gdinh = 'dat';
-    if (p.node !== d.nut) { p.datXa = 1; p.node = d.nut; }
+    if (p.node !== d.nut) p.datXa = 1;
+    const goc = p.nha || p.node; if (goc !== d.nut) p.datNha = goc;   // như gia đinh: ở nút của lô, nếu không di_chuyen.js cho đi "về nhà" mỗi tháng
+    p.node = p.nha = d.nut; p.di = null;
     d.don = d.don.filter(i => i !== id); if (!cho(d).length) { d.treo = false; d.don = []; }
     ghi('dat.da_nhan', { ten: p.ten, cong: o.cong }, 'g');
   };
@@ -68,7 +72,7 @@
       if (o.tho == null) continue;
       const p = NPCS[o.tho];
       if (!song(p) || p.gdinh !== 'dat') { ghi('dat.mat', { ten: p ? p.ten : '?' }); thoiViec(d, o); continue; }
-      p.node = d.nut;
+      p.node = p.nha = d.nut;
       if (!hoatDong(o)) continue;
       const cong = o.cong || CF.cong;
       if (S.bac < cong) {
@@ -122,7 +126,11 @@
     d.kho[k] -= so; if (d.kho[k] <= 0) delete d.kho[k];
     S.bac += bac; ghi('dat.da_ban', { so, ten: tenHang(k), bac }, 'g');
   };
-  const lay = (d, k) => { if (k === 'luong' || !NL()[k] || typeof themVat !== 'function') return; themVat(NL()[k].t, d.kho[k]); delete d.kho[k]; };
+  const lay = (d, k) => {
+    if (k === 'luong' || !NL()[k] || !(d.kho[k] > 0) || typeof themVat !== 'function') return;
+    const t = NL()[k].t, truoc = S.tui[t] || 0; themVat(t, d.kho[k]);
+    d.kho[k] -= (S.tui[t] || 0) - truoc; if (d.kho[k] <= 0) delete d.kho[k];   // túi đầy: phần không vào được vẫn nằm trong kho
+  };
 
   // ---------- bảng của lô ----------
   const e = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -161,6 +169,7 @@
     else if (c === 'lay') lay(d, a);
   };
 
+  let bacXay = 0;   // bạc màn xây đang cầm (ảnh chụp lúc mở)
   window.DATR = {
     CF, html, lenh,
     // nhãn nút ở màn nút hiện tại; rỗng = không có nút
@@ -180,7 +189,7 @@
       return true;
     },
     // dữ liệu cho màn xây
-    xay() { return JSON.parse(JSON.stringify(Object.assign({}, S.dat, { bac: S.bac, thang: thang(), tho: S.dat.ds.filter(o => o.tho != null).map(o => o.k) }))); },
+    xay() { bacXay = S.bac; return JSON.parse(JSON.stringify(Object.assign({}, S.dat, { bac: S.bac, thang: thang(), tho: S.dat.ds.filter(o => o.tho != null).map(o => o.k) }))); },
     // màn xây bấm «Áp dụng»: công trình bị phá thì người làm ở đó nghỉ
     luu(x) {
       const d = S.dat; if (!d) return;
@@ -188,7 +197,8 @@
       d.ds.filter(o => !con.has(o.k) && o.tho != null).forEach(o => thoiViec(d, o));
       const cu = new Map(d.ds.map(o => [o.k, o]));
       d.ds = x.ds.map(o => Object.assign({}, cu.get(o.k) || {}, { k: o.k, id: o.id, x: o.x, z: o.z, xong: o.xong, dg: o.dg }));
-      d.duong = x.duong; S.bac = x.bac;
+      d.duong = x.duong;
+      S.bac += x.bac - bacXay; bacXay = x.bac;   // chỉ trừ / hoàn phần màn xây tiêu, không ghi đè bạc đã đổi từ lúc mở
     }
   };
 })();

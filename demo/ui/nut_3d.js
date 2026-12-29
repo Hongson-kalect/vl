@@ -44,7 +44,7 @@
     ve(d) { const L = typeof S !== 'undefined' && S.dat;   // lô của bạn đứng ngay trên bản đồ nút
       if (L && L.nut === d.node) d = Object.assign({}, d, { ds: d.ds.concat({ id: 'dat_cua_ban', ten: LOI.t('dat.vao'), tab: 'dan', so: 0, lo: { ds: L.ds.map(o => ({ id: o.id, x: o.x, z: o.z, xong: o.xong <= TH.idx() + 1 })), duong: L.duong } }) });
       cho = d; F.hidden = false; const t = window.DATR && DATR.nhan(); nut.hidden = !t; nut.textContent = t || ''; document.documentElement.classList.add('gd3d'); gui(); },
-    an() { F.hidden = true; nut.hidden = true; B.hidden = true; document.documentElement.classList.remove('gd3d'); }
+    an() { F.hidden = true; nut.hidden = true; B.hidden = true; if (X) X.hidden = true; document.documentElement.classList.remove('gd3d'); }
   };
   GDPHO.ve();
 })();
