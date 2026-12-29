@@ -266,3 +266,10 @@ Nguồn: bản mẫu miễn phí của BluSky Studio (itch.io, được dùng th
 - **Nhịp ở 60 khung/giây:** cả chiêu 98 khung (1,6 s). Dải hiện từ khung 3, sáng nhất ở đầu, giảm sáng từ khoảng khung 37.
 - **Phần nặng:** nhiễu tính lại nhiều tầng cho từng điểm ảnh, nhân ba lớp, thêm đọc lại ảnh nền. Bản cho điện thoại: đọc nhiễu từ một ảnh dựng sẵn, gộp còn một hoặc hai lớp, bỏ bẻ cong nền (đây là suy từ mã, chưa đo).
 - **Áp vào trận:** đã có mốc lưỡi kiếm 1/120 s trong `goc_hieu_ung.js`, dựng lưới từ chính các mốc đó, không cần lưới làm sẵn; vệt mảnh hiện nay giữ cho đòn thường, dải lớn dành cho chiêu.
+
+### Lúc dựng thật (2026-12-29)
+- Tâm dải đi theo người lướt thì dải bị kéo thẳng thành vệt; đặt tâm khoảng giữa hai người (.42 người đánh, .58 địch) thì dải cuộn quanh chỗ chạm.
+- Mặt phẳng chém phải nghiêng về phía máy quay, nằm ngang thật thì chỉ thấy một nét mảnh.
+- Kẹp dải khỏi mặt đất bằng `max` thì gãy góc, dùng đường cong mềm.
+- Vệt mảnh cũ vẽ cùng dải lớn thì thành mảng xanh cụt đầu: đang ra chiêu thì tắt vệt mảnh.
+- Lỗi cũ của máy trận: trong 0,1 giây khựng hình, cú văng còn nằm trong hàng chờ, lệnh né hay đỡ của người trúng xoá mất nó. Nay `choNga` chặn mọi lệnh cho tới khi cú văng bắt đầu.

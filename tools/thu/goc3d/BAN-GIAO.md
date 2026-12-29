@@ -98,3 +98,10 @@ Người dùng xem bản đầu: «khá thường dân»; muốn bay nhảy như
 - **`goc_hieu_ung.js`**: hạt, vòng sóng khí, chớp, vệt khí (đường cong Catmull-Rom qua mốc 1/120 s), tàn ảnh (chụp ma trận xương), nứt đất, rung và nhấn máy quay. Chỉ vẽ, không biết luật.
 - Áo `tp_truong_bao`: `n.vai()` phải gọi SAU khi đặt người ra sân, gọi ở gốc thì vạt áo nằm lại giữa sân.
 - Số tạm mới trong `CF`: g, nhay, voi, luot, xaLao, masat, nhanh.
+
+### Chiêu «Lướt chém ba nhát» và dải kiếm khí lớn (2026-12-29)
+- Cầm kiếm, nút «Chiêu» hoặc phím I. Lướt xuyên qua địch ba lần: quét ngang, chém lên hất tung, bổ từ trên xuống. Hồi 8 giây, tổng 33 máu (số tạm: `CF.hoiChieu, tamChieu, qua`, bảng `CHIEU`).
+- Địch đỡ được nhát đầu thì phá chiêu, né kịp thì hụt và hết chiêu. Đang ra chiêu thì không bị đánh trúng.
+- `goc_dau.js`: `raChieu, nhat, buocChieu`. Mỗi nhát là một động tác có sẵn, chia ba đoạn thu thế, lướt, đà cuối; vị trí đặt thẳng theo đường tính sẵn nên không qua `nhipDon` và `bayRoi`. Thêm chiêu mới: thêm một mục vào `CHIEU` (hiện `raChieu` gọi cứng `luot_ba`).
+- `goc_dai_khi.js`: dải khí. Lưới 128 x 10 ô mọc theo giây, tâm nằm giữa hai người, một lớp vẽ, nhiễu từ một ảnh tự sinh. `vong` trong `CHIEU` chỉnh độ nghiêng, bán kính, bề rộng, góc cung.
+- Cảnh tối đi khi ra chiêu (`HU.toi`). Trang mở sẵn ở vũ khí Kiếm.

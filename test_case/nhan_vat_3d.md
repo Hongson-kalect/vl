@@ -360,6 +360,10 @@ Mở `dau_2nguoi.html`, chọn vũ khí, kiểu đối thủ, tốc độ, bấm
 | Đòn cuối chuỗi, đòn lao trúng | địch văng 4 đến 7 m, trượt đất, có chớp, bụi, tàn ảnh | ✅ |
 | Vuốt rồi giữ; giữ yên | đi; đỡ, thả ra là thôi | ✅ |
 | Bị đánh lúc đang đỡ | không mất máu (đòn nặng lọt ít), tụt Thế; cạn Thế thì vỡ đỡ | ✅ trừ cạn Thế ◐ |
+| Nút «Chiêu» (kiếm) | lướt xuyên qua địch ba nhát, dải khí lớn cuộn quanh, cảnh tối đi | ✅ |
+| «Chiêu» vào người đang đỡ | nhát đầu bị chặn, mình bật lùi, không mất máu | ✅ |
+| «Chiêu» khi đang hồi | nút tô tối dần, bấm không ra chiêu, có báo còn mấy giây | ◐ chưa xem dòng báo |
+| «Chiêu» sát mép sân | không ra ngoài, không kẹt | ✅ |
 | «Vật» khi gần, khi cách khoảng 2 m, khi xa | quật; hút lại rồi chưởng; báo lại gần hơn | ✅ |
 | Đang nằm: vuốt, chạm, để yên | lăn đúng phía, bật dậy, tự dậy sau 2 giây | ✅ |
 | Bị quật ra sau lưng | dậy xong hai bên tự quay lại đối mặt | ✅ |
