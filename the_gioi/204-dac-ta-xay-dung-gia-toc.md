@@ -21,6 +21,10 @@ Game võ hiệp nhập vai trên trình duyệt, một người chơi, **một l
 | C7 | Trấn, thành, làng, tông môn tạm giữ cách hiển thị hiện tại; đất riêng phải mua, đi từ nghèo tới thế gia |
 | C8 | Bỏ «mỗi người một nhà»: ở chung nơi của thế lực hoặc không có nhà (thời điểm làm: §11) |
 | C9 | Không phụ thuộc việc mua quán, tiệm của hệ thống; đất riêng tách riêng, không bị công trình khác chắn |
+| C10 | (2026-12-29) **Màn 3D là màn của nút**, thay màn phố dạng hình xếp hàng; đất riêng nằm trên cùng bản đồ đó. Thay C7 ở phần cách hiển thị |
+| C11 | Màn xây: nền trơn, đặt / dời / phá / vẽ đường là **bản nháp có ghi tiền**, bấm «Áp dụng» mới làm; đường phá được |
+| C12 | Phủ NPC tạm dùng hình chung; chi tiết bên trong để tới khi có màn «vào nhà» |
+| C13 | Ô lưới chia nhỏ (mỗi ô cũ thành 4): Nghèo 12×12, Trung 20×20, Giàu 26×26, Thế gia 32×32; nhà 2×2 cũ thành 4×4 |
 
 ## 3. Gia tộc là gì
 
@@ -80,8 +84,8 @@ Vòng chơi mong muốn: **dựng công trình → cần người → nuôi ngư
 
 | Bậc | Lưới | Người làm tối đa | Nâng khi |
 |---|---|---|---|
-| Nghèo | 6×6 | 3 | Có đất |
-| Trung | 10×10 | 6 | Đủ tiền, 6 tháng không lỗ |
+| Nghèo | 6×6 (12×12 ô nhỏ) | 3 | Có đất |
+| Trung | 10×10 | 6 | Đủ tiền, 6 tháng không lỗ (lỗ = giá trị hàng làm ra theo giá chợ tháng đó nhỏ hơn công + tô, thuế; cất hàng không tính là lỗ) |
 | Giàu | 13×13 | 10 | Đủ tiền, có Từ đường |
 | Thế gia | 16×16 | 15 | Đủ tiền, 10 môn khách |
 
@@ -93,7 +97,8 @@ Trần người làm hạ so với `198` (30) vì cả thế giới chỉ khoả
 - Xem: thấy công trình, người đang làm, cái gì đang đứng vì thiếu người.
 - Sửa: bấm nhấc, bấm đặt, Esc huỷ; **dời miễn phí**; công trình không chồng nhau.
 - Xây mất 1 tháng, trả tiền lúc đặt. Huỷ trong tháng thì hoàn.
-- **Đợt đầu vị trí chỉ để nhìn** [ĐỀ XUẤT]; lưới giới hạn **sức chứa** (chọn xây gì). Luật vị trí duy nhất của `198` (gác che kho) thuộc phần trộm nên để sau.
+- **Luật đường** [ĐỀ XUẤT, thay «vị trí chỉ để nhìn»]: nhà và xưởng chỉ hoạt động khi **mặt trước (phía nam) chạm đường nối tới cổng**; ruộng, vườn chạm cạnh nào cũng được. Đường 5 bạc một ô nhỏ. Luật «gác che kho» của `198` thuộc phần trộm nên để sau.
+- Xây, dời, phá, vẽ đường làm trên **bản nháp**, hiện tổng tiền; «Áp dụng» mới trừ tiền (C11). Dời miễn phí; huỷ công trình đang dựng thì hoàn đủ, phá công trình đã xong không hoàn.
 - Mua, xây, thuê làm tại chỗ; sổ tay chỉ để xem.
 
 ```
@@ -112,7 +117,7 @@ Tiền tính bằng **L** = một tháng lương người bậc thấp (khoảng
 | Công trình | Ô | Giá | Người làm | Ra gì | Dùng lại |
 |---|---|---|---|---|---|
 | Nhà ở | 2×2 | 2 L | — | Chỗ ở 3 người; hết chỗ thì không nhận thêm người ở lại | chỗ ngủ |
-| Kho | 2×2 | 2 L | — | Sức chứa; đầy thì người làm nghỉ tay | — |
+| Kho | 2×2 | 2 L | — | Sức chứa thêm (lô nào cũng có sẵn chỗ chứa nhỏ, không bắt buộc dựng Kho); đầy thì người làm nghỉ tay | — |
 | Vườn dược | 2×2 | 3 L | 1 người trồng | Dược liệu vào kho | vườn dược |
 | Ruộng | 3×3 | 2,5 L | 1–3 | Lương ăn cho người trong đất, dư thì bán | trại |
 | Từ đường | 2×2 | 4 L | — | Lập tộc; chỗ nhận môn khách | — |
@@ -154,7 +159,7 @@ QUỸ TỘC ─► công, giống, sửa ─► người làm
 
 | Khoản [ĐỀ XUẤT] | Mức tạm |
 |---|---|
-| Thuê lô | cọc 1 L, tô 0,2 L mỗi tháng (đã gồm thuế) |
+| Thuê lô | cọc 1 L, tô 0,2 L mỗi tháng (đã gồm thuế); **lô thuê chỉ ở bậc Nghèo**, muốn nâng phải mua |
 | Mua lô thôn / trấn / thành | 12 / 24 / 36 L |
 | Thuế đất lô đã mua | 0,1 L mỗi tháng × 1, 2, 3, 5 theo bậc |
 | Công một người | theo bảng tuyển đang có |
@@ -200,6 +205,20 @@ Trại bên ngoài đặt ở X4 vì **thiếu trộm cướp thì ngoài trấn
 5. **Môn khách rời môn phái cũ** làm thế giới đổi: môn phái mất người. Cần trần số môn khách và cân nhắc «bỏ môn» đủ nặng.
 6. **Tộc giống môn phái nhỏ.** Ba điểm khác ở §3.1 có đủ để người chơi thấy khác không thì chưa biết.
 7. **Phạm vi:** bảy bước, 11 công trình. Nếu chỉ làm được một phần thì X1–X2 đã là một trò chơi trọn: đất, người, hàng, tộc.
+
+## 14. Phản biện 2026-12-29 và cách xử lý
+
+| Điểm | Xử lý |
+|---|---|
+| Nhảy từ danh sách sang màn lưới | Hết: C10, đất nằm ngay trên bản đồ nút |
+| Vị trí chỉ để trang trí | Luật đường ở §5 |
+| Thuê lợi hơn mua ở bậc cao (thuê 0,2 L, thuế lô mua bậc Giàu 0,3 L) | Lô thuê chỉ ở bậc Nghèo (§8) |
+| Tộc nhét vào danh sách thế lực (≈97 dòng ở 33 file đụng tới) | Giữ `S.toc` tách riêng; chỉ đăng ký thành thế lực khi lên Thế gia |
+| Môn khách làm rỗng môn phái | Số NPC hiện là tạm; đếm số người bị rút, chưa đặt trần |
+| Vốn đầu quá cao (ván mới 300 bạc, lô đủ đồ ≈ 1.575) | Chỗ chứa sẵn (không bắt buộc Kho); vào bằng cọc + Vườn, gia chủ tự làm thay |
+| Trại ngoài chưa mở | Trước X4 không có nút khai hoang ô ngoài |
+| Trang 3D tải thư viện từ mạng | Đóng gói `demo/lib/three/` (0.160.0, MIT). Phát hành: Electron (Steam), Capacitor (Android) |
+| Máy yếu / điện thoại | Chưa đo: đóng APK thử trước khi coi là xong |
 
 ## 13. Chờ chốt
 
