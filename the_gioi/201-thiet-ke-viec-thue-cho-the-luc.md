@@ -125,3 +125,8 @@ Thị trường không mua món đã đầy trần, giá thu giảm theo độ �
 - Đo ba làng, so với trước bước này: món NPC bán 46–49 → 69–74 mỗi tháng; lượng giai 1 bán được 17–21 → 23–26 (trước khi dân làm theo cầu: 35–38); người kẹt 22,3 / 24,3 / 23,3 → 22,6 / 22,9 / 20,7; số chuyến 55 → 35 (nhiều người chuyển sang làm thuê).
 - Còn hở: NPC chưa thật sự đi trên ô (chỉ tính giờ đi khi cân nhắc); lượng giai 1 chưa về mức cũ.
 
+## 11. Số món một chuyến (2026-12-29, người dùng duyệt)
+
+- Số món = 6 × (0,5 + cường độ yêu thú) × (1 + 0,25 × số giai người cao hơn món) × (1 + 0,25 × (số con một bầy − 1)) khi đi săn, xê dịch ±30 % mỗi chuyến, không quá số bãi đang còn (tạm). Người cân nhắc thấy số mong được này khi chọn chỗ.
+- Đo ba làng, so với số cố định 6: món NPC bán 69–74 → 67–77 mỗi tháng; giai 1 bán được 23–26 → 26–28; người kẹt 20,7–22,9 → 21,8–23,1; số chuyến 33–36 → 36–38; hàng hỏng 2–3 → 6–7.
+

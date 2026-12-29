@@ -129,6 +129,7 @@
     haYt(n, l, 1); xeThit(doi, l, CF.thitYt[d] || 2); dem('ha_yt'); if (window.THO) THO.sauHa(doi, n, l); if (window.BCP) doi.forEach(p => BCP.haThu(p, l, OT ? nc : undefined)); return true;
   };
   D.danhYt = danhYt; D.motChuyen = (...a) => motChuyen(...a);
+  D.bayTB = id => { if (laDaThu(id)) return tb(conDaThu(id).bay || [1, 1]); const l = loaiCua((TN.nl[id] || {}).t); return l ? tb(BAY_YT[l] || [1, 1]) : 1; };   // số con trung bình một bầy
   D.danhVat = (p, n, id) => { if (laDaThu(id)) return motChuyen([p], n, conDaThu(id)); const l = loaiCua((TN.nl[id] || {}).t); return l ? danhYt([p], n, l) : null; };
   // ----- săn thú thường -----
   const csTi = (ai, c) => { const nac = ai === S ? S.nac : ai.nac; if (!window.CS) return 0.8; const f = CS.F(nac) || 1; const v = b => ai === S ? ((S.cs && S.cs[b]) || f * 0.8) : NCS.cs(ai, b); return c.cs.reduce((s, b) => s + v(b), 0) / c.cs.length / f; };

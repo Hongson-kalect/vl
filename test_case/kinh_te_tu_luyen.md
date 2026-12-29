@@ -295,3 +295,10 @@ Cách chạy: `node tools/test/ca.js diha ?dd=1 0`.
 | NPC đi một chuyến | Vật bị lấy khỏi bãi bằng số bán cộng số giữ | ✅ |
 | Tiền nhận | Đúng bằng tiền người mua trả | ✅ |
 | Hàng khan thì nhiều người đi hơn | Theo dõi nhiều tháng | ◐ đo tổng số món tăng, chưa đo riêng từng món |
+
+## Số món một chuyến (2026-12-29)
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Đi nơi nhiều thú so với nơi không thú | Đem về gấp hơn hai lần | ✅ ca diha |
+| Người cao giai đi hái món thấp | Được nhiều hơn | ✅ |

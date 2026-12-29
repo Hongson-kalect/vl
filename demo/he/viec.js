@@ -4,7 +4,7 @@
   'use strict';
   if (!window.SK || !window.TN || !window.GV || !window.NHQ || typeof NPCS === 'undefined' || /[?&]viec=0(&|$)/.test(location.search)) return;
   const VIEC = window.VIEC = { dem: {} };
-  const CF = VIEC.CF = { tiLe: { thon: 0.8, tran: 0.85, thanh: 0.9, tong_mon: 0.8, trung_tam: 0.9 }, tiLeKhac: 0.75, choMin: 3, mon: 6 /* số món một chuyến (cả tháng đi) đem về; người chơi hái ô vẫn theo BAI.CF.luot */, vat: 0.25, sl: 1.5,   /* suất = tỉ lệ × dân gốc của nút; lượt tài nguyên × dân thế giới / 156 */ thuSan: 1.2, thuHai: 0.8, nguySan: 0.15, nguyHai: 0.04, chetSan: 0.1, diSau: 3, gianh: 0.5 };
+  const CF = VIEC.CF = { tiLe: { thon: 0.8, tran: 0.85, thanh: 0.9, tong_mon: 0.8, trung_tam: 0.9 }, tiLeKhac: 0.75, choMin: 3, monNen: 0.5 /* phần số món khi nơi không có thú */, monGiai: 0.25 /* thêm mỗi giai người cao hơn món */, monBay: 0.25 /* thêm mỗi con trong bầy */, monLac: 0.3, mon: 6 /* số món một chuyến (cả tháng đi) đem về; người chơi hái ô vẫn theo BAI.CF.luot */, vat: 0.25, sl: 1.5,   /* suất = tỉ lệ × dân gốc của nút; lượt tài nguyên × dân thế giới / 156 */ thuSan: 1.2, thuHai: 0.8, nguySan: 0.15, nguyHai: 0.04, chetSan: 0.1, diSau: 3, gianh: 0.5 };
   const dem = k => { VIEC.dem[k] = (VIEC.dem[k] || 0) + 1; };
   const rb = (...a) => RNG.bam(['viec', TH.idx()].concat(a).join('|'));
   const w = (p, ...k) => Math.max(0, ...k.map(x => (p.tag_w || {})[x] || 0));
@@ -40,10 +40,17 @@
     if (mx > 0 && (((S.kho || {})[p.node] || {})[id] || 0) < mx && QT.coViec(p.node, g)) return g;
     return Math.min(g, Math.floor(QT.donGia(id)));
   };
+  // số món một chuyến: nhiều thú thì nhiều đồ (người làm game 2026-12-29), người cao hơn món thì lấy được thêm, đi săn gặp bầy đông thì hơn; lac: xê dịch mỗi chuyến
+  VIEC.soMon = (p, o, lac) => {
+    const cuong = window.YTO && YTO.muc ? Math.min(1, YTO.muc(o.d.n)) : 0.5, hon = Math.max(0, dai(p.nac) - o.n.d);
+    const bay = o.n.g === 'yeu_thu' && window.DSAN && DSAN.bayTB ? DSAN.bayTB(o.id) : 1;
+    return Math.max(1, Math.round(CF.mon * (CF.monNen + cuong) * (1 + CF.monGiai * hon) * (1 + CF.monBay * (bay - 1)) * (lac || 1)));
+  };
+  const lac = p => 1 - CF.monLac + 2 * CF.monLac * rb('mon', p.id);
   const banNhap = (p, o, he, mon) => {
     if (!window.QT) { const v = VIEC.giaNhap(p, o, he); p.bac = (p.bac || 0) + v; CHD.nhap(p.node, o.id, 1, p); return v; }
     let v = 0;
-    for (const { id, n } of mon || [{ id: o.id, n: CF.mon }]) {
+    for (const { id, n } of mon || [{ id: o.id, n: VIEC.soMon(p, o, lac(p)) }]) {
       if (giuMon(p, id)) { cat(p, id, n); if (window.KHH) KHH.dem.giu = (KHH.dem.giu || 0) + 1; continue; }
       const tra = QT.ban(p.node, id, n, giaQuay(id, p.node) * n, p); v += tra; cat(p, id, n - (tra ? QT.daBan : 0));
     }
@@ -52,7 +59,7 @@
   // đi một chuyến tới điểm o rồi bán; duoc: sổ ai vừa kiếm được (để người tay trắng giành)
   VIEC.di = (p, o, duoc) => {
     const ghi = v => { if (window.TLT) TLT.thue(p, o.d, v); if (duoc) (duoc[p.node] || (duoc[p.node] = [])).push({ p, v }); };
-    const bai = !!(window.BAI && BAI.co(o.d)), mon = bai ? BAI.lay(o.d, CF.mon) : (TNKT.lay(o.d), null); delete p.tn; const san = o.n.g === 'yeu_thu';
+    const bai = !!(window.BAI && BAI.co(o.d)), mon = bai ? BAI.lay(o.d, VIEC.soMon(p, o, lac(p))) : (TNKT.lay(o.d), null); delete p.tn; const san = o.n.g === 'yeu_thu';
     if (san && window.DSAN) { const kq = DSAN.danhVat(p, o.d.n, o.id); if (!kq) { dem(kq === null ? 'san_khong_gap' : 'san_thuong'); return; } ghi(banNhap(p, o, CF.thuSan)); dem('san'); return; }
     if (!san && window.TGO) TGO.ghi([p], 'hai', o.d.n, o.d.id);
     if (rb('nguy', p.id) < (san ? CF.nguySan : CF.nguyHai * (bai ? BAI.nguy(o.d) : 1))) { dem(san ? 'san_thuong' : 'hai_thuong');

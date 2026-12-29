@@ -30,7 +30,7 @@
     // tiền mong được = số món đem về × giá thu mua thật (món đang cần thì bằng giá phải bỏ ra mua)
     const gia = id => (window.NTT && NTT.can(p, id) ? GV.gia(id, p.node) : VIEC.giaThu(p, id)), ds = bai ? BAI.mon(o.d) : [[o.id, 1]], tong = ds.reduce((a, x) => a + x[1], 0);
     const tien = !window.QT ? VIEC.giaNhap(p, o, san ? V.thuSan : V.thuHai)
-      : (tong ? ds.reduce((a, [id, w]) => a + w * gia(id), 0) / tong : 0) * (bai ? Math.min(V.mon, BAI.ton(o.d)) : V.mon);
+      : (tong ? ds.reduce((a, [id, w]) => a + w * gia(id), 0) / tong : 0) * (bai ? Math.min(VIEC.soMon(p, o), BAI.ton(o.d)) : VIEC.soMon(p, o));
     if (san) { const u = DSAN.uoc(p, o.d.n, o.id); return { g: tien * u.gap * u.thang, nguy: L(p) * u.gap * (1 - u.thang) * (CF.nguyThuong * u.bt + CF.nguyMang * u.chet) }; }
     const h = bai ? BAI.nguy(o.d) : 1;   // bãi (193): nhiều thú thì nhiều đồ mà cũng nguy hơn
     return { g: tien * (1 - V.nguyHai * h), nguy: L(p) * CF.nguyThuong * V.nguyHai * h };

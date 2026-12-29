@@ -559,6 +559,9 @@ const CA = {
     V.CF.nguyHai = 0; V.di(p, o); V.CF.nguyHai = nguy0; const lay = t0 - B.ton(o.d), giu = Object.values(p.tui).reduce((a, b) => a + b, 0), kho = Object.values(S.kho[p.node] || {}).reduce((a, b) => a + b, 0) + Object.values(S.chung).reduce((a, b) => a + b, 0), tra = tl0 - tong() + q0 - S.quyTT;
     y('đem về bao nhiêu món thì bán hoặc giữ bấy nhiêu', lay > 0 && giu + kho === lay, [lay, giu, kho]);
     y('tiền nhận đúng bằng tiền người mua trả, không phải tiền công', p.bac > 0 && p.bac === tra, [p.bac, tra]);
+    lai(); p = NPCS[id]; const muc0 = YTO.muc, so = c => { YTO.muc = () => c; return V.soMon(p, o); }; const a0 = so(0), a1 = so(1); YTO.muc = muc0;
+    y('nơi nhiều thú thì một chuyến đem về nhiều hơn', a1 > a0 * 2, [a0, a1]);
+    const nac0 = p.nac, b0 = V.soMon(p, o); p.nac = 30; const b1 = V.soMon(p, o); p.nac = nac0; y('người cao hơn món thì lấy được nhiều hơn', b1 > b0, [b0, b1]);
     NTT.can = can0;
   },
   sobac(search, i) {
