@@ -1752,3 +1752,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Trang thành 3D, màn xây: nền trơn; đặt/dời/phá/vẽ đường chỉ là bản nháp có ghi tiền, «Áp dụng» mới xây và trừ tiền; công cụ «Phá» xoá được cả đường.
 - [x] 204 §14: ghi phản biện + chốt màn 3D cho nút (C10–C13); three.js 0.160.0 đóng gói ở demo/lib/three.
 - [x] Màn nút 3D vào game sau cờ ?3d=1 (ui/nut_3d.js + thanh_3d.html?nut=1): làng, thành; bấm tên nơi mở bảng việc/cảnh như cũ; tab đưa máy quay tới; chụm hai ngón phóng/xoay (chưa thử trên máy cảm ứng).
+- [x] Trang thành 3D: luật đường ở màn xây (nhà, xưởng cần mặt trước chạm đường nối cổng; ruộng, vườn chạm cạnh nào cũng được); chụm hai ngón phóng/xoay (thử bằng sự kiện giả).

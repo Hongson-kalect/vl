@@ -420,7 +420,22 @@ function khac() {
   const tien = them.reduce((t, o) => t + XD[o.id].l * L_, 0) - mat.reduce((t, o) => t + (o.xong > DD.thang ? XD[o.id].l * L_ : 0), 0) + (dThem.length - dBo.length) * GIA_DUONG;
   return { cu, them, mat, doi, dThem, dBo, tien, co: !!(them.length || mat.length || doi.length || dThem.length || dBo.length) };
 }
-const coNguoi = () => { let con = BAC[DD.cap].nguoi; return DD.ds.map(o => { const can = XD[o.id].n; if (o.xong > DD.thang || !can) return true; if (can > con) return false; con -= can; return true; }); };
+// Luật đường (the_gioi/204 §5): nhà, xưởng phải có mặt trước (phía nam) chạm đường nối tới cổng; ruộng, vườn chạm cạnh nào cũng được.
+const RUONG_VUON = { vuon: 1, ruong: 1 };
+function coDuong() {
+  const N = BAC[DD.cap].n / O_, co = new Set(DD.duong), noi = new Set(), cho = [];
+  const cong_ = x => x >= N / 2 - 2 && x < N / 2 + 2;                        // cổng nam rộng 4 ô nhỏ
+  const them = (x, z) => { const k = x + ',' + z; if (co.has(k) && !noi.has(k)) { noi.add(k); cho.push([x, z]); } };
+  for (let x = N / 2 - 2; x < N / 2 + 2; x++) them(x, N - 1);
+  while (cho.length) { const [x, z] = cho.pop(); them(x + 1, z); them(x - 1, z); them(x, z + 1); them(x, z - 1); }
+  return DD.ds.map(o => {
+    const [w, d] = oS(o.id), n = (x, z) => noi.has(x + ',' + z);
+    for (let x = o.x; x < o.x + w; x++) { if (n(x, o.z + d) || (o.z + d === N && cong_(x))) return true; if (RUONG_VUON[o.id] && n(x, o.z - 1)) return true; }
+    if (RUONG_VUON[o.id]) for (let z = o.z; z < o.z + d; z++) if (n(o.x - 1, z) || n(o.x + w, z)) return true;
+    return false;
+  });
+}
+const coNguoi = () => { let con = BAC[DD.cap].nguoi; const dg = coDuong(); return DD.ds.map((o, i) => { const can = XD[o.id].n; if (o.xong > DD.thang) return true; if (!dg[i]) return false; if (!can) return true; if (can > con) return false; con -= can; return true; }); };
 function veDat(M) {
   const b = BAC[DD.cap], giua = b.lech + b.n / 2 - 8, G = nhom(M, giua, 0, giua), ds = coNguoi();
   san_(G, b.n, b.n, CHE === 'xay' ? 0xdcc694 : C.san); rao(G, -b.n / 2, -b.n / 2, b.n / 2, -b.n / 2, .6); for (const s of [-1, 1]) rao(G, s * b.n / 2, -b.n / 2, s * b.n / 2, b.n / 2, .6); rao(G, -b.n / 2, b.n / 2, -1, b.n / 2, .6); rao(G, 1, b.n / 2, b.n / 2, b.n / 2, .6);
@@ -627,8 +642,8 @@ const GIA_DUONG = 5;   // tạm, mỗi ô nhỏ
 const de = (id, x, z, bo_ = -1) => { const [w, d] = oS(id), b = oB(); return x >= b.lech && z >= b.lech && x + w <= b.lech + b.n && z + d <= b.lech + b.n && !DD.duong.some(k => { const [a, c] = k.split(',').map(Number); return a >= x && a < x + w && c >= z && c < z + d; }) && !DD.ds.some((o, i) => { if (i === bo_) return false; const [ow, od] = oS(o.id); return x < o.x + ow && x + w > o.x && z < o.z + od && z + d > o.z; }); };
 const bao = t => { $('bao').textContent = t; };
 function bangXay() {
-  const b = BAC[DD.cap], len = BAC[DD.cap + 1], ds = coNguoi(), can = DD.ds.reduce((s, o) => s + (o.xong > DD.thang ? 0 : XD[o.id].n), 0), dung = ds.filter(x => !x).length;
-  $('tt').textContent = `Tháng ${DD.thang} · ${DD.bac} bạc\nBậc ${b.ten} ${b.n / O_}×${b.n / O_} · người ${Math.min(can, b.nguoi)}/${b.nguoi}\nChỗ ở ${DD.ds.filter(o => o.id === 'nhao' && o.xong <= DD.thang).length * 3} · đứng vì thiếu người: ${dung}`;
+  const b = BAC[DD.cap], len = BAC[DD.cap + 1], ds = coNguoi(), dg = coDuong(), can = DD.ds.reduce((s, o, i) => s + (o.xong > DD.thang || !dg[i] ? 0 : XD[o.id].n), 0), khongDg = DD.ds.filter((o, i) => o.xong <= DD.thang && !dg[i]).length, dung = ds.filter(x => !x).length - khongDg;
+  $('tt').textContent = `Tháng ${DD.thang} · ${DD.bac} bạc\nBậc ${b.ten} ${b.n / O_}×${b.n / O_} · người ${Math.min(can, b.nguoi)}/${b.nguoi}\nChỗ ở ${DD.ds.filter((o, i) => o.id === 'nhao' && o.xong <= DD.thang && dg[i]).length * 3} · đứng vì thiếu người: ${dung} · chưa có đường: ${khongDg}`;
   $('mon').innerHTML = Object.entries(XD).map(([id, t]) => `<button data-id="${id}" class="${chon === id ? 'on' : ''}" >${t.ten}<small>${t.s[0] / O_}×${t.s[1] / O_} · ${t.l * L_} bạc${t.n ? ' · ' + t.n + ' người' : ''}</small></button>`).join('') + `<button data-id="duong" class="${chon === 'duong' ? 'on' : ''}">Đường<small>1×1 · ${GIA_DUONG} bạc · kéo để vẽ</small></button>`;
   $('mon').querySelectorAll('button').forEach(e => e.onclick = () => { chon = chon === e.dataset.id ? null : e.dataset.id; nhac = -1; bao(chon === 'duong' ? 'Kéo trên đất để vẽ đường. Muốn bỏ thì dùng «Phá». Esc để thôi.' : chon ? 'Bấm vào ô trống để đặt. Esc để thôi.' : ''); bangXay(); veBong(); });
   $('len').textContent = len ? `Nâng lên ${len.ten} (${len.len * L_} bạc)` : 'Đã bậc cao nhất';
@@ -689,12 +704,12 @@ function toDuong(o) {
   if (!o || !trongDat(o)) return;
   const k = o.join(',');
   if (DD.duong.includes(k) || coCong(...o)) return;
-  DD.duong.push(k); bangXay(); dungTen(); veDuong();
+  DD.duong.push(k); veLaiDat(); bangXay(); dungTen(); veDuong();
 }
 function phaO(o) {   // phá ô đường hoặc công trình dưới chuột (chỉ trong bản nháp)
   if (!o) return;
   const i = DD.duong.indexOf(o.join(','));
-  if (i >= 0) { DD.duong.splice(i, 1); bangXay(); dungTen(); veDuong(); return; }
+  if (i >= 0) { DD.duong.splice(i, 1); veLaiDat(); bangXay(); dungTen(); veDuong(); return; }
   const j = DD.ds.findIndex(c => o[0] >= c.x && o[0] < c.x + oS(c.id)[0] && o[1] >= c.z && o[1] < c.z + oS(c.id)[1]);
   if (j >= 0) { DD.ds.splice(j, 1); veLaiDat(); }
 }
@@ -710,13 +725,13 @@ let nhanXD = [];
 function dungTen() {
   nhanXD.forEach(n => n.e.remove()); nhanXD = [];
   if (CHE !== 'xay') return;
-  const coN = coNguoi(), k_ = khac();
+  const coN = coNguoi(), dg = coDuong(), k_ = khac();
   const the = (o, chu, mau, mo) => { const t = XD[o.id], e = document.createElement('div'); e.className = 'ten c3'; e.textContent = chu; if (mau) e.style.color = mau; if (mo) e.style.opacity = mo; document.body.appendChild(e); nhanXD.push({ e, x: DK.x - 8 + o.x * O_ + t.s[0] / 2, z: DK.z - 8 + o.z * O_ + t.s[1] / 2 }); };
   DD.ds.forEach((o, i) => {
     const t = XD[o.id];
     if (!k_.cu.has(o.k)) the(o, `${t.ten} · ${t.l * L_} bạc`, '#8a5a00');
     else if (k_.doi.includes(o)) the(o, `${t.ten} · dời, miễn phí`, '#8a5a00');
-    else the(o, t.ten + (o.xong > DD.thang ? ' · đang dựng' : coN[i] ? '' : ' · thiếu người'), coN[i] ? '' : '#a2241a', o.xong > DD.thang ? .75 : '');
+    else the(o, t.ten + (o.xong > DD.thang ? ' · đang dựng' : !dg[i] ? ' · chưa có đường' : coN[i] ? '' : ' · thiếu người'), coN[i] ? '' : '#a2241a', o.xong > DD.thang ? .75 : '');
   });
   for (const o of k_.mat) the(o, `Phá ${XD[o.id].ten}` + (o.xong > DD.thang ? ` · hoàn ${XD[o.id].l * L_} bạc` : ''), '#a2241a');
 }
