@@ -66,3 +66,10 @@ Như bãi, thay «đang còn» bằng trữ lượng mỏ. Mỏ không mọc l�
 - Có nhân hệ số lô cho **mọi** nguyên liệu, hay chỉ nguyên liệu làm đan?
 - «0 đến trần»: người mạnh vẫn có chuyến gần trắng tay. Giữ đúng như vậy chứ?
 - Người chơi một lượt = 1/4 chuyến của NPC có ổn không?
+
+## 8. Người dùng chốt thêm (2026-12-29) — thay chỗ khác ở trên
+
+- **Trọng số món:** mỗi nguyên liệu có trọng số; «sức mang» tính bằng trọng số chứ không bằng số món. Món thường trọng số 1, món quý, ít thì trọng số lớn.
+- **Hệ số lô** áp cho phần lớn nguyên liệu. Không áp cho vật bậc cao, quý: nội đan, xương, công pháp, linh tuyền, nước quý và các món cùng loại.
+- «0 đến trần»: giữ đúng.
+- Còn mở: tâm lực một chuyến (đang: người chơi trả đường đi theo ô + công cố định, hái 30, săn 45 / 70 / 100; NPC không trả, mỗi tháng một chuyến).
