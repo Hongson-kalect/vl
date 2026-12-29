@@ -1,0 +1,12 @@
+{
+  "chu": {
+    "dat.thue": "Thuê lô đất ở đây (cọc {coc} bạc, tô {to} bạc mỗi tháng)",
+    "dat.vao": "Đất của bạn",
+    "dat.thieu_coc": "Không đủ {coc} bạc đặt cọc.",
+    "dat.da_thue": "Bạn đã thuê một lô đất: cọc {coc} bạc, từ tháng sau mỗi tháng đóng tô {to} bạc.",
+    "dat.to": "Đóng tô lô đất: {to} bạc.",
+    "dat.no": "Không đủ bạc đóng tô lô đất, đang nợ {no} bạc.",
+    "dat.tra_no": "Trả {no} bạc tô còn nợ.",
+    "dat.con_no": "Còn nợ {no} bạc tô, trả xong mới được sửa lô đất."
+  }
+}

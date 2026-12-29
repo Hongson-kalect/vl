@@ -1755,3 +1755,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Trang thành 3D: luật đường ở màn xây (nhà, xưởng cần mặt trước chạm đường nối cổng; ruộng, vườn chạm cạnh nào cũng được); chụm hai ngón phóng/xoay (thử bằng sự kiện giả).
 - [x] 204 §15 (X0): tính lô nghèo bằng giá thật; lãi chỉ khi bán ra chợ và công ~0,45 L; vườn phẩm cao quá lãi.
 - [x] Test case test_case/gia_toc_3d.md + bàn giao KE-HOACH-HOM-NAY-2026-12-29.md.
+- [x] X1a: thuê lô ở trấn/thành trong ván (?3d=1), cọc 150, tô 30/tháng, xây bằng bạc thật; he/dat_rieng.js, cảnh thử dat_rieng.

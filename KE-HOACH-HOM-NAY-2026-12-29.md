@@ -6,7 +6,7 @@
 
 **Bước kế (X1, theo thứ tự):**
 1. Đo trên điện thoại (đóng APK thử bằng Capacitor, hoặc mở preview qua mạng nhà) — quyết định có bật 3D mặc định không.
-2. Đưa màn xây vào ván thật: tách phần xây của `thanh_3d.html` thành khung nhúng `?xay=1`, dữ liệu ở `S.dat`, tiền `S.bac`, sang tháng theo game; thuê lô Nghèo; Nhà ở, Kho, Vườn, Ruộng; người làm qua bảng tuyển.
+2. ◐ X1a xong: thuê lô ở trấn, thành, xây bằng bạc thật (`he/dat_rieng.js`, cờ `?3d=1`). X1b còn: người làm qua bảng tuyển; Nhà ở, Kho, Vườn, Ruộng sinh hàng thật; lô hiện thành công trình trên bản đồ nút.
 3. Hàng của đất ra chợ nơi đó; công 0,45 L (tạm); đất riêng chỉ trồng phẩm 1–2 (204 §15).
 
 **Người dùng cần xem:** 204 §13 còn bốn câu (định nghĩa gia tộc, thôn chịu thuế, thuê lô, luật vị trí — luật đường đang để «đề xuất»).

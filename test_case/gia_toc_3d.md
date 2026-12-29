@@ -35,8 +35,19 @@ Code: `demo/thanh_3d.html`, `demo/ui/nut_3d.js`, `demo/ui/gd_pho.js` · Đặc t
 | B6 | Vườn, ruộng chạm đường ở cạnh bất kỳ | Được tính có đường | ✅ |
 | B7 | Nâng bậc | Cổng dời theo giữa cạnh mới, có thể phải nối lại đường | ⬜ |
 
+## C. Thuê lô trong ván (`?dd=1&3d=1`, cảnh thử `dat_rieng`)
+
+| # | Làm | Mong đợi | Đã kiểm |
+|---|---|---|---|
+| C1 | Ở trấn, thành bấm «Thuê lô đất ở đây» | Trừ cọc 150 bạc, mở màn xây | ✅ |
+| C2 | Đặt nhà, vẽ đường, «Áp dụng» | Trừ đúng tiền, lưu vào `S.dat` | ✅ |
+| C3 | Sang tháng | Trừ tô 30 bạc, có dòng nhật ký | ✅ |
+| C4 | Không đủ tô | Ghi nợ; mở lại phải trả hết mới sửa được | ⬜ |
+| C5 | Lưu rồi nạp lại ván | Công trình và đường còn nguyên | ✅ |
+| C6 | Ở thôn hoặc nút khác lô đã thuê | Không có nút | ⬜ |
+
 ## Chưa làm / đã biết
 
-- Màn xây chưa nối với ván chơi (tiền, người, hàng là số thử).
-- Đất riêng chưa nằm trên bản đồ nút trong game.
+- Lô thuê trong ván chưa có người làm, hàng làm ra, mua đất, bậc; lô chưa hiện thành công trình trên bản đồ nút.
+- Trang thử `thanh_3d.html` (không qua game) vẫn dùng tiền thử.
 - Chưa đo trên máy yếu và điện thoại.

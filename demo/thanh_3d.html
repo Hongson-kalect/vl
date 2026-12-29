@@ -411,7 +411,9 @@ let DD = moiDat(); try { const d = JSON.parse(localStorage.getItem('thu_dat_3d')
 DD.ds.forEach((o, i) => o.k ??= i + 1);
 const sao = x => JSON.parse(JSON.stringify(x));
 let AD = sao(DD), nhapCat = null;   // AD: đã áp dụng (được lưu); DD: đang xếp
-const luuDat = () => localStorage.setItem('thu_dat_3d', JSON.stringify(AD));
+// ?xay=1: màn xây của ván đang chơi (he/dat_rieng.js giữ dữ liệu và tiền)
+const GAME = /[?&]xay=1/.test(location.search) && parent !== window ? parent.DATR : null;
+const luuDat = () => GAME ? GAME.luu(sao(AD)) : localStorage.setItem('thu_dat_3d', JSON.stringify(AD));
 const chot = () => { AD = sao(DD); luuDat(); };
 function khac() {
   const cu = new Map(AD.ds.map(o => [o.k, o])), moi = new Set(DD.ds.map(o => o.k));
@@ -941,6 +943,12 @@ const h0 = heap(), t0 = performance.now();
 thanhG = dungNhom(veThanh, 0, 0, false, 5); thanhG.visible = true;
 veDuong(); co(); khung();
 const MO = { ms: Math.round(performance.now() - t0), heapTruoc: h0, heapSau: heap(), khuon: KHUON.size, mb: +boNho().toFixed(1) };
+if (GAME) {
+  window.XAY3D = { mo(d) { if (CHE === 'xay') doiChe('thanh'); DD = sao(d); AD = sao(d); nhapCat = null; doiChe('xay'); veLaiDat(); bangXay(); dungTen(); veDuong(); } };
+  for (const id of ['them', 'moi', 'thang', 'len']) $(id).style.display = 'none';
+  $('ve').textContent = '← Về phố'; $('ve').onclick = () => parent.NUT3DG.dong();
+  parent.NUT3DG.sanXay();
+}
 if (/[?&]nut=1/.test(location.search)) { vaoNut(); window.NUT3D = { dat: datNut }; parent !== window && parent.NUT3DG && parent.NUT3DG.san(); }
 window.TH3D = { kieuCua, doiChe, MAU_KHO, XD, get DD() { return DD; }, oMan: (x, z) => { v3.set(DK.x - 8 + (x + .5) * O_, 0, DK.z - 8 + (z + .5) * O_).project(cam); return [Math.round((v3.x + 1) / 2 * innerWidth), Math.round((1 - v3.y) / 2 * innerHeight)]; }, MO, V, ve, O, toi, NHAN, doTatCa, KHU, loai: Object.keys(CT).length + 1, card: () => { const g = ren.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?'; } };
 </script>

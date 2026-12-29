@@ -184,7 +184,11 @@
     { ma: 'gd_tran', nhom: 'Giao diện mới', ten: 'Màn trận trên giao diện mới',
       lam: ['Đổi ×1 / ×2 / ×4, bấm «Xem ngay kết quả», rồi «Tiếp tục».'],
       mong: ['Chân dung và nút hai bên ẩn; nút đủ to; không lỗi.'],
-      dung() { nac(4, 30); const ev = [...TOAN_ID.values()].find(e => (e.buoc || []).some(b => b.loai === 'chien_dau')); S.dang = { id: ev.id, buoc: ev.buoc.findIndex(b => b.loai === 'chien_dau'), bat: battle(1, 'kẻ địch', null, { loai: 'nguoi' }) }; }, kiem: () => !!(S.dang && S.dang.bat) }
+      dung() { nac(4, 30); const ev = [...TOAN_ID.values()].find(e => (e.buoc || []).some(b => b.loai === 'chien_dau')); S.dang = { id: ev.id, buoc: ev.buoc.findIndex(b => b.loai === 'chien_dau'), bat: battle(1, 'kẻ địch', null, { loai: 'nguoi' }) }; }, kiem: () => !!(S.dang && S.dang.bat) },
+    { ma: 'dat_rieng', nhom: 'Giao diện mới', ten: 'Màn nút 3D và thuê lô đất (cần thêm &3d=1)',
+      lam: ['Thêm `&3d=1` vào địa chỉ. Bấm «Thuê lô đất ở đây».', 'Đặt Nhà ở, vẽ đường từ cổng tới trước cửa, bấm «Áp dụng».', '«Về phố», sang tháng, mở lại «Đất của bạn».'],
+      mong: ['Cọc trừ 150 bạc; bản nháp không trừ tiền tới khi «Áp dụng».', 'Sang tháng trừ tô 30 bạc, nhà dựng xong.', 'Nhà không chạm đường thì báo «chưa có đường».'],
+      dung() { nac(4, 30); S.node = Object.keys(NODE).find(k => NODE[k].tier === 'T3'); S.dd = 'hub'; S.bac = 3000; }, kiem: () => !!window.DATR && !!DATR.nhan() }
   ];
   C.tim = ma => C.DS.find(x => x.ma === ma);
   C.dung = ma => {   // dựng cảnh trên ván mới; trả true nếu đúng tình huống
