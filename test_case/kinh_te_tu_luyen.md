@@ -204,3 +204,18 @@ Cách chạy: `node tools/test/ca.js khochung ?dd=1 0`, `tatdinh`, `luunap`.
 | Xem giá ở màn chợ | Giá theo vùng | ⬜ chưa bấm trên màn |
 
 Lỗi đã biết: cắt đường ít làm vơi kệ (phần lớn hàng làm tại chỗ); lãi người buôn tự sinh bạc.
+
+## Kho chung, bước T3: nguồn hàng hiếm, giữ món cần (2026-12-29)
+
+Cách chạy: `node tools/test/ca.js khaihiem ?dd=1 0`, `tatdinh`, `luunap`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Thế lực giữ điểm có món hiếm, đủ bạc, có người | Người đi lấy được món; ngân khố trừ đúng bằng tiền người nhận | ✅ ca khaihiem |
+| Ngân khố thiếu, hoặc không có người | Không cử | ✅ |
+| Đi gặp nạn | Bị thương, không hàng, không công | ✅ |
+| NPC hái được món hợp mấy nấc tới hoặc món ngộ đang tu | Giữ, không bán | ✅ (món ngộ: chỉ đo, chưa có ca riêng) |
+| NPC đang túng | Bán | ⬜ chưa có ca |
+| Chơi vài tháng rồi xem chợ | Hàng hiếm nhiều hơn trước | ⬜ chưa bấm trên màn |
+
+Lỗi đã biết: thế lực nghèo ít khi cử được người; còn khoảng 12 lần mỗi năm bán rồi mua lại.

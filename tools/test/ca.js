@@ -488,6 +488,29 @@ const CA = {
     p.hc = 0; S.tag.push('an_than'); kv(); y('… ẩn thân thì không ai hay', p.hc === 0); TG.khoiPhuc(m0);
   },
   // Kho chung (200, bước T1): hàng thừa vào kho, chia về kệ theo cầu; bậc nơi mở hàng dải cao; vùng = đất thế lực
+  khaihiem(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
+    const K = G('window.KHH'); y('có khai thác hàng hiếm', !!K); if (!K) return;
+    sauThang(2); const m0 = TG.chup(), lai = () => TG.khoiPhuc(m0), NL = TN.nl;
+    const d = TN.diem.find(z => (z.nl || []).some(([id]) => NL[id] && NL[id].h === 'hiem')), id = d.nl.find(([x]) => NL[x].h === 'hiem')[0];
+    const co = () => ((S.kho[d.n] || {})[id] || 0) + ((S.chung || {})[id] || 0);
+    const dung = () => { lai(); for (const x in S.chuDiem || {}) delete S.chuDiem[x]; const k = NPCS.find(p => p.k && !p.vo && !p.chet).k; S.chuDiem = { [d.id]: { k, t: 0 } };
+      NPCS.forEach(p => { if (p.k === k) p.k = null; }); const p = NPCS.find(q => !q.vo && !q.chet && q.chu == null); Object.assign(p, { k, node: d.n, nac: 21, bt: 0, giam: 0 }); S.tgx.tl[k] = S.tgx.tl[k] || {}; Object.assign(S.tgx.tl[k], { bac: 1e6, m: 10 }); return { p, s: S.tgx.tl[k] }; };
+    const cu = Object.assign({}, K.CF); Object.assign(K.CF, { moi: 99, nguy: 0 });
+    let a = dung(); const n0 = co(), b0 = a.p.bac || 0, q0 = a.s.bac; K.thang();
+    y('thế lực giữ điểm cử người đi lấy được món hiếm', co() === n0 + 1, [n0, co()]);
+    y('ngân khố trả công đúng bằng số người đi nhận, không sinh bạc', a.p.bac - b0 > 0 && q0 - a.s.bac === a.p.bac - b0, [a.p.bac - b0, q0 - a.s.bac]);
+    a = dung(); a.s.bac = 0; const n1 = co(); K.thang(); y('ngân khố không đủ thì không cử', co() === n1, [n1, co()]);
+    a = dung(); a.p.k = null; const n2 = co(); K.thang(); y('không có người thì không có hàng', co() === n2, [n2, co()]);
+    a = dung(); K.CF.nguy = 99; K.CF.nguyCN = 0; const n3 = co(), q3 = a.s.bac; K.thang(); y('đi hỏng thì bị thương, không hàng, không trả công', co() === n3 && a.p.bt > 0 && a.s.bac === q3, [a.p.bt, q3 - a.s.bac]);
+    Object.assign(K.CF, cu); lai();
+    let p = null, m = null; for (const q of NPCS) { if (q.vo || q.chet || (window.KB && KB.canTien(q) >= K.CF.doi)) continue; m = Object.keys(NL).find(x => BNH.diem(x, q.nac + 1) > 0); if (m) { p = q; break; } }
+    y('tìm được người và món hợp nấc kế', !!p); if (!p) return;
+    p.tui = {}; y('món hợp nấc kế thì giữ', K.giu(p, m));
+    p.tui = { [NL[m].t]: 1 }; y('món đang giữ không đem bán', !KB.duNpc(p, 0.5).some(o => o.id === m));
+    KC.so().cau = { a: { [m]: 2 }, b: { [m]: 3 } }; KC.so().muon = { a: { [m]: 1 } };
+    y('đếm cần dùng từng món, cả nơi và cả thế giới', KC.canDung(m) === 6 && KC.canDung(m, 'a') === 3, [KC.canDung(m), KC.canDung(m, 'a')]);
+  },
   khochung(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
     const KC = G('window.KC'); y('có kho chung', !!KC); if (!KC) return;

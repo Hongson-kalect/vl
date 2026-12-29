@@ -144,6 +144,8 @@
   // NPC: người trên chỉ điểm người dưới đúng môn đang kẹt (tim_den.js gọi)
   BCP.chiDiemNpc = (x, y) => { const r = canCd(y).find(r => r.day && bietDu(x, r.k, r.m, !!y.k && x.k === y.k, y.nac)); if (!r) return false; mo(y, r.k.id).bc.cd = 1; len(y, r.k.id); return true; };
   // ---------- NPC mỗi tháng ----------
+  // số món ngộ id còn dùng cho các công pháp đang tu (khai_hiem.js giữ lại khi đi hái)
+  BCP.canMon = (p, id) => cua(p).reduce((a, k) => { const r = BCP.xet(p, k); if (!r || r.het || r.loi) return a; const m = dsMon(r.k, p).find(x => x.id === id); return m ? Math.max(a, m.so) : a; }, 0);
   const monNpc = (p, r) => { if (r.loi) return BCP.dungLoiNpc(p, r) ? 'loi' : null;
     const ds = dsMon(r.k, p), tui = p.tui || {}, co = ds.find(m => (tui[m.ten] || 0) >= m.so);
     if (co) { tui[co.ten] -= co.so; if (!tui[co.ten]) delete tui[co.ten]; return 'tui'; }
