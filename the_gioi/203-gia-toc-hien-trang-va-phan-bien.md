@@ -147,3 +147,13 @@ Phản đề cho chính đề xuất này: người làm game muốn lưới ki�
 ## Phụ lục: chỗ xem trong mã
 
 `demo/he/gia_dinh.js`, `quan_he_nha.js`, `tre_nho.js`, `nha_cua.js`, `nha_h2.js`, `vuon.js`, `thue_bang.js`, `quyen_nha.js`, `quy_gia_dinh.js`, `vong_doi.js`, `ui/gd_pho.js` (màn trấn). Đặc tả: `the_gioi/132`, `178` §5, `196`–`200`.
+
+## 9. Chốt của người làm game sau khi đọc (2026-12-29)
+
+1. **Gia tộc định hướng giống thế gia.**
+2. **Nhiều đời để xem sau.** Tộc lớn bằng chiêu mộ, thuê gia đinh; không bắt buộc thế hệ.
+3. Về nhà: người làm game cho rằng NPC không nhất thiết muốn mua nhà, họ tập trung thứ khác. *(Ghi chú: số đo ở §3 cho thấy hiện gần như không NPC nào đủ tiền để mua, nên chưa biết được họ muốn hay không.)*
+4. **Thuế đất áp cho nhà, đất bên trong trấn, thành. Lập bên ngoài thì không có.** Giá của bên ngoài là trộm cướp. Thay chốt «không thuế đất» ngày 2026-12-17.
+5. **Làm cơ chế xây dựng trước, tạm bỏ qua trộm cướp.** Phần cướp kho ở `199` để sau.
+
+**Hệ quả của chốt 1 cần kiểm khi viết đặc tả:** thế gia trong game là một **thế lực**. Sổ ngân khố, kho, thành viên, cống hiến, bảng việc đều tra theo mã thế lực nên nhiều phần có thể dùng lại (chưa thử). Nhưng thế lực hiện lấy từ dữ liệu có sẵn; **chưa có chỗ nào trong mã lập thêm một thế lực khi đang chơi**, và một tộc mới chưa có cơ sở, địa bàn.
