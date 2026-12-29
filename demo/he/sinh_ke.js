@@ -59,7 +59,7 @@
     for (const g of [d, d - 1]) if (g >= 1 && SK.so(ai, g) > 0) { SK.bot(ai, g); uong(ai, g); tm(ai, 1); ai.nhin = 0; return false; }
     ai.nhin = (ai.nhin || 0) + 1; tm(ai, 1); dem('doi'); return true;
   };
-  SK.so = (ai, d) => ai === S ? (S.tui[ten(d)] || 0) : (ai.tcd && ai.tcd[d]) || 0;
+  SK.so = (ai, d) => ai === S ? Math.floor((S.tui[ten(d)] || 0) + 1e-6) : (ai.tcd && ai.tcd[d]) || 0;
   SK.bot = (ai, d) => { if (ai === S) themVat(ten(d), -1); else ai.tcd[d]--; };
   const han = SK.han = ai => CF.hanDoi * dN(ai.nac);
   // ----- NPC -----

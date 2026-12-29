@@ -80,7 +80,7 @@
       if (dd.step === '__lap') { const kq = ev.ket_qua; if (kq.kieu === 'co_dinh') { apAll(kq.thuong, ev); finish(true); continue; } return { ly: `sự kiện «${ten}» cần bạn chọn`, loai: 'lua_chon', ev: dd.id, step: '__lap' }; }
       const s = stepOf(ev, dd.step); if (!s) return { ly: `lỗi bước sự kiện «${ten}»`, loai: 'loi', ev: dd.id };
       if (s.loai === 'lua_chon') return { ly: `sự kiện «${ten}» cần bạn chọn`, loai: 'lua_chon', ev: dd.id, step: dd.step };
-      if (s.loai === 'nop_vat') { const vt = vatTen(s.yeu_cau.vat_pham); if ((S.tui[vt] || 0) >= s.yeu_cau.so) { themVat(vt, -s.yeu_cau.so); apAll(s.thuong_buoc, ev); resolvePk(); tiep(s.tiep); continue; } return { ly: `sự kiện «${ten}» cần nộp ${vt} (thiếu)`, loai: 'nop_vat', ev: dd.id, step: dd.step }; }
+      if (s.loai === 'nop_vat') { const vt = vatTen(s.yeu_cau.vat_pham); const can = slCan(vt, s.yeu_cau.so, 'nop|' + s.yeu_cau.vat_pham); if ((S.tui[vt] || 0) >= can - 1e-6) { themVat(vt, -can); apAll(s.thuong_buoc, ev); resolvePk(); tiep(s.tiep); continue; } return { ly: `sự kiện «${ten}» cần nộp ${vt} (thiếu)`, loai: 'nop_vat', ev: dd.id, step: dd.step }; }
       if (s.loai === 'chien_dau') { apAll(s.thuong_buoc, ev); resolvePk(); const b = battle(s.yeu_cau.do_kho, 'kẻ địch', null, { loai: s.yeu_cau.thuc_the_nhiem_vu === 'yeu_thu' ? 'yeu_thu' : 'nguoi' }); dd.bat = b; dd.bat.next = s.tiep; continue; }
       if (s.loai === 'mo_khu') moKhu(s.yeu_cau && s.yeu_cau.khu_do_su_kien);
       apAll(s.thuong_buoc, ev); resolvePk();

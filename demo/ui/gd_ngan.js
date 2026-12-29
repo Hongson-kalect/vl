@@ -56,7 +56,6 @@
   GDN.tui = nutKhac => {
     const vat = [];
     Object.keys(S.tui).forEach(k => { const b = HTR.bk(k); HTR.MAUS.forEach((m, i) => { if (b[m] > 0) vat.push({ k, m, bac: i + 1, so: b[m], nhom: nhomCua(k) }); }); });
-    if (window.LO) Object.keys(S.le || {}).forEach(k => { if (!S.tui[k]) vat.push({ k, m: HTR.mauGoc(k), bac: 1, so: 0, nhom: nhomCua(k) }); });
     const loc = U.st.gdLoc || '', hien = vat.filter(v => !loc || v.nhom === loc || (loc === 'khac' && v.nhom === 'sach'));
     let chon = hien.findIndex(v => v.k + '|' + v.m === U.st.gdVat); if (chon < 0) chon = 0;
     const coMau = v => v.m !== 'trang' || HTR.laNL(v.k);

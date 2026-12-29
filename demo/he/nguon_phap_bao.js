@@ -87,16 +87,16 @@
   N.tho = c => NPCS.filter(p => p && !p.vo && !p.chet && !p.dead && p.node === S.node && !((p.bt || 0) > 0) && !((p.giam || 0) > S.ngay) && bacTho(p) >= can(c) && thaiDo(p) !== 'thu_dich').sort((a, b) => (conDon(b) > 0) - (conDon(a) > 0) || bacTho(b) - bacTho(a) || a.id - b.id);
   N.mauTho = b => C.tho.mau[Math.min(5, b)] || C.tho.mau[3];
   N.phiThue = (c, b) => Math.max(1, Math.round(CTC.gia(c.ten, N.mauTho(b)[1]) * C.tho.phi));   // nửa giá màu cao: bán lại cho tiệm không có lời
-  const giaiDu = c => { const b = HTR.bk(NL[c.nguyen_lieu_chinh]); return HTR.MAUS.find(m => (b[m] || 0) >= CTC.CF.slChinh) || null; };
+  const giaiDu = c => { const b = HTR.bk(NL[c.nguyen_lieu_chinh]); return HTR.MAUS.find(m => (b[m] || 0) >= CTC.canChinh(c) - 1e-6) || null; };
   N.lyThue = ten => {
     const c = MON.find(x => x.ten === ten); if (!c) return t('ly.khong_ban'); const p = N.tho(c)[0]; if (!p) return t('ly.khong_tho', { bac: can(c) }); if (conDon(p) <= 0) return t('ly.het_don');
-    if (!giaiDu(c)) return t('ly.thieu', { ten: NL[c.nguyen_lieu_chinh], so: CTC.CF.slChinh }); const x = (c.nguyen_lieu_phu || []).find(i => !(S.tui[NL[i]] >= CTC.CF.slPhu)); if (x) return t('ly.thieu_phu', { ten: NL[x], so: CTC.CF.slPhu });
+    if (!giaiDu(c)) return t('ly.thieu', { ten: NL[c.nguyen_lieu_chinh], so: slMon(NL[c.nguyen_lieu_chinh], CTC.canChinh(c)) }); const x = (c.nguyen_lieu_phu || []).find(i => !(S.tui[NL[i]] >= CTC.canPhu(c, i) - 1e-6)); if (x) return t('ly.thieu_phu', { ten: NL[x], so: CTC.CF.slPhu });
     const g = N.phiThue(c, bacTho(p)); if (S.bac < g) return t('ly.bac', { gia: g }); return HTR.soO() < HTR.sucChua() ? '' : t('ly.tui');
   };
   N.thue = ten => {
     const ly = N.lyThue(ten); if (ly) { log(t('log.khong_thue', { ten, ly }), 'b'); return false; }
     const c = MON.find(x => x.ten === ten), p = N.tho(c)[0], b = bacTho(p), g = N.phiThue(c, b), D = thang('tho'), k = p.id + '|' + c.id, n = D[k] = (D[k] || 0) + 1; D['p' + p.id] = (D['p' + p.id] || 0) + 1;
-    window.themVat(NL[c.nguyen_lieu_chinh], -CTC.CF.slChinh, giaiDu(c)); (c.nguyen_lieu_phu || []).forEach(i => window.themVat(NL[i], -CTC.CF.slPhu)); S.bac -= g; p.bac = (p.bac || 0) + g; NGHE.them(p, 'ren', NGHE.CF.ca);
+    window.themVat(NL[c.nguyen_lieu_chinh], -CTC.canChinh(c), giaiDu(c)); (c.nguyen_lieu_phu || []).forEach(i => window.themVat(NL[i], -CTC.canPhu(c, i))); S.bac -= g; p.bac = (p.bac || 0) + g; NGHE.them(p, 'ren', NGHE.CF.ca);
     const mau = N.mauTho(b)[lech('tho', p.id, 'nc', idx(), c.id, n) < C.tho.p_cao ? 1 : 0]; nhan(ten, mau, 'thue_ren'); log(t('log.thue', { tho: p.ten, ten, mau: tm(mau), gia: g }), 'g'); return true;
   };
 
@@ -134,7 +134,7 @@
   N.bangTho = () => {
     const p = N.tho()[0]; if (!p) return { tit: t('tho.ten'), mo: t('tho.khong'), ds: [], rong: t('tho.rong') }; const b = bacTho(p), [m1, m2] = N.mauTho(b);
     const L = MON.filter(c => c.dai <= b).map(c => ({ c, ly: N.lyThue(c.ten), co: giaiDu(c) ? 2 : S.tui[NL[c.nguyen_lieu_chinh]] > 0 ? 1 : 0 })).sort((x, y) => !!x.ly - !!y.ly || y.co - x.co || x.c.dai - y.c.dai || (x.c.id < y.c.id ? -1 : 1));
-    return { tit: t('tho.ten'), mo: t('tho.mo', { ten: p.ten, bac: b, con: Math.max(0, conDon(p)), bac_nc: S.bac }), rong: t('tho.rong'), ds: L.map(({ c, ly }) => ({ ten: c.ten, phu: t('tho.phu', { dai: c.dai, bac: b, a: tm(m1), b: tm(m2), nl: [[c.nguyen_lieu_chinh, CTC.CF.slChinh]].concat((c.nguyen_lieu_phu || []).map(i => [i, CTC.CF.slPhu])).map(([i, n]) => `${NL[i]} ${slTui(NL[i])}/${slMon(NL[i], n)}`).join(', ') }), nut: t('tho.nut', { gia: N.phiThue(c, b) }), off: ly, run: () => N.thue(c.ten) })) };
+    return { tit: t('tho.ten'), mo: t('tho.mo', { ten: p.ten, bac: b, con: Math.max(0, conDon(p)), bac_nc: S.bac }), rong: t('tho.rong'), ds: L.map(({ c, ly }) => ({ ten: c.ten, phu: t('tho.phu', { dai: c.dai, bac: b, a: tm(m1), b: tm(m2), nl: [[c.nguyen_lieu_chinh, CTC.canChinh(c)]].concat((c.nguyen_lieu_phu || []).map(i => [i, CTC.canPhu(c, i)])).map(([i, n]) => `${NL[i]} ${slTui(NL[i])}/${slMon(NL[i], n)}`).join(', ') }), nut: t('tho.nut', { gia: N.phiThue(c, b) }), off: ly, run: () => N.thue(c.ten) })) };
   };
   N.dsKho = k => N.hangKho(k).map(x => ({ ten: tenMon(x), phu: phu(x), nut: t('kho.nut', { gia: x.gia }), off: x.da ? t('kho.lay') : !x.hang ? t('kho.het') : !(x.con > 0) ? t('kho.het_suat') : diem(x.k) < x.gia ? t('kho.thieu', { gia: x.gia }) : '', run: () => N.doiKho(x.ten, x.mau, x.k) }))
     .concat(N.hangCT(k).map(x => ({ ten: t('ct.mon', { ten: x.ten }), phu: t('ct.phu', { dai: x.dai, mo: PB.moTa(x.ten, 'do') }), nut: t('kho.nut', { gia: x.gia }), off: x.biet ? t('ct.biet') : !x.du ? t('ct.cap') : diem(x.k) < x.gia ? t('kho.thieu', { gia: x.gia }) : '', run: () => N.doiCT(x.id, x.k) })));

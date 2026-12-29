@@ -1563,6 +1563,7 @@
     "ban.gia": "Giá thu khoảng {tien} một món",
     "ban.ban": "Bán",
     "ban.thoi": "Thôi",
+    "lo.thieu": "Chưa đủ {ten} (cần {so}).",
     "ban.mua_tieu": "Mua đồ",
     "ban.mua_goi": "Bấm một món để chọn số lượng.",
     "ban.mua_gia": "{tien} một món, mua được tối đa {max}",

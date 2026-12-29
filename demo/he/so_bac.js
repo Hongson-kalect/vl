@@ -23,13 +23,13 @@ const du = k => { const s = STL.so(k); return Math.max(0, Math.floor(s.bac - CF.
 const tong = n => QT.chu(n).reduce((a, k) => a + STL.so(k).bac, 0), tongDu = n => QT.chu(n).reduce((a, k) => a + du(k), 0);
 
 QT.du = du;
-QT.thu = (n, v) => { if (!(v > 0)) return; const k = QT.chu(n)[0]; if (k) STL.thu(k, v); else { gom(); S.quyTT += Math.round(v); } dem('thu', v); };
+QT.thu = (n, v) => { if (!(v > 0)) return; const k = QT.chu(n)[0]; if (k) STL.thu(k, v); else { gom(); S.quyTT = Math.round((S.quyTT + v) * 100) / 100; } dem('thu', v); };
 // trả tiền mua hàng: ngân khố trước, quỹ sau; trả về số thật trả được
 QT.tra = (n, v) => {
-  gom(); let con = Math.round(v); if (!(con > 0)) return 0;
+  gom(); let con = Math.round(v * 100) / 100; if (!(con > 0)) return 0;
   for (const k of QT.chu(n)) con -= STL.lay(k, Math.min(con, du(k)));
-  const q = QT.chu(n).length ? 0 : Math.min(con, Math.max(0, Math.floor(S.quyTT))); S.quyTT -= q; con -= q;   // quỹ chỉ trả ở nơi không chủ
-  const tra = Math.round(v) - con; if (tra < Math.round(v)) dem('thieu'); dem('tra', tra); return tra;
+  const q = QT.chu(n).length ? 0 : Math.min(con, Math.max(0, Math.floor(S.quyTT * 100) / 100)); S.quyTT = Math.round((S.quyTT - q) * 100) / 100; con -= q;   // quỹ chỉ trả ở nơi không chủ
+  const tong_ = Math.round(v * 100) / 100, tra = Math.round((tong_ - con) * 100) / 100; if (tra < tong_) dem('thieu'); dem('tra', tra); return tra;
 };
 QT.coBan = n => { gom(); return (QT.chu(n).length ? tongDu(n) : S.quyTT) >= 1; };
 // ---- bán hàng: nơi đủ tiền thì nơi mua; không thì người bán bán thẳng cho thị trường, hàng vào kho chung ----
@@ -42,11 +42,11 @@ QT.cho = (id, so, g) => {   // QT.daBan: số món thật sự được mua
   QT.daBan = 0; gom(); if (!window.KC || !KC.vaoDuoc(id) || !(so > 0)) return 0;
   const gia = QT.donGia(id), m = Math.floor(Math.min(so, KC.tran(id) - ((S.chung || {})[id] || 0)) * 20 + 1e-6) / 20;   // chỗ còn lại tính tới từng món
   if (!(gia > 0) || !(m > 0)) { dem('cho_day', so); return 0; }
-  const v = Math.min(Math.round(g * m / so), Math.floor(gia * m)); if (!(v >= 1) || S.quyTT < v) return 0;
+  const v = Math.min(Math.round(g * m / so * 100) / 100, Math.floor(gia * m * 100 + 1e-6) / 100); if (!(v > 0) || S.quyTT < v) return 0;
   S.quyTT -= v; KC.vao(id, m); QT.daBan = m; dem('cho_mua', m); dem('cho_bac', v); return v;
 };
 QT.ban = (n, id, so, g, p) => {
-  QT.daBan = 0; g = Math.round(g); if (!(g > 0)) return 0;
+  QT.daBan = 0; g = Math.round(g * 100) / 100; if (!(g > 0)) return 0;
   const mx = window.CHD ? CHD.max(n, id) : 0;
   if (mx > 0 && (((S.kho || {})[n] || {})[id] || 0) + so <= mx && QT.coViec(n, g)) { QT.tra(n, g); CHD.nhap(n, id, so, p); QT.daBan = so; return g; }
   if (window.CHD && !(mx > 0) && CHD.mua(n, id, so, g, p)) { QT.daBan = so; return g; }   // nơi không bày được: một thế lực mua vào kho, trả đúng một lần
@@ -82,14 +82,6 @@ if (window.SH && SH.ban) { const b0 = SH.ban; SH.ban = function () {
   S.bac += tong;
   log(tong ? LOI.t('qt.cho', { bac: tong }) : LOI.t('qt.day'), tong && !giu ? 'm' : 'b');
   return tong;
-}; }
-// món lẻ: bán theo giá từng món, nơi đó trả được thì mới bán
-if (window.SH && SH.ban && window.LO) { const b0 = SH.ban; SH.ban = function () {
-  let v = 0, so = 0;
-  for (const t in S.le || {}) { const g = LO.tron((window.KTE ? KTE.thuMua(t) : 0) / LO.so(t) * S.le[t]); if (!(g > 0) || !QT.coViec(S.node, g)) continue; const tra = Math.min(g, QT.tra(S.node, Math.ceil(g))); if (!(tra > 0)) continue; v = LO.tron(v + tra);   /* người chơi nhận đúng tới đồng, ngân khố trả tròn lên */ so += S.le[t]; delete S.le[t]; }
-  SH._le = v > 0; let r; try { r = b0.apply(this, arguments); } finally { SH._le = false; }
-  if (v) { S.bac = LO.tron(S.bac + v); log(`Bán ${so} món lẻ: +${LO.tien(v)}.`, 'g'); }
-  return (r || 0) + v;
 }; }
 const t0 = TH.npcThang; TH.npcThang = function () { gom(); QT.thua(); return t0.apply(this, arguments); };
 })();

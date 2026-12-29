@@ -250,7 +250,7 @@
     const r = battle('vua', k > 1 ? `bầy ${l} (${k} con)` : l, nacYt(S.node, l, S.dd || 'hub') + (k - 1), { loai: 'yeu_thu', san: 1 });
     if (!r || !r.win) return true;
     haYt(S.node, l, 1); if (window.THO) THO.sauHa([S], S.node, l); const n = CF.thitYt[OT ? Math.max(1, b) : DAI_LOAI[l] || 1] || 2; D.them(S, l, n); log(`Hạ được ${l}, xẻ ${n} phần thịt (linh thực).`, 'g');
-    if (OT) { const m = OT.mon(l, b), ten = m.length ? TN.nl[m[Math.floor(rK('disan', 'mon', l) * m.length)]].t : null; if (ten) { themVat(ten, 1); log(`Lột được ${ten}.`, 'g'); } }
+    if (OT) { const m = OT.mon(l, b), ten = m.length ? TN.nl[m[Math.floor(rK('disan', 'mon', l) * m.length)]].t : null; if (ten) { const so = slCan(ten, 1, 'lot|' + S.ngay + '|' + l); themVat(ten, so); log(`Lột được ${slMon(ten, so)} ${ten}.`, 'g'); } }
     else if (typeof ddLoot === 'function') ddLoot('yeu_thu', `Hạ ${l}`); return true;
   };
   // vùng yêu thú có ổ: gặp đúng loài đang ở đó, mạnh theo tầng (vòng ngoài, vùng sâu, ổ)

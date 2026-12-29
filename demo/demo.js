@@ -24,6 +24,9 @@ function cur(k) { return { khi_huyet: 'hp', noi_cong: 'nc', the_luc: 'tl', tam_l
 // hiện số theo món (202 §12): slMon cho một lô n đơn vị, slTui cho cả số đang có trong túi
 function slMon(ten, n) { return window.LO ? LO.mon(ten, n) : n; }
 function slTui(ten) { return window.LO ? LO.dem(ten, S.tui[ten] || 0) : S.tui[ten] || 0; }
+// số lượng tự nhiên cho công thức, việc, phần thưởng (mỗi khoá một số riêng); đủ món mới dùng được
+function slCan(ten, n, khoa) { return window.LO ? LO.le(ten, n, khoa) : n; }
+function duMon(ten, khoa) { const c = slCan(ten, 1, khoa); if ((S.tui[ten] || 0) >= c - 1e-6) return c; log(LOI.t('lo.thieu', { ten, so: slMon(ten, c) }), 'b'); return 0; }
 function themVat(ten, n) { S.tui[ten] = (S.tui[ten] || 0) + (n || 1); if (S.tui[ten] <= 0) delete S.tui[ten]; }
 function nlName(nhom, d) { const a = DATA.nguyen_lieu[nhom + '|' + (d === 'auto' || !d ? dai(S.nac) : d)] || DATA.nguyen_lieu[nhom + '|3'] || ['Nguyên liệu lạ']; return pick(a); }
 // ---------- phần thưởng ----------
@@ -38,9 +41,9 @@ function ap(t, ev) {
     case 'buff': S.buff.push({ chi_so: t.chi_so, ti_le: t.ti_le, het: S.ngay + hanThang(t.ngay) }); L.push(['g', `${stat(t.chi_so)} +${Math.round(t.ti_le * 100)}% trong ${soThang(t.ngay)} tháng`]); break;
     case 'debuff': S.buff.push({ chi_so: t.chi_so, ti_le: t.ti_le, het: S.ngay + hanThang(t.ngay) }); L.push(['b', `${stat(t.chi_so)} ${Math.round(t.ti_le * 100)}% trong ${soThang(t.ngay)} tháng`]); break;
     case 'tru': { const k = t.chi_so, ti = ev && ev.loai === 'lap_lai' ? Math.min(t.ti_le, 0.25) : t.ti_le; if (cur(k)) { S[cur(k)] -= Math.round(mx(k) * ti); clampS(); } L.push(['b', `Mất ${Math.round(ti * 100)}% ${stat(k)}`]); break; }
-    case 'nguyen_lieu': { const nm = nlName(t.nhom, t.dai); themVat(nm, t.so || 1); L.push(['g', `Nhận ${nm} x${slMon(nm, t.so || 1)}`]); break; }
-    case 'nguyen_lieu_cu_the': themVat(vatTen(t.id), t.so || 1); L.push(['g', `Nhận ${vatTen(t.id)} x${slMon(vatTen(t.id), t.so || 1)}`]); break;
-    case 'vat_pham': themVat(vatTen(t.id), t.so || 1); L.push(['g', `Nhận ${vatTen(t.id)} x${slMon(vatTen(t.id), t.so || 1)}`]); break;
+    case 'nguyen_lieu': { const nm = nlName(t.nhom, t.dai), so = slCan(nm, t.so || 1, 'thuong|' + S.ngay + '|' + t.nhom); themVat(nm, so); L.push(['g', `Nhận ${nm} x${slMon(nm, so)}`]); break; }
+    case 'nguyen_lieu_cu_the': { const vt = vatTen(t.id), so = slCan(vt, t.so || 1, 'thuong|' + S.ngay + '|' + t.id); themVat(vt, so); L.push(['g', `Nhận ${vt} x${slMon(vt, so)}`]); } break;
+    case 'vat_pham': { const vt = vatTen(t.id), so = slCan(vt, t.so || 1, 'thuong|' + S.ngay + '|' + t.id); themVat(vt, so); L.push(['g', `Nhận ${vt} x${slMon(vt, so)}`]); } break;
     case 'tru_bac': { const v = Math.round(DATA.gia_base[dai(S.nac)] * (t.he_so || 0.1)); const pay = Math.min(S.bac, v); S.bac -= pay; L.push(['b', `Chi ${pay} bạc`]); break; }
     case 'bac_theo_dai': { const v = Math.round(DATA.gia_base[dai(S.nac)] * (t.he_so || 0.1)); S.bac += v; L.push(['g', `Nhận ${v} bạc`]); break; }
     case 'tu_chat': { const d = window.NV ? NV.themTc(t.nghe, t.diem, false) : 0; L.push(['g', `Tư chất ${(window.NV && NV.TEN_TC[t.nghe]) || t.nghe} +${d}${d < t.diem ? ' (chạm trần cảnh giới)' : ''}`]); break; }
@@ -407,7 +410,7 @@ function renderEv() {
   const lc = s.yeu_cau && s.yeu_cau.lua_chon;
   if (s.loai === 'lua_chon' && lc) h += lc.map((o, i) => `<button class="btn opt" data-lc="${i}">${o.nhan}${o.kiem_tra_khi_van ? ' <span class="m">(may rủi)</span>' : ''}</button>`).join('');
   else if (s.loai === 'chien_dau') h += `<p class="m">Có trận chiến (${s.yeu_cau.do_kho}).</p><button class="btn pri" id="st_tiep">Chiến đấu</button>`;
-  else if (s.loai === 'nop_vat') { const vt = s.yeu_cau.vat_pham; h += `<p class="m">Cần nộp: ${vatTen(vt)} x${slMon(vatTen(vt), s.yeu_cau.so)}. Có trong túi: ${slTui(vatTen(vt))}.</p><button class="btn pri" id="st_nop">Nộp</button> <button class="btn" id="st_mua">Mua (${Math.round(DATA.gia_base[2] * 0.05)} bạc)</button>`; }
+  else if (s.loai === 'nop_vat') { const vt = s.yeu_cau.vat_pham; h += `<p class="m">Cần nộp: ${vatTen(vt)} x${slMon(vatTen(vt), slCan(vatTen(vt), s.yeu_cau.so, 'nop|' + vt))}. Có trong túi: ${slTui(vatTen(vt))}.</p><button class="btn pri" id="st_nop">Nộp</button> <button class="btn" id="st_mua">Mua (${Math.round(DATA.gia_base[2] * 0.05)} bạc)</button>`; }
   else if (s.loai === 'ket_thuc') h += `<br><button class="btn pri" id="st_tiep">Kết thúc</button>`;
   else h += `<br><button class="btn pri" id="st_tiep">${s.loai === 'den_vi_tri' ? 'Đi tới (tốn thời gian)' : s.loai === 'cho' ? 'Chờ' : 'Tiếp tục'}</button>`;
   el.innerHTML = h + h2(); bindStep(s);
@@ -425,7 +428,7 @@ function bindStep(s) {
   const go = () => { apAll(s.thuong_buoc, ev); resolvePk(); };
   if (s.loai === 'lua_chon') document.querySelectorAll('[data-lc]').forEach(b => b.onclick = () => { const o = s.yeu_cau.lua_chon[+b.dataset.lc]; apAll(chay(o), ev); resolvePk(); const nx = o.tiep !== undefined ? o.tiep : s.tiep; tiep(nx); });
   else if (s.loai === 'chien_dau') $('#st_tiep').onclick = () => { go(); d.bat = battle(s.yeu_cau.do_kho, ev.mau && ev.mau.startsWith('VT') ? 'kẻ truy sát' : (({ yeu_thu: 'hung thú', npc_truy_sat: 'kẻ truy sát', kiem_khach: 'kiếm khách' })[s.yeu_cau.thuc_the_nhiem_vu] || s.yeu_cau.thuc_the_nhiem_vu || 'kẻ địch'), null, { loai: s.yeu_cau.thuc_the_nhiem_vu === 'yeu_thu' ? 'yeu_thu' : 'nguoi' }); d.bat.next = s.tiep; render(); };
-  else if (s.loai === 'nop_vat') { $('#st_nop').onclick = () => { const vt = s.yeu_cau.vat_pham; if ((S.tui[vatTen(vt)] || 0) >= s.yeu_cau.so) { themVat(vatTen(vt), -s.yeu_cau.so); log(`Đã nộp ${vatTen(vt)}`, 'g'); go(); tiep(s.tiep); } else { const br = (ev.nhanh || []).find(n => n.id === s.thieu_vat_pham_nhanh); log('Thiếu vật phẩm: hãy mua hoặc tìm.', 'b'); } }; $('#st_mua').onclick = () => { const p = Math.round(DATA.gia_base[2] * 0.05); if (S.bac >= p * s.yeu_cau.so) { S.bac -= p * s.yeu_cau.so; themVat(vatTen(s.yeu_cau.vat_pham), s.yeu_cau.so); log(`Mua ${vatTen(s.yeu_cau.vat_pham)} x${slMon(vatTen(s.yeu_cau.vat_pham), s.yeu_cau.so)} (-${p * s.yeu_cau.so} bạc)`, 'a'); render(); } else log('Không đủ bạc.', 'b'); }; }
+  else if (s.loai === 'nop_vat') { $('#st_nop').onclick = () => { const vt = s.yeu_cau.vat_pham; const can = slCan(vatTen(vt), s.yeu_cau.so, 'nop|' + vt); if ((S.tui[vatTen(vt)] || 0) >= can - 1e-6) { themVat(vatTen(vt), -can); log(`Đã nộp ${vatTen(vt)}`, 'g'); go(); tiep(s.tiep); } else { const br = (ev.nhanh || []).find(n => n.id === s.thieu_vat_pham_nhanh); log('Thiếu vật phẩm: hãy mua hoặc tìm.', 'b'); } }; $('#st_mua').onclick = () => { const p = Math.round(DATA.gia_base[2] * 0.05); if (S.bac >= p * s.yeu_cau.so) { S.bac -= p * s.yeu_cau.so; themVat(vatTen(s.yeu_cau.vat_pham), s.yeu_cau.so); log(`Mua ${vatTen(s.yeu_cau.vat_pham)} x${slMon(vatTen(s.yeu_cau.vat_pham), s.yeu_cau.so)} (-${p * s.yeu_cau.so} bạc)`, 'a'); render(); } else log('Không đủ bạc.', 'b'); }; }
   else $('#st_tiep').onclick = () => { go(); if (s.loai === 'den_vi_tri') ngayQua(Math.max(1, Math.round((s.vi_tri && s.vi_tri.ban_kinh_km || 4) / 4)), true); if (s.loai === 'cho') ngayQua(s.thoi_gian_ngay || 1, true); if (s.loai === 'mo_khu') moKhu(s.yeu_cau && s.yeu_cau.khu_do_su_kien); if (s.loai === 'ket_thuc') return tiep(null); tiep(s.tiep); };
 }
 function tuaNhanh() {
@@ -434,7 +437,7 @@ function tuaNhanh() {
     const dd = S.dang; if (dd.bat) { const nx = dd.bat.next; dd.bat = null; tiep(nx); continue; }
     if (dd.step === '__lap') break;
     const s = stepOf(evCua(dd), dd.step); if (!s || s.loai === 'lua_chon') break;
-    if (s.loai === 'nop_vat') { const vt = vatTen(s.yeu_cau.vat_pham); if ((S.tui[vt] || 0) >= s.yeu_cau.so) { themVat(vt, -s.yeu_cau.so); apAll(s.thuong_buoc, evCua(dd)); resolvePk(); tiep(s.tiep); continue; } break; }
+    if (s.loai === 'nop_vat') { const vt = vatTen(s.yeu_cau.vat_pham); const can = slCan(vt, s.yeu_cau.so, 'nop|' + s.yeu_cau.vat_pham); if ((S.tui[vt] || 0) >= can - 1e-6) { themVat(vt, -can); apAll(s.thuong_buoc, evCua(dd)); resolvePk(); tiep(s.tiep); continue; } break; }
     if (s.loai === 'chien_dau') { apAll(s.thuong_buoc, evCua(dd)); resolvePk(); const b = battle(s.yeu_cau.do_kho, 'kẻ địch', null, { loai: s.yeu_cau.thuc_the_nhiem_vu === 'yeu_thu' ? 'yeu_thu' : 'nguoi' }); if (!b.win || S.hp < mx('khi_huyet') * 0.3) { dd.bat = b; dd.bat.next = s.tiep; log('Dừng: máu thấp hoặc thua trận.', 'b'); break; } tiep(s.tiep); continue; }
     if (s.loai === 'mo_khu') moKhu(s.yeu_cau && s.yeu_cau.khu_do_su_kien);
     apAll(s.thuong_buoc, evCua(dd)); resolvePk(); if (s.loai === 'den_vi_tri') ngayQua(Math.max(1, Math.round((s.vi_tri && s.vi_tri.ban_kinh_km || 4) / 4)), true); if (s.loai === 'cho') ngayQua(s.thoi_gian_ngay || 1, true);
@@ -586,7 +589,7 @@ const ddTL = d => d.the_luc || (d.npc && d.npc.the_luc) || NODE[S.node].the_luc[
 const ddCdK = (k, d) => `dd:${k}:${S.node}:${d.id}`;
 const ddHP = () => S.hp >= 0.5 * mx('khi_huyet');
 const ddRe = (d, re) => re.test(ddK(d)) || (d.gop || []).some(g => re.test(g)) || !!(window.NC && NC.loaiThem && NC.loaiThem(d).some(g => re.test(g)));   // gop: các loại đã gộp vào địa điểm này (t255)
-function ddLoot(nhom, ghi) { const z = NODE[S.node]; const dd = z.tier === 'VY' ? Math.min(5, Math.max(1, z.bac || 1)) : dai(S.nac); const nm = nlName(nhom, dd); themVat(nm, 1 + (rnd() < 0.4 ? 1 : 0)); log(`${ghi}: nhận ${nm}.`, 'g'); }
+function ddLoot(nhom, ghi) { const z = NODE[S.node]; const dd = z.tier === 'VY' ? Math.min(5, Math.max(1, z.bac || 1)) : dai(S.nac); const nm = nlName(nhom, dd), so = slCan(nm, 1 + (rnd() < 0.4 ? 1 : 0), 'loot|' + S.ngay + '|' + S.tam); themVat(nm, so); log(`${ghi}: nhận ${slMon(nm, so)} ${nm}.`, 'g'); }
 function ddTranThu(kho, ten) {
   if (!ddHP()) { log('Khí huyết dưới 50%: không nên liều (hãy chữa thương hoặc nghỉ).', 'b'); return null; }
   const z = NODE[S.node]; let lv;

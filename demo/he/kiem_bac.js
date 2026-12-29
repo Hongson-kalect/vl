@@ -61,9 +61,9 @@
   KB.banNpc = (p, gia) => {   // gia: hệ số giá bán (phiên chợ bán gần giá thật)
     let v = 0; const he = gia || (window.KTE ? KTE.CF.thuMua : 0.5);
     for (const x of KB.duNpc(p, he)) {
-      const { ten, id } = x, le = (window.LO && (p.le || {})[ten]) || 0, L = le ? LO.so(ten) : 1, so = x.so + le / L, g = le ? Math.round(x.g * so / x.so) : x.g;   // bán cả món lẻ
+      const { ten, id, so, g } = x;
       if (!(xet(p, 'kb_ban', { g, so: Math.max(0, GV.goc(id) * so - g) }).diem > 0)) continue;
-      const tra = window.QT ? QT.ban(p.node, id, so, g, p) : g; if (!tra) continue; if (le) delete p.le[ten]; delete p.tui[ten]; if (window.QT && QT.daBan < so) { const con = so - QT.daBan, n = le ? LO.dong(p, ten, Math.round(con * L)) : con; if (n > 0) p.tui[ten] = n; } p.bac = (p.bac || 0) + tra; v += tra; if (!window.QT) CHD.nhap(p.node, id, so, p); dem('ban');
+      const tra = window.QT ? QT.ban(p.node, id, so, g, p) : g; if (!tra) continue; delete p.tui[ten]; if (window.QT && QT.daBan < so - 1e-6) p.tui[ten] = Math.round((so - QT.daBan) * 1e4) / 1e4; p.bac = (p.bac || 0) + tra; v += tra; if (!window.QT) CHD.nhap(p.node, id, so, p); dem('ban');
     }
     return v + banPb(p, he);
   };

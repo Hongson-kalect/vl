@@ -128,7 +128,7 @@
   };
   const thu = h => {
     const t = TH.idx(), b = V.tay(h), kho = h.duoc || (h.duoc = {});
-    (h.o || []).forEach((o, i) => { if (!o || o.xong > t) return; const sl = Math.max(1, Math.round(CF.sl[NL[o.id].d] * (1 + CF.slBac * b) * (nguoiTrong(h) ? CF.ngSl : 1) * (o.k || 1) * (0.8 + 0.4 * rb('sl', h.nut, h.so, i)))); kho[o.id] = (kho[o.id] || 0) + sl; dem('vuon_thu', sl); h.o[i] = null; });
+    (h.o || []).forEach((o, i) => { if (!o || o.xong > t) return; const sl = Math.max(1, Math.round(CF.sl[NL[o.id].d] * (1 + CF.slBac * b) * (nguoiTrong(h) ? CF.ngSl : 1) * (o.k || 1) * (0.8 + 0.4 * rb('sl', h.nut, h.so, i)))); kho[o.id] = (kho[o.id] || 0) + slCan(NL[o.id].t, sl, 'vuon|' + t + '|' + h.nut + '|' + h.so + '|' + i); dem('vuon_thu', sl); h.o[i] = null; });
   };
   const bot = (h, id, n) => { h.duoc[id] -= n; if (h.duoc[id] <= 0) delete h.duoc[id]; };
   // người nhà dùng trước: đang bị thương thì uống, đang cần cho đột phá thì lấy vào túi

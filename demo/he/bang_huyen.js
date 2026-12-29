@@ -29,7 +29,7 @@
   // thương lượng: trả giá chốt hoặc 0
   const chot = (dong, nguong, bacDang) => { if (dong <= nguong) return dong <= bacDang ? dong : 0; if (dong <= nguong * (1 + CF.noi)) { const g = Math.round((dong + nguong) / 2); return g <= bacDang ? g : 0; } return 0; };
   const giao = (e, q, gia) => {   // q NPC người nhận
-    const A = e.ai === 'ng' ? null : NPCS[e.ai], ten = NL[e.vat].t; if (!layVat(q, e.vat)) return false; if (q.tui[ten] > 0) q.tui[ten]--; if (!q.tui[ten]) delete q.tui[ten]; q.bac = (q.bac || 0) + gia;
+    const A = e.ai === 'ng' ? null : NPCS[e.ai], ten = NL[e.vat].t; if (!layVat(q, e.vat)) return false; if (q.tui[ten] > 0) q.tui[ten]--; if (!(q.tui[ten] > 1e-6)) delete q.tui[ten]; q.bac = (q.bac || 0) + gia;
     if (A) { A.bac -= gia; A.tui = A.tui || {}; A.tui[ten] = (A.tui[ten] || 0) + 1; NHO.on(A, q, 6, 'bang_giao'); NHO.on(q, A, 3, 'bang_giao'); } else { S.bac -= gia; themVat(ten, 1); if (typeof themTin === 'function') themTin({ t: `${q.ten} giao «${ten}» theo tin bạn đăng ở bảng huyện nha, giá ${gia} bạc.`, nguon: 'chung_kien', ro: true, node: e.node, khoa: 'bhn_' + e.id }); }
     if (window.SU) SU.ghi('bang_giao', A, q, e.node, { vat: e.vat, gia }); e.xong = true; dem('giao'); return true; };
   BHN.npcDang = p => {

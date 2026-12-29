@@ -332,3 +332,6 @@ Cách chạy: `node tools/test/ca.js chianho ?dd=1 0`.
 | Ở chợ bấm «Mua đồ», bấm một món, gõ 25, Enter | Túi thêm 25 món, trả đúng giá, hàng chợ bớt 25 | ✅ bấm trên màn, ca chianho |
 | Gõ số lớn hơn số còn | Chỉ mua được số còn lại | ✅ ca chianho |
 | Xem túi, kho vườn, kệ, nhật ký, việc gom sau khi có nguyên liệu | Số hiện theo món (một đơn vị cũ = 20) | ◐ mới xem ô túi trên màn |
+| Xem công thức đan, chế tác; việc gom, việc nhờ | Mỗi công thức, mỗi việc một số món riêng, nhiều món một lần, không phải bội của 20 | ◐ ca chianho kiểm cách ra số; chưa xem từng màn |
+| Dùng 38 trong 45 món | Còn đúng 7 món | ✅ ca chianho |
+| Chạy 12 tháng ở ba làng, nạp lưu giữa chừng | Kho không âm, chỉ số khan không hỏng, kết quả y chạy thẳng | ✅ DOL làng 12, 31, 5 |

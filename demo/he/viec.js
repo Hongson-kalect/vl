@@ -70,9 +70,9 @@
       const t = TN.nl[id].t, L = window.LO ? LO.so(t) : 1;
       if (giuMon(p, id)) { const n = L > 1 ? LO.dong(p, t, so) : so; cat(p, id, n); if (window.KHH) KHH.dem.giu = (KHH.dem.giu || 0) + 1; continue; }
       // bán đúng số món đang có (kể cả món lẻ còn trong túi từ trước); không bán được thì giữ lại
-      const n = L > 1 ? (so + ((p.le || {})[t] || 0)) / L : so; if (!(n > 0)) continue; if (L > 1 && p.le) delete p.le[t];
+      const n = L > 1 ? so / L : so; if (!(n > 0)) continue;
       const tra = QT.ban(p.node, id, n, giaQuay(id, p.node) * n, p); v += tra;
-      const con = n - (tra ? QT.daBan : 0); if (L > 1) cat(p, id, LO.dong(p, t, Math.round(con * L))); else cat(p, id, con);
+      const con = n - (tra ? QT.daBan : 0); if (con > 1e-6) cat(p, id, con);
     }
     p.bac = (p.bac || 0) + v; return v;
   };

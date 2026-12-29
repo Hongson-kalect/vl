@@ -18,8 +18,8 @@
   };
   // điểm tài nguyên cho dải nào: phần theo sức của từng món; dải 5 và kỳ trân không vào kho thường (155 §3.2c)
   T.daiDiem = d => { if (!d.nl || !d.nl.length) return [[1, 1]]; const o = {}; let t = 0; for (const [id, w] of d.nl) { const n = TN.nl[id]; if (!n) continue; t += w; if (n.d < 5 && n.h !== 'ky_tran') o[n.d] = (o[n.d] || 0) + w; } return Object.keys(o).map(x => [+x, o[x] / t]); };
-  T.thu = (k, v) => { if (k && v > 0) T.so(k).bac += Math.round(v); };
-  T.lay = (k, v) => { if (!k || !(v > 0)) return 0; const s = T.so(k), x = Math.min(Math.round(v), Math.floor(s.bac)); s.bac -= x; return x; };
+  T.thu = (k, v) => { if (k && v > 0) { const s = T.so(k); s.bac = Math.round((s.bac + v) * 100) / 100; } };
+  T.lay = (k, v) => { if (!k || !(v > 0)) return 0; const s = T.so(k), x = Math.max(0, Math.min(Math.round(v * 100) / 100, Math.floor(s.bac * 100) / 100)); s.bac = Math.round((s.bac - x) * 100) / 100; return x; };
 
   T.thang = () => {
     const t = SHU.tgx(), thang = TH.idx(); if (t.tlT === thang) return; t.tlT = thang;

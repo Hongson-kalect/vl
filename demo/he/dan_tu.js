@@ -53,9 +53,9 @@
   // ---------- người chơi ----------
   const soQuy = (ten, mau) => (S.bau || []).filter(b => b.q && b.ten === ten && b.mau === mau).length;
   // cần mấy món: { n, q } | null khi chưa đủ
-  const canMon = (c, mau) => { const co = (HTR.bk(c.chinh) || {})[mau] || 0; if (!co) return null; if (c.loai === 'bc') return co - soQuy(c.chinh, mau) > 0 ? { n: 1 } : { n: 1, q: 1 }; if (soQuy(c.chinh, mau) > 0) return { n: 1, q: 1 }; if (window.LO && LO.so(c.chinh) > 1) { const can = LO.CF.can[c.dai]; return LO.co(c.chinh, mau) >= can ? { n: can / LO.CF.so, mon: can } : null; } return co >= CF.can[c.dai] ? { n: CF.can[c.dai] } : null; };
+  const canMon = (c, mau) => { const co = (HTR.bk(c.chinh) || {})[mau] || 0; if (!co) return null; if (c.loai === 'bc') return co - soQuy(c.chinh, mau) > 0 ? { n: 1 } : { n: 1, q: 1 }; if (soQuy(c.chinh, mau) > 0) return { n: 1, q: 1 }; if (window.LO && LO.so(c.chinh) > 1) { const n = LO.le(c.chinh, LO.CF.can[c.dai] / LO.CF.so, c.ten); return co >= n - 1e-6 ? { n, mon: LO.dem(c.chinh, n) } : null; } return co >= CF.can[c.dai] ? { n: CF.can[c.dai] } : null; };
   DTU.canMon = canMon;
-  const thieuPhu = c => c.phu.filter(x => (S.tui[x] || 0) < CF.slPhu + (x === c.chinh ? 1 : 0));
+  const thieuPhu = c => c.phu.filter(x => (S.tui[x] || 0) < slCan(x, CF.slPhu, c.ten) + (x === c.chinh ? slCan(x, 1, c.ten) : 0) - 1e-6);
   const coLo = () => { try { const o = ddKhu().dia_diem.find(x => x.id === S.dd), l = o && CTC.lo(o); return !!(l && l.nghe === 'dan'); } catch (e) { return false; } };
   const pTu = c => { const [a, b, m] = CF.p.tu; return Math.min(m, a + b * (NGHE.bac(S, 'dan') - c.dai)); };
   // cách luyện: { tu: khả năng } hoặc { noi, phi }. Thiếu phụ liệu thì thầy bỏ ra, phí cao hơn; tự luyện thì phải có đủ
@@ -63,7 +63,7 @@
   DTU.luyen = (chinh, mau, ten, tu) => {
     const c = DTU.ct(chinh).find(x => x.ten === ten), m = c && canMon(c, mau), y = c && DTU.cach(c).find(x => (tu ? x.tu : x.noi)); if (!m || !y) return log(t('khong_duoc'), 'b'), false;
     if (y.thieu.length) return log(t('thieu_phu', { ds: y.thieu.join(', ') }), 'b'), false; if (tu && (S.tam || 0) < CF.tamLuc) return log(t('het_suc'), 'b'), false; if (y.noi && S.bac < y.phi) return log(t('thieu_bac', { bac: y.phi }), 'b'), false; if (HTR.dayRoi(c.ten, mau)) return false;
-    if (tu) S.tam -= CF.tamLuc; else traPhi(S, y.noi, y.phi); const phuCo = !thieuPhu(c).length; if (m.mon) LO.bot(chinh, m.mon, mau); else themVat(chinh, -m.n, mau); if (m.q && window.VQ) VQ.goS(chinh, mau); if (phuCo) c.phu.forEach(x => themVat(x, -CF.slPhu)); if (tu) NGHE.them(S, 'dan', 1);
+    if (tu) S.tam -= CF.tamLuc; else traPhi(S, y.noi, y.phi); const phuCo = !thieuPhu(c).length; themVat(chinh, -m.n, mau); if (m.q && window.VQ) VQ.goS(chinh, mau); if (phuCo) c.phu.forEach(x => themVat(x, -slCan(x, CF.slPhu, c.ten))); if (tu) NGHE.them(S, 'dan', 1);
     const i = S.dtN = (S.dtN || 0) + 1, ok = rb('nc', i, c.ten) < (tu ? y.tu : CF.p[y.noi.kieu]); dem(ok ? 'ng_xong' : 'ng_hong'); if (ok) themVat(c.ten, 1, mau);
     log(t(ok ? 'xong' : 'hong', { ten: c.ten, mau: HTR.TEN_MAU[mau], chinh }), ok ? 'g' : 'b'); return ok;
   };
@@ -74,7 +74,7 @@
       if (Math.abs(c.dai - d) > 1) continue; const b = HTR.bk(ten); for (const mau in b) { if (!(b[mau] > 0)) continue; if (r.length >= 12) { them++; continue; }
         const m = canMon(c, mau), v = esc([ten, mau, c.ten].join('|')); let nut = '';
         if (m) DTU.cach(c).forEach(y => { nut += ` <button class="u-btn" data-dtu="${y.tu ? 1 : 0}" data-v="${v}">${esc(y.tu ? t('nut_tu', { p: Math.round(y.tu * 100) }) : t('nut_nho', { bac: y.phi }))}</button>`; });
-        r.push(`<p class="m">${esc(t('dong', { chinh: ten, mau: HTR.TEN_MAU[mau], ten: c.ten, phu: c.phu.join(', ') }))}${m ? nut || ' ' + esc(t('khong_noi')) : ' ' + esc(t('can', window.LO && LO.so(c.chinh) > 1 ? { n: LO.CF.can[c.dai], co: LO.co(c.chinh, mau) } : { n: CF.can[c.dai], co: b[mau] }))}</p>`); }
+        r.push(`<p class="m">${esc(t('dong', { chinh: ten, mau: HTR.TEN_MAU[mau], ten: c.ten, phu: c.phu.join(', ') }))}${m ? nut || ' ' + esc(t('khong_noi')) : ' ' + esc(t('can', window.LO && LO.so(c.chinh) > 1 ? { n: LO.dem(c.chinh, LO.le(c.chinh, LO.CF.can[c.dai] / LO.CF.so, c.ten)), co: LO.co(c.chinh, mau) } : { n: CF.can[c.dai], co: b[mau] }))}</p>`); }
     }
     return `<h3>${esc(t('tieu_de'))}</h3>` + (r.join('') || `<p class="m">${esc(t('trong'))}</p>`) + (them ? `<p class="m">${esc(t('con_nua', { n: them }))}</p>` : '');
   };

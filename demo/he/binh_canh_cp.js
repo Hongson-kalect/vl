@@ -118,14 +118,14 @@
   // ---------- món ngộ ----------
   const COMON = new Set(TN.diem.concat(window.OT ? OT.diemO() : []).flatMap(d => (d.nl || []).map(x => x[0])));   // món có trên bản đồ của ván này
   const idMon = k => { const o = NGO[CF.dai[k.pham] || 1] || {}, ds = o[k.loai === 'vo_ki' ? 'khoang' : k.nguyen_to || 'vo'] || []; return ds.some(id => COMON.has(id)) ? ds : ds.concat(o.vo || []); };   // hệ này không có món nào trên bản đồ: nhận thêm món vô hệ
-  const dsMon = BCP.dsMon = (k, ai) => idMon(k).map(id => ({ id, ten: NL[id].t, so: window.MB ? MB.soMon(CF.so[NL[id].h] || 1, k, ai) : CF.so[NL[id].h] || 1 }));   // ai: bản màu cao tốn nhiều hơn (mau_ban.js)
+  const dsMon = BCP.dsMon = (k, ai) => idMon(k).map(id => ({ id, ten: NL[id].t, so: slCan(NL[id].t, window.MB ? MB.soMon(CF.so[NL[id].h] || 1, k, ai) : CF.so[NL[id].h] || 1, 'bcp|' + k.id) }));   // ai: bản màu cao tốn nhiều hơn (mau_ban.js)
   BCP.dungMon = (id, ten) => {   // người chơi dùng món ngộ, hoặc hấp thụ vật rớt của yêu thú cùng hệ (đường tích luỹ)
     const r = BCP.xet(S, id); if (!r || !r.ke || r.het) return false; if (r.loi) { const c = !r.tn && BCP.dungLoi(r, ten); if (!c) return false; mo(S, id).bc.tn = 1; log(t('mon_xong', { mon: c, ten: r.k.ten }), 'g'); len(S, id); return true; } const o = mo(S, id), m = dsMon(r.k, S).find(x => x.ten === ten);
     if (!m || r.tn || (S.tui[ten] || 0) < m.so) return false;
     themVat(ten, -m.so); o.bc.tn = 1; log(t('mon_xong', { mon: `${ten} ×${slMon(ten, m.so)}`, ten: r.k.ten }), 'g'); len(S, id); return true;
   };
   BCP.vatThu = k => { const o = xem(S, k, S.kn[k.id]); return o && BCP.loai(k, o.m) === 'thu' ? Object.keys(S.tui || {}).filter(x => { const l = S.tui[x] > 0 && Object.keys(LOAI).find(y => x.includes(y)); return l && hopThu(k, o.m, LOAI[l]); }) : []; };
-  BCP.hapVat = (id, ten) => { const k = KN.get(id), r = BCP.xet(S, id); if (!r || r.tl || r.het || !BCP.vatThu(k).includes(ten)) return false; themVat(ten, -1); mo(S, id).bc.m = 1; log(t('hap_xong', { mon: ten, ten: k.ten }), 'g'); len(S, id); return true; };
+  BCP.hapVat = (id, ten) => { const k = KN.get(id), r = BCP.xet(S, id); if (!r || r.tl || r.het || !BCP.vatThu(k).includes(ten) || !duMon(ten, 'bcp')) return false; themVat(ten, -slCan(ten, 1, 'bcp')); mo(S, id).bc.m = 1; log(t('hap_xong', { mon: ten, ten: k.ten }), 'g'); len(S, id); return true; };
   // ---------- chỉ điểm ----------
   const nhomHe = k => (k.loai === 'vo_ki' ? 'bk:' + k.binh_khi : coHe(k) ? 'he:' + k.nguyen_to : k.loai);
   const bietDu = (q, k, m, cungTl, nac) => { const kn = q.kn || {}; if (kn[k.id] && kn[k.id].tang >= m) return true; if (!cungTl || (q.nac || 1) < nac + CF.hon) return false; for (const id in kn) { const x = KN.get(id); if (x && kn[id].tang >= CF.tangHe && nhomHe(x) === nhomHe(k)) return true; } return false; };

@@ -49,7 +49,7 @@
     if (rnd() < CF.pYeuThu) { const sp = loaiThu(nac); m = { loai: 'yeu_thu', kho, lv: nac, sp, con: CF.con[kho], ten: `Thanh trừng ${sp.ten} (${CF.con[kho]} con)`, bac: NVB.bac(nac, kho) }; }
     else {
       const t = (NODE[S.node] || {}).tier || 'T4', dk = Math.min(dai(window.KTE ? KTE.CF.tranNac[t] || 5 : 5), window.DN ? DN.tranDai(S.node) : 5), ks = Object.keys(DATA.nguyen_lieu).filter(x => /^(duoc_lieu|khoang|yeu_thu)\|/.test(x) && +x.split('|')[1] <= dk);
-      const nh = ks[Math.floor(rnd() * ks.length)], L = DATA.nguyen_lieu[nh], ten = L[Math.floor(rnd() * L.length)], so = CF.nlSo[0] + Math.floor(rnd() * (CF.nlSo[1] - CF.nlSo[0] + 1));
+      const nh = ks[Math.floor(rnd() * ks.length)], L = DATA.nguyen_lieu[nh], ten = L[Math.floor(rnd() * L.length)], so = slCan(ten, CF.nlSo[0] + Math.floor(rnd() * (CF.nlSo[1] - CF.nlSo[0] + 1)), 'gom|' + S.ngay + '|' + S.node);
       m = { loai: 'nguyen_lieu', kho: 'de', nl: ten, so, ten: `Gom ${slMon(ten, so)} ${ten}`, bac: Math.max(1, Math.round((window.KTE ? KTE.giaVat(ten) : 2) * so * CF.nl)) };
     }
     Object.assign(m, { id, k, node: S.node, dd: d.id, tt: 'treo', han: S.ngay + CF.hanTreo });

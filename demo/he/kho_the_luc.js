@@ -79,9 +79,9 @@ KTL.giaDiem = (p, id) => (TLQY.thuLinh(p.k).id === p.id ? 0 : Math.max(1, Math.r
 KTL.lay = p => {
   const m = p.k && S.tgx && S.tgx.tl[p.k] && S.tgx.tl[p.k].mon; if (!m || !window.NTT) return false;
   for (const id of Object.keys(m).sort()) {
-    if (!(m[id] > 0) || !NTT.can(p, id)) continue;
+    if (!(m[id] >= 1) || !NTT.can(p, id)) continue;
     const g = KTL.giaDiem(p, id); if ((p.diemCH || 0) < g) continue;
-    if (g) p.diemCH -= g; m[id]--; if (!m[id]) delete m[id];
+    if (g) p.diemCH -= g; m[id]--; if (!(m[id] > 1e-6)) delete m[id];
     const t = NL[id].t, tui = p.tui || (p.tui = {}); tui[t] = (tui[t] || 0) + 1; dem(g ? 'kho_doi' : 'kho_dau'); return true;
   }
   return false;

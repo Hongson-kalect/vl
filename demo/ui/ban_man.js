@@ -4,47 +4,36 @@
   'use strict';
   if (!window.SH || !SH.ban || typeof S === 'undefined') return;
   const BM = window.BAN_MAN = {};
-  const L = t => (window.LO ? LO.so(t) : 1), le = t => (S.le || {})[t] || 0, tien = x => (window.LO ? LO.tien(x) : Math.round(x) + ' bạc');
+  const L = t => (window.LO ? LO.so(t) : 1), so_ = x => Math.round(x * 1e4) / 1e4, tien = x => (window.LO ? LO.tien(x) : Math.round(x) + ' bạc');
   const giaMon = t => (window.KTE ? KTE.thuMua(t) : SH.gtri(t)) / L(t);
   // các ô bán được: mỗi (tên, màu) một ô; món lẻ tính vào ô đầu của tên đó
   BM.ds = () => {
     const r = [];
-    for (const ten of [...new Set(Object.keys(S.tui).concat(Object.keys(S.le || {})))]) {
+    for (const ten of Object.keys(S.tui)) {
       if (!(giaMon(ten) > 0)) continue;
-      const b = window.HTR ? HTR.bk(ten) : { trang: S.tui[ten] || 0 }; let them = le(ten);
-      for (const mau in b) if (b[mau] > 0) { r.push({ ten, mau, max: b[mau] * L(ten) + them }); them = 0; }
-      if (them) r.push({ ten, mau: window.HTR ? HTR.mauGoc(ten) : 'trang', max: them });
+      const b = window.HTR ? HTR.bk(ten) : { trang: S.tui[ten] || 0 };
+      for (const mau in b) { const max = Math.floor(b[mau] * L(ten) + 1e-6); if (max > 0) r.push({ ten, mau, max }); }
     }
     return r;
   };
   // bán đúng số món đã chọn: tạm chỉ để trong túi phần đem bán, gọi nút bán cũ, rồi trả phần giữ về
   BM.ban = chon => {
-    const tui0 = Object.assign({}, S.tui), mau0 = JSON.parse(JSON.stringify(S.tuiMau || {})), le0 = Object.assign({}, S.le || {});
-    const giu = {}, gle = Object.assign({}, le0), ban = {}, bmau = {}, ble = {};
-    for (const t in tui0) giu[t] = Object.assign({}, window.HTR ? HTR.bk(t) : { trang: tui0[t] });
+    const giu = {}, ban = {}, bmau = {};
+    for (const t in S.tui) giu[t] = Object.assign({}, window.HTR ? HTR.bk(t) : { trang: S.tui[t] });
     for (const { ten, mau, so } of chon) {
-      const k = L(ten); let bo = Math.floor(so / k), x = so - bo * k; const co = (giu[ten] || {})[mau] || 0;
-      bo = Math.min(bo, co);
-      if (x > (gle[ten] || 0) && co - bo > 0) { giu[ten][mau] -= 1; gle[ten] = (gle[ten] || 0) + k; }   // thiếu món lẻ thì tách một đơn vị
-      x = Math.min(so - bo * k, gle[ten] || 0);
-      if (bo) { giu[ten][mau] -= bo; ban[ten] = (ban[ten] || 0) + bo; (bmau[ten] || (bmau[ten] = {}))[mau] = bo; }
-      if (x) { gle[ten] -= x; ble[ten] = (ble[ten] || 0) + x; }
+      const x = Math.min(so / L(ten), (giu[ten] || {})[mau] || 0); if (!(x > 0)) continue;
+      giu[ten][mau] = so_(giu[ten][mau] - x); ban[ten] = so_((ban[ten] || 0) + x); (bmau[ten] || (bmau[ten] = {}))[mau] = x;
     }
     const thay = (tui, mau) => { for (const t in S.tui) delete S.tui[t]; Object.assign(S.tui, tui); S.tuiMau = mau; };
-    thay(ban, bmau); S.le = ble; const bac = S.bac;
-    let con, conMau, conLe;
+    thay(ban, bmau); const bac = S.bac;
     try { (BM.chay || SH.ban)(); }
     finally {
-      con = Object.assign({}, S.tui); conMau = JSON.parse(JSON.stringify(S.tuiMau || {})); conLe = Object.assign({}, S.le);
-      const tui = {}, mm = {};
-      for (const t of new Set(Object.keys(tui0).concat(Object.keys(con)))) {
-        const b = {}; for (const src of [giu[t], con[t] ? conMau[t] || { [window.HTR ? HTR.mauGoc(t) : 'trang']: con[t] } : null]) for (const m in src || {}) if (src[m] > 0) b[m] = (b[m] || 0) + src[m];
-        const n = Object.values(b).reduce((a, v) => a + v, 0); if (n) { tui[t] = n; mm[t] = b; }
+      const con = Object.assign({}, S.tui), conMau = JSON.parse(JSON.stringify(S.tuiMau || {})), tui = {}, mm = {};
+      for (const t of new Set(Object.keys(giu).concat(Object.keys(con)))) {
+        const b = {}; for (const src of [giu[t], con[t] ? conMau[t] || { [window.HTR ? HTR.mauGoc(t) : 'trang']: con[t] } : null]) for (const m in src || {}) if (src[m] > 1e-6) b[m] = so_((b[m] || 0) + src[m]);
+        const n = so_(Object.values(b).reduce((a, v) => a + v, 0)); if (n > 0) { tui[t] = n; mm[t] = b; }
       }
       thay(tui, mm);
-      const l = {}; for (const src of [gle, conLe]) for (const t in src) if (src[t] > 0) l[t] = (l[t] || 0) + src[t];
-      for (const t in l) if (l[t] >= L(t) && L(t) > 1) { const b = Math.floor(l[t] / L(t)); l[t] -= b * L(t); if (!l[t]) delete l[t]; themVat(t, b); }
-      S.le = l;
     }
     return S.bac - bac;
   };
@@ -59,14 +48,13 @@
     let ten = 'Thuốc cầm máu', gia = giaThuoc(), con = Infinity, k = 1;
     if (n !== 'thuoc') { const o = SH.chao(n); ten = o.ten; k = L(ten); gia = o.gia / k; con = Math.floor(o.con * k + 1e-6); }
     let max = Math.max(0, Math.min(con, Math.floor(S.bac / gia + 1e-6)));
-    if (window.HTR) max = Math.min(max, HTR.cho(ten) * k + Math.max(0, k - 1 - le(ten)));   // sức chứa túi
+    if (window.HTR) max = Math.min(max, Math.floor(HTR.cho(ten) * k + 1e-6));   // sức chứa túi
     return { nhom: n, ten, gia, con, max };
   });
   BM.mua = (d, nhom, so) => {
     const v = BM.hang(d).find(x => x.nhom === nhom); if (!v) return 0; so = Math.max(0, Math.min(v.max, Math.floor(so))); if (!so) return 0;
     if (nhom === 'thuoc') { const a = act('mua'); let n = 0; while (n < so) { const b = S.bac; a.run(d); if (!(S.bac < b)) break; n++; } return n; }
-    const k = L(v.ten), bo = Math.floor(so / k), x = so - bo * k;
-    if (bo) SH.mua(nhom, bo); if (x) SH.muaLe(nhom, x); return so;
+    SH.muaLe(nhom, so); return so;
   };
   if (typeof document === 'undefined' || !document.body) return;
 

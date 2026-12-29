@@ -124,3 +124,10 @@ Như bãi, thay «đang còn» bằng trữ lượng mỏ. Mỏ không mọc l�
 
 - Kho vườn, kệ «Chợ nút này», kho nộp tông môn, túi đồ, việc nhờ, nhiệm vụ gom, nộp dược liệu, vật đột phá, nhật ký nhận / lột / nộp / lấy kho: đổi sang số món (`slMon`, `slTui` trong `demo/demo.js`). Luật bên trong không đổi.
 
+## 17. Lưu lẻ tới từng món, không còn nhóm 20 (2026-12-29, người dùng chốt)
+
+Thay §12–13 ở chỗ «bên trong một đơn vị = 20 món» theo nghĩa gom nhóm.
+- Số lượng lưu như tiền lưu đồng: số thập phân bước một món (một món = 0,05 đơn vị). Không có túi lẻ riêng, không làm tròn lên 20 ở mua, bán, chợ, kệ, kho, thu hoạch, hàng dân làm ra.
+- Công thức (đan, chế tác, pháp bảo, bình cảnh), món dùng để tu, việc gom, việc nhờ, việc nộp ở bảng, phần thưởng, chiến lợi phẩm, hàng chợ có số món riêng (`LO.le`, 0,65–1,35 lần mức cũ, cố định theo khoá nên bản sao và nạp lưu ra cùng số). Công thức vẫn cần nhiều món một lần.
+- Chỗ lấy nguyên một đơn vị (20 món: tiệm tin, đặt hàng xa, người khác dùng đan, điểm cống hiến) chỉ lấy khi còn đủ, để kho không âm.
+- Ván lưu cũ: số món lẻ từng để riêng (`S.le`, `p.le`) không chuyển sang.

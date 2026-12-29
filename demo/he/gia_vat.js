@@ -33,16 +33,17 @@
   const rb = (...a) => RNG.bam(['gv'].concat(a).join('|'));
   GV.sinhThang = () => {
     const t = TH.idx(), K = kho(); if (window.CHD) CHD.don();
-    const them = (node, id, x, tag) => { const n = NL[id], mx = window.CHD ? CHD.max(node, id) : CF.khoMax; if (!n || (!mx && !window.KC)) return; x *= CF.hiem[n.h] != null ? CF.hiem[n.h] : 0; if (window.KC && KC.heDan) x *= KC.heDan(id); if (!(x > 0)) return; const u = Math.floor(x) + (rb(node, id, t, tag) < x - Math.floor(x) ? 1 : 0); if (!u) return;
+    const them = (node, id, x, tag) => { const n = NL[id], mx = window.CHD ? CHD.max(node, id) : CF.khoMax; if (!n || (!mx && !window.KC)) return; x *= CF.hiem[n.h] != null ? CF.hiem[n.h] : 0; if (window.KC && KC.heDan) x *= KC.heDan(id); if (!(x > 0)) return; const L = window.LO ? LO.so(id) : 1, u = Math.floor(x * L + rb(node, id, t, tag)) / L; if (!u) return;
       const o = K[node] || (K[node] = {}), moi = (o[id] || 0) + u; if (window.KC && moi > mx) KC.vao(id, mx ? moi - mx : u, node); if (mx) o[id] = Math.min(mx, moi); };
     TN.diem.forEach(d => (d.nl || []).forEach(([id, w]) => them(d.n, id, d.q * w * CF.sinh, d.id)));
     (TN.dd || []).forEach(d => (d.nl || []).forEach(([id, w]) => them(d.n, id, (d.ns || 0.5) * w * CF.diem * 3, 'dd')));
   };
   // NPC mua (N9b dùng): trừ kho + bạc, vào p.tui; trả số mua được
   GV.mua = (p, id, so, node, phu) => {
-    node = node || p.node; const o = kho()[node], co = Math.floor((o && o[id] || 0) + 1e-6); if (!co || !NL[id]) return 0; let n = 0;
-    while (n < Math.min(so || 1, co)) { const g = Math.round(GV.gia(id, node) * (phu || 1)); if ((p.bac || 0) < g + (window.GC ? GC.giu(p) : 0)) break; p.bac -= g; if (window.QT) QT.thu(node, g); else GV.chim += g; o[id]--; p.tui = p.tui || {}; p.tui[NL[id].t] = (p.tui[NL[id].t] || 0) + 1; n++; }
-    if (o && !o[id]) delete o[id]; if (n) dem('mua'); return n;
+    node = node || p.node; const o = kho()[node], co = o && o[id] || 0; if (!(co > 1e-6) || !NL[id]) return 0; let n = 0;
+    const can = Math.min(so || 1, co);   // mua đúng số cần, lẻ tới món
+    while (can - n > 1e-6) { const t = Math.min(1, can - n), g = Math.round(GV.gia(id, node) * (phu || 1) * t * 100) / 100; if ((p.bac || 0) < g + (window.GC ? GC.giu(p) : 0)) break; p.bac -= g; if (window.QT) QT.thu(node, g); else GV.chim += g; o[id] -= t; p.tui = p.tui || {}; p.tui[NL[id].t] = (p.tui[NL[id].t] || 0) + t; n += t; }
+    if (o && !(o[id] > 1e-6)) delete o[id]; if (n) dem('mua'); return n;
   };
   GV.idTheoTen = ten => Object.keys(NL).find(i => NL[i].t === ten) || null;
   // ---- chia vật đoàn: giữ chia đủ / chia thiếu (trả theo bạc có) / ăn chặn ----

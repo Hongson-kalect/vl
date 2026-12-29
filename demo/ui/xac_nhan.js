@@ -26,15 +26,14 @@
     document.body.appendChild(man);
   }
   // ---------- kết quả ----------
-  const chup = () => ({ bac: S.bac, tam: Math.floor(S.tam), tui: Object.assign({}, S.tui), le: Object.assign({}, S.le), tien: Object.assign({}, S.th && S.th.tien), dau: S.log && S.log[0] });
+  const chup = () => ({ bac: S.bac, tam: Math.floor(S.tam), tui: Object.assign({}, S.tui), tien: Object.assign({}, S.th && S.th.tien), dau: S.log && S.log[0] });
   const dau = n => (n > 0 ? '+' : '−') + Math.abs(n);
   function ketQua(a) {
     if (!S || S.dang || document.querySelector('#u-hoi .hop') || (man && man.querySelector('[data-xn="1"]'))) return;   // đang có sự kiện, hội thoại, trận, hay đang hỏi
     const doi = [], b = chup();
     if (b.bac !== a.bac) doi.push(['Bạc', dau(b.bac - a.bac)]);
     if (b.tam !== a.tam) doi.push(['Tinh lực', dau(b.tam - a.tam)]);
-    const mon = (x, k) => (x.tui[k] || 0) * (window.LO ? LO.so(k) : 1) + (x.le[k] || 0);   // đếm theo món, gồm món lẻ
-    new Set([a.tui, b.tui, a.le, b.le].flatMap(o => Object.keys(o))).forEach(k => { const d = mon(b, k) - mon(a, k); if (d) doi.push([k, dau(d)]); });
+    new Set([...Object.keys(a.tui), ...Object.keys(b.tui)]).forEach(k => { const d = slMon(k, (b.tui[k] || 0) - (a.tui[k] || 0)); if (d) doi.push([k, dau(d)]); });
     Object.keys(b.tien).forEach(k => { const d = Math.round((b.tien[k] - (a.tien[k] || 0)) * 10) / 10; if (d && typeof b.tien[k] === 'number') doi.push(['Tiến độ ' + k.toLowerCase(), dau(d) + ' %']); });
     if (!doi.length) return;
     const i = a.dau ? S.log.indexOf(a.dau) : S.log.length;

@@ -91,7 +91,9 @@
 
   // ---- làm một mẻ ----
   const dem = (ten, mau) => mau ? (HTR.bk(ten)[mau] || 0) : (S.tui[ten] || 0);
-  CTC.mauChinh = c => { const b = HTR.bk(tenNL(c.nguyen_lieu_chinh)); return MAUS.filter(m => (b[m] || 0) >= CF.slChinh); };
+  const cChinh = c => slCan(tenNL(c.nguyen_lieu_chinh), CF.slChinh, c.ten), cPhu = (c, id) => slCan(tenNL(id), CF.slPhu, c.ten + '|' + id);   // mỗi công thức một con số
+  CTC.canChinh = cChinh; CTC.canPhu = cPhu;
+  CTC.mauChinh = c => { const b = HTR.bk(tenNL(c.nguyen_lieu_chinh)); return MAUS.filter(m => (b[m] || 0) >= cChinh(c) - 1e-6); };
   CTC.chan = (c, lo, mau) => {
     const r = [];
     if (CTC.an(c)) r.push(LOI.t('pb.chua_mo'));
@@ -99,8 +101,8 @@
     if (!lo || lo.nghe !== c.nghe) r.push(c.nghe === 'dan' ? 'cần lò đan' : 'cần lò rèn');
     else if (lo.cap < (c.co_so_cap || 1)) r.push(`cần lò cấp ${c.co_so_cap}`);
     if (tc(c) < (c.tu_chat_nghe_toi_thieu || 0)) r.push(`tư chất ${c.nghe === 'dan' ? 'luyện đan' : 'rèn đúc'} ${Math.floor(tc(c))}/${c.tu_chat_nghe_toi_thieu}`);
-    if (mau ? dem(tenNL(c.nguyen_lieu_chinh), mau) < CF.slChinh : !CTC.mauChinh(c).length) r.push(`thiếu ${tenNL(c.nguyen_lieu_chinh)} (cần ${CF.slChinh * (window.LO ? LO.so(tenNL(c.nguyen_lieu_chinh)) : 1)} cùng giai)`);
-    (c.nguyen_lieu_phu || []).forEach(id => { if (dem(tenNL(id)) < CF.slPhu) r.push(`thiếu ${tenNL(id)} (cần ${CF.slPhu * (window.LO ? LO.so(tenNL(id)) : 1)})`); });
+    if (mau ? dem(tenNL(c.nguyen_lieu_chinh), mau) < cChinh(c) - 1e-6 : !CTC.mauChinh(c).length) r.push(`thiếu ${tenNL(c.nguyen_lieu_chinh)} (cần ${slMon(tenNL(c.nguyen_lieu_chinh), cChinh(c))} cùng giai)`);
+    (c.nguyen_lieu_phu || []).forEach(id => { if (dem(tenNL(id)) < cPhu(c, id) - 1e-6) r.push(`thiếu ${tenNL(id)} (cần ${slMon(tenNL(id), cPhu(c, id))})`); });
     if (window.TH && !TH.du(c.thoi_gian_gio || 2)) r.push(`tinh lực chưa đủ (cần ${Math.round(TH.chi(c.thoi_gian_gio || 2))})`);   // tiêu thật ở ddTroiGio
     return r;
   };
@@ -118,9 +120,9 @@
     if (lo.phi) { const l2 = window.KTE ? KTE.tra(lo.phi, ddNay()) : (S.bac < lo.phi ? 'không đủ bạc' : (S.bac -= lo.phi, '')); if (l2) { log(`Không thuê được lò: ${l2}.`, 'b'); return false; } }
     const me = soMe(id + '|' + mau), [u1, u2] = CTC.gieo(id, mau, me);
     const p = CTC.pThanh(c), ok = u1 < p, nl = tenNL(c.nguyen_lieu_chinh);
-    (c.nguyen_lieu_phu || []).forEach(x => themVat(tenNL(x), -CF.slPhu));
+    (c.nguyen_lieu_phu || []).forEach(x => themVat(tenNL(x), -cPhu(c, x)));
     if (ok) {
-      themVat(nl, -CF.slChinh, mau);
+      themVat(nl, -cChinh(c), mau);
       const tran = Math.min(iM(mau), iM(CF.tranLo[lo.cap]), iM(CTC.tranNghe(c)));
       const kv = ((S.khi_van || 50) - 50) / 500, r = u2;
       let m = tran; if (r < CF.len + kv) m = tran + 1; else if (r > 1 - CF.xuong) m = tran - 1;
@@ -130,9 +132,9 @@
       if (window.NV) NV.themTc(ngheTc(c), CF.tcThanh, 'chế tác');
       log(`${c.nghe === 'dan' ? 'Luyện' : 'Rèn'} thành ${tenSp(c)} (${HTR.TEN_MAU[mm]}) x${vao} — ${lo.ten}, ${c.thoi_gian_gio} giờ.`, 'g');
     } else {
-      themVat(nl, -Math.ceil(CF.slChinh / 2), mau);
+      themVat(nl, -cChinh(c) / 2, mau);
       if (window.NV) NV.themTc(ngheTc(c), CF.tcHong, 'chế tác');
-      log(`${c.nghe === 'dan' ? 'Luyện đan' : 'Rèn'} «${c.ten}» thất bại: hỏng hết phụ liệu và ${Math.ceil(CF.slChinh / 2)} ${nl}.`, 'b');
+      log(`${c.nghe === 'dan' ? 'Luyện đan' : 'Rèn'} «${c.ten}» thất bại: hỏng hết phụ liệu và ${slMon(nl, cChinh(c) / 2)} ${nl}.`, 'b');
     }
     if (typeof ddTroiGio === 'function') ddTroiGio(c.thoi_gian_gio || 2);
     return ok;
@@ -172,7 +174,7 @@
   const hop = (inner, mau) => `<div style="margin:5px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:${mau ? HTR.NEN[mau] : 'rgba(255,250,235,.5)'}">${inner}</div>`;
   const LOAI = { dan_hoi_hp: 'đan hồi HP (ô ngoại vật)', dan_ren: 'đan rèn luyện', dan_dot_pha: 'đan đột phá', vu_khi: 'vũ khí', am_khi: 'ám khí (đặt vào Slot)', phap_bao: 'pháp bảo', phap_bao_ho_than: 'pháp bảo hộ thân' };
   const tacDung = c => (window.PB && PB.cua(c.ten) ? PB.moTaCt(c.ten) : esc(c.tac_dung_base || ''));
-  const nlDong = c => [[c.nguyen_lieu_chinh, CF.slChinh, true]].concat((c.nguyen_lieu_phu || []).map(x => [x, CF.slPhu])).map(([id, n, chinh]) => { const t = tenNL(id), co = S.tui[t] || 0; return `<span style="${co >= n ? '' : 'color:#a33'}">${esc(t)}${chinh ? ' (chính)' : ''} ${window.LO ? LO.dem(t, co) : co}/${window.LO ? n * LO.so(t) : n}</span>`; }).join(' · ');
+  const nlDong = c => [[c.nguyen_lieu_chinh, cChinh(c), true]].concat((c.nguyen_lieu_phu || []).map(x => [x, cPhu(c, x)])).map(([id, n, chinh]) => { const t = tenNL(id), co = S.tui[t] || 0; return `<span style="${co >= n ? '' : 'color:#a33'}">${esc(t)}${chinh ? ' (chính)' : ''} ${slMon(t, co)}/${slMon(t, n)}</span>`; }).join(' · ');
   const gan = (nt, U) => {
     const ve = () => { render(); U.ngan.ve(); };
     nt.querySelectorAll('[data-ct-lam]').forEach(b => b.onclick = () => { CTC.lam(b.dataset.ctLam, b.dataset.mau); ve(); });

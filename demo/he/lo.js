@@ -8,17 +8,22 @@
   const mon = x => { const nl = window.TN && TN.nl; if (!nl) return null; if (nl[x]) return nl[x]; if (!TEN) { TEN = {}; for (const id in nl) TEN[nl[id].t] = nl[id]; } return TEN[x] || null; };
   // số món của một đơn vị cũ, theo nguyên liệu (mã hoặc tên); 1 = không chia
   LO.so = x => { const n = mon(x); return n && n.d <= 3 && (n.h === 'pho_thong' || n.h === 'it_gap') && !/^Cốt /.test(n.t) ? LO.CF.so : 1; };
-  const le = ai => ai.le || (ai.le = {});
-  // thêm số món: trả số đơn vị trọn (người gọi bỏ vào túi hoặc đem bán), phần dư để ở túi lẻ
-  LO.dong = (ai, ten, so) => { const L = LO.so(ten); if (L === 1) return so; const t = (le(ai)[ten] || 0) + so, bo = Math.floor(t / L); if (t - bo * L) ai.le[ten] = t - bo * L; else delete ai.le[ten]; return bo; };
-  // người chơi: số món đang có (một màu) kể cả món lẻ
-  LO.co = (ten, mau) => (((window.HTR && HTR.bk(ten)) || {})[mau] || 0) * LO.so(ten) + ((S.le || {})[ten] || 0);
-  // người chơi dùng so món: lấy món lẻ trước, thiếu thì tách một đơn vị, phần thừa trả lại túi lẻ
-  LO.bot = (ten, so, mau) => { const L = LO.so(ten), co = le(S)[ten] || 0, bo = Math.max(0, Math.ceil((so - co) / L)), con = co + bo * L - so; if (bo) themVat(ten, -bo, mau); if (con) S.le[ten] = con; else delete S.le[ten]; };
-  // số món hiện ra: đang có trọn so đơn vị (và món lẻ của người chơi)
-  LO.dem = (ten, so) => so * LO.so(ten) + ((S.le || {})[ten] || 0);
-  LO.mon = (ten, n) => n * LO.so(ten);   // một lô n đơn vị là bao nhiêu món
-  LO.chu = (ten, so) => 'x' + LO.dem(ten, so);
+  // SỐ LƯỢNG lẻ tới từng món (người làm game 2026-12-29): kho, túi lưu số thập phân (1 món = 1/so), như tiền lẻ tới đồng. Không chỗ nào làm tròn về nhóm.
+  LO.q = x => Math.round(x * 1e4) / 1e4;
+  LO.dong = (ai, ten, so) => so / LO.so(ten);   // số món → số lưu
+  LO.dem = LO.mon = (ten, n) => Math.round(n * LO.so(ten) * 100) / 100;   // số lưu → số món
+  LO.co = (ten, mau) => LO.dem(ten, ((window.HTR && HTR.bk(ten)) || {})[mau] || 0);
+  LO.bot = (ten, so, mau) => themVat(ten, -so / LO.so(ten), mau);
+  LO.chu = (ten, n) => 'x' + LO.dem(ten, n);
+  // lượng tự nhiên cho công thức, việc, phần thưởng: quanh n đơn vị, mỗi khoá một con số riêng (lệch ±35%); trả số lưu
+  LO.le = (ten, n, khoa) => { const L = LO.so(ten); if (L === 1 || !(n > 0)) return n; const h = RNG.bam(['lo', ten, khoa].join('|')); return Math.max(1, Math.round(n * L * (0.65 + 0.7 * h))) / L; };
+  // dọn sai số thập phân sau mỗi lần thêm bớt
+  const tv = window.themVat;
+  if (tv) window.themVat = themVat = function (ten) {
+    const r = tv.apply(this, arguments);
+    if (typeof S !== 'undefined' && S.tui && ten in S.tui) { S.tui[ten] = LO.q(S.tui[ten]); if (!(S.tui[ten] > 0)) delete S.tui[ten]; const b = S.tuiMau && S.tuiMau[ten]; if (b) for (const m in b) { b[m] = LO.q(b[m]); if (!(b[m] > 0)) delete b[m]; } }
+    return r;
+  };
   // tiền: 1 vàng = 100 bạc, 1 bạc = 100 đồng; bên trong vẫn một số bạc, lẻ tới đồng
   LO.tron = x => Math.round(x * 100) / 100;
   LO.tien = x => {

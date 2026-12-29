@@ -36,7 +36,7 @@
     const ks = Object.keys(DATA.nguyen_lieu).filter(x => /^(duoc_lieu|khoang|yeu_thu)\|/.test(x) && +x.split('|')[1] <= dai0(p.nac || 1)); if (!ks.length) return null;
     const L = DATA.nguyen_lieu[ks[Math.floor(RNG.bam('do|nh|' + k) * ks.length)]], ten = L[Math.floor(RNG.bam('do|t|' + k) * L.length)];
     const so = CF.doSo[0] + Math.floor(RNG.bam('do|so|' + k) * (CF.doSo[1] - CF.doSo[0] + 1));
-    return DO[k] = { ten, so, gia: Math.max(1, Math.round((window.KTE ? KTE.giaVat(ten) : 2) * so * CF.doHs)) };
+    const sl = slCan(ten, so, 'do|' + k); return DO[k] = { ten, so: sl, gia: Math.max(1, Math.round((window.KTE ? KTE.giaVat(ten) : 2) * sl * CF.doHs)) };
   };
   const vungThu = () => Object.values(NODE).filter(n => (n.san || n.tier === 'VY') && !/^NVY-/.test(n.id) && window.TL && TL.hop(S.node, n.id, CF.sanHop) <= CF.sanHop)
     .sort((a, b) => TL.hop(S.node, a.id, CF.sanHop) - TL.hop(S.node, b.id, CF.sanHop) || (a.id < b.id ? -1 : 1))[0];

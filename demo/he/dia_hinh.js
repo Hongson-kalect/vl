@@ -46,7 +46,7 @@
     if (x.doc || x.troi) {
       const D = S.dhn, kh = ['dhn', window.NPC_SEED || 1, D.k = (D.k || 0) + 1, i, j].join('|');
       if (RNG.bam(kh + '|doc') < x.doc) { const m = Math.min(S.hp - 1, Math.round(mx('khi_huyet') * CF.doc * (1 - (window.DAN && DAN.khang ? DAN.khang(S, 'giai_doc') : 0)))); S.hp -= Math.max(0, m); dem('nc_doc'); bao = t('doc', { hp: Math.max(0, m) }); log(bao, 'b'); if (TT.bac() < 0) TT.nang(t('doc_ly'), 0); }
-      if (RNG.bam(kh + '|troi') < x.troi) { const ds = Object.keys(S.tui || {}).filter(v => S.tui[v] > 0 && window.HTR && HTR.laNL(v)).sort(); if (ds.length) { const v = ds[Math.floor(RNG.bam(kh + '|gi') * ds.length)]; themVat(v, -1); dem('nc_troi'); bao = t('troi', { vat: v }); log(bao, 'b'); } }
+      if (RNG.bam(kh + '|troi') < x.troi) { const ds = Object.keys(S.tui || {}).filter(v => S.tui[v] > 0 && window.HTR && HTR.laNL(v)).sort(); if (ds.length) { const v = ds[Math.floor(RNG.bam(kh + '|gi') * ds.length)]; themVat(v, -Math.min(slCan(v, 1, 'troi|' + S.ngay), S.tui[v])); dem('nc_troi'); bao = t('troi', { vat: v }); log(bao, 'b'); } }
     }
     if (k.cu >= CF.dung && S.hp / mx('khi_huyet') < CF.dung) bao = t('kiet', { hp: S.hp });
     return bao;

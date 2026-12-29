@@ -89,7 +89,7 @@
   SH.chao = nhom => {
     const d = dai(S.nac), ds = DATA.nguyen_lieu[nhom + '|' + d] || [], h = hh(S.ngay, S.node, nhom), ten = ds.length ? ds[Math.floor(h * ds.length) % ds.length] : 'Nguyên liệu lạ';
     const gia = window.KTE ? Math.max(1, Math.round(KTE.gia(KTE.CF.nlLoai[nhom], d) * KTE.hsNl(nhom, d) * (window.TP ? TP.fx('buyMul') : 1))) : Math.max(2, Math.round(gb() * CF.nl * (window.TP ? TP.fx('buyMul') : 1))), da = (S.muaNgay && S.muaNgay[S.node + '|' + nhom + '|' + S.ngay]) || 0;
-    return { ten, gia, con: Math.max(0, CF.nlGioiHan - da) };
+    return { ten, gia, con: Math.max(0, slCan(ten, CF.nlGioiHan, 'cho|' + S.node + '|' + S.ngay) - da) };
   };
   SH.mua = (nhom, sl) => {
     const o = SH.chao(nhom); let n = Math.min(sl || 1, Math.floor(o.con + 1e-6)); if (n <= 0) { log('Hôm nay chợ hết hàng loại này.', 'b'); return 0; } { const ly = window.KTE ? KTE.chan() : ''; if (ly) { log('Không bán: ' + ly + '.', 'b'); return 0; } } n = Math.min(n, Math.floor(S.bac / o.gia)); if (n <= 0) { log(`Không đủ bạc (${o.gia} bạc/cái).`, 'b'); return 0; }
@@ -99,12 +99,12 @@
   const soMon = ten => (window.LO ? LO.so(ten) : 1), tien = x => (window.LO ? LO.tien(x) : x + ' bạc');
   SH.muaLe = (nhom, so) => {
     const o = SH.chao(nhom), L = soMon(o.ten); if (L === 1) return SH.mua(nhom, so);
-    const gia = LO.tron(o.gia / L * so); if (o.con * L < so - 1e-6) { log('Hôm nay chợ hết hàng loại này.', 'b'); return 0; } if (window.HTR && ((S.le || {})[o.ten] || 0) + so >= L && HTR.cho(o.ten) < 1) { log('Túi đã đầy.', 'b'); return 0; } if (S.bac < gia) { log(`Không đủ bạc (${tien(gia)}).`, 'b'); return 0; } { const ly = window.KTE ? KTE.chan() : ''; if (ly) { log('Không bán: ' + ly + '.', 'b'); return 0; } }
-    S.bac = LO.tron(S.bac - gia); SH.chuY(Math.min(30, gia / CF.chuMua) * (window.TP ? TP.fx('tradeWatch') : 1)); S.muaNgay = S.muaNgay || {}; { const k = S.node + '|' + nhom + '|' + S.ngay; S.muaNgay[k] = (S.muaNgay[k] || 0) + so / L; } const bo = LO.dong(S, o.ten, so); if (bo) themVat(o.ten, bo); log(`Mua ${o.ten} x${so} (${tien(gia)}).`, 'g'); return so;
+    const gia = LO.tron(o.gia / L * so); if (o.con * L < so - 1e-6) { log('Hôm nay chợ hết hàng loại này.', 'b'); return 0; } if (window.HTR && !(HTR.cho(o.ten) > 0)) { log('Túi đã đầy.', 'b'); return 0; } if (S.bac < gia) { log(`Không đủ bạc (${tien(gia)}).`, 'b'); return 0; } { const ly = window.KTE ? KTE.chan() : ''; if (ly) { log('Không bán: ' + ly + '.', 'b'); return 0; } }
+    S.bac = LO.tron(S.bac - gia); SH.chuY(Math.min(30, gia / CF.chuMua) * (window.TP ? TP.fx('tradeWatch') : 1)); S.muaNgay = S.muaNgay || {}; { const k = S.node + '|' + nhom + '|' + S.ngay; S.muaNgay[k] = (S.muaNgay[k] || 0) + so / L; } themVat(o.ten, LO.dong(S, o.ten, so)); log(`Mua ${o.ten} x${so} (${tien(gia)}).`, 'g'); return so;
   };
   const gtri = SH.gtri = ten => { for (const k of Object.keys(DATA.nguyen_lieu)) { if (DATA.nguyen_lieu[k].indexOf(ten) >= 0) { const d = +k.split('|')[1]; return Math.round(DATA.gia_base[d] * CF.nl * CF.nlBan); } } return 0; };
   SH.laNL = ten => gtri(ten) > 0;
-  SH.ban = () => { let t = 0, n = 0; Object.keys(S.tui).forEach(k => { const v = window.KTE ? KTE.thuMua(k) : gtri(k); if (v > 0) { t += v * S.tui[k]; n += S.tui[k]; delete S.tui[k]; } }); if (!n) { if (!SH._le) log('Trong túi không có nguyên liệu để bán.', 'm'); return 0; } if (window.TP) t = Math.round(t * TP.fx('sellMul')); S.bac += t; SH.themLai(t); log(`Bán nguyên liệu trong túi: +${tien(t)}.`, 'g'); return t; };
+  SH.ban = () => { let t = 0, n = 0; Object.keys(S.tui).forEach(k => { const v = window.KTE ? KTE.thuMua(k) : gtri(k); if (v > 0) { t += v * S.tui[k]; n += S.tui[k]; delete S.tui[k]; } }); if (!n) { if (!SH._le) log('Trong túi không có nguyên liệu để bán.', 'm'); return 0; } t = Math.round(t * (window.TP ? TP.fx('sellMul') : 1) * 100) / 100; S.bac += t; SH.themLai(t); log(`Bán nguyên liệu trong túi: +${tien(t)}.`, 'g'); return t; };
   SH.soKhoang = () => Object.keys(S.tui).filter(k => (DATA.nguyen_lieu['khoang|1'].concat(DATA.nguyen_lieu['khoang|2'] || [], DATA.nguyen_lieu['khoang|3'] || [], DATA.nguyen_lieu['khoang|4'] || [], DATA.nguyen_lieu['khoang|5'] || [])).indexOf(k) >= 0);
   SH.demKhoang = () => SH.soKhoang().reduce((t, k) => t + S.tui[k], 0);
   SH.dungKhoang = n => { let c = n; SH.soKhoang().forEach(k => { while (c > 0 && S.tui[k] > 0) { themVat(k, -1); c--; } }); };

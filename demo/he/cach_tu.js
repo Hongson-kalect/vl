@@ -83,7 +83,7 @@
       if (v) S.bac += 1e6; let r; try { r = run0.apply(this, arguments); } finally { if (v) S.bac = bac0; }
       const lam = a.k === 'viec' ? !da0 && THUE.daLam() : /^(dau$|san_)/.test(a.k) ? tran : !(window.CS && CS._khong);
       if (!lam || S.chet) return r;
-      if (v) { themVat(v, -1); log(LOI.t('tu.dung_duoc', { vat: v }), 'm'); }
+      if (v) { themVat(v, -Math.min(slCan(v, 1, 'tu'), S.tui[v] || 0)); log(LOI.t('tu.dung_duoc', { vat: v }), 'm'); }
       CTU.tien(x, mot(gio)); return r;
     };
     a.label = function (d) { const t = typeof lb0 === 'function' ? lb0.apply(this, arguments) : lb0, x = d && CTU.xet(a.k, d); if (!x) return t; const p = phi(a.k, d), v = x.c && x.c.duoc && duoc(); return t + (v ? ' ' + LOI.t('tu.duoc', { vat: v }) : '') + ' · ' + LOI.t('tu.nhan', { hs: so(x.hs) }) + (p ? ' · ' + LOI.t('tu.nhan_phi', { bac: p }) : ''); };

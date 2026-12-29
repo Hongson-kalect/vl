@@ -523,7 +523,7 @@ const CA = {
     lai(); Q.gom(); S.kho = {}; S.chung = {}; S.quyTT = 500; Q.chu(n).forEach(x => { STL.so(x).bac = 1e6; });
     const t0 = tong(), a = Q.ban(n, re, 2, 10); y('nơi đủ tiền: thế lực trả, hàng lên kệ, quỹ không đổi', a === 10 && t0 - tong() === 10 && S.kho[n][re] === 2 && S.quyTT === 500, [a, t0 - tong(), S.quyTT]);
     lai(); Q.gom(); S.kho = {}; S.chung = {}; S.quyTT = 500; het();
-    const b = Q.ban(n, re, 2, 1000), tran = Math.floor(Q.CF.mua * KTL.si(re)) * 2; y('nơi hết tiền: thị trường mua, hàng vào kho chung, không lên kệ', b === Math.floor(Q.CF.mua * KTL.si(re) * 2) && S.quyTT === 500 - b && S.chung[re] === 2 && !(S.kho[n] || {})[re] && tong() === 0, [b, tran, S.quyTT]);
+    const b = Q.ban(n, re, 2, 1000), tran = Math.floor(Q.CF.mua * KTL.si(re) * 2 * 100) / 100; y('nơi hết tiền: thị trường mua, hàng vào kho chung, không lên kệ', Math.abs(b - tran) < 0.011 && Math.abs(S.quyTT - (500 - b)) < 0.005 && S.chung[re] === 2 && !(S.kho[n] || {})[re] && tong() === 0, [b, tran, S.quyTT]);
     lai(); Q.gom(); S.kho = {}; S.chung = {}; S.quyTT = 0; het(); y('cả hai hết tiền thì không bán được, hàng không đi đâu', Q.ban(n, re, 2, 10) === 0 && !S.chung[re]);
     lai(); Q.gom(); S.quyTT = 500; const v0 = Q.tra(n, 50); het(); y('nơi có chủ hết tiền thì quỹ không trả thay', Q.tra(n, 50) === 0 && S.quyTT === 500, [v0, S.quyTT]);
     lai(); Q.gom(); S.kho = {}; S.quyTT = 1e6; het(); const tr = K.tran(re);
@@ -558,7 +558,7 @@ const CA = {
     lai(); p = NPCS[id]; Q.gom(); S.kho = {}; S.chung = {}; S.quyTT = 1e6; p.tui = {}; p.le = {}; p.bac = 0; const tong = () => Object.values(S.tgx.tl).reduce((a, s) => a + s.bac, 0), t0 = (B.ton(o.d), S.bai.d[o.d.id][0] + S.bai.d[o.d.id][1].length), tl0 = tong(), q0 = S.quyTT;
     V.CF.nguyHai = 0; V.di(p, o); V.CF.nguyHai = nguy0; const lay = t0 - S.bai.d[o.d.id][0] - S.bai.d[o.d.id][1].length, giu = Object.values(p.tui).reduce((a, b) => a + b, 0), kho = Object.values(S.kho[p.node] || {}).reduce((a, b) => a + b, 0) + Object.values(S.chung).reduce((a, b) => a + b, 0), tra = tl0 - tong() + q0 - S.quyTT;
     const le = Object.values(p.le || {}).reduce((a, b) => a + b, 0); y('bán tới từng món, chỉ chừa lại món mà chỗ mua đã đầy', Math.abs(kho * 20 - Math.round(kho * 20)) < 1e-6 && kho % 1 !== 0 && Object.keys(p.le || {}).every(t => { const i = GV.idTheoTen(t); return (S.chung[i] || 0) >= KC.tran(i) - 0.05; }), [kho, p.le]); y('đem về bao nhiêu thì bán, giữ hoặc còn lẻ bấy nhiêu', lay > 0 && Math.abs(giu + kho + le / 20 - lay) < 0.06, [lay, giu, kho, le]);
-    y('tiền nhận đúng bằng tiền người mua trả, không phải tiền công', p.bac > 0 && p.bac === tra, [p.bac, tra]);
+    y('tiền nhận đúng bằng tiền người mua trả, không phải tiền công', p.bac > 0 && Math.abs(p.bac - tra) < 0.02, [p.bac, tra]);
     lai(); p = NPCS[id]; const muc0 = YTO.muc, so = c => { YTO.muc = () => c; return V.tranO(p, o); }; const a0 = so(0), a1 = so(1); YTO.muc = muc0;
     y('nơi nhiều thú thì một chuyến đem về nhiều hơn', a1 > a0 * 2, [a0, a1]);
     const nac0 = p.nac, b0 = V.tranO(p, o); p.nac = 30; const b1 = V.tranO(p, o); p.nac = nac0; y('người cao hơn món thì lấy được nhiều hơn', b1 > b0, [b0, b1]);
@@ -577,22 +577,23 @@ const CA = {
     const ids = Object.keys(TN.nl), thuong = ids.find(x => TN.nl[x].h === 'pho_thong' && TN.nl[x].d === 1 && !/^Cốt /.test(TN.nl[x].t)), quy = ids.find(x => TN.nl[x].h === 'hiem'), ten = TN.nl[thuong].t;
     y('món thường chia 20, món quý giữ nguyên', L.so(ten) === 20 && L.so(quy) === 1, [L.so(ten), L.so(quy)]);
     S.tui = {}; S.le = {}; const bo = L.dong(S, ten, 45); themVat(ten, bo); const mau = Object.keys(HTR.bk(ten))[0];
-    y('45 món thành 2 bó và 5 món lẻ', bo === 2 && S.le[ten] === 5 && L.co(ten, mau) === 45, [bo, S.le[ten]]);
-    L.bot(ten, 40, mau); y('dùng 40 món thì còn đúng 5', (S.tui[ten] || 0) * 20 + (S.le[ten] || 0) === 5, [S.tui[ten] || 0, S.le[ten] || 0]);
+    y('45 món là 2,25 đơn vị lưu, đếm ra đúng 45', bo === 2.25 && L.co(ten, mau) === 45, [bo, L.co(ten, mau)]);
+    L.bot(ten, 38, mau); y('dùng 38 món thì còn đúng 7', L.co(ten, mau) === 7, [S.tui[ten]]);
+    { const c = L.le(ten, 2, 'a'), d = L.le(ten, 2, 'b'), e = L.le(ten, 2, 'c'); y('mỗi công thức một con số riêng, không phải bội của 20', [c, d, e].every(x => x * 20 >= 20 && x * 20 <= 60) && [c, d, e].some(x => Math.round(x * 20) % 20 !== 0), [c, d, e].map(x => Math.round(x * 20))); }
     y('tiền hiện theo vàng, bạc, đồng', L.tien(0.5) === '50 đồng' && L.tien(121.2) === '1 vàng 21 bạc 20 đồng', [L.tien(0.5), L.tien(121.2)]);
-    { const SH_ = G('window.SH'); S.tui = {}; S.le = {}; S.bac = 1000; const o = SH_.chao('duoc_lieu'), so = L.so(o.ten); if (so > 1 && o.con > 0) { SH_.muaLe('duoc_lieu', 1); y('mua lẻ một món, trả đúng giá một món', S.le[o.ten] === 1 && Math.abs(1000 - S.bac - L.tron(o.gia / so)) < 0.001, [o.ten, o.gia, S.bac]); } }
+    { const SH_ = G('window.SH'); S.tui = {}; S.le = {}; S.bac = 1000; const o = SH_.chao('duoc_lieu'), so = L.so(o.ten); if (so > 1 && o.con > 0) { SH_.muaLe('duoc_lieu', 1); y('mua lẻ một món, trả đúng giá một món', S.tui[o.ten] === 0.05 && Math.abs(1000 - S.bac - L.tron(o.gia / so)) < 0.001, [o.ten, o.gia, S.bac]); } }
     { const BM = G('window.BAN_MAN'); y('có màn bán', !!BM); { const d = { id: 'phuong_thi', nhom: 'hd', ten: 'thử' }; S.bac = 1000; S.tui = {}; S.le = {}; S.tuiMau = {}; S.muaNgay = {};
         const h = BM.hang(d), v = h.find(x => x.nhom === 'duoc_lieu');
         y('màn mua có thuốc, dược liệu, khoáng liệu', h.length === 3, h.map(x => [x.nhom, x.max]));
-        const k = G('LO').so(v.ten), co = () => (S.tui[v.ten] || 0) * k + (S.le[v.ten] || 0), b = S.bac; BM.mua(d, 'duoc_lieu', 27);
+        const k = G('LO').so(v.ten), co = () => Math.round((S.tui[v.ten] || 0) * k), b = S.bac; BM.mua(d, 'duoc_lieu', 27);
         const sau = BM.hang(d).find(x => x.nhom === 'duoc_lieu');
         y('mua 27 món: túi thêm 27, trả đúng giá, hàng chợ bớt 27', co() === 27 && Math.abs(b - S.bac - v.gia * 27) < 0.05 && v.con - sau.con === 27, [co(), b - S.bac, v.gia * 27, v.con, sau.con]);
         BM.mua(d, 'duoc_lieu', 99999); y('mua quá số chợ có thì chỉ được số còn lại', co() === v.con && BM.hang(d).find(x => x.nhom === 'duoc_lieu').max === 0, [co(), v.con]); }
       y('mua, bán đồ không tốn tinh lực', G('DD_ACT').filter(a => /^(ban_nl|mua|mua_duoc|mua_khoang3?|le_duoc_lieu|le_khoang|hd_cai_trang)$/.test(a.k)).every(a => !a.gio)); if (BM) {
-      S.tui = {}; S.le = {}; S.tuiMau = {}; S.bac = 0; themVat(ten, 3); S.le[ten] = 5; const m = BM.ds().find(o => o.ten === ten);
+      S.tui = {}; S.le = {}; S.tuiMau = {}; S.bac = 0; themVat(ten, 3.25); const m = BM.ds().find(o => o.ten === ten);
       y('ô bán ghi số món gồm cả món lẻ', !!m && m.max === 65, m && m.max);
       S.tgx && Object.values(S.tgx.tl).forEach(s => { s.bac = 1e6; }); S.quyTT = 1e6; S.kho = {}; S.chung = {};
-      const tong = () => (S.tui[ten] || 0) * 20 + (S.le[ten] || 0), t0 = tong(); BM.ban([{ ten, mau: m.mau, so: 7 }]);
+      const tong = () => Math.round((S.tui[ten] || 0) * 20), t0 = tong(); BM.ban([{ ten, mau: m.mau, so: 7 }]);
       y('bán 7 món thì còn đúng 58', t0 - tong() === 7 && S.bac > 0, [tong(), S.bac]);
       y('bán món lẻ được đúng giá tới đồng, không làm tròn lên bạc', (() => { const o = BM.ds().find(z => z.ten === ten), b = S.bac, g = G('LO').tron(G('KTE').thuMua(ten) / 20); BM.ban([{ ten, mau: o.mau, so: 1 }]); return Math.abs(S.bac - b - g) < 0.005; })(), S.bac);
       const o2 = BM.ds().find(o => o.ten === ten); BM.ban([{ ten, mau: o2.mau, so: o2.max }]); y('bán hết ô thì không còn món nào', tong() === 0, tong());
@@ -741,8 +742,8 @@ const CA = {
       const t = THUE.tot(); y('… người chơi cũng vậy', !t || (t.j.cuu && t.bac >= SK.gia(S, 0)), t ? `${t.j.id} ${t.bac}, cơm ${com}` : 'không còn việc'); const chi = du.find(z => !THUE.ds(n).some(q => q.d.id === z.d.id && q.j.cuu)); if (chi) y('… nơi hết suất thì nút khoá, nói lý do', TH.off(a, chi.d) === LOI.t('thue.khoa.het_suat')); }
     // bảng: hái phải nộp
     const nb = dan.find(n => { lai(n); return SH.coAct('nv_bang') && NVC.conNg().includes('hai_thuoc'); });
-    if (nb) { lai(nb); const v = NVC.CF.viec.hai_thuoc, ds = DATA.nguyen_lieu['duoc_lieu|1']; S.tui[ds[0]] = v.nop - 1; const r = NVC.lamNg('hai_thuoc'); y('bảng: chưa đủ dược liệu thì không trả công, không mất món nào', r === false && S.bac === 0 && S.tui[ds[0]] === v.nop - 1 && NVC.conNg().includes('hai_thuoc'));
-      S.tui[ds[1]] = 3; const r2 = NVC.lamNg('hai_thuoc'); y('… đủ thì nộp đúng số, nhận công', r2 === true && S.bac === NVC.tien(S.nac, 'hai_thuoc') && ds.reduce((s, t) => s + (S.tui[t] || 0), 0) === 2, `+${S.bac}, còn ${JSON.stringify(S.tui)}`);
+    if (nb) { lai(nb); const v = NVC.CF.viec.hai_thuoc, ds = DATA.nguyen_lieu['duoc_lieu|1'], nop = Math.round(v.nop * (0.65 + 0.7 * RNG.bam(['nop', S.node, TH.idx(), v.ten].join('|'))) * 20) / 20; S.tui[ds[0]] = nop - 0.25; const r = NVC.lamNg('hai_thuoc'); y('bảng: chưa đủ dược liệu thì không trả công, không mất món nào', r === false && S.bac === 0 && S.tui[ds[0]] === nop - 0.25 && NVC.conNg().includes('hai_thuoc'));
+      S.tui[ds[1]] = 2.25; const r2 = NVC.lamNg('hai_thuoc'); y('… đủ thì nộp đúng số, nhận công', r2 === true && S.bac === NVC.tien(S.nac, 'hai_thuoc') && Math.abs(ds.reduce((s, t) => s + (S.tui[t] || 0), 0) - 2) < 1e-6, `+${S.bac}, còn ${JSON.stringify(S.tui)}`);
       lai(nb); S.bac = 60; S.tui[ds[0]] = 5; y('… mô phỏng để dành dược liệu cho việc ở bảng', !KB.du().includes(ds[0])); S.bac = 0; y('… hết tiền cơm thì bán', KB.canGiu().has(ds[0]) || KB.du().includes(ds[0])); }
     { const p = NPCS.find(p => !p.vo && !p.chet), dg = G('VIEC').diemGan; G('VIEC').diemGan = () => []; TG.khoiPhuc(m0); const c0 = NVC.dem.hai_thuoc || 0; TH.thangQua(true); y('NPC không có bãi dược trong tầm thì không nhận việc hái', (NVC.dem.hai_thuoc || 0) === c0); G('VIEC').diemGan = dg; }
     // giá

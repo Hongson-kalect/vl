@@ -26,6 +26,6 @@
   // đồ hái, nhặt ngoài hoang dã: không quá dải thường gặp của vùng (món trong bí cảnh, món của việc được thuê không kẹp)
   const l0 = window.ddLoot; window.ddLoot = function (nhom, ghi) {
     const d = DN.tranDai(S.node); if (!hoang() || !NHAT.test(ghi || '') || dai(S.nac) <= d) return l0.apply(this, arguments);
-    const nm = nlName(nhom, d); themVat(nm, 1 + (rnd() < 0.4 ? 1 : 0)); log(`${ghi}: nhận ${nm}.`, 'g');
+    const nm = nlName(nhom, d); themVat(nm, slCan(nm, 1 + (rnd() < 0.4 ? 1 : 0), 'loot|' + S.ngay + '|' + S.tam)); log(`${ghi}: nhận ${nm}.`, 'g');
   };
 })();

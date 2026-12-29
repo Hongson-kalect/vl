@@ -184,9 +184,9 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   TUH.themNgo = themNgo;   // cho cai_menh.js
   TUH.anNgo = function (tenVat) {
     const da = S.ngo_vat || (S.ngo_vat = {});
-    if (!CF.ngoVat.includes(tenVat) || !(S.tui[tenVat] > 0)) return;
+    if (!CF.ngoVat.includes(tenVat) || !(S.tui[tenVat] > 0) || !(da[tenVat] || duMon(tenVat, 'tu'))) return;
     if (da[tenVat]) { log('Bạn đã dùng ' + tenVat + ' một lần, dùng nữa vô ích (có thể đem tặng).', 'b'); return; }
-    const mau = HTR.mauTot(tenVat); themVat(tenVat, -1, mau); da[tenVat] = 1; themNgo(window.VQ ? VQ.themNgo(mau) : CF.ngoThem, tenVat); render();
+    const mau = HTR.mauTot(tenVat); themVat(tenVat, -slCan(tenVat, 1, 'tu'), mau); da[tenVat] = 1; themNgo(window.VQ ? VQ.themNgo(mau) : CF.ngoThem, tenVat); render();
   };
 
   // vật hiếm tăng căn cốt: chọn một mặt mỗi viên, mỗi mặt có hạn mức riêng trong từng dải
@@ -197,7 +197,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     const d = daiCua(S.nac); if (!d) return;
     const them = TUH.conHanMuc(mat);
     if (!(S.tui[d.vat] > 0) || !them) { log(them ? 'Trong túi không có ' + d.vat + '.' : NV.TEN_TC[mat] + ' đã hết hạn mức ở dải này.', 'b'); return; }
-    themVat(d.vat, -1, HTR.mauTot(d.vat)); const k = d.tu + '|' + mat; daTang()[k] = (daTang()[k] || 0) + them; NV.themTc(mat, them, d.vat); render();
+    if (!duMon(d.vat, 'tu')) return; themVat(d.vat, -slCan(d.vat, 1, 'tu'), HTR.mauTot(d.vat)); const k = d.tu + '|' + mat; daTang()[k] = (daTang()[k] || 0) + them; NV.themTc(mat, them, d.vat); render();
   };
 
   // nấc cao nhất mà một vật còn phá được bình cảnh (suy từ bảng vật theo thanh)
@@ -217,8 +217,8 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   TUH.giaMon = (ten, nac) => { let g = 0; for (const k in CF.vat) if (nac <= DEN[k]) for (const v of CF.vat[k]) if (v[0] === danCua(ten)) g = Math.max(g, giaBac(v[1], Math.max(dai(nac), VTH.dai[k]))); return g; };
   TUH.vatQuaDai = () => Object.keys(S.tui || {}).filter(n => toiDa[n] && S.nac > toiDa[n]);
   TUH.boiBo = function (tenVat) {
-    if (!TUH.vatQuaDai().includes(tenVat) || !tonTam('dùng ' + tenVat)) return;
-    themVat(tenVat, -1); const t = CS.chu(CS.tang(CF.boiBo));
+    if (!TUH.vatQuaDai().includes(tenVat) || !duMon(tenVat, 'tu') || !tonTam('dùng ' + tenVat)) return;
+    themVat(tenVat, -slCan(tenVat, 1, 'tu')); const t = CS.chu(CS.tang(CF.boiBo));
     log('Dùng ' + tenVat + ': không còn phá được bình cảnh, chỉ bồi bổ thân thể' + (t ? ' (' + t + ')' : '') + '.', 'g'); render();
   };
 
@@ -366,8 +366,8 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   };
   TUH.lhTruoc = function (ten, tenVat) {
     const x = TUH.kiemLH(ten, tenVat);
-    if (!x || !tonTam('luyện hoá ' + tenVat)) return null;
-    themVat(tenVat, -1); return x;
+    if (!x || !duMon(tenVat, 'tu') || !tonTam('luyện hoá ' + tenVat)) return null;
+    themVat(tenVat, -slCan(tenVat, 1, 'tu')); return x;
   };
   // nap: dược lực của vật (tính nhờn thuốc theo vật đã ăn); he: phần vào được thanh
   TUH.lhNap = function (ten, tenVat, nap, he) {

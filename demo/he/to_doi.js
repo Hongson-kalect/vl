@@ -73,7 +73,7 @@
     let so = 1 + Math.floor(rnd() * CF.n); const tong = so; dem('nc_thang');
     const gia = GV.gia(id, S.node), phan = Math.floor(gia * tong / (doi.length + 1)), no = {};
     doi.forEach(q => { no[q.id] = phan; if (so > 1 && NTT.can(q, id)) { them(q, n.t, 1); so--; no[q.id] = Math.max(0, phan - gia); log(`${q.ten} đang cần, lấy trước một «${n.t}».`, 'm'); } });
-    themVat(n.t, so); log(`Hạ được yêu thú, bạn giữ ${so} «${n.t}».`, 'g');
+    { const sl = slCan(n.t, so, 'doi|' + S.ngay); themVat(n.t, sl); log(`Hạ được yêu thú, bạn giữ ${slMon(n.t, sl)} «${n.t}».`, 'g'); }
     if (Object.values(no).some(v => v > 0)) S.doiChia = { no, t: TH.idx(), vat: n.t };
     return true;
   };
