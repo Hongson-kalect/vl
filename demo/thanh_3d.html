@@ -38,7 +38,7 @@
   <label><input type="checkbox" id="o_ten" checked> Tên công trình</label>
   <div style="margin-top:6px"><select id="den"></select></div>
   <div style="margin-top:6px"><button id="toan">Toàn thành</button> <button id="do">Đo tất cả</button></div>
-  <div style="margin-top:6px"><button id="mo_xay">Xây đất của bạn</button> <button id="mo_kho">Kho mẫu</button></div>
+  <div style="margin-top:6px"><button id="mo_xay">Xây đất của bạn</button> <button id="mo_kho">Kho mẫu</button> <button id="mo_rieng">Địa điểm riêng</button></div>
 </div>
 <div id="kq"></div>
 <button id="ve">← Về thành</button>
@@ -46,6 +46,7 @@
   <button id="thang">Sang tháng</button> <button id="pha">Phá / huỷ</button>
   <div style="margin-top:5px"><button id="len"></button></div>
   <div style="margin-top:5px"><button id="them">+5000 bạc (thử)</button> <button id="moi">Làm lại</button></div></div>
+<script src="thanh_3d_rieng.js"></script>
 <script type="module">
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -532,7 +533,7 @@ function veMot() {
 }
 function nhanVe() {
   for (const n of nhanXD) { v3.set(n.x, 1.8, n.z).project(cam); n.e.style.transform = `translate(${(v3.x + 1) / 2 * innerWidth}px,${(1 - v3.y) / 2 * innerHeight}px) translate(-50%,-50%)`; }
-  if (CHE === 'kho') khoNhan.forEach(([e, x, z]) => { v3.set(x, 7, z - 3).project(cam); const on = O.ten && Math.abs(v3.x) < 1 && Math.abs(v3.y) < 1 && v3.z < 1; e.style.display = on ? '' : 'none'; if (on) e.style.transform = `translate(${(v3.x + 1) / 2 * innerWidth}px,${(1 - v3.y) / 2 * innerHeight}px) translate(-50%,-50%)`; });
+  if (laKho(CHE)) khoNhan.forEach(([e, x, z]) => { v3.set(x, 7, z - 3).project(cam); const on = O.ten && Math.abs(v3.x) < 1 && Math.abs(v3.y) < 1 && v3.z < 1; e.style.display = on ? '' : 'none'; if (on) e.style.transform = `translate(${(v3.x + 1) / 2 * innerWidth}px,${(1 - v3.y) / 2 * innerHeight}px) translate(-50%,-50%)`; });
   NHAN.forEach((t, i) => {
     const e = elNhan[i]; let on = O.ten && CHE === 'thanh' && (t.cap === 1 || (t.cap === 2 ? V.cach < 170 : V.cach < 120));
     if (on) { v3.set(t.x, t.cap === 3 ? 5 : 6, t.z - 3).project(cam); on = Math.abs(v3.x) < 1 && Math.abs(v3.y) < 1 && v3.z < 1; }
@@ -542,7 +543,7 @@ function nhanVe() {
 }
 function khung() {
   cho = false; datMay();
-  if (CHE !== 'kho' && capNhat()) bongLai = true; if (CHE === 'kho') hang.length = 0;
+  if (!laKho(CHE) && capNhat()) bongLai = true; if (laKho(CHE)) hang.length = 0;
   // lười dựng: mỗi khung hình chỉ dựng thêm vài khu chi tiết, gần trước
   if (hang.length) { const t0 = performance.now(); while (hang.length && performance.now() - t0 < 30) { const k = hang.shift(); k.gan = dungNhom(k.ve, k.x, k.z, false, k.hat); } msDung = performance.now() - t0; capNhat(); bongLai = true; ve(); }
   veMot(); nhanVe(); bangSo();
@@ -561,7 +562,7 @@ function co() { ren.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / 
 
 // ---- điều khiển
 const el = ren.domElement; let keo = null;
-const kep = () => { const n = CHE === 'kho' ? 90 : NUA; V.x = Math.max(-n, Math.min(n, V.x)); V.z = Math.max(-n, Math.min(n, V.z)); V.cao = Math.max(.45, Math.min(1.5, V.cao)); V.cach = Math.max(18, Math.min(460, V.cach)); };
+const kep = () => { const [n, m] = laKho(CHE) ? khoRong : [NUA, NUA]; V.x = Math.max(-n, Math.min(n, V.x)); V.z = Math.max(-m, Math.min(m, V.z)); V.cao = Math.max(.45, Math.min(1.5, V.cao)); V.cach = Math.max(18, Math.min(460, V.cach)); };
 el.onpointerdown = e => { if (CHE === 'xay' && chon === 'duong' && e.button === 0 && !e.shiftKey) { const o = oChuot(e); keo = { duong: true, xoa: !!o && DD.duong.includes(o.join(',')) }; el.setPointerCapture(e.pointerId); return keoDuong(o); } keo = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, di: false, xoay: e.button === 2 || e.shiftKey }; el.setPointerCapture(e.pointerId); };
 el.onpointermove = e => { if (CHE === 'xay') { const o = oChuot(e); if (String(o) !== String(oO)) { oO = o; veBong(); } } if (!keo) return; if (keo.duong) return keoDuong(oChuot(e)); if (Math.hypot(e.clientX - keo.x0, e.clientY - keo.y0) > 5) keo.di = true; if (!keo.di) return; const dx = e.clientX - keo.x, dy = e.clientY - keo.y, k = V.cach * .39 / innerHeight; keo.x = e.clientX; keo.y = e.clientY;
   if (keo.xoay) { V.goc -= dx * .005; V.cao += dy * .004; } else { const c = Math.cos(V.goc), s = Math.sin(V.goc), sau = dy / Math.sin(V.cao); V.x -= (c * dx + s * sau) * k; V.z += (s * dx - c * sau) * k; }
@@ -667,36 +668,112 @@ function dungTen() {
     document.body.appendChild(e); nhanXD.push({ e, x: DK.x - 8 + o.x * O_ + t.s[0] / 2, z: DK.z - 8 + o.z * O_ + t.s[1] / 2 });
   });
 }
+// ================= địa điểm riêng: mỗi nơi suy ra «kiểu» từ tên; địa danh nổi bật vẽ tay (DANH); kiểu + màu trùng thì dùng chung khuôn
+const san2 = (M, w, d, mau) => khoi(M, mau, w, .05, d, 0, 0, 0, 0, 0);
+const coc_rao = (M, w, d) => { for (let i = 0; i <= w / .45; i++) for (const z of [-d / 2, d / 2]) { const x = -w / 2 + i * .45; if (z > 0 && Math.abs(x) < 1.2) continue; manh(new THREE.ConeGeometry(.2, 1.5, 5), C.go, M, x, .75, z, 0, 0); } for (let i = 1; i < d / .45; i++) for (const x of [-w / 2, w / 2]) manh(new THREE.ConeGeometry(.2, 1.5, 5), C.go, M, x, .75, -d / 2 + i * .45, 0, 0); };
+const thuyen = (M, x, z, c, mau) => { manh(cau(1, 10, 6).scale(.8 * c, .45 * c, 2.2 * c), C.go, M, x, .3 * c, z); khoi(M, C.go, .14, 3 * c, .14, x, .4, z); khoi(M, mau, 1.5 * c, 1.6 * c, .08, x, 1.3 * c, z); };
+const dong_lua = (M, x, z, c = 1) => { for (let i = 0; i < 6; i++) da_to(M, x + Math.cos(i) * .7 * c, z + Math.sin(i) * .7 * c, .5); manh(new THREE.ConeGeometry(.45 * c, 1.1 * c, 7), C.lua, M, x, .55 * c, z, 0, 0); };
+const cay_lon = (M, x, z, c) => { manh(tru(.45 * c, 3.6 * c, 8, .8 * c), C.go, M, x, 1.8 * c, z); for (const [a, y, b, r] of [[0, 4.6, 0, 2.2], [-1.7, 3.7, .4, 1.4], [1.8, 3.9, -.3, 1.5], [.2, 5.8, -.4, 1.3]]) manh(cau(r * c, 9, 7).scale(1.1, .75, 1), y > 5 ? C.la : C.laDam, M, x + a * c, y * c, z + b * c); };
+const KIEU = {
+  lao: M => CT.nhalao[1](M),
+  ai: (M, m, v) => { nui(M, -4.2, -1.4, 1.8, 4 + v); nui(M, 4.2, -1.2, 1.8, 3.6); for (const s of [-1, 1]) khoi(M, v === 2 ? C.tuongXam : C.daXam, 3, 2.6 + v * .3, 1.4, s * 2.6, 0, 0); khoi(M, C.daXam, 2.4, .9, 1.4, 0, 1.9, 0); for (let x = -3.8; x <= 3.8; x += 1) khoi(M, C.daXam, .5, .45, .3, x, 2.6 + v * .3, .6); for (const s of [-1, 1]) { la_co(M, s * 3 - .4, .6, v ? C.vaiDen : C.vaiDo, 4.6); nguoi(M, s * 1.4, 1.6, 1); } leu(M, v - 1, -3, C.vaiKem, .9); },
+  chuong: (M, m, v) => { rao(M, -3.6, -3.6, 3.6, -3.6, 1.2, C.go, C.go); for (const x of [-3.6, -1.2, 1.2, 3.6]) rao(M, x, -3.6, x, .4, 1.2, C.go, C.go); rao(M, -3.6, .4, 3.6, .4, 1.2, C.go, C.go); for (const x of [-2.4, 0, 2.4]) { manh(cau(.55, 8, 6).scale(.8, .7, 1.4), C.daXam, M, x, .55, -1.6); manh(cau(.32, 7, 5), C.daXam, M, x, .95, -.9); } nha(nhom(M, 0, 0, 3), 3.4, 1.8, { cot: false, cao: 1, mau: C.ngoiDen }); },
+  bia: (M, m, v) => { manh(tru(3.8, .2, 10), C.daXam, M, 0, .1, -.4); for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283; bia_chu(M, Math.cos(a) * 2.8, -.4 + Math.sin(a) * 2.8, '狼'); } dong_lua(M, 0, -.4, 1); },
+  dien: (M, m, v) => { dien(M, [4.6, 5.6, 6.6][v], m, C.tuong, null, v === 2 ? 2 : 1); for (const s of [-1, 1]) v ? su_tu(M, s * 2.4, 1.4) : vien_cay(M, [[s * 3, 1.6, 1]]); nguoi(M, .8, 2.6, 0); },
+  duong: (M, m, v) => { nha(nhom(M, 0, 0, -2.6), 5.4, 3.2, { mau: m, cao: 1.6 }); if (v === 0) gia_vk(M, -2, 1.6); if (v === 1) { khoi(M, C.go, 1.6, .7, .8, -1.8, 0, 1.4); for (let i = 0; i < 4; i++) khoi(M, C.tuong, .25, .2, .3, -2.3 + i * .34, .7, 1.4); } if (v === 2) trong(M, -2.2, 1.4); la_co(M, 1.9, 1.6, C.vaiDo, 3); dam(M, .4, 2.6, 3, 2); },
+  vien: (M, m, v) => { quanh(M, 8, 10, 2, 1, C.tuong, m); cong(nhom(M, 0, 0, 5), 2, m); nha(nhom(M, 0, 0, -3), 5.4, 3, { tang: v === 2 ? 2 : 1, mau: m }); for (const s of [-1, 1]) if (v !== 1 || s < 0) nha(nhom(M, s * 2.8, 0, .6, -s * Math.PI / 2), 3.4, 1.7, { cao: 1.1, mau: m }); vien_cay(M, [[v ? 2.4 : -2.4, 3.2, 1]]); },
+  cac: (M, m, v) => { khoi(M, C.da, 6.4, .5, 6, 0, 0, -2); nha(nhom(M, 0, .5, -2), 4.4, 3.4, { tang: v ? 3 : 2, mau: m, cao: 1.5 }); for (const s of [-1, 1]) { dat_('den', M, s * 2.6, 2); vien_cay(M, [[s * 3.6, -4, 1.1]]); } },
+  phu: (M, m, v) => thanPhu(M, v + 1, m),
+  trangvien: (M, m, v) => { quanh(M, 8.8, 11, 2, 1.3, C.tuongXam, m); cong(nhom(M, 0, 0, 5.5), 2, m); nha(nhom(M, 0, 0, -3.4), 5.6, 3, { tang: 2, mau: m }); for (const s of [-1, 1]) nha(nhom(M, s * 3, 0, .4, -s * Math.PI / 2), 3.6, 1.7, { cao: 1.1, mau: m }); if (v === 1) nuoc(M, 0, .8, 2.4, 1.8); else for (const x of [-1, 1]) luong(M, x, 1.2, 1.6, 2.4); su_tu(M, -1.8, 6.2); su_tu(M, 1.8, 6.2); },
+  votr: (M, m, v) => { nha(nhom(M, 0, 0, -3.4), 5, 2.6, { mau: m }); khoi(M, C.da, 6, .2, 4.6, 0, 0, 1.4); for (const x of [-2, -.7, .7, 2]) v ? coc_go(nhom(M, 0, .2, 0), x, 1) : nguoi(nhom(M, 0, .2, 0), x, 1.4, 1); gia_vk(M, -2.4, 3.8); gia_vk(M, 2.4, 3.8); la_co(M, -3.6, -1, C.vaiLam, 3.4, v ? '刀' : '劍'); },
+  leu: (M, m, v) => { leu(M, 0, -1.6, [C.vaiDen, C.vaiKem, C.vaiLam][v], 1.9); leu(M, -2.8, 2, C.vaiKem, .8); la_co(M, 1.8, 1.4, C.vaiDo, 3.4); dong_lua(M, .4, 2.6, .8); dam(M, 1.6, 3, 3, 1.6); },
+  daitruong: (M, m, v) => { leu(M, 0, -1.6, [C.vaiDo, C.vaiDen, C.vaiLam][v], 3); for (const x of [-3, 3]) { la_co(M, x - .4, 2, C.vaiDen, 4.4); la_co(M, x - .4, -4.4, C.vaiDo, 3.6); } for (const s of [-1, 1]) { khoi(M, C.go, .5, 2.2, .5, s * 1.4, 0, 3.6); manh(cau(.3), C.vang, M, s * 1.4, 2.4, 3.6); } dam(M, 0, 3.4, 4, 3); },
+  doanh: (M, m, v) => { coc_rao(M, 8.4, 9.6); for (const [x, z] of [[-2.2, -2.4], [2.2, -2.4], [-2.2, 1.4]]) leu(M, x, z, v === 1 ? C.vaiLam : C.vaiDen, 1.1); gia_vk(M, 2.2, 1); if (v === 2) { xe(M, 2, 2.8, 0); ngua(M, 3, -.4, 1.5); } coc_go(M, .6, 2.6); la_co(M, -.6, -4, C.vaiDo, 4.2); dam(M, .8, .6, 5, 2.4); },
+  trai: (M, m, v) => { coc_rao(M, 8.4, 9.6); nha(nhom(M, 0, 0, -2.4), 4.6, 2.6, { cot: false, mau: m, tuong: C.go }); for (const s of [-1, 1]) { khoi(M, C.go, .9, 2.6, .9, s * 1.8, 0, 4.8); mai(nhom(M, s * 1.8, 0, 4.8), 1.6, 1.6, .6, { y: 2.6, mau: C.ngoiDen }); } dong_lua(M, v - 1, 1, 1); dam(M, 1.4, 2, 4, 2); },
+  hang: (M, m, v) => { nui(M, -2.8, -3, 2.8, 4.2 + v); nui(M, 2.8, -3.4, 2.6, 3.6); hang_nui(M, 0, -2, .9); if (v === 0) dong_lua(M, 2.2, 1.6); if (v === 1) for (let i = 0; i < 4; i++) dat_('thung', M, 1.6 + (i % 2) * .6, 1.4 + (i >> 1) * .6); if (v === 2) coc_rao(nhom(M, 0, 0, 1.6), 7, 4); },
+  ham: (M, m, v) => { nui(M, -2.8, -3.2, 2.4, 3); khoi(M, C.daXam, 4.2, 1.6, 3, 0, 0, -1.6); khoi(M, C.toi, 1.6, 1.3, .1, 0, 0, -.08); for (let i = 0; i < 4; i++) khoi(M, C.daXam, 1.8, .14, .45, 0, .45 - i * .13, .3 + i * .45); for (const s of [-1, 1]) { khoi(M, C.go, .22, 1.7, .22, s * 1, 0, .1); dat_('den', M, s * 1.5, .9); } if (v) for (let i = 0; i < 4; i++) dat_('kien', M, 2 + (i % 2) * .6, 1.6 + (i >> 1) * .7); vien_cay(M, [[3.2, -2.6, 1.2], [-3, 2, .9]]); },
+  kho: (M, m, v) => { for (const x of v ? [-2, 2] : [0]) { khoi(M, C.da, 3.6, .4, 4.2, x, 0, -2); khoi(M, C.tuongXam, 3, 1.8, 3.6, x, .4, -2); khoi(M, C.sat, .9, 1.2, .1, x, .4, -.15); mai(nhom(M, x, 0, -2), 3.9, 4.4, .9, { y: 2.2, mau: m, venh: .1 }); } for (let i = 0; i < 6; i++) dat_(i % 2 ? 'kien' : 'thung', M, -2.4 + i * .95, 1.6); if (v === 2) { xe(M, -2, 3.2, 0); nguoi(M, 1.6, 2.8, 0); } },
+  lo: (M, m, v) => { nha(nhom(M, -1.8, 0, -2.4), 3.6, 2.8, { mau: m, cot: false }); khoi(M, C.daXam, 2.4, 1.8, 2.4, 2, 0, -2); khoi(M, C.daXam, 1, 4.4 + v, 1, 2, 1.8, -2.4); khoi(M, C.lua, 1.2, .9, .1, 2, .4, -.75); if (v === 2) { manh(cau(1, 11, 8), C.dong, M, 0, 1.4, 1.4); manh(tru(.6, .4, 10, .3), C.dong, M, 0, 2.4, 1.4); manh(cau(.3), C.lua, M, 0, .3, 1.4, 0, 0); } else { khoi(M, C.sat, 1.1, .4, .5, .2, .5, 1.4); khoi(M, C.toi, .5, .5, .5, .2, 0, 1.4); gia_vk(M, -2.2, 1.6); } nguoi(M, 1, 1.8, 0); },
+  xuong: (M, m, v) => { for (const x of [-3, 0, 3]) for (const z of [-3.6, -.6]) khoi(M, C.go, .22, 2, .22, x, 0, z); mai(nhom(M, 0, 0, -2.1), 6.8, 3.8, 1.2, { y: 2, mau: m }); for (const x of [-1.8, 1.4]) khoi(M, C.go, 1.8, .6, .8, x, 0, -1.8); if (v === 0) for (let i = 0; i < 3; i++) manh(new THREE.TorusGeometry(.6, .12, 5, 14), C.dong, M, -1.6 + i * 1.5, .7, 1.4, i); if (v === 1) for (let i = 0; i < 4; i++) manh(tru(.22, 2.4, 7).rotateZ(Math.PI / 2), C.go, M, 0, .2 + (i >> 1) * .42, 1.2 + (i % 2) * .5); if (v === 2) for (let i = 0; i < 3; i++) { manh(tru(.55, .7, 10, .45), C.daXam, M, -1.6 + i * 1.5, .35, 1.6); manh(tru(.42, .06, 10), C.la, M, -1.6 + i * 1.5, .72, 1.6, 0, 0); } dam(M, 0, 2.8, 3, 2.4); },
+  cho: (M, m, v) => { for (let i = 0; i < 6; i++) sap(M, -2.4 + (i % 3) * 2.4, -2.2 + (i > 2) * 3.4, [C.vaiDo, C.vaiLam, C.vaiLuc, C.vaiKem][(i + v) % 4], 0); if (v === 1) for (const x of [-2, 2]) ngua(M, x, 3.6, 1.4); if (v === 2) for (let i = 0; i < 5; i++) dat_('den', M, -3 + i * 1.5, -.5); dam(M, 0, -.4, 8, 3); },
+  quay: (M, m, v) => { nha(nhom(M, 0, 0, -2.4), 3.8, 2.4, { mau: m, cao: 1.3 }); sap(M, -1, 1, C.vaiLam, 0); la_co(M, 1.8, .8, C.vaiKem, 2.8, ['信', '貨', '醫'][v]); dam(M, .6, 2.4, 3, 1.6); },
+  ben: (M, m, v) => { khoi(M, C.linh, 9, .08, 7, 0, 0, -2.6, 0, 0); khoi(M, C.go, 2.2, .3, 6, 0, 0, 0); for (const s of [-1, 1]) for (const z of [-2.6, -.4, 1.8]) khoi(M, C.go, .22, .9, .22, s * 1.2, 0, z); thuyen(M, -2.8, -2.4, 1, C.vaiKem); if (v) thuyen(M, 2.8, -3, v === 2 ? 1.3 : 1, v === 2 ? C.vaiDen : C.vaiKem); for (let i = 0; i < 4; i++) dat_('thung', M, -.6 + (i % 2) * 1.2, 2.4 + (i >> 1) * .6); },
+  dai: (M, m, v) => { khoi(M, C.da, 7.4, .5, 7.4, 0, 0, -.5); khoi(M, C.da, 5.4, .5, 5.4, 0, .5, -.5); for (const x of [-3.2, 3.2]) for (const z of [-3.7, 2.7]) v === 1 ? dat_('den', M, x, z) : la_co(M, x - .4, z, v ? C.vaiDen : C.vaiDo, 3.6); if (v === 2) dong_lua(nhom(M, 0, 1, 0), 0, -.5, 1.4); else { nguoi(nhom(M, 0, 1, 0), -1, -.5, 1); nguoi(nhom(M, 0, 1, 0), 1, -.5, 0); } dam(M, 0, 4, 5, 3); },
+  bai: (M, m, v) => { san2(M, 8.6, 9.6, C.than); for (const [x, z] of [[-2.6, -2.8], [2.4, -1.6], [-1.4, 2], [2.8, 3]]) da_to(M, x, z, 1 + v * .3); coc_go(M, 0, -1); gia_vk(M, -2.6, .4); if (v) for (const x of [-1, 1.2]) coc_go(M, x, .8); dam(M, .4, 1, 4, 2.4); },
+  rung: (M, m, v) => { san2(M, 8.6, 9.6, v === 2 ? C.than : C.laDam); if (v === 2) nuoc(M, 0, .4, 4.4, 3.6); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; vien_cay(M, [[Math.cos(a) * (3 + R()), Math.sin(a) * (3.4 + R()), .9 + R() * .6]]); } for (let i = 0; i < 8; i++) dat_('bui', M, -2 + R() * 4, -2.5 + R() * 5); },
+  nui: (M, m, v) => { const mau = v === 1 ? C.tuong : C.daXam; nui(M, -1.6, -2.4, 3.2, 6.6, mau); nui(M, 2.4, -1, 2.6, 4.4, mau); nui(M, -.6, 1.6, 1.8, 2.6, mau); if (v === 1) for (let i = 0; i < 5; i++) manh(new THREE.OctahedronGeometry(.45).scale(1, 2, 1), C.linh, M, -3 + i * 1.5, .7, 3.2, i); else vien_cay(M, [[-3, 3, 1], [3, 2.6, 1.2]]); },
+};
+// địa danh vẽ tay
+const DANH = [
+  [/Hoàng cung/, M => { quanh(M, 9.4, 13, 2.2, 1.8, C.son, C.ngoiVang); cong(nhom(M, 0, 0, 6.5), 2.2, C.ngoiVang); khoi(M, C.da, 7.4, .5, 5, 0, 0, -3); khoi(M, C.da, 6.4, .5, 4.2, 0, .5, -3); nha(nhom(M, 0, 1, -3), 5.6, 3.2, { tang: 2, mau: C.ngoiVang, tuong: C.tuongVang, cao: 1.8 }); for (const x of [-4.2, 4.2]) for (const z of [-5.8, 5.6]) { khoi(M, C.son, 1.4, 2.6, 1.4, x, 0, z); mai(nhom(M, x, 0, z), 2.2, 2.2, .8, { y: 2.6, mau: C.ngoiVang }); } for (const s of [-1, 1]) { nha(nhom(M, s * 3.2, 0, 1.6, -s * Math.PI / 2), 3.4, 1.6, { cao: 1.2, mau: C.ngoiVang }); su_tu(M, s * 1.8, 7.6); } dam(M, 0, 2.4, 8, 3); }],
+  [/Kiếm Trủng/, M => { san2(M, 8.6, 9.6, C.than); manh(cau(2, 12, 6).scale(1.4, .45, 1.4), C.daXam, M, 0, 0, -1.6); for (let i = 0; i < 40; i++) { const x = -3.8 + R() * 7.6, z = -4 + R() * 8, h = .8 + R() * 1.1, y = Math.max(0, .9 - (x * x + (z + 1.6) * (z + 1.6)) / 8); khoi(M, C.sat, .14, h, .05, x, y, z, R() * 3); khoi(M, C.dong, .4, .08, .1, x, y + h * .8, z, 0); } khoi(M, C.sat, .5, 4, .16, 0, .8, -1.6); khoi(M, C.vang, 1.6, .2, .3, 0, 3.9, -1.6); bia_chu(M, 0, 4, '劍'); }],
+  [/Luận Kiếm Đài/, M => { manh(tru(3.6, 1.6, 8, 4.4), C.daXam, M, 0, .8, -.6); manh(tru(3.4, .2, 8), C.da, M, 0, 1.7, -.6); for (let i = 0; i < 6; i++) khoi(M, C.da, 1.8, .3, .5, 0, i * .29, 5.2 - i * .4); const G = nhom(M, 0, 1.8, 0); nguoi(G, -1.4, -.6, 1); nguoi(G, 1.4, -.6, 0); for (const x of [-2.6, 2.6]) la_co(G, x - .4, -2.6, C.vaiLam, 3.6, '劍'); nui(M, -3.6, -4.2, 1.6, 6); nui(M, 3.8, -4, 1.4, 4.6); }],
+  [/Tháp Lâm/, M => { san2(M, 8.6, 9.6, C.da); for (let i = 0; i < 12; i++) { const x = -2.7 + (i % 3) * 2.7 + R() * .5, z = -3.6 + (i >> 2 ? 0 : 0) + Math.floor(i / 3) * 2.3, t = 3 + (i % 3); let y = 0; for (let k = 0; k < t; k++) { const w = 1.1 - k * .16; khoi(M, C.tuongXam, w * .7, .45, w * .7, x, y, z); mai(nhom(M, x, 0, z), w * 1.3, w * 1.3, .28, { y: y + .45, mau: C.ngoiDen }); y += .66; } manh(cau(.16), C.vang, M, x, y + .2, z); } }],
+  [/La Hán trận/, M => { manh(tru(4.2, .25, 12), C.da, M, 0, .12, 0); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; nguoi(nhom(M, 0, .25, 0), Math.cos(a) * 3.2, Math.sin(a) * 3.2, 1); khoi(M, C.go, .12, 1.6, .12, Math.cos(a) * 2.7, .25, Math.sin(a) * 2.7); } manh(tru(.9, .8, 8, 1.1), C.dong, M, 0, .65, 0); trong(M, 0, -4.6); }],
+  [/Khuyết Môn Quan/, M => { nui(M, -4.4, -1, 2, 6); nui(M, 4.4, -1, 2, 5.4); for (const s of [-1, 1]) khoi(M, C.daXam, 3, 3.6, 2, s * 2.7, 0, 0); khoi(M, C.daXam, 2.6, 1.4, 2, 0, 2.2, 0); khoi(M, C.toi, 2.2, 2.2, .2, 0, 0, -.6); for (let x = -4; x <= 4; x += 1) khoi(M, C.daXam, .55, .5, .3, x, 3.6, .9); nha(nhom(M, 0, 3.6, 0), 4, 1.8, { mau: C.ngoiDen, cao: 1.2 }); for (const s of [-1, 1]) { la_co(M, s * 3 - .4, .6, C.vaiDo, 5.6); nguoi(M, s * 1.6, 2, 1); } }],
+  [/Bãi chiến trường/, M => { san2(M, 8.6, 9.6, C.than); for (let i = 0; i < 16; i++) { const x = -3.6 + R() * 7.2, z = -4 + R() * 8; khoi(M, C.sat, .1, .8 + R(), .06, x, 0, z, R() * 3); } for (const [x, z] of [[-2, -2], [2.4, 1], [-1, 2.6]]) { khoi(M, C.toi, .14, 3, .14, x, 0, z); khoi(M, C.vaiDo, 1, .7, .05, x + .55, 2, z, .3); } nui(M, 3, -3.6, 1.6, 2.6); xe(M, -2.4, 1, .7); for (let i = 0; i < 6; i++) bia_mo(M, -3 + (i % 3) * 3, -.6 + Math.floor(i / 3) * 3.6); }],
+  [/^Vương Đình/, M => { leu(M, 0, -2.2, C.vang, 3.2); for (const s of [-1, 1]) { leu(M, s * 3, 1.2, C.vaiDo, 1.3); khoi(M, C.go, .4, 3.4, .4, s * 1.5, 0, 2.6); manh(cau(.45), C.vang, M, s * 1.5, 3.7, 2.6); } for (let i = 0; i < 6; i++) la_co(M, -4.2 + i * 1.6, 4.4, i % 2 ? C.vaiDen : C.vaiDo, 4); ngua(M, -3, 3, 1.3); ngua(M, 3, 3, 1.6); dam(M, 0, 3, 8, 3); }],
+  [/Miệng núi lửa/, M => { manh(tru(1.6, 4.4, 9, 4.2), C.toi, M, 0, 2.2, -1.4); manh(tru(1.4, .2, 9), C.lua, M, 0, 4.45, -1.4, 0, 0); for (let i = 0; i < 3; i++) manh(cau(.6 - i * .12, 8, 6), C.tuongXam, M, i * .5, 5.4 + i, -1.4, 0, 0); khoi(M, C.lua, 1, .06, 4.4, 1.4, 0, 2.4, .3, 0); for (const [x, z] of [[-3, 2], [-1.4, 3.6], [3.2, 3]]) dong_lua(M, x, z, 1); dam(M, -1, 3, 3, 2); }],
+  [/Đại thụ thần mộc/, M => { cay_lon(M, 0, -1, 1.35); for (let i = 0; i < 8; i++) dat_('den', M, Math.cos(i) * 3, 1 + Math.sin(i) * 3); dam(M, 0, 3, 5, 2.4); }],
+  [/Nhà trên cây/, M => { for (const [x, z, h] of [[-2.4, -2, 2.6], [2.2, -1, 3.4], [-.4, 2.4, 1.8]]) { cay_lon(M, x, z - 1, .75); khoi(M, C.go, 2.8, .2, 2.4, x, h, z); nha(nhom(M, x, h + .2, z), 2, 1.6, { cot: false, cao: .9, mau: C.ngoiLuc, tuong: C.go }); khoi(M, C.go, .14, h, .14, x + 1.1, 0, z + 1); } }],
+  [/Đường lên đỉnh/, M => { nui(M, 0, -2.4, 3.8, 6); nui(M, 3.4, .6, 1.8, 3); for (let i = 0; i < 20; i++) khoi(M, C.da, .9, .2, .5, Math.sin(i * .7) * 2, i * .26, 4.4 - i * .3); for (const x of [-1.6, 1.6]) { khoi(M, C.da, .3, 1.8, .3, x, 0, 4.4); } khoi(M, C.da, 3.8, .3, .4, 0, 1.8, 4.4); }],
+  [/Cực đỉnh/, M => { nui(M, 0, -2, 4.2, 8.4); nui(M, -3.4, 1, 1.8, 3.4); for (let i = 0; i < 14; i++) khoi(M, C.da, .9, .2, .5, Math.sin(i * .8) * 1.6, i * .42, 3.6 - i * .36); nha(nhom(M, 0, 7.6, -2), 1.8, 1.4, { mau: C.ngoiDo, cao: .9 }); for (let i = 0; i < 6; i++) manh(cau(1, 8, 6).scale(1.6, .4, 1), C.tuong, M, Math.cos(i) * 3.6, 3.2 + (i % 2), -2 + Math.sin(i) * 2.6, 0, 0); }],
+  [/Đảo giữa/, M => { nuoc(M, 0, 0, 8.4, 9.4); manh(tru(2.4, .7, 10, 2.8), C.laDam, M, 0, .35, -1); nha(nhom(M, 0, .7, -1), 2.6, 2, { mau: C.ngoiLam, cao: 1.3 }); khoi(M, C.go, .9, .2, 3.4, 0, .2, 3); vien_cay(M, [[-1.6, .4, .8], [1.8, -2, 1]]); }],
+  [/Hồ rửa kiếm/, M => { nuoc(M, 0, 0, 8, 9); da_to(M, 0, -1, 4); khoi(M, C.sat, .35, 3.4, .1, 0, .8, -1); khoi(M, C.vang, 1.2, .16, .2, 0, 3.4, -1); for (let i = 0; i < 9; i++) khoi(M, C.sat, .12, 1.1, .05, -3 + R() * 6, 0, 1 + R() * 3, R() * 3); }],
+  [/Hồ lương sơn/, M => { san2(M, 8.6, 9.6, C.laDam); for (const [x, z, h] of [[-3.4, -3.6, 4.4], [0, -4.2, 3.2], [3.4, -3.4, 4], [-4, .4, 2.4], [4, 0, 2.8]]) nui(M, x, z, 1.5, h); nuoc(M, .4, 1.6, 2.6, 2); for (const x of [-2.2, 2.4]) luong(M, x, 3.6, 1.8, 1.4); for (let i = 0; i < 10; i++) dat_('bui', M, -3 + R() * 6, -2 + R() * 5); }],
+  [/Huyết Quan/, M => { san2(M, 8.6, 9.6, C.than); khoi(M, C.toi, 5, .2, 5.6, 0, 0, -.4); for (const s of [-1, 1]) { khoi(M, C.daXam, .7, 1, 6.2, s * 2.8, 0, -.4); khoi(M, C.daXam, 4.9, 1, .7, 0, 0, -.4 + s * 3.2); } khoi(M, C.vaiDo, 1.6, 1.1, 3.4, 0, .2, -.4); khoi(M, C.son, 1.8, .3, 3.6, 0, 1.3, -.4, .12); for (const [x, z] of [[-3.6, -3.6], [3.6, -3.6], [-3.6, 3.2], [3.6, 3.2]]) { bia_mo(M, x, z); } }],
+  [/Hạm Cửu Long/, M => { khoi(M, C.linh, 9.4, .08, 10, 0, 0, 0, 0, 0); manh(cau(1, 12, 8).scale(2, .9, 4.4), C.go, M, -1.2, .6, -.4); khoi(M, C.go, 2.6, .9, 3, -1.2, 1, -2); mai(nhom(M, -1.2, 0, -2), 3.4, 3.6, .9, { y: 1.9, mau: C.ngoiDo }); for (const z of [-.2, 1.8]) { khoi(M, C.go, .18, 5.4, .18, -1.2, 1, z); khoi(M, C.vaiDo, 2.6, 2.2, .08, -1.2, 3.4, z); } thuyen(M, 3, 1.4, 1, C.vaiDen); thuyen(M, 3.2, -3, .8, C.vaiDen); }],
+  [/Độc trì/, M => { san2(M, 8.6, 9.6, C.than); manh(tru(2.8, .5, 9, 3.1), C.daXam, M, 0, .25, 0); manh(tru(2.4, .1, 9), C.laDam, M, 0, .52, 0, 0, 0); for (let i = 0; i < 7; i++) manh(cau(.16 + (i % 3) * .08, 7, 5), C.la, M, Math.cos(i * 2) * 1.6, .62, Math.sin(i * 2) * 1.6, 0, 0); for (const [x, z] of [[-3.4, -3], [3.4, -3], [-3.4, 3], [3.4, 3]]) { manh(tru(.6, 1.1, 9, .4), C.toi, M, x, .55, z); manh(cau(.3), C.la, M, x, 1.2, z); } nha(nhom(M, 0, 0, -4.2), 3.4, 1.4, { cot: false, cao: 1, mau: C.ngoiLuc }); }],
+  [/Đồ Đằng/, M => { san2(M, 8.6, 9.6, C.than); manh(tru(.5, 5, 7, .7), C.go, M, 0, 2.5, -2); manh(cau(.75, 9, 7).scale(1, .9, 1.2), C.daXam, M, 0, 5.4, -1.8); for (const s of [-1, 1]) manh(new THREE.ConeGeometry(.22, .7, 5), C.daXam, M, s * .5, 6.2, -1.9); manh(new THREE.ConeGeometry(.3, .9, 6).rotateX(Math.PI / 2), C.daXam, M, 0, 5.2, -.7); for (const x of [-3, -1.6, 1.6, 3]) bia_chu(M, x, .4 + Math.abs(x) * .3, '狼'); dong_lua(M, 0, 2.6, 1.2); leu(M, -3, -3, C.vaiDen, .9); leu(M, 3, -3, C.vaiDen, .9); dam(M, 0, 3.6, 5, 3); }],
+  [/Băng quật/, M => { khoi(M, C.tuong, 8.6, .06, 9.6, 0, 0, 0, 0, 0); manh(cau(2.8, 9, 6).scale(1.3, .9, 1), C.tuong, M, 0, 0, -2, 0, 30); manh(cau(1.2, 8, 6).scale(1, 1.2, .4), C.linh, M, 0, .3, .5, 0, 0); for (let i = 0; i < 9; i++) manh(new THREE.OctahedronGeometry(.35).scale(1, 2.6, 1), C.linh, M, -3.6 + i * .9, .6, 1.6 + (i % 3) * .8, i); }],
+  [/băng nguyên/, M => { khoi(M, C.tuong, 8.6, .06, 9.6, 0, 0, 0, 0, 0); nui(M, -2.6, -3, 2.8, 5.4, C.tuong); nui(M, 2.8, -2, 2, 3.6, C.tuong); for (let i = 0; i < 20; i++) manh(new THREE.OctahedronGeometry(.2 + R() * .4).scale(1, 2.2, 1), C.linh, M, -3.8 + R() * 7.6, .35, -1 + R() * 5.4, i); }],
+
+  [/Cổng ẩn thế/, M => { for (const s of [-1, 1]) { nui(M, s * 3.8, -1.6, 2.4, 6); khoi(M, C.da, .9, 5, .9, s * 1.9, 0, 1); } khoi(M, C.da, 5.4, .7, 1, 0, 4.8, 1); manh(new THREE.TorusGeometry(1.7, .14, 6, 22), C.linh, M, 0, 2.3, .9); manh(new THREE.CircleGeometry(1.6, 20), C.linh, M, 0, 2.3, .8, 0, 0); bia_chu(M, -3, 3.6, '隱'); }],
+];
+const RL = [   // thứ tự quan trọng: trúng luật đầu thì dừng
+  [/Chiếu Ngục|Nhà lao/, 'lao'], [/Khẩu ải|Tường lũy|^Lũy /, 'ai'], [/Chuồng/, 'chuong'], [/Trận bia/, 'bia'], [/hỏa luyện/, 'hang'], [/Thủy Quân|hạm đội/, 'ben'], [/Đài tế|Trận cơ quan/, 'dai'], [/Cổ Trùng/, 'vien'], [/Trang viện hào tộc|Trang viên|Tộc phủ/, 'trangvien'], [/Võ đường kiếm|Kiếm đường|Trường Mặc Môn|Trường Ngự|Bãi tập|huấn thú/, 'votr'],
+  [/Lò |Đan Phòng/, 'lo'], [/Xưởng|Phòng chế tạo|Viện Đại Tượng/, 'xuong'], [/Đại trướng|Đại Trướng|Phó Hãn|Hội Đồng Tù/, 'daitruong'], [/Lều/, 'leu'], [/Doanh|Tượng Binh|Kỵ Mã/, 'doanh'], [/Trại|Thủy trại/, 'trai'],
+  [/Địa đạo|Lối thoát|Hầm|huyệt/, 'ham'], [/Hang|Động|Kho tang vật cướp/, 'hang'], [/Kho|Từ đường Kim/, 'kho'], [/[Cc]hợ|Đấu giá|Hội đấu giá|cúng dường/, 'cho'], [/Quầy|Điểm liên lạc|Vu Y|Thú Y|tin tức|Bảng nhiệm/, 'quay'], [/Bến|Cầu bến|Hải quan|Hoa Tiêu/, 'ben'],
+  [/Đài|Đàn |Thánh địa|hành hương/, 'dai'], [/chiến trường|sa mạc|Bãi/, 'bai'], [/đầm|Đầm|mộc|rừng/, 'rung'], [/đỉnh|Mỏ|mỏ|núi/, 'nui'],
+  [/Phủ|phủ/, 'phu'], [/Các$|Các |Lầu/, 'cac'], [/Viện|viện|Giám/, 'vien'], [/Điện|điện|Sảnh|sảnh|Vương Đình/, 'dien'], [/Đường|đường|Quán|Phòng|Nội Các|Tổng đà/, 'duong'],
+];
+const MAU_R = [[/Hỏa|Huyết|Xích/, C.ngoiDo], [/Băng|Thủy|Hải|Vân|Bích/, C.ngoiLam], [/Hắc|Ám|Ma |U Minh|Sát|Lang|Mặc/, C.ngoiDen], [/Vu|Độc|Dược|Mộc|Lâm|Cổ /, C.ngoiLuc], [/Hoàng|Vương|Thái Tử|Đại Hùng|Hoạt Phật|Phương Trượng/, C.ngoiVang]];
+const kieuCua = ([ten]) => { const d = DANH.findIndex(([r]) => r.test(ten)); if (d >= 0) return { danh: d, khoa: 'danh' + d, ve: DANH[d][1] }; const k = (RL.find(([r]) => r.test(ten)) || [0, 'dien'])[1], h = bam(ten), v = h % 3, m = (MAU_R.find(([r]) => r.test(ten)) || [0, [C.ngoi, C.ngoiNau, C.ngoiDen][(h >> 3) % 3]])[1]; const coMau = !/^(leu|daitruong|doanh|hang|ham|cho|ben|dai|bai|rung|nui|lao|ai|chuong|bia)$/.test(k); return { kieu: k, khoa: k + '|' + v + (coMau ? '|' + m : ''), ve: M => KIEU[k](M, m, v) }; };
+
 // ---- kho mẫu (rời màn thì trả lại bộ nhớ)
 function dongKho() {
   khoG.forEach(bo); khoG.length = 0; khoNhan.forEach(([e]) => e.remove()); khoNhan.length = 0;
-  for (const [k, v] of KHUON) if (/^mau\d/.test(k)) { v.lop.forEach(([, g]) => g.dispose()); v.chung.forEach(([, m]) => m.dispose()); v.them.forEach(m => m.geometry.dispose()); v.net && v.net.dispose(); KHUON.delete(k); }
+  for (const [k, v] of KHUON) if (/^mau/.test(k)) { v.lop.forEach(([, g]) => g.dispose()); v.chung.forEach(([, m]) => m.dispose()); v.them.forEach(m => m.geometry.dispose()); v.net && v.net.dispose(); KHUON.delete(k); }
 }
 const MAU_KHO = [['Phủ đường', M => toaChinh(M)], ...Object.values(CT), ...Object.values(THEM), ['Phủ thế gia', M => thanPhu(M, 2, C.ngoiLuc)], ...Object.values(XD).map(t => [t.ten + ' (đất riêng)', t.ve])];
-const COT = 8, RONG = 19, SAU = 20, khoG = [], khoNhan = [];
-const viTri = i => [(i % COT - (COT - 1) / 2) * RONG, (Math.floor(i / COT) - (Math.ceil(MAU_KHO.length / COT) - 1) / 2) * SAU];
-function moKho() {
-  if (!khoG.length) MAU_KHO.forEach(([ten, fn], i) => {
-    const [x, z] = viTri(i), g = dungNhom(M => K('mau' + i, M, fn), x, z, false, 100 + i); g.visible = true; khoG.push(g);
-    const e = document.createElement('div'); e.className = 'ten'; e.textContent = ten; document.body.appendChild(e); khoNhan.push([e, x, z]);
+const RONG = 19, SAU = 20, khoG = [], khoNhan = [];
+const DS_KHO = { kho: () => MAU_KHO.map(([ten, fn], i) => ({ ten, khoa: 'mau' + i, fn })),
+  rieng: () => (window.RIENG || []).map(r => { const k = kieuCua(r); return { ten: r[0], khoa: 'mau_' + k.khoa, fn: k.ve, danh: k.danh !== undefined }; }).sort((a, b) => b.danh - a.danh || a.khoa.localeCompare(b.khoa)) };
+let khoRong = [90, 90];
+function moKho(che) {
+  const ds = DS_KHO[che](), cot = che === 'kho' ? 8 : 14, hangSo = Math.ceil(ds.length / cot);
+  khoRong = [cot * RONG / 2, hangSo * SAU / 2];
+  ds.forEach(({ ten, khoa, fn, danh }, i) => {
+    const x = (i % cot - (cot - 1) / 2) * RONG, z = (Math.floor(i / cot) - (hangSo - 1) / 2) * SAU, g = dungNhom(M => K(khoa, M, fn), x, z, false, 100 + i); g.visible = true; khoG.push(g);
+    const e = document.createElement('div'); e.className = 'ten'; e.textContent = (danh ? '★ ' : '') + ten; document.body.appendChild(e); khoNhan.push([e, x, z]);
   });
 }
+const laKho = che => che === 'kho' || che === 'rieng';
 function doiChe(che) {
   if (che === CHE) return;
   if (CHE === 'thanh') cam_ = { ...V };
   CHE = che; chon = null; nhac = -1; bao('');
   $('xay').style.display = che === 'xay' ? 'block' : 'none'; $('bang').style.display = che === 'thanh' ? 'block' : 'none'; $('ve').style.display = che === 'thanh' ? 'none' : 'block';
-  if (che === 'kho') moKho();
-  if (che !== 'kho') dongKho();
-  thanhG.visible = che !== 'kho'; if (che === 'kho') for (const k of KHU) { if (k.gan) k.gan.visible = false; if (k.xa) k.xa.visible = false; }
+  dongKho(); if (laKho(che)) moKho(che);
+  thanhG.visible = !laKho(che); if (laKho(che)) for (const k of KHU) { if (k.gan) k.gan.visible = false; if (k.xa) k.xa.visible = false; }
   luoiG.visible = che === 'xay';
   if (che === 'xay') { luoi(); bangXay(); Object.assign(V, { x: DK.x + 3, z: DK.z + .6, goc: 0, cao: 1.15, cach: 20 + BAC[DD.cap].n * 2.2 }); }
-  else if (che === 'kho') Object.assign(V, { x: -19, z: -48, goc: 0, cao: .85, cach: 190 });
+  else if (laKho(che)) Object.assign(V, { x: -19, z: 40 - khoRong[1], goc: 0, cao: .85, cach: 190 });
   else Object.assign(V, cam_);
-  bo(DK.gan); bo(DK.xa); DK.gan = DK.xa = null; duongG.visible = che !== 'kho'; dungTen();
+  bo(DK.gan); bo(DK.xa); DK.gan = DK.xa = null; duongG.visible = !laKho(che); dungTen();
   bongLai = true; veBong(); ve();
 }
-$('mo_xay').onclick = () => doiChe('xay'); $('mo_kho').onclick = () => doiChe('kho'); $('ve').onclick = () => doiChe('thanh');
+$('mo_xay').onclick = () => doiChe('xay'); $('mo_kho').onclick = () => doiChe('kho'); $('mo_rieng').onclick = () => doiChe('rieng'); $('ve').onclick = () => doiChe('thanh');
 $('thang').onclick = () => { DD.thang++; bao('Sang tháng ' + DD.thang + '.'); nhac = -1; luuDat(); veLaiDat(); veBong(); };
 $('len').onclick = () => { const len = BAC[DD.cap + 1]; if (!len || DD.bac < len.len * L_) return; if (len.can && !DD.ds.some(o => o.id === len.can && o.xong <= DD.thang)) return bao(`Cần có ${XD[len.can].ten} đã dựng xong.`); DD.bac -= len.len * L_; DD.cap++; bao('Đất đã nới lên bậc ' + len.ten + '.'); V.cach = 20 + len.n * 2.2; luuDat(); veLaiDat(); veBong(); };
 $('pha').onclick = pha;
@@ -740,6 +817,6 @@ const h0 = heap(), t0 = performance.now();
 thanhG = dungNhom(veThanh, 0, 0, false, 5); thanhG.visible = true;
 veDuong(); co(); khung();
 const MO = { ms: Math.round(performance.now() - t0), heapTruoc: h0, heapSau: heap(), khuon: KHUON.size, mb: +boNho().toFixed(1) };
-window.TH3D = { doiChe, MAU_KHO, XD, get DD() { return DD; }, oMan: (x, z) => { v3.set(DK.x - 8 + (x + .5) * O_, 0, DK.z - 8 + (z + .5) * O_).project(cam); return [Math.round((v3.x + 1) / 2 * innerWidth), Math.round((1 - v3.y) / 2 * innerHeight)]; }, MO, V, ve, O, toi, NHAN, doTatCa, KHU, loai: Object.keys(CT).length + 1, card: () => { const g = ren.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?'; } };
+window.TH3D = { kieuCua, doiChe, MAU_KHO, XD, get DD() { return DD; }, oMan: (x, z) => { v3.set(DK.x - 8 + (x + .5) * O_, 0, DK.z - 8 + (z + .5) * O_).project(cam); return [Math.round((v3.x + 1) / 2 * innerWidth), Math.round((1 - v3.y) / 2 * innerHeight)]; }, MO, V, ve, O, toi, NHAN, doTatCa, KHU, loai: Object.keys(CT).length + 1, card: () => { const g = ren.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?'; } };
 </script>
 </body></html>
