@@ -1735,3 +1735,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Trận 3D: chiêu «Lướt chém ba nhát» với dải kiếm khí lớn (goc_dai_khi.js) ở trang thử hai người; sửa lỗi lệnh né, đỡ xoá mất cú văng lúc khựng hình.
 - [x] Trận 3D: tuyệt chiêu «Mưa kiếm» (goc_mua_kiem.js) ở trang thử hai người; hồi chiêu riêng từng chiêu.
 - [x] 200 T7: sách có số bản + mua cất, đồ cũ, sàn đấu giá gộp (cho_do.js, dau_gia_man.js); cảnh thử cd_sach, dg_san. Lỗi có từ trước còn mở: ca dot44e0, dot610, dot610tat, dot23.
+- [x] 203: hiện trạng gia tộc, đất, bản đồ, trấn + tự phản biện để đem hỏi (chưa đổi mã).
