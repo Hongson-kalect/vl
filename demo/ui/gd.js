@@ -80,7 +80,7 @@
     const mat = window.cdFull ? (window.Ghep2 ? cdFull(S.hero).replace('data-k="full"', document.documentElement.classList.contains('qc') ? 'data-k="full"' : 'data-k="than"') : cdFull(S.hero)) : '';
     const dau = mat + (window.Ghep2 ? JSON.stringify(Ghep2.chon(S.hero)) : ''); if (dau !== matCu) { matCu = dau; matEl.innerHTML = mat; }     // chân dung chỉ dựng lại khi đổi người, đỡ nháy
     const tn = tenNoi(); if (noi.textContent !== tn) noi.textContent = tn;
-    const lich = `<em class="bac"><img src="xem/truyen/ic_bac.webp" alt="">${S.bac}</em><span>${TH.tenLich().replace(/Năm (\d+) · tháng (\d+)/, 'Tháng $2 năm $1').replace(/\s*\(.*?\)/, '')}</span><button${S.dang ? ' disabled' : ''}>Sang tháng</button>`;
+    const lich = `<em class="bac"><img src="xem/truyen/ic_bac.webp" alt="">${window.LO ? LO.tien(S.bac) : S.bac}</em><span>${TH.tenLich().replace(/Năm (\d+) · tháng (\d+)/, 'Tháng $2 năm $1').replace(/\s*\(.*?\)/, '')}</span><button${S.dang ? ' disabled' : ''}>Sang tháng</button>`;
     if (sang.innerHTML !== lich) sang.innerHTML = lich;
     phai.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.u === U.st.ngan));
     veKhung();

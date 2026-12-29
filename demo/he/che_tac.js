@@ -99,8 +99,8 @@
     if (!lo || lo.nghe !== c.nghe) r.push(c.nghe === 'dan' ? 'cần lò đan' : 'cần lò rèn');
     else if (lo.cap < (c.co_so_cap || 1)) r.push(`cần lò cấp ${c.co_so_cap}`);
     if (tc(c) < (c.tu_chat_nghe_toi_thieu || 0)) r.push(`tư chất ${c.nghe === 'dan' ? 'luyện đan' : 'rèn đúc'} ${Math.floor(tc(c))}/${c.tu_chat_nghe_toi_thieu}`);
-    if (mau ? dem(tenNL(c.nguyen_lieu_chinh), mau) < CF.slChinh : !CTC.mauChinh(c).length) r.push(`thiếu ${tenNL(c.nguyen_lieu_chinh)} (cần ${CF.slChinh} cùng giai)`);
-    (c.nguyen_lieu_phu || []).forEach(id => { if (dem(tenNL(id)) < CF.slPhu) r.push(`thiếu ${tenNL(id)} (cần ${CF.slPhu})`); });
+    if (mau ? dem(tenNL(c.nguyen_lieu_chinh), mau) < CF.slChinh : !CTC.mauChinh(c).length) r.push(`thiếu ${tenNL(c.nguyen_lieu_chinh)} (cần ${CF.slChinh * (window.LO ? LO.so(tenNL(c.nguyen_lieu_chinh)) : 1)} cùng giai)`);
+    (c.nguyen_lieu_phu || []).forEach(id => { if (dem(tenNL(id)) < CF.slPhu) r.push(`thiếu ${tenNL(id)} (cần ${CF.slPhu * (window.LO ? LO.so(tenNL(id)) : 1)})`); });
     if (window.TH && !TH.du(c.thoi_gian_gio || 2)) r.push(`tinh lực chưa đủ (cần ${Math.round(TH.chi(c.thoi_gian_gio || 2))})`);   // tiêu thật ở ddTroiGio
     return r;
   };
@@ -172,7 +172,7 @@
   const hop = (inner, mau) => `<div style="margin:5px 0;padding:6px 8px;border:1px solid #b39a68;border-radius:6px;background:${mau ? HTR.NEN[mau] : 'rgba(255,250,235,.5)'}">${inner}</div>`;
   const LOAI = { dan_hoi_hp: 'đan hồi HP (ô ngoại vật)', dan_ren: 'đan rèn luyện', dan_dot_pha: 'đan đột phá', vu_khi: 'vũ khí', am_khi: 'ám khí (đặt vào Slot)', phap_bao: 'pháp bảo', phap_bao_ho_than: 'pháp bảo hộ thân' };
   const tacDung = c => (window.PB && PB.cua(c.ten) ? PB.moTaCt(c.ten) : esc(c.tac_dung_base || ''));
-  const nlDong = c => [[c.nguyen_lieu_chinh, CF.slChinh, true]].concat((c.nguyen_lieu_phu || []).map(x => [x, CF.slPhu])).map(([id, n, chinh]) => { const t = tenNL(id), co = S.tui[t] || 0; return `<span style="${co >= n ? '' : 'color:#a33'}">${esc(t)}${chinh ? ' (chính)' : ''} ${co}/${n}</span>`; }).join(' · ');
+  const nlDong = c => [[c.nguyen_lieu_chinh, CF.slChinh, true]].concat((c.nguyen_lieu_phu || []).map(x => [x, CF.slPhu])).map(([id, n, chinh]) => { const t = tenNL(id), co = S.tui[t] || 0; return `<span style="${co >= n ? '' : 'color:#a33'}">${esc(t)}${chinh ? ' (chính)' : ''} ${window.LO ? LO.dem(t, co) : co}/${window.LO ? n * LO.so(t) : n}</span>`; }).join(' · ');
   const gan = (nt, U) => {
     const ve = () => { render(); U.ngan.ve(); };
     nt.querySelectorAll('[data-ct-lam]').forEach(b => b.onclick = () => { CTC.lam(b.dataset.ctLam, b.dataset.mau); ve(); });

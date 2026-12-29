@@ -93,11 +93,18 @@
   };
   SH.mua = (nhom, sl) => {
     const o = SH.chao(nhom); let n = Math.min(sl || 1, o.con); if (n <= 0) { log('Hôm nay chợ hết hàng loại này.', 'b'); return 0; } { const ly = window.KTE ? KTE.chan() : ''; if (ly) { log('Không bán: ' + ly + '.', 'b'); return 0; } } n = Math.min(n, Math.floor(S.bac / o.gia)); if (n <= 0) { log(`Không đủ bạc (${o.gia} bạc/cái).`, 'b'); return 0; }
-    S.bac -= n * o.gia; SH.chuY(Math.min(30, n * o.gia / CF.chuMua) * (window.TP ? TP.fx('tradeWatch') : 1)); themVat(o.ten, n); S.muaNgay = S.muaNgay || {}; const k = S.node + '|' + nhom + '|' + S.ngay; S.muaNgay[k] = (S.muaNgay[k] || 0) + n; log(`Mua ${o.ten} x${n} (${n * o.gia} bạc).`, 'g'); return n;
+    S.bac -= n * o.gia; SH.chuY(Math.min(30, n * o.gia / CF.chuMua) * (window.TP ? TP.fx('tradeWatch') : 1)); themVat(o.ten, n); S.muaNgay = S.muaNgay || {}; const k = S.node + '|' + nhom + '|' + S.ngay; S.muaNgay[k] = (S.muaNgay[k] || 0) + n; log(`Mua ${o.ten} x${n * soMon(o.ten)} (${tien(n * o.gia)}).`, 'g'); return n;
+  };
+  // mua lẻ: n món của loại chợ đang bán, giá theo món
+  const soMon = ten => (window.LO ? LO.so(ten) : 1), tien = x => (window.LO ? LO.tien(x) : x + ' bạc');
+  SH.muaLe = (nhom, so) => {
+    const o = SH.chao(nhom), L = soMon(o.ten); if (L === 1) return SH.mua(nhom, so);
+    const gia = LO.tron(o.gia / L * so); if (o.con <= 0) { log('Hôm nay chợ hết hàng loại này.', 'b'); return 0; } if (S.bac < gia) { log(`Không đủ bạc (${tien(gia)}).`, 'b'); return 0; } { const ly = window.KTE ? KTE.chan() : ''; if (ly) { log('Không bán: ' + ly + '.', 'b'); return 0; } }
+    S.bac = LO.tron(S.bac - gia); const bo = LO.dong(S, o.ten, so); if (bo) themVat(o.ten, bo); log(`Mua ${o.ten} x${so} (${tien(gia)}).`, 'g'); return so;
   };
   const gtri = SH.gtri = ten => { for (const k of Object.keys(DATA.nguyen_lieu)) { if (DATA.nguyen_lieu[k].indexOf(ten) >= 0) { const d = +k.split('|')[1]; return Math.round(DATA.gia_base[d] * CF.nl * CF.nlBan); } } return 0; };
   SH.laNL = ten => gtri(ten) > 0;
-  SH.ban = () => { let t = 0, n = 0; Object.keys(S.tui).forEach(k => { const v = window.KTE ? KTE.thuMua(k) : gtri(k); if (v > 0) { t += v * S.tui[k]; n += S.tui[k]; delete S.tui[k]; } }); if (!n) { log('Trong túi không có nguyên liệu để bán.', 'm'); return 0; } if (window.TP) t = Math.round(t * TP.fx('sellMul')); S.bac += t; SH.themLai(t); log(`Bán ${n} nguyên liệu: +${t} bạc.`, 'g'); return t; };
+  SH.ban = () => { let t = 0, n = 0; Object.keys(S.tui).forEach(k => { const v = window.KTE ? KTE.thuMua(k) : gtri(k); if (v > 0) { t += v * S.tui[k]; n += S.tui[k]; delete S.tui[k]; } }); if (!n) { log('Trong túi không có nguyên liệu để bán.', 'm'); return 0; } if (window.TP) t = Math.round(t * TP.fx('sellMul')); S.bac += t; SH.themLai(t); log(`Bán nguyên liệu trong túi: +${tien(t)}.`, 'g'); return t; };
   SH.soKhoang = () => Object.keys(S.tui).filter(k => (DATA.nguyen_lieu['khoang|1'].concat(DATA.nguyen_lieu['khoang|2'] || [], DATA.nguyen_lieu['khoang|3'] || [], DATA.nguyen_lieu['khoang|4'] || [], DATA.nguyen_lieu['khoang|5'] || [])).indexOf(k) >= 0);
   SH.demKhoang = () => SH.soKhoang().reduce((t, k) => t + S.tui[k], 0);
   SH.dungKhoang = n => { let c = n; SH.soKhoang().forEach(k => { while (c > 0 && S.tui[k] > 0) { themVat(k, -1); c--; } }); };
@@ -113,11 +120,13 @@
   DD_ACT.push(
     { k: 'nghi_nha', ok: d => d.id === 'nha_rieng', label: 'Nghỉ ở nhà (sang tháng)', tip: 'Miễn tiền phòng, ăn ở rẻ một nửa, hồi thêm 4% khí huyết', gio: 0, run: () => { nghi(1); S.hp += Math.round(mx('khi_huyet') * 0.04); clampS(); render(); } },
     { k: 'luyen_nha', ok: d => d.id === 'nha_rieng', label: 'Tĩnh toạ tại nhà (3 giờ)', tip: 'Tu kĩ năng đang chú tâm (tĩnh toạ), hồi nội lực', gio: 3, cd: true, run: () => { const a = tim('luyen'); if (a) a.run({ id: 'noi_tu_luyen', ten: 'Nhà', nhom: 'tu' }); } },
-    { k: 'mua_duoc', ok: d => ddRe(d, /(duoc_cac|phuong_thi|^cho_|duoc_vien|duoc_vuong|tu_thuoc)/), label: () => { const o = SH.chao('duoc_lieu'); return `Mua ${o.ten} · ${o.gia} bạc/cái (còn ${o.con})`; }, tip: 'Dược liệu giá thay đổi; chợ chỉ bán số lượng có hạn', gio: 0.25, run: () => SH.mua('duoc_lieu', 1) },
-    { k: 'mua_khoang', ok: d => ddRe(d, /(tiem_ren|phuong_thi|^cho_|kho_khoang|lo_duc|xuong_che_tac)/), label: () => { const o = SH.chao('khoang'); return `Mua ${o.ten} · ${o.gia} bạc/cái (còn ${o.con})`; }, tip: 'Khoáng liệu để rèn đồ; giá thay đổi', gio: 0.25, run: () => SH.mua('khoang', 1) },
-    { k: 'mua_khoang3', ok: d => ddRe(d, /(tiem_ren|kho_khoang|lo_duc|xuong_che_tac)/), label: 'Mua 3 khoáng liệu', tip: 'Mua gom 3 cái', gio: 0.25, run: () => SH.mua('khoang', 3) },
+    { k: 'mua_duoc', ok: d => ddRe(d, /(duoc_cac|phuong_thi|^cho_|duoc_vien|duoc_vuong|tu_thuoc)/), label: () => { const o = SH.chao('duoc_lieu'), L = soMon(o.ten); return `Mua ${L} ${o.ten} · ${tien(o.gia)} (còn ${o.con * L})`; }, tip: 'Dược liệu giá thay đổi; chợ chỉ bán số lượng có hạn', gio: 0.25, run: () => SH.mua('duoc_lieu', 1) },
+    { k: 'mua_khoang', ok: d => ddRe(d, /(tiem_ren|phuong_thi|^cho_|kho_khoang|lo_duc|xuong_che_tac)/), label: () => { const o = SH.chao('khoang'), L = soMon(o.ten); return `Mua ${L} ${o.ten} · ${tien(o.gia)} (còn ${o.con * L})`; }, tip: 'Khoáng liệu để rèn đồ; giá thay đổi', gio: 0.25, run: () => SH.mua('khoang', 1) },
+    { k: 'mua_khoang3', ok: d => ddRe(d, /(tiem_ren|kho_khoang|lo_duc|xuong_che_tac)/), label: () => `Mua ${3 * soMon(SH.chao('khoang').ten)} khoáng liệu`, tip: 'Mua gom', gio: 0.25, run: () => SH.mua('khoang', 3) },
+    ...['duoc_lieu', 'khoang'].map(nhom => ({ k: 'le_' + nhom, ok: d => ddRe(d, nhom === 'khoang' ? /(tiem_ren|phuong_thi|^cho_|kho_khoang|lo_duc|xuong_che_tac)/ : /(duoc_cac|phuong_thi|^cho_|duoc_vien|duoc_vuong|tu_thuoc)/) && soMon(SH.chao(nhom).ten) > 1,
+      label: () => { const o = SH.chao(nhom); return `Mua 1 ${o.ten} · ${tien(LO.tron(o.gia / soMon(o.ten)))}`; }, tip: 'Mua lẻ từng món', gio: 0.05, run: () => SH.muaLe(nhom, 1) })),
     { k: 'ban_nl', ok: d => ddRe(d, /(duoc_cac|phuong_thi|^cho_|duoc_vien|tiem_ren|kho_khoang|hac_thi|tu_thuoc)/), label: 'Bán nguyên liệu trong túi', tip: 'Thu lại khoảng nửa giá chợ', gio: 0.25, run: () => SH.ban() },
-    { k: 'ren', ok: d => ddRe(d, /(tiem_ren|lo_duc|lo_ren)/), label: () => `Rèn đồ sắt (4 giờ) · cần ${CF.renNL} khoáng, có ${SH.demKhoang()}`, tip: 'Biến khoáng liệu thành đồ sắt bán cho tiệm; thợ rèn kiếm hơn người ngoài', gio: 4, cd: true, run: () => { SH.ren(); } }
+    { k: 'ren', ok: d => ddRe(d, /(tiem_ren|lo_duc|lo_ren)/), label: () => { const L = soMon(SH.chao('khoang').ten); return `Rèn đồ sắt (4 giờ) · cần ${CF.renNL * L} khoáng, có ${SH.demKhoang() * L}`; }, tip: 'Biến khoáng liệu thành đồ sắt bán cho tiệm; thợ rèn kiếm hơn người ngoài', gio: 4, cd: true, run: () => { SH.ren(); } }
   );
   canMet('ren');
 

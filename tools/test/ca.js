@@ -579,6 +579,8 @@ const CA = {
     S.tui = {}; S.le = {}; const bo = L.dong(S, ten, 45); themVat(ten, bo); const mau = Object.keys(HTR.bk(ten))[0];
     y('45 món thành 2 bó và 5 món lẻ', bo === 2 && S.le[ten] === 5 && L.co(ten, mau) === 45, [bo, S.le[ten]]);
     L.bot(ten, 40, mau); y('dùng 40 món thì còn đúng 5', (S.tui[ten] || 0) * 20 + (S.le[ten] || 0) === 5, [S.tui[ten] || 0, S.le[ten] || 0]);
+    y('tiền hiện theo vàng, bạc, đồng', L.tien(0.5) === '50 đồng' && L.tien(121.2) === '1 vàng 21 bạc 20 đồng', [L.tien(0.5), L.tien(121.2)]);
+    { const SH_ = G('window.SH'); S.tui = {}; S.le = {}; S.bac = 1000; const o = SH_.chao('duoc_lieu'), so = L.so(o.ten); if (so > 1 && o.con > 0) { SH_.muaLe('duoc_lieu', 1); y('mua lẻ một món, trả đúng giá một món', S.le[o.ten] === 1 && Math.abs(1000 - S.bac - L.tron(o.gia / so)) < 0.001, [o.ten, o.gia, S.bac]); } }
     const B = G('window.BAI'), d = TN.diem.find(z => B.co(z) && B.ton(z) >= 3 && B.mon(z).some(([x]) => L.so(x) > 1));
     if (!d) return y('có bãi đủ đồ để thử', false); S.nac = 9; const t0 = B.ton(d), ra = B.lay(d, 4, S), so = ra.reduce((a, z) => a + z.n, 0);
     y('một lượt ở bãi ra hàng chục món mà bãi chỉ vơi vài bó', so >= 20 && t0 - B.ton(d) <= so / 20 + 5, [so, t0 - B.ton(d)]);

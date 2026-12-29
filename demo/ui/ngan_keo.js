@@ -61,7 +61,7 @@
   function tui() {
     const ks = Object.keys(S.tui);
     if (window.GDN && window.HTR) return GDN.tui(k => k === 'Thuốc cầm máu' ? `<button class="u-btn" data-use="${esc(k)}">Dùng (+30% khí huyết)</button>` : '');
-    return `<div class="qty"><span>◆ Bạc</span><b>${S.bac}</b></div>` + (window.HTR ? HTR.htmlTb() + '<h3>Trong túi</h3>' + HTR.htmlTui(k => k === 'Thuốc cầm máu' ? `<button class="u-btn" data-use="${esc(k)}">Dùng (+30% khí huyết)</button>` : '') : '') + (window.HTR ? '' : ks.map(k => `<div class="qty"><span>${esc(k)} <b>x${S.tui[k]}</b></span>${k === 'Thuốc cầm máu' ? `<button class="u-btn" data-use="${esc(k)}">Dùng (+30% khí huyết)</button>` : (window.HTR && HTR.nutVat(k)) || '<span class="m">vật phẩm</span>'}</div>`).join('') || '<p class="m">Túi trống.</p>');
+    return `<div class="qty"><span>◆ Bạc</span><b>${window.LO ? LO.tien(S.bac) : S.bac}</b></div>` + (window.HTR ? HTR.htmlTb() + '<h3>Trong túi</h3>' + HTR.htmlTui(k => k === 'Thuốc cầm máu' ? `<button class="u-btn" data-use="${esc(k)}">Dùng (+30% khí huyết)</button>` : '') : '') + (window.HTR ? '' : ks.map(k => `<div class="qty"><span>${esc(k)} <b>x${S.tui[k]}</b></span>${k === 'Thuốc cầm máu' ? `<button class="u-btn" data-use="${esc(k)}">Dùng (+30% khí huyết)</button>` : (window.HTR && HTR.nutVat(k)) || '<span class="m">vật phẩm</span>'}</div>`).join('') || '<p class="m">Túi trống.</p>');
   }
   // giao diện mới (người dùng 2026-12-27): Sổ thiên cơ tách ra. Nút «Nhật ký» = nhật ký + tin tức; «Việc đã làm», «Sổ tay» nằm trong menu chính
   function so() {

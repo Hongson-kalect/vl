@@ -45,7 +45,7 @@
       else if (m.loai === 'yeu_thu') { dong.push({ t: t('don_o') }); dich = noiDich(m.vy); }
       else if (m.loai === 'bat') { const p = NPCS[m.muc]; dong.push({ t: t('o_noi', { noi: m.noi || '?' }) }); const id = p && Object.keys(NODE).find(k => NODE[k].ten === m.noi); dich = noiDich(id); }
       else {
-        dong.push({ t: t('gom', { mon: m.nl, co: S.tui[m.nl] || 0, so: m.so }) });
+        dong.push({ t: t('gom', { mon: m.nl, co: window.LO ? LO.dem(m.nl, S.tui[m.nl] || 0) : S.tui[m.nl] || 0, so: window.LO ? m.so * LO.so(m.nl) : m.so }) });
         const nl = window.TN && Object.keys(TN.nl).find(k => TN.nl[k].t === m.nl);
         if (nl && window.BAI && window.OCH) dich = gan(OCH.ds().filter(x => OCH.thay(x) && BAI.co(x.v) && BAI.mon(x.v).some(z => z[0] === nl)));
         if (!dich) dong.push({ t: t('chua_biet_cho') });

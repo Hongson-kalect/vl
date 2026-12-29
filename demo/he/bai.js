@@ -70,8 +70,8 @@
   const con0 = TNKT && TNKT.con, lay0 = TNKT && TNKT.lay;
   if (TNKT) { TNKT.con = d => (BAI.co(d) ? Math.ceil(BAI.ton(d) / CF.luot) : con0(d)); TNKT.lay = d => (BAI.co(d) ? BAI.lay(d, CF.luot).reduce((a, z) => a + z.n, 0) / CF.luot : lay0(d)); }   // bãi: trả phần lấy được so với một lượt đủ
 
-  // món hái được gom vào túi lẻ; trả số bó đã tròn để bỏ vào hành trang
-  BAI.vaoTui = ({ id, n }) => { if (!window.LO || LO.so(id) === 1) return { id, n }; const bo = LO.dong(S, NL[id].t, n); if (!(window.TG && TG.ngam)) log(`Gom được ${n} món ${NL[id].t}${bo ? ` (tròn ${bo} bó)` : ''}.`, 'g'); return { id, n: bo }; };
+  // hái theo món: trả số đơn vị trọn để bỏ vào túi, phần dư để túi lẻ
+  BAI.vaoTui = ({ id, n }) => { if (!window.LO || LO.so(id) === 1) return { id, n }; const bo = LO.dong(S, NL[id].t, n); if (!(window.TG && TG.ngam)) log(`Hái được ${n} ${NL[id].t}.`, 'g'); return { id, n: bo }; };
 
   // người chơi hái một lượt: 0..trần theo sức mình (the_gioi/202)
   BAI.luongNg = d => Math.floor(RNG.bam(['hai_ng', window.NPC_SEED || 1, d.id, S.ngay, Math.round(S.tam)].join('|')) * (VIEC.tran(S, d) + 1));

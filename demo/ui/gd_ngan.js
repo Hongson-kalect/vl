@@ -33,7 +33,7 @@
     hop.dataset.nen = U.st.ngan === 'hs' ? { qh: 'qh', nha: 'nha', gp: 'nha', canh_gioi: 'cg' }[U.st.tabHs] || (mucHs() === 'cs' ? 'cs' : 'hs') : { tui: 'tui', kn: 'kn', so: 'so', mp: 'so' }[U.st.ngan] || 'hs';
     if (!hop.querySelector(':scope>.hv')) hop.insertAdjacentHTML('afterbegin', '<div class="hv" aria-hidden="true"><i class="an"></i><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><i class="mai"></i><i class="truc"></i><i class="vach"></i></div>');
     let tien = hop.querySelector('.cu-tien'); if (!tien) { tien = document.createElement('span'); tien.className = 'cu-tien'; hop.querySelector('.nd').appendChild(tien); }
-    tien.textContent = (window.TH && TH.tenLich ? TH.tenLich() + ' · ' : '') + S.bac + ' bạc';
+    tien.textContent = (window.TH && TH.tenLich ? TH.tenLich() + ' · ' : '') + (window.LO ? LO.tien(S.bac) : S.bac + ' bạc');
     const i = dang(), tua = hop.querySelector('.nd b'), ten = rieng1() || (MUC[i] || [])[0]; if (ten && tua) tua.textContent = ten; r.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i));
   }
   const ve0 = U.ngan.ve; U.ngan.ve = function () { const x = ve0.apply(this, arguments); if (U.st.ngan) { ray(); gan(); } return x; };
@@ -56,6 +56,7 @@
   GDN.tui = nutKhac => {
     const vat = [];
     Object.keys(S.tui).forEach(k => { const b = HTR.bk(k); HTR.MAUS.forEach((m, i) => { if (b[m] > 0) vat.push({ k, m, bac: i + 1, so: b[m], nhom: nhomCua(k) }); }); });
+    if (window.LO) Object.keys(S.le || {}).forEach(k => { if (!S.tui[k]) vat.push({ k, m: HTR.mauGoc(k), bac: 1, so: 0, nhom: nhomCua(k) }); });
     const loc = U.st.gdLoc || '', hien = vat.filter(v => !loc || v.nhom === loc || (loc === 'khac' && v.nhom === 'sach'));
     let chon = hien.findIndex(v => v.k + '|' + v.m === U.st.gdVat); if (chon < 0) chon = 0;
     const coMau = v => v.m !== 'trang' || HTR.laNL(v.k);

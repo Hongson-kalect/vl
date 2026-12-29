@@ -97,3 +97,10 @@ Như bãi, thay «đang còn» bằng trữ lượng mỏ. Mỏ không mọc l�
 - Đo ba làng, bật so với tắt (mỗi tháng): bó NPC bán 51–54 so với 56–58; giai 1 13–19 so với 18–21; người kẹt 21,2–25,5 so với 20,9–22,9.
 - Còn hở: hành trang không hiện món chỉ có lẻ (chưa đủ một bó); màn cửa hàng, chế tạo vẫn ghi số mà không ghi chữ «bó»; đồ rơi từ sự kiện, đánh nhau vẫn rơi nguyên bó.
 
+## 12. Bỏ đơn vị «bó», tiền có đồng và vàng (2026-12-29, người dùng chốt)
+
+- Người chơi thấy mọi thứ theo **món**, giá theo món; không còn chữ «bó». Bên trong một đơn vị cũ vẫn = 20 món (`lo.js`), nên giá trị kinh tế không đổi và chế tạo, nhiệm vụ, kho không đổi cách đếm.
+- Tiền: 1 vàng = 100 bạc, 1 bạc = 100 đồng; bên trong vẫn một số bạc, lẻ tới đồng. Chữ «… bạc» trên màn được đổi tự động.
+- Mua được từng món ở chợ; bán được cả món lẻ.
+- Còn hở: NPC vẫn giao dịch theo 20 món một; màn kệ, kho thế lực, vườn và vài dòng nhật ký còn ghi số đơn vị cũ; số bạc đứng một mình (không kèm chữ «bạc») ở vài màn chưa đổi.
+
