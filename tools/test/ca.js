@@ -557,7 +557,7 @@ const CA = {
     y('còn người mua thì chuyến đi đáng, đầy kệ đầy kho thì không còn đáng', cao > 0 && thap === 0, [Math.round(cao), thap]);
     lai(); p = NPCS[id]; Q.gom(); S.kho = {}; S.chung = {}; S.quyTT = 1e6; p.tui = {}; p.bac = 0; const tong = () => Object.values(S.tgx.tl).reduce((a, s) => a + s.bac, 0), t0 = B.ton(o.d), tl0 = tong(), q0 = S.quyTT;
     V.CF.nguyHai = 0; V.di(p, o); V.CF.nguyHai = nguy0; const lay = t0 - B.ton(o.d), giu = Object.values(p.tui).reduce((a, b) => a + b, 0), kho = Object.values(S.kho[p.node] || {}).reduce((a, b) => a + b, 0) + Object.values(S.chung).reduce((a, b) => a + b, 0), tra = tl0 - tong() + q0 - S.quyTT;
-    y('đem về bao nhiêu món thì bán hoặc giữ bấy nhiêu', lay > 0 && giu + kho === lay, [lay, giu, kho]);
+    const le = Object.values(p.le || {}).reduce((a, b) => a + b, 0); y('đem về bao nhiêu thì bán, giữ hoặc còn lẻ bấy nhiêu', lay > 0 && Math.abs(giu + kho + le / 20 - lay) < 1, [lay, giu, kho, le]);
     y('tiền nhận đúng bằng tiền người mua trả, không phải tiền công', p.bac > 0 && p.bac === tra, [p.bac, tra]);
     lai(); p = NPCS[id]; const muc0 = YTO.muc, so = c => { YTO.muc = () => c; return V.tranO(p, o); }; const a0 = so(0), a1 = so(1); YTO.muc = muc0;
     y('nơi nhiều thú thì một chuyến đem về nhiều hơn', a1 > a0 * 2, [a0, a1]);
@@ -570,6 +570,18 @@ const CA = {
     const di = ['hai', 'san', 'dao', 'san_thuong', 'san_khong_gap', 'hai_thuong'].reduce((a, x) => a + (V.dem[x] || 0) - (d0[x] || 0), 0);
     y('còn tâm lực thì một tháng đi nhiều chuyến, nhưng có hạn', di >= 1 && di <= K.CF.maxChuyen && K.phi(p, o) > 0.29, [di, Math.round(K.phi(p, o) * 100)]);
     NTT.can = can0;
+  },
+  chianho(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
+    const L = G('window.LO'); y('có chia nhỏ', !!L); if (!L) return;
+    const ids = Object.keys(TN.nl), thuong = ids.find(x => TN.nl[x].h === 'pho_thong' && TN.nl[x].d === 1 && !/^Cốt /.test(TN.nl[x].t)), quy = ids.find(x => TN.nl[x].h === 'hiem'), ten = TN.nl[thuong].t;
+    y('món thường chia 20, món quý giữ nguyên', L.so(ten) === 20 && L.so(quy) === 1, [L.so(ten), L.so(quy)]);
+    S.tui = {}; S.le = {}; const bo = L.dong(S, ten, 45); themVat(ten, bo); const mau = Object.keys(HTR.bk(ten))[0];
+    y('45 món thành 2 bó và 5 món lẻ', bo === 2 && S.le[ten] === 5 && L.co(ten, mau) === 45, [bo, S.le[ten]]);
+    L.bot(ten, 40, mau); y('dùng 40 món thì còn đúng 5', (S.tui[ten] || 0) * 20 + (S.le[ten] || 0) === 5, [S.tui[ten] || 0, S.le[ten] || 0]);
+    const B = G('window.BAI'), d = TN.diem.find(z => B.co(z) && B.ton(z) >= 3 && B.mon(z).some(([x]) => L.so(x) > 1));
+    if (!d) return y('có bãi đủ đồ để thử', false); S.nac = 9; const t0 = B.ton(d), ra = B.lay(d, 4, S), so = ra.reduce((a, z) => a + z.n, 0);
+    y('một lượt ở bãi ra hàng chục món mà bãi chỉ vơi vài bó', so >= 20 && t0 - B.ton(d) <= so / 20 + 5, [so, t0 - B.ton(d)]);
   },
   sobac(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();

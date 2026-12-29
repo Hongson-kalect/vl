@@ -88,3 +88,12 @@ Như bãi, thay «đang còn» bằng trữ lượng mỏ. Mỏ không mọc l�
 - **Chỗ tiêu nguyên liệu:** khoảng 70 dòng trong hơn 30 file: luyện đan (`dan_tu`), chế tạo (`che_tac`, `nguon_phap_bao`, `nghe_phu`), bình cảnh (`binh_canh`, `binh_canh_cp`), nhiệm vụ và việc nhờ (`nhiem_vu`, `nho_toi`, `nv_canh`, `mo_phong`, `demo.js`), công pháp và tu (`than_cong`, `cai_menh`, `cach_tu`, `tu_hanh`), sinh hoạt (`sinh_hoat`, `tu_tim`), bán và cướp (`kiem_bac`, `tranh_doat`, `vat_quy`).
 - **Giá quá nhỏ để chia:** món giai 1 thường giá gốc 10 bạc, giá thu mua 5. Chia 20 còn 0,5 và 0,25 bạc, trong khi bạc là số nguyên và giá tối thiểu 1. Chia thẳng thì món rẻ thành đắt gấp 2–4 lần.
 - **Giai 4–5:** mọi nguyên liệu đều thuộc loại hiếm, kỳ trân, tức là vật quý không nhân. Bảng 70 và 80 món vì vậy không có chỗ áp; thực tế chỉ giai 1–3 (40, 50, 60).
+
+## 11. Đã vào mã: chia nhỏ, mua bán theo bó (2026-12-29, người dùng chốt)
+
+- Đếm, thu thập, luyện theo món; mua bán, kho, kệ theo bó 20 món, giá bó bằng giá một đơn vị cũ, bạc giữ nguyên. Món lẻ chưa đủ bó nằm riêng (`ai.le`). Không chia: hiếm, kỳ trân, xương. Tắt: `?lo=0`.
+- Vì một bó bằng một đơn vị cũ, mọi chỗ mua bán, chế tạo, nhiệm vụ không phải sửa; chúng tiêu theo bó.
+- Đan căn cốt, ngộ tính giai 1–3: 40, 50, 60 món. So với trước, giai 1 như cũ (2 bó), giai 2 rẻ hơn chút (2,5 so với 3), giai 3 rẻ hơn (3 so với 5).
+- Đo ba làng, bật so với tắt (mỗi tháng): bó NPC bán 51–54 so với 56–58; giai 1 13–19 so với 18–21; người kẹt 21,2–25,5 so với 20,9–22,9.
+- Còn hở: hành trang không hiện món chỉ có lẻ (chưa đủ một bó); màn cửa hàng, chế tạo vẫn ghi số mà không ghi chữ «bó»; đồ rơi từ sự kiện, đánh nhau vẫn rơi nguyên bó.
+

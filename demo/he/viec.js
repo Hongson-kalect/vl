@@ -66,7 +66,8 @@
   const banNhap = (p, o, he, mon) => {
     if (!window.QT) { const v = VIEC.giaNhap(p, o, he); p.bac = (p.bac || 0) + v; CHD.nhap(p.node, o.id, 1, p); return v; }
     let v = 0;
-    for (const { id, n } of mon || [{ id: o.id, n: Math.floor(luong(p, o) / VIEC.nang(o.id) + rb('le', p.id, ...lan(p))) }]) {
+    for (const { id, n: so } of mon || [{ id: o.id, n: Math.floor(luong(p, o) / VIEC.nang(o.id) * (window.LO ? LO.so(o.id) : 1) + rb('le', p.id, ...lan(p))) }]) {
+      const n = window.LO ? LO.dong(p, TN.nl[id].t, so) : so; if (!(n > 0)) continue;   // thu theo món, đủ bó mới đem bán
       if (giuMon(p, id)) { cat(p, id, n); if (window.KHH) KHH.dem.giu = (KHH.dem.giu || 0) + 1; continue; }
       const tra = QT.ban(p.node, id, n, giaQuay(id, p.node) * n, p); v += tra; cat(p, id, n - (tra ? QT.daBan : 0));
     }

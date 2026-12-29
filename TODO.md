@@ -1722,3 +1722,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 201 §11: số món một chuyến theo cường độ thú, sức người, bầy (quanh 6). Kế: V1.
 - [ ] 202: đặc tả thu thập (đan nhiều món, trần theo cảnh giới + sức + trữ lượng) — chờ duyệt.
 - [x] 202: trần thu thập theo cảnh giới/sức/trữ lượng, NPC nhiều chuyến theo tâm lực. Còn: chia nhỏ nguyên liệu + đan 40–80.
+- [x] 202 §11: chia món/bó (bó 20), đan giai 1–3 cần 40/50/60 món. Còn: chữ «bó» ở các màn, món chỉ có lẻ chưa hiện.

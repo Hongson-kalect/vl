@@ -311,3 +311,14 @@ Cách chạy: `node tools/test/ca.js diha ?dd=1 0`.
 | Người yếu hơn thú quanh bãi | Chỉ lấy được phần rìa | ✅ |
 | NPC còn tâm lực | Đi thêm chuyến trong tháng, có hạn | ✅ |
 | Người chơi hái ở ô | 0 đến trần, bãi giảm đúng bằng số đem về | ✅ ca dot44; chưa bấm trên màn |
+
+## Món và bó (2026-12-29)
+
+Cách chạy: `node tools/test/ca.js chianho ?dd=1 0`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Gom 45 món thường | 2 bó và 5 món lẻ | ✅ |
+| Luyện đan giai 1 | Cần 40 món, lấy món lẻ trước rồi mở bó | ✅ phần lấy món; chưa bấm trên màn |
+| Hái một lượt ở bãi | Hàng chục món, bãi chỉ vơi vài bó | ✅ |
+| Món hiếm, xương | Không chia | ✅ |

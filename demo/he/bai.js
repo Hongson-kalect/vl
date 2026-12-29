@@ -59,16 +59,19 @@
   BAI.tranTru = d => Math.max(CF.tranMin, Math.round(CF.tran * d.q));
   // ai: n là sức mang (trọng số), món quá giai người thì bỏ qua; không ai: n là số vật
   BAI.lay = (d, n, ai) => {
-    const x = cua(d), gop = {}; let con = ai ? n : n || CF.luot; const nang = id => (ai ? VIEC.nang(id) : 1), duoc = id => !ai || VIEC.hsGiai(ai, NL[id].d) > 0;
+    const x = cua(d), gop = {}; let con = ai ? n : n || CF.luot; const L = id => (ai && window.LO ? LO.so(id) : 1), nang = id => (ai ? VIEC.nang(id) / L(id) : 1), duoc = id => !ai || VIEC.hsGiai(ai, NL[id].d) > 0;
     for (let i = 0; i < x[1].length;) { const id = x[1][i][0]; if (duoc(id) && con >= nang(id)) { x[1].splice(i, 1); gop[id] = (gop[id] || 0) + 1; con -= nang(id); } else i++; }
     const th = thuong(d).filter(z => duoc(z[0])), tong = th.reduce((a, z) => a + z[1], 0);
-    for (let i = 0; con >= 1 && x[0] >= 1 && th.length; i++) { let u = RNG.bam(['bai_lay', window.NPC_SEED || 1, d.id, TH.idx(), Math.floor(x[0]), i].join('|')) * tong, c = th[th.length - 1][0]; for (const [id, w] of th) { u -= w; if (u <= 0) { c = id; break; } } if (con < nang(c)) break; con -= nang(c); gop[c] = (gop[c] || 0) + 1; x[0] -= 1; }
+    for (let i = 0; con > 1e-9 && x[0] > 1e-9 && th.length; i++) { let u = RNG.bam(['bai_lay', window.NPC_SEED || 1, d.id, TH.idx(), Math.ceil(x[0]), i].join('|')) * tong, c = th[th.length - 1][0]; for (const [id, w] of th) { u -= w; if (u <= 0) { c = id; break; } } if (con < nang(c) || x[0] < 1 / L(c) - 1e-9) break; con -= nang(c); gop[c] = (gop[c] || 0) + 1; x[0] = Math.max(0, x[0] - 1 / L(c)); }
     return Object.entries(gop).map(([id, so_]) => ({ id, n: so_ }));
   };
 
   // NPC (viec.js, tu_tim.js…) thấy số lượt theo tồn
   const con0 = TNKT && TNKT.con, lay0 = TNKT && TNKT.lay;
   if (TNKT) { TNKT.con = d => (BAI.co(d) ? Math.ceil(BAI.ton(d) / CF.luot) : con0(d)); TNKT.lay = d => (BAI.co(d) ? BAI.lay(d, CF.luot).reduce((a, z) => a + z.n, 0) / CF.luot : lay0(d)); }   // bãi: trả phần lấy được so với một lượt đủ
+
+  // món hái được gom vào túi lẻ; trả số bó đã tròn để bỏ vào hành trang
+  BAI.vaoTui = ({ id, n }) => { if (!window.LO || LO.so(id) === 1) return { id, n }; const bo = LO.dong(S, NL[id].t, n); if (!(window.TG && TG.ngam)) log(`Gom được ${n} món ${NL[id].t}${bo ? ` (tròn ${bo} bó)` : ''}.`, 'g'); return { id, n: bo }; };
 
   // người chơi hái một lượt: 0..trần theo sức mình (the_gioi/202)
   BAI.luongNg = d => Math.floor(RNG.bam(['hai_ng', window.NPC_SEED || 1, d.id, S.ngay, Math.round(S.tam)].join('|')) * (VIEC.tran(S, d) + 1));
@@ -77,7 +80,7 @@
   const tung0 = THUTHAP.tung;
   THUTHAP.tung = function (kieu, loai, lan, opt) {
     const d = OCH.tai; if (!BAI.co(d)) return tung0.apply(this, arguments);
-    return BAI.lay(d, BAI.luongNg(d), S).map(({ id, n }) => ({ ten: NL[id].t, n, mau: (NL[id].m || [])[0] || 'trang', p: d }));
+    return BAI.lay(d, BAI.luongNg(d), S).map(z => BAI.vaoTui(z)).filter(z => z.n > 0).map(({ id, n }) => ({ ten: NL[id].t, n, mau: (NL[id].m || [])[0] || 'trang', p: d }));
   };
 
   // không còn hái, đào trong nơi: bốn việc này chỉ chạy khi đang làm ở ô

@@ -111,7 +111,7 @@
   NTT.haiNg = () => {
     const d = dai(S.nac), o = (TN.diemNoi ? TN.diemNoi() : TN.diem).filter(z => z.n === S.node && (!window.TNKT || TNKT.con(z) > 0)); if (!o.length || (S.tam || 0) < CF.tamNg) { log(!o.length ? 'Ở đây không có nơi hái / săn, hoặc tháng này đã bị lấy hết.' : 'Không đủ tinh lực.', 'b'); return false; }
     S.tam -= CF.tamNg; const ra = []; o.forEach(z => (z.nl || []).forEach(([id, w]) => { const n = NL[id]; if (n && n.d <= d && rk('hai', id, z.n) < Math.min(CF.max, z.q * w * CF.hai * (CF.hiem[n.h] || 0))) ra.push([n, id]); }));
-    let daLay = false; if (window.BAI && BAI.co(o[0])) { daLay = true; ra.length = 0; BAI.lay(o[0], BAI.luongNg(o[0]), S).forEach(z => { for (let i = 0; i < z.n; i++) ra.push([NL[z.id], z.id]); }); }   // bãi có tồn (193): chỉ được thứ đang có
+    let daLay = false; if (window.BAI && BAI.co(o[0])) { daLay = true; ra.length = 0; BAI.lay(o[0], BAI.luongNg(o[0]), S).forEach(z => { const bo = BAI.vaoTui(z).n; for (let i = 0; i < bo; i++) ra.push([NL[z.id], z.id]); }); }   // bãi có tồn (193): chỉ được thứ đang có
     const lay = daLay ? ra : ra.slice(0, 2); lay.forEach(([n]) => themVat(n.t, 1)); if (window.TNKT && !daLay) o.slice(0, 1).forEach(TNKT.lay);
     if (ra.some(([n]) => n.g === 'yeu_thu') && rk('yt') < CF.nguyYt) { S.hp = Math.max(1, Math.round(S.hp * 0.75)); log('Yêu thú phản công, bạn bị thương nhẹ.', 'b'); }
     log(lay.length ? `Bạn mang về: ${Object.entries(lay.reduce((a, x) => (a[x[0].t] = (a[x[0].t] || 0) + 1, a), {})).map(([ten, so]) => `${so} ${ten}`).join(', ')}.` : 'Bạn đi cả buổi, tay trắng.', lay.length ? 'g' : 'm'); dem('ng_hai'); return true;
