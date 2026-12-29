@@ -40,7 +40,7 @@ QT.donGia = id => {
 };
 QT.cho = (id, so, g) => {   // QT.daBan: số món thật sự được mua
   QT.daBan = 0; gom(); if (!window.KC || !KC.vaoDuoc(id) || !(so > 0)) return 0;
-  const gia = QT.donGia(id), m = Math.min(so, KC.tran(id) - ((S.chung || {})[id] || 0));
+  const gia = QT.donGia(id), m = Math.floor(Math.min(so, KC.tran(id) - ((S.chung || {})[id] || 0)) * 20 + 1e-6) / 20;   // chỗ còn lại tính tới từng món
   if (!(gia > 0) || !(m > 0)) { dem('cho_day', so); return 0; }
   const v = Math.min(Math.round(g * m / so), Math.floor(gia * m)); if (!(v >= 1) || S.quyTT < v) return 0;
   S.quyTT -= v; KC.vao(id, m); QT.daBan = m; dem('cho_mua', m); dem('cho_bac', v); return v;

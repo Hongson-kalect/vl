@@ -32,7 +32,7 @@
   const giaRen = (p, d) => Math.round(luong(p) * CF.giaRen * d);
   const khoang = d => Object.keys(NL).filter(i => NL[i].g === 'khoang' && NL[i].d === d);
   // khoáng lấy từ kho nút gần thợ (≤ 3 bước, thợ trả)
-  const muaKhoang = (th, d, p) => { if (!window.GV) return true; const ds = khoang(d); for (const n in (S.kho || {})) { if (hop(th.node, n) > 3) continue; for (const id of ds) if (S.kho[n][id] > 0 && GV.mua(th, id, 1, n, 1 + 0.25 * hop(th.node, n))) { const t = NL[id].t; th.tui[t]--; if (!th.tui[t]) delete th.tui[t]; return true; } }
+  const muaKhoang = (th, d, p) => { if (!window.GV) return true; const ds = khoang(d); for (const n in (S.kho || {})) { if (hop(th.node, n) > 3) continue; for (const id of ds) if (S.kho[n][id] >= 1 && GV.mua(th, id, 1, n, 1 + 0.25 * hop(th.node, n))) { const t = NL[id].t; th.tui[t]--; if (!th.tui[t]) delete th.tui[t]; return true; } }
     // chợ không có (dải 3 trở lên, 2.3): khoáng từ kho thế lực của khách, trừ điểm cống hiến của khách
     if (p && p.k && window.TLV && TLV.xuat && ds.length) { const g = GV.goc(ds[0]), c = TLV.diem(p.nac, g); if ((p.diemCH || 0) >= c && TLV.coHang(p.k, g, d)) { p.diemCH -= c; TLV.xuat(p.k, g, d); dem('khoang_kho'); return true; } }
     return false; };

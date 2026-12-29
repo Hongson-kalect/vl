@@ -555,9 +555,9 @@ const CA = {
     const mon = B.mon(o.d).map(x => x[0]);
     lai(); let p = NPCS[id]; S.kho = {}; S.chung = {}; const cao = K.uocChuyen(p, o).g; mon.forEach(m => { S.chung[m] = KC.tran(m); (S.kho[p.node] || (S.kho[p.node] = {}))[m] = 99; }); const thap = K.uocChuyen(p, o).g;
     y('còn người mua thì chuyến đi đáng, đầy kệ đầy kho thì không còn đáng', cao > 0 && thap === 0, [Math.round(cao), thap]);
-    lai(); p = NPCS[id]; Q.gom(); S.kho = {}; S.chung = {}; S.quyTT = 1e6; p.tui = {}; p.bac = 0; const tong = () => Object.values(S.tgx.tl).reduce((a, s) => a + s.bac, 0), t0 = B.ton(o.d), tl0 = tong(), q0 = S.quyTT;
-    V.CF.nguyHai = 0; V.di(p, o); V.CF.nguyHai = nguy0; const lay = t0 - B.ton(o.d), giu = Object.values(p.tui).reduce((a, b) => a + b, 0), kho = Object.values(S.kho[p.node] || {}).reduce((a, b) => a + b, 0) + Object.values(S.chung).reduce((a, b) => a + b, 0), tra = tl0 - tong() + q0 - S.quyTT;
-    const le = Object.values(p.le || {}).reduce((a, b) => a + b, 0); y('đem về bao nhiêu thì bán, giữ hoặc còn lẻ bấy nhiêu', lay > 0 && Math.abs(giu + kho + le / 20 - lay) < 1, [lay, giu, kho, le]);
+    lai(); p = NPCS[id]; Q.gom(); S.kho = {}; S.chung = {}; S.quyTT = 1e6; p.tui = {}; p.le = {}; p.bac = 0; const tong = () => Object.values(S.tgx.tl).reduce((a, s) => a + s.bac, 0), t0 = (B.ton(o.d), S.bai.d[o.d.id][0] + S.bai.d[o.d.id][1].length), tl0 = tong(), q0 = S.quyTT;
+    V.CF.nguyHai = 0; V.di(p, o); V.CF.nguyHai = nguy0; const lay = t0 - S.bai.d[o.d.id][0] - S.bai.d[o.d.id][1].length, giu = Object.values(p.tui).reduce((a, b) => a + b, 0), kho = Object.values(S.kho[p.node] || {}).reduce((a, b) => a + b, 0) + Object.values(S.chung).reduce((a, b) => a + b, 0), tra = tl0 - tong() + q0 - S.quyTT;
+    const le = Object.values(p.le || {}).reduce((a, b) => a + b, 0); y('bán tới từng món, chỉ chừa lại món mà chỗ mua đã đầy', Math.abs(kho * 20 - Math.round(kho * 20)) < 1e-6 && kho % 1 !== 0 && Object.keys(p.le || {}).every(t => { const i = GV.idTheoTen(t); return (S.chung[i] || 0) >= KC.tran(i) - 0.05; }), [kho, p.le]); y('đem về bao nhiêu thì bán, giữ hoặc còn lẻ bấy nhiêu', lay > 0 && Math.abs(giu + kho + le / 20 - lay) < 0.06, [lay, giu, kho, le]);
     y('tiền nhận đúng bằng tiền người mua trả, không phải tiền công', p.bac > 0 && p.bac === tra, [p.bac, tra]);
     lai(); p = NPCS[id]; const muc0 = YTO.muc, so = c => { YTO.muc = () => c; return V.tranO(p, o); }; const a0 = so(0), a1 = so(1); YTO.muc = muc0;
     y('nơi nhiều thú thì một chuyến đem về nhiều hơn', a1 > a0 * 2, [a0, a1]);

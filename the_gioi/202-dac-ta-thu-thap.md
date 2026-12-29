@@ -104,3 +104,8 @@ Như bãi, thay «đang còn» bằng trữ lượng mỏ. Mỏ không mọc l�
 - Mua được từng món ở chợ; bán được cả món lẻ.
 - Còn hở: NPC vẫn giao dịch theo 20 món một; màn kệ, kho thế lực, vườn và vài dòng nhật ký còn ghi số đơn vị cũ; số bạc đứng một mình (không kèm chữ «bạc») ở vài màn chưa đổi.
 
+## 13. NPC bán từng món (2026-12-29)
+
+- NPC bán đúng số món đang có, không đợi đủ 20; kho và kệ chứa được số lẻ (bước 1/20). Chỗ mua đã đầy thì giữ lại. Bạc NPC vẫn làm tròn tới bạc một lần bán, nên lô quá nhỏ (dưới nửa bạc) thì chờ gom thêm.
+- Người mua (NPC, người chơi mua ở kệ có chủ) chỉ lấy khi còn đủ 20 món.
+

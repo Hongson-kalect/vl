@@ -324,3 +324,4 @@ Cách chạy: `node tools/test/ca.js chianho ?dd=1 0`.
 | Bán món lẻ | Được tiền theo giá từng món | ⬜ |
 | Hái một lượt ở bãi | Hàng chục món, bãi vơi ít | ✅ |
 | Đan căn cốt giai 1 | Cần 40 món | ◐ phần lấy món; chưa bấm trên màn |
+| NPC đi hái về bán | Bán đúng từng món, chỉ giữ phần chỗ mua không còn nhận | ✅ ca diha |

@@ -1724,3 +1724,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 202: trần thu thập theo cảnh giới/sức/trữ lượng, NPC nhiều chuyến theo tâm lực. Còn: chia nhỏ nguyên liệu + đan 40–80.
 - [x] 202 §11: chia món/bó (bó 20), đan giai 1–3 cần 40/50/60 món. Còn: chữ «bó» ở các màn, món chỉ có lẻ chưa hiện.
 - [x] 202 §12: bỏ «bó», hiện theo món, tiền vàng/bạc/đồng, mua lẻ. Còn: kệ/kho/vườn/nhật ký còn số đơn vị cũ.
+- [x] 202 §13: NPC bán từng món, kho chứa số lẻ.
