@@ -1,5 +1,7 @@
 # 197 — Bản đồ và đất riêng: đề xuất, phản biện, hướng chốt (chờ người dùng duyệt)
 
+> **Đã gộp vào `204` (2026-12-29).** Đọc `204`; file này chỉ để tra lại.
+
 2026-12-28. Chưa code. Ba agent đề xuất độc lập rồi phản biện chéo một vòng. **Thay cho `196`** ở chỗ đặt đất riêng ngoài đồng (người dùng: thế gia nằm trong trấn, thành; 196 đi lệch).
 
 ## 1. Hiện trạng

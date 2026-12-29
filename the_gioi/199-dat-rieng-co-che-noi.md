@@ -1,5 +1,7 @@
 # 199 — Đất riêng: cơ chế nối, chỗ sai của 198 (chờ duyệt)
 
+> **Đã gộp vào `204` (2026-12-29).** Đọc `204`; file này chỉ để tra lại.
+
 2026-12-28. Ba agent (đường võ, thế giới sống, người phá) đọc cơ chế và mã, đề xuất rồi phản biện chéo một vòng; Claude kiểm lại các điểm về mã ở §1. Chưa code, chưa chạy mô phỏng.
 
 ## 1. 198 sai ở đâu

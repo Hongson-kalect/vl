@@ -1737,3 +1737,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 200 T7: sách có số bản + mua cất, đồ cũ, sàn đấu giá gộp (cho_do.js, dau_gia_man.js); cảnh thử cd_sach, dg_san. Lỗi có từ trước còn mở: ca dot44e0, dot610, dot610tat, dot23.
 - [x] 203: hiện trạng gia tộc, đất, bản đồ, trấn + tự phản biện để đem hỏi (chưa đổi mã).
 - [x] 203 §9: chốt gia tộc như thế gia, thuế đất trong trấn/thành, xây dựng trước, tạm bỏ trộm.
+- [x] 204: đặc tả xây dựng cho gia tộc (gộp 198, 199, 203), chưa code; 4 câu chờ chốt ở §13.
