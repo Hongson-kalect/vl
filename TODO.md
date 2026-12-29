@@ -1756,3 +1756,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 204 §15 (X0): tính lô nghèo bằng giá thật; lãi chỉ khi bán ra chợ và công ~0,45 L; vườn phẩm cao quá lãi.
 - [x] Test case test_case/gia_toc_3d.md + bàn giao KE-HOACH-HOM-NAY-2026-12-29.md.
 - [x] X1a: thuê lô ở trấn/thành trong ván (?3d=1), cọc 150, tô 30/tháng, xây bằng bạc thật; he/dat_rieng.js, cảnh thử dat_rieng.
+- [x] X1b: người làm tự cân nhắc đến xin lô (công 68–220), Vườn phẩm 1–2 và Ruộng ra hàng vào kho lô, bán chợ; sửa luật đường lệch toạ độ. Đo: công đủ để có người thì lô phẩm 1 lỗ.

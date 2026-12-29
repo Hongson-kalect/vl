@@ -225,7 +225,7 @@
     for (const [id, h] of Object.entries(ds())) motNha(id, h);
     luongNC();
     NHA.tromNC();
-    for (const p of NPCS) if (p.gdinh != null && !ds()[p.gdinh]) delete p.gdinh;   // nhà không còn
+    for (const p of NPCS) if (p.gdinh != null && p.gdinh !== 'dat' && !ds()[p.gdinh]) delete p.gdinh;   // nhà không còn
   };
   const t0 = TH.npcThang;
   TH.npcThang = function () { const r = t0.apply(this, arguments); try { NHA.thang2(); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); } return r; };

@@ -187,7 +187,7 @@
       dung() { nac(4, 30); const ev = [...TOAN_ID.values()].find(e => (e.buoc || []).some(b => b.loai === 'chien_dau')); S.dang = { id: ev.id, buoc: ev.buoc.findIndex(b => b.loai === 'chien_dau'), bat: battle(1, 'kẻ địch', null, { loai: 'nguoi' }) }; }, kiem: () => !!(S.dang && S.dang.bat) },
     { ma: 'dat_rieng', nhom: 'Giao diện mới', ten: 'Màn nút 3D và thuê lô đất (cần thêm &3d=1)',
       lam: ['Thêm `&3d=1` vào địa chỉ. Bấm «Thuê lô đất ở đây».', 'Đặt Nhà ở, vẽ đường từ cổng tới trước cửa, bấm «Áp dụng».', '«Về phố», sang tháng, mở lại «Đất của bạn».'],
-      mong: ['Cọc trừ 150 bạc; bản nháp không trừ tiền tới khi «Áp dụng».', 'Sang tháng trừ tô 30 bạc, nhà dựng xong.', 'Nhà không chạm đường thì báo «chưa có đường».'],
+      mong: ['Cọc trừ 150 bạc; bản nháp không trừ tiền tới khi «Áp dụng».', 'Sang tháng trừ tô 30 bạc, nhà dựng xong.', 'Nhà không chạm đường thì báo «chưa có đường».', 'Dựng Vườn, Ruộng rồi «Đất của bạn» → treo bảng 150 → sang tháng nhận người → vài tháng sau có hàng trong kho, bán được.'],
       dung() { nac(4, 30); S.node = Object.keys(NODE).find(k => NODE[k].tier === 'T3'); S.dd = 'hub'; S.bac = 3000; }, kiem: () => !!window.DATR && !!DATR.nhan() }
   ];
   C.tim = ma => C.DS.find(x => x.ma === ma);

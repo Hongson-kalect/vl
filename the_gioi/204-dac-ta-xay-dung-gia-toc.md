@@ -239,6 +239,13 @@ Kết luận (tính tay từ giá thật, chưa đo bằng cách chạy nhiều 
 3. Cảnh báo: hàm ước lãi của vườn hiện tại (`VUON.uocLai`) cho khoảng 2.200 bạc mỗi tháng với vườn 4 ô khi được chọn giống phẩm cao. Đợt một nên giới hạn đất riêng ở phẩm 1–2, nếu không vườn lấn hết mọi công trình khác.
 4. Phần «thử lập thế lực mới»: đã chốt giữ `S.toc` tách riêng (§14), chưa cần thử.
 
+## 16. X1 đã làm trong game, và điều đo được (2026-12-29)
+
+- Thuê lô → xây → treo bảng → người tự cân nhắc đến xin → Vườn / Ruộng ra hàng → bán ở chợ. Sau cờ `?3d=1`.
+- **Công 0,45 L hầu như không ai nhận ở trấn:** phần lớn người quanh đó là người đang tu, mất giờ tu tính đắt. Có người đến khi treo 150–220.
+- **Ở 150–220 thì lô phẩm 1 lỗ:** vườn khoảng 130 bạc mỗi tháng theo giá chợ, ruộng khoảng 100.
+- Hướng sửa (chưa làm): người làm thuê là dân thường không tu (thêm vào thế giới), hoặc đất riêng ra hàng quý hơn khi có người tay nghề cao. Không nâng giá bán.
+
 ## 13. Chờ chốt
 
 1. **Gia tộc = định nghĩa và ba loại người ở §3** có đúng ý không? Nhất là môn khách phải rời thế lực cũ.

@@ -33,6 +33,7 @@ Code: `demo/thanh_3d.html`, `demo/ui/nut_3d.js`, `demo/ui/gd_pho.js` · Đặc t
 | B4 | Nhà không có đường nối cổng | Nhãn «chưa có đường», không tính chỗ ở, không nhận người làm | ✅ |
 | B5 | Xoá ô đường ở cổng | Mọi nhà phía trong mất đường | ✅ |
 | B6 | Vườn, ruộng chạm đường ở cạnh bất kỳ | Được tính có đường | ✅ |
+| B8 | Vẽ đường bằng chuột từ cổng (lỗi lệch toạ độ, sửa 2026-12-29: trước đó đường vẽ tay không bao giờ được tính) | Công trình chạm đường được tính | ✅ |
 | B7 | Nâng bậc | Cổng dời theo giữa cạnh mới, có thể phải nối lại đường | ⬜ |
 
 ## C. Thuê lô trong ván (`?dd=1&3d=1`, cảnh thử `dat_rieng`)
@@ -46,8 +47,23 @@ Code: `demo/thanh_3d.html`, `demo/ui/nut_3d.js`, `demo/ui/gd_pho.js` · Đặc t
 | C5 | Lưu rồi nạp lại ván | Công trình và đường còn nguyên | ✅ |
 | C6 | Ở thôn hoặc nút khác lô đã thuê | Không có nút | ⬜ |
 
+## D. Người làm và hàng (lô thuê trong ván)
+
+| # | Làm | Mong đợi | Đã kiểm |
+|---|---|---|---|
+| D1 | «Đất của bạn» → treo bảng (68 / 100 / 150 / 220), sang tháng | Người quanh đó đến xin; công càng thấp càng ít người (người đang tu đòi cao) | ✅ 150, 220 có người; 68 không |
+| D2 | «Nhận» | Người đó ở lại nút, trừ công mỗi tháng | ✅ |
+| D3 | Vườn có người, sang tháng | Mua giống, hết vụ dược liệu vào kho lô | ✅ |
+| D4 | Ruộng có người, sang 4 tháng | 90 lương thực vào kho | ✅ |
+| D5 | «Bán ở chợ» | Ra bạc; dược liệu chợ chỉ mua tới 40 phần, giá hạ dần | ✅ |
+| D6 | «Lấy vào túi», «Cho nghỉ», đổi cây trồng | Đúng như nhãn | ⬜ |
+| D7 | Kho đầy | Báo, người làm nghỉ tay | ✅ |
+| D8 | Không đủ công 2 tháng liền | Người làm bỏ đi | ⬜ |
+| D9 | Người làm bị bắt / chết | Có dòng báo, chỗ trống lại | ◐ đã gặp bị bắt, dòng báo chưa thử |
+
 ## Chưa làm / đã biết
 
-- Lô thuê trong ván chưa có người làm, hàng làm ra, mua đất, bậc; lô chưa hiện thành công trình trên bản đồ nút.
+- Lô thuê trong ván chưa có mua đất, bậc, xưởng; lô chưa hiện thành công trình trên bản đồ nút; người làm chưa bỏ việc theo tâm trạng.
+- Cân bằng: công phải ≥150 mới có người đang tu đến xin, mà ở mức đó vườn và ruộng phẩm 1 không có lãi (lỗ công). Chưa chỉnh số.
 - Trang thử `thanh_3d.html` (không qua game) vẫn dùng tiền thử.
 - Chưa đo trên máy yếu và điện thoại.

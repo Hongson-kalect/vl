@@ -413,7 +413,7 @@ const sao = x => JSON.parse(JSON.stringify(x));
 let AD = sao(DD), nhapCat = null;   // AD: đã áp dụng (được lưu); DD: đang xếp
 // ?xay=1: màn xây của ván đang chơi (he/dat_rieng.js giữ dữ liệu và tiền)
 const GAME = /[?&]xay=1/.test(location.search) && parent !== window ? parent.DATR : null;
-const luuDat = () => GAME ? GAME.luu(sao(AD)) : localStorage.setItem('thu_dat_3d', JSON.stringify(AD));
+const luuDat = () => { if (!GAME) return localStorage.setItem('thu_dat_3d', JSON.stringify(AD)); const dg = coDuong(); GAME.luu(Object.assign(sao(AD), { ds: AD.ds.map((o, i) => Object.assign({}, o, { dg: !!dg[i] })) })); };   // gọi sau chot() nên DD trùng AD
 const chot = () => { AD = sao(DD); luuDat(); };
 function khac() {
   const cu = new Map(AD.ds.map(o => [o.k, o])), moi = new Set(DD.ds.map(o => o.k));
@@ -425,19 +425,19 @@ function khac() {
 // Luật đường (the_gioi/204 §5): nhà, xưởng phải có mặt trước (phía nam) chạm đường nối tới cổng; ruộng, vườn chạm cạnh nào cũng được.
 const RUONG_VUON = { vuon: 1, ruong: 1 };
 function coDuong() {
-  const N = BAC[DD.cap].n / O_, co = new Set(DD.duong), noi = new Set(), cho = [];
-  const cong_ = x => x >= N / 2 - 2 && x < N / 2 + 2;                        // cổng nam rộng 4 ô nhỏ
+  const { n: N, lech: L } = oB(), co = new Set(DD.duong), noi = new Set(), cho = [];
+  const cong_ = x => x >= L + N / 2 - 2 && x < L + N / 2 + 2;                        // cổng nam rộng 4 ô nhỏ
   const them = (x, z) => { const k = x + ',' + z; if (co.has(k) && !noi.has(k)) { noi.add(k); cho.push([x, z]); } };
-  for (let x = N / 2 - 2; x < N / 2 + 2; x++) them(x, N - 1);
+  for (let x = L + N / 2 - 2; x < L + N / 2 + 2; x++) them(x, L + N - 1);
   while (cho.length) { const [x, z] = cho.pop(); them(x + 1, z); them(x - 1, z); them(x, z + 1); them(x, z - 1); }
   return DD.ds.map(o => {
     const [w, d] = oS(o.id), n = (x, z) => noi.has(x + ',' + z);
-    for (let x = o.x; x < o.x + w; x++) { if (n(x, o.z + d) || (o.z + d === N && cong_(x))) return true; if (RUONG_VUON[o.id] && n(x, o.z - 1)) return true; }
+    for (let x = o.x; x < o.x + w; x++) { if (n(x, o.z + d) || (o.z + d === L + N && cong_(x))) return true; if (RUONG_VUON[o.id] && n(x, o.z - 1)) return true; }
     if (RUONG_VUON[o.id]) for (let z = o.z; z < o.z + d; z++) if (n(o.x - 1, z) || n(o.x + w, z)) return true;
     return false;
   });
 }
-const coNguoi = () => { let con = BAC[DD.cap].nguoi; const dg = coDuong(); return DD.ds.map((o, i) => { const can = XD[o.id].n; if (o.xong > DD.thang) return true; if (!dg[i]) return false; if (!can) return true; if (can > con) return false; con -= can; return true; }); };
+const coNguoi = () => { let con = BAC[DD.cap].nguoi; const dg = coDuong(); return DD.ds.map((o, i) => { const can = XD[o.id].n; if (o.xong > DD.thang) return true; if (!dg[i]) return false; if (!can) return true; if (GAME) return (DD.tho || []).includes(o.k); if (can > con) return false; con -= can; return true; }); };
 function veDat(M) {
   const b = BAC[DD.cap], giua = b.lech + b.n / 2 - 8, G = nhom(M, giua, 0, giua), ds = coNguoi();
   san_(G, b.n, b.n, CHE === 'xay' ? 0xdcc694 : C.san); rao(G, -b.n / 2, -b.n / 2, b.n / 2, -b.n / 2, .6); for (const s of [-1, 1]) rao(G, s * b.n / 2, -b.n / 2, s * b.n / 2, b.n / 2, .6); rao(G, -b.n / 2, b.n / 2, -1, b.n / 2, .6); rao(G, 1, b.n / 2, b.n / 2, b.n / 2, .6);
@@ -644,9 +644,9 @@ const GIA_DUONG = 5;   // tạm, mỗi ô nhỏ
 const de = (id, x, z, bo_ = -1) => { const [w, d] = oS(id), b = oB(); return x >= b.lech && z >= b.lech && x + w <= b.lech + b.n && z + d <= b.lech + b.n && !DD.duong.some(k => { const [a, c] = k.split(',').map(Number); return a >= x && a < x + w && c >= z && c < z + d; }) && !DD.ds.some((o, i) => { if (i === bo_) return false; const [ow, od] = oS(o.id); return x < o.x + ow && x + w > o.x && z < o.z + od && z + d > o.z; }); };
 const bao = t => { $('bao').textContent = t; };
 function bangXay() {
-  const b = BAC[DD.cap], len = BAC[DD.cap + 1], ds = coNguoi(), dg = coDuong(), can = DD.ds.reduce((s, o, i) => s + (o.xong > DD.thang || !dg[i] ? 0 : XD[o.id].n), 0), khongDg = DD.ds.filter((o, i) => o.xong <= DD.thang && !dg[i]).length, dung = ds.filter(x => !x).length - khongDg;
+  const b = BAC[DD.cap], len = BAC[DD.cap + 1], ds = coNguoi(), dg = coDuong(), can = GAME ? (DD.tho || []).length : DD.ds.reduce((s, o, i) => s + (o.xong > DD.thang || !dg[i] ? 0 : XD[o.id].n), 0), khongDg = DD.ds.filter((o, i) => o.xong <= DD.thang && !dg[i]).length, dung = ds.filter(x => !x).length - khongDg;
   $('tt').textContent = `Tháng ${DD.thang} · ${DD.bac} bạc\nBậc ${b.ten} ${b.n / O_}×${b.n / O_} · người ${Math.min(can, b.nguoi)}/${b.nguoi}\nChỗ ở ${DD.ds.filter((o, i) => o.id === 'nhao' && o.xong <= DD.thang && dg[i]).length * 3} · đứng vì thiếu người: ${dung} · chưa có đường: ${khongDg}`;
-  $('mon').innerHTML = Object.entries(XD).map(([id, t]) => `<button data-id="${id}" class="${chon === id ? 'on' : ''}" >${t.ten}<small>${t.s[0] / O_}×${t.s[1] / O_} · ${t.l * L_} bạc${t.n ? ' · ' + t.n + ' người' : ''}</small></button>`).join('') + `<button data-id="duong" class="${chon === 'duong' ? 'on' : ''}">Đường<small>1×1 · ${GIA_DUONG} bạc · kéo để vẽ</small></button>`;
+  $('mon').innerHTML = Object.entries(XD).filter(([id]) => !GAME || ['nhao', 'kho', 'vuon', 'ruong'].includes(id)).map(([id, t]) => `<button data-id="${id}" class="${chon === id ? 'on' : ''}" >${t.ten}<small>${t.s[0] / O_}×${t.s[1] / O_} · ${t.l * L_} bạc${t.n ? ' · ' + t.n + ' người' : ''}</small></button>`).join('') + `<button data-id="duong" class="${chon === 'duong' ? 'on' : ''}">Đường<small>1×1 · ${GIA_DUONG} bạc · kéo để vẽ</small></button>`;
   $('mon').querySelectorAll('button').forEach(e => e.onclick = () => { chon = chon === e.dataset.id ? null : e.dataset.id; nhac = -1; bao(chon === 'duong' ? 'Kéo trên đất để vẽ đường. Muốn bỏ thì dùng «Phá». Esc để thôi.' : chon ? 'Bấm vào ô trống để đặt. Esc để thôi.' : ''); bangXay(); veBong(); });
   $('len').textContent = len ? `Nâng lên ${len.ten} (${len.len * L_} bạc)` : 'Đã bậc cao nhất';
   $('len').disabled = !len || DD.bac < len.len * L_;
