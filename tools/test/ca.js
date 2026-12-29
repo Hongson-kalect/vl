@@ -647,6 +647,37 @@ const CA = {
     s = dat(2); s.m = 100; y('món quá quý so với chi tiêu của thế lực thì không thưởng', K.thuong(k, G('S')) === null && s.mon[id] === 2);
     N.can = can0;
   },
+  thuongmai(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
+    const THM = G('window.THM'); y('có mua lô, đặt hàng, ký gửi', !!THM); if (!THM) return;
+    sauThang(3); const m0 = TG.chup(), lai = () => TG.khoiPhuc(m0), NL = TN.nl, LO = G('window.LO'), KTL = G('window.KTL'), GV = G('window.GV');
+    const id = Object.keys(NL).find(x => NL[x].h === 'pho_thong' && NL[x].d === 1 && !/^Cốt /.test(NL[x].t)), t = NL[id].t, L = LO.so(t), hiem = Object.keys(NL).find(x => NL[x].h === 'hiem');
+    const nut = f => Object.keys(NODE).sort().find(n => f((NODE[n] || {}).tier));
+    const lon = nut(t => t === 'T1' || t === 'T2'), tran = nut(t => t === 'T3'), thon = nut(t => t === 'T4');
+    y('có thành lớn, trấn để mua lô và đặt hàng', !!lon && !!tran, [lon, tran, thon]); if (!lon) return;
+    const dat = n => { lai(); S.node = n; S.bac = 1000; S.tui = {}; S.dh = []; S.kg = []; (S.kho || (S.kho = {}))[n] = { [id]: 3 }; S.chung = {}; };
+    dat(lon); const le = THM.gia(id, lon), lo = THM.giaLo(id, lon, G('S'));
+    y('mua lô rẻ hơn mua lẻ, không dưới 0,85 × sỉ', lo <= le && lo >= Math.min(le, 0.85 * KTL.si(id)) - 0.011, [le, lo, KTL.si(id)]);
+    y('mua lô rồi bán ngay tại chỗ không lãi', lo >= 0.7 * le && lo >= 0.8 * KTL.si(id) - 0.011, [lo, 0.7 * le, 0.8 * KTL.si(id)]);
+    y('lô ít nhất 10 món', THM.bao(id, lon, 9, true).vi === 'it' && THM.mua(id, 9, true) === false);
+    const b = THM.bao(id, lon, 20, true); y('mua lô 20 món: trừ bạc, nhận hàng, kệ bớt', THM.mua(id, 20, true) === true && Math.abs(S.tui[t] - 20 / L) < 1e-6 && Math.abs(1000 - b.tien - S.bac) < 0.011, [b.tien, S.bac]);
+    if (thon) { dat(thon); y('thôn không có lô, không đặt được', THM.bao(id, thon, 20, true).vi === 'it' && THM.dat(id, 20) === false); }
+    y('hàng hiếm không bán lô', !THM.coLo(hiem));
+    dat(tran); y('đặt hàng: đưa trước 20 %', THM.dat(id, 20) === true && THM.don().length === 1 && Math.abs(S.bac - (1000 - THM.don()[0].coc)) < 0.011 && Math.abs(THM.don()[0].coc - 0.2 * THM.don()[0].gia * 20 / L) < 0.011, [THM.don()[0] && THM.don()[0].coc]);
+    THM.giao(); y('cùng tháng chưa giao', !THM.don()[0].co);
+    THM.don()[0].cho -= 1; THM.giao(); y('tháng sau hàng tới, thương nhân gửi thư', !!THM.don()[0].co);
+    const con = THM.conTra(THM.don()[0]), bac = S.bac; y('nhận hàng: trả nốt, hàng vào túi', THM.nhan(0) === true && Math.abs(S.bac - (bac - con)) < 0.011 && Math.abs(S.tui[t] - 20 / L) < 1e-6 && !THM.don().length, [con, S.tui[t]]);
+    dat(tran); S.kho = {}; THM.dat(id, 20); THM.don()[0].cho -= 6; const coc = THM.don()[0].coc; THM.giao(); y('quá 6 tháng không có hàng: hoàn cọc', !THM.don().length && Math.abs(S.bac - 1000) < 0.011, [coc, S.bac]);
+    dat(tran); THM.dat(id, 20); THM.don()[0].cho -= 1; THM.giao(); THM.don()[0].co -= 2; const b2 = S.bac; THM.giao(); y('hàng tới mà không nhận: mất cọc, hàng ở lại chợ', !THM.don().length && S.bac === b2 && S.kho[tran][id] >= 1, [S.bac, S.kho[tran][id]]);
+    dat(tran); S.tui = { [t]: 1 }; S.quyTT = 1e5; const g = THM.gia(id, tran);
+    y('ký gửi: hàng rời túi', THM.gui(id, 20, g) === true && !S.tui[t] && THM.kyGui().length === 1);
+    THM.banGui(); y('đặt không quá giá chợ thì bán dần, thu sau phí', S.bac > 1000 && (!THM.kyGui().length || THM.kyGui()[0].x < 20 / L), [S.bac - 1000, THM.kyGui()[0] && THM.kyGui()[0].x]);
+    dat(tran); S.tui = { [t]: 1 }; THM.gui(id, 20, g * 3); THM.banGui(); y('đặt đắt hơn chợ thì không ai mua', S.bac === 1000 && THM.kyGui()[0].x === 20 / L);
+    y('rút hàng gửi về túi', THM.rut(0) === true && Math.abs(S.tui[t] - 20 / L) < 1e-6 && !THM.kyGui().length);
+    // người buôn bỏ vốn
+    lai(); const KC = G('window.KC'); const ng = NPCS.filter(p => p.tp === 'thuong_nhan' && !p.vo && !p.chet); ng.forEach(p => { p.bac = 0; delete p.kbT; }); const d0 = KC.dem.buon || 0; KC.buon(); y('người buôn không có vốn thì không buôn được', (KC.dem.buon || 0) === d0, ng.length);
+    lai(); let lo_ = 0; for (let m = 0; m < 12; m++) sauThang(1); const D = THM.dem; y('12 tháng: người buôn vẫn đi chuyến, NPC có mua lô hoặc đặt hàng', (KC.dem.buon || 0) > 0 && (D.lo_npc || 0) + (D.npc_dat || 0) > 0, { buon: KC.dem.buon, lai: KC.dem.buon_lai, lo: D.lo_npc, dat: D.npc_dat, nhan: D.npc_nhan, hoan: D.hoan, mat: D.mat_coc });
+  },
   khaihiem(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
     const K = G('window.KHH'); y('có khai thác hàng hiếm', !!K); if (!K) return;

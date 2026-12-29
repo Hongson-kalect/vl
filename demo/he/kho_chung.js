@@ -15,7 +15,7 @@ const CF = { bat: true, danGiai: [0.4, 0.25, 0.12, 0.05, 0] /* dân lo ngần n�
   bacNguoi: 6 /* bậc nơi: cần ít nhất ngần này võ giả đạt đại cảnh giới ấy */, caoKe: 1 /* trần kệ mỗi món dải 3 trở lên (đo 2026-12-28: 6 người, 1 món giữ kệ gần mức trước khi có kho chung) */,
   mu: 0.6, giaMin: 0.5, giaMax: 4, phiCho: 0.5 /* giá thêm khi đường tắc hẳn */,
   thongMin: 0.2, xaMoi: 0.05 /* mỗi bước đường xa thành trấn lớn */, phi: 7 /* thổ phỉ quanh đó từ ngần này (đo 2026-12-29: khoảng một phần năm số nơi) */, thongPhi: 0.5, thongLoan: 0.4, thongOn: 0.7,
-  chuyen: 3 /* món một chuyến buôn */, xaBuon: 3, lai: 0.7 /* phần chênh giá người buôn giữ */, cuop: 0.15 /* xác suất mất hàng khi qua nơi có thổ phỉ */, nguyCuop: 2 /* × lương tháng */ };
+  chuyen: 3 /* món một chuyến buôn */, xaBuon: 3, giamBuon: 0.15 /* người buôn mua lô rẻ hơn giá lẻ chừng này */, banBuon: 0.95 /* và bán lại theo giá lẻ nơi đến */, cuop: 0.15 /* xác suất mất hàng khi qua nơi có thổ phỉ */, nguyCuop: 2 /* × lương tháng */ };
 const KC = window.KC = { CF, dem: {} };
 const NL = TN.nl, IDS = Object.keys(NL).sort(), dem = (k, n) => { KC.dem[k] = (KC.dem[k] || 0) + (n || 1); };
 const chung = () => S.chung || (S.chung = {}), so = () => { const s = S.kc || (S.kc = {}); for (const k of ['cau', 'muon', 'ke', 'bac', 'gia', 'thong']) if (!s[k]) s[k] = {}; return s; }, kho = () => S.kho || (S.kho = {});
@@ -103,17 +103,20 @@ KC.buon = () => {
       if (den === p.node || NHO.hop(p.node, den, CF.xaBuon + 1) > CF.xaBuon) continue;
       for (const id of Object.keys((s.cau[den] || {})).concat(Object.keys(s.muon[den] || {})).sort()) {
         const cau = Math.ceil(((s.cau[den] || {})[id] || 0) + ((s.muon[den] || {})[id] || 0)), sl = Math.min(tu[id] || 0, CF.chuyen, cau + 1 - ((K[den] || {})[id] || 0), CHD.max(den, id) - ((K[den] || {})[id] || 0));
-        if (!(sl > 0)) continue; const lai = (GV.gia(id, den) - GV.gia(id, p.node)) * sl * CF.lai;
-        if (lai > 0 && (!best || lai > best.lai)) best = { den, id, sl, lai };
+        if (!(sl > 0)) continue; const gm = GV.gia(id, p.node) * (1 - CF.giamBuon), L1 = window.LO ? LO.so(NL[id].t) : 1;
+        const so1 = Math.min(sl, Math.floor(Math.max(0, (p.bac || 0) - (window.GC ? GC.giu(p) : 0)) / gm * L1) / L1); if (!(so1 > 0)) continue;   // bỏ vốn của mình: đủ tiền tới đâu buôn tới đó
+        const von = Math.round(gm * so1 * 100) / 100, ban = Math.round(GV.gia(id, den) * CF.banBuon * so1 * 100) / 100, lai = ban - von;
+        if (lai > 0 && (!best || lai > best.lai)) best = { den, id, sl: so1, lai, von, ban };
       }
     }
     if (!best) continue;
     const phi = coPhi(best.den) || coPhi(p.node), L = CN.L(p);
-    if (!(CN.xet(p, 'kc_buon', { g: Math.round(best.lai), nguy: L * CF.nguyCuop * (phi ? CF.cuop : 0.01), khoa: best.id }).diem > 0)) continue;
-    if (window.QT && !QT.coViec(best.den, Math.round(best.lai))) continue;
-    p.kbT = TH.idx(); tu[best.id] -= best.sl; if (!tu[best.id]) delete tu[best.id];
+    if (!(CN.xet(p, 'kc_buon', { g: Math.round(best.lai), nguy: L * CF.nguyCuop * (phi ? CF.cuop : 0.01) + best.von * (phi ? CF.cuop : 0.01), khoa: best.id }).diem > 0)) continue;
+    if (window.QT && !QT.coViec(best.den, Math.round(best.ban))) continue;
+    p.kbT = TH.idx(); tu[best.id] -= best.sl; if (!(tu[best.id] > 1e-6)) delete tu[best.id];
+    p.bac = Math.round((p.bac - best.von) * 100) / 100; if (window.QT) QT.thu(p.node, best.von);
     if (phi && rk('cuop', p.id) < CF.cuop) { dem('buon_mat', best.sl); continue; }
-    lay(best.den, best.id, best.sl); p.bac = (p.bac || 0) + (window.QT ? QT.tra(best.den, Math.round(best.lai)) : Math.round(best.lai)); dem('buon', best.sl); dem('buon_lai', Math.round(best.lai));
+    lay(best.den, best.id, best.sl); p.bac = Math.round(((p.bac || 0) + (window.QT ? QT.tra(best.den, best.ban) : best.ban)) * 100) / 100; dem('buon', best.sl); dem('buon_lai', Math.round(best.lai));
   }
 };
 // ---- chia ----

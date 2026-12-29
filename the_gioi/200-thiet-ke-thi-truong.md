@@ -269,7 +269,7 @@ Ba con số tách nhau:
 | T3 | Nguồn hàng hiếm; NPC giữ món cần; đếm ba loại nhu cầu từng món | Hàng hiếm đủ để chia; NPC không bán rồi mua lại | xong (đếm mới có «cần dùng»; hai số kia theo kho thế lực ở T5) |
 | T4 | Sổ bạc: quỹ, bảng tiền, cọc, bạc người chết, bảng việc trả bằng ngân khố thế lực | Không bạc tự sinh ở mua bán; không thế lực nào tắt hẳn bảng việc; phá bình cảnh không chậm đi | xong (cọc làm cùng đơn đặt ở T6) |
 | T5 | Kho thế lực, mua sỉ, giá hai tầng, quyền người đứng đầu | Ế thì rẻ, khan thì đắt; thế lực yếu vẫn có hàng; không in tiền được bằng mua đi bán lại | xong (đầu ra kho ở §17) |
-| T6 | Thương nhân bỏ vốn, mua lô, đặt hàng, ký gửi, màn chợ | Người chơi bấm thử được từ cảnh trong `thu.html` | chưa |
+| T6 | Thương nhân bỏ vốn, mua lô, đặt hàng, ký gửi, màn chợ | Người chơi bấm thử được từ cảnh trong `thu.html` | xong (§18); thương đoàn làm cùng `180` |
 | T7 | Sách, vũ khí, pháp bảo quay lại chợ; gộp đấu giá | Sách không bị nhân bản | chưa |
 
 Giá hai tầng làm ở T5 chứ không để T6, vì thế lực mua sỉ cần có giá sỉ. Sau đó mới tới `179`, `180` và đất riêng.
@@ -412,3 +412,15 @@ Ba làng, tháng 13–36, tắt T5 → bật:
 - **Người chơi trong môn** đổi món của kho bằng cống hiến ở màn kho, tốn một suất; ngăn «Trong thế lực» ghi kho đang có gì.
 - Số tạm ở `KTL.CF.dau`, `KTL.CF.thuong`.
 - **Đo 36 tháng (làng 12, 5):** kho món hiếm gần như luôn trống (làng 12 nhận 2 món, làng 5 không món nào), chưa lần thưởng nào. Nguồn vào kho còn quá ít; chưa chỉnh.
+
+## 18. Đã làm ở T6 (2026-12-29)
+
+`demo/he/thuong_mai.js`, `demo/ui/cho_man.js`; số tạm ở `THM.CF` và `KC.CF.giamBuon`, `banBuon`.
+
+- **Người buôn bỏ vốn:** mua rẻ hơn giá lẻ 15 %, chở, bán theo 95 % giá lẻ nơi đến; chỉ buôn tới mức đủ tiền; gặp cướp thì mất cả hàng lẫn vốn.
+- **Mua lô:** ở thành (T1, T2), từ 10 món hoặc 1.000 bạc, rẻ hơn 10–25 % theo quan hệ với thương nhân ở đó, không dưới 0,85 × sỉ. Hàng hiếm, kỳ trân không bán lô. NPC mua đủ một lô ở thành cũng được giá lô.
+- **Đặt hàng:** ở thành, trấn; cọc 20 %, giá chốt lúc đặt; tháng sau trở đi có hàng thì báo tin, trả nốt thì nhận. 6 tháng không có hàng: hoàn cọc. Tới hàng mà 2 tháng không nhận, hoặc tự huỷ: mất cọc. Nhiều đơn một món thì xếp theo cọc, giá, quan hệ, cảnh giới, tháng đã chờ. NPC kẹt mà chợ quanh không có món thì tự cân nhắc đặt (`tm_dat`).
+- **Ký gửi:** đặt giá không quá giá chợ thì bán dần theo nhu cầu nơi đó, phí 5 %; hàng bán ra nằm lên kệ.
+- **Màn chợ:** nút «Xem chợ» ở chợ phường và chợ; lọc dải, độ hiếm; nhãn Dư / Cân bằng / Khan, giá, xu hướng 3 tháng, đường thông.
+- **Khác thiết kế:** đơn «đặt hàng» cũ khi nơi thiếu hàng (`tinh_hinh.js`) vẫn còn, chạy song song. Thương đoàn thành tổ chức riêng chưa làm (cùng `180`). Đơn của thế lực chưa có.
+- **Đo làng 12, 36 tháng:** người buôn chở 84 đơn vị, lãi 1.227 bạc; NPC đặt 40 đơn, nhận 36; bạc trung bình người buôn 492.

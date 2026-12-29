@@ -1731,3 +1731,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 202 §17: nguyên liệu lưu lẻ tới từng món, công thức / việc / thưởng số riêng; sửa kho làng âm làm lệch nạp lưu.
 - [x] 200 §17: đầu ra kho món hiếm — đấu giá, thưởng, người chơi đổi cống hiến; kho đo thấy gần trống, chưa chỉnh nguồn.
 - [x] Trận 3D: xem mẫu miễn phí Hydro Blink (BluSky), ghi cách dựng dải khí lớn vào tools/thu/goc3d/KINH-NGHIEM.md; chưa dựng chiêu.
+- [x] 200 T6: người buôn bỏ vốn, mua lô, đặt hàng, ký gửi, màn chợ (thuong_mai.js, cho_man.js); cảnh thử tm_cho.

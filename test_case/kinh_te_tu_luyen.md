@@ -347,3 +347,18 @@ Cách chạy: `node tools/test/ca.js khodau '?dd=1' 0`; cảnh thử `kc_doi`, `
 | Người chơi ra giá cao nhất | Trả bạc, nhận món, ngân khố thu trừ phí | ✅ ca |
 | Màn kho: đổi món bằng cống hiến | Trừ điểm, tốn một suất; thiếu điểm hoặc hết suất thì khoá | ✅ ca · ⬜ bấm trên màn |
 | Xong việc cho thế lực khá giả | Được thưởng một món trong kho | ✅ ca · ⬜ chơi thật (kho thường trống) |
+
+## Thương mại T6 (200 §18, 2026-12-29)
+
+Cách chạy: `node tools/test/ca.js thuongmai '?dd=1' 0`; cảnh thử `tm_cho`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Mua lô ở thành | Rẻ hơn mua lẻ; mua rồi bán ngay tại chỗ không lãi | ✅ ca và trên màn |
+| Mua dưới 10 món theo giá lô, hoặc ở thôn | Không được | ✅ ca |
+| Đặt hàng, sang tháng | Trừ cọc 20 %; hàng tới có thư; nhận thì trả nốt | ✅ ca · đặt đã bấm trên màn, chưa bấm «Nhận» |
+| Quá 6 tháng không có hàng | Hoàn cọc | ✅ ca |
+| Hàng tới mà không nhận | Mất cọc, hàng ở lại chợ | ✅ ca |
+| Ký gửi giá bằng giá chợ / đắt hơn | Bán dần, thu sau phí / không ai mua | ✅ ca · gửi đã bấm trên màn |
+| Người buôn hết vốn | Không đi chuyến | ✅ ca |
+| Điện thoại | Màn chợ không vỡ | ⬜ |
