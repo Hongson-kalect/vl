@@ -40,7 +40,7 @@
 **Phòng thủ** (mỗi nơi có thế lực giữ, 0–100):
 - Bắt đầu 40; giảm 2 mỗi tháng.
 - Tăng nhờ việc tuần canh và sửa thành (sửa thành tốn khoáng trong kho).
-- Tác dụng: từ 60 trở lên thổ phỉ quanh đó không làm tắc đường; càng cao càng khó bị giành điểm tài nguyên; dưới 20 dễ bị cướp ngân khố (mất tối đa một tháng chi).
+- Tác dụng: từ 60 trở lên thổ phỉ quanh đó không làm tắc đường; càng cao càng khó bị giành điểm tài nguyên. Cướp ngân khố khi phòng thủ thấp: để sau.
 
 ### 4.2 Việc nào được gì
 
@@ -63,7 +63,7 @@ Việc không thành thì không được gì và không trả công (đang có)
 - Số việc = phần còn thiếu ÷ tác dụng một việc, **không quá số suất đang có** và không quá tiền ngân khố đủ trả.
 - Không thiếu gì thì không đăng. Thế lực tham đăng ít, thế lực lo cho dân đăng nhiều tuần tra.
 - Người chơi thấy trên bảng: ai đăng, để làm gì («phái A cần sửa thành»).
-- Nơi **không chủ**: giữ một bảng nhỏ (tối đa 4 suất) do quỹ trả, chỉ có việc an ninh.
+- **[CHỐT]** Nơi **không chủ** có một «chủ» trừu tượng là **sức mua của chính nơi đó**: tiền bán lẻ ở đó vào sổ riêng của nơi, sổ này trả người bán và trả việc (chỉ việc an ninh). Cuối tháng phần dư chia đều cho các thế lực, sạp có mặt ở đó; không có ai thì giữ lại trong sổ. Bản thử Đại Dực hiện chỉ có 1 nơi như vậy trong 19 nơi, và không đổi chủ trong 36 tháng đo.
 
 ### 4.4 Chuỗi nhân quả để kiểm
 
@@ -98,5 +98,5 @@ Cổng chung: người kẹt bình cảnh không tăng so với hiện tại; t�
 ## 7. Cần chốt
 
 1. Một nửa tiền nuôi người là tiền ăn: được không, hay lương là khoản **thêm**?
-2. Nơi không chủ có bảng nhỏ do quỹ trả: giữ hay bỏ?
-3. Phòng thủ thấp bị cướp ngân khố: có làm ở đợt này không, hay chỉ ảnh hưởng phỉ và giành điểm?
+2. ~~Nơi không chủ~~: đã chốt ở §4.3.
+3. ~~Cướp ngân khố khi phòng thủ thấp~~: **để sau**. Đợt này phòng thủ chỉ tác dụng lên thổ phỉ và việc giành điểm.
