@@ -19,6 +19,7 @@
     "thue.khoa.het_suat": "Tháng này nơi đây đã đủ người làm",
     "bang.hai.can": "nộp {so} dược liệu, đang có {co}",
     "qt.cho": "Nơi này không đủ bạc, bạn bán thẳng cho thị trường: +{bac} bạc.",
+  "qt.day": "Không ai mua thêm món này lúc này.",
   "qt.het": "Nơi này hết bạc mua hàng.",
     "qt.thieu": "Nơi này không đủ bạc, chỉ trả được {bac}.",
     "bang.hai.thieu": "Việc «{viec}» cần nộp {so} dược liệu, bạn mới có {co}. Ra bãi hái thêm.",

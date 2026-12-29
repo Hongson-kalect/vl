@@ -526,6 +526,11 @@ const CA = {
     const b = Q.ban(n, re, 2, 1000), tran = Math.floor(Q.CF.mua * KTL.si(re)) * 2; y('nơi hết tiền: thị trường mua, hàng vào kho chung, không lên kệ', b === tran && S.quyTT === 500 - b && S.chung[re] === 2 && !(S.kho[n] || {})[re] && tong() === 0, [b, tran, S.quyTT]);
     lai(); Q.gom(); S.kho = {}; S.chung = {}; S.quyTT = 0; het(); y('cả hai hết tiền thì không bán được, hàng không đi đâu', Q.ban(n, re, 2, 10) === 0 && !S.chung[re]);
     lai(); Q.gom(); S.quyTT = 500; const v0 = Q.tra(n, 50); het(); y('nơi có chủ hết tiền thì quỹ không trả thay', Q.tra(n, 50) === 0 && S.quyTT === 500, [v0, S.quyTT]);
+    lai(); Q.gom(); S.kho = {}; S.quyTT = 1e6; het(); const tr = K.tran(re);
+    S.chung = {}; const g0 = Q.cho(re, 1, 1e6); S.chung = { [re]: tr - 1 }; const g1 = Q.cho(re, 1, 1e6); y('kho gần đầy thì thị trường trả giá thấp hơn', g1 > 0 && g1 < g0, [g0, g1, tr]);
+    S.chung = { [re]: tr }; const q1 = S.quyTT; y('kho đầy trần thì thị trường không mua', Q.cho(re, 3, 1e6) === 0 && S.quyTT === q1 && S.chung[re] === tr);
+    S.chung = { [re]: tr - 2 }; const g2 = Q.cho(re, 5, 1e6); y('còn chỗ bao nhiêu thì mua bấy nhiêu', g2 > 0 && Q.daBan === 2 && S.chung[re] === tr, [Q.daBan]);
+    S.chung = { [re]: tr - 2 }; S.node = n; S.tui = { [NL[re].t]: 5 }; SH.ban(); y('người chơi bán quá chỗ trống thì giữ lại phần dư', S.tui[NL[re].t] === 3, [S.tui[NL[re].t]]);
     lai(); const k0 = tong(); C.nhap(n, re, 100, null, true); y('hàng đã trả tiền rồi thì không thế lực nào bị trừ thêm', tong() === k0);
     lai(); Q.gom(); S.node = n; S.tui = { [NL[re].t]: 3 }; S.chung = {}; S.quyTT = 500; het(); const bn = S.bac, r = SH.ban();
     y('người chơi bán khi nơi hết tiền: thị trường trả, hàng vào kho chung', r > 0 && S.bac - bn === r && S.chung[re] === 3 && !S.tui[NL[re].t], [r, S.chung[re]]);

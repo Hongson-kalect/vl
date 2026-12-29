@@ -9,7 +9,7 @@
 if (typeof NPCS === 'undefined' || !window.STL || !window.SHU || !window.GV || !window.TH) return;
 if (/[?&]qt=0/.test(location.search)) return;
 
-const CF = { mua: 0.8 /* thị trường thu của người bán: 0,8 giá sỉ (200 §11) */, von: 8000 /* vốn đầu của quỹ (200 §11) */, giu: 1 /* mua hàng, trả việc chỉ tiêu phần trên ngần này tháng chi, để lương người trong môn vẫn đủ */, du: 3 /* ngân khố đủ ngần này tháng chi thì bảng việc đủ suất, đủ thù lao */, suatMin: 0.25, traMin: 0.6 };
+const CF = { giam: 0.5 /* kho đầy thì giá thu giảm tới ngần này */, mua: 0.8 /* thị trường thu của người bán: 0,8 giá sỉ (200 §11) */, von: 8000 /* vốn đầu của quỹ (200 §11) */, giu: 1 /* mua hàng, trả việc chỉ tiêu phần trên ngần này tháng chi, để lương người trong môn vẫn đủ */, du: 3 /* ngân khố đủ ngần này tháng chi thì bảng việc đủ suất, đủ thù lao */, suatMin: 0.25, traMin: 0.6 };
 const QT = window.QT = { CF, dem: {} };
 const dem = (k, n) => { QT.dem[k] = (QT.dem[k] || 0) + (n || 1); };
 const gom = () => {
@@ -33,17 +33,23 @@ QT.tra = (n, v) => {
 };
 QT.coBan = n => { gom(); return (QT.chu(n).length ? tongDu(n) : S.quyTT) >= 1; };
 // ---- bán hàng: nơi đủ tiền thì nơi mua; không thì người bán bán thẳng cho thị trường, hàng vào kho chung ----
-const giaCho = (id, so, g) => Math.min(Math.round(g), Math.floor(CF.mua * (window.KTL ? KTL.si(id) : GV.goc(id))) * so);
-QT.cho = (id, so, g) => {
-  gom(); if (!window.KC || !KC.vaoDuoc(id)) return 0;
-  const v = giaCho(id, so, g); if (!(v >= 1) || S.quyTT < v) return 0;
-  S.quyTT -= v; KC.vao(id, so); dem('cho_mua', so); dem('cho_bac', v); return v;
+// thị trường biết mức cần (201 §5): kho món đó đầy trần thì không mua; càng đầy giá thu càng thấp
+QT.donGia = id => {
+  const t = KC.tran(id), ton = (S.chung || {})[id] || 0; if (!(ton < t)) return 0;
+  return CF.mua * (window.KTL ? KTL.si(id) : GV.goc(id)) * (1 - CF.giam * ton / t);
+};
+QT.cho = (id, so, g) => {   // QT.daBan: số món thật sự được mua
+  QT.daBan = 0; gom(); if (!window.KC || !KC.vaoDuoc(id) || !(so > 0)) return 0;
+  const gia = QT.donGia(id), m = Math.min(so, KC.tran(id) - ((S.chung || {})[id] || 0));
+  if (!(gia > 0) || !(m > 0)) { dem('cho_day', so); return 0; }
+  const v = Math.min(Math.round(g * m / so), Math.floor(gia * m)); if (!(v >= 1) || S.quyTT < v) return 0;
+  S.quyTT -= v; KC.vao(id, m); QT.daBan = m; dem('cho_mua', m); dem('cho_bac', v); return v;
 };
 QT.ban = (n, id, so, g, p) => {
-  g = Math.round(g); if (!(g > 0)) return 0;
+  QT.daBan = 0; g = Math.round(g); if (!(g > 0)) return 0;
   const mx = window.CHD ? CHD.max(n, id) : 0;
-  if (mx > 0 && (((S.kho || {})[n] || {})[id] || 0) + so <= mx && QT.coViec(n, g)) { QT.tra(n, g); CHD.nhap(n, id, so, p); return g; }
-  if (window.CHD && !(mx > 0) && CHD.mua(n, id, so, g, p)) return g;   // nơi không bày được: một thế lực mua vào kho, trả đúng một lần
+  if (mx > 0 && (((S.kho || {})[n] || {})[id] || 0) + so <= mx && QT.coViec(n, g)) { QT.tra(n, g); CHD.nhap(n, id, so, p); QT.daBan = so; return g; }
+  if (window.CHD && !(mx > 0) && CHD.mua(n, id, so, g, p)) { QT.daBan = so; return g; }   // nơi không bày được: một thế lực mua vào kho, trả đúng một lần
   return QT.cho(id, so, g);
 };
 // ---- bảng việc ----
@@ -70,10 +76,11 @@ if (window.SH && SH.ban) { const b0 = SH.ban; SH.ban = function () {
   for (const t in tui) {
     const so = tui[t] - (S.tui[t] || 0); if (!(so > 0)) continue;
     const id = GV.idTheoTen(t), v = id ? QT.cho(id, so, (window.KTE ? KTE.thuMua(t) : 0) * so) : 0;
-    if (v) tong += v; else { S.tui[t] = tui[t]; giu += so; }
+    const con = so - (v ? QT.daBan : 0); tong += v;
+    if (con > 0) { S.tui[t] = (S.tui[t] || 0) + con; giu += con; }
   }
   S.bac += tong;
-  log(tong ? LOI.t('qt.cho', { bac: tong }) : LOI.t('qt.het'), tong && !giu ? 'm' : 'b');
+  log(tong ? LOI.t('qt.cho', { bac: tong }) : LOI.t('qt.day'), tong && !giu ? 'm' : 'b');
   return tong;
 }; }
 const t0 = TH.npcThang; TH.npcThang = function () { gom(); QT.thua(); return t0.apply(this, arguments); };

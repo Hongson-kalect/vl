@@ -262,3 +262,13 @@ Cách chạy: `node tools/test/ca.js qtban ?dd=1 0`. Thay mục «quỹ bù» �
 | Thế lực và quỹ đều hết tiền | Không bán được, giữ hàng | ✅ |
 
 Lỗi đã biết: ca `dot23` (trần hàng ở chợ) trượt 5 mục từ trước T3, chưa sửa.
+
+## 201 V0: thị trường biết từ chối (2026-12-29)
+
+Cách chạy: `node tools/test/ca.js qtban ?dd=1 0`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Bán món mà kho gần đầy | Giá thấp hơn lúc kho rỗng | ✅ |
+| Bán món đã đầy trần | Không bán được | ✅; ⬜ chưa bấm trên màn |
+| Bán nhiều hơn chỗ trống | Mua phần còn chỗ, giữ lại phần dư | ✅ |

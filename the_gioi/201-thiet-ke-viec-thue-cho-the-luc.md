@@ -100,3 +100,13 @@ Cổng chung: người kẹt bình cảnh không tăng so với hiện tại; t�
 1. Một nửa tiền nuôi người là tiền ăn: được không, hay lương là khoản **thêm**?
 2. ~~Nơi không chủ~~: đã chốt ở §4.3.
 3. ~~Cướp ngân khố khi phòng thủ thấp~~: **để sau**. Đợt này phòng thủ chỉ tác dụng lên thổ phỉ và việc giành điểm.
+
+## 8. V0 đã làm (2026-12-29)
+
+Thị trường không mua món đã đầy trần, giá thu giảm theo độ đầy, chỉ mua phần còn chỗ. Ba làng, tháng 13–36, trước → sau:
+- NPC bán được: 1.193 / 1.212 / 1.277 món → 1.116 / 1.192 / 1.136; bạc thu về 128.000–132.000 → 124.000–146.000.
+- Thị trường mua: 375–424 → 168–206 món.
+- Hàng hỏng vì vượt trần: 956–968 → 723–793. Phần còn lại chủ yếu là hàng dân làm dư (quỹ không mất tiền); chưa tách riêng được hàng mua bị hỏng, nên cổng «dưới 5 %» chưa đo được.
+- Người kẹt bình cảnh: 23,3 / 17,8 / 22,5 → 23,8 / 21,5 / 23,3 (xấu đi nhẹ ở một làng).
+- Quỹ vẫn mỏng (10–82 bạc).
+
