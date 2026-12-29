@@ -254,3 +254,15 @@ Người dùng: «Đao nên nặng hơn, do đó dồn lực và quán tính ph�
 - Dáng từ người thật giữ nguyên được; cái làm trận «thường dân» là người chỉ nhích vài chục phân, trúng đòn chỉ giật. Thêm lướt 17 m/s, nhảy gần 3 m, đánh bay 4 đến 7 m là đổi hẳn chất mà không cần động tác mới.
 - Đòn nhanh hơn thì đỡ phải cắt ngang được lúc thu đòn, không thì không ai kịp đỡ.
 - Sửa bằng script: đừng chèn `//` vào giữa dòng còn lệnh phía sau (đã làm hai người đứng yên cả trận, cú pháp vẫn đúng nên `node --check` không báo). Đổi máy trận xong phải đếm số lần trúng của cả hai loại vũ khí.
+
+## Dải khí lớn quanh người: học từ mẫu Hydro Blink (2026-12-29)
+
+Nguồn: bản mẫu miễn phí của BluSky Studio (itch.io, được dùng thương mại, không bán lại). Chỉ đọc cách làm, không đưa file của họ vào repo. Chưa dựng chiêu nào từ đây.
+
+- **Là một tấm lưới cong dựng sẵn, không phải hạt.** Lưới 8.381 đỉnh, 16.128 tam giác, chạy theo cung chém; mỗi đỉnh nhớ vị trí lưỡi kiếm, hướng lưỡi và khung nó «sinh ra», nên dải mọc dần theo lưỡi kiếm.
+- **Vẽ ba lớp chồng cùng một lưới:** lớp màng mờ bẻ cong nền phía sau; lớp nét tối mảnh; lớp mép sáng và sợi. Nét tối cạnh mép sáng làm dải nổi khối mà không cần chói.
+- **Dải rời khỏi lưỡi rồi sống tiếp:** khoảng 5 khung đầu bung từ lưỡi kiếm ra vòng cung chuẩn, sau đó phồng nhẹ và gợn chậm.
+- **Tan bằng cách rách,** không phải mờ đều: khoảng 78 điểm thủng loang dần cộng nhiễu ăn mòn mép, bắt đầu từ khoảng nửa đời.
+- **Nhịp ở 60 khung/giây:** cả chiêu 98 khung (1,6 s). Dải hiện từ khung 3, sáng nhất ở đầu, giảm sáng từ khoảng khung 37.
+- **Phần nặng:** nhiễu tính lại nhiều tầng cho từng điểm ảnh, nhân ba lớp, thêm đọc lại ảnh nền. Bản cho điện thoại: đọc nhiễu từ một ảnh dựng sẵn, gộp còn một hoặc hai lớp, bỏ bẻ cong nền (đây là suy từ mã, chưa đo).
+- **Áp vào trận:** đã có mốc lưỡi kiếm 1/120 s trong `goc_hieu_ung.js`, dựng lưới từ chính các mốc đó, không cần lưới làm sẵn; vệt mảnh hiện nay giữ cho đòn thường, dải lớn dành cho chiêu.
