@@ -1707,3 +1707,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 200 T1: kho chung + kệ + vùng + bậc nơi (demo/he/kho_chung.js, ca khochung). Đo: kẹt 31→26 / 39→34; kệ +40 %. Kế: T2 giá vùng, độ thông đường.
 - [x] 200 T1 siết kệ: bậc nơi cần 6 võ giả, dải 3+ mỗi món 1. Kệ về gần mức cũ (+5–7 %); kẹt: làng 31 còn giảm (39→35), làng 12 không (31→33). Chưa làm T2.
 - [x] 200 T2: giá vùng theo tháng, độ thông đường (thổ phỉ, an ninh, xa), người buôn. Cắt đường giá ×1,33 sau 2 tháng. Kế: T3 quỹ kho.
+- [ ] 200 (2026-12-29): viết lại — thị trường bán sỉ cho thế lực, kho và quyền người đứng đầu, thương nhân, công pháp quay lại chợ; người dùng đem đi phản biện. T3+ chờ.
