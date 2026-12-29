@@ -53,7 +53,7 @@
   };
   BHN.thang = () => { for (const p of NPCS) { if (p.vo || p.chet || (p.bt || 0) > 0) continue; BHN.npcDang(p); } BHN.xet(); };
   // ----- người chơi -----
-  BHN.mua = (id, nut) => { nut = nut || S.node; const g = GV.gia(id, nut), o = (S.kho || {})[nut]; if (!o || !o[id] || S.bac < g) return false; S.bac -= g; GV.chim += g; o[id]--; if (!o[id]) delete o[id]; themVat(NL[id].t, 1); dem('ng_mua'); return true; };
+  BHN.mua = (id, nut) => { nut = nut || S.node; const g = GV.gia(id, nut), o = (S.kho || {})[nut]; if (!o || !o[id] || S.bac < g) return false; S.bac -= g; if (window.QT) QT.thu(nut, g); else GV.chim += g; o[id]--; if (!o[id]) delete o[id]; themVat(NL[id].t, 1); dem('ng_mua'); return true; };
   BHN.dangNg = (ten, nguong) => { const id = GV.idTheoTen(ten); return id ? !!BHN.dang('ng', id, nguong, S.node, S.bac) : false; };
   BHN.dongY = tid => { const e = bang().find(z => z.id === tid); if (!e || !e.chao) return false; const q = NPCS[e.chao.ai]; if (!q || S.bac < e.chao.gia || (!co(q, NL[e.vat].t) && !nguonHo(q, e.vat))) { e.chao = null; return false; } if (!giao(e, q, e.chao.gia)) { e.chao = null; return false; } S.bang = bang().filter(z => !z.xong); return true; };
   BHN.traGia = tid => { const e = bang().find(z => z.id === tid); if (!e || !e.chao || e.tra) return false; const q = NPCS[e.chao.ai], g = Math.round(e.chao.gia * (1 - CF.tra)); e.tra = true;

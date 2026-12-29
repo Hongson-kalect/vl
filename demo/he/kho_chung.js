@@ -109,9 +109,10 @@ KC.buon = () => {
     if (!best) continue;
     const phi = coPhi(best.den) || coPhi(p.node), L = CN.L(p);
     if (!(CN.xet(p, 'kc_buon', { g: Math.round(best.lai), nguy: L * CF.nguyCuop * (phi ? CF.cuop : 0.01), khoa: best.id }).diem > 0)) continue;
+    if (window.QT && !QT.coBan(best.den)) continue;
     p.kbT = TH.idx(); tu[best.id] -= best.sl; if (!tu[best.id]) delete tu[best.id];
     if (phi && rk('cuop', p.id) < CF.cuop) { dem('buon_mat', best.sl); continue; }
-    lay(best.den, best.id, best.sl); p.bac = (p.bac || 0) + Math.round(best.lai); dem('buon', best.sl); dem('buon_lai', Math.round(best.lai));
+    lay(best.den, best.id, best.sl); p.bac = (p.bac || 0) + (window.QT ? QT.tra(best.den, Math.round(best.lai)) : Math.round(best.lai)); dem('buon', best.sl); dem('buon_lai', Math.round(best.lai));
   }
 };
 // ---- chia ----

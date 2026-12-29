@@ -219,3 +219,17 @@ Cách chạy: `node tools/test/ca.js khaihiem ?dd=1 0`, `tatdinh`, `luunap`.
 | Chơi vài tháng rồi xem chợ | Hàng hiếm nhiều hơn trước | ⬜ chưa bấm trên màn |
 
 Lỗi đã biết: thế lực nghèo ít khi cử được người; còn khoảng 12 lần mỗi năm bán rồi mua lại.
+
+## Bước T4: sổ bạc (2026-12-29)
+
+Cách chạy: `node tools/test/ca.js sobac ?dd=1 0`, `tatdinh`, `luunap`.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Mua hàng ở một nơi | Bạc về ngân khố thế lực giữ nơi | ✅ ca sobac |
+| Bán hàng | Ngân khố trả đúng số nhận, không sinh bạc | ✅ |
+| Nơi hết bạc, người chơi bấm bán ở cửa hàng | Không mất hàng, có dòng báo | ✅ ca; ⬜ chưa bấm trên màn |
+| Ngân khố mỏng | Bảng việc ít việc, thù lao thấp; chỉ còn một tháng chi thì ngừng | ✅ |
+| Người chết còn bạc | Về ngân khố | ✅ |
+
+Lỗi đã biết: quỹ gần rỗng tới khi có mua sỉ (T5); nơi nghèo nhiều lúc không mua hàng của NPC.

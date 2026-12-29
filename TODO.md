@@ -1712,3 +1712,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [ ] 200 (2026-12-29) chốt: vũ khí, pháp bảo bán lại được; bảng việc do ngân khố thế lực trả (đo ở T4).
 - [ ] 200 (2026-12-29): vá theo phản biện thứ ba — luật không mua đi bán lại cùng tháng, hàng tự khai thác vào kho trước, hạch toán cọc, đo ngân khố từng thế lực (đề xuất).
 - [x] 200 T3: thế lực cử người lấy hàng hiếm (khai_hiem.js), NPC giữ món cần, KC.canDung. Bán rồi mua lại giảm còn khoảng một nửa. Kế: T4 sổ bạc.
+- [x] 200 T4: sổ bạc (so_bac.js): mua bán, bảng việc đi qua ngân khố, không sinh bạc; việc công giảm ~1/3, quỹ rỗng tới T5. Kế: T5 kho thế lực, mua sỉ.

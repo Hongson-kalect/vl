@@ -32,7 +32,7 @@
   BNH.danNpc = p => {
     if (p.nac < CF.dan.nac0 || (p.dan && p.dan.den >= idx())) return;
     const gia = KTE.gia('dan_hoi_hp', dai(p.nac)) * CF.dan.gia; if ((p.bac || 0) < luong(p) * CF.dan.nguong + gia + (window.GC ? GC.giu(p) : 0)) return;
-    p.bac -= gia; GV.chim += gia; p.dan = { den: idx() + 1, he: CF.dan.he }; dem('dan');
+    p.bac -= gia; if (window.QT) QT.thu(p.node, gia); else GV.chim += gia; p.dan = { den: idx() + 1, he: CF.dan.he }; dem('dan');
   };
   const tu0 = DP.tuBuoi; DP.tuBuoi = (nac, ai) => { const r = tu0(nac, ai); return ai && ai.dan && ai.dan.den >= idx() ? r * (1 + ai.dan.he) : r; };
   BNH.thang = () => { for (const p of NPCS) { if (p.vo || p.chet || (p.bt || 0) > 0) continue; if (BNH.khoa(p)) BNH.muaDung(p); BNH.danNpc(p); } };

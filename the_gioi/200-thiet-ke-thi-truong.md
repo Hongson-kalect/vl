@@ -1,6 +1,6 @@
 # 200 — Thị trường: hàng từ đâu, qua tay ai, giá bao nhiêu (nền thế giới)
 
-Cập nhật 2026-12-29 (đã gộp hai bản phản biện). **Đã code:** T1, T2, T3 (§2, §15). **Phần còn lại chưa code.** Mọi số **tạm**. Làm trước đất riêng (`198`/`199`). Các bản trước còn trong lịch sử git.
+Cập nhật 2026-12-29 (đã gộp hai bản phản biện). **Đã code:** T1–T4 (§2, §15). **Phần còn lại chưa code.** Mọi số **tạm**. Làm trước đất riêng (`198`/`199`). Các bản trước còn trong lịch sử git.
 
 ## 0. Cách đọc (cho người phản biện)
 
@@ -32,6 +32,7 @@ Cập nhật 2026-12-29 (đã gộp hai bản phản biện). **Đã code:** T1,
 | Đường thông (T2) | Giảm theo số bước tới thành trấn lớn, khi từ 7 thổ phỉ tụ quanh nơi, khi loạn. Game chưa có chiến tranh, phong toả đường |
 | Người buôn (T2) | NPC thương nhân (6 người) chở hàng sang nơi đắt hơn. **Lãi đang tự sinh bạc** |
 | NPC bán thu hoạch | Đi hái, đào, săn được món nào **bán sạch ngay**, kể cả món họ đang cần. Bạc tự sinh |
+| Dòng bạc (T4) | Mua ở đâu, bạc về ngân khố thế lực giữ nơi; bán hàng và việc công do ngân khố trả, chỉ tiêu phần trên một tháng chi; quỹ gom phí lẻ và bù khi thiếu; bạc người chết về ngân khố |
 | Săn thú | Săn thú thường chỉ lấy thịt. NPC săn yêu thú để lấy nguyên liệu thì được đúng món của điểm đó |
 | Nguồn hiếm (T3) | Thế lực giữ điểm có món hiếm cử người đi lấy, ngân khố trả công. NPC giữ món hợp 3 nấc tới và món ngộ của công pháp đang tu, chỉ bán phần thừa |
 | Kho thế lực | Chỉ là **giá trị quy ra bạc theo dải**, không giữ từng món. Đổ vào từ điểm đang giữ, thiếu thì mua bằng ngân khố (dải 3 có hạn mức). Môn nhỏ chỉ tới dải 2 |
@@ -263,7 +264,7 @@ Ba con số tách nhau:
 | T1 | Kho chung, vùng, chia lên kệ | Kẹt vì không có hàng giảm; hàng không phình | xong |
 | T2 | Giá vùng, đường thông, người buôn | Cắt đường thì giá lên trong 2 tháng | xong |
 | T3 | Nguồn hàng hiếm; NPC giữ món cần; đếm ba loại nhu cầu từng món | Hàng hiếm đủ để chia; NPC không bán rồi mua lại | xong (đếm mới có «cần dùng»; hai số kia theo kho thế lực ở T5) |
-| T4 | Sổ bạc: quỹ, bảng tiền, cọc, bạc người chết, bảng việc trả bằng ngân khố thế lực | Không bạc tự sinh ở mua bán; không thế lực nào tắt hẳn bảng việc; phá bình cảnh không chậm đi | chưa |
+| T4 | Sổ bạc: quỹ, bảng tiền, cọc, bạc người chết, bảng việc trả bằng ngân khố thế lực | Không bạc tự sinh ở mua bán; không thế lực nào tắt hẳn bảng việc; phá bình cảnh không chậm đi | xong (cọc làm cùng đơn đặt ở T6) |
 | T5 | Kho thế lực, mua sỉ, giá hai tầng, quyền người đứng đầu | Ế thì rẻ, khan thì đắt; thế lực yếu vẫn có hàng; không in tiền được bằng mua đi bán lại | chưa |
 | T6 | Thương nhân bỏ vốn, mua lô, đặt hàng, ký gửi, màn chợ | Người chơi bấm thử được từ cảnh trong `thu.html` | chưa |
 | T7 | Sách, vũ khí, pháp bảo quay lại chợ; gộp đấu giá | Sách không bị nhân bản | chưa |
@@ -372,4 +373,15 @@ Ba làng, tháng 25–36, mỗi năm, trước → sau:
 - Thế lực bỏ chuyến vì ngân khố thiếu: 16–25 lần.
 
 Chưa làm: hàng thu kèm khi tuần tra, vào bí cảnh.
+
+### A7. Sau T4 (2026-12-29)
+
+Ba làng, tháng 13–36, tắt sổ bạc → bật:
+- Bảng việc: khoảng 1.000 → 650 việc mỗi năm (ngân khố mỏng thì bớt suất, bớt thù lao).
+- Ngân khố cả thế giới ở tháng 36: khoảng 278.000 → 130.000. Số lần thế lực thiếu tiền chi: 127 ở cả hai, nên không ai bị hao người thêm.
+- Bạc NPC đang cầm: 70.000–84.000 → 52.000–56.000.
+- Số tháng·nơi bảng việc hết tiền: 7–9 % → 6–10 %. Người kẹt bình cảnh: 25–27 → 25–26.
+- Quỹ thị trường gần như rỗng (0–12 bạc): chưa có ai trả vào ngoài phí lẻ; thế lực mua sỉ ở T5 mới đổ vào. Vì vậy nơi hết ngân khố thì người bán nhận ít hoặc không bán được (khoảng 2.700–3.000 lần trong 36 tháng).
+
+Đo đầu tiên chưa giữ lại phần chi: triều đình từ hơn 110.000 xuống còn khoảng 500 bạc.
 

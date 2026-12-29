@@ -488,6 +488,25 @@ const CA = {
     p.hc = 0; S.tag.push('an_than'); kv(); y('… ẩn thân thì không ai hay', p.hc === 0); TG.khoiPhuc(m0);
   },
   // Kho chung (200, bước T1): hàng thừa vào kho, chia về kệ theo cầu; bậc nơi mở hàng dải cao; vùng = đất thế lực
+  sobac(search, i) {
+    napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
+    const Q = G('window.QT'); y('có sổ bạc', !!Q); if (!Q) return;
+    sauThang(2); const m0 = TG.chup(), lai = () => TG.khoiPhuc(m0);
+    const tl = k => STL.so(k).bac, n = TN.diem.map(d => d.n).find(x => Q.chu(x).length), k = Q.chu(n)[0];
+    const tong = () => Q.chu(n).reduce((a, x) => a + tl(x), 0), het = () => Q.chu(n).forEach(x => { STL.so(x).bac = 0; });
+    lai(); Q.gom(); const a0 = tl(k); Q.thu(n, 500); y('mua ở một nơi: bạc về ngân khố thế lực giữ nơi', tl(k) - a0 === 500, [tl(k) - a0]);
+    lai(); Q.gom(); STL.so(k).bac = 1000 + Q.CF.giu * (STL.so(k).m || 0); const q0 = S.quyTT, t0 = tong(), r = Q.tra(n, 300); y('bán hàng: ngân khố trả, không sinh bạc', r === 300 && t0 - tong() === 300 && S.quyTT === q0, [r, t0 - tong()]);
+    lai(); Q.gom(); het(); S.quyTT = 100; const r2 = Q.tra(n, 300); y('ngân khố cạn thì quỹ bù, chỉ trả tới đâu có tới đó', r2 === 100 && S.quyTT === 0, [r2, S.quyTT]);
+    lai(); Q.gom(); het(); S.quyTT = 0; y('cả hai cạn thì không mua được', Q.tra(n, 300) === 0 && !Q.coBan(n));
+    lai(); Q.gom(); het(); S.quyTT = 0; Q.chu(n).forEach(x => { STL.so(x).bac = Math.round((STL.so(x).m || 0) * Q.CF.giu); }); y('ngân khố chỉ còn mức giữ lại thì không mua, không trả việc', Q.tra(n, 50) === 0 && Q.traViec(n, 50) === 0 && !Q.coViec(n, 50));
+    lai(); Q.gom(); S.quyTT = 1e6; const v0 = tong(); const r3 = Q.traViec(n, 200); y('việc công trả bằng ngân khố, không lấy quỹ', S.quyTT === 1e6 && v0 - tong() === r3, [r3, v0 - tong()]);
+    lai(); het(); const s0 = Q.heSuat(n), h0 = Q.heTra(n); Q.chu(n).forEach(x => { STL.so(x).bac = 1e6; }); y('ngân khố mỏng thì bớt việc, bớt thù lao', s0 === Q.CF.suatMin && h0 === Q.CF.traMin && Q.heSuat(n) === 1 && Q.heTra(n) === 1, [s0, h0]);
+    lai(); Q.gom(); S.node = n; const ten = TN.nl[Object.keys(TN.nl).find(x => TN.nl[x].h === 'pho_thong' && TN.nl[x].d === 1)].t; S.tui = { [ten]: 3 }; het(); S.quyTT = 0; const bn = S.bac, r4 = SH.ban(); y('người chơi bán khi nơi hết bạc: không mất hàng, không được tiền', r4 === 0 && S.bac === bn && S.tui[ten] === 3, [r4, S.bac - bn, S.tui[ten]]);
+    Q.chu(n).forEach(x => { STL.so(x).bac = 1e6; }); const t2 = tong(), b2 = S.bac, r5 = SH.ban(); y('người chơi bán được thì ngân khố trả đúng số nhận', r5 > 0 && S.bac - b2 === t2 - tong(), [r5, S.bac - b2, t2 - tong()]);
+    lai(); Q.gom(); const c0 = S.quyTT; GV.chim += 77; Q.gom(); y('phí lẻ gom vào quỹ', S.quyTT - c0 === 77, [S.quyTT - c0]);
+    lai(); const p = NPCS.find(q => q.k && !q.vo && !q.chet); p.chet = true; p.bac = 400; const b0 = tl(p.k); Q.thua(); y('bạc người chết về ngân khố', p.bac === 0 && tl(p.k) - b0 === 400, [p.bac, tl(p.k) - b0]);
+    lai(); const q = NPCS.find(z => !z.vo && !z.chet && z.node === n) || NPCS[0]; q.node = n; q.bac = 1e5; const kho = (S.kho[n] || (S.kho[n] = {})), id = Object.keys(TN.nl).find(x => TN.nl[x].h === 'pho_thong' && TN.nl[x].d === 1); kho[id] = 3; const t1 = tong() + q.bac; GV.mua(q, id, 1, n); y('NPC mua lẻ: tổng bạc người và ngân khố không đổi', tong() + q.bac === t1 && q.bac < 1e5, [t1 - tong() - q.bac]);
+  },
   khaihiem(search, i) {
     napVao(search == null ? '?dd=1' : search, +i || 0); AY.bom();
     const K = G('window.KHH'); y('có khai thác hàng hiếm', !!K); if (!K) return;

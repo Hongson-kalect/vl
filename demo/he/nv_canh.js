@@ -29,11 +29,11 @@
     q.quy = Math.min(CF.quyTran, q.quy + Math.max(0, c - q.chim)); q.chim = c; q.m = TH.idx(); q.da = {}; return q;
   };
   const chiNut = n => window.SHU && SHU.chi(n);
-  const coTien = (n, v) => Q().quy >= v || (window.STL && chiNut(n) && STL.so(chiNut(n)).bac >= v);
-  const chi = (n, v) => { const q = Q(), a = Math.min(q.quy, v); q.quy -= a; return a + (window.STL && chiNut(n) ? STL.lay(chiNut(n), v - a) : 0); };
+  const coTien = (n, v) => window.QT ? QT.coViec(n, v) : Q().quy >= v || (window.STL && chiNut(n) && STL.so(chiNut(n)).bac >= v);
+  const chi = (n, v) => { if (window.QT) return QT.traViec(n, v); const q = Q(), a = Math.min(q.quy, v); q.quy -= a; return a + (window.STL && chiNut(n) ? STL.lay(chiNut(n), v - a) : 0); };
   NVC.chi = chi; NVC.coTien = coTien;   // tinh_hinh.js: bảo kê trả cùng quỹ
-  const conSuat = n => { const t = (NODE[n] || {}).tier; return (dauThang().da[n] || 0) < (CF.suat[t] || CF.suat.khac); };
-  NVC.tien = (nac, k) => Math.round(GC.T(GC.dai(nac)) * CF.viec[k].tra);
+  const conSuat = n => { const t = (NODE[n] || {}).tier; return (dauThang().da[n] || 0) < Math.ceil((CF.suat[t] || CF.suat.khac) * (window.QT ? QT.heSuat(n) : 1)); };
+  NVC.tien = (nac, k, n) => Math.round(GC.T(GC.dai(nac)) * CF.viec[k].tra * (window.QT ? QT.heTra(n || S.node) : 1));
 
   CN.dangKyYT('viec_cong', { tinh: c => c.tien || 0, nhay: { tang: ['tham', 'co_hoi'], giam: ['phong_tung'] }, ghi: 'tiền công một việc (đã nhân khả năng xong)' });
   CN.dangKyYT('viec_nguy', { tinh: c => c.nguy || 0, nhay: { tang: ['nhat_gan', 'da_nghi'], giam: ['dung_cam', 'mo_cuong', 'hieu_thang'] }, ghi: 'nguy bị thương / mất mạng khi đi làm việc' });
@@ -44,7 +44,7 @@
     if (p.bt > 0 || !conSuat(p.node)) return;
     const d = dai(p), T = GC.T(d);
     const ds = Object.entries(CF.viec).filter(([, v]) => v.dai <= d).map(([k, v]) => {
-      const tien = Math.round(T * v.tra), phi = Math.round(T * (v.phi || 0));
+      const tien = Math.round(T * v.tra * (window.QT ? QT.heTra(p.node) : 1)), phi = Math.round(T * (v.phi || 0));
       if ((p.bac || 0) < phi + GC.giu(p) * (phi ? 1 : 0) || !coTien(p.node, tien) || (v.nop && !baiDuoc(p))) return { id: k, diem: null };
       return { id: k, diem: CN.xet(p, 'di_viec', { tien: tien * v.p - phi, nguy: T * (v.thuong * CF.nguyThuong + v.chet * CF.nguyMang), khoa: k }).diem };
     });
@@ -52,8 +52,8 @@
     const v = CF.viec[c.id], q = dauThang();
     q.da[p.node] = (q.da[p.node] || 0) + 1; NVC.dem[c.id] = (NVC.dem[c.id] || 0) + 1; p.viecThang = TH.idx();
     if (v.nop) TNKT.lay(baiDuoc(p));
-    if (v.phi) { const f = Math.round(T * v.phi); p.bac -= f; q.quy += f; }
-    if (rk('xong', p.id) < v.p) p.bac = (p.bac || 0) + chi(p.node, Math.round(T * v.tra));
+    if (v.phi) { const f = Math.round(T * v.phi); p.bac -= f; if (window.QT) QT.thu(p.node, f); else q.quy += f; }
+    if (rk('xong', p.id) < v.p) p.bac = (p.bac || 0) + chi(p.node, Math.round(T * v.tra * (window.QT ? QT.heTra(p.node) : 1)));
     const r = rk('hai', p.id);
     if (r < v.chet && window.KT && KT.choChet) { NVC.dem.chet = (NVC.dem.chet || 0) + 1; KT.choChet(p, 'viec'); }
     else if (r < v.chet + v.thuong) { p.bt = Math.max(p.bt || 0, CF.btThuong); NVC.dem.thuong = (NVC.dem.thuong || 0) + 1; }
@@ -81,7 +81,7 @@
     if (!coTien(S.node, tien)) { log('Người thuê ở đây hết tiền trả.', 'b'); return false; }
     if (v.dich && typeof ddHP === 'function' && !ddHP()) { log('Khí huyết dưới 50%: không nên liều.', 'b'); return false; }
     da.k[k] = 1; const q = dauThang(); q.da[S.node] = (q.da[S.node] || 0) + 1; S.viecThang = TH.idx();
-    if (phi) { S.bac -= phi; q.quy += phi; }
+    if (phi) { S.bac -= phi; if (window.QT) QT.thu(S.node, phi); else q.quy += phi; }
     if (v.nop) { let c = v.nop; const ds = []; for (const t of NVC.duoc()) { const n = Math.min(c, S.tui[t]); if (!n) break; themVat(t, -n); c -= n; ds.push(t + ' x' + n); } log(LOI.t('bang.hai.nop', { ds: ds.join(', ') }), 'm'); }
     let thang = true;
     if (v.dich) { const z = NVC.tran(k), r = battle(z.kho, z.ten, z.lv, { loai: z.loai }); thang = !!(r && r.win); }

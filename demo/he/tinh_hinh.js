@@ -79,7 +79,7 @@
   THI.sap = sap; THI.ng = () => ng(); THI.ghi = k => ghi(k); THI.da = k => da(k);   // lao_cs.js dùng chung
   THI.sapTien = () => sap().reduce((s, x) => s + x[1] * x[2], 0);
   VIEC.bay_sap = () => { const r = sap(), v = THI.sapTien(); if (!v) return log(t('sap.trong') + '.', 'b'); ghi('bay_sap'); r.forEach(([x, n]) => themVat(x, -n)); S.bac += v; if (SH.themLai) SH.themLai(v); dem('nc_sap'); log(t('sap.xong', { so: r.reduce((s, x) => s + x[1], 0), bac: v }), 'g'); };
-  const muaKho = (id, g) => { const k = kho(S.node); if (!(k[id] > 0) || S.bac < g) return false; k[id]--; if (!k[id]) delete k[id]; S.bac -= g; GV.chim += g; themVat(ten(id), 1); log(t('mua.xong', { vat: ten(id), bac: g }), 'g'); return true; };
+  const muaKho = (id, g) => { const k = kho(S.node); if (!(k[id] > 0) || S.bac < g) return false; k[id]--; if (!k[id]) delete k[id]; S.bac -= g; if (window.QT) QT.thu(S.node, g); else GV.chim += g; themVat(ten(id), 1); log(t('mua.xong', { vat: ten(id), bac: g }), 'g'); return true; };
   const hang = (ids, he, k) => ids.filter(id => kho(S.node)[id] > 0 && NL[id].d <= daiNg() + 1).map(id => { const g = Math.max(1, Math.round(GV.gia(id, S.node) * he)); return { ten: ten(id), phu: t('mua.phu', { dai: NL[id].d, bac: g, con: kho(S.node)[id] }), nut: t('mua.nut'), off: S.bac < g ? t('khoa.bac', { bac: g }) : '', run: () => { if (muaKho(id, g)) dem(k); } }; });
   VIEC.khach_xa = () => HDC.mo(() => ({ tit: t('xa.tit'), mo: t('xa.mo'), rong: t('xa.rong'), ds: hang(d().xa[S.node] || [], 1, 'nc_xa') }));
   VIEC.mua_quang = () => HDC.mo(() => ({ tit: t('mo.tit'), mo: t('mo.mo'), rong: t('mo.rong'), ds: hang(Object.keys(kho(S.node)).filter(id => NL[id].g === 'khoang'), CF.heMo, 'nc_mo') }));
@@ -87,7 +87,7 @@
   const nguon = (id, n) => { let b = null, v = 0; for (const m of Object.keys(S.kho || {})) if (m !== n && NODE[m] && (S.kho[m][id] || 0) > v) { v = S.kho[m][id]; b = m; } return b; };
   const layXa = (id, n) => { const m = nguon(id, n); if (!m) return null; if (!--S.kho[m][id]) delete S.kho[m][id]; return m; };
   const giaDat = id => Math.max(1, Math.round(GV.goc(id) * CF.heDat));
-  const datHang = (ai, id, n) => { const m = layXa(id, n); if (!m) return false; const g = giaDat(id), xa = DS.km(m, n) > 300 ? 2 : 1; ai.bac -= g; GV.chim += g; d().dat.push({ ai: ai === S ? 'nc' : ai.id, id, nut: n, t: idx() + xa }); return xa; };
+  const datHang = (ai, id, n) => { const m = layXa(id, n); if (!m) return false; const g = giaDat(id), xa = DS.km(m, n) > 300 ? 2 : 1; ai.bac -= g; if (window.QT) QT.thu(n, g); else GV.chim += g; d().dat.push({ ai: ai === S ? 'nc' : ai.id, id, nut: n, t: idx() + xa }); return xa; };
   const thieu = n => { const k = kho(n), r = new Set(); for (const m of Object.keys(S.kho || {})) if (m !== n) for (const id in S.kho[m]) if (S.kho[m][id] > 0 && !(k[id] > 0) && NL[id]) r.add(id); return [...r].sort(); };
   VIEC.dat_hang = () => HDC.mo(() => { const toi = d().dat.filter(o => o.ai === 'nc' && o.nut === S.node), can = window.KB && KB.canGiu ? KB.canGiu() : new Set();
     return { tit: t('dat.tit'), mo: t('dat.mo'), rong: t('dat.rong'), ds: toi.map(o => ({ ten: ten(o.id), phu: o.t <= idx() ? t('dat.toi') : t('dat.cho', { so: o.t - idx() }), nut: t('dat.lay'), off: o.t <= idx() ? '' : t('dat.chua'), run: () => { const i = d().dat.indexOf(o); if (i < 0) return; d().dat.splice(i, 1); themVat(ten(o.id), 1); dem('nc_lay'); log(t('dat.nhan', { vat: ten(o.id) }), 'g'); } }))
