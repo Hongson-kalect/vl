@@ -50,20 +50,21 @@ export const vatSF = ({ D0, dung, R, T, gop }) => {
   return { A, B };
 };
 // diễn người bị cạnh người đánh. nA đã giai(r) với r.cap; khungBi(id, ai, t) trả khung người bị
-import * as THREE from 'three';
+import { soiGuong } from './goc_nv.js'; import * as THREE from 'three';
 import { bam } from './goc_vo_nhat.js';
 const V3 = (...a) => new THREE.Vector3(...a);
 // quật xong nằm thế nào (không ghi là nằm ngửa). Dậy kiểu nào do người điều khiển chọn: DAY trong goc_nga.js
 export const NAM_BI = { vb_giat_vang: 'sap' };
 // đặt người bị ở giây t; H: gốc của đòn (x, z), s: chiều dài chân người đánh. Dùng tiếp khi người đánh đã xong đòn
 export function datBi(nB, id, H, s, t, khungBi) {
-  const g = nB.g, C = VAT[id], rB = khungBi(C.bi, nB.ai, t); g.position.set(0, 0, 0); g.quaternion.identity(); g.updateMatrixWorld(true); nB.kiem.visible = false; nB.giai(rB);
+  const g = nB.g, C = VAT[id], rB = khungBi(C.bi, nB.ai, t); rB.guong = nB.guongBi; g.position.set(0, 0, 0); g.quaternion.identity(); g.updateMatrixWorld(true); nB.kiem.visible = false; nB.giai(rB);
   g.quaternion.setFromAxisAngle(V3(0, 1, 0), Math.PI); g.position.set(H.x * s, 0, (H.z + C.D) * s); g.updateMatrixWorld(true);
 }
+export const gocCap = r => { const H = r.hong.clone().sub(r.cap.h0); if (r.guong) H.x = -H.x; return H; };
 export function dienCap(nA, nB, r, khungBi) {
   const X = r.cap, C = X && VAT[X.id]; if (!C) return false;
-  const H = X.goc || (X.goc = r.hong.clone().sub(X.h0)); datBi(nB, X.id, H, nA.daiChan, X.t, khungBi);
-  const goc = nA.giai; let co = false; for (const [k, ten, w] of [['R', 'Right', X.gr], ['L', 'Left', X.gl]]) if (C.bam[k] && w > .002) { const [x, o] = C.bam[k]; bam(nA, goc, r, ten, nB.B[x].getWorldPosition(V3()).add(V3(...o)), null, Math.min(1, w)); co = true; if (k === 'R') goc.call(nA, sao(r)); }
+  const lat = !!r.guong, doi = x => lat ? x.replace(/Left|Right/, m => m === 'Left' ? 'Right' : 'Left') : x; nB.guongBi = lat; const H = X.goc || (X.goc = gocCap(r)); if (lat) r = soiGuong(r); datBi(nB, X.id, H, nA.daiChan, X.t, khungBi);
+  const goc = nA.giai; let co = false; for (const [k, ten, w] of [['R', 'Right', X.gr], ['L', 'Left', X.gl]]) if (C.bam[k] && w > .002) { const [x, o] = C.bam[k]; bam(nA, goc, r, doi(ten), nB.B[doi(x)].getWorldPosition(V3()).add(V3(lat ? -o[0] : o[0], o[1], o[2])), null, Math.min(1, w)); co = true; if (k === 'R') goc.call(nA, sao(r)); }
   if (co) goc.call(nA, r); nA.g.updateMatrixWorld(true); return true;
 }
 const sao = r => ({ ...r, chan: { Left: { ...r.chan.Left, p: r.chan.Left.p.clone() }, Right: { ...r.chan.Right, p: r.chan.Right.p.clone() } } });

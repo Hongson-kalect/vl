@@ -1806,3 +1806,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Xoay người chém (kd_xoay): bước tiến 1,06 → 1,65 m theo mẫu; ghi luật đo quãng tiến vào KINH-NGHIEM.md.
 - 2026-12-30: the_gioi/206 — đặc tả hai phương án tu luyện (A đang chạy, B mới đang bàn, chưa code) để người dùng đem đi nghiên cứu.
 - [x] Làm lại 11 đòn đấm, chỏ, chưởng theo mẫu (thu_tran_3d/goc_dam.js), có video so mẫu. Còn: kiếm «cần sửa», cổ tay côn/thương, động tác mới theo DANH-SACH-HOC-SF.md.
+- [x] Đấm, chỏ, chưởng: soi lại mẫu từng khung, tay phải đánh (soi gương cả nhóm tay không), đòn 1, 3, 4, 9 thành vung, 10 vào tấn ngựa. Còn: đổi từ cầm kiếm sang tay không trong trang xem bị đổi chân đột ngột; rút, cất kiếm chưa lật; «Song chưởng» mẫu là một tay.

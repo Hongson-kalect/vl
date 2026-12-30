@@ -18,6 +18,9 @@ export async function napXbot() {
   xb = await L.loadAsync('vrm/Xbot.glb'); X = xb.scene; X.visible = false; X.updateMatrixWorld(true); X.traverse(o => { if (o.isBone) { xB[ten(o)] = o; xR[ten(o)] = W(o); } }); xH0 = V(xB.Hips);
   X.chan0 = { Left: V(xB.LeftFoot), Right: V(xB.RightFoot) }; X.dai = V(xB.LeftUpLeg).y - V(xB.LeftFoot).y; return { X, clips: xb.animations };
 }
+// Soi gương trái phải: động tác tay không viết chung thế với cầm kiếm (chân phải trước, tay trái sau); lật lại thì chân trái trước, tay PHẢI là tay lực. Rút, cất kiếm (vo) giữ nguyên; đòn vật lật cả hai người (goc_vat.js dienCap)
+const lat = v => v?.isQuaternion ? new THREE.Quaternion(v.x, -v.y, -v.z, v.w) : v?.isVector3 ? new THREE.Vector3(-v.x, v.y, v.z) : v, latO = o => { const k = {}; for (const q in o) k[q] = lat(o[q]); return k; }, doiBen = o => o && typeof o === 'object' ? { Left: o.Right, Right: o.Left } : o;
+export function soiGuong(r) { const k = { ...r, guong: 0, hong: lat(r.hong), qh: lat(r.qh), qn: lat(r.qn), qd: lat(r.qd), na: doiBen(r.na), nk: doiBen(r.nk), vay: doiBen(r.vay), chan: {}, tay: {} }; for (const [a, b] of [['Left', 'Right'], ['Right', 'Left']]) { const c = k.chan[a] = latO(r.chan[b]); for (const q of ['yaw', 'y0']) if (q in c) c[q] = -c[q]; k.tay[a] = latO(r.tay[b]); delete k.tay[a].song; } return k; }
 export async function napNV({ ai = 'nam', ao = null, toc = null, x = 0, than: tep = `nv/goc_${ai}.glb`, nguyen = false }) {
   const g = new THREE.Group(); g.position.x = 0; const than = (await L.loadAsync(tep)).scene; g.add(than); g.updateMatrixWorld(true);
   const B = {}, Lop = {}, luoi = []; than.traverse(o => { if (o.isBone) B[ten(o)] = o; if (o.isSkinnedMesh) luoi.push(o); }); themNgonCai(B, luoi, ai); const MOC = doiKhop(B, luoi); themXuong(B); for (const m of luoi) { chiaDa(m, B); chiaKhop(m, B, MOC); }
@@ -111,7 +114,7 @@ export async function napNV({ ai = 'nam', ao = null, toc = null, x = 0, than: te
       return r;
     },
     chep(F, t, o = {}) { const r = nv.khung(F, t); r.na = { Left: o.na ?? 1, Right: o.na ?? 1 }; nv.giai(r); },
-    giai(r) { chiNgon = r.nk || {}; if (nv.roiCu) { nv.kiem.position.copy(nv.roiCu.p); nv.kiem.quaternion.copy(nv.roiCu.q); nv.roiCu = null; }
+    giai(r) { if (r.guong && !r.vo) r = soiGuong(r); chiNgon = r.nk || {}; if (nv.roiCu) { nv.kiem.position.copy(nv.roiCu.p); nv.kiem.quaternion.copy(nv.roiCu.q); nv.roiCu = null; }
       const dat = u => u.clone().multiplyScalar(daiChan).add(V3(x, coChan, P0.Hips.z)), { qh, qn } = r; let qd = r.qd; { const lc = qn.angleTo(qd), het = 82 * RAD; if (lc > het) qd = qn.clone().slerp(qd, het / lc); }   // cổ người không vặn quá 82 độ so với ngực
       g.position.set(x, 0, 0); g.updateMatrixWorld(true); DAT(B.Hips, qh.clone().multiply(R0.Hips)); const m = V(B.LeftUpLeg).add(V(B.RightUpLeg)).multiplyScalar(.5); B.Hips.position.copy(B.Hips.parent.worldToLocal(V(B.Hips).add(dat(r.hong).sub(m)))); B.Hips.updateMatrixWorld(true);
       for (const [n, k] of [['Spine', .33], ['Spine1', .7], ['Spine2', 1]]) DAT(B[n], qh.clone().slerp(qn, k).multiply(R0[n])); DAT(B.Neck, qn.clone().slerp(qd, .5).multiply(R0.Neck)); DAT(B.Head, qd.clone().multiply(R0.Head));

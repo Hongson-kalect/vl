@@ -303,3 +303,9 @@ Nguồn: bản mẫu miễn phí của BluSky Studio (itch.io, được dùng th
 - Công thức: lấy đà hông thấp 0,6 và lùi, chân trước nhấc bước, chạm lúc chân vừa đặt; hông tới 0,45, chân sau duỗi, gót nhấc 45 đến 50 độ, ngực cúi 30 đến 48 độ và xoay 110 đến 130 độ từ lúc lấy đà tới lúc chạm.
 - Bàn chân bước phải tới đúng chỗ trước khi chạm đất 25 ms và nhấc đủ cao, không thì quệt đất.
 - `moi: 1` = độ cao hông viết thẳng theo thế thủ mới, không qua `haY`.
+
+### Đọc sai mẫu ở nhóm đấm (2026-12-30, người dùng chỉ ra)
+- Xem mẫu cỡ nhỏ, 6 hình/giây nên đoán sai tay và biến đòn VUNG thành đấm thẳng. Phải phóng to, lấy khoảng 25 hình/giây, ghi ra trước khi dựng: tay nào, đường tay (thẳng, vung ngang, vung thấp, quét cả vòng), chân nào bước, ngực hay lưng quay về máy.
+- Mẫu tay không đứng chân trái trước, tay PHẢI là tay sau (tay lực). Kho mình viết ngược, nên khung tay không được SOI GƯƠNG khi đặt lên xương: `r.guong` -> `soiGuong` trong `goc_nv.js`. Trong file vẫn viết chân phải trước, tay đánh là `L*`; người xem thấy tay phải.
+- Đòn vật lật cả hai người trong `dienCap`. Vệt đá trong `goc_hieu_ung.js` cũng đổi chân. Rút, cất kiếm không lật.
+- Tấn ngựa: mở gối hai bên bằng `Rq/Ro`, `Lq/Lo` (hằng `NGUA`), không thì ra dáng quỳ.

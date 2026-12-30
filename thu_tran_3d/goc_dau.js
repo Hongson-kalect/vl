@@ -1,7 +1,7 @@
 /* Máy trận hai người (2026-12-28), dùng cho trang thử dau_2nguoi.html, chưa nối game. Không đụng tới giao diện.
    Mỗi người có chuỗi động tác riêng (dienDon) trong hệ riêng, giải khung ở gốc rồi mới đặt ra sân bằng { x, z, h }: máy khung không chịu được người đã xoay sẵn.
    Trúng đòn đo bằng hình: điểm đánh (lưỡi kiếm, bàn tay, bàn chân) đi nhanh và chạm vào thân đối thủ. Số trong CF đều là số tạm. */
-import * as THREE from 'three'; import { dienDon, khungBi, theoBi, khung2, HAI } from './goc_2d.js'; import { NGA, tronKhung } from './goc_nga.js'; import { DI } from './goc_di.js'; import { NGAN } from './goc_ngan.js'; import { dienCap, datBi, VAT } from './goc_vat.js';
+import * as THREE from 'three'; import { dienDon, khungBi, theoBi, khung2, HAI } from './goc_2d.js'; import { NGA, tronKhung } from './goc_nga.js'; import { DI } from './goc_di.js'; import { NGAN } from './goc_ngan.js'; import { dienCap, gocCap, datBi, VAT } from './goc_vat.js';
 export const CF = { mau: 100, the: 100, hoiThe: 14, choHoi: 1.2, gan: .62, xaSan: 16, dungHinh: .06, dungNang: .11, doLot: .15, vat: 1.25, hut: [1.5, 2.6], dong: 1 / 120, di: 1.7,
   // khinh công: g: rơi (m/s2), nhay: vận tốc bật, voi: đòn thường tự lướt thêm mấy mét, luot: tốc độ lướt, xaLao: lướt đánh từ xa nhất, masat: trượt đất, nhanh: nhịp ra đòn và thu đòn
   g: 14, nhay: 9, voi: 1.1, luot: 17, xaLao: 9, masat: 4.2, nhanh: 1.5,
@@ -13,7 +13,7 @@ export const DON = {
   q_dam_truoc: d_(4, 8, { diem: 'tay' }), q_dam_sau: d_(5, 10, { diem: 'tay' }), q_moc_truoc: d_(6, 12, { diem: 'tay' }), q_song_chuong: d_(12, 24, { diem: 'tay', nga: 'tr_van', nang: 1, bay: [5.5, 5] }), q_moc_len: d_(8, 18, { diem: 'tay', nga: 'tr_khong', nang: 1, bay: [.5, 9] }), da_quet: d_(7, 16, { diem: 'chan', nga: 'tr_ngua', thap: 1 }), q_luot_dam: d_(10, 22, { lao: 1, diem: 'tay', nga: 'tr_van', nang: 1, bay: [4.5, 4.5] }), q_nhay_dam: d_(12, 24, { khong: 1, diem: 'tay', nga: 'tr_van', nang: 1, bay: [4, 4.5] }),
   kd_cheo_xuong: d_(7, 11), kd_quet_giua: d_(7, 11), kd_cheo_len: d_(8, 13), kd_bo: d_(12, 24, { nga: 'tr_van', nang: 1, bay: [5, 4.5] }), kd_hat: d_(9, 18, { nga: 'tr_khong', nang: 1, bay: [.5, 9] }), kd_quet_thap: d_(8, 16, { nga: 'tr_ngua', thap: 1 }), kd_dam_khong: d_(11, 22, { lao: 1, nga: 'tr_van', nang: 1, bay: [4.5, 4.5] }), kd_nhay_bo: d_(13, 26, { khong: 1, nga: 'tr_van', nang: 1, bay: [4, 4.5] }) };
 // giây (của động tác) lúc đòn chạm địch khi đứng vừa tầm
-const CHAM = { q_dam_truoc: .19, q_dam_sau: .285, q_moc_truoc: .25, q_song_chuong: .37, q_moc_len: .32, da_quet: .28, q_luot_dam: .40, q_nhay_dam: .44, kd_cheo_xuong: .31, kd_quet_giua: .45, kd_cheo_len: .42, kd_bo: .41, kd_hat: .43, kd_quet_thap: .53, kd_dam_khong: .50, kd_nhay_bo: .62 };
+const CHAM = { q_dam_truoc: .255, q_dam_sau: .235, q_moc_truoc: .32, q_song_chuong: .37, q_moc_len: .35, da_quet: .28, q_luot_dam: .40, q_nhay_dam: .44, kd_cheo_xuong: .31, kd_quet_giua: .45, kd_cheo_len: .42, kd_bo: .41, kd_hat: .43, kd_quet_thap: .53, kd_dam_khong: .50, kd_nhay_bo: .62 };
 // đoạn không chạm đất của động tác [rời đất, chạm đất]: còn ở trên cao thì động tác chậm lại để vừa kịp lúc đáp
 const KHONG = { kn_nhay: [.27, .60], tp_khong_sau: [.21, .60], tr_van: [.06, .51], tr_khong: [.12, .69], tr_ngua: [.12, .54], q_nhay_dam: [.27, .48], kd_nhay_bo: [.39, .72], kd_dam_khong: [.27, .63] };
 // rời đất thì bật với vận tốc nào [ngang theo hướng mặt, lên]
@@ -172,13 +172,13 @@ export class Tran {
     const n = f.n; let r;
     if (f.bi) { const b = f.bi, a = b.tu; if (a.cap && a.r?.cap) { this.neoCap(f, a); return; } if (b.xong) { const p = W(n.B.Hips), mat = a.matCap; f.bi = null; f.neo(p.x, p.z, mat > 0 ? Math.PI : 0); this.dung1(f, h); return; }
       if (!b.H) return;   /* vừa túm đúng lúc hình đang khựng: giữ khung cũ */ const t = b.t + h; this.tBi(f, t); f.ve0(); datBi(n, b.id, b.H, a.n.daiChan, t, (id, ai, x) => khungBi(id, ai, x, b.day)); this.theoA(f, b.goc); this.ghi(f); return; }
-    f.ve0(); if (f.quay) { r = khung2('quay_nguoi', n, f.quay.t, f.vk === 'tay' || undefined); r.vk = 'kiem'; } else r = f.d.khung(n); f.r = r; if (!r.cap) { n.giai(r); n.kiem.visible = f.vk === 'kiem'; f.dat(); this.ghi(f); }
+    f.ve0(); if (f.quay) { r = khung2('quay_nguoi', n, f.quay.t, f.vk === 'tay' || undefined); r.vk = 'kiem'; r.guong = f.vk === 'tay'; } else r = f.d.khung(n); f.r = r; if (!r.cap) { n.giai(r); n.kiem.visible = f.vk === 'kiem'; f.dat(); this.ghi(f); }
     else { n.giai(r); n.kiem.visible = false; f.matCap = f.mat; const k = f.kia; if (k.bi && k.bi.id === r.cap.id) { this.tBi(k, r.cap.t); this.neoCap(k, f); } else { f.dat(); this.ghi(f); } }
   }
   tBi(f, t) { const b = f.bi; if (f.chet) b.t = t; else b.buoc(t); if (!b.daTru && t >= b.cham) { b.daTru = 1; this.tru(f, b.id === 'vq_hut_dich' ? 14 : 18, 0); f.the = Math.max(f.the, 60); this.dung = CF.dungNang; const p = W(f.n.B.Hips); p.y = .06; this.su.cham?.(p, 'dat', 1); } }
   // người bị quật: tính trong hệ của người đánh, rồi đưa cả hai ra sân. Lúc vừa túm thì kéo dần về đúng khoảng cách của đòn
   neoCap(k, f) {
-    const b = k.bi, r = f.r, s = f.n.daiChan; if (b.khung === r) return; b.khung = r; f.ve0(); const H = r.cap.goc ? r.cap.goc.clone() : r.hong.clone().sub(r.cap.h0); b.H = H.clone();
+    const b = k.bi, r = f.r, s = f.n.daiChan; if (b.khung === r) return; b.khung = r; f.ve0(); const H = r.cap.goc ? r.cap.goc.clone() : gocCap(r); b.H = H.clone();
     if (!b.lech) { const dx = b.x0 - f.x, dz = b.z0 - f.z, c = Math.cos(f.h); b.lech = V((dx * c) / s - H.x, 0, (dz * c) / s - H.z - VAT[b.id].D); }
     const w = 1 - (x => x * x * (3 - 2 * x))(kep(r.cap.t / .16, 0, 1)); r.cap.goc = H.clone().addScaledVector(b.lech, w); dienCap(f.n, k.n, r, (id, ai, t) => { const m = khungBi(id, ai, t, b.day), o = b.r0; if (w < .001 || !o || o.nam) return m; const x = m.hong.x - o.hong.x, z = m.hong.z - o.hong.z, e = c => { const p = c.p.clone(); p.x += x; p.z += z; return { ...c, p }; }, h0 = o.hong.clone(); h0.x += x; h0.z += z; return tronKhung({ ...o, hong: h0, chan: { Left: e(o.chan.Left), Right: e(o.chan.Right) } }, m, 1 - w); }); f.dat(); b.goc = { x: f.x, z: f.z, h: f.h }; this.theoA(k, b.goc); this.ghi(f); this.ghi(k);
   }

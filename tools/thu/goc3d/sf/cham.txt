@@ -13,7 +13,7 @@ lam | Né mà người gần như không dời | ne:THAN03
 sua | Đỡ quá nhẹ, chưa thấy sức nặng dồn vào người | do_:TRUNG03 q_do_cao:TRUNG01 tr_truot:TRUNG02
 dat | Ngã, bay, gục, đứng dậy rõ và có sức nặng | tr_choang tr_guc tr_van tr_ngua tr_sap tr_lon tr_bat tr_chong tr_day tr_lan_toi tr_lan_lui tr_khong tr_sau tr_bung tr_dau tr_chan tr_pha tr_yeu
 sua | Trúng đòn phản ứng nhỏ, nhìn không thấy đau | tr_nhe:TRUNG05 tr_trai:TRUNG05 tr_phai:TRUNG05
-dat | Làm lại 30/12: hạ hông, chân sau đạp duỗi, vai xoay theo tay | q_dam_truoc q_dam_sau q_dam_bung q_moc_truoc q_moc_sau q_moc_len q_cho_ngang q_cho_len q_xoay_lung q_chuong q_song_chuong
+dat | Làm lại 30/12 theo khung mẫu dày: tay phải đánh, đòn vung ra vung | q_dam_truoc q_dam_sau q_dam_bung q_moc_truoc q_moc_sau q_moc_len q_cho_ngang q_cho_len q_xoay_lung q_chuong q_song_chuong
 sua | Đúng ý nhưng biên độ nhỏ | q_cho_xuong:CHUONG03 q_goi:DA02 q_luot_dam:QUYEN01 q_ne_trai:TRUNG05 q_ne_phai:TRUNG05 q_chuong_mot:QUYEN03 q_chuong_hai:CHUONG01 diem_chi:CHUONG04
 dat | Có nén người rồi bung | q_goi_bay q_nhay_dam q_dam_dat ket_an van_khi
 dat | Đá thẳng chân, trụ vững, thân ngả đối lại | q_dap q_da_ngang q_da_vong_than q_da_vong q_da_kep q_xoay_dap q_da_no da_quet da_quet_hai da_bay_hai da_lon_nguoc da_chong da_hai_chan da_truot da_nhay_lung da_lon_chong da_lon_bo da_moc_hat da_giam_dap
