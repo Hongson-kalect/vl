@@ -1812,3 +1812,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-30] Áp phương án B tu luyện (the_gioi/207): mỗi dải một bộ thanh, sức theo thanh 0,6 + bán bộ 0,2 + đột phá 0,2; việc luyện đẩy đúng thanh, bỏ cộng thẳng chỉ số. Ca còn hỏng từ trước: dot44d/dot43 (gch=0), dot31, dot23.
 - [ ] Dựng lại đòn kiếm theo cách ép dáng (tools/thu/goc3d/ep_mau): xong đòn thử «Chém xả chéo» (kd_cheo_xuong), chờ người dùng xem; 15 đòn kia vẫn lệch mẫu.
 - 2026-12-30: chém xả chéo 3D dựng lại qua hình nộm khớp cầu có giới hạn góc; tắt độ trễ tự thêm cho đòn bám mẫu (goc_nga.js `kt`, goc_2d.js `thuc`); chờ người dùng xem.
+- 2026-12-30: chém xả chéo 3D: bỏ cú giật tay trái lúc thu về thế thủ, đoạn thu dài thêm 0,1 s.

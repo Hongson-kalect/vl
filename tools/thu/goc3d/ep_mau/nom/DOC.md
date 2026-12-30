@@ -9,3 +9,4 @@ Các script chạy trong thư mục nháp bằng `chay.mjs`; đường dẫn e2,
 - LUÔN đo trên bản PHÁT LẠI, không đo khung ép. Máy phát cộng độ trễ cẳng tay 0,032 s, kiếm 0,045 s và bước né thân (`tranh`), làm kiếm lệch hơn 70° và ngoặt vào chân. Đòn ép mẫu đặt `thuc: 1` + kênh `kt: 1` để tắt cả hai.
 - Kênh `ph`, `pn` (mặt kiếm) phải mở khi ép; thiếu nó cẳng tay lệch tới 58° để bù cho kiếm.
 - Chỗ tay đổi hướng gần trục thì ép dày từng khung, đừng để nội suy mốc thưa.
+- Đoạn thu về thế thủ: tay không cầm kiếm và thân KHÔNG ép từng khung (khuỷu nhảy nghiệm khi tay vòng từ sau hông ra trước, thành cú giật). Chỉ đặt mốc đầu, mốc cuối cho nội suy một mạch. Xem gia tốc từng khớp, cả tay phụ, trước khi gửi.
