@@ -1808,3 +1808,6 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Làm lại 11 đòn đấm, chỏ, chưởng theo mẫu (thu_tran_3d/goc_dam.js), có video so mẫu. Còn: kiếm «cần sửa», cổ tay côn/thương, động tác mới theo DANH-SACH-HOC-SF.md.
 - [x] Đấm, chỏ, chưởng: soi lại mẫu từng khung, tay phải đánh (soi gương cả nhóm tay không), đòn 1, 3, 4, 9 thành vung, 10 vào tấn ngựa. Còn: đổi từ cầm kiếm sang tay không trong trang xem bị đổi chân đột ngột; rút, cất kiếm chưa lật; «Song chưởng» mẫu là một tay.
 - [x] Dựng lại 16 đòn kiếm đơn theo khung mẫu dày (thu_tran_3d/goc_kiem_c.js), video so mẫu. Còn trong nhóm kiếm «cần sửa»: 6 đòn xoay, 3 đòn rạp (sf_), dam_ba, kk_nhe, kd_nen_dau; đao chưa theo bản mới.
+
+- [2026-12-30] Áp phương án B tu luyện (the_gioi/207): mỗi dải một bộ thanh, sức theo thanh 0,6 + bán bộ 0,2 + đột phá 0,2; việc luyện đẩy đúng thanh, bỏ cộng thẳng chỉ số. Ca còn hỏng từ trước: dot44d/dot43 (gch=0), dot31, dot23.
+- [ ] Dựng lại đòn kiếm theo cách ép dáng (tools/thu/goc3d/ep_mau): xong đòn thử «Chém xả chéo» (kd_cheo_xuong), chờ người dùng xem; 15 đòn kia vẫn lệch mẫu.
