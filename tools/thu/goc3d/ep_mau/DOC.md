@@ -12,3 +12,8 @@
 ## Giới hạn khớp (`GH` trong `ep.js`)
 Mẫu chỉ có một góc nhìn, nên trùng bóng vẫn có thể sai khớp. `ep.js` phạt khi vượt: gập khuỷu 5–142°, xoay bắp tay −85 đến 60°, bắp tay đưa ngang qua ngực hoặc ra sau quá 0,55, cổ tay cầm kiếm −5 đến 115°, đầu lệch ngực tối đa 66°; phạt tay và kiếm xuyên thân, xuyên đùi. Tay mẫu dài hơn tay mình nên điểm với xa phải kéo lại, đừng cố trùng.
 Luôn xem ảnh `can` (hai phía) và chạy `kiem_gioi_han.js` (đo mọi khung, kể cả khung giữa hai mốc) trước khi gửi.
+
+## Tỉ lệ và lực (người dùng chê bản ép đầu: chân quá thấp, dáng sai, thiếu lực)
+- Đo tỉ lệ bằng THẾ THỦ của mẫu so thế thủ của mình trước (lô này 106 px một chiều dài chân theo chiều cao), đừng đoán từ ống chân. Xương `Hips` cao hơn khớp háng 0,10: quên cộng là hông thấp hơn khoảng 12 cm, thân phải gập để bù.
+- Trùng bóng cao không có nghĩa là đẹp. Lực phải thêm: hông xoay trước vai khoảng 0,05 s (hy đi trước ny), người dồn lên chân trước (`don`), nhún xuống lúc chạm rồi nảy nhẹ (`nhun`), ngực gập không quá 42°.
+- Sau khi chém để kiếm trôi tiếp, giữ ngắn, thu ra phía trước; đừng kéo tay qua bụng.
