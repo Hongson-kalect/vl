@@ -1,0 +1,41 @@
+# muc | ly do | ma:mau ...   (mau = mã trong dong_tac.txt để so)
+dat | Dáng rõ, hạ người và vươn đủ | kd_dam_giua kd_nhay_bo kd_nhay_hat kd_nhay_hat_t kd_luot_chem kd_bo_dat kd_dam_khong phi_xoay_dam kk_manh kd_nen_ca
+sua | Thân thẳng, chân hẹp; hạ tấn sâu và vươn dài hơn | kd_cheo_xuong:KIEM01 kd_bo:NHAT13 kd_dam_thap:NHAT14 kd_dam_cam:DOAN12 kd_quet_thap:KIEM05 kd_dam_cao:DOAN01 kd_thuc_chuoi:QUYEN07 kd_lui_chem:NHAT12 kd_dam_giua_t:NHAT04 kd_cheo_xuong_t:KIEM01 kd_quet_thap_t:NHAT15 dam_ba:THUONG10 kk_nhe:NHAT13 kd_nen_dau:DAO01 gat_phan:NHAT12
+sua | Lấy đà nông, người không duỗi hết lúc hất | kd_hat:KIEM07 kd_cheo_len:NHAT17 kd_cheo_len_t:DAO07 kd_quet_cao:KIEM06 kd_gat:NHAT11
+lam | Chỉ tay đưa kiếm ngang, hông và chân gần như đứng yên | kd_quet_giua:NHAT11 kd_quet_giua_t:SONGKIEM02 kd_xoay:KIEM06 kd_xoay_t:NHAT16
+sua | Xoay mà thân thẳng đứng như cột; phải thấp dần và văng tay kiếm | xoay_toi:KIEM06 thanh_phong:SONGKIEM05 ne_xoay:THAN02 sf_truc:DAO11 sf_vong_dau:KIEM04 sf_bo_xoay_thap:KIEM04
+dat | Có bay, có rạp, dáng cuối đẹp, gần mẫu nhất | sf_xoay_bo sf_quy_hat sf_ngang_xoay sf_cam_lon sf_bo_doi sf_luot_lung sf_dang_kiem sf_nhay_quy_quet
+sua | Mẫu duỗi thẳng thành một đường, của mình vẫn quỳ co gối | sf_lao_dam:NHAT14 sf_dam_rap:KIEM08 sf_ba_rap:KIEM04
+dat | Lộn, nhảy, né đọc rõ | tp_chong_sau tp_khong_sau tp_khong_toi tp_nhay_co tp_ngoi_bay tp_lan_lui kn_luot kn_hup kn_nga kn_nhay lon_toi lon_ngang
+sua | Đi theo thế đứng thẳng; đổi thế thủ xong phải hạ theo | di_kiem chay_kiem tien_kiem lui_kiem lui_nhanh chay_lui sang_trai sang_phai
+lam | Thế gốc: đứng thẳng, hai chân gần nhau. Mọi đòn bắt đầu và kết thúc ở đây nên cả bộ trông hiền | thu:KIEM01 thu_quyen:QUYEN01
+lam | Né mà người gần như không dời | ne:THAN03
+sua | Đỡ quá nhẹ, chưa thấy sức nặng dồn vào người | do_:TRUNG03 q_do_cao:TRUNG01 tr_truot:TRUNG02
+dat | Ngã, bay, gục, đứng dậy rõ và có sức nặng | tr_choang tr_guc tr_van tr_ngua tr_sap tr_lon tr_bat tr_chong tr_day tr_lan_toi tr_lan_lui tr_khong tr_sau tr_bung tr_dau tr_chan tr_pha tr_yeu
+sua | Trúng đòn phản ứng nhỏ, nhìn không thấy đau | tr_nhe:TRUNG05 tr_trai:TRUNG05 tr_phai:TRUNG05
+lam | Đứng tại chỗ đưa tay: hông không hạ, chân không đạp, vai không xoay | q_dam_truoc:QUYEN01 q_dam_sau:QUYEN01 q_dam_bung:QUYEN04 q_moc_truoc:QUYEN02 q_moc_sau:QUYEN02 q_moc_len:QUYEN06 q_cho_ngang:QUYEN17 q_cho_len:QUYEN07 q_xoay_lung:QUYEN05 q_chuong:QUYEN03 q_song_chuong:CHUONG01
+sua | Đúng ý nhưng biên độ nhỏ | q_cho_xuong:CHUONG03 q_goi:DA02 q_luot_dam:QUYEN01 q_ne_trai:TRUNG05 q_ne_phai:TRUNG05 q_chuong_mot:QUYEN03 q_chuong_hai:CHUONG01 diem_chi:CHUONG04
+dat | Có nén người rồi bung | q_goi_bay q_nhay_dam q_dam_dat ket_an van_khi
+dat | Đá thẳng chân, trụ vững, thân ngả đối lại | q_dap q_da_ngang q_da_vong_than q_da_vong q_da_kep q_xoay_dap q_da_no da_quet da_quet_hai da_bay_hai da_lon_nguoc da_chong da_hai_chan da_truot da_nhay_lung da_lon_chong da_lon_bo da_moc_hat da_giam_dap
+sua | Chân lên được nhưng thân trên đứng im | q_da_truoc:DA03 q_da_che:DA11 q_da_liem:DA04 q_xoay_liem:DA14 da_keo:DA17 da_ong_chan:DA06 da_giam_huc:DA21
+bo | Nhảy đá thân thẳng đuột, bốn cái na ná nhau; bạn cũng đã chê nhóm này | da_xoay_bay:DA14 da_bay_thang:DA16 da_che_bay:DA12 da_nhay_keo:DA18
+bo | Đã có bản hai người (cõng quật qua lưng) tốt hơn | quat_vai:VAT02 bi_quat:VAT02
+dat | Động tác sinh hoạt, đủ dùng | di_hung rut_kiem cat_kiem chao quy_tho uong_dan toa_cong thang_thu dau_hang bo_chay quay_nguoi tho tho_quyen
+sua | Vung nhỏ, như đưa đồ chứ chưa phải ném, giật | phong_am:AMKHI01 tum_ao:MONG09
+dat | Đao có sức nặng: ngả sau, bổ sâu, đà kéo người | dao_bo dao_hat dao_cheo_xuong dao_bo_dat dao_nen_dau dao_nhay_bo dao_luot_chem dao_quet_thap dao_keo dao_keo_quay dao_lan_chan dao_quan_lung dao_so_tam dao_cam_dat dao_day dao_do_ban dao_tho
+sua | Tay vung nhưng thân chưa văng theo đao | dao_cheo_len:DAO07 dao_quet_cao:DAO06 dao_quet_giua:DAO06 dao_dam_giua:DAO09 dao_lui_chem:DAO01 dao_do:TRUNG03 dao_cheo_len_t:DAO07 dao_cheo_xuong_t:DAO02 dao_quet_thap_t:DAO05 dao_quan_dau:DAO02 dao_cuon:DAO11 dao_xoay:DAO06 dao_thu:DAO01
+lam | Quét từ trái: đao đi mà người đứng nguyên | dao_quet_giua_t:DAO06 dao_xoay_t:DAO11
+dat | Rạp sâu, dáng kết rõ | dao_bo_rap dao_bo_quy dao_bo_dai dao_moc_chan dao_ganh_hat dao_ti_dam dao_quanh_nguoi dao_thap_roi
+sua | Nhịp quét đầu chưa đủ thấp và rộng | dao_quy_quet:SONGDAO06 dao_qua_da:DAO11
+lam | Thương chỉ nhích ra một chút; mẫu duỗi chân sau, vươn cả người | th_dam:THUONG01 th_lan_na:THUONG08
+sua | Đúng ý, cần vươn xa và hạ thấp hơn | th_thu:THUONG01 th_dam_ba:THUONG10 th_quet:THUONG02 th_dam_chan:THUONG11 th_bay_dam:THUONG09 th_truon:THUONG10 th_gat_xuong:THUONG05 th_phong:AMKHI07
+dat | Cán đi trọn đường, người theo cán | th_bang th_bo th_hoi_ma th_do th_xoay_thup th_quy_lao th_cam_cheo th_nhay_dam th_roi_dam th_cam_xuong th_co_chan
+dat | Hai đầu côn đọc rõ, thân có đổi hướng | cn_hai_dau cn_xoay_dau cn_thoc_sau cn_chong_da cn_hat cn_do cn_dap_nay cn_da_con cn_thoc_hai cn_xoac_quet cn_nhay_xoay
+sua | Côn xoay nhưng chân, hông đứng im | cn_thu:CON02 cn_mua:CON01 cn_diem:CON02 cn_quet_chan:CON08 cn_chi_troi:CON08 cn_hat_dung:CON09 cn_doi_dau:CON10
+dat | Nặng, nện sâu | cy_thu cy_nhay_nen cy_quet_nhay cy_bon_nhat cy_qua_vai cy_cho
+sua | Khi vung vòng người phải ngả ngược để giữ chùy; đuôi đòn giống hệt đòn nhảy nện | cy_hai_vong:CHUY01 cy_nhay_vung:CHUY05
+dat | Nhóm gần mẫu nhất: thấp, dài, dáng cuối giữ được | dn_dam_quy dn_dam_doi dn_rap_dam dn_lao_bay dn_thup_vuon dn_thap_cao dn_quy_hat sk_thu sk_vao_the sk_chem_doi sk_bo_doi sk_quy_quet sk_hat_doi sk_lien_dam qt_thu qt_gat_diem qt_bat_quet qt_canh_chim qt_xoay_che nh_thu nh_bo nh_vay_mau nh_quy_rut pd_thu pd_van_minh pd_sat_dat
+sua | Nửa đầu đẹp, đoạn đáp hoặc đoạn lướt còn nhạt | dn_da_xoac:DOAN03 dn_nhay_tan:DOAN17 dn_xoay_rap:DOAN04 qt_quy_ngang:QUAT05 nh_luot:NHAT14 pd_lao_nguoi:AMKHI04
+lam | Ba vòng xoay mà hai kiếm dựng trên đầu, người đứng thẳng | sk_xoay_ba:SONGKIEM05
+dat | Hai người ăn khớp, lực rõ | vq_om_quat vq_qua_lung vq_dap_hat vq_be_ngua vq_bop_co vq_ghi_goi vq_giat_vang
+sua | Người bay đẹp nhưng tay chưởng quá nhẹ | vq_hut_dich:CHUONG01

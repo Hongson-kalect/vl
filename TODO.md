@@ -1794,3 +1794,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-30 Bộ thử chiêu 3D một lệnh (tools/thu/goc3d/thu_chieu.mjs, thu_trang.js) + HUONG-DAN-CHIEU.md: thêm chiêu chỉ cần đọc file đó.
 - [x] 2026-12-30 Danh sách động tác học từ Shadow Fight: tools/thu/goc3d/DANH-SACH-HOC-SF.md (359 dòng, 20 nhóm, link đúng giây, 20 chuỗi combo mẫu); bản có dải hình tools/thu/goc3d/tai/hoc_sf.html (ở máy). Chờ người dùng chọn loại dựng trước.
 - [x] Chân dung người trẻ: 30 nam, 30 nữ vẽ liền từ đầu tới chân (tools/anh/figure_lib/dang_thu/lien, 3 bản mỗi người chọn một), đưa vào demo/chan_dung2/lien; danh sách cắt từ ngực, hồ sơ/giao tiếp tới trên cổ chân; nhân vật chính vẫn ghép.
+- [x] Chấm 299 động tác 3D so với mẫu Shadow Fight: đạt 171, cần sửa 99, làm lại 23, bỏ 6 (tools/thu/goc3d/CHAM-KHO.md); chưa sửa động tác nào, chờ chọn nhóm làm trước.

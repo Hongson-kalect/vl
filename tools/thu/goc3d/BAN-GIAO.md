@@ -3,6 +3,8 @@
 **Chỉ thêm hoặc sửa một chiêu thì đọc `HUONG-DAN-CHIEU.md` là đủ.** Việc khác: đọc file này rồi `KINH-NGHIEM.md` trước khi làm. `NHAT-KY.md` là lịch sử dài, chỉ `grep`. `DOC.md` là cách dựng thân, xương, màu. Áo: `trang_phuc/THIET-KE.md`.
 
 
+**Chấm kho so với Shadow Fight (2026-12-30):** `CHAM-KHO.md`: 299 động tác, đạt 171, cần sửa 99, làm lại 23, bỏ 6 (chấm dáng qua 8 khung hình, chưa chấm độ mượt). Yếu nhất: thế thủ gốc `thu`/`thu_quyen` đứng thẳng chân hẹp, nhóm đấm/chưởng, quét và xoay kiếm. Sửa điểm ở `sf/cham.txt` rồi chạy `sf/cham.py`; chụp lại kho bằng `sf/chup_kho.mjs`. Chưa sửa động tác nào.
+
 **Danh sách học từ Shadow Fight (2026-12-30):** `DANH-SACH-HOC-SF.md`, 359 dòng theo 20 nhóm, có link đúng giây, vai trong combo, dáng đầu và dáng cuối, 20 chuỗi mẫu. Bản có dải khung hình: `tai/hoc_sf.html` (chỉ ở máy). Sửa ở `sf/*.txt` rồi chạy `python sf/dung.py`. Chưa đối chiếu với kho đang có; chờ người dùng chọn loại dựng trước.
 
 ## Đang ở đâu
