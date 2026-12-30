@@ -1469,7 +1469,7 @@ const CA = {
     if (!CSN) { y('ngoài bản thử: không bật cấp nơi, ván chạy bình thường', !ND); sauThang(3); y('… không ghi sổ', !(S.tgx && S.tgx.nd)); return; }
     const CO = G('CO'), THI = G('THI'), LOI = G('LOI'), HDC = G('HDC'), THUE = G('THUE'), KTE = G('KTE'), N = DATA.ban_do.nut.map(n => n.id).filter(CSN.co), dd = n => DATA.dia_diem[n].dia_diem, co = (n, re) => dd(n).find(d => { const k = ND.khuon(d); return k && k.id === re; });
     { const a = JSON.stringify(S), v = N.map(n => ND.dong1(dd(n)[0].id) + dd(n).map(d => ND.cap(n, d.id)).join()).join(); y('xem cấp nơi trước tháng đầu không ghi vào ván', JSON.stringify(S) === a && !!v); const c0 = N.map(n => dd(n).map(d => ND.cap(n, d.id)).join()).join('|'); N.forEach(ND.tao); y('… và đúng bằng cấp lúc ghi sổ', c0 === N.map(n => dd(n).map(d => ND.cap(n, d.id)).join()).join('|')); }
-    { const ko = N.flatMap(n => dd(n).filter(d => !ND.khuon(d)).map(d => d.id)); y('nơi không có cấp chỉ gồm ngoài làng, bí cảnh, nhà riêng', ko.every(x => /^(bai_ngoai|vung_|di_tich|o_thu|bc_|nha_rieng|noi_tu_luyen|tiem_ren$)/.test(x)), [...new Set(ko)].join(' ')); const c = [0, 0, 0, 0]; N.forEach(n => dd(n).forEach(d => { const v = ND.cap(n, d.id); if (v != null) c[v]++; })); y('lúc đầu có cả sơ sài, khá, danh tiếng; không nơi nào đóng cửa', !c[0] && c[1] && c[2] && c[3], c.join('/')); }
+    { const ko = N.flatMap(n => dd(n).filter(d => !ND.khuon(d)).map(d => d.id)); y('nơi không có cấp chỉ gồm ngoài làng, bí cảnh, nhà riêng', ko.every(x => /^(bai_ngoai|vung_|di_tich|o_thu|bc_|nha_rieng|noi_tu_luyen|(tiem_ren|lo_ren_nha)$)/.test(x)), [...new Set(ko)].join(' ')); const c = [0, 0, 0, 0]; N.forEach(n => dd(n).forEach(d => { const v = ND.cap(n, d.id); if (v != null) c[v]++; })); y('lúc đầu có cả sơ sài, khá, danh tiếng; không nơi nào đóng cửa', !c[0] && c[1] && c[2] && c[3], c.join('/')); }
     sauThang(1); const m0 = TG.chup(), vao = (n, d) => { TG.khoiPhuc(m0); S.ay = null; S.dang = null; S.cong = null; S.node = n; S.dd = d || 'hub'; S.bac = 1e5; S.tam = G('mx')('tam_luc'); CO.quen(); };
     const act = k => DD_ACT.find(a => a.k === k), n = N.find(n => { const d = co(n, 'quan_tro'); return d && ND.khuon(d).san === 0 && dd(n).length > 12 && co(n, 'cho'); }), q = co(n, 'quan_tro');
     // tác dụng của cấp quán
@@ -2223,11 +2223,11 @@ const CA = {
     y('bộ kiểm mặc định chạy ở hạt 1', S.hat === 1 && NPC_SEED === 1, `hạt ${S.hat}, số trộn ${NPC_SEED}`);
     // thợ rèn: số trước khi gom (mã 294881c)
     const F = S.cs.VIT, tc = { ren_duc: 40, hoa: 30, tho: 25, quyen: 25, dao: 20 };
-    y('thợ rèn: bạc, túi, khí vận', S.vai === 'Thợ rèn' && S.bac === 60 && JSON.stringify(S.tui) === '{"Thuốc cầm máu":1}' && S.khi_van === 55);
+    y('thợ rèn: bạc, túi, khí vận', S.vai === 'Thợ rèn' && S.bac === 60 && JSON.stringify(S.tui) === '{"Thuốc cầm máu":1,"Sắt Thô":4,"Đá Mài":2}' && S.khi_van === 55);
     y('thợ rèn: tư chất gốc', Object.keys(tc).every(k => S.tc[k] === tc[k]) && Object.keys(S.tc).every(k => tc[k] || (S.tc[k] >= 5 && S.tc[k] <= 20)), JSON.stringify(S.tc));
     y('thợ rèn: chỉ số gốc lệch sức +2, bền +1, tinh −1 trên nền 8', Math.abs(S.cs.STR / F - 1.25) < 0.01 && Math.abs(S.cs.END / F - 1.125) < 0.01 && Math.abs(S.cs.PER / F - 0.875) < 0.01 && S.cs.AGI === F && S.cs.SPR === F, JSON.stringify(S.cs));
     y('thợ rèn: ngộ bốc 22–26', [0, 0.5, 0.999].every(r => { const n = NHQ.ngoNguoiChoi('Thợ rèn', () => r); return n >= 22 && n <= 26; }));
-    y('thợ rèn: bị săn 0,4, mị lực 40, thân phận thủ công, có lò rèn ở nhà', CY.huntMul() === 0.4 && MD.mi() === 40 && TP.xuatThan() === 'thu_cong' && DATA.dia_diem[S.nha].dia_diem.some(d => d.id === 'tiem_ren'));
+    y('thợ rèn: bị săn 0,4, mị lực 40, thân phận thủ công, có lò rèn ở nhà', CY.huntMul() === 0.4 && MD.mi() === 40 && TP.xuatThan() === 'thu_cong' && DATA.dia_diem[S.nha].dia_diem.some(d => d.id === 'lo_ren_nha'));
     { const h = TCG.nguoiChoi('Thợ rèn', () => 0.5); y('thợ rèn: tính cách cần cù, trọng nghĩa, phụ tinh mắt', h.chinh.join() === 'can_cu,trong_nghia' && h.w.tinh_mat > 0 && h.tp === 'thu_cong'); }
     y('thợ rèn: ngộ tính khi tu hành chạy là 47', TUH.ngo() === 47, S.ngo);
     { const v = S.vai, r = {}; for (const x of ['Công tử', 'Phú thương', 'Khất cái', 'Người lạ']) { S.vai = x; r[x] = [CY.huntMul(), MD.mi(), XT.cua('phi_mp'), TP.xuatThan(), XT.nhaCo('tiem_ren')]; } S.vai = v;
@@ -2393,7 +2393,7 @@ const CA = {
     };
     // --- thợ rèn làm mốc ---
     vao('tho_ren'); const ren = { tc: Object.keys(S.tc).sort().join(), ng: S.ng, toi: NPCS.filter(p => p.tp === 'toi_dan').length, cua: JSON.stringify(S.tgx && S.tgx.cs), buoc: window.DT && DT.CHUONG[0].buoc[2].ten };
-    y('thợ rèn: không có nghề y, không tội tịch, không tư chất y, không tủ thuốc, ngộ 47', !ren.ng && !ren.toi && !('y' in S.tc) && !coDd('tu_thuoc') && coDd('tiem_ren') && TUH.ngo() === 47 && TP.fx('buyMul') === 1 && !TP.toi(S), ren.tc);
+    y('thợ rèn: không có nghề y, không tội tịch, không tư chất y, không tủ thuốc, ngộ 47', !ren.ng && !ren.toi && !('y' in S.tc) && !coDd('tu_thuoc') && coDd('lo_ren_nha') && TUH.ngo() === 47 && TP.fx('buyMul') === 1 && !TP.toi(S), ren.tc);
     if (dd) y('thợ rèn: Thiên Cơ vẫn là «Thắng 2 trận»', ren.buoc === 'Thắng 2 trận', ren.buoc);
     // --- thẻ chọn ---
     { const h = document.body.children.find(x => x.id === 'start'); location.search = search; vao('duoc_dong'); y('màn đầu: ba thẻ chơi được lấy từ dữ liệu', ['tho_ren', 'duoc_dong', 'toi_day'].every(XT.choiDuoc) && Object.keys(XT.DS).filter(XT.choiDuoc).length === 3, !!h); }

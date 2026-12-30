@@ -174,6 +174,7 @@
     CF, html, lenh,
     // nhãn nút ở màn nút hiện tại; rỗng = không có nút
     nhan() {
+      if (window.CC && CC.ngoai()) return '';   // đang đứng ngoài cổng: chưa vào được khu thì không chào thuê đất
       if (S.dat) return S.dat.nut === S.node ? LOI.t('dat.vao') : '';
       return NODE[S.node] && CF.tang.includes(NODE[S.node].tier) ? LOI.t('dat.thue', CF) : '';
     },

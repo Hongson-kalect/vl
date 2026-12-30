@@ -24,7 +24,9 @@
     vkCong: 0.25, vkDaiThap: 0.6,              // vũ khí: công × (1 + 0,25 × phát huy × 0,6^(dải thiếu))
     binhKhi: { con: 'gay' },
     akGia: 0.4, akLo: 5,                       // ám khí (105 §3): giá một cái = 0,4 × đan hồi HP cùng dải; tiệm rèn bán theo bó 5 (tạm)
-    danGia: 3                                  // đan rèn / đột phá: giá = 3 × đan hồi HP cùng dải
+    danGia: 3,                                 // đan rèn / đột phá: giá = 3 × đan hồi HP cùng dải
+    // trò nhỏ khi chế tác (chốt 2026-12-30, mọi số tạm): rèn = M1 «Vòng sáng», đan = M3 «Giữ / nhả»; nấc trò theo dải món (dải 1, 2, từ 3)
+    tro: { ren: { ma: 'M1', nac: [2, 3, 4] }, dan: { ma: 'M3', nac: [5, 6, 7] }, kSan: 0.3, kDu: 30 }   // độ chắc = kSan + phần còn lại × (tư chất − yêu cầu) / kDu
   };
   const CTC = window.CTC = { CF, BY, SP };
   const PB_TAT = typeof location !== 'undefined' && /[?&]pb=0(&|$)/.test(location.search), PB_CHO = new Set((((H.phap_bao || {}).loai) || []).filter(x => x.cho_tran).map(x => x.ma));
@@ -112,14 +114,15 @@
   const thangNay = () => window.TH && TH.idx ? TH.idx() : Math.floor((S.ngay - 1) / 30);
   const soMe = k => { const th = thangNay(); if (!S.ctMe || S.ctMe.th !== th) S.ctMe = { th, c: {} }; return (S.ctMe.c[k] = (S.ctMe.c[k] || 0) + 1); };   // đếm mẻ trong tháng, nằm trong S nên lưu / nạp mang theo
   CTC.gieo = (id, mau, me) => { const k = ['che', window.NPC_SEED || 1, thangNay(), id, mau, me].join('|'); return [RNG.lechBam(k + '|thanh'), RNG.lechBam(k + '|mau')]; };
-  CTC.lam = (id, mau) => {
+  // diem: độ khớp của trò nhỏ; không có (bot, ca kiểm, ?tro=0) thì thành / bại theo xác suất như cũ
+  CTC.lam = (id, mau, diem) => {
     const c = BY[id], lo = CTC.lo(ddNay()); if (!c) return false;
     mau = mau || CTC.mauChinh(c).slice(-1)[0];
     const ly = CTC.chan(c, lo, mau); if (ly.length) { log(`Chưa ${c.nghe === 'dan' ? 'luyện' : 'rèn'} được «${c.ten}»: ${ly.join('; ')}.`, 'b'); return false; }
     if (HTR.soO() >= HTR.sucChua()) { log('Túi đầy: dọn bớt trước khi chế tác.', 'b'); return false; }
     if (lo.phi) { const l2 = window.KTE ? KTE.tra(lo.phi, ddNay()) : (S.bac < lo.phi ? 'không đủ bạc' : (S.bac -= lo.phi, '')); if (l2) { log(`Không thuê được lò: ${l2}.`, 'b'); return false; } }
     const me = soMe(id + '|' + mau), [u1, u2] = CTC.gieo(id, mau, me);
-    const p = CTC.pThanh(c), ok = u1 < p, nl = tenNL(c.nguyen_lieu_chinh);
+    const choi = diem != null, bac = choi ? TRO.bac(diem) : '', p = CTC.pThanh(c), ok = choi ? bac !== 'hong' : u1 < p, nl = tenNL(c.nguyen_lieu_chinh);
     (c.nguyen_lieu_phu || []).forEach(x => themVat(tenNL(x), -cPhu(c, x)));
     if (ok) {
       themVat(nl, -cChinh(c), mau);
@@ -127,6 +130,7 @@
       const kv = ((S.khi_van || 50) - 50) / 500, r = u2;
       let m = tran; if (r < CF.len + kv) m = tran + 1; else if (r > 1 - CF.xuong) m = tran - 1;
       m = Math.max(0, Math.min(m, iM(CF.tranLo[lo.cap]), iM(CTC.tranNghe(c))));
+      if (bac === 'vien') m = Math.min(m + 1, iM(CF.tranLo[lo.cap]), iM(CTC.tranNghe(c)));   // đánh tròn nhịp: hơn một màu, không vượt trần lò / tay nghề
       const mm = MAUS[m], n = c.nghe === 'dan' ? Math.max(1, Math.round((c.so_vien_moi_me || 1) * (1 + Math.max(0, tc(c) - (c.tu_chat_nghe_toi_thieu || 0)) / 100))) : c.so_cai_moi_me || 1;
       const vao = themVat(tenSp(c), n, mm);
       if (window.NV) NV.themTc(ngheTc(c), CF.tcThanh, 'chế tác');
@@ -136,8 +140,29 @@
       if (window.NV) NV.themTc(ngheTc(c), CF.tcHong, 'chế tác');
       log(`${c.nghe === 'dan' ? 'Luyện đan' : 'Rèn'} «${c.ten}» thất bại: hỏng hết phụ liệu và ${slMon(nl, cChinh(c) / 2)} ${nl}.`, 'b');
     }
+    if (c.nghe !== 'dan') { if (window.CS && CS.CF.viec.ren) CS.luyen('ren', CS.CF.viec.ren, c.thoi_gian_gio || 2); if (window.DP && DP.hanhDong) DP.hanhDong('ren'); }
     if (typeof ddTroiGio === 'function') ddTroiGio(c.thoi_gian_gio || 2);
     return ok;
+  };
+
+  // khoáng còn thiếu cho một công thức rèn: [tên, số miếng, giá]
+  const tien = x => window.LO ? LO.tien(x) : x + ' bạc', tron = x => window.LO ? LO.tron(x) : x, soMieng = t => window.LO ? LO.so(t) : 1;
+  CTC.thieuKhoang = c => window.SH && SH.chao ? [[c.nguyen_lieu_chinh, cChinh(c)]].concat((c.nguyen_lieu_phu || []).map(x => [x, cPhu(c, x)])).filter(([id]) => (NLID[id] || {}).nhom === 'khoang')
+    .map(([id, n]) => { const t = tenNL(id), L = soMieng(t), so = Math.ceil((n - (S.tui[t] || 0)) * L - 1e-6); return so > 0 ? [t, so, tron(SH.chao('khoang', t).gia / L * so)] : null; }).filter(Boolean) : [];
+  CTC.muaKhoang = id => { const c = BY[id]; if (!c) return false; CTC.thieuKhoang(c).forEach(([t, so]) => { const co = Math.min(so, Math.floor(SH.chao('khoang', t).con * (window.LO ? LO.so(t) : 1) + 1e-6)); SH.muaLe('khoang', co > 0 ? co : so, t); }); /* chợ thiếu thì mua phần đang có; hết hẳn thì gọi mua để báo */ return !CTC.thieuKhoang(c).length; };
+
+  // ---- trò nhỏ ----
+  CTC.coTro = c => !!(window.TRO && window.TROUI && window.LOI) && !/[?&](tro=0|bot=)/.test(location.search) && !!TRO.DS[CF.tro[c.nghe === 'dan' ? 'dan' : 'ren'].ma];
+  CTC.doChac = c => CF.tro.kSan + (1 - CF.tro.kSan) * Math.max(0, Math.min(1, (tc(c) - (c.tu_chat_nghe_toi_thieu || 0)) / CF.tro.kDu));
+  CTC.doKho = c => { const k = CTC.doChac(c); return LOI.t(k >= 0.8 ? 'ctc.kho.de' : k >= 0.5 ? 'ctc.kho.vua' : 'ctc.kho.kho'); };
+  // bấm nút ở màn chế tác: thiếu điều kiện thì báo ngay (CTC.lam tự ghi), đủ thì vào trò; «Thôi» không mất gì
+  CTC.batDau = (id, mau, xong) => {
+    const c = BY[id], lo = CTC.lo(ddNay()), lam = d => { CTC.lam(id, mau, d); if (xong) xong(); };
+    if (!c || !CTC.coTro(c) || CTC.chan(c, lo, mau).length || (lo.phi && (S.bac < lo.phi || (window.KTE && KTE.chan(ddNay())))) || HTR.soO() >= HTR.sucChua()) return lam();
+    if (TROUI.dang) return;
+    const ng = c.nghe === 'dan' ? 'dan' : 'ren', t = CF.tro[ng], n = ((S.ctMe && S.ctMe.th === thangNay() && S.ctMe.c[id + '|' + mau]) || 0) + 1;
+    const de = TRO.taoDe(t.ma, ['che', window.NPC_SEED || 1, thangNay(), id, mau, n].join('|'), t.nac[Math.min(c.dai, 3) - 1], CTC.doChac(c), 'ng');
+    TROUI.mo({ de, thu: true, ten: LOI.t('ctc.tro.' + ng, { ten: c.ten }), hd: LOI.t('ctc.tro.' + ng + '_hd'), xong: r => lam(r.diem), loi: () => lam() });
   };
 
   // ---- bán đồ chế tác ----
@@ -166,7 +191,7 @@
     else DD_ACT.push({ k: 'lo', ok: d => !!CTC.lo(d), label: 'Chế tác', tip: '', gio: 0, run: d => mo('che', d) });
     DD_ACT.push({ k: 'ct_mua', ok: d => !!CTC.shopNghe(d), label: d => CTC.shopNghe(d) === 'dan' ? 'Mua công thức luyện đan' : 'Mua công thức rèn đúc, ám khí', tip: 'Công thức dải 1–2; dải cao học ở thế lực / cơ duyên', gio: 0, run: d => mo('ct', d) });
     DD_ACT.push({ k: 'mua_vk', ok: d => CTC.hangVk(d).length > 0, label: 'Mua binh khí', tip: 'Binh khí dải 1–2 màu trắng; tốt hơn thì tự rèn hoặc tìm ngoài', gio: 0, run: d => mo('vk', d) });
-    DD_ACT.push({ k: 'ban_sp', ok: d => ddRe(d, /(tiem_ren|xuong_che_tac|duoc_cac|dan_duoc|phuong_thi|^cho_|tran_bao|hac_thi)/) && Object.keys(S.tui).some(k => SP[k]), label: 'Bán đồ chế tác', tip: 'Thu mua 50% giá theo màu', gio: 0, run: d => mo('bsp', d) });
+    DD_ACT.push({ k: 'ban_sp', ok: d => ddRe(d, /(tiem_ren|lo_ren_nha|xuong_che_tac|duoc_cac|dan_duoc|phuong_thi|^cho_|tran_bao|hac_thi)/) && Object.keys(S.tui).some(k => SP[k]), label: 'Bán đồ chế tác', tip: 'Thu mua 50% giá theo màu', gio: 0, run: d => mo('bsp', d) });
   }
 
   // ---- giao diện ----
@@ -177,7 +202,8 @@
   const nlDong = c => [[c.nguyen_lieu_chinh, cChinh(c), true]].concat((c.nguyen_lieu_phu || []).map(x => [x, cPhu(c, x)])).map(([id, n, chinh]) => { const t = tenNL(id), co = S.tui[t] || 0; return `<span style="${co >= n ? '' : 'color:#a33'}">${esc(t)}${chinh ? ' (chính)' : ''} ${slMon(t, co)}/${slMon(t, n)}</span>`; }).join(' · ');
   const gan = (nt, U) => {
     const ve = () => { render(); U.ngan.ve(); };
-    nt.querySelectorAll('[data-ct-lam]').forEach(b => b.onclick = () => { CTC.lam(b.dataset.ctLam, b.dataset.mau); ve(); });
+    nt.querySelectorAll('[data-ct-lam]').forEach(b => b.onclick = () => CTC.batDau(b.dataset.ctLam, b.dataset.mau, ve));
+    nt.querySelectorAll('[data-ct-nl]').forEach(b => b.onclick = () => { CTC.muaKhoang(b.dataset.ctNl); ve(); });
     nt.querySelectorAll('[data-ct-mua]').forEach(b => b.onclick = () => { CTC.muaCT(b.dataset.ctMua); ve(); });
     nt.querySelectorAll('[data-vk-mua]').forEach(b => b.onclick = () => { CTC.muaVk(b.dataset.vkMua); ve(); });
     nt.querySelectorAll('[data-ak-mua]').forEach(b => b.onclick = () => { CTC.muaAk(b.dataset.akMua); ve(); });
@@ -194,8 +220,9 @@
         if (!L.length) return h + `<p class="m">Bạn chưa biết công thức ${lo.nghe === 'dan' ? 'luyện đan' : 'rèn đúc'} nào: mua ở ${lo.nghe === 'dan' ? 'Dược Các' : 'Tiệm Rèn'}.</p>`;
         L.forEach(c => {
           const ly = CTC.chan(c, lo, null).filter(x => !/^thiếu|chưa đủ/.test(x)), ms = mau(c);
-          h += hop(`<b>${esc(c.ten)}</b> <span class="m">${esc(LOAI[c.loai] || c.loai)} · dải ${c.dai} · ${c.thoi_gian_gio} giờ · thành ${Math.round(CTC.pThanh(c) * 100)}% · tốn ${CTC.tonSuc(c)} ${c.nghe === 'dan' ? 'tâm lực' : 'thể lực'}${c.so_vien_moi_me ? ' · ~' + c.so_vien_moi_me + ' viên' : ''}</span><div class="m">${tacDung(c)}</div><div class="m">${nlDong(c)}</div>` +
-            (ly.length ? `<div class="m" style="color:#a33">${esc(ly.join('; '))}</div>` : `<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap">${ms.length ? ms.map(m => `<button class="u-btn" data-ct-lam="${c.id}" data-mau="${m}" style="background:${HTR.NEN[m]}">${c.nghe === 'dan' ? 'Luyện' : 'Rèn'} · ${esc(HTR.TEN_GIAI[m])}</button>`).join('') : `<span class="m">cần ${CF.slChinh} ${esc(tenNL(c.nguyen_lieu_chinh))} cùng giai</span>`}</div>`));
+          const tk = lo.nghe === 'ren' && !CTC.an(c) ? CTC.thieuKhoang(c) : [], nutNL = tk.length ? `<div style="margin-top:4px"><button class="u-btn" data-ct-nl="${c.id}">Mua đủ khoáng · ${esc(tien(tron(tk.reduce((a, x) => a + x[2], 0))))}</button></div>` : '';
+          h += hop(`<b>${esc(c.ten)}</b> <span class="m">${esc(LOAI[c.loai] || c.loai)} · dải ${c.dai} · ${c.thoi_gian_gio} giờ · ${CTC.coTro(c) ? CTC.doKho(c) : 'thành ' + Math.round(CTC.pThanh(c) * 100) + '%'} · tốn ${Math.round(window.TH && TH.chi ? TH.chi(c.thoi_gian_gio || 2) : 0)} tinh lực${c.so_vien_moi_me ? ' · ~' + c.so_vien_moi_me + ' viên' : ''}</span><div class="m">${tacDung(c)}</div><div class="m">${nlDong(c)}</div>` +
+            (ly.length ? `<div class="m" style="color:#a33">${esc(ly.join('; '))}</div>` : `<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap">${ms.length ? ms.map(m => `<button class="u-btn" data-ct-lam="${c.id}" data-mau="${m}" style="background:${HTR.NEN[m]}">${c.nghe === 'dan' ? 'Luyện' : 'Rèn'} · ${esc(HTR.TEN_GIAI[m])}</button>`).join('') : `<span class="m">cần ${CF.slChinh} ${esc(tenNL(c.nguyen_lieu_chinh))} cùng giai</span>`}</div>`) + nutNL);
         });
         return h;
       },

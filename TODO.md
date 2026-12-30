@@ -1773,3 +1773,6 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-30: màn nút 3D: «Cổng sơn môn» đứng ở lối vào phía trước, không còn nằm giữa lưới nhà. Chạy đủ ca: chỉ còn dot62 (mục «khớp hầu hết») và luu3_moi (cần tham số file) không đạt.
 - 2026-12-30: chơi thử đầu ván (thợ rèn), ghi lỗi và chỗ bất hợp lý ở the_gioi/205-choi-thu-dau-van.md; chưa sửa gì.
 - 2026-12-30: bỏ nợ lò của thợ rèn (không còn mối 1; mối thuế nặng tháng 7–9 giữ ở Đại Dực). dot67, dot61, canh_thu đạt. Vay tiền trang ở chợ vẫn còn.
+- 2026-12-30: bỏ «Rèn đồ sắt»; rèn ra một món thật; lò riêng chỉ rèn / bán / luyện; hành động hụt không tốn tinh lực, lượt; sửa lỗi ngăn kéo, nhãn tiếp tục / giá trị nhà / mức phóng, nút thuê đất khi đứng ngoài cổng.
+- 2026-12-30: gắn trò nhỏ vào chế tác (rèn M1, đan M3), khó theo tư chất so với yêu cầu; số tạm, chờ chơi thử.
+- 2026-12-30: bộ 105 ca sau khi thêm lò riêng: còn dot23 («sơn môn, thế gia không vắng đi» 69/201 = 34 %, ngưỡng 35 %; bản trước 78/201 — do làng người chơi thêm một nơi, dãy số ngẫu nhiên lệch; chưa hạ ngưỡng), dot33, dot62 (có từ trước), luu3_moi (cần tham số).

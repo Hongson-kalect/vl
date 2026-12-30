@@ -143,7 +143,8 @@
         if (a.cd) { const key = ddCdK(k, cur), L = lapDoc(), n = L.c[key] || 0; TH._lap = Math.pow(CF.lapGiam, n); L.c[key] = n + 1; S.cd[key] = 0; } else TH._lap = 1;
       }
     }
-    try { return ddChay0.apply(this, arguments); } finally { TH._lap = 1; }
+    const tl = S.th_lap ? Object.assign({}, S.th_lap.c) : null; window.HUT = false;
+    try { return ddChay0.apply(this, arguments); } finally { TH._lap = 1; if (window.HUT && tl && S.th_lap) S.th_lap.c = tl; }
   };
   // hiệu quả tu vi giảm dần khi lặp một việc trong tháng
   // tu vi theo GIỜ (hành động địa điểm, tinh lực dư) nhân gioTu như NPC; tu vi theo VIỆC (trận, sự kiện, bí cảnh) không nhân

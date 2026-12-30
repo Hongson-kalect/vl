@@ -41,6 +41,7 @@
       const L = ds.filter(x => MNG.hopLang(x.id)); if (L.length) { n = L[Math.floor(RNG.bam('lang2|' + sd) * L.length)]; S.node = S.nha = n.id; }
     }
     if (window.NV) NV.dam();
+    if (X.cong_thuc) { S.ct = S.ct || {}; X.cong_thuc.forEach(id => { S.ct[id] = true; }); }   // công thức gia truyền: lò của cha phải rèn được món thật
     if (X.nghe_phu && window.NGHE) for (const k in X.nghe_phu) NGHE.them(S, k, NGHE.CF.nguong[X.nghe_phu[k]]);
     if (Array.isArray(X.ngo_th)) Object.assign(S, { ngo: XT.ngoTH(), ngoV: 2, ngoTH: true });
     if (window.TP && TP.batToi) { if (X.dan_toi) VAN.ganToi(n.id, X.dan_toi); if (X.cua_tran_ke) VAN.cuaTranKe(n.id, X.cua_tran_ke); }

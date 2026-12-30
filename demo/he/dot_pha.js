@@ -421,9 +421,8 @@
   });
   // không đủ bạc thì không mất thời gian
   if (typeof ddChay === 'function') { const cu = window.ddChay; window.ddChay = function (k) { const cur = (() => { try { return ddKhu().dia_diem.find(x => x.id === S.dd); } catch (e) { return null; } })(); if ((k === 'tap' || k === 'hoc') && cur && DP.hocPhi(k, cur) > S.bac) { log(`Không đủ bạc: ${k === 'tap' ? 'học phí' : 'tiền biếu'} ${DP.hocPhi(k, cur)} bạc, bạn có ${S.bac}.`, 'b'); render(); return; } return cu.apply(this, arguments); }; }
-  const bocAct = k => { const a = typeof DD_ACT !== 'undefined' && DD_ACT.find(x => x.k === k); if (!a) return; const cu = a.run; a.run = function (d) { const t = { tam: S.tam }, r = cu.apply(this, arguments); DP._truoc = t; try { DP.hanhDong(k, d); } finally { DP._truoc = null; } return r; }; };
+  const bocAct = k => { const a = typeof DD_ACT !== 'undefined' && DD_ACT.find(x => x.k === k); if (!a) return; const cu = a.run; a.run = function (d) { const t = { tam: S.tam }, r = cu.apply(this, arguments); DP._truoc = t; try { if (r !== 'hut') DP.hanhDong(k, d); } finally { DP._truoc = null; } return r; }; };
   ['luyen', 'tap', 'hoc', 'viec', 'ngoai', 'tham_hiem'].forEach(bocAct);
-  document.addEventListener('DOMContentLoaded', () => bocAct('ren'));   // 'ren' do sinh_hoat.js thêm sau
   if (typeof DD_ACT !== 'undefined') {
     // nghe ngóng: "Mua tin" thật sự trả bạc → hiểu +1
     const tin = DD_ACT.find(x => x.k === 'tin');

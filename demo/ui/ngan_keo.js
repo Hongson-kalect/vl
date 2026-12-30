@@ -87,7 +87,7 @@
   N.ve = () => {
     const k = U.st.ngan, el = U.el.ngan; if (!k) { el.classList.remove('mo'); return; }
     const X = U.them[k], body = ({ hs, tui, so, mp, menu }[k] || (() => X ? X.ve() : ''))();
-    if (!el.classList.contains('mo') || el.dataset.k !== k) { el.innerHTML = '<div class="scrim"></div><div class="hop u-giay"><div class="nd"><b></b><button class="u-btn" aria-label="Đóng">✕</button></div><div class="nt"></div></div>'; el.dataset.k = k; el.querySelector('.scrim').onclick = N.dong; el.querySelector('.nd button').onclick = N.dong; }
+    if (!el.classList.contains('mo') || el.dataset.k !== k || !el.querySelector('.nd b')) { el.innerHTML = '<div class="scrim"></div><div class="hop u-giay"><div class="nd"><b></b><button class="u-btn" aria-label="Đóng">✕</button></div><div class="nt"></div></div>'; el.dataset.k = k; el.querySelector('.scrim').onclick = N.dong; el.querySelector('.nd button').onclick = N.dong; }
     el.classList.add('mo'); el.querySelector('.nd b').textContent = TIT[k] || (X && X.tit) || k; const nt = el.querySelector('.nt'), sc = nt.scrollTop; nt.innerHTML = body; nt.scrollTop = sc; if (U.veTop) U.veTop();   // nút trong ngăn đổi bạc / tinh lực mà không gọi render() → thanh trên vẫn đúng
     const on = (sel, f) => nt.querySelectorAll(sel).forEach(f);
     on('[data-giao]', e => e.onclick = () => { NTD.giao(+e.dataset.giao); N.ve(); });

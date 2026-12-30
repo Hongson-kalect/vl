@@ -602,7 +602,7 @@ const DD_ACT = [
   { k: 'mua', ok: d => ddRe(d, /(phuong_thi|duoc_cac|hac_thi|cho_den_an|^cho_|kho_chien_loi|^kho$|kho_khoang|tien_trang|kho_van_bao)/), label: 'Mua Thuốc cầm máu', tip: 'Hàng cơ bản của nơi bán', gio: 0.25,
     run: () => { const c = window.KTE ? Math.max(1, Math.round(KTE.gia('dan_hoi_hp', 1) * (window.TP ? TP.fx('potMul') : 1))) : Math.round(DATA.gia_base[dai(S.nac)] * 0.01) + 5; if (window.KTE) { const ly = KTE.tra(c); if (ly) return log('Không mua được: ' + ly + '.', 'b'); } else { if (S.bac < c) return log('Không đủ bạc.', 'b'); S.bac -= c; } themVat('Thuốc cầm máu', 1); log(`Mua Thuốc cầm máu (${window.KTE ? KTE.nhanGia(c) : c + ' bạc'}).`, 'g'); } },
   { k: 'tin', ok: d => ddRe(d, /(quay_tin|mat_tham_quay|tuu_lau|^mieu$|mieu_hoang|tham_tu_vien|luu_tru_kho|bang_hac_nhiem|cung_duong)/), label: 'Mua tin', tip: 'Trả bạc lấy tin: lộ một nơi kín hoặc tin về người trong khu', gio: 0.5, cd: true,
-    run: d => { const c = quaGia() * 2; if (S.bac < c) return log(`Mua tin cần ${c} bạc.`, 'b'); S.bac -= c;
+    run: d => { const c = quaGia() * 2; if (S.bac < c) return log(`Mua tin cần ${c} bạc.`, 'b'), 'hut'; S.bac -= c;
       const an = ddKhu().dia_diem.filter(x => !ddLo(x));
       if (an.length) { const x = an[Math.floor(rnd() * an.length)]; ddLoNoi(x, 'mua'); log(`Tin mua được (${c} bạc): có nơi kín tên ${x.ten}.`, 'a'); }
       else { const p = pick(NPCS.filter(p => !p.vo && p.node === S.node)); log(`Tin mua được (${c} bạc): ${p ? p.ten + ' (' + p.cv + ')' : 'không có gì mới'}.`, 'a'); if (p) themTin({ t: `Ở đây: ${p.ten} (${p.cv}) đáng để ý.`, nguon: 'mua_tin', ro: true, node: S.node }); } } },
@@ -632,8 +632,9 @@ function ddChay(k) {
   if (S.dang) { log('Đang trong sự kiện: hãy hoàn tất hoặc bỏ.', 'b'); return; }
   const cur = ddKhu().dia_diem.find(x => x.id === S.dd); const a = cur && DD_ACT.find(x => x.k === k && x.ok(cur)); if (!a) return;
   if (a.cd && S.cd[ddCdK(k, cur)] >= S.ngay) { log('Hôm nay bạn đã làm việc này ở đây rồi.', 'm'); return; }
-  const hp0 = S.hp, bac0 = S.bac, ng0 = S.ngay, sau = a.run(cur) === 'sau';   // 'sau': mới mở bảng chọn, chọn rồi mới tốn tinh lực (he/lao_cs.js)
-  if (a.cd && (S.hp !== hp0 || S.bac !== bac0 || true)) S.cd[ddCdK(k, cur)] = ng0;
+  const hp0 = S.hp, bac0 = S.bac, ng0 = S.ngay, kq = a.run(cur), sau = kq === 'sau' || kq === 'hut';
+  if (kq === 'hut') window.HUT = true;   // 'sau': mới mở bảng chọn, chọn rồi mới tốn tinh lực (he/lao_cs.js)
+  if (a.cd && kq !== 'hut' && (S.hp !== hp0 || S.bac !== bac0 || true)) S.cd[ddCdK(k, cur)] = ng0;
   if (a.gio && !sau) ddTroiGio(a.gio);
   render();
 }

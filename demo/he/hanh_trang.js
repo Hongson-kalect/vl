@@ -84,7 +84,7 @@
   const dayRoi = (ten, mau) => { if (HTR.cho(ten, mau) > 0) return false; log(`Túi đầy (${HTR.soO()}/${HTR.sucChua()} ô): không còn chỗ cho ${ten}.`, 'b'); return true; };
   HTR.dayRoi = dayRoi;
   // mua khi túi đầy thì không trả tiền
-  if (window.SH && SH.mua) { const cu = SH.mua; SH.mua = function (nhom, sl) { const o = SH.chao(nhom); if (dayRoi(o.ten)) return 0; return cu.call(this, nhom, Math.min(sl || 1, HTR.cho(o.ten))); }; }
+  if (window.SH && SH.mua) { const cu = SH.mua; SH.mua = function (nhom, sl, t) { const o = SH.chao(nhom, t); if (dayRoi(o.ten)) return 0; return cu.call(this, nhom, Math.min(sl || 1, HTR.cho(o.ten)), t); }; }
   if (window.DP && DP.mua) { const cu = DP.mua; DP.mua = function (id) { const it = (DP.hangThuoc() || []).find(x => x.id === id); if (it && dayRoi(it.ten)) return false; return cu.apply(this, arguments); }; }
   if (typeof DD_ACT !== 'undefined') { const a = DD_ACT.find(x => x.k === 'mua'); if (a) { const cu = a.run; a.run = function () { if (dayRoi('Thuốc cầm máu')) return; return cu.apply(this, arguments); }; } }
 

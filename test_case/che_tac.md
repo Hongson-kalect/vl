@@ -74,3 +74,20 @@ Ca: `dot69`, `dot69tat`. Người dùng chưa chơi thử.
 | `?cm=0&pb=0`, 8 tháng (dd) và 5 tháng (bản đồ đủ) | Băm NPCS, S, dãy chung y hệt trước bước này | ✅ |
 
 Chưa làm: đo hệ số bằng trận (7.6); hộ thân, món kích của địch trong trận với người chơi (7.5); mô phỏng tự quyết đang lấy thẻ đầu.
+
+## Lò rèn nhà thợ rèn (2026-12-30)
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Vào ván thợ rèn, mở «Lò rèn của bạn» | chỉ có Rèn đúc, Luyện rèn (thêm Bán đồ chế tác khi có đồ) | ✅ trình duyệt |
+| Rèn đúc → Rèn Thiết Côn | ra một Thiết Côn, trừ khoáng và tinh lực | ✅ trình duyệt |
+| Thiếu khoáng | có nút «Mua đủ khoáng»; chợ thiếu thì mua phần đang có | ◐ đã thấy nút, ⬜ chưa bấm lúc chợ thiếu |
+| Mua tin khi không đủ bạc | không mất tinh lực, không tính lượt | ✅ trình duyệt |
+
+| Rèn một món → chơi «Vòng sáng» | chạm đúng nhịp thì ra món; chơi hoàn hảo hơn một màu | ✅ người chơi giả; ⬜ người chơi tay |
+| Luyện đan → chơi «Giữ / nhả» | giữ kim trong vùng thì ra đan | ✅ người chơi giả; ⬜ người chơi tay |
+| Đang trong trò, bấm «Thôi» | không mất nguyên liệu, tinh lực, bạc | ✅ rèn |
+| Lò thuê không nhận người thân phận thấp | báo ngay, không mở trò | ◐ sửa sau khi gặp, chưa bấm lại đúng chỗ ấy |
+
+Số tạm (độ khó, mức 60 / 90, nhịp) chờ chơi thử rồi chỉnh.
+

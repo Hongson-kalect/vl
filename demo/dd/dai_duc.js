@@ -53,7 +53,7 @@
     motCho: { 'C0-02': 'NODE_01' },                // thế lực chỉ có một nơi
     khongQuan: ['NODE_06', 'NODE_07', 'NODE_38'],  // hắc thị, trại cướp, cấm địa: không có cửa quan phủ
     lang: {                                       // làng: chỉ nơi nhỏ + thế lực của chính làng
-      giu: ['quan_tro', 'nha_truong_thon', 'bai_ngoai', 'y_quan', 'diem_thu_thap', 'tiem_ren', 'phuong_thi', 'bai_dat', 'nha_dan', 'ruong_vuon', 'mieu', 'vo_quan'],
+      giu: ['quan_tro', 'nha_truong_thon', 'bai_ngoai', 'y_quan', 'diem_thu_thap', 'tiem_ren', 'lo_ren_nha', 'phuong_thi', 'bai_dat', 'nha_dan', 'ruong_vuon', 'mieu', 'vo_quan'],
       voDuong: /^dt:vo_duong/,                    // võ đường nhỏ giữ lại (chỗ học võ đầu game, 106 §4)
       ten: { phuong_thi: 'Chợ làng', quan_tro: 'Quán trọ', y_quan: 'Y quán' },
       nguoiTL: 2,                                 // số người của thế lực làng, còn lại là dân (tạm)

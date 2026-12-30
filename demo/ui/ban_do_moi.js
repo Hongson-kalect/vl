@@ -71,7 +71,7 @@
     const lv = root.querySelector('.lv');
     function draw() {
       const s = cam.s, k = kz(), gk = Math.min(3, Math.max(0.9, Math.pow(k, 0.55))), gt = Math.min(1.5, Math.max(1, Math.pow(k, 0.2)));
-      wd.setAttribute('transform', `translate(${W() / 2 - cam.x * s},${H() / 2 - cam.y * s}) scale(${s})`); lv.textContent = k < 1.8 ? 'vùng' : k < 4.5 ? 'nút lớn' : 'chi tiết';
+      wd.setAttribute('transform', `translate(${W() / 2 - cam.x * s},${H() / 2 - cam.y * s}) scale(${s})`); lv.textContent = k < 1.8 ? 'vùng' : k < 4.5 ? 'trấn thành' : 'chi tiết';
       regs.forEach(r => { r.path.setAttribute('stroke-width', 5.2); r.path.setAttribute('opacity', (k < 2.4 ? 0.26 : k < 3.8 ? 0.26 * (3.8 - k) / 1.4 : 0).toFixed(3)); r.t.setAttribute('x', r.cx); r.t.setAttribute('y', r.cy); r.t.style.fontSize = (k < 1.6 ? 21 : 24) / s + 'px'; r.t.setAttribute('stroke-width', 3.5 / s); r.t.style.display = k >= 1.2 && k < (NHO ? 2 : 2.8) ? '' : 'none'; });
       gVy.style.display = k >= (NHO ? 1.2 : 2.4) ? '' : 'none'; routeEl.setAttribute('stroke-width', 3 / s);
       const lim = NHO ? 9 : k < 1.3 ? -1 : k < 1.8 ? 0 : k < 2.8 ? 2 : k < 4.5 ? 3 : 4, ph = [];

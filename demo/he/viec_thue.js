@@ -11,7 +11,7 @@
   const DS = D.viec.map(j => Object.assign({ re: new RegExp(j.noi) }, j)), CUU = DS.find(j => j.cuu);
   const so = () => (S.thue && S.thue.t === TH.idx() ? S.thue : (S.thue = { t: TH.idx(), da: {}, ng: 0 }));
   const dem = k => { THUE.dem[k] = (THUE.dem[k] || 0) + 1; };
-  const NHO = {}, noi = n => { const D0 = ((DATA.dia_diem || {})[n] || {}).dia_diem || [], c = NHO[n]; if (c && c.sl === D0.length) return c.ds; const ds = D0.flatMap(d => DS.filter(j => ddRe(d, j.re) && (!j.co || (window.CO && CO.dia(n)[j.co]))).map(j => ({ d, j }))); NHO[n] = { sl: D0.length, ds }; return ds; };   // trong ván có thể mọc thêm địa điểm: đổi số địa điểm thì tính lại
+  const NHO = {}, noi = n => { const D0 = ((DATA.dia_diem || {})[n] || {}).dia_diem || [], c = NHO[n]; if (c && c.sl === D0.length) return c.ds; const ds = D0.filter(d => !(window.SH && SH.laLoNha && SH.laLoNha(d))).flatMap(d => DS.filter(j => ddRe(d, j.re) && (!j.co || (window.CO && CO.dia(n)[j.co]))).map(j => ({ d, j }))); NHO[n] = { sl: D0.length, ds }; return ds; };   // trong ván có thể mọc thêm địa điểm: đổi số địa điểm thì tính lại
   const khoa = (n, d, j) => n + '|' + d.id + '|' + j.id;
   THUE.con = (n, d, j) => (j.suat ? (window.ND ? ND.suat(n, d.id, j.suat) : j.suat) - (so().da[khoa(n, d, j)] || 0) : Infinity);
   THUE.ds = n => noi(n).map(x => Object.assign({ con: THUE.con(n, x.d, x.j) }, x));

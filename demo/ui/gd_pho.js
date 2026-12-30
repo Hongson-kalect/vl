@@ -16,7 +16,7 @@
   fetch(HINH + 'tt.js').then(r => r.text()).then(t => { CO = JSON.parse(t.slice(t.indexOf('window.TT = ') + 12).trim().replace(/;$/, '')); if (window.GDPHO) GDPHO.ve(); });
 
   // ---------- tab của một nơi ----------
-  const PHO = /^(quan_tro|phuong_thi|tiem_ren|y_quan|y_duong|cong_phap_cac|tang_kinh|cho_den|tran_bao|hac_thi|mieu|noi_tu|vo_quan|bai_dat|bai_tap|dau_truong|vo_duong|dien_vo|xuong|dt:(tien_trang|dau_gia|vo_duong|lo_|xuong|kiem|luan|c2_C2-0\d_(duoc|dan)|la_han|dat_ma|quay))/;
+  const PHO = /^(quan_tro|phuong_thi|tiem_ren|lo_ren_nha|y_quan|y_duong|cong_phap_cac|tang_kinh|cho_den|tran_bao|hac_thi|mieu|noi_tu|vo_quan|bai_dat|bai_tap|dau_truong|vo_duong|dien_vo|xuong|dt:(tien_trang|dau_gia|vo_duong|lo_|xuong|kiem|luan|c2_C2-0\d_(duoc|dan)|la_han|dat_ma|quay))/;
   const DAT = /^(bai_ngoai|vung_|o_thu|nghia|di_tich|hau_son|diem_thu|bc_|ruong|tran_truyen|cua_vao|dt:(dia_dao|hang|luong_son|thap|bai_chien|huyet|loi_thoat))/;
   const tabCua = d => /^nha_(rieng|dan)/.test(d.id) ? 'dan' : DAT.test(d.id) ? 'dat' : PHO.test(d.id) ? 'pho' : /^(dv|tu|ct)$/.test(d.nhom) ? 'pho' : /^(hd|dc)$/.test(d.nhom) ? 'dat' : 'quan';
 
@@ -24,7 +24,7 @@
   const THEO_TEN = [[/tiền trang/i, 'van_bao'], [/y quán/i, 'yq'], [/thương hội/i, 'hoi'], [/đấu giá/i, 'gia'], [/đấu trường|lôi đài|diễn võ|luận kiếm/i, 'loi_dai'], [/kiếm trủng/i, 'kiem_trung'], [/kiếm/i, 'kiem_cac'], [/quyền/i, 'thiet_quyen'],
     [/nha lao|chiếu ngục|nhà lao/i, 'nguc'], [/hoàng cung/i, 'cung'], [/nha môn|huyện nha|phủ nha|nội các/i, 'nha_mon'], [/tàng|công pháp/i, 'tang'], [/dược|đan phường|đan phòng/i, 'dan'], [/lò|đúc/i, 'lo_duc'], [/mỏ|khoáng|quặng/i, 'mo'],
     [/chùa|viện ts|đạt ma|la hán|phương trượng|bát nhã/i, 'chua'], [/đạo quán|chân nhân/i, 'mieu'], [/tháp/i, 'thap'], [/tiêu cục/i, 'tieu'], [/phủ|vương|hào tộc|trang viện/i, 'trieu'], [/sơn môn/i, 'son_mon'], [/bảng/i, 'bang'], [/kho/i, 'kho'], [/điện|đại sảnh|sảnh/i, 'dien']];
-  const THEO_ID = [['nha_truong', 'truong'], ['nha_rieng', 'nha'], ['nha_dan', 'dan2'], ['nha_mon', 'nha_mon'], ['quan_tro', 'tro'], ['phuong_thi', 'cho'], ['y_quan', 'yq'], ['y_duong', 'yq'], ['tiem_ren', 'ren'], ['vo_quan', 'vq'], ['vo_duong', 'vq'], ['bai_dat', 'bai_tap'], ['bai_tap', 'bai_tap'], ['dien_vo', 'loi_dai'], ['dau_truong', 'loi_dai'],
+  const THEO_ID = [['nha_truong', 'truong'], ['nha_rieng', 'nha'], ['nha_dan', 'dan2'], ['nha_mon', 'nha_mon'], ['quan_tro', 'tro'], ['phuong_thi', 'cho'], ['y_quan', 'yq'], ['y_duong', 'yq'], ['tiem_ren', 'ren'], ['lo_ren_nha', 'ren'], ['vo_quan', 'vq'], ['vo_duong', 'vq'], ['bai_dat', 'bai_tap'], ['bai_tap', 'bai_tap'], ['dien_vo', 'loi_dai'], ['dau_truong', 'loi_dai'],
     ['cong_phap', 'tang'], ['tang_kinh', 'tang'], ['cho_den', 'hac'], ['hac_thi', 'hac'], ['tran_bao', 'van_bao'], ['mieu', 'mieu'], ['noi_tu', 'tinh_that'], ['xuong', 'xuong'], ['kho_', 'kho'], ['tran_truyen', 'truyen_tong'], ['cong_gia', 'trieu'], ['cong', 'cong'], ['son_mon', 'son_mon'], ['nhiem_vu', 'bang'],
     ['dien_chinh', 'dien'], ['dai_sanh', 'dien'], ['sanh_chinh', 'dien'], ['khu_de', 'dan4'], ['bai_ngoai', 'rung'], ['vung_ngoai', 'rung'], ['vung_sau', 'rung'], ['o_thu', 'hang'], ['hau_son', 'rung'], ['di_tich', 'hang'], ['cua_vao', 'hang'], ['nghia', 'nghia'], ['ruong', 'vuon'], ['diem_thu', 'hai'], ['bc_', 'bi_canh']];
   const VP = { C0: ['nha_mon'], C1: ['phai', 'dien'], C2: ['phai', 'dien'], C3: ['trieu', 'lam'], C4: ['tieu', 'thiet_quyen', 'phai'], C5: ['hac', 'phai'] };

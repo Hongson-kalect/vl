@@ -8,7 +8,7 @@
   const goc = DP.htmlDaoTu;
   // nơi làm: loại địa điểm đầu tiên trong danh sách mà nút đang đứng có (quán trọ nút nào cũng có → luôn có chỗ)
   const CHO = ['phuong_thi', 'quan_tro'], Y = ['y_quan', 'y_duong', 'quan_tro'], DA = ['bai_ngoai', 'diem_thu_thap', 'o_thu', 'bai_dat', 'quan_tro'], VP = ['vp', 'dt', 'kho_vat_tu', 'dai_sanh', 'quan_tro'], TRO = ['quan_tro'];
-  const NHA = ['nha_mon', 'nhiem_vu_duong', 'nha_truong_thon', 'phuong_thi', 'quan_tro'], REN = ['tiem_ren', 'xuong_che_tac', 'phuong_thi', 'quan_tro'];
+  const NHA = ['nha_mon', 'nhiem_vu_duong', 'nha_truong_thon', 'phuong_thi', 'quan_tro'], REN = ['lo_ren_nha', 'tiem_ren', 'xuong_che_tac', 'phuong_thi', 'quan_tro'];
   // muc: cả mục (tiêu đề h3) · nut: chỉ những nút khớp
   const VIEC = [
     { k: 'vn_cho', ten: 'Mua vật tu luyện', o: CHO, muc: /^Chợ nút này/, nut: '[data-lay]' },

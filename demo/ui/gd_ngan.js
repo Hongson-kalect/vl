@@ -168,7 +168,7 @@
     if (!h) the('Nhà cửa', '<p class="nha-nhan">Bạn chưa có nhà. Ra chợ tìm chỗ mua.</p>');
     else {
       const ct = h.ct || {}, kho = h.kho || { an: 0, bac: 0 }, tc = [['vuon', 'Vườn'], ['trai', 'Trại'], ['xuong', 'Xưởng'], ['tro', 'Nhà trọ'], ['gac', 'Phòng gác']].filter(x => ct[x[0]]).map(x => x[1]);
-      const nha = the('Nhà cửa', dong('Nơi ở', esc(NODE[h.nut].ten)) + dong('Nền số', h.so) + dong('Mức nhà', h.muc + '/' + (NHA.gioiHan(h.nut)[1] || 1)) + dong('Vốn đã bỏ', (NHA.von ? NHA.von(h) : 0) + ' bạc')
+      const nha = the('Nhà cửa', dong('Nơi ở', esc(NODE[h.nut].ten)) + dong('Nền số', h.so) + dong('Mức nhà', h.muc + '/' + (NHA.gioiHan(h.nut)[1] || 1)) + dong('Trị giá nhà', (NHA.von ? NHA.von(h) : 0) + ' bạc')
         + dong('Công trình', tc.join(', ') || 'chưa có') + dong('Kho lương', kho.an + ' phần') + dong('Bạc cất', kho.bac + ' bạc'));
       hangNut(nha, lay(/^(mo:|ltchon:|vgiu|vbo)/));
       const nhaNguoi = h.ds.filter(i => i !== 'nc' && NPCS[i] && !NPCS[i].chet);

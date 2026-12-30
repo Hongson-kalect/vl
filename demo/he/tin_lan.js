@@ -129,11 +129,11 @@
     const tin = DD_ACT.find(x => x.k === 'tin'); if (tin) { const cu = tin.run; tin.run = function (d) { const b0 = S.bac, r = cu.apply(this, arguments); if (S.bac < b0) TL.do(1, d && laTN(d) ? { cach: 'thien_nhi', qg: true } : { cach: 'quan' }); return r; }; }
     DD_ACT.push(
       { k: 'ngong', ok: d => ddRe(d, /(quan_tro|khach_dien|phuong_thi|^cho_|dich_tram)/), label: () => `Nghe ngóng chuyện giang hồ (2 giờ) · ${Math.max(1, Math.round(quaGia() * CF.ngongGia))} bạc`, tip: 'Ngồi quán, mời rượu, hỏi chuyện: tin người ở đây đang bàn (cơ duyên, bí cảnh, biến cố…); có khi sai', gio: 2, cd: true,
-        run: () => { const c = Math.max(1, Math.round(quaGia() * CF.ngongGia)); if (S.bac < c) { log(`Cần ${c} bạc để mời rượu.`, 'b'); return; } S.bac -= c; if (!TL.do(CF.doTin, { cach: 'quan' })) log(`Nghe ngóng (−${c} bạc): toàn chuyện vặt, không có gì đáng kể.`, 'm'); } },
+        run: () => { const c = Math.max(1, Math.round(quaGia() * CF.ngongGia)); if (S.bac < c) { log(`Cần ${c} bạc để mời rượu.`, 'b'); return 'hut'; } S.bac -= c; if (!TL.do(CF.doTin, { cach: 'quan' })) log(`Nghe ngóng (−${c} bạc): toàn chuyện vặt, không có gì đáng kể.`, 'm'); } },
       { k: 'hoi_khat', ok: laKhat, label: () => `Hỏi tin Khất Hành Bang (1 giờ) · ${Math.max(1, Math.round(quaGia() * CF.khatGia))} bạc`, tip: 'Rẻ, rộng (các vùng quanh đây), nhiều tin nhưng thô và chậm; hay sai', gio: 1, cd: true,
         run: () => { const c = Math.max(1, Math.round(quaGia() * CF.khatGia)); if (S.bac < c) { log(`Cần ${c} bạc.`, 'b'); return; } S.bac -= c; const ra = TL.do(1, { cach: 'khat', so: CF.khatSo, hop: CF.khatHop }); if (!ra.length) log(`Khất cái (−${c} bạc): "Dạo này yên ắng lắm."`, 'm'); } },
       { k: 'tn_mua', ok: laTN, label: () => `Mua tin Thiên Nhĩ Các · ${Math.round(quaGia() * CF.tnGia)} bạc`, tip: 'Đắt, chính xác, tin khắp nước. Thiên Nhĩ Các cũng bán tin về bạn cho kẻ khác', gio: 0.5, cd: true,
-        run: () => { const c = Math.round(quaGia() * CF.tnGia); if (S.bac < c) { log(`Thiên Nhĩ Các đòi ${c} bạc.`, 'b'); return; } S.bac -= c; if (!TL.do(1, { cach: 'thien_nhi', qg: true })) log(`Thiên Nhĩ Các (−${c} bạc): "Hiện không có tin nào đáng giá với khách."`, 'm'); } }
+        run: () => { const c = Math.round(quaGia() * CF.tnGia); if (S.bac < c) { log(`Thiên Nhĩ Các đòi ${c} bạc.`, 'b'); return 'hut'; } S.bac -= c; if (!TL.do(1, { cach: 'thien_nhi', qg: true })) log(`Thiên Nhĩ Các (−${c} bạc): "Hiện không có tin nào đáng giá với khách."`, 'm'); } }
     );
   }
 })();

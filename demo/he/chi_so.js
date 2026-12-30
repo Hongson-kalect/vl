@@ -116,8 +116,8 @@
     DD_ACT.push({ k: a.k, ok: a.ok, gio: CF.buoi, cd: true, tip: `Tăng ${moTa}${a.can ? ` · cần ${TEN[a.can[0]]} ≥ ${a.can[1] * 100}% ngưỡng` : ''}${a.rui ? ' · có thể bị thương' : ''}`,
       label: () => `${a.ten} (${CF.buoi} giờ)${a.bac ? ` · ${ngamGia()} bạc dược liệu` : ''}`,
       run: () => {
-        if (a.can && CS.dam() && S.cs[a.can[0]] < a.can[1] * CS.F(S.nac) - 0.005) { log(`Chưa đủ sức: cần ${TEN[a.can[0]]} ${so2(a.can[1] * CS.F(S.nac))}.`, 'b'); CS._khong = true; return; }
-        if (a.bac) { const c = ngamGia(); if (S.bac < c) { log(`Dược liệu ngâm thân tốn ${c} bạc, bạn chỉ có ${S.bac}.`, 'b'); CS._khong = true; return; } S.bac -= c; }
+        if (a.can && CS.dam() && S.cs[a.can[0]] < a.can[1] * CS.F(S.nac) - 0.005) { log(`Chưa đủ sức: cần ${TEN[a.can[0]]} ${so2(a.can[1] * CS.F(S.nac))}.`, 'b'); CS._khong = true; return 'hut'; }
+        if (a.bac) { const c = ngamGia(); if (S.bac < c) { log(`Dược liệu ngâm thân tốn ${c} bạc, bạn chỉ có ${S.bac}.`, 'b'); CS._khong = true; return 'hut'; } S.bac -= c; }
         CS.luyen(a.k, a.w, CF.buoi); if (a.tc) tcTang(a.tc * CS._lap, a.tcLoai);
         if (a.rui && rnd() < a.rui) { S.hp = Math.max(1, S.hp - Math.round(mx('khi_huyet') * 0.15)); log('Quá sức, thân thể tổn thương.', 'b'); }
       } });
@@ -126,7 +126,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (typeof DD_ACT !== 'undefined') Object.keys(CF.viec).forEach(k => {
       const a = DD_ACT.find(x => x.k === k); if (!a) return; const cu = a.run;
-      a.run = function () { if (window.DP) DP._khongDu = false; const r = cu.apply(this, arguments); try { if (!(window.DP && DP._khongDu)) CS.luyen(k, CF.viec[k], a.gio || CF.buoi); } catch (e) { console.error(e); } return r; };
+      a.run = function () { if (window.DP) DP._khongDu = false; const r = cu.apply(this, arguments); try { if (r !== 'hut' && !(window.DP && DP._khongDu)) CS.luyen(k, CF.viec[k], a.gio || CF.buoi); } catch (e) { console.error(e); } return r; };
     });
     const dau = typeof DD_ACT !== 'undefined' && DD_ACT.find(x => x.k === 'dau');
     if (dau) { const cu = dau.run; dau.run = function () { CS._dau = true; try { return cu.apply(this, arguments); } finally { CS._dau = false; } }; }
