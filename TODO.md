@@ -1784,3 +1784,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-30: ghép mặt cũ: nối cổ bằng cổ trong lớp áo cũ của chính mặt đó, da tay khớp theo mặt. Còn đốm trắng nhỏ ở cổ tn05. Bản lì (bớt bóng) đang chờ chọn.
 - 2026-12-30: chọn bản lì cho hình ghép (ghep.py mặc định). Mặt vẫn dùng lớp cũ tách sẵn (tóc, mắt, mày, mũi, miệng đổi riêng được: phoi.py); chỉ thân là vẽ mới. Cổ còn mép lộ khi phóng to.
 - 2026-12-30: nối cổ xong: bỏ hẳn cổ + nét cằm của thân mới (giữ cổ áo), cổ dựng lại theo bề ngang cổ cũ, bóng cằm theo khuôn mặt. Sạch ở g1, g4, g5; g6 (tay chống cằm) hỏng, bỏ dáng tay chạm mặt.
+- 2026-12-30: cổ ghép nới rộng (nam 1,15, nữ 1,38 lần cổ cũ), thuôn vào cổ áo, thêm bóng cằm 2 tầng, khối trái phải, cơ cổ, yết hầu, xương đòn. Mép trong cổ áo còn răng cưa nhẹ.
