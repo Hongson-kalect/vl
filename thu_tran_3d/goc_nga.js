@@ -162,6 +162,10 @@ function doc(K, t) { const n = K.length; if (t <= K[0][0]) return K[0][1]; if (t
   return (2 * u ** 3 - 3 * u * u + 1) * K[i - 1][1] + (u ** 3 - 2 * u * u + u) * h * m(i - 1) + (3 * u * u - 2 * u ** 3) * K[i][1] + (u ** 3 - u * u) * h * m(i); }
 export const docCong = doc;
 const TRE0 = { nguc: 0, dau: 0, bap: 0, cang: 0, kiem: 0 }, TRE1 = { nguc: .008, dau: -.022, bap: -.014, cang: -.032, kiem: -.045 };   // thân bị đánh đi trước, đầu, tay, kiếm văng theo sau
+// Bàn nắn dáng: các đòn kiếm dựng bằng khung ghi tay, và khung của từng đòn đã cộng sẵn độ trễ nên nắn ra đúng dáng trong trận
+export const DON_NAN = Object.keys(KEY).filter(i => /^(kd|sf)_/.test(i) && KEY[i].k && !KEY[i].k2 && !KEY[i].da).map(i => ({ id: i, ten: KEY[i].ten }));
+const TRE_KENH = { np: 'nguc', ny: 'nguc', nr: 'nguc', dp: 'dau', dw: 'dau', dr: 'dau', u: 'bap', b: 'bap', v: 'cang', f: 'cang', goc: 'kiem', ph: 'kiem' };
+export function gocDon(id) { const { k, clip, ...D } = KEY[id], C = DC[id], T = k.at(-1)[0], TR = C.kt ? TRE0 : TRE1, K = []; if (C.kt) return { ...D, T, k }; const N = Math.round(T * 60); for (let i = 0; i <= N; i++) { const o = { kt: 1 }; for (const c in C) if (c !== 'kt') o[c] = +doc(C[c], i / N * T + (TR[TRE_KENH[c]] || 0)).toFixed(4); K.push([i / N * T, o]); } return { ...D, T, k: K }; }
 const LAN = new Set(['lon_toi', 'lon_ngang', 'bi_quat']);   // lộn nhào: lòng bàn tay trái xoay theo thân
 const xoayBan = (p, a) => eul(p, a, 0);
 const khungKey = (id, t, B) => khungKenh(KEY[id].k2 && t >= KEY[id].doi ? DC[id + '_2'] : DC[id], t, B, LAN.has(id), KEY[id].da);

@@ -24,6 +24,7 @@
 ## Xem và nhận ghi chú
 - **Bàn nắn dáng** (2026-12-30): `thu_tran_3d/nan_dang.html`, trang https://claude.ai/artifact/RGGcM8PFEuwhNGQYiTbGjG (slug c47d1aa2-9ab3-437c-affd-2c609044867f). Người dùng bấm Lưu thì chỗ sửa nằm ở kho trang, tài liệu `nan/kd_quet_thap`; đọc về rồi áp bằng `khungSua` (goc_nan.js) và ghi vào goc_ep.js. Bước ghi về game chưa viết.
 - **Quét sát đất đã ghi bản người dùng nắn** (2026-12-30): nguồn `thu_tran_3d/nan/kd_quet_thap.json`, ghi bằng `ep_mau/bo/ghi_nan.sh` (cách làm ở `ep_mau/bo/DOC.md`). Còn: háng phải gập 126/122 độ lúc thấp nhất.
+- **Chém xả chéo đã gỡ xoắn** (2026-12-30): nguồn `thu_tran_3d/nan/kd_cheo_xuong.json`, chờ người dùng nắn / duyệt trong bàn nắn. Bàn nắn nay có khớp háng, danh sách 30 đòn kiếm, chọn đoạn + Làm mượt. Còn: gập đùi phải 129°/122 (nữ 135) ở 0,25 s; đòn tay không, đao, côn chưa vào danh sách.
 - Nợ xoắn đo bằng dây lưng: `ep_mau/bo/xoan_moi_don.txt`, 300 động tác nam, 78 sạch (mã khớp, góc lớn nhất, số khung ở 30 khung/giây).
 - Trên máy: preview `tran3d`, `http://localhost:8813/xem_dong_tac.html`.
 - Từ xa (riêng tư): https://claude.ai/artifact/1KtvLAAPVcP8iBmAsSA6xT, slug `02a36266-d1b0-439f-a5cc-5e847b3d8fbc`. Cập nhật bằng `publish_files`: `index.html` = `xem_dong_tac.html`, các file khác giữ nguyên đường dẫn; lấy `base_version` bằng `get_artifact` ngay trước đó.

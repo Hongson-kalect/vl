@@ -9,9 +9,9 @@ Giơ kiếm qua vai phải, bước dài, chém chéo từ trên phải xuống 
 - Mẫu: KIEM01, one_handed_sword_slash, giây 803,1–804,0
 - Vũ khí: kiếm (đã dựng); đao dùng được nhưng phải lấy đà dài hơn và hãm chậm hơn; đoản kiếm được, tầm ngắn lại
 - Tag: kiếm một tay, mở đầu, chém xuống, tầm giữa, từ phải sang trái, bước dài
-- Quãng bắt đầu 0–0,2, đánh 0,2–0,48, quãng kết thúc 0,48–1,2
+- Quãng bắt đầu 0–0,2, đánh 0,2–0,4, quãng kết thúc 0,4–1,02
 - Lấy đà: tay cao bên phải, mũi lên sau. Dừng: tay ngang bụng bên trái, mũi sau
-- Tầm 1,92 m, người dời tới 0,2 m
+- Tầm 1,91 m, người dời tới 0,2 m
 
 ## Quét sát đất (`kd_quet_thap`)
 
@@ -30,8 +30,8 @@ Khớp thẳng = trong quãng kết thúc của đòn trước có dáng gần t
 
 | Đòn trước | Đòn sau | Cách nối | Rời ở | Vào ở |
 |---|---|---|---|---|
-| Chém xả chéo | Chém xả chéo | khớp thẳng | 1 | 0,07 |
-| Chém xả chéo | Quét sát đất | khớp thẳng | 0,8 | 0,15 |
+| Chém xả chéo | Chém xả chéo | khớp thẳng | 0,85 | 0,07 |
+| Chém xả chéo | Quét sát đất | khớp thẳng | 0,68 | 0,15 |
 | Quét sát đất | Chém xả chéo | khớp thẳng | 0,97 | 0,05 |
 | Quét sát đất | Quét sát đất | qua dáng trung gian | 0,95 | 0,02 |
 

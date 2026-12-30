@@ -1,0 +1,4 @@
+// So dáng bàn nắn với dáng phát lại thật của mọi đòn trong danh sách: lệch xa nhất của tay, mũi kiếm, chân, đầu (cm)
+const G=await import('./goc_nga.js'),{lamNan,gocKhung}=await import('./goc_nan.js'),m2=await import('./goc_2d.js');await BANG([[ID,0,.01,-1.1,AI]],2);const n=NVX(AI),N=lamNan(n),t=[],D=['tayR','tayL','khuyuR','khuyuL','mui','chanR','chanL','dau','goiR','goiL'];
+for(const {id,ten} of G.DON_NAN){const g=G.gocDon(id),C=G.lapKenh(g.k);let m=0,w='';for(let j=0;j<=12;j++){const s=g.T*j/12;N.dat(gocKhung(C,s*60));const a=D.map(d=>N.P(d)),r=G.khungNga(id,AI,s);r.guong=false;n.giai(r);n.g.updateMatrixWorld(true);n.kiem.updateMatrixWorld(true);D.forEach((d,i)=>{const e=N.P(d).distanceTo(a[i])*100;if(e>m){m=e;w=d+'@'+s.toFixed(2)}})}t.push(id+' '+ten+' T'+g.T.toFixed(2)+' lech '+m.toFixed(1)+' '+w)}
+return{anh:{},so:{txt:t.join('\n')}};

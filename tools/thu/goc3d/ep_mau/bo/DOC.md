@@ -30,3 +30,10 @@
 - Nối giữa hai mốc theo góc khớp: hướng bắp tay + phía gập khuỷu là một góc xoay so với ngực, độ gập khuỷu, góc vặn cẳng tay ĐO TRÊN XƯƠNG. Nối phần vặn thêm (xr, xl) là sai: cổ tay trái tự xoay theo lòng bàn tay có chỗ lật phía, từng giật 90 độ một khung.
 - Kênh `vl` = góc vặn cẳng tay trái ghi thẳng (độ), bỏ cách tự xoay; nhờ vậy nam nữ giống nhau. Phải kiểm cả nữ: nam đạt mà nữ giật 48 độ.
 - Nhịp: chỉ tăng tốc nhát đánh. Tăng cả đoạn hãm thì tay không cầm kiếm quay 43 độ mỗi khung; sau tay phụ dưới 30.
+
+## Khớp háng, danh sách đòn, làm mượt (2026-12-30)
+- **Háng** (`haR`, `haL`): kéo điểm háng thì hông dời, chân ghim đứng yên; đồng hồ chọn Gập / Dang / Xoay (`N.gocHang`, `N.xoan`).
+- **Danh sách đòn**: `DON_NAN`, `gocDon(id)` trong `goc_nga.js` (30 đòn kiếm không soi gương; dáng khớp bản trong trận, lệch xa nhất 3,7 cm, đo bằng `nan_khop.js`). Đòn đã có tệp thì thêm id vào `nan/ds.json` (`don`, `mau`). `?don=<id>` mở thẳng.
+- **Chọn đoạn + Làm mượt** thay cho «Sửa cho»: kéo chuột qua dải ảnh, Shift + bấm, hoặc «Chọn đoạn» rồi chạm hai khung. `lamMuot(C,sua,a,b,nhóm,N)`: hai đầu giữ nguyên, mốc giữa đi nửa đường về đường cong nối các mốc bên cạnh; chỉ làm phần đang chọn (chọn khớp tay trái thì chỉ tay trái). Đoạn đã làm ghi `m` ở mốc đầu đoạn. Nhịp cũng áp cho cả đoạn chọn.
+- **Gỡ xoắn cả đòn**: `chay.mjs <ra> nam go_xoan.js <id>`: đưa từng mốc về trong tầm khớp rồi CỘNG phần gỡ vào đường gốc, nên giữ đường kiếm (chém xả chéo: mũi kiếm dời tối đa 7 cm). `ghi_nan.cjs` nay thêm được đòn chưa có trong `goc_ep.js`.
+- Bài học: ngực quay ~120° trong nhát chém thì nối thẳng tay không cầm kiếm theo góc so với ngực làm tay văng nhanh hơn (58°/khung); để theo đường gốc rồi làm mượt nhẹ + giảm nhịp thì còn ~40°.

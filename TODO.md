@@ -1829,3 +1829,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-30: bàn nắn dáng: đồng hồ góc kéo được + dải hai màu cho dễ thấy xương vặn; nút Lưu chạy được trên bản máy.
 - 2026-12-30: bàn nắn dáng: bỏ khung ẩn, phần đã sửa nối thẳng giữa hai mốc; độ giật khuỷu trái bản người dùng nắn 22,8 còn 10,9.
 - 2026-12-30: quét sát đất 3D: ghi bản người dùng nắn tay vào đòn, nhát quét nhanh hơn, dài 1,3 còn 1,08 giây; bàn nắn nối mượt theo góc khớp, thêm nút nhịp từng đoạn.
+- 2026-12-30: bàn nắn dáng: kéo/chỉnh góc khớp háng, danh sách 30 đòn kiếm, chọn đoạn + Làm mượt thay «Sửa cho»; chém xả chéo đã gỡ xoắn, nhịp mới (dài 1,02 s).
