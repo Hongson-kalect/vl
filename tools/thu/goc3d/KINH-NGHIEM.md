@@ -286,3 +286,12 @@ Nguồn: bản mẫu miễn phí của BluSky Studio (itch.io, được dùng th
 - Luồng nhìn từ cạnh hay chéo sau lưng: một miếng vuông duy nhất, trục ngang là hướng bay chiếu lên mặt máy quay, hình đầu to đuôi thuôn tính trong shader theo mét. Không cần nhiều lớp hạt.
 - Hiệu ứng trúng có sẵn (`HU.trung`) đã đủ vòng và tia; thêm vòng riêng cho chiêu là rối ngay, chỉ thêm một chớp trắng.
 - Tay ôm khí ở hông bên kia thân bị che khi nhìn cạnh: khối khí vẽ đè (`depthTest: false`).
+
+
+## Hạ thế thủ cho cả kho, làm lại quét và xoay (2026-12-30)
+- Thế thủ mẫu: hông cao khoảng 0,8 chiều dài chân, hai chân cách nhau 0,75 đến 0,8, cả hai gối gập. Bản đứng thẳng làm mọi đòn trông hiền dù đòn đúng.
+- Đổi thế thủ thì đổi ở một chỗ: `DUNG` (`goc_nga.js`), `THU` (`goc_can.js`), `thuQuyen` (`goc_quyen.js`), `haThu` (`goc_2d.js`). Khung viết theo hông cũ phải hạ theo bằng `haY`, không thì trúng đòn là bật người lên. Hai chân dời một khoảng cố định suốt đòn thì chân trụ không trượt.
+- Đứng thở, chào, vận khí, uống đan phải đứng thẳng: để ngoài `haY`.
+- Đứng chờ trong trận lấy khung cuối của `do_` (đỡ), không phải động tác `thu`; đổi thế thủ phải xem cả trong trận.
+- Quét: co người về chân sau, rồi bước dài hơn một lần chiều dài chân, vai đổ 45 độ theo kiếm, giữ thấp rồi mới rút chân sau. Xoay: thụp, co một gối quay gọn trên chân trụ, người vươn thẳng lúc quay, đáp rộng và thấp lúc chém.
+- Nhát vung bị khựng ở giữa: chia mốc lưỡi kiếm đều khoảng 50 độ mỗi 0,035 giây.

@@ -1800,3 +1800,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Sửa: trong nhà bấm «Tương tác» với người ngoài phố không có gì xảy ra (gd_pho.js gap).
 - [x] Sửa khung hai thân 3D (thu_tran_3d/goc_khop.js): dời cổ chân, xương phụ gối và khuỷu, đáy chậu bám hông; 299 động tác không hở chân. Còn cổ tay côn, thương.
 - [x] 2026-12-30: khung trò chuyện phóng người ảnh liền khối cho cùng cỡ (từ đùi); đói thì khí huyết không tự hồi (trước đó hồi nhiều hơn phần mất).
+- [x] Hạ thế thủ kiếm và tay không theo mẫu, làm lại 4 đòn quét, xoay kiếm (đao theo cùng); đo lại 299 động tác. Còn: đấm, chưởng, kiếm «cần sửa», cổ tay côn/thương.
