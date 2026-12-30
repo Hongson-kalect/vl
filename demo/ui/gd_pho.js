@@ -183,7 +183,7 @@
   // tới chỗ một người rồi mở menu của người đó (cũng dùng cho nút «Tương tác» ở hoi_tham.js)
   function gap(id) {
     const p = NPCS[id]; if (!p) return; const o = ddKhu().dia_diem.find(d => nguoiO(d.id).includes(p)), dich = o ? o.id : 'hub'; ds = false; chon = null;
-    if (dich !== 'hub' && !toi(dich)) return ve(); return U.canh.noi(p.id);
+    if (dich !== (S.dd || 'hub') && !toi(dich)) return ve(); return U.canh.noi(p.id);
   }
 
   // ---------- hiện / ẩn theo cảnh ----------
