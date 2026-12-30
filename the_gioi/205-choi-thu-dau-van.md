@@ -27,6 +27,14 @@ Ván mới, xuất thân «Thợ rèn làng», màn 1280×720, bản đồ đầ
 | B7 | «Tiền trang» nằm trong hành động của «Chợ phường», không có toà nhà | Cho một toà «Tiền trang» ở trấn |
 | B8 | Thủ lĩnh gác cổng nấc 8 chào thợ rèn nghèo «Chào ngài» | Cách xưng hô theo chênh lệch thân phận |
 
+Tra thêm sau khi người dùng hỏi:
+
+| # | Thấy gì |
+|---|---|
+| B9 | Vỡ nợ rất rẻ: tiền trang chỉ lấy bạc và tiền gửi, bị bắt thì giam 1 tháng và nợ coi như trả. **Lò rèn không bao giờ mất** |
+| B10 | Việc thuê «phụ rèn» mở ở cả lò của người chơi (tự trả công cho mình từ hư không), và NPC có thể nhận mất suất ở lò đó |
+| B11 | Nằm không một tháng thì sáu chỉ số cũng lên theo thanh tu; ba tháng là các thanh chạm mốc 50 % (chờ thử ngưỡng) |
+
 ## 3. Giao diện
 
 - Bấm ✕ ở nhà thì ra bản đồ thế giới; muốn vào lại làng phải bấm «Trở lại» ở bản đồ nhỏ góc phải. Ô thông tin làng không có nút «Vào làng».
