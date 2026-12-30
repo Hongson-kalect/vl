@@ -2,6 +2,9 @@
 
 **Chỉ thêm hoặc sửa một chiêu thì đọc `HUONG-DAN-CHIEU.md` là đủ.** Việc khác: đọc file này rồi `KINH-NGHIEM.md` trước khi làm. `NHAT-KY.md` là lịch sử dài, chỉ `grep`. `DOC.md` là cách dựng thân, xương, màu. Áo: `trang_phuc/THIET-KE.md`.
 
+
+**Danh sách học từ Shadow Fight (2026-12-30):** `DANH-SACH-HOC-SF.md`, 359 dòng theo 20 nhóm, có link đúng giây, vai trong combo, dáng đầu và dáng cuối, 20 chuỗi mẫu. Bản có dải khung hình: `tai/hoc_sf.html` (chỉ ở máy). Sửa ở `sf/*.txt` rồi chạy `python sf/dung.py`. Chưa đối chiếu với kho đang có; chờ người dùng chọn loại dựng trước.
+
 ## Đang ở đâu
 - Có một nam, một nữ (Tripo nguyên màu, xương Blender) và **77 động tác** trên trang xem: đòn kiếm, đỡ né, trúng đòn, ngã, dậy, đi, chạy, 20 đòn quyền cước, 10 đòn chỏ gối chưởng; thêm các chuỗi nối đòn.
 - Người dùng đã xem một lượt (42 ghi chú) và một đợt góp ý nữa, đã sửa cả hai. Nhận xét sau đợt 2: **«Đã khá hơn nhiều»**. Từng đòn sửa đợt 2 chưa được đánh Đạt lại.

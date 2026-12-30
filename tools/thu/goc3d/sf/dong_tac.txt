@@ -1,0 +1,380 @@
+# ma nhom | video | tu | den | goc (vu khi trong video) | mo ta | vai | da | dung
+## KIEM Kiếm
+v1 803.1 804.0 kiếm một tay | Giơ kiếm, bước dài chém chéo xuống, mũi vòng ra sau hông | Mở | C S
+v1 804.4 806.4 kiếm một tay | Chém xuống, thu kiếm ra sau, quét ngang vươn dài, xoay cổ tay quét nhát nữa | Nối | C T
+v1 806.8 807.8 kiếm một tay | Hạ kiếm ra sau, xoay người bật nhẹ, bổ rạp sát đất | Đập | S H
+v1 810.2 812.5 kiếm một tay | Xoay nhảy bổ rạp, bật lên quét, quỳ một gối quét ngược: bốn nhịp liền | Kết | S S
+v1 816.1 817.0 kiếm một tay | Hạ tấn rất thấp, quét sát đất, kiếm vòng ra sau lưng | Thấp | C S
+v1 817.8 818.8 kiếm một tay | Quay trọn một vòng tại chỗ, kiếm quét ngang theo người | Xoay | S S
+v1 821.2 822.3 kiếm một tay | Hạ kiếm ra sau, hất từ mặt đất lên quá đầu, thân duỗi hết | Hất | S C
+v1 1292.5 1294.7 kiếm ngắn ninja | Khom giấu kiếm, đâm vươn thẳng, xoay lưng, chém, lao rạp vượt qua địch | Kết | S S
+v1 1351.0 1352.7 song câu | Vung cao hai lần, đâm rạp dài, xoay người thu về, dang tay | Nối | C C
+v1 486.1 487.4 đại đao dài | Xoay múa rồi hạ tấn rộng, lưỡi chĩa xuống: dáng vào trận đẹp | Vào thế | O H
+v1 548.7 551.1 song kiếm ẩn sĩ | Xoay người ngồi xếp bằng, bay lên, hai kiếm lơ lửng quanh thân | Tụ lực | O K
+v1 554.2 556.5 song kiếm ẩn sĩ | Lao tới, xoay dang tay, sụp gối đâm hai mũi cùng lúc rồi giữ dáng | Kết | S T
+v3 46.8 49.2 kiếm | Chém, bật nhảy, giơ cao bổ xuống, ngả người đạp theo | Trên không | O H
+v3 49.5 50.4 kiếm hai tay | Bổ chéo xuống, kéo kiếm về hông, xoay mũi ra trước | Nối | C T
+v3 50.9 54.1 kiếm dài | Cắm vũ khí xuống đất, chống lên trên chuôi, đạp vũ khí bay vòng, rơi xuống bắt lại | Kết | O S
+v3 18.4 20.2 song kiếm | Bay vọt lên xoay tròn, chém xuống, chìm vào mặt đất mất dạng | Kết | O H
+v3 95.7 98.0 kiếm và móc | Lao tới móc địch, chui qua người, quăng địch lên trời rồi bật theo | Hất | O K
+v3 98.0 100.6 kiếm và móc | Đánh nhau trên không: xoay, chém ngang, đè địch rơi xuống đất | Kết | K H
+## NHAT Kiếm Nhật (rút kiếm)
+v3 8.5 10.5 kiếm Nhật | Đứng nghiêm, tuốt kiếm, vươn thẳng mũi, đưa kiếm lên quá đầu | Vào thế | O C
+v3 11.2 14.0 kiếm Nhật | Bước rộng, khom người, tay đặt chuôi: thế chờ rút kiếm | Tụ lực | O S
+v3 54.3 55.5 kiếm Nhật | Rút kiếm qua đầu, bổ một nhát xuống thấp rồi giữ dáng | Mở | S H
+v3 56.2 57.5 kiếm Nhật | Sụp thấp rút chém, vung ngược ra sau, bước lên chỉ mũi | Nối | S T
+v3 57.8 61.2 kiếm Nhật | Áp sát, xoay lưng vào địch, chém lướt qua, địch gục sau lưng | Kết | S C
+v3 61.4 63.1 kiếm Nhật | Quỳ một gối chém, đứng lên từ tốn, tra kiếm vào vỏ | Kết | S O
+v3 63.3 66.0 kiếm Nhật | Quỳ xoay người, quét ngang tầm cổ, thu về vỏ | Xoay | S O
+v3 67.5 69.7 kiếm Nhật | Đứng thẳng gạt kiếm, vẩy máu, tra vỏ (có người thật làm mẫu cạnh bên) | Thu | T O
+v3 69.9 72.7 kiếm Nhật | Chém ngang, xoay, lao rạp vươn dài, tung kiếm, bắt lại, tra vỏ | Kết | S O
+v3 73.2 77.0 kiếm Nhật | Bản trúng địch của chuỗi trên: ba nhát đẩy lùi, nhảy chém, địch nằm | Kết | S O
+v1 1251.1 1252.0 kiếm Nhật | Thu chuôi sát hông, chém ngang vươn dài, theo đà vung lên sau đầu | Mở | S C
+v1 1252.7 1254.0 kiếm Nhật | Chém ngang, vung lên cao, bổ chéo xuống, hạ tấn | Nối | S H
+v1 1256.7 1257.7 kiếm Nhật | Dựng thẳng người, hai tay nâng kiếm quá đầu, bước bổ dọc | Đập | C H
+v1 1259.9 1261.4 kiếm Nhật | Ngả lùi lấy đà, lao rạp thẳng một đường, duỗi hết người giữ nửa giây | Lướt | S T
+v1 1264.0 1265.2 kiếm Nhật | Quỳ thấp quét ống chân, kiếm dựng lên sau lưng | Thấp | C C
+v1 1267.5 1268.7 kiếm Nhật | Co gối xoay người trên một chân, bổ chéo xuống sau | Xoay | C S
+v1 1270.9 1272.1 kiếm Nhật | Xoay lưng về địch, quỳ gối, hất chéo lên rồi giữ | Hất | S C
+v1 803.1 804.0 kiếm một tay | Mượn nhịp: chém xong mũi về đúng hông, hợp để tra vỏ | Mở | C S
+## DAO Đao
+v1 1325.0 1326.0 đao hai tay | Vung đao vòng qua đầu, bước lớn bổ rạp cả người | Mở | C H
+v1 1327.0 1328.7 đao hai tay | Bổ rạp, bật lên theo đà, xoay quét ngang ra sau | Nối | C S
+v1 1329.6 1331.1 đao hai tay | Kéo đao ra sau, xoay nhảy, bổ thẳng xuống đất | Đập | S H
+v1 1332.3 1334.4 đao hai tay | Chém thấp, vòng qua đầu, chém nữa, bật cao đao sau lưng, bổ úp người | Kết | S H
+v1 1338.5 1339.6 đao hai tay | Trườn thấp, quét gầm sát đất, đao đi hết ra sau | Thấp | C S
+v1 1340.7 1342.0 đao hai tay | Sụp gối rồi xoay, đao quét ngang tầm hông | Xoay | S S
+v1 1342.9 1343.9 đao hai tay | Đao dựng sau lưng, sụp người, hất ngược lên quá đầu | Hất | S C
+v1 725.3 727.5 đao rựa | Chém rạp, quét ngang, quỳ thu người, vung mạnh quá đầu | Kết | C C
+v1 1208.8 1209.8 đại đao bản lớn | Đẩy cả bản đao ra trước như cái khiên, vươn dài | Áp sát | H T
+v1 1210.7 1212.0 đại đao bản lớn | Đẩy, thu nửa người, đẩy tiếp dài hơn: hai nhịp nặng | Áp sát | H T
+v1 1214.8 1217.7 đại đao bản lớn | Hất lên, kéo về, xoay trọn thân theo sức nặng, đao cắm sau lưng | Xoay | H S
+v1 1223.0 1225.3 đại đao bản lớn | Vung qua đầu cắm xuống đất, chống đao lộn cả người qua, rút lên bổ nhát nữa | Kết | H H
+v1 1231.1 1232.8 đại đao bản lớn | Vác qua vai, bổ một nhát dài hết tầm sát đất | Đập | C H
+v1 1236.7 1238.6 đại đao bản lớn | Lao rạp chém ngang, đao kéo người xoay theo, lê về | Xoay | S H
+v1 1242.8 1244.5 đại đao bản lớn | Cắm mũi xuống, gồng, hất ngược lên, đao vắt sau vai | Hất | H C
+v1 1368.0 1371.2 đại đao một tay | Người khổng lồ quét một tay, xoay vai, chống đao sau lưng | Xoay | H S
+v1 1376.7 1379.6 đại đao một tay | Dựng đao thẳng trời, nhào người đạp theo, bổ xuống rạp | Kết | H H
+v1 576.0 577.3 đao đồ tể | Khom người, bật xoay tại chỗ, hai đao băm quanh thân | Trên không | H H
+v1 573.2 574.9 đao đồ tể | Lao vung dài, xoay lưng, vung tiếp, rạp xuống băm | Kết | C H
+v3 114.0 115.2 đao lớn | Chém vòng qua đầu xuống chân, dựng đao lên vai | Nối | C C
+v3 115.5 117.3 đao lớn | Chạy tới, quay lưng lấy đà, xoay chém thấp có vệt | Xoay | S H
+v1 904.4 905.6 đại liềm | Nâng quá đầu, móc bổ xuống trước mặt rồi giật về | Đập | C S
+v1 918.2 920.3 đại liềm | Hất lên, móc thấp, xoay, quỳ, vung quá đầu: đẹp cho đao nặng | Kết | H C
+## SONGDAO Song đao, song câu, rìu đôi
+v1 1124.9 1127.4 song đao lớn | Lướt tới, chém chéo, xoay lưng, chém lên, đâm hai đao | Kết | O S
+v1 391.9 393.2 rìu đôi | Vung quá đầu, bổ bước dài | Mở | C H
+v1 393.4 394.9 rìu đôi | Chém đôi, giơ hai rìu quá đầu, bổ rạp | Nối | C H
+v1 395.6 396.9 rìu đôi | Nhảy cong người ra sau, bổ rạp xuống đất | Đập | K H
+v1 397.9 399.8 rìu đôi | Chém, bật một gối lên, bổ quỳ | Kết | C H
+v1 400.7 401.8 rìu đôi | Quỳ quét rộng, chém ngược lại | Thấp | S S
+v1 402.6 403.5 rìu đôi | Xoay người chém thấp | Xoay | S H
+v1 944.3 945.4 song liềm | Bước vung liềm trước, liềm sau vòng theo | Mở | S S
+v1 947.8 949.4 song liềm | Bật tới, giơ cao, bổ lao, rạp móc chân | Nối | C H
+v1 952.8 954.5 song liềm | Bay sấp người trên không, hai liềm cắm xuống | Trên không | K H
+v1 959.8 962.8 song liềm | Lao chém, lộn trên không, đáp xuống, vung quá đầu | Kết | O C
+v1 939.9 941.6 song liềm | Múa hai liềm trước sau, khoá chéo trước ngực | Vào thế | O S
+v1 994.7 995.7 liềm tay | Vung vòng, móc ngang, liềm về trên đầu | Mở | C C
+v1 998.1 999.3 liềm tay | Giơ ngửa người, bổ cắm sát đất | Đập | C H
+v1 999.9 1002.4 liềm tay | Chạy, vung dang tay, lướt, xoay, giơ cao rồi cắm rạp | Kết | O H
+v1 1005.8 1006.8 liềm tay | Lao rạp quét chân, đứng dậy dang rộng | Thấp | S C
+v1 1007.6 1008.3 liềm tay | Ngả ra sau rồi vung chéo lên, xoay thu | Xoay | S S
+v1 1010.7 1011.7 liềm tay | Khom sát, đứng bật dậy móc thẳng lên trời | Hất | H C
+v1 996.5 997.4 liềm tay | Vung cao, chém chéo qua hông, xoay cổ tay | Nối | C S
+## DAIDAO Đại đao cán dài
+v1 487.6 488.8 đại đao cán dài | Dựng cán, sụp người bổ, thu về | Mở | C S
+v1 491.1 492.9 đại đao cán dài | Bổ sụp, bước chéo, đâm ngược cán ra sau, xoay | Nối | C S
+v1 493.4 494.7 đại đao cán dài | Kéo lưỡi ra sau, vung quá đầu, quỳ chém | Đập | S C
+v1 497.5 499.4 đại đao cán dài | Xoay trên đầu, bật nhảy, bổ, quỳ quét | Kết | C H
+v1 503.0 504.0 đại đao cán dài | Quay lưng, nâng ngang đầu, rạp hẳn xuống quét | Thấp | C H
+v1 507.0 507.8 đại đao cán dài | Sụp gối xoay lưng, lưỡi vắt vai rồi hất tới | Xoay | S C
+v1 509.0 509.9 đại đao cán dài | Hạ tấn, hất chéo từ thấp lên cao, vươn hết người | Hất | S C
+v1 526.8 529.9 đại đao cán dài | Múa bánh xe hai bên, lao vươn dài, xoay quét rạp | Kết | O S
+v1 738.1 739.7 đại đao cán dài | Quỳ, dựng lưỡi quá đầu, bổ, xoay | Nối | H S
+v3 41.0 44.8 đại đao cán dài | Múa vòng, quét đất, vào thế (có người thật bên cạnh) | Vào thế | O T
+v3 45.0 46.7 đại đao cán dài | Xoay nhảy, chém lướt trên không, đáp rạp quét | Trên không | O H
+v1 906.6 908.5 đại liềm | Nhảy nâng cao, bổ dài, giật về, vắt qua vai quét | Nối | C S
+v1 912.2 913.9 đại liềm | Xoay cán, bật nhảy vung ra sau, đáp rạp cắm lưỡi | Đập | S H
+v1 925.6 927.2 đại liềm | Rạp quét chân rồi hất vòng lên vai | Thấp | S C
+v1 928.6 930.5 đại liềm | Khom chạy, xoay quét thấp, hất lưỡi lên cao | Xoay | S C
+v1 935.4 936.4 đại liềm | Quỳ thu người, hất lưỡi móc thẳng lên trời | Hất | H C
+v1 974.0 976.9 đại liềm | Nhảy, quỳ xoay, nhảy lần hai cao hơn, cắm rạp | Kết | C H
+## THUONG Thương
+v1 1014.6 1015.3 thương | Đâm thẳng, chân sau duỗi hết | Mở | S T
+v1 1016.0 1017.9 thương | Quay lưng quét, đâm, hạ gối đâm lần nữa | Nối | S T
+v1 1018.8 1020.2 thương | Múa ngang trên đầu, quét rạp, dựng mũi lên | Hất | C C
+v1 1021.0 1023.2 thương | Quét, xoay, co chân đá, quỳ đâm dài | Kết | C T
+v1 1026.9 1028.1 thương | Tấn thấp chọc xuống chân, đâm vươn lên | Thấp | S T
+v1 1029.0 1030.3 thương | Khom, nhảy xoay, đáp rạp đâm một nhát dài | Trên không | S T
+v1 1033.1 1034.4 thương | Dựng cán quá đầu, xoay, quỳ cắm mũi xuống đất | Đập | C H
+v1 1038.4 1039.8 thương dài | Đâm, rút, đâm tiếp dài hơn | Nối | S T
+v1 1040.5 1041.7 thương dài | Ngồi nén, bật xoay trên không, bay ngang người đâm tới | Trên không | S T
+v1 1045.2 1047.2 thương dài | Trườn đâm ba nhịp, mỗi nhịp thấp và dài hơn | Kết | S T
+v1 1048.2 1049.1 thương dài | Quỳ quay lưng, trở người đâm chéo xuống bàn chân | Thấp | S H
+v1 1049.9 1050.8 thương dài | Giấu thương sau lưng, quỳ, bật người đâm lên | Xoay | S T
+v1 1051.6 1052.7 thương dài | Khom sát gối, đâm chếch lên ngực | Hất | H T
+v1 731.0 733.4 thương ba nhánh | Chọc thấp, hất dựng, xoay, đứng một chân đâm, lùi đâm rạp | Kết | S T
+v1 1353.7 1355.8 đinh ba | Rạp đâm hai lần, xoay người, dựng đứng, đâm thấp | Kết | S T
+v1 854.0 855.0 súng gắn lê | Đâm rồi quất báng, xoay người | Nối | T S
+v1 858.5 859.7 súng gắn lê | Bật nhảy giơ quá đầu, quỳ cắm mũi xuống đất | Đập | K H
+v1 868.7 869.8 súng gắn lê | Quỳ rạp chọc chân | Thấp | S H
+v1 871.0 872.1 súng gắn lê | Lao đâm rồi hất dựng thẳng lên trời | Hất | T C
+v3 109.0 110.5 thương | Đâm, bước, xoay cán, đâm: ba nhịp, thân không khựng | Nối | S T
+v1 740.2 744.4 cán dài (cần tường) | Chống cán vào tường, bắn người bay ngang cả sân, đáp chém | Lướt | O S
+## CON Côn
+v1 1057.0 1058.6 côn | Múa hoa côn hai bên, sụp tấn rộng | Vào thế | O S
+v1 1085.9 1086.6 côn | Chọc đầu côn ngang ngực | Mở | S T
+v1 1087.2 1088.4 côn | Chọc, bước, co gối chọc cao | Nối | S T
+v1 1089.0 1089.9 côn | Xoay co gối, chọc rạp dài | Đập | C T
+v1 1092.0 1093.0 côn | Vòng côn ra sau, bổ rạp xuống đất, bật lên | Đập | S H
+v1 1093.0 1094.1 côn | Xoay côn trên đầu, bay đạp ngang, côn chọc theo | Trên không | H T
+v1 1097.5 1099.0 côn | Xoay vai, hạ tấn quét chéo sát đất | Thấp | C H
+v1 1101.9 1103.1 côn | Dựng côn, rạp quét, xoay trọn vòng quét tiếp | Xoay | C S
+v1 1105.6 1106.4 côn | Kéo xuống, hất đầu côn thẳng lên cằm | Hất | H C
+v1 1106.9 1109.5 côn | Xoay một chân, quét, sụp xoay, giơ cao, đập đất, vòng qua vai | Kết | O S
+v1 1062.5 1064.8 côn | Chọc rạp, xoay lưng, nhảy vung, đập xuống trượt dài | Kết | S H
+v3 102.0 103.1 côn | Múa côn hai vòng, đảo tay, dựng lên vai | Vào thế | T C
+v3 103.2 104.6 côn | Vung sau đầu, quét, xoay người quất có vệt | Nối | C S
+v3 105.0 106.4 côn | Xoay một chân, giơ cao, đập sát đất rồi nảy côn lên | Đập | S C
+v3 106.7 108.5 côn | Đập, bật theo đà côn, xoay, bay đạp, chọc xuống | Kết | S T
+v1 1113.4 1114.1 côn ngắn đôi | Vụt tới dài tay, xoay côn về | Mở | C S
+v1 1114.9 1116.4 côn ngắn đôi | Vụt tay trước, tay sau, thu gối | Nối | S H
+v1 1116.9 1117.8 côn ngắn đôi | Nhấc gối giơ cao, đập xuống tấn ngựa | Đập | C H
+v1 1118.3 1119.8 côn ngắn đôi | Lao, vụt, xoay lưng, quỳ, hất lên giữ dáng | Kết | O C
+v1 1120.5 1121.1 côn ngắn đôi | Rạp vụt ống chân | Thấp | C H
+v1 1121.9 1122.6 côn ngắn đôi | Xoay một vòng, côn sau vụt ngang | Xoay | S T
+v1 1123.3 1124.0 côn ngắn đôi | Ngồi thấp, bật dậy hất thẳng tay lên trời | Hất | H C
+v1 770.0 772.4 nhị khúc | Múa nhị khúc quanh người, luồn nách, thu thế | Vào thế | O S
+v1 773.7 774.6 nhị khúc | Lao quất vươn hết người, bật về nách | Mở | S S
+v1 775.3 777.0 nhị khúc | Quất, xoay, quỳ, quất hai cây chéo, bật tới | Nối | S T
+v1 780.0 781.8 nhị khúc | Quất cao, xoay lưng, quất, sụp tấn, dang tay | Kết | C T
+v1 784.7 786.3 nhị khúc | Nhún, bật nhảy quất hai cây, đáp thấp | Trên không | O H
+v1 789.1 790.2 nhị khúc | Giơ thẳng lên trời, quỳ quất xuống | Đập | C H
+v1 792.4 793.4 nhị khúc | Xoay lưng, quất dài, quỳ thu | Xoay | S H
+v1 795.6 796.8 nhị khúc | Ngồi nén, bật người quất ngược lên trời | Hất | H C
+## CHUY Chùy, búa
+v1 443.2 445.9 chùy lớn | Vung hai vòng lấy sức nặng, bật người nện rạp | Kết | S H
+v1 447.2 448.8 chùy lớn | Quét ngang rồi theo đà giơ quá đầu | Nối | S C
+v1 534.3 536.4 song chùy | Vung hai bên, xoay, giơ hai chùy quá đầu, nện một lượt | Kết | O H
+v1 539.7 541.5 song chùy | Vung vòng rộng, giơ cao ngửa người, nện úp cả thân | Kết | O H
+v1 542.5 544.9 song chùy | Trượt thấp quét, ngồi nén, bay lên, nện xuống, đứng dậy vung | Kết | S C
+v1 546.7 548.2 song chùy | Ngửa người giơ, xoay quét thấp, dang hai tay | Xoay | C C
+v1 1345.0 1347.6 côn sắt nặng | Chọc, quét ra sau, kéo lê, vắt vai, hất, đập đất | Kết | S H
+v1 1348.5 1350.2 côn sắt nặng | Giơ cao, bổ, theo đà xoay, đập rạp, vắt vai | Hất | C S
+v3 35.6 36.6 búa | Thúc búa vào bụng, địch gập người bật khỏi đất | Hất | H H
+v3 36.8 38.2 búa | Dang tay lấy đà, giơ cao, bổ xuống người đang quỳ | Đập | S H
+v3 110.7 112.5 rìu | Lao thấp chém, xoay, vung cao, rạp bổ | Nối | S H
+v3 119.1 119.8 chùy xích | Quăng đầu chùy đi hết dây rồi giật về | Mở | S S
+v1 648.4 650.6 chùy dây đôi | Lao quăng, xoay, quăng tay kia, rạp nện, kéo dây về | Kết | O S
+v1 836.0 838.5 quyền giáp | Xoay lấy đà, bật lộn trên không, đấm nện úp xuống đất | Kết | O H
+v1 1231.1 1232.8 đại đao bản lớn | Mượn: bổ một nhát hết tầm, hợp búa cán dài | Đập | C H
+## DOAN Đoản kiếm, song chủy
+v1 583.5 584.4 song chủy | Xoay chủy trước mặt, đâm vươn thẳng | Mở | C T
+v1 585.4 587.2 song chủy | Đâm, giơ hai chủy quá đầu, quỳ cắm, xoay về | Nối | C S
+v1 590.9 592.4 song chủy | Giơ cao, sụp xoay, nhấc chân sau, đâm hai tay dài hết người | Kết | C T
+v1 595.9 598.1 song chủy | Giơ, lao rạp, bật xoay một vòng đứng, sụp chém hai bên | Kết | C H
+v1 601.7 603.0 song chủy | Xoay một chân, sụp chém ống chân, quay chủy | Thấp | S C
+v1 606.2 607.6 song chủy | Quay lưng, chém vươn ra sau rồi ra trước, thu gối | Xoay | S S
+v1 610.7 611.8 song chủy | Khom chạy, vươn chủy chếch lên, xoay chủy | Hất | S C
+v1 614.7 616.6 đoản kiếm cong | Chém, xoay, dang tay, bật chân, chém thấp hai nhát | Kết | S H
+v1 579.0 580.4 song chủy | Xoay chủy hai tay, khoá chéo, sụp gối vào thế | Vào thế | O S
+v1 624.0 624.6 dao đôi | Bước chém ngang nhanh, dao về nách | Mở | S S
+v1 625.2 626.4 dao đôi | Chém trái, chém phải, hạ gối | Nối | S S
+v1 628.7 629.5 dao đôi | Vươn cao, quỳ gối cắm xuống | Đập | C H
+v1 631.6 632.8 dao đôi | Quỳ chém, bật dậy, nhảy giơ dao, đáp cắm | Kết | S H
+v1 636.1 636.9 dao đôi | Sụp người, cứa ống chân | Thấp | C H
+v1 637.4 638.2 dao đôi | Xoay một vòng, cứa ngang cổ | Xoay | S T
+v1 640.0 640.8 dao đôi | Ngồi thu người, bật chém thẳng lên | Hất | H C
+v1 642.9 644.6 dao trăng khuyết | Lướt thấp, nhảy dang tay, đáp chém rạp | Trên không | O H
+v1 880.6 881.6 đinh ba ngắn đôi (sai) | Đâm ngang, rút, đâm chếch cao: hai nhịp gọn | Nối | S T
+v1 884.4 885.4 đinh ba ngắn đôi (sai) | Bước dài, đâm vươn hết người | Mở | S T
+v1 888.0 889.6 đinh ba ngắn đôi (sai) | Trườn đâm, bật nhảy, đâm trên không, đáp gối | Trên không | S H
+v1 892.2 893.2 đinh ba ngắn đôi (sai) | Rạp hẳn xuống đâm bàn chân | Thấp | S H
+v1 894.2 895.1 đinh ba ngắn đôi (sai) | Xoay nhảy nhẹ, quỳ đâm ngang | Xoay | S T
+v1 897.6 898.5 đinh ba ngắn đôi (sai) | Tấn thấp dạng chân, đâm vọt lên trời | Hất | H C
+v1 561.1 561.6 dao tay | Bước đâm một nhát thẳng, rút ngay | Mở | S T
+v1 563.1 565.5 dao tay | Lao, giơ, chém, xoay, bật lên, rạp đâm hai tay | Kết | S H
+v1 570.2 572.3 dao tay | Chém cao, xoay lưng, chém thấp, vung lên, xoay, quỳ đâm | Kết | C T
+v1 434.4 435.3 vuốt thép | Lao đâm, quỳ, vươn thẳng tay lên trời | Hất | S C
+v1 437.3 438.7 vuốt thép | Quỳ hất lên rồi giữ dáng | Hất | H C
+v1 439.5 441.8 vuốt thép | Nhảy, xoay, bật đá, chém rạp | Kết | O H
+v1 1307.4 1308.1 đoản côn chữ T | Xoay cổ tay, thúc thẳng | Mở | S T
+v1 1308.8 1310.0 đoản côn chữ T | Lao, giơ, sụp thúc xuống | Đập | C H
+v1 1312.8 1314.2 đoản côn chữ T | Khom né, xoay, thúc lên, sụp, hất cao | Kết | H C
+v1 1315.2 1316.0 đoản côn chữ T | Rạp quét chân, quỳ hất lên sau | Thấp | S C
+## MONG Vuốt, trảo
+v1 411.5 414.0 móng vuốt | Múa vào thế, hạ tấn rộng giơ vuốt | Vào thế | O C
+v1 414.5 415.0 móng vuốt | Cào thấp một nhát | Mở | S H
+v1 415.8 416.8 móng vuốt | Cào trước, giơ lên, cào xuống | Nối | S H
+v1 417.3 418.8 móng vuốt | Xoay quét hai vuốt | Xoay | S S
+v1 419.3 420.3 móng vuốt | Nhảy lên cào xuống rạp | Đập | K H
+v1 421.0 422.5 móng vuốt | Bật rất cao, vồ như thú xuống đất | Kết | O H
+v1 425.5 426.3 móng vuốt | Rạp vươn dài rồi bật dang tay | Thấp | S C
+v1 427.3 427.8 móng vuốt | Đâm vuốt chéo | Mở | S T
+v1 428.5 429.3 móng vuốt | Chộp, giật, quăng địch ra sau lưng | Vật | T S
+v1 436.0 437.0 vuốt thép | Chém rạp rồi xoay | Nối | C S
+## SONGKIEM Song kiếm
+v1 1275.0 1276.9 song kiếm | Vung hai kiếm ra hai bên, hạ tấn ngựa, một kiếm trên đầu | Vào thế | O C
+v1 1277.1 1277.9 song kiếm | Vung kiếm sau vòng qua, chém dài, khom thu | Mở | C S
+v1 1278.5 1279.6 song kiếm | Chém, xoay kiếm, chém tay kia, vòng thu | Nối | C S
+v1 1280.4 1281.3 song kiếm | Bật nhảy dang tay, hai kiếm bổ cùng lúc | Đập | C H
+v1 1282.0 1283.5 song kiếm | Chạy, rạp chém, bật lên, lộn ngang trên không hai kiếm xoay, đáp dang tay | Kết | O T
+v1 1286.3 1287.2 song kiếm | Quỳ, chém ngang thấp, xoay kiếm qua đầu | Thấp | S S
+v1 1289.3 1290.2 song kiếm | Quay lưng, xoay trọn vòng, rạp vươn hai kiếm sau lưng | Xoay | S S
+v1 1290.9 1291.7 song kiếm | Sụp gối, hất hai kiếm chếch lên | Hất | H C
+v1 981.2 983.2 kiếm dài và kiếm ngắn | Chém vòng, dang hai kiếm thành một đường thẳng, thu về | Nối | C S
+v1 984.3 987.2 kiếm dài và kiếm ngắn | Lướt, chém, xoay lưng, đổi tay, chém hết sải | Kết | O S
+v1 470.1 470.9 song côn lửa | Bật nhảy bay ngang, đáp xoay | Trên không | O S
+v1 474.2 476.7 song côn lửa | Chém thấp, ngửa vung cao, xoay, rạp, lao đâm hai mũi giữ dáng | Kết | S T
+v1 480.8 481.6 song côn lửa | Xoay một vòng nhỏ, đâm hai mũi cùng lúc | Xoay | S T
+v1 554.2 556.5 song kiếm ẩn sĩ | Xoay dang tay rồi sụp gối đâm hai mũi | Kết | S T
+v3 18.4 20.2 song kiếm | Bay vọt xoay tròn chém xuống | Kết | O H
+v3 22.5 24.5 cung tách song đao | Bắn một mũi, cung tách thành hai đao, chém rạp | Mở | O H
+## QUAT Quạt
+v1 453.0 453.9 quạt đôi | Mở hai quạt dang rộng, khép chéo trước ngực | Vào thế | O S
+v1 454.2 455.2 quạt đôi | Xoay nhảy tại chỗ, sụp thấp vẩy hai quạt xuống | Đập | C H
+v1 456.6 457.7 quạt đôi | Lao vẩy, bật gối, vẩy cao, rạp | Nối | S H
+v1 457.7 459.2 quạt đôi | Phóng hai quạt bay vòng, vươn tay điều khiển, bắt lại | Kết | H S
+v1 463.4 464.2 quạt đôi | Quỳ xoay, cắt ngang ống chân | Thấp | S S
+v1 466.5 467.3 quạt đôi | Quay lưng, bước dài, xoay quạt vẩy hết tầm | Xoay | S T
+v1 1007.6 1008.3 liềm tay | Mượn: ngả người vẩy chéo lên | Hất | S S
+v1 606.2 607.6 song chủy | Mượn: quay lưng cắt ra sau rồi ra trước | Xoay | S S
+v1 1121.9 1122.6 côn ngắn đôi | Mượn: xoay gọn, gõ quạt gập vào cổ | Xoay | S T
+v1 640.0 640.8 dao đôi | Mượn: ngồi thu rồi bật thẳng, quạt mở trên đầu | Hất | H C
+v1 1282.0 1283.5 song kiếm | Mượn: lộn ngang trên không, quạt xoè | Trên không | O T
+v1 309.2 310.5 tay không | Mượn: bay lên dang tay, hợp gọi gió | Tụ lực | O K
+v1 314.1 316.6 tay không | Mượn: gạt hai tay rồi dang lên trời, hợp thổi bão | Kết | S C
+## XICH Xích, roi, kiếm xích
+v1 678.0 679.0 liềm xích | Vung qua đầu, quăng xích thẳng, giật về | Mở | C S
+v1 681.2 683.2 liềm xích | Quăng dài, vòng qua đầu, sụp gối quất sát đất | Nối | S H
+v1 687.1 689.0 liềm xích | Xoay xích trên đầu, tấn dài phóng thẳng, quỳ kéo về | Đập | C S
+v1 692.9 695.0 liềm xích | Lướt, quất, xoay, lao chém liềm, sụp | Kết | S H
+v1 701.7 703.8 liềm xích | Quất, rạp quét vòng sát đất hai lần | Thấp | C H
+v1 709.2 710.6 liềm xích | Xoay người, xích đi vòng lớn, rạp quất | Xoay | S H
+v1 716.1 718.0 liềm xích | Sụp gối, bật nhảy xoay, xích quất từ trời xuống | Hất | H H
+v1 665.0 667.3 liềm xích | Múa xích quanh người rồi khom thủ | Vào thế | O S
+v1 1145.0 1146.5 kiếm xích | Chém thấp, lưỡi kiếm bung thành roi vòng qua đầu | Nối | C C
+v1 1149.4 1151.2 kiếm xích | Vung vòng lớn, quất dài hết sân, kéo về | Đập | C S
+v1 1154.5 1156.6 kiếm xích | Quất vòng quanh thân, xoay lưng, quất ngược | Kết | O S
+v1 1164.2 1168.6 kiếm xích | Bốn vòng roi liên tục, người xoay theo | Kết | O C
+v1 1170.0 1173.6 kiếm xích | Rạp quất ống chân, địch bật ngã | Thấp | C H
+v1 1181.2 1182.8 kiếm xích | Nhấc gối xoay, roi quét trọn vòng | Xoay | H C
+v1 1188.2 1189.7 kiếm xích | Quất hất ngược từ dưới | Hất | H C
+v1 1419.4 1422.3 móc phóng | Phóng móc xuyên sân, kéo địch về tay, quật ngang | Kết | O S
+## AMKHI Ám khí, phóng, bắn
+v1 338.3 339.5 tay ném | Giơ sau tai, bước ném hết người | Mở | C T
+v1 340.3 340.9 tay ném | Vẩy tay ngang hông, nhanh | Mở | S T
+v1 341.0 342.0 tay ném | Nhấc chân, ngả sau, quăng | Đập | C T
+v1 342.9 343.7 tay ném | Xoay người ném ngang | Xoay | S T
+v1 344.8 346.0 tay ném | Cúi lăn vật sát đất | Thấp | S H
+v1 346.9 348.2 tay ném | Vung vòng, ném thấp hai nhịp | Nối | C T
+v1 349.3 350.1 tay ném | Nhún, đẩy vật thẳng tới như phóng lao | Kết | S T
+v1 520.5 521.9 đại đao hoá cung | Dựng cán, kéo dây, bắn, thu | Kết | O O
+v1 524.7 525.9 đại đao hoá cung | Bản nhìn từ phía sau, thấy rõ kéo dây | Kết | O O
+v1 862.8 864.7 súng gắn lê | Quỳ ngắm rồi bắn: dùng cho nỏ | Kết | S T
+v1 457.7 459.2 quạt đôi | Phóng quạt bay vòng rồi bắt lại: hợp phi tiêu về tay | Kết | H S
+v3 22.5 23.6 cung | Rút tên, kéo cung, bắn trong một giây | Mở | O T
+v3 119.1 119.8 chùy xích | Quăng rồi giật: hợp phi trảo | Nối | S S
+## CHUONG Chưởng, thuật tay không
+v1 283.7 285.5 tay không | Kéo tay ra sau, lao duỗi thẳng cả người đẩy một chưởng | Đập | S T
+v1 289.0 290.6 tay không | Vòng tay, sụp quỳ, vỗ xuống đất: gọi cột lửa trồi lên | Kết | C H
+v1 291.1 292.9 tay không | Vẩy tay cao, đập hai tay xuống đất: gai mọc chạy tới địch | Kết | C H
+v1 293.6 294.8 tay không | Nghiêng người, chỉ hai ngón tay ra: tia sét | Mở | S T
+v1 295.5 297.7 tay không | Nâng hai tay lên trời, giật xuống đất: gọi đá rơi | Kết | O H
+v1 301.0 302.5 tay không | Chống tay lộn lên không, đạp quả cầu lăn tới địch | Trên không | H O
+v1 305.6 307.9 tay không | Gồng người, khom, bật thẳng tay lên trời, vung về trước | Kết | S T
+v1 309.2 310.5 tay không | Bay lên khỏi đất, dang tay: khí bao quanh người | Tụ lực | O K
+v1 311.6 313.2 tay không | Giơ tay, đập xuống đất: sóng lửa | Đập | C H
+v1 314.1 316.6 tay không | Gạt tay, đẩy tới, dang lên trời giữ lâu | Tụ lực | S C
+v1 1404.4 1406.0 tay không | Vươn tay bóp từ xa, nâng địch lên trời rồi quật xuống | Vật | S H
+v1 319.6 322.8 người trúng đòn | Bị nhấc bổng, giãy trên không rồi rơi: đi cặp với dòng trên | Bị đánh | O H
+v1 325.2 327.2 gậy phép | Chống gậy, vung tới: sóng chạy sát đất | Mở | O T
+v1 217.6 220.4 người trúng đòn | Bị điện giật co quắp rồi đổ xuống | Bị đánh | O H
+## QUYEN Quyền
+v1 29.1 29.6 tay không | Đấm thẳng, chân sau đẩy hết | Mở | S T
+v1 31.0 32.0 tay không | Đấm trước, chém tay sau, hạ tấn rộng | Nối | S T
+v1 34.2 35.2 tay không | Kéo tay ra sau, đấm ngang trong tấn ngựa rồi giữ | Đập | S T
+v1 35.9 36.7 tay không | Rạp người đấm thấp | Thấp | S H
+v1 38.7 39.3 tay không | Xoay một vòng, đấm lưng nắm tay | Xoay | S T
+v1 40.0 40.9 tay không | Ngồi nén, móc thẳng lên trời | Hất | H C
+v1 41.6 42.4 tay không | Sụp thấp, thúc cùi chỏ chếch lên | Hất | H T
+v1 44.8 46.0 tay không | Chạy, bay ngang người đấm, đáp xuống gối | Trên không | O H
+v1 830.0 830.8 quyền giáp | Đấm, vòng tay, đấm: nặng hơn tay không | Nối | S T
+v1 833.1 833.8 quyền giáp | Nhún gối, đấm ngang hết sức | Đập | S T
+v1 836.0 836.8 quyền giáp | Xoay thấp, móc bật lên trời | Hất | H C
+v1 836.8 838.5 quyền giáp | Bật lộn, nện hai nắm xuống đất | Kết | C H
+v1 842.8 843.4 quyền giáp | Sụp, đấm sát đất | Thấp | S H
+v1 845.6 846.2 quyền giáp | Xoay quay lưng, vung nắm ngang | Xoay | S T
+v1 846.8 847.7 quyền giáp | Ngồi nén, bật móc lên | Hất | H C
+v1 657.0 658.6 quyền sắt | Xoay, chạy, rạp đấm, xoay, đấm xa | Kết | O T
+v1 568.9 569.7 dao tay | Xoay người đánh lưng tay, giữ sải dài | Xoay | S T
+v1 415.8 416.8 móng vuốt | Mượn làm trảo: cào trước, giơ, cào xuống | Nối | S H
+## DA Đá
+v1 47.1 47.7 chân | Đá cao thẳng tới đầu | Mở | O O
+v1 51.0 51.6 chân | Lên gối | Áp sát | O O
+v1 53.2 54.1 chân | Ngồi nén, đạp thẳng bụng, hạ chân tấn dài | Đập | H H
+v1 56.6 57.4 chân | Xoay cúi, đá ngược qua vai | Xoay | O O
+v1 60.1 61.9 chân | Bật, nằm ngang trên không đạp hai chân, ngã sấp rồi dậy | Kết | O H
+v1 62.7 63.4 chân | Đá thấp vào ống chân, người ngả | Mở | O O
+v1 65.1 65.9 chân | Lùi rồi đạp chéo xuống gối | Thấp | O O
+v1 68.3 69.6 chân | Quét, xoay ngồi, quét lần hai | Thấp | O H
+v1 72.0 73.1 chân | Chống hai tay, đạp hậu lên cao | Hất | H O
+v1 73.9 74.6 chân | Quay lưng đạp hậu, địch bay xa | Kết | O O
+v1 78.7 79.3 chân | Vung chân thẳng quá đầu rồi bổ gót | Đập | O H
+v1 80.5 81.6 chân | Nhảy, bổ gót từ trên không | Đập | H H
+v1 82.5 84.0 chân | Lộn ngược, đá hất cằm giữa vòng lộn | Hất | H H
+v1 88.6 89.4 chân | Bật xoay, đá móc ngang trên không | Trên không | O O
+v1 90.3 91.8 chân | Nhảy đá, đáp xoay lưng, đá tiếp cao | Kết | O O
+v1 94.9 96.0 chân | Chạy đà nhảy xa, đạp duỗi | Lướt | O H
+v1 98.8 99.6 chân | Đổi chân liên hoàn: gối rồi đá | Nối | O O
+v1 100.3 101.5 chân | Nhảy đổi chân, đá hai cú trên không | Trên không | O H
+v1 1452.9 1454.6 chân | Chống tay lộn, hai chân bổ từ trên xuống | Kết | O O
+v1 1399.2 1400.5 chân | Co gối, đạp thẳng khi vẫn cầm đao nặng | Áp sát | H H
+v1 1401.4 1402.5 chân | Nhấc gối cao, giẫm xuống | Đập | H H
+v3 17.0 17.8 chân | Từ trên không xuống đá cao một nhịp | Trên không | K O
+v3 93.5 94.1 chân | Xoay thấp, đá móc ngược lên cao | Xoay | O O
+v4 7.5 8.6 chân (có hiệu ứng) | Lên gối nối đá xoay, địch lùi | Nối | O O
+v4 10.3 11.9 chân (có hiệu ứng) | Bật cao, đá ngang có vệt sáng dài | Kết | O O
+v4 35.0 40.4 chân (có hiệu ứng) | Chuỗi đạp đẩy lùi địch sát mép sân | Kết | O O
+v4 47.8 49.3 chân (có hiệu ứng) | Xoay đá cao, chớp sáng ở điểm chạm | Đập | O O
+v4 91.5 92.8 chân (có hiệu ứng) | Đá cận người, địch bật ngã | Đập | O O
+v4 130.0 132.2 chân (có hiệu ứng) | Bật lên đá hai tầng | Trên không | O O
+v4 135.0 136.9 chân (có hiệu ứng) | Bay lên cao, bổ gót xuống, chớp lớn | Kết | O H
+v4 150.8 154.3 chân (có hiệu ứng) | Lấy đà xa, lao đá xuyên người | Lướt | O O
+## VAT Vật, quật
+v1 104.0 106.8 hai người | Ôm hông, nhấc bổng, quật ra trước | Vật | O H
+v1 110.3 112.0 hai người | Cõng địch qua lưng ném | Vật | O O
+v1 115.3 118.4 hai người | Ngã ngửa, chân đạp địch bay qua đầu | Vật | O H
+v1 122.1 125.0 hai người | Ôm từ sau, bẻ ngửa cắm đầu địch xuống | Vật | O H
+v1 1407.7 1410.6 hai người | Túm cổ, nhấc một tay lên trời, quật xuống | Vật | H H
+v1 1419.4 1422.3 hai người | Phóng móc kéo địch từ xa về, quật | Vật | O S
+v3 28.8 30.3 hai người | Đứng cạnh người quỳ, đá hất văng khỏi sân | Kết | O O
+v3 57.8 61.2 hai người | Áp lưng, chém lướt qua, tách nhau | Vật | S C
+v3 35.6 38.2 hai người | Thúc bụng cho quỳ rồi bổ kết liễu | Kết | H H
+v3 95.7 100.6 hai người | Quăng địch lên trời, đuổi theo đánh rồi đè xuống | Kết | O H
+## THAN Thân pháp, khinh công
+v1 136.5 137.7 thân pháp | Lộn trước sát đất | Lướt | O O
+v1 142.4 143.6 thân pháp | Lộn lùi | Lướt | O O
+v1 146.1 147.3 thân pháp | Uốn ngửa chống tay lùi xa | Lướt | O O
+v1 151.5 152.6 thân pháp | Ngồi nén rồi bật thẳng, dang tay ở đỉnh | Lướt | O H
+v1 154.8 156.4 thân pháp | Nhảy lộn trước qua đầu địch | Lướt | O H
+v1 158.6 160.6 thân pháp (cần tường) | Đạp tường, lộn ra xa | Lướt | O H
+v1 167.6 169.8 thân pháp (cần tường) | Chạy lên tường rồi lộn ngược | Lướt | O H
+v1 740.2 744.4 cán dài (cần tường) | Đạp tường bay ngang hết sân | Lướt | O S
+v1 129.0 130.1 thân pháp | Nằm, co chân bật dậy | Đứng dậy | H O
+v1 548.7 551.1 thân pháp | Ngồi xếp bằng bay lên | Tụ lực | O K
+v3 18.4 20.2 thân pháp | Bay lên, rơi xuống, chìm vào đất rồi hiện chỗ khác | Lướt | O H
+## TRUNG Trúng đòn, đỡ (để combo có phản ứng)
+v1 173.0 173.8 thân | Đỡ cao, khuỷu che mặt | Đỡ | O O
+v1 175.2 176.6 thân | Đỡ cao đòn nặng, trượt lùi | Đỡ | O O
+v1 181.2 182.6 thân | Đỡ trên đầu, bị đè khuỵu một gối | Đỡ | O O
+v1 188.0 189.4 thân | Đỡ thấp, người gập lại | Đỡ | O O
+v1 194.8 196.5 thân | Trúng mặt, ngửa rồi gập, lùi hai bước | Bị đánh | O O
+v1 198.7 199.8 thân | Trúng cao rất mạnh, bật người lên | Bị đánh | O O
+v1 200.6 202.7 thân | Bay ngửa, lưng chạm đất, lăn dậy | Bị đánh | O H
+v1 224.4 225.3 thân | Trúng bụng, gập đôi | Bị đánh | O O
+v1 229.2 230.6 thân | Trúng bụng bay ngửa, chân chổng lên | Bị đánh | O H
+v1 235.8 236.7 thân | Trúng chân, khuỵu gối | Bị đánh | O O
+v1 242.8 244.6 thân | Bị đánh xoay vòng, nằm sấp | Bị đánh | O H
+v1 249.9 252.0 thân | Bị quét chân, lật ngang rơi | Bị đánh | O H
+v1 256.2 258.8 thân (cần tường) | Văng vào tường, trượt xuống | Bị đánh | O H

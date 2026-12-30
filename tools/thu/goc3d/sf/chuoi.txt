@@ -1,0 +1,20 @@
+KIEM Thăng long: hất lên trời rồi đuổi theo | KIEM01 KIEM06 KIEM07 KIEM17 KIEM18
+KIEM Cự kiếm: ép thấp, tụ lực, gọi kiếm | KIEM05 KIEM06 KIEM03 KIEM11 =Cự kiếm đã có
+NHAT Một nhịp thở: im lặng, một nhát, tra vỏ | NHAT02 NHAT14 NHAT08
+NHAT Lướt xuyên ba lần rồi địch mới gục | NHAT02 NHAT14 NHAT04 NHAT09 NHAT05
+DAO Khai sơn: nặng dần, nhát cuối nứt đất | DAO02 DAO06 DAO07 DAO13 DAO12
+DAO Lốc đao: xoay ba vòng, vòng sau rộng hơn | DAO05 DAO06 DAO03 DAO11 DAO04
+SONGDAO Bão liềm: xoay thấp, móc lên, cắm từ trời | SONGDAO08 SONGDAO17 SONGDAO16 SONGDAO18 SONGDAO10
+DAIDAO Bánh xe lửa | DAIDAO01 DAIDAO07 DAIDAO05 DAIDAO15 DAIDAO16
+THUONG Bách điểu: đâm dồn, hất, bay theo đâm xuống | THUONG01 THUONG08 THUONG19 THUONG03 THUONG09 THUONG07
+CON Đập đất, côn nảy, bay theo côn | CON01 CON14 CON08 CON05 CON06
+CON Nhị khúc cuồng phong | CON24 CON25 CON29 CON30 CON27 CON28
+CHUY Địa chấn: thúc bay lên, nện xuống | CHUY09 CHUY02 CHUY05 CHUY03
+DOAN Ảnh sát: áp sát, cắt liền bốn nhát, bay cắm xuống | DOAN10 DOAN11 DOAN14 DOAN16 DOAN20
+SONGKIEM Song long: xoay hai vòng, hất, lộn trên không | SONGKIEM02 SONGKIEM07 SONGKIEM08 SONGKIEM04 SONGKIEM05
+QUAT Phong quyển: cắt chân, hất, phóng quạt, gọi bão | QUAT05 QUAT06 QUAT10 QUAT02 QUAT04 QUAT13
+XICH Khoá long: quăng, kéo về, quật | XICH01 XICH06 XICH15 XICH09 XICH16
+CHUONG Thiên địa: đẩy, bay lên tụ khí, giáng xuống | CHUONG01 CHUONG08 CHUONG05 CHUONG11
+QUYEN Thăng thiên quyền: móc lên, đuổi theo, nện xuống | QUYEN02 QUYEN04 QUYEN06 QUYEN08 QUYEN12
+DA Liên hoàn cước trên không | DA01 DA17 DA13 DA18 DA30
+VAT Đánh dồn rồi quật | QUYEN01 QUYEN02 DA02 VAT01 THAN05 KIEM13
