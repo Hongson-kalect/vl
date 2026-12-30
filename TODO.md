@@ -1771,3 +1771,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Màn nút 3D bật mặc định; ?3d=0 về phố cũ; tự ở phố cũ khi không chạy được 3D. Chưa thử trên điện thoại.
 - [x] Chốt bốn điểm: dược liệu dải 4 về NODE_38; ẩn ba nơi chưa có việc; người đang đi xa không nhận việc; sơn trại tính theo nơi ở.
 - 2026-12-30: màn nút 3D: «Cổng sơn môn» đứng ở lối vào phía trước, không còn nằm giữa lưới nhà. Chạy đủ ca: chỉ còn dot62 (mục «khớp hầu hết») và luu3_moi (cần tham số file) không đạt.
+- 2026-12-30: chơi thử đầu ván (thợ rèn), ghi lỗi và chỗ bất hợp lý ở the_gioi/205-choi-thu-dau-van.md; chưa sửa gì.
