@@ -1,0 +1,4 @@
+// Quet moi don: khop nao vuot tam qua 10 do, dinh bao nhieu. DOAN = phan 0..3
+const m2=await import('./goc_2d.js'),{NGA}=await import('./goc_nga.js'),{doKhop}=await import('./goc_day.js');await BANG([['kd_bo',0,.01,-1.1,AI]],2);const n=NVX(AI),ids=[...new Set([...m2.DON_NOI,...Object.keys(NGA)])].filter((_,i)=>i%4===DOAN_),L=[];
+for(const id of ids){try{const X={},T=m2.dai2(id,AI);for(let i=0;i<=T*30;i++){n.giai(m2.khung2(id,n,i/30));const K=doKhop(n);for(const k in K)if(K[k].vuot>10){const e=X[k]||=[0,0,0];e[2]++;if(K[k].vuot>e[1]){e[1]=K[k].vuot;e[0]=Math.round(K[k].x)}}}const x=Object.entries(X).filter(e=>e[1][2]>1).sort((a,b)=>b[1][1]-a[1][1]);L.push(id+(x.length?' '+x.map(([k,e])=>k+e[0]+'x'+e[2]).join(' '):' dat'))}catch(e){L.push(id+' LOI '+e.message)}}
+return{anh:{},so:{txt:L.join('\n')}};

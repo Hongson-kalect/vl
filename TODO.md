@@ -1822,3 +1822,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-30: quét sát đất hết xoắn hai tay, eo hông về tầm khớp thật; da cạp quần gắn theo xương chậu (goc_khop.js, mọi động tác); thêm cổng kiểm xoắn, háng, eo. Nợ: chém xả chéo bắp tay kiếm vượt tầm tới 136 độ (0,5–0,78 s), eo vặn 63 độ.
 - [2026-12-30] Sửa hai chân dung thừa tay: tiểu nhị (nam06, bản 4) và vũ nữ (nu16, bản 2); soát lại cả 60 ảnh bằng mắt.
 - 2026-12-30: quét sát đất: cẳng tay trái nằm ngang trước ngực theo mẫu (người dùng chỉ).
+- 2026-12-30: bàn nắn dáng (nan_dang.html): kéo điểm, ghim khớp, chặn góc, gỡ xoắn; dây lưng đo hướng lăn thật của xương, vào cổng kiểm; siết tầm vặn cẳng tay mọi đòn; quét sát đất hết vặn cẳng tay trái, đùi sau 74 còn 63 độ. Nợ: 222/300 động tác còn khớp vượt tầm trên 10 độ; bước ghi chỗ nắn về game.

@@ -1,0 +1,300 @@
+kd_dam_giua dat
+kd_cheo_xuong vaiR136x7 hangL83x3
+kd_cheo_len cangR163x6 vaiL131x4
+kd_quet_cao cangR176x4 vaiR177x4 vaiL132x5 hangL64x2
+kd_bo_dat vaiR173x6 cangR115x5
+do_ dat
+kn_nga dat
+tr_guc cangR155x47
+tr_lon cangR152x11
+tr_lan_toi hangL-167x3 cangR129x15 duiR150x4 hangR68x2
+da_xoay_bay duiR155x2 vaiR128x3
+da_lon_nguoc vaiL161x2 vaiR148x2
+da_ong_chan dat
+da_lon_chong vaiL167x7 duiL-77x9 vaiR142x4
+da_moc_hat duiR146x4
+sf_quy_hat cochanL-70x11 cangR109x4
+sf_cam_lon vaiL-179x6 vaiR-168x2 cangR121x5 duiL-68x5
+sf_luot_lung cangR98x2
+tp_khong_sau cangR-172x11
+tp_lan_lui cangR168x12 duiR148x3
+kd_dam_giua_t hangR66x4 duiR133x4
+lui_kiem dat
+sang_phai dat
+q_moc_truoc cochanR-104x15 vaiR-159x3 vaiL-150x2
+q_dap dat
+q_da_che duiR135x2
+q_xoay_liem cochanR-49x2
+q_ne_phai dat
+q_nhay_dam hangL-65x5
+q_cho_len vaiL-151x5 duiL-47x4
+kd_nhay_hat_t vaiR127x2
+phi_xoay_dam cangR150x5 vaiR143x5
+kd_nen_ca duiR150x11 cochanL-51x2
+tho dat
+q_xoay_lung vaiL-172x10
+cat_kiem cangR-105x10
+chao cangL107x5
+tr_trai dat
+tr_dau dat
+tr_truot cangR-94x17
+phong_am dat
+lon_toi cangR137x13 duiR153x3 hangR75x2 hangL70x4
+bi_quat cangR167x26 vaiR176x2 vaiL145x2
+dao_cheo_len cangR126x5 hangL61x2
+dao_bo_dat vaiL-149x2 cangR127x6 cangL-86x2
+dao_luot_chem cangR153x12 duiL148x3 hangL75x2
+dao_tho dat
+dao_quet_thap_t cochanL-63x10 duiR145x15 vaiR123x2 cangR105x4 duiL-44x3
+dao_cuon vaiR155x4 cangR124x7 duiR151x19 cochanL-63x10 hangL62x4 hangR-57x2
+dao_do_ban cangL156x18
+dao_xoay vaiR-159x15 cangR109x3 cochanL-55x6 hangL65x2
+dao_quanh_nguoi vaiR-138x28 cangR113x2 hangL68x6
+dao_ti_dam cangR107x11 duiL-51x9
+th_dam cangR120x44 hangR65x3
+th_bo cangR143x36
+th_do cangR140x27
+cn_xoay_dau cangL179x17 cangR-164x40 vaiL158x13 vaiR142x2 hangL78x7 hangR67x7
+cn_chong_da cangL-150x3 vaiL173x11 cangR115x19
+cn_da_con cangR-177x37
+cn_hat_dung cangR114x17 duiL-49x6
+cy_nhay_nen cangR135x9 vaiL142x25 duiR141x7
+cy_qua_vai cangR132x6 vaiL139x26
+th_truon cangR125x66 duiR144x5 hangR68x4
+th_cam_cheo cangR170x66 cangL-146x10 hangL71x4
+th_co_chan cangR165x61 duiR144x3
+dn_dam_doi duiR144x14
+dn_thap_cao vaiR-152x15
+sk_thu dat
+sk_quy_quet duiL-58x12 cochanL-51x5
+qt_thu dat
+qt_canh_chim vaiL179x18 vaiR-161x17 duiR153x13 hangL65x4
+nh_bo duiR142x8 vaiL120x2 duiL-44x9
+pd_van_minh vaiL-178x14 duiR-50x3 vaiR-110x2
+vq_qua_lung hangL95x21
+vq_hut_dich dat
+kd_nhay_bo vaiR-156x2
+kd_quet_giua cangR126x6 duiR135x5
+kd_dam_cao cangR117x2
+kd_quet_thap hangL74x13
+kd_thuc_chuoi dat
+ne dat
+kn_nhay dat
+tr_van cangR109x3
+tr_bat cangR151x9
+tr_lan_lui cangR158x14 duiR141x2
+da_bay_hai duiL-58x9
+da_chong hangL154x19 cochanL-137x15
+da_nhay_lung duiR-58x5
+da_lon_bo duiR144x4
+sf_xoay_bo hangR95x8 duiR144x8
+sf_lao_dam hangR173x19 cochanR-92x13 duiR156x8
+sf_bo_doi hangR80x6 duiR140x6
+sf_ba_rap hangR86x10 duiR140x8
+tp_khong_toi cangR-177x11
+kd_cheo_xuong_t vaiR-179x9 cangR163x10
+di_kiem dat
+lui_nhanh dat
+q_dam_truoc cochanR-128x11 vaiL-179x4 vaiR156x7 hangR72x3 eo-61x2
+q_moc_sau duiL-49x3
+q_da_ngang dat
+q_da_liem dat
+q_da_no duiR151x6
+q_cho_xuong dat
+q_dam_dat hangR-111x5 cochanL-61x2 dangR-40x2
+q_chuong cochanR-82x10
+kd_xoay_t cangR143x7
+kk_nhe cangR104x5
+thanh_phong cangR165x20
+thu_quyen dat
+q_chuong_mot cangL129x31
+q_chuong_hai cangR-161x12
+quy_tho dat
+tr_phai dat
+tr_chan dat
+tr_yeu dat
+tum_ao dat
+lon_ngang cochanR-176x3 hangR136x3 cangR133x11 hangL84x4
+dao_bo cangR137x7
+dao_quet_cao cangR152x6 hangL69x5 eo-68x2 cochanL-48x2
+dao_dam_giua duiL-43x2
+dao_lui_chem cangR161x4 vaiR-137x3 duiR139x6
+dao_cheo_len_t vaiR129x3 duiR141x5
+dao_xoay_t cangR125x4 duiR146x9 vaiR124x2 hangR-57x2
+dao_keo_quay vaiR178x31
+dao_quan_lung duiR138x3
+dao_bo_rap hangR104x9 duiR169x14 vaiL146x2 duiL-49x3
+dao_bo_dai hangR94x7 duiR165x15
+dao_moc_chan duiR160x10 cangR107x2 hangR70x4
+th_lan_na cangR110x46 duiL-44x4
+th_quet cangR111x40 hangL62x2 hangR61x3
+cn_thu cangR97x20
+cn_diem cangR125x29
+cn_hat cangR-173x27 cangL-158x4 vaiL152x6 hangL72x6
+cn_thoc_hai cangR154x37 dangL-31x2
+cn_doi_dau cangL-175x5 cangR-174x40 vaiL150x5
+cy_quet_nhay cangL141x9 cangR131x12 vaiL135x27 duiR146x17
+cy_nhay_vung cangL-177x6 cangR-168x16 vaiL-175x31 vaiR-121x2 duiR144x11
+th_gat_xuong cangR146x51 cangL-121x2 hangR66x5 duiL-45x8
+th_nhay_dam cangR135x59 cangL102x3
+th_phong cangR-178x51 duiL-50x11 hangL63x6
+dn_rap_dam duiR-180x23 hangR-173x17 cangL-110x14 cangR124x14
+dn_nhay_tan duiR137x13
+sk_vao_the dat
+sk_hat_doi vaiR-154x5 duiR142x3 duiL-46x9
+qt_gat_diem vaiL-145x16
+qt_xoay_che vaiL-172x19 cochanL-53x13 hangL63x4
+nh_vay_mau cangR-82x9
+pd_lao_nguoi vaiL-177x16 cangR146x7 duiL-46x4
+vq_dap_hat hangL179x7 cochanL-74x4 goiL170x4
+vq_ghi_goi duiL-66x19
+kd_nhay_hat cangR131x6
+kd_bo duiL-45x7 cangR97x2
+kd_dam_thap duiL-57x17 duiR146x13 hangR70x10
+kd_xoay cangR121x2
+kd_lui_chem cangR165x6 vaiR118x4
+kn_luot dat
+tr_nhe dat
+tr_ngua cangR163x27
+tr_chong cangR-177x14 hangR73x2 duiR141x3 cochanR-56x2 vaiL113x3
+da_quet hangL125x8 vaiL133x12 duiL153x5 vaiR111x2
+da_bay_thang duiR169x10 hangR79x8
+da_hai_chan vaiR-162x4 vaiL129x9 duiR138x2
+da_keo dat
+da_giam_dap dat
+sf_bo_xoay_thap hangR64x2
+sf_truc duiR135x4
+sf_nhay_quy_quet hangL64x2
+sf_dang_kiem vaiR-120x3 hangR64x2
+tp_nhay_co cangR123x10
+kd_quet_thap_t cangR-160x13 vaiR-177x9 duiL-59x14 hangR70x4 duiR140x16
+chay_kiem dat
+chay_lui dat
+q_dam_sau dangR-39x4 hangR-61x3 duiL-45x2
+q_moc_len duiL-48x7 hangR-60x3
+q_da_vong_than dat
+q_da_kep duiL149x2
+q_do_cao dat
+q_goi dat
+q_luot_dam dat
+q_song_chuong cangL142x2
+dam_ba dat
+kk_manh cangR101x8
+ne_xoay dat
+tho_quyen dat
+di_hung dat
+ket_an cangR110x4
+uong_dan dat
+tr_sau dat
+tr_khong cangR160x26
+quay_nguoi dat
+dau_hang dat
+gat_phan dat
+dao_hat cangR129x5 duiL-55x4
+dao_quet_giua vaiR155x2 duiR151x12 cangR111x3 cochanL-62x13 hangL62x4
+dao_nen_dau cangR158x5 vaiL-165x4 duiR135x10 cochanL-49x4
+dao_do dat
+dao_cheo_xuong_t dat
+dao_quan_dau cangR-165x10 vaiR-142x2 duiR153x15 cochanL-62x13 hangL62x2
+dao_lan_chan cangR146x13 duiR157x9 duiL156x5 hangL83x9 vaiR-118x5
+dao_so_tam cangR121x3 duiL144x3 duiR140x13
+dao_bo_quy vaiL133x2 cangR112x8 duiR147x9
+dao_qua_da duiR177x11 vaiL129x10 dangR87x11 vaiR-120x2 hangL-66x17 cangR106x2 hangR68x9
+dao_thap_roi vaiR-140x21 duiL-61x9 duiR142x8 cochanR-52x2 cochanL-51x5
+th_dam_ba cangR129x57
+th_hoi_ma cangR-179x69 cangL-89x3
+cn_hai_dau cangR164x39
+cn_quet_chan cangR144x25 cangL133x9 vaiL130x12 eo-62x3
+cn_do cangR-151x35 cangL150x5
+cn_xoac_quet cangR120x27 duiL-58x5 duiR140x11 cochanL-55x10 hangL65x2
+cn_nhay_xoay hangR131x6 cangL153x25 vaiR159x18 vaiL151x4
+cy_hai_vong cangR137x22 vaiL148x35 hangL78x8 duiL-52x4 duiR141x7
+cy_cho cangR134x57 vaiL134x22
+th_xoay_thup hangR94x3 cangR125x43 hangL70x3 duiR141x3
+th_roi_dam cangR165x62 duiL-47x11
+dn_dam_quy vaiL-155x7 cangR110x9 cangL110x9 vaiR116x8
+dn_lao_bay vaiL-179x21 cangR126x16 duiR139x2
+dn_quy_hat vaiL-139x12 cochanL-71x4 duiR146x4
+sk_chem_doi dat
+sk_lien_dam dat
+qt_bat_quet vaiL-176x19 duiR149x14 cochanL-49x2
+nh_thu dat
+nh_quy_rut vaiL171x5 vaiR147x11 cochanL-61x33 duiR134x5
+pd_sat_dat vaiL178x19 duiR148x14 cangR105x2 cochanL-50x2
+vq_be_ngua hangL-175x4 cochanL-59x2 goiL170x2
+vq_giat_vang hangL120x24 dangR-69x17 hangR-75x11 vaiL-123x12 eo-70x10
+kd_luot_chem cangR138x13
+kd_hat cangR156x9 vaiL124x2
+kd_dam_cam cangR-163x9 cochanL-53x9 duiR136x6 hangR63x3
+kd_dam_khong cochanL-56x3
+kd_gat dat
+kn_hup dat
+tr_choang cangR125x30
+tr_sap cangR158x40 cochanR-73x2
+tr_day cangR149x17 cochanL-49x4
+da_quet_hai hangL156x9 hangR103x5 duiL159x4 vaiL131x3 duiR146x5
+da_che_bay duiR153x5
+da_truot dat
+da_nhay_keo dat
+da_giam_huc vaiL113x2
+sf_vong_dau dat
+sf_ngang_xoay vaiR-147x6 duiR136x5
+sf_dam_rap hangR179x17 cochanR-102x10 duiR164x9
+tp_chong_sau cangR-176x14
+tp_ngoi_bay hangR-179x61 hangL-177x63 duiR156x60 cochanR-72x8 cochanL-71x6 duiL141x61 goiR170x9 goiL170x59
+kd_cheo_len_t cangR-177x5 vaiR131x3 hangR74x3 duiR144x4 duiL-46x4
+tien_kiem dat
+sang_trai dat
+q_dam_bung vaiL-169x3 vaiR153x2 hangR-77x5
+q_da_truoc dat
+q_da_vong dat
+q_xoay_dap cochanL-58x5
+q_ne_trai dat
+q_goi_bay duiR-44x2
+q_cho_ngang duiL-52x7
+kd_quet_giua_t vaiR-119x4
+xoay_toi cangR108x8
+kd_nen_dau dat
+thu dat
+van_khi dat
+rut_kiem cangR-103x9
+diem_chi khuyuR161x18
+toa_cong hangL144x121 hangR142x126 cochanR-95x34 cochanL-72x24 duiL151x117 duiR149x119
+tr_bung dat
+tr_pha dat
+thang_thu cangR-104x9
+bo_chay dat
+quat_vai dat
+dao_cheo_xuong vaiR-179x5 cangR114x2 duiR140x2 cochanL-50x2
+dao_quet_thap vaiR-170x3 cangR119x6 cochanL-58x14 hangL63x4
+dao_nhay_bo vaiR162x4
+dao_thu dat
+dao_quet_giua_t vaiR-152x5 duiR148x8 duiL-53x9 hangL70x7
+dao_keo cangR137x7 vaiR131x2 duiR140x5
+dao_day dat
+dao_cam_dat duiR140x3
+dao_quy_quet vaiR-127x4 cangR-100x3 cochanL-67x24 duiR144x7
+dao_ganh_hat duiL-53x11 cochanL-58x10 vaiR-114x4 cangR96x2
+th_thu cangR99x62
+th_bang cangR104x49
+th_dam_chan cangR124x49 hangR82x15 duiR149x14
+cn_mua cangR-180x29 cangL-177x32
+cn_thoc_sau cangR140x38 hangR71x6 hangL71x7 duiL-43x4
+cn_dap_nay cangL-179x4 cangR-170x46 vaiL167x5 duiL-50x3 duiR137x2
+cn_chi_troi cangL145x7 cangR130x27 vaiL141x7 duiR137x5 hangL64x3
+cy_thu vaiL143x65
+cy_bon_nhat cangL150x5 cangR135x27 vaiL139x28
+th_bay_dam cangR153x62
+th_quy_lao cangR129x51 duiR144x7 duiL-53x14 hangR61x2
+th_cam_xuong cangR-177x57 cangL-115x2 vaiL122x3
+dn_da_xoac vaiL-159x15 cochanL-52x12 duiR132x2
+dn_thup_vuon duiR139x5
+dn_xoay_rap vaiL-163x14 duiR160x14 cochanL-70x13 hangR73x3 hangL69x4
+sk_bo_doi duiR145x10
+sk_xoay_ba hangL74x11 duiR135x4
+qt_quy_ngang duiL-52x8 cochanL-51x8
+nh_luot vaiR138x14 cangL122x3 vaiL135x4
+pd_thu dat
+vq_om_quat dat
+vq_bop_co dat
+thang_kiem dat

@@ -22,6 +22,8 @@
 - Mới là bản xem. **Chưa đưa vào game.**
 
 ## Xem và nhận ghi chú
+- **Bàn nắn dáng** (2026-12-30): `thu_tran_3d/nan_dang.html`, trang https://claude.ai/artifact/RGGcM8PFEuwhNGQYiTbGjG (slug c47d1aa2-9ab3-437c-affd-2c609044867f). Người dùng bấm Lưu thì chỗ sửa nằm ở kho trang, tài liệu `nan/kd_quet_thap`; đọc về rồi áp bằng `khungSua` (goc_nan.js) và ghi vào goc_ep.js. Bước ghi về game chưa viết.
+- Nợ xoắn đo bằng dây lưng: `ep_mau/bo/xoan_moi_don.txt`, 300 động tác nam, 78 sạch (mã khớp, góc lớn nhất, số khung ở 30 khung/giây).
 - Trên máy: preview `tran3d`, `http://localhost:8813/xem_dong_tac.html`.
 - Từ xa (riêng tư): https://claude.ai/artifact/1KtvLAAPVcP8iBmAsSA6xT, slug `02a36266-d1b0-439f-a5cc-5e847b3d8fbc`. Cập nhật bằng `publish_files`: `index.html` = `xem_dong_tac.html`, các file khác giữ nguyên đường dẫn; lấy `base_version` bằng `get_artifact` ngay trước đó.
 - Ghi chú của người dùng: `db_list`, collection `nhan_xet` (id = id đòn; `d`: dat / sua, `g`: lời, `t`: giờ). **Đọc kho này đầu mỗi lượt**, người dùng hay ghi thêm mà không nhắn.

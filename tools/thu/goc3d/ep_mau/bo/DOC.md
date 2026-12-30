@@ -13,3 +13,7 @@
 - Mũi kiếm trên 60 m/s là quá nhanh: giãn các mốc quanh đó 0,01 đến 0,03 giây.
 ## Cổng trước khi gửi
 `kiem.sh <id> <ra>` rồi `xem.sh <id> <ra>`, mở xem ảnh phóng to. Chi tiết: mục «CỔNG BẮT BUỘC» trong KINH-NGHIEM.md. Chỉ sửa tay thì chạy `GIUTHAN=1 bash ep.sh` (bỏ bước thân). `dotay.py <ra> <khung>...` dò vị trí tay phụ.
+## Bàn nắn dáng và dây lưng
+- `thu_tran_3d/nan_dang.html`: kéo điểm, ghim, chặn góc, gỡ xoắn từng khung; lưu vào kho trang, tài liệu `nan/<id>` trường `sua` (JSON). `goc_nan.js` là bộ giải (`khungSua(C, sua, i)` trả kênh khung i đã sửa), `goc_day.js` là dây lưng (`doKhop`, `lamDay`, tầm khớp ở `TAM`).
+- Ảnh mẫu `thu_tran_3d/nan/mau_<id>.jpg` không commit (cắt từ clip).
+- `thu_nan.js`: tự thử bộ giải. `day.js`: đo xoắn một đòn + ảnh có dây. `day_het.js` (DOAN 0..3): quét mọi đòn.
