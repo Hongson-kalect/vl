@@ -70,3 +70,14 @@ Bộ kiểm (2026-12-30): `dot67` '?dd=1' 0 (47/47), '' 3 (19/19), '?dd=1&mn=0' 
 - Mối 1 đúng tháng 6: thợ rèn 8/8 hạt, dược đồng 19/20 hạt; hạt trượt ở Thanh Lý, nơi kề cũng đang khổ nên dân không có chỗ đi. Mối 2 đúng tháng 7–9: 7/8 hạt.
 - Thầy y quán trọng thương (thiết kế gốc của dược đồng): thầy chết 1/20 hạt khi không ai can thiệp, cần ≥ 80 %.
 - Khí vận 55 so với 80, một lần mô phỏng ở tháng 4, 8 hạt (1 hạt không chạy được vì có người đang tìm): số ngày, số thưởng, phí giống hệt nhau. Mô phỏng ở Ngoại Luyện chỉ sâu một tháng nên khí vận chưa có chỗ tác dụng.
+
+## Trang bắt đầu làm lại (2026-12-30)
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Mở game | Tranh toàn màn, tên game chữ thư pháp, menu dọc; có bản lưu thì thêm «Tiếp tục» | ✅ |
+| «Ván mới» → đổi ba xuất thân | Nền đổi theo xuất thân, giấy tả đổi theo | ✅ |
+| «Đổi diện mạo», «Tuỳ chọn ván», «← Quay lại» | Người đổi; hiện ô hạt ván; về màn tên game | ◐ (diện mạo và tuỳ chọn đã bấm) |
+| «Bắt đầu» → «Vào nhà» | Lời mở đầu trên nền cảnh, rồi vào game | ◐ (đã xem lời mở đầu) |
+| Màn hẹp 812×375 | Không vỡ | ✅ |
+| «Nạp ván đã lưu» | Mở bảng ô lưu | ⬜ |

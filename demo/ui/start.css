@@ -1,0 +1,67 @@
+/* Trang bắt đầu: hai màn trải kín trang (start.js). «ten» = tên game + menu dọc; «moi» = xuất thân bên trái, người ở giữa, giấy tả bên phải, nút vào ván góc phải dưới. */
+@import url('https://fonts.googleapis.com/css2?family=Charm:wght@700&display=swap');
+#start{position:fixed;inset:0;z-index:99;display:flex;overflow:auto;color:#2a2219;font-family:Alegreya,Georgia,serif;background:#ece3cd url(da/canh_ngoai.webp) center/cover}
+#start button{font:inherit;cursor:pointer;color:inherit}
+#start>section{display:none;flex:1;min-height:0}
+#start[data-man=ten]>.st-ten{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7vh 20px 8vh;background:linear-gradient(#f4ecd8cc,#f4ecd800 34%,#f4ecd800 56%,#1c160f59)}
+/* --- tên game --- */
+.st-bien{display:flex;align-items:flex-end;gap:14px}
+#start h1{margin:0;font:700 clamp(46px,8.4vw,128px)/1.25 Charm,Alegreya,serif;color:#1d1710;text-shadow:0 0 18px #f6efdc,0 0 6px #f6efdc;white-space:nowrap}
+.st-an{font:700 clamp(15px,1.7vw,26px)/1.15 serif;font-style:normal;writing-mode:vertical-rl;color:#f8efdc;background:#a22b1c;padding:8px 5px;border-radius:3px;box-shadow:0 0 0 2px #a22b1c,inset 0 0 0 2px #f8efdc99;margin-bottom:22px}
+.st-ten nav{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:min(340px,100%)}
+.st-muc{display:flex;flex-direction:column;align-items:center;padding:12px 20px;font-size:23px;font-weight:700!important;color:#f7eed6!important;background:#211a12e6;border:0;border-radius:3px;box-shadow:inset 0 0 0 1px #d9b9655c,0 6px 16px #0006;transition:translate .12s,background .12s}
+.st-muc small{font-size:13px;font-weight:400;opacity:.75}
+.st-muc:hover,.st-muc:focus-visible{background:#8f2a1b;translate:0 -2px}
+#st_cont{background:#8f2a1be8;box-shadow:inset 0 0 0 2px #e6c36a,0 6px 16px #0006}
+.st-muc.phu{font-size:17px;padding:8px}
+.st-ghi{align-self:center;background:#f4ecd8d9;padding:4px 12px;border-radius:3px;font-size:14px}
+/* --- ván mới --- */
+#start[data-man=moi],#start[data-man=mo]{background-image:url(da/canh_ren.webp)}
+#start[data-xt=duoc_dong]:not([data-man=ten]){background-image:url(da/canh_y.webp)}
+#start[data-xt=toi_day]:not([data-man=ten]){background-image:url(da/canh_day.webp)}
+#start[data-man=moi]>.st-moi{display:grid;grid-template-columns:minmax(230px,300px) 1fr minmax(280px,380px);grid-template-rows:100%;gap:18px;width:100%;height:100%;padding:0 clamp(14px,2.4vw,40px);box-sizing:border-box;background:linear-gradient(90deg,#14100b8c,#14100b00 28%,#14100b00 70%,#14100b73)}
+.st-trai,.st-phai{display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0;padding:22px 0}
+.st-trai h2{margin:0;color:#f7eed6;font:700 clamp(22px,2vw,30px)/1.3 Charm,Alegreya,serif;text-shadow:0 2px 6px #000b}
+#start .cards{display:flex;flex-direction:column;gap:12px}
+#start .chr{display:flex;align-items:center;gap:12px;padding:7px;text-align:left;background:url(da/giay.webp);border:0;border-radius:4px;box-shadow:0 0 0 2px #6b5128,0 6px 14px #0007;font-size:19px;transition:translate .12s}
+#start .chr:hover{translate:4px 0}
+#start .chr.on{translate:12px 0;box-shadow:0 0 0 2px #e6c36a,0 0 0 5px #8f2a1b,0 8px 18px #0008}
+#start .chr .pic{width:92px;height:58px;flex:none;border-radius:2px;box-shadow:inset 0 0 0 1px #0008;background:center/cover url(da/canh_ren.webp)}
+#start .chr[data-c=duoc_dong] .pic{background-image:url(da/canh_y.webp)}
+#start .chr[data-c=toi_day] .pic{background-image:url(da/canh_day.webp)}
+.st-lui{align-self:flex-start;margin-top:auto;padding:8px 16px;background:#211a12d9;color:#f7eed6!important;border:0;border-radius:3px}
+.st-nguoi{min-height:0;display:flex;align-items:flex-end;justify-content:center;padding-top:4vh}
+#start .st-nguoi .cdp{display:block;width:100%;height:100%}
+#start .st-nguoi :is(img,svg,canvas){width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 0 18px #f6efdc99) drop-shadow(0 12px 14px #0008)}
+.st-giay{background:url(da/giay.webp);border-radius:4px;box-shadow:0 0 0 2px #6b5128,0 0 0 6px #6d744d,0 0 0 8px #3b2f1c,0 14px 30px #0008;padding:18px 22px}
+.st-phai .st-giay{overflow:auto;min-height:0}
+#start .st-giay h3{margin:0 0 10px;font:700 27px/1.3 Charm,Alegreya,serif;color:#7d2a1a;border-bottom:1px solid #6b512866;padding-bottom:6px}
+#start .st-giay p{margin:0 0 10px;font-size:16px;line-height:1.45;text-align:left}
+#start .st-giay p b{display:block;font-size:13px;letter-spacing:.5px;color:#8a6a2f;text-transform:uppercase}
+.st-dm{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #6b512866;padding-top:12px}
+.st-dm .btn{background:#fbf7ea;border:0;box-shadow:inset 0 0 0 1px #2a221966;border-radius:4px;padding:7px 14px}
+.st-dm span{display:flex;gap:7px}
+#start .da{width:26px;height:26px;border-radius:50%;border:2px solid #f6efdc;box-shadow:0 0 0 1px #0007;padding:0}
+#start .da.on{box-shadow:0 0 0 3px #8f2a1b}
+.st-them{margin-top:12px;font-size:14px}
+.st-them summary{cursor:pointer;color:#6b5128}
+.st-them label,.st-them input[type=text],.st-them #st_hat{display:block;margin-top:8px}
+.st-them #st_hat{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #6b512880;border-radius:4px;background:#fbf7ea}
+.st-vao{flex:none;padding:14px;font-size:26px!important;font-weight:700!important;color:#f7eed6!important;background:#8f2a1b;border:0;border-radius:4px;box-shadow:inset 0 0 0 2px #e6c36a,0 8px 18px #0008}
+.st-vao:hover{filter:brightness(1.15)}
+/* --- lời mở đầu --- */
+#start[data-man=mo]{align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+.st-mo{width:min(640px,100%);max-height:100%;overflow:auto;box-sizing:border-box;display:flex;flex-direction:column;gap:4px}
+#start .st-mo p{font-size:18px}
+/* --- màn hẹp / thấp: chỉ cần không vỡ --- */
+@media (max-width:860px),(max-height:520px){
+  #start h1{font-size:clamp(34px,9vh,60px)}
+  #start[data-man=ten]>.st-ten{padding:3vh 14px}
+  .st-ten nav{gap:8px}.st-muc{font-size:18px;padding:7px}
+  #start[data-man=moi]>.st-moi{grid-template-columns:170px 1fr minmax(220px,300px);gap:10px;padding:0 10px}
+  .st-trai,.st-phai{padding:8px 0;gap:8px}
+  #start .chr{font-size:13px;gap:6px}#start .chr .pic{width:44px;height:34px}
+  .st-phai .st-giay{padding:10px 12px}#start .st-giay h3{font-size:19px}#start .st-giay p{font-size:12.5px}
+  .st-vao{padding:8px;font-size:19px!important}
+}
+#start .st-bien h1,#start .st-trai h2,#start .st-giay h3{font-family:Charm,Alegreya,serif!important;letter-spacing:0!important}

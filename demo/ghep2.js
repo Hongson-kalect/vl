@@ -31,6 +31,8 @@
     // người già, người đứng đầu: ảnh nguyên (chốt 2026-12-05), không ghép lớp
     const gia = p.tuoi === 'lao', dau = !la && /^(bang_chu|quan_van|tuong_quan)$/.test(role);
     // người trẻ: một ảnh liền khối, không ghép lớp (chốt 2026-12-30, chan_dung2/lien); ?cd=ghep để xem lại bộ ghép
+    // nhân vật chính cũng dùng ảnh liền khối (2026-12-30): «Đổi diện mạo» đi lần lượt hết các ảnh cùng giới, áo dân thường / thợ đứng trước
+    if (p.id === 'hero' && !/[?&]cd=ghep/.test(location.search) && window.LIEN && window.LIEN[g]) { const N = window.LIEN[g], hop = k => N[k].tp.some(t => t === 'binh_dan' || t === 'thu_cong'), ds = Object.keys(N).sort((x, y) => hop(y) - hop(x) || (x < y ? -1 : 1)); return { g, lien: ds[(p.cdSeed || 0) % ds.length], ct: [] }; }
     const LI = !la && p.id !== 'hero' && !gia && !dau && !/[?&]cd=ghep/.test(location.search) && window.LIEN && window.LIEN[g];
     if (LI) {
       const hopLI = t => Object.keys(LI).filter(k => LI[k].tp.some(x => t.includes(x)));
@@ -96,7 +98,7 @@
     const im = await tai(`lien/${s.g}/${s.lien}`), [cx, my, fw] = window.LIEN[s.g][s.lien].dau;
     const tren = Math.max(0, my - fw * 1.3), chan = CAO_TOAN - 8 - (CAO_TOAN - 8 - tren) * BO_CHAN, cao = chan - tren;
     const khung = (w0, x, y, w, h) => { const c = mk(w0, Math.round(w0 * h / w)), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; if (im) g.drawImage(im, x, y, w, h, 0, 0, c.width, c.height); return c; };
-    if (kieu === 'bust' || !KHUNG[kieu] && kieu !== 'toan') return khung(KHUNG.bust[4], cx - fw * 1.3, tren, fw * 2.6, fw * 2.6 * KHUNG.bust[3] / KHUNG.bust[2]);   // danh sách: từ ngực
+    if (kieu === 'bust' || kieu === 'than' || !KHUNG[kieu] && kieu !== 'toan')return khung(KHUNG.bust[4], cx - fw * 1.3, tren, fw * 2.6, fw * 2.6 * KHUNG.bust[3] / KHUNG.bust[2]);   // danh sách: từ ngực
     // giao tiếp, menu nhân vật: từ đầu tới trên cổ chân
     const [w0, ty] = kieu === 'toan' ? [W, W / CAO_TOAN] : [KHUNG[kieu][4], KHUNG[kieu][2] / KHUNG[kieu][3]];
     const w = cao * ty; return khung(w0, cx - w / 2, tren, w, cao);
