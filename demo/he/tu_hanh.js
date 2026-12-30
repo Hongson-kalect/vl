@@ -223,7 +223,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   };
 
   function tonTam(viec) {
-    const chi = Math.round(CF.tam * mx('tam_luc'));
+    const chi = Math.round(CF.tam * mx('tam_luc') * (window.TH && TH.heGiam ? TH.heGiam() : 1));
     if (S.tam < chi) { log('Không đủ tâm lực để ' + viec + ' (cần ' + chi + ' tâm lực).', 'b'); return false; }
     S.tam = Math.max(0, S.tam - chi); return true;
   }
@@ -316,7 +316,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   // trả { dung: tinh lực thật sự tốn, tang: % thanh, bc: % bình cảnh mài thêm }
   TUH.tuDon = function (ten, tam, chiTinh) {
     hut(); const ra = { dung: 0, tang: 0, bc: 0 }; if (dsThanh().indexOf(ten) < 0) return ra;
-    const o = tien(), cu = o[ten] || 0, mot = CF.tam * mx('tam_luc'), r1 = x => Math.round(x * 10) / 10;
+    const o = tien(), cu = o[ten] || 0, mot = CF.tam * mx('tam_luc') * (window.TH && TH.heGiam ? TH.heGiam() : 1), r1 = x => Math.round(x * 10) / 10;
     tam = Math.max(0, Math.min(tam, S.tam));
     if (cu >= nguong() || !tam) return ra;
     if (cu > TUH.binhCanh(ten) - 0.5) {   // đang kẹt bình cảnh: mài

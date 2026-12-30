@@ -12,7 +12,7 @@
   const CF = DTU.CF = { can: { 1: 2, 2: 3, 3: 5, 4: 5, 5: 5 },   // hàng thường: mấy món cùng phẩm một viên căn cốt, ngộ tính
     phi: { bc: 0.12, cot: 0.25, ngo: 0.25 }, phuGia: 1.2,        // phí: phần giá món (GC); thầy bỏ phụ liệu thì ×
     tam: 1, tamTiem: 3, tiemDai: 3, slPhu: 1,                      // NPC tìm thầy, dược điếm trong mấy chặng; phụ liệu mỗi thứ
-    p: { thay: 0.92, mon: 0.92, tiem: 0.88, tu: [0.6, 0.1, 0.95] }, tamLuc: 60 };   // khả năng thành; tự luyện: gốc + mỗi bậc nghề hơn dải, trần; tinh lực
+    p: { thay: 0.92, mon: 0.92, tiem: 0.88, tu: [0.6, 0.1, 0.95] }, tamLuc: 45 };   // khả năng thành; tự luyện: gốc + mỗi bậc nghề hơn dải, trần; tinh lực
   const NLI = {}; DATA_HE.nguyen_lieu.forEach(n => { NLI[n.id] = n.ten; });
   const t = (k, b) => LOI.t('dtu.' + k, b), idx = () => TH.idx(), dem = k => { DTU.dem[k] = (DTU.dem[k] || 0) + 1; }, dai = n => GC.dai(n), song = p => !!p && !p.vo && !p.chet, rb = (...a) => RNG.bam(['dtu', window.NPC_SEED || 1].concat(a).join('|'));
   // ---------- công thức: { ten: đan, chinh, phu: [tên], dai, loai: 'bc' | 'cot' | 'ngo', bac } ----------
@@ -62,8 +62,8 @@
   DTU.cach = c => { const r = [], th = thieuPhu(c), x = DTU.noi(S, c)[0]; if (coLo() && NGHE.bac(S, 'dan') >= c.dai) r.push({ tu: pTu(c), thieu: th }); if (x) r.push({ noi: x, phi: Math.round(x.phi * (th.length ? CF.phuGia : 1)), thieu: [] }); return r; };
   DTU.luyen = (chinh, mau, ten, tu) => {
     const c = DTU.ct(chinh).find(x => x.ten === ten), m = c && canMon(c, mau), y = c && DTU.cach(c).find(x => (tu ? x.tu : x.noi)); if (!m || !y) return log(t('khong_duoc'), 'b'), false;
-    if (y.thieu.length) return log(t('thieu_phu', { ds: y.thieu.join(', ') }), 'b'), false; if (tu && (S.tam || 0) < CF.tamLuc) return log(t('het_suc'), 'b'), false; if (y.noi && S.bac < y.phi) return log(t('thieu_bac', { bac: y.phi }), 'b'), false; if (HTR.dayRoi(c.ten, mau)) return false;
-    if (tu) S.tam -= CF.tamLuc; else traPhi(S, y.noi, y.phi); const phuCo = !thieuPhu(c).length; themVat(chinh, -m.n, mau); if (m.q && window.VQ) VQ.goS(chinh, mau); if (phuCo) c.phu.forEach(x => themVat(x, -slCan(x, CF.slPhu, c.ten))); if (tu) NGHE.them(S, 'dan', 1);
+    if (y.thieu.length) return log(t('thieu_phu', { ds: y.thieu.join(', ') }), 'b'), false; if (tu && (S.tam || 0) < TH.tam(CF.tamLuc)) return log(t('het_suc'), 'b'), false; if (y.noi && S.bac < y.phi) return log(t('thieu_bac', { bac: y.phi }), 'b'), false; if (HTR.dayRoi(c.ten, mau)) return false;
+    if (tu) S.tam -= TH.tam(CF.tamLuc); else traPhi(S, y.noi, y.phi); const phuCo = !thieuPhu(c).length; themVat(chinh, -m.n, mau); if (m.q && window.VQ) VQ.goS(chinh, mau); if (phuCo) c.phu.forEach(x => themVat(x, -slCan(x, CF.slPhu, c.ten))); if (tu) NGHE.them(S, 'dan', 1);
     const i = S.dtN = (S.dtN || 0) + 1, ok = rb('nc', i, c.ten) < (tu ? y.tu : CF.p[y.noi.kieu]); dem(ok ? 'ng_xong' : 'ng_hong'); if (ok) themVat(c.ten, 1, mau);
     log(t(ok ? 'xong' : 'hong', { ten: c.ten, mau: HTR.TEN_MAU[mau], chinh }), ok ? 'g' : 'b'); return ok;
   };

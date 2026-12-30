@@ -16,7 +16,7 @@
     sauLu: 8, vung: 3, do: 0.6, lang: 0.4,                          // dịch dễ tới gấp ngần này sau lũ; số nơi kề tối đa; cứu trợ bớt được; phần hậu quả còn lại khi đã lắng
     pha: 0.3, benh: 0.3,                                            // lũ làm hỏng một nơi; mỗi người ở vùng dịch mắc bệnh mỗi tháng
     phi: 0.8, gChu: 0.5, nguoi: 6, gop: 0.3, gNg: 0.08, du: 4,      // chủ nơi: tiền mỗi tháng (× thu của nơi), mức cứu được; NPC: số người xét, tiền góp (× L), mức mỗi người, phải có ngần này × L
-    gGao: 0.3, gCong: 0.2, gChua: 0.2, tamCong: 60, hc: 3, chua: 3, lay: 0.15, hp: 0.2 };
+    gGao: 0.3, gCong: 0.2, gChua: 0.2, tamCong: 45, hc: 3, chua: 3, lay: 0.15, hp: 0.2 };
   const NG = SKT.NGOAI, MA = 'BD-01', idx = () => TH.idx(), t = (k, b) => LOI.t('tai.' + k, b), L = p => CN.L(p), kep = CN.kep, dem = (k, n) => { TAI.dem[k] = (TAI.dem[k] || 0) + (n || 1); };
   const rb = (...a) => RNG.bam(['tai', window.NPC_SEED || 1, idx()].concat(a).join('|')), tenNut = n => (NODE[n] || {}).ten || n, ten = k => (typeof FACT === 'function' && FACT(k)) || k;
   const song = p => p && !p.vo && !p.chet && !p.dead && !((p.giam || 0) > S.ngay), thangNam = () => idx() % 12 + 1;
@@ -83,7 +83,7 @@
     const e = TAI.o(S.node), n = S.node; if (!e) return { tit: t('tit'), mo: '', rong: t('rong'), ds: [] }; const g = SKT.tienGao(), da = k => (THI.da(k) ? LOI.t('thi.khoa.thang') : '');
     return { tit: t('tit_' + e.loai), mo: t('mo_' + e.loai, { noi: tenNut(n) }), ds: [
       { ten: t('gao'), phu: t('gao_phu', { bac: g }), nut: t('gao_nut'), off: da('tai_gao') || (S.bac < g ? LOI.t('thi.khoa.bac', { bac: g }) : ''), dong: true, run: () => { S.bac -= g; giup(e, CF.gGao, 'phat_chan', 'tai_gao'); log(t('gao_xong', { bac: g }), 'g'); } },
-      { ten: t('cong_' + e.loai), phu: t('cong_phu', { tam: CF.tamCong }), nut: t('cong_nut'), off: da('tai_cong') || ((S.tam || 0) < CF.tamCong ? LOI.t('lao.het_luc') : ''), dong: true, run: () => { S.tam -= CF.tamCong; giup(e, CF.gCong, 'cuu_te', 'tai_cong'); log(t('cong_xong_' + e.loai, { noi: tenNut(n) }), 'g'); } }] };
+      { ten: t('cong_' + e.loai), phu: t('cong_phu', { tam: TH.tam(CF.tamCong) }), nut: t('cong_nut'), off: da('tai_cong') || ((S.tam || 0) < TH.tam(CF.tamCong) ? LOI.t('lao.het_luc') : ''), dong: true, run: () => { S.tam -= TH.tam(CF.tamCong); giup(e, CF.gCong, 'cuu_te', 'tai_cong'); log(t('cong_xong_' + e.loai, { noi: tenNut(n) }), 'g'); } }] };
   }); return 'sau'; };
   VIEC.phuc_vu_dich = () => {
     const e = TAI.o(S.node); if (!e || e.loai !== 'dich') return; giup(e, CF.gChua, 'chua_benh', 'phuc_vu_dich');

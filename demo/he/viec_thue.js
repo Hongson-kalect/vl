@@ -39,7 +39,7 @@
   a.ok = d => !!d && noi(S.node).some(x => x.d.id === d.id);
   a.label = d => { const x = THUE.o(d); return LOI.t('thue.nut', { viec: THUE.ten(x.j).toLowerCase(), bac: cong(x.j) }); };
   a.tip = LOI.t('thue.tip'); a.cd = false;
-  Object.defineProperty(a, 'gio', { get: () => mx('tam_luc') * D.tinh_luc / Math.max(1e-6, TH.chi(1)), configurable: true });
+  Object.defineProperty(a, 'gio', { get: () => mx('tam_luc') * D.tinh_luc / Math.max(1e-6, TH.chi(1)) * TH.heGiam(), configurable: true });
   a.run = d => {
     const x = THUE.o(d); if (!x || THUE.daLam() || !(x.con > 0)) { log(LOI.t(THUE.daLam() ? 'thue.khoa.da_lam' : 'thue.khoa.het_suat') + '.', 'b'); return; }
     const v = cong(x.j), k = ddTL(d); so().ng = 1; nhan(S.node, x); S.bac += v; let kem = '';

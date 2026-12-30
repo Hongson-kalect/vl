@@ -56,7 +56,7 @@
   const b0 = window.battle, danhNg = o => { const r = b0.call(window, 'kho', OT.ten(o), lvNg(o), { loai: 'yeu_thu', san: 1 }); if (r && r.win) DAUO.ha(o, S); return r; };
   DAUO.sanNg = i => { const o = DAUO.o(S.node)[i]; return !!o && co(o) && noi(o) === S.node && DAUO.sanO(o); };
   DAUO.sanO = o => {
-    if (!o || !co(o)) return false; const ton = DSAN.CF.tam[2] * (window.NHA && NHA.heTam ? NHA.heTam() : 1);
+    if (!o || !co(o)) return false; const ton = TH.tam(DSAN.CF.tam[2] * (window.NHA && NHA.heTam ? NHA.heTam() : 1));
     if (!ddHP()) return log(t('yeu'), 'b'), false; if ((S.tam || 0) < ton) return log(t('het_suc'), 'b'), false; S.tam -= ton;
     if (rK('dauo', 'gap', KH(o)) >= CF.gapNg) return log(t('khong_gap', { ten: OT.ten(o) }), 'm'), true;
     danhNg(o); S.hp = Math.round(S.hp); return true;

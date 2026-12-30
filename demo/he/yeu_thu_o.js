@@ -20,7 +20,7 @@
     da: 0.38,                                                                // phần thú dữ thường (sói, lợn lòi) của một loài đủ đàn, thay phần nền cố định cũ (tạm)
     giam: 0.85,                                                              // bằng nấc: × 0,85; mỗi nấc cao hơn nhân thêm (tạm)
     hung: { goc: 0.5, tang: 0.17, tran: 2 },                                  // loài hiếu chiến: mức đầu, tăng mỗi giờ chưa gặp, trần (tạm)
-    tim: { tam: 60, p: 0.55, nac: 0.06, min: 0.1, max: 0.95 },               // tìm yêu thú: tinh lực; đuổi kịp khi ngang nấc, thêm mỗi nấc (tạm)
+    tim: { tam: 45, p: 0.55, nac: 0.06, min: 0.1, max: 0.95 },               // tìm yêu thú: tinh lực; đuổi kịp khi ngang nấc, thêm mỗi nấc (tạm)
   };
   const t = (k, b) => LOI.t('yto.' + k, b), idx = () => TH.idx(), dem = k => { YTO.dem[k] = (YTO.dem[k] || 0) + 1; }, ngam = () => !!(window.TG && TG.ngam), kep = CN.kep, KH = (n, l) => n + '|' + l;
   const rb = (...a) => RNG.bam(['yto', window.NPC_SEED || 1].concat(a).join('|')), so = () => S.tinhAnh || (S.tinhAnh = {}), dan = (n, l) => { const x = D.dan()[KH(n, l)]; return x ? x[0] : 0; };
@@ -62,7 +62,7 @@
   };
   const ghiHa = (n, l, j) => { const T = idx(), [a, b] = CF.ta.lai, q = KJ(n, l, j || 0); so()[q] = [T, T + a + Math.floor(rb('lai', q, T) * (b - a + 1)), (so()[q] || [0, 0])[1]]; if (S.taT) delete S.taT[q]; };
   YTO.boTa = ghiHa;   // khi_the.js: con này lên thủ lĩnh
-  const tamSan = () => D.CF.tam[2] * (window.NHA && NHA.heTam ? NHA.heTam() : 1);
+  const tamSan = () => TH.tam(D.CF.tam[2] * (window.NHA && NHA.heTam ? NHA.heTam() : 1));
   const danhTa = (n, l, j) => {   // o_chua.js gọi khi đứng ở ô của nó
     if (!YTO.co(n, l, j)) return false; const c = tamSan(); if (!ddHP()) return log(t('yeu'), 'b'), false; if ((S.tam || 0) < c) return log(t('het_suc'), 'b'), false; S.tam -= c;
     const r = battle('kho', t('ten', { loai: l }), YTO.nac(n, l), { loai: 'yeu_thu', san: 1 }); S.hp = Math.round(S.hp); if (!r || !r.win) return true;
@@ -115,7 +115,7 @@
   YTO.coTim = o => {
     if (o == null || OBD.nutO(o)) return null; const x = window.OCH && OCH.tai1(o), oTh = x && x.loai === 'o' ? x : null, n = oTh ? oTh.n : gan(o); if (!n) return null; const dd = oTh ? OCH.noiO(oTh) : 'hub';
     const ds = D.ytO(n).filter(l => !oTh || l === oTh.v.loai).map(l => { const nac = nacQuanh(n, l, dd), w = D.tiYt(n, l); return { n, l, nac, b: D.bacYt(n, l, dd), w, p: w * YTO.duoi(nac) }; }).filter(z => z.w > 0); if (!ds.length) return null;
-    const W = ds.reduce((s, z) => s + z.w, 0); return { ds, W, p: ds.reduce((s, z) => s + z.w * z.p, 0) / W, tam: CF.tim.tam };
+    const W = ds.reduce((s, z) => s + z.w, 0); return { ds, W, p: ds.reduce((s, z) => s + z.w * z.p, 0) / W, tam: TH.tam(CF.tim.tam) };
   };
   YTO.tim = () => {
     const k = DIO.chan(); if (k) return { t: k }; const c = DIO.ngoai() ? YTO.coTim(DIO.o()) : null; if (!c) return { t: t('tim.khong') }; if (!ddHP()) return { t: t('yeu') }; if ((S.tam || 0) < c.tam) return { t: t('tim.thieu', { can: c.tam, con: Math.floor(S.tam || 0) }) };

@@ -8,7 +8,7 @@
   'use strict';
   if (!window.NHO || !window.QH || !window.TH || !window.TN || typeof NPCS === 'undefined') return;
   const CF = { bat: !/[?&]nghe=0(&|$)/.test(location.search), nguong: [0, 6, 18, 36, 60, 90], nhanNghe: 3, nhanTro: 4, troMax: 3, tcHoc: 0.45, tcSan: 0.75, pHoc: 0.1, ca: 0.5, maiMot: 0.5,
-    vkHs: 0.15, vkBen: 36, giaRen: 6, tai: 2, pLen: 0.35, ng: 30, ngThang: 2 };
+    vkHs: 0.15, vkBen: 36, giaRen: 6, tai: 2, pLen: 0.35, ng: 25, ngThang: 2 };
   const N = window.NGHE = { CF, dem: {} };
   const dem = (k, v) => { N.dem[k] = (N.dem[k] || 0) + (v || 1); };
   const TEN = N.TEN = { y: 'y thuật', dan: 'luyện đan', ren: 'rèn' };
@@ -63,7 +63,7 @@
   TH.npcThang = function () { try { N.thang(); } catch (e) { if (window.BOT_LOI) BOT_LOI(e); else console.error(e); } return t0.apply(this, arguments); };
   // ---------- người chơi ----------
   const conLuot = () => { const t = TH.idx(); const x = S.ngLuot && S.ngLuot.t === t ? S.ngLuot : (S.ngLuot = { t, n: 0 }); return CF.ngThang - x.n; };
-  const tonTam = () => { const ng = CF.ng * (window.NHA && NHA.heTam ? NHA.heTam() : 1); if ((S.tam || 0) < ng) { log('Không đủ tinh lực.', 'b'); return false; } S.tam -= ng; return true; };
+  const tonTam = () => { const ng = TH.tam(CF.ng * (window.NHA && NHA.heTam ? NHA.heTam() : 1)); if ((S.tam || 0) < ng) { log('Không đủ tinh lực.', 'b'); return false; } S.tam -= ng; return true; };
   const thayDay = k => { const h = S.hn, th = h && h.k === k && NPCS[h.thay]; return song(th) && th.node === S.node ? th : null; };
   N.tuLuyen = k => { if (!CF.bat) return false; if (conLuot() <= 0) return log('Tháng này tay đã mỏi, không luyện nghề thêm được.', 'b'), false; if (!tonTam()) return false; S.ngLuot.n++;
     const b0 = N.bac(S, k); N.them(S, k, (0.4 + N.tc(S, k)) * (thayDay(k) ? 1.5 : 1) * 2); const b = N.bac(S, k); dem('ng_luyen'); log(b > b0 ? `Nghề ${TEN[k]} lên bậc ${b}.` : `Bạn mài giũa ${TEN[k]}.`, b > b0 ? 'a' : 'm'); return true; };

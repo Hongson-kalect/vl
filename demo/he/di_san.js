@@ -19,7 +19,7 @@
     bac0Chua: 10, xaK: 0.6, ytMua: [1.5, 1, 1, 0.7], dongLan: 1.5,          // có ổ (dd/o_thu.js): sức chứa con bậc 0; còn lại mỗi cạnh rời ổ; sinh theo mùa; mùa đông lan, tấn công
     ltNha: 0.5,                                          // mức "ngấy" cùng loài giảm mỗi tháng
     csThit: 0.01,                             // một phần thịt yêu thú cùng dải: +1 % mức chỉ số nấc hiện tại (thiên tài địa bảo +8 %)
-    thitYt: [0, 2, 3, 3, 4, 4], giuTuoi: 1, giuMuoi: 4, ban: 0.5, mua_: 0.8, sanThem: 0.25, tam: [45, 70, 100],
+    thitYt: [0, 2, 3, 3, 4, 4], giuTuoi: 1, giuMuoi: 4, ban: 0.5, mua_: 0.8, sanThem: 0.25, tam: [35, 55, 75],
   };
   // chua = sức chứa nơi vắng người; sinh = phần sức chứa sinh lại mỗi tháng; bay = cỡ bầy; hs = sức so với người cùng nấc (thú dữ mới đánh)
   const CON = D.CON = [
@@ -227,7 +227,7 @@
   if (typeof window.battle === 'function') { const b0 = window.battle; window.battle = function (kho_, ten, lv, opt) { const r = b0.apply(this, arguments);
     if (r && r.win && opt && opt.loai === 'yeu_thu' && !opt.san) { const l = !opt.daThu && loaiCua(ten); if (l) { const n = CF.thitYt[daiYt(S.node, l, S.dd || 'hub')] || 2; D.them(S, l, n); haYt(S.node, l, 1); log(`Xẻ được ${n} phần thịt ${l} (linh thực).`, 'g'); } else if (opt.daThu) { D.haDaThu(ten); D.them(S, '', 2); log('Xẻ được 2 phần thịt thú rừng.', 'g'); } }
     return r; }; }
-  const tonTam = i => { const ng = CF.tam[i] * (window.NHA && NHA.heTam ? NHA.heTam() : 1); if ((S.tam || 0) < ng) { log('Không đủ tinh lực để đi săn.', 'b'); return false; } S.tam -= ng; return true; };
+  const tonTam = i => { const ng = TH.tam(CF.tam[i] * (window.NHA && NHA.heTam ? NHA.heTam() : 1)); if ((S.tam || 0) < ng) { log('Không đủ tinh lực để đi săn.', 'b'); return false; } S.tam -= ng; return true; };
   D.sanNg = du => { DSO = null;
     const ds = D.conO(S.node).filter(c => !!c.du === !!du); if (!ds.length) { log(du ? 'Quanh đây không có thú dữ.' : 'Quanh đây không có thú nhỏ để săn.', 'b'); return false; }
     if (!tonTam(du ? 1 : 0)) return false;

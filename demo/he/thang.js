@@ -33,7 +33,10 @@
   TH.lich = n => { const i = idx(n), t = i % 12 + 1; return { nam: Math.floor(i / 12) + 1, thang: t, mua: MUA[Math.floor((t - 1) / 3)] }; };
   TH.tenLich = n => { const l = TH.lich(n); return `Năm ${l.nam} · tháng ${l.thang} (${l.mua})`; };
   const tMax = () => Math.max(1, mx('tam_luc'));
-  TH.chi = h => (h || 0) / CF.gioThang * tMax();                    // chi phí tinh lực của h giờ
+  // buff tinh lực = GIẢM tiêu hao, mỗi nguồn nhân riêng (người dùng chốt 2026-12-30), sàn 0,5 (tạm). Nguồn: cải mệnh / pháp bảo / nhánh (TRAN) và S.pv cũ
+  TH.heGiam = () => { let k = 1; if (window.TRAN && TRAN.tinh) { const r = TRAN.tinh('tam_luc'); for (const h in r.he) k *= 1 - r.he[h].duoc; k *= 1 - r.am; } k *= 1 - ((S.pv && S.pv.tam_luc) || 0); return Math.max(0.5, k); };
+  TH.tam = x => Math.round(x * TH.heGiam());                          // giá tinh lực ghi bằng số (thang 100) sau khi giảm
+  TH.chi = h => (h || 0) / CF.gioThang * tMax() * TH.heGiam();        // chi phí tinh lực của h giờ
   TH.du = h => TH.chi(h) <= S.tam + 1e-9;
   TH.nhan = h => Math.max(1, Math.round(TH.chi(h))) + ' tinh lực';
   TH.chuyenTam = ai => {
@@ -68,6 +71,7 @@
   // ---------- Sang tháng ----------
   // dư tinh lực → nội công, xảy ra đúng một lần mỗi lần qua ranh tháng (trong hook ngayQua bên dưới)
   TH.thangMoi = () => {
+    if (window.HT && HT.dam) HT.dam();
     const m = tMax(), con = Math.max(0, S.tam);   // tinh lực dư không tự tu nữa (2026-12-30): muốn tu thì bấm «Tu luyện» (ui/tu_luyen.js)
     S.tam = m; S.th_lap = null; try { TH._trongNpc = 1; TH.npcThang(); } catch (e) { console.error(e); } finally { TH._trongNpc = 0; } dongBo();
     log(`Sang ${TH.tenLich()}: ${con >= 1 ? `bỏ phí ${Math.round(con)}/${m} tinh lực; ` : ''}tinh lực hồi đầy.`, 'm');

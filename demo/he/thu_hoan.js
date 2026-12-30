@@ -14,7 +14,7 @@
     xao: 4, thu: 0.7, dan: 15, pha: 0.15,                          // xáo trộn mỗi tháng; thu còn lại; phe dân bớt hài lòng; khả năng một nơi bị phá mỗi khi thú thắng
     linh: 0.1, linhTran: 4, haoLinh: 0.03, doi: 4, tam: 2, chet: 0.05,   // lính theo nhân lực (số con cùng sức nấc 4); hao nhân lực khi thua; người có tên tối đa; ở trong ngần này cạnh; chết khi thua
     phi: 0.5, treoCon: 0.35, treoSo: 3, treoTon: 0.4, nguoi: 10, gap: 0.6,       // tiền một chuyến tiễu (× thu của nơi); thưởng một con (× T dải); số con mỗi lần treo; phần quỹ coi là mất (hạ được mới trả, dư thì hoàn); số NPC xét; tìm thấy đàn
-    rao: 0.5, raoThang: 3, raoTam: 60, hc: 1, hcXong: 4, thuoc: 1.2, btGiam: 3 };
+    rao: 0.5, raoThang: 3, raoTam: 45, hc: 1, hcXong: 4, thuoc: 1.2, btGiam: 3 };
   const NG = SKT.NGOAI, MA = 'BD-05', M5 = SKT.D.mau[MA], idx = () => TH.idx(), t = (k, b) => LOI.t('tho.' + k, b), kep = CN.kep, L = p => CN.L(p), dem = (k, n) => { THO.dem[k] = (THO.dem[k] || 0) + (n || 1); };
   const rb = (...a) => RNG.bam(['tho', window.NPC_SEED || 1, idx()].concat(a).join('|')), ngam = () => !!(window.TG && TG.ngam), tenNut = n => (NODE[n] || {}).ten || n, ten = k => (typeof FACT === 'function' && FACT(k)) || k;
   const song = p => p && !p.vo && !p.chet && !p.dead, ranh = p => song(p) && !(p.bt > 0) && !((p.giam || 0) > S.ngay) && p.sanT !== idx() && !(window.NKH && NKH.hoan && NKH.hoan(p));
@@ -123,7 +123,7 @@
   VIEC.dep_thu = () => { HDC.mo(() => {
     const n = S.node, e = THO.o(n), g = THO.gia(n), k = CSN.chu(n), tam = DSAN.CF.tam[2] * (window.NHA && NHA.heTam ? NHA.heTam() : 1); if (!e) return { tit: t('tit'), mo: '', rong: t('rong'), ds: [] };
     const met = !ddHP() ? t('yeu') : (S.tam || 0) < tam ? LOI.t('lao.het_luc') : '', ds = DSAN.ytO(n).map(l => ({ ten: t('danh', { loai: l }), phu: t(g ? 'danh_phu_thuong' : 'danh_phu', { nac: DSAN.nacYt(n, l), so: Math.floor(DSAN.dan()[n + '|' + l][0]), bac: g, tam: Math.round(tam) }), nut: t('danh_nut'), off: met, dong: true, run: () => { DSAN.sanYt(l); } }));
-    const co = (S.thuRao || {})[n] > idx(); ds.push({ ten: t('rao'), phu: t('rao_phu', { tam: CF.raoTam }), nut: t('rao_nut'), off: co ? t('rao_roi') : (S.tam || 0) < CF.raoTam ? LOI.t('lao.het_luc') : '', dong: true, run: () => { S.tam -= CF.raoTam; (S.thuRao || (S.thuRao = {}))[n] = idx() + CF.raoThang; e.tham.nc = e.tham.nc || 'rao'; if (k) (S.qh[k] || (S.qh[k] = { hc: 0, th: 0 })).hc += CF.hc * 2; dem('nc_rao'); log(t('rao_xong', { noi: tenNut(n) }), 'g'); } });
+    const co = (S.thuRao || {})[n] > idx(); ds.push({ ten: t('rao'), phu: t('rao_phu', { tam: TH.tam(CF.raoTam) }), nut: t('rao_nut'), off: co ? t('rao_roi') : (S.tam || 0) < TH.tam(CF.raoTam) ? LOI.t('lao.het_luc') : '', dong: true, run: () => { S.tam -= TH.tam(CF.raoTam); (S.thuRao || (S.thuRao = {}))[n] = idx() + CF.raoThang; e.tham.nc = e.tham.nc || 'rao'; if (k) (S.qh[k] || (S.qh[k] = { hc: 0, th: 0 })).hc += CF.hc * 2; dem('nc_rao'); log(t('rao_xong', { noi: tenNut(n) }), 'g'); } });
     const p = nan(), v = giaThuoc(); if (p) ds.push({ ten: t('thuoc', { ten: p.ten }), phu: t('thuoc_phu', { bac: v }), nut: t('thuoc_nut'), off: (S.tui[THUOC] || 0) > 0 ? '' : t('thuoc_het'), dong: true, run: () => { themVat(THUOC, -1); p.bac -= v; S.bac += v; p.bt = Math.max(0, p.bt - CF.btGiam); TP.tang(p, 3, 'giup'); dem('nc_thuoc'); log(t('thuoc_xong', { ten: p.ten, bac: v }), 'g'); } });
     return { tit: t('tit'), mo: t(e.treo && g ? 'mo_thuong' : 'mo', { noi: tenNut(n), the_luc: k ? ten(k) : '', bac: g }), ds };
   }); return 'sau'; };

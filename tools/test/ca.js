@@ -842,7 +842,7 @@ const CA = {
     napVao(search == null ? '?dd=1' : search, +i || 0);
     const CTU = G('CTU'), LOI = G('LOI'), chay = G('ddChay'), m0 = TG.chup(), dan = Object.keys(DATA.dia_diem).filter(n => NODE[n] && NODE[n].tier !== 'VY'), noiDau = S.node;
     const vao = (n, nac) => { TG.khoiPhuc(m0); S.ay = null; S.dang = null; S.node = n; S.dd = 'hub'; datNac(nac); S.th = { tien: {}, nac, moc: 0, mg: true }; S.dp.td = 0; S.tui = {}; S.bac = 5000; S.lamThue = null; S.thue = null; S.phongTu = null; S.viecThang = null; S.ct_thang = null; TUH.hut(); TUH.ngo(); S.tam = mx('tam_luc'); S.hp = mx('khi_huyet'); };
-    const tong = () => TUH.trang().ds.reduce((s, t) => s + (S.th.tien[t] || 0), 0), dv = () => (mx('tam_luc') - S.tam) / (TUH.CF.tam * mx('tam_luc')), b = () => TUH.tocBuoc(), gan = (a, c, e) => Math.abs(a - c) <= (e || 0.35);
+    const tong = () => TUH.trang().ds.reduce((s, t) => s + (S.th.tien[t] || 0), 0), dv = () => (mx('tam_luc') - S.tam) / (TUH.CF.tam * mx('tam_luc') * G('TH').heGiam()), b = () => TUH.tocBuoc(), gan = (a, c, e) => Math.abs(a - c) <= (e || 0.35);
     y('mọi cách tu có tên trong kho chữ', CTU.DS.every(c => LOI.co(c.ten)));
     y('môi trường đo có chạy phần đăng ký muộn (NPC mua vật, thuê phòng, chọn cách tu)', !!(CN.hd.th_an_vat && CN.hd.tu_phong && CN.hd.tu_cach));
     // tĩnh toạ cơ bản: nơi nào cũng có, ×0,6; từ nấc 8 nút cũ
@@ -1608,7 +1608,7 @@ const CA = {
     { ve(8); const l0 = TM.lg(), f0 = CHIEN.taNguoiChoi({}).cs; lay('r2a', 0, 2); const f1 = CHIEN.taNguoiChoi({}).cs, tm = CHIEN.CF.tm; y('Linh mẫn: Linh Giác +30 %, né và hội tâm tăng đúng phần Linh Giác thêm', gan(TM.lg(), l0 * 1.3, 0.06) && gan(f1.ne_tranh - f0.ne_tranh, l0 * 0.3 * tm.lgNe, 0.01) && gan(f1.hoi_tam - f0.hoi_tam, l0 * 0.3 * tm.lgHoiTam, 0.01), J([l0, TM.lg(), f1.ne_tranh - f0.ne_tranh])); lay('a06', 2, 1); const n = TRAN.tinh('ne_tranh'); y('… phần đó tính vào trần né tránh: cộng Lưu ảnh thì bị cắt ở 17 %', n.tong === 0.17 && n.he.cm.tho > 0.17, J(n)); }
     // tác dụng loại C
     { const L = [], thu = (ma, r, n, doc, s) => { ve(n); const a = doc(); lay(ma, 0, r); L.push([ma, +doc().toFixed(4), +(s(a)).toFixed(4)]); };
-      thu('c01', 1, 5, () => T.ngo(), a => a + 3); thu('c04', 1, 5, () => mx('tam_luc'), a => Math.round(a * 1.06)); thu('c08', 1, 5, () => MD.mi(), a => a + 5); thu('r4c', 4, 16, () => MD.mi(), a => Math.min(100, a + 6)); thu('r5c', 5, 19, () => T.ngo(), a => a + 4);
+      thu('c01', 1, 5, () => T.ngo(), a => a + 3); thu('c04', 1, 5, () => Math.round(TH.chi(24)), a => Math.round(a * 0.94)); thu('c08', 1, 5, () => MD.mi(), a => a + 5); thu('r4c', 4, 16, () => MD.mi(), a => Math.min(100, a + 6)); thu('r5c', 5, 19, () => T.ngo(), a => a + 4);
       const dan = CTC.BY ? Object.values(CTC.BY) : (DATA_HE.cong_thuc || []), cD = dan.find(c => c.nghe === 'dan' && !c.tu_chat_nghe_toi_thieu) || dan.find(c => c.nghe === 'dan'), cR = dan.find(c => c.nghe !== 'dan'); const ep = c => () => { S.tc.dan = S.tc.ren_duc = c.tu_chat_nghe_toi_thieu || 0; return CTC.pThanh(c); }; thu('c02', 1, 5, ep(cD), a => a + 0.08); thu('c03', 1, 5, ep(cR), a => a + 0.08); thu('c02', 1, 5, ep(cR), a => a);
       const kid = Object.values(KN.BY).find(k => k.loai === 'tam_phap').id; thu('c05', 1, 5, () => HT.tocHoc(kid), a => a * 1.15); thu('r1c', 1, 5, () => KN.thucHai().max, a => a * 1.06);
       thu('c07', 1, 5, () => { S.thuong = [{ bac: 'trong_thuong', het: S.ngay + 30 }]; return TT.gioTu(); }, a => a * 0.75); thu('c07', 1, 5, () => { S.thuong = []; TT.nang('thử'); return S.thuong[0].het - S.ngay; }, () => 23);

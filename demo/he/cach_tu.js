@@ -12,7 +12,7 @@
   const CF = { co_ban: D.co_ban, mon: D.mon, nacMax: D.nac_max, lanThang: 4 /* NPC: số lượt trả phí một tháng */, npcTB: 0.95 /* tốc độ NPC đang có ứng với cách tu hệ số này */, thayPhan: 0.1 /* phần tháng NPC dành nghe giảng */ };
   const CTU = window.CTU = { CF, dem: {} }, dem = k => { CTU.dem[k] = (CTU.dem[k] || 0) + 1; };
   const re = x => (x ? new RegExp(x) : null), DS = CTU.DS = D.cach.map(c => Object.assign({}, c, { noi: re(c.noi), tru: re(c.tru), npc: re(c.npc), ten: 'tu.' + c.id + '.ten' }));
-  const so = x => String(Math.round(x * 100) / 100).replace('.', ','), tim = k => DD_ACT.find(a => a.k === k), mot = CF1 => Math.max(1e-6, TH.chi(CF1) / (TUH.CF.tam * mx('tam_luc')));
+  const so = x => String(Math.round(x * 100) / 100).replace('.', ','), tim = k => DD_ACT.find(a => a.k === k), mot = CF1 => Math.max(1e-6, TH.chi(CF1) / TH.heGiam() / (TUH.CF.tam * mx('tam_luc')));
   const khopAct = (c, k) => c.act.some(a => (a.endsWith('*') ? k.startsWith(a.slice(0, -1)) : a === k));
   CTU.dung = ai => ((ai || S).nac || 1) <= CF.nacMax;
   const on = nut => ['T1', 'T2'].includes((NODE[nut] || {}).tier);   // thành lớn: nhà ở giữa phố thì ồn
