@@ -69,3 +69,26 @@ Tra thêm sau khi người dùng hỏi:
 
 - Đã sửa (ecda190d, aaa338e5): L1, L2, L3, L5, L6, L7, B1, B2, B10, nút «Thuê lô đất» ngoài cổng; B5, B9 hết vì bỏ nợ lò; B6 sửa nhãn giá trị nhà.
 - Còn mở: L4 (đói không tụt khí huyết, chưa kiểm luật), B3 (rèn so với làm thuê, đo lại vì rèn đã đổi), B4 và B11 (tu khi bỏ không), B7, B8, các mục giao diện ở §3.
+
+## 8. Đo rèn và tu (2026-12-30, thợ rèn đầu ván, chưa đổi số)
+
+**Tiền một tháng**
+
+| Cách kiếm | Tinh lực (tối đa 130) | Được |
+|---|---|---|
+| Làm thuê (một việc một tháng) | 39 | 30–35 bạc |
+| Rèn một món (vốn khoảng 9–11 bạc, bán 17) | 11 | lãi khoảng 6–8 bạc |
+| Rèn cả tháng (chợ khoáng chỉ đủ 1–2 món, tháng đầu 3) | 11–33 | lãi khoảng 8–25 bạc |
+
+Ăn cơm nhà và thuế: khoảng 9–11 bạc. B3 cũ (rèn lãi 55 mỗi mẻ) không còn; giờ rèn kém làm thuê.
+
+**Tu (thanh luyện thể, trần mỗi thanh 50 % ở bình cảnh đầu)**
+
+| Cách | Tinh lực | Tiến |
+|---|---|---|
+| Không làm gì, «Sang tháng» | 130 dư tự đổi | khoảng 48 mỗi tháng (chuyên tâm 60 %) |
+| Bấm «Tĩnh toạ» 10 lần | 117 | 50 (chạm trần; tính ra khoảng 56) |
+
+Ba tháng bỏ không là ba thanh chạm 50 %. Nút tu hiện gần như không hơn gì bấm «Sang tháng».
+
+**Đang chờ chốt:** nút «Tu luyện» riêng (người dùng nêu 2026-12-30), giá rèn / trữ lượng khoáng.
