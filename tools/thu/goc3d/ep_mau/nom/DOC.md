@@ -10,3 +10,4 @@ Các script chạy trong thư mục nháp bằng `chay.mjs`; đường dẫn e2,
 - Kênh `ph`, `pn` (mặt kiếm) phải mở khi ép; thiếu nó cẳng tay lệch tới 58° để bù cho kiếm.
 - Chỗ tay đổi hướng gần trục thì ép dày từng khung, đừng để nội suy mốc thưa.
 - Đoạn thu về thế thủ: tay không cầm kiếm và thân KHÔNG ép từng khung (khuỷu nhảy nghiệm khi tay vòng từ sau hông ra trước, thành cú giật). Chỉ đặt mốc đầu, mốc cuối cho nội suy một mạch. Xem gia tốc từng khớp, cả tay phụ, trước khi gửi.
+- Đo giật phải gồm GÓC QUAY từng xương mỗi khung (`xoan.js`), không chỉ vị trí khớp: khuỷu trái bật 31° ở 0,43 s mà đo vị trí bỏ sót. Phóng to từng khung cả hai tay suốt đòn, không chỉ đoạn nghi.
