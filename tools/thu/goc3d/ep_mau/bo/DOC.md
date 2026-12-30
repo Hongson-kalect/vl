@@ -18,3 +18,4 @@
 - Ảnh mẫu `thu_tran_3d/nan/mau_<id>.jpg` không commit (cắt từ clip).
 - `thu_nan.js`: tự thử bộ giải. `day.js`: đo xoắn một đòn + ảnh có dây. `day_het.js` (DOAN 0..3): quét mọi đòn.
 - Dây tay chân nối thẳng qua các khớp (theo nét người dùng vẽ), gai chỉ về cùi chỏ, đầu gối để thấy vặn; sống lưng vẫn dán trên da. Kênh `xr` `xl` = vặn thêm cẳng tay phải, trái (độ). Thanh Xoắn và bảng Xoắn chỉnh theo khớp (`XOAN` trong `goc_nan.js`); mũi tên ba trục đỏ x, xanh lá y, xanh dương z.
+- Mốc dáng (2026-12-30): bàn nắn chia đòn thành khoảng 9 mốc (`chonMoc`: hai đầu, lúc chạm, rồi khung bị đoán sai nhiều nhất). `sua` giờ là danh sách mốc `{i, k, h}`, mốc chưa sửa thì rỗng; `khungSua` nối phần chênh giữa các mốc (nội suy giữ đơn điệu), không còn bán kính `r`. «Các mốc sau», «Cả đòn» dùng `themSua` (xoay chỗ sửa theo thân), chừa hai thế thủ đầu, cuối.
