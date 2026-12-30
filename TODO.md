@@ -1798,3 +1798,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Kiểm xương khớp hai thân 3D (tools/thu/goc3d/kiem_xuong): vai, khuỷu, gối, hông đúng chỗ; hỏng cổ chân, gối/khuỷu bẹp khi gập sâu, cổ tay côn/thương, háng khi ngồi khoanh; chưa sửa.
 - [x] Chân dung liền khối: tách nền lại bằng mặt nạ nền xanh (xanh.py + tach.py), sạch khe tay/nách; khung chân dung một cỡ cho mọi người, sửa nu00/nu01 dò đầu sai.
 - [x] Sửa: trong nhà bấm «Tương tác» với người ngoài phố không có gì xảy ra (gd_pho.js gap).
+- [x] Sửa khung hai thân 3D (thu_tran_3d/goc_khop.js): dời cổ chân, xương phụ gối và khuỷu, đáy chậu bám hông; 299 động tác không hở chân. Còn cổ tay côn, thương.
