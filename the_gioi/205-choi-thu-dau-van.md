@@ -64,3 +64,8 @@ Tra thêm sau khi người dùng hỏi:
 2. Làm rõ đầu ván: B1, B2, B5, B7 (lò rèn đúng là lò của mình, nợ nhìn thấy được).
 3. Chốt số rồi mới sửa: B3 (rèn so với làm thuê), B4 (tu khi bỏ không), L4 (đói).
 4. Sau đó mới quay lại gia tộc (X2 trong đặc tả 204).
+
+## 7. Tình trạng (2026-12-30)
+
+- Đã sửa (ecda190d, aaa338e5): L1, L2, L3, L5, L6, L7, B1, B2, B10, nút «Thuê lô đất» ngoài cổng; B5, B9 hết vì bỏ nợ lò; B6 sửa nhãn giá trị nhà.
+- Còn mở: L4 (đói không tụt khí huyết, chưa kiểm luật), B3 (rèn so với làm thuê, đo lại vì rèn đã đổi), B4 và B11 (tu khi bỏ không), B7, B8, các mục giao diện ở §3.
