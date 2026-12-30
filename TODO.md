@@ -1779,3 +1779,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-30: địa chỉ mặc định là bản Đại Dực (bản đồ ô); bản 7 nước ở ?dd=0; bộ kiểm không ghi dd vẫn chạy 7 nước.
 - 2026-12-30: soát hình ghép: ảnh cả người cắt cùng mức 1098, gỡ áo tn06 tn14 tn25. Còn: dáng đơn điệu, mặt nam một khuôn, hai nét vẽ (chờ chốt).
 - 2026-12-30: vẽ thử 6 dáng mới ở tools/anh/figure_lib/dang_thu (chưa áp vào game). Chốt của người dùng: ghép mặt thì dáng phải đầu chính diện; dáng đầu nghiêng chỉ ghép với bộ mặt nghiêng tương ứng (mẫu 3 đang là loại nghiêng).
+- 2026-12-30: bộ dáng vẽ thử chỉ giữ form trẻ (10 mẫu, tools/anh/figure_lib/dang_thu/tre); các độ tuổi, tạng người khác (lão, trung niên, vạm vỡ) làm sau.
