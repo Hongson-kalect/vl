@@ -51,19 +51,13 @@
   const bc = tim('cs_bao_cat'); if (bc) { const ok0 = bc.ok; bc.ok = d => ok0(d) || ddRe(d, /dien_vo_truong/); }
 
   // ---------- gắn vào hành động có sẵn ----------
-  let chan = 0, bat = 0, dao = 0, tran = 0, trongThang = 0;
+  let chan = 0, bat = 0, dao = 0, tran = 0;
   // luyen / tap / hoc đi qua DP.hanhDong: chặn phần tu vi cũ, giữ hệ số đúng đạo và hợp nơi chốn
   const cong0 = DP.cong; DP.cong = function (buoi) {
     if (chan) { bat = 1; return 0; }
-    if (trongThang && CTU.dung() && buoi > 0) {   // tinh lực dư: không hơn tĩnh toạ cơ bản
-      TUH.ngo();   // cộng ngộ tính của đại cảnh giới mới trước khi tính
-      const c = DP.can(S.nac + 1), n = TUH.trang().ds.length, cu = buoi * TH.CF.gioTu * DP.tuBuoi(S.nac, S) * DP.hsNgo(S.ngo) / c * 100 * n, lim = TUH.tocBuoc() * CF.co_ban * TH.chuyenTam(S) * (S.tam / (TUH.CF.tam * mx('tam_luc')));
-      if (isFinite(cu) && cu > lim && cu > 0) return cong0.call(this, buoi * lim / cu);
-    }
     return cong0.apply(this, arguments);
   };
   const ghi0 = DP.ghi; DP.ghi = function () { const r = ghi0.apply(this, arguments); if (chan && r) dao = 1; return r; };
-  const tm0 = TH.thangMoi; TH.thangMoi = function () { trongThang = 1; const cu = TH.npcThang; TH.npcThang = function () { trongThang = 0; return cu.apply(this, arguments); }; try { return tm0.apply(this, arguments); } finally { trongThang = 0; TH.npcThang = cu; } };
   const hd0 = DP.hanhDong; DP.hanhDong = function (k, d) {
     if (!CTU.dung() || !['luyen', 'tap', 'hoc'].includes(k)) return hd0.apply(this, arguments);
     chan = 1; bat = dao = 0; let r; try { r = hd0.apply(this, arguments); } finally { chan = 0; }

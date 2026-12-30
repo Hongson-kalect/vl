@@ -10,7 +10,7 @@
   const hang = E('qc-hang'), to = E('qc-to'), ten = E('qc-ten'), sach = E('qc-sach');
   // hàng dưới: các mục thường trực; hàng trên: hành động và nút đặc biệt (người dùng 2026-12-27)
   hang.innerHTML = nut('kn', 'cong_phap', 'Công pháp') + nut('cg', 'tu_hanh', 'Cảnh giới') + nut('tui', 'tui_do', 'Túi đồ') + nut('mp', 'thien_co', 'Hệ thống') + nut('thang', 'thang', 'Sang tháng');
-  to.innerHTML = nut('hd', 'quyen', 'Hành động');
+  to.innerHTML = nut('tu', 'tu_hanh', 'Tu luyện') + nut('hd', 'quyen', 'Hành động');
   sach.innerHTML = nut('nk', 'nhat_ky', 'Nhật ký');
   hang.onclick = to.onclick = e => {
     const b = e.target.closest('[data-qc]'); if (!b) return; const k = b.dataset.qc;
@@ -18,6 +18,7 @@
       e.stopPropagation(); U.el.hd.click(); const pop = document.getElementById('u-pop');     // danh sách hành động nổi ngay trên hàng nút
       if (pop && pop.classList.contains('mo')) { pop.style.left = (kh.clientWidth - pop.offsetWidth - 10) + 'px'; pop.style.top = Math.max(8, kh.clientHeight - pop.offsetHeight - hang.offsetHeight - to.offsetHeight - 20) + 'px'; }
     }
+    else if (k === 'tu') { if (!S.dang && window.TULUYEN) TULUYEN.mo(); }
     else if (k === 'thang') { if (!S.dang) NUTHD.sangThang(); }
     else if (k === 'cg') { U.st.tabHs = 'canh_gioi'; U.st.cgXem = ''; U.mo('hs'); }
     else U.mo(k);

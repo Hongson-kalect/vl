@@ -68,11 +68,9 @@
   // ---------- Sang tháng ----------
   // dư tinh lực → nội công, xảy ra đúng một lần mỗi lần qua ranh tháng (trong hook ngayQua bên dưới)
   TH.thangMoi = () => {
-    const m = tMax(), con = Math.max(0, S.tam), gio = con / m * CF.gioThang; let tv = 0;
-    const ct = TH.chuyenTam(S);
-    if (gio > 0 && !S.chet) { TH._lap = 1; TH._theoGio = 1; try { tv = DP.cong(gio / DP.CF.gioBuoi * CF.duTu * ct); } catch (e) { console.error(e); } finally { TH._theoGio = 0; } }
+    const m = tMax(), con = Math.max(0, S.tam);   // tinh lực dư không tự tu nữa (2026-12-30): muốn tu thì bấm «Tu luyện» (ui/tu_luyen.js)
     S.tam = m; S.th_lap = null; try { TH._trongNpc = 1; TH.npcThang(); } catch (e) { console.error(e); } finally { TH._trongNpc = 0; } dongBo();
-    log(`Sang ${TH.tenLich()}: tinh lực dư ${Math.round(con)}/${m}${tv > 0 ? ` hoá nội công +${Math.round(tv)} (chuyên tâm ${Math.round(ct * 100)}%)` : ''}; tinh lực hồi đầy.`, 'm');
+    log(`Sang ${TH.tenLich()}: ${con >= 1 ? `bỏ phí ${Math.round(con)}/${m} tinh lực; ` : ''}tinh lực hồi đầy.`, 'm');
   };
   // Sang tháng = đi tới RANH THÁNG KẾ (không cố định 30 ngày), từng ngày một; dừng giữa chừng khi có người tìm tới / sự kiện / chết
   // (truy sát, thích khách: kẻ tới trong tháng thì người chơi phải xử lý ngay, rồi Sang tháng tiếp phần còn lại).
@@ -151,5 +149,5 @@
   const cong0 = DP.cong; DP.cong = function (buoi) { if (S.ngo == null && window.AY && AY.bom) AY.bom(); return cong0.call(this, buoi * (TH._lap || 1) * (TH._theoGio ? CF.gioTu : 1)); };
   const hd0 = DP.hanhDong; DP.hanhDong = function () { TH._theoGio = 1; try { return hd0.apply(this, arguments); } finally { TH._theoGio = 0; } };
   // hành động nghỉ → Sang tháng
-  const an = DD_ACT.find(x => x.k === 'nghi'); if (an) { an.label = 'Sang tháng (nghỉ)'; an.tip = 'Tinh lực dư hoá nội công, tinh lực hồi đầy; có thể gặp cơ duyên'; an.run = () => nghi(1); }
+  const an = DD_ACT.find(x => x.k === 'nghi'); if (an) { an.label = 'Sang tháng (nghỉ)'; an.tip = 'Tinh lực hồi đầy (phần chưa dùng bỏ đi); có thể gặp cơ duyên'; an.run = () => nghi(1); }
 })();

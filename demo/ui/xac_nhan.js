@@ -3,14 +3,14 @@
    Kết quả = bạc, tinh lực, đồ đổi trước và sau cộng các dòng nhật ký mới. */
 (function () {
   if (!window.UI_MOI || !window.UI || !document.documentElement.classList.contains('gd') || /[?&]bot=/.test(location.search)) return;
-  const CF = { giaTu: 100, phan: 0.2, tamCon: 0.5 };   // tạm: hỏi khi giá ≥ 100 bạc hoặc ≥ 20 % số bạc đang có; sang tháng khi còn ≥ nửa tinh lực
+  const CF = { giaTu: 100, phan: 0.2 };   // tạm: hỏi khi giá ≥ 100 bạc hoặc ≥ 20 % số bạc đang có; sang tháng thì lần nào cũng hỏi
   // việc khó rút lại: cho nghỉ người làm, phá quan, tẩy cốt, góp vốn, gửi / rút tiền, bán vật quý, cho hộ vệ nghỉ
   const HE_TRONG = '[data-nha^="thoi:"],[data-nha^="mua:"],[data-nha^="ban:"],[data-pq],[data-tht="pq"],[data-tt],[data-von],[data-ttr],[data-vq="ban"],[data-hv]';
   const chu = b => (b.textContent || '').replace(/\s+/g, ' ').trim();
   const giaCua = t => { if (/\+\s*\d/.test(t) || /^Bán/.test(t)) return 0; const m = t.match(/(\d[\d.]*)\s*bạc/); return m ? +m[1].replace(/\./g, '') : 0; };
   function cauHoi(b) {
     const t = chu(b);
-    if (/^Sang tháng/.test(t) && window.mx && S.tam >= mx('tam_luc') * CF.tamCon) return 'Còn ' + Math.floor(S.tam) + ' tinh lực chưa dùng. Sang tháng luôn?';
+    if (/^Sang tháng|\(sang tháng\)/.test(t)) return S.tam >= 1 ? 'Còn ' + Math.floor(S.tam) + ' tinh lực chưa dùng, sang tháng là mất. Sang tháng?' : 'Sang tháng?';
     const g = giaCua(t);
     const dong = b.closest('.tb-nguoi,.nha-ng,.o3,.row'), n = dong && dong.querySelector('span,b'), ten = n && !n.contains(b) && n.textContent.trim() ? n.textContent.trim() + ': ' : '';
     if (g && (g >= CF.giaTu || g >= S.bac * CF.phan)) return ten + t + '? (đang có ' + S.bac + ' bạc)';

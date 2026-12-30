@@ -92,3 +92,5 @@ Tra thêm sau khi người dùng hỏi:
 Ba tháng bỏ không là ba thanh chạm 50 %. Nút tu hiện gần như không hơn gì bấm «Sang tháng».
 
 **Đang chờ chốt:** nút «Tu luyện» riêng (người dùng nêu 2026-12-30), giá rèn / trữ lượng khoáng.
+
+**Đã chốt và làm (2026-12-30):** nút «Tu luyện» kéo lượng tinh lực, hỏi khi sang tháng, bỏ tự tu, tu còn 1/3, tinh lực cố định 100. Giá rèn chưa chốt.

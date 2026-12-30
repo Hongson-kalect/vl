@@ -317,3 +317,17 @@ Cách chạy: cảnh `pha_quan` ở `demo/thu.html`. Chỉ có ở giao diện m
 | Nạp lại ván giữa lúc bảng phá quan đang chờ | màn hiện lại, không phạt | ⬜ |
 
 Chưa làm: hình ngồi đổi theo trang phục; 
+
+## Nút «Tu luyện», bỏ tự tu (2026-12-30)
+
+Cảnh thử: `demo/thu.html` → «Nút Tu luyện…».
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Bấm «Tu luyện», chọn thanh, kéo, xác nhận | tốn đúng số tinh lực đã kéo, thanh tăng đúng số ghi trước; bỏ cả 100 đầu ván được khoảng 19 % | ✅ trình duyệt (40 tinh lực → +7,5 %) |
+| «Sang tháng» | lần nào cũng hỏi; «Thôi» thì không qua tháng; còn tinh lực thì báo sẽ mất | ✅ trình duyệt (nút góc dưới) |
+| Sang tháng khi còn tinh lực | không thanh nào tăng | ✅ |
+| Tu tới ngưỡng 50 % | khoảng 3 tháng một thanh (trước 1 tháng); thanh tới ngưỡng thì bảng báo phải vượt ngưỡng | ✅ 9 tháng đầy ba thanh |
+| Thanh kẹt bình cảnh | bảng ghi phần bình cảnh mài thêm | ⬜ |
+| Tinh lực tối đa | luôn 100 ở mọi nấc | ◐ đầu ván |
+| Màn điện thoại | bảng không tràn | ⬜ |

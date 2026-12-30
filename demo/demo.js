@@ -12,7 +12,7 @@ const STATN = { khi_huyet: 'Khí huyết', noi_cong: 'Nội công', the_luc: 'Th
 const KHO = { de: 0.6, vua: 1.0, kho: 1.4, rat_kho: 1.9 };
 const dai = n => n <= 4 ? 1 : n <= 7 ? 2 : n <= 11 ? 3 : n <= 15 ? 4 : 5;
 const S = { ngay: 1, nac: 9, mult: 1, node: 'NODE_01', bac: 300, tui: { 'Thuốc cầm máu': 3, 'Rượu Thuốc': 1 }, dau_an: [], tag: [], qh: {}, ch: {}, buff: [], thuong: [], pv: {}, su_kien: {}, khoa: {}, cd: {}, thanh_vien: {}, phe: null, log: [], tin: [], viec: [], npc: null, npcMsg: '', chan: null, dang: null, hp: 0, nc: 0, tl: 0, tam: 0, khi_van: 55, trang_thai_tg: [], tab: 'dau_an' };
-function mx(k) { if (window.NV) return NV.max(k); const n = S.nac; const base = { khi_huyet: 200 + 90 * n, noi_cong: 100 + 40 * n, the_luc: 100 + 6 * n, tam_luc: 80 + 25 * n }[k]; return Math.round(base * (1 + (S.pv[k] || 0))); }
+function mx(k) { if (window.NV) return NV.max(k); const n = S.nac; if (k === 'tam_luc') return 100; const base = { khi_huyet: 200 + 90 * n, noi_cong: 100 + 40 * n, the_luc: 100 + 6 * n, tam_luc: 100 }[k]; return Math.round(base * (1 + (S.pv[k] || 0))); }
 function mod() { let m = S.tag.includes('an_than') ? 0.8 : 1; m *= window.TT ? TT.heSo() : 1; S.buff.forEach(b => { if (b.ti_le < 0) m *= 1 + b.ti_le; }); return m; }
 function atk() { return (window.NV ? NV.chiSo().tan_cong : (20 + 12 * S.nac) * (1 + (S.pv.tan_cong || 0))) * mod() * (1 + buffOf('tan_cong')); }
 function def() { return (window.NV ? NV.chiSo().phong_ngu : (10 + 8 * S.nac) * (1 + (S.pv.phong_ngu || 0))) * mod() * (1 + buffOf('phong_ngu')); }

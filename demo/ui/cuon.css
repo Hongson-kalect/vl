@@ -600,3 +600,11 @@ html.gd #u-ngan .nv-hinh::before{opacity:.2}
 #u-xn ul{list-style:none;margin:8px 0 0;padding:0}#u-xn li{display:flex;justify-content:space-between;gap:12px;padding:3px 6px;border-bottom:1px solid #8a744233}
 #u-xn .them{color:#2f6b2a}#u-xn .bot{color:#9a2f1e}
 #u-xn .xn-nut{display:flex;gap:10px;justify-content:center;margin-top:12px}#u-xn .xn-nut button{min-width:96px}
+
+/* bảng «Tu luyện» (ui/tu_luyen.js): cùng dáng bảng xác nhận */
+#u-tu{position:fixed;inset:0;z-index:8990;display:flex;align-items:center;justify-content:center;background:#0009}
+#u-tu .xn-bang{width:min(380px,90%);max-height:84vh;overflow:auto;box-sizing:border-box;padding:16px 20px;text-align:center;color:#241a10;background:url(da/giay.webp);box-shadow:0 0 0 3px #2a1a10,0 0 0 6px #c9a24e,0 16px 40px #000c}
+#u-tu h4{margin:0 0 10px;font-size:17px}#u-tu .tu-thanh{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#u-tu .tu-thanh small{display:block;font-size:11px;opacity:.75}
+#u-tu input[type=range]{width:100%;margin:14px 0 4px;accent-color:#8a2416}
+#u-tu .xn-nut{display:flex;justify-content:center;gap:10px;margin-top:10px}

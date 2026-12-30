@@ -41,8 +41,8 @@
     // tối đa thanh (thay mx cũ)
     // G2.7e T2: Đại Viên Mãn (nấc cuối đại cảnh giới, tu vi đầy) mạnh hơn 10% — khí huyết, tấn công, phòng ngự
     gocTa() { const g = NV.goc(S.nac), v = window.DP && DP.hsVM ? DP.hsVM(S) : 1; if (v !== 1) ['khi_huyet', 'tan_cong', 'phong_ngu'].forEach(k => g[k] *= v); return g; },
-    // 105 §2: tinh lực (khoá 'tam_luc') tách khỏi thức hải, giữ 80 + 25·nấc, không ăn phần cộng thức hải; thức hải lấy theo KN.xep
-    max(k) { if (k === 'tam_luc') return Math.round((80 + 25 * S.nac) * (1 + ((S.pv && S.pv.tam_luc) || 0) + tr('tam_luc'))); if (k === 'thuc_hai' && window.KN) return KN.thucHai().max; const g = NV.gocTa(), c = NV.cong(); return Math.round((g[k] || 0) * (1 + (c[k] || 0) + (S.pv[k] || 0) + tr(k))); },
+    // tinh lực (khoá 'tam_luc') tách khỏi thức hải, CỐ ĐỊNH 100 (người dùng chốt 2026-12-30: tinh lực tăng theo nấc là đặc tả cũ); thức hải lấy theo KN.xep
+    max(k) { if (k === 'tam_luc') return 100; if (k === 'thuc_hai' && window.KN) return KN.thucHai().max; const g = NV.gocTa(), c = NV.cong(); return Math.round((g[k] || 0) * (1 + (c[k] || 0) + (S.pv[k] || 0) + tr(k))); },
     toc() { return NV.gocTa().toc_do * (1 + (NV.cong().toc_do || 0) + (S.pv.toc_do || 0) + tr('toc_do')); },
     // chỉ số chiến đấu đầy đủ (đã nhân thể lực/tâm lực, chưa nhân thương thế/buff — atk()/def() làm việc đó)
     chiSo() {

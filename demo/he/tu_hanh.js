@@ -10,7 +10,7 @@
   // nguyên liệu không dùng thẳng: phải luyện thành đan (dan_tu.js). Bảng vật theo thanh ghi nguyên liệu, ở đây đổi sang tên đan. Tắt: ?dtu=0
   const DAN_TU = /[?&]dtu=0(&|$)/.test(location.search) ? {} : VTH.dan || {}, danCua = ten => (DAN_TU[ten] || [ten])[0], GOC = {}; for (const k in DAN_TU) GOC[DAN_TU[k][0]] = k;
   const CF = {
-    buoc: 10,   // % tiến mỗi lần bấm
+    buoc: 10 / 3,   // % tiến mỗi lần bấm (2026-12-30: còn 1/3 mức 10 cũ, người dùng chốt khi bỏ tự tu lúc sang tháng)
     tam: 0.1,   // tốn 10 % tâm lực tối đa mỗi lần bấm
     // [nấc tới, { thanh: tư chất quyết bình cảnh }] — đường võ giả; đường tu khác sau này khai bảng riêng
     // can_bi bì nhục · can_gan gân cốt · can_huyet khí huyết · can_kinh kinh mạch · ngo ngộ tính · còn lại = tư chất năm hành
@@ -311,6 +311,27 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     hut(); const o = tien(), ra = {}, con = t => Math.max(0, gioiHan(t) - (o[t] || 0));
     dsThanh().filter(t => con(t) > 0).sort((a, b) => (b === S.th.chu) - (a === S.th.chu) || (o[a] || 0) - (o[b] || 0)).forEach(t => { const x = Math.round(Math.min(d, con(t)) * 10) / 10; if (x > 0) { o[t] = Math.round(((o[t] || 0) + x) * 10) / 10; d -= x; ra[t] = x; } });
     if (Object.keys(ra).length) sauTien(); return ra;
+  };
+  // tu một thanh bằng lượng tinh lực tự chọn (ui/tu_luyen.js); chiTinh = true: chỉ tính, không đổi gì.
+  // trả { dung: tinh lực thật sự tốn, tang: % thanh, bc: % bình cảnh mài thêm }
+  TUH.tuDon = function (ten, tam, chiTinh) {
+    hut(); const ra = { dung: 0, tang: 0, bc: 0 }; if (dsThanh().indexOf(ten) < 0) return ra;
+    const o = tien(), cu = o[ten] || 0, mot = CF.tam * mx('tam_luc'), r1 = x => Math.round(x * 10) / 10;
+    tam = Math.max(0, Math.min(tam, S.tam));
+    if (cu >= nguong() || !tam) return ra;
+    if (cu > TUH.binhCanh(ten) - 0.5) {   // đang kẹt bình cảnh: mài
+      ra.dung = tam; ra.bc = TUH.tocMai(TUH.binhCanhGoc(ten)) * CF.tam * (1 + (window.TRAN ? TRAN.cua('mai') : 0)) * tam / mot;
+      if (chiTinh) return ra;
+      const m = S.th.mai || (S.th.mai = {}); m[ten] = (m[ten] || 0) + ra.bc; S.tam -= tam;
+      o[ten] = Math.max(cu, Math.min(nguong(), TUH.binhCanh(ten)));
+      log('Mài bình cảnh «' + ten + '»: giờ ' + TUH.binhCanh(ten) + ' %.', 'g'); sauTien(); return ra;
+    }
+    const tac = /Mạch|Nhâm/.test(ten) && S.tac_nghen && S.tac_nghen.ngay > 0 ? 0.5 : 1;
+    const toc = TUH.tocBuoc() * (window.CTU && CTU.dung() ? CTU.CF.co_ban : 1) * tac, con = gioiHan(ten) - cu;
+    ra.dung = Math.min(tam, con / toc * mot); ra.tang = r1(Math.min(con, toc * ra.dung / mot));
+    if (chiTinh || ra.dung <= 0) return ra;
+    S.tam = Math.max(0, S.tam - ra.dung); o[ten] = Math.min(gioiHan(ten), r1(cu + ra.tang));
+    log('Tu «' + ten + '»: +' + ra.tang + ' %.', 'g'); sauTien(); return ra;
   };
   TUH.bam = function (ten) {
     hut();
