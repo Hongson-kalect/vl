@@ -6,7 +6,7 @@ const G=new Set(['chanR','chanL']),D=['tayL','khuyuL','vaiL','co','hong','chanR'
 const thu=(ten,o0,opt,dd)=>{N.dat(o0);const a=Object.fromEntries(D.map(k=>[k,N.P(k)]));if(opt.keo&&dd)opt.dich=N.P(opt.keo).add(new T.Vector3(...dd));const t=performance.now(),r=N.giai(o0,opt),ms=performance.now()-t;L.push(ten+' | '+ms.toFixed(0)+'ms | '+(opt.dich?'con cach '+(N.P(opt.keo).distanceTo(opt.dich)*100).toFixed(1)+'cm | ':'')+D.map(k=>k+' '+(N.P(k).distanceTo(a[k])*100).toFixed(1)).join(' ')+' | vuot '+(Object.entries(r.K).filter(([k,v])=>v.vuot>1).map(([k,v])=>k+v.x.toFixed(0)).join(' ')||'khong'));return r};
 thu('tay trai +5cm',o,{keo:'tayL',ghim:G},[0,.05,0]);thu('tay trai +25cm truoc',o,{keo:'tayL',ghim:G,vong:10},[0,0,.25]);thu('tay trai +60cm truoc',o,{keo:'tayL',ghim:G,vong:14},[0,0,.6]);
 thu('hong len 15, ghim ca hai tay',o,{keo:'hong',ghim:new Set([...G,'tayL','tayR']),vong:10},[0,.15,0]);thu('hong len 60 chan ghim',o,{keo:'hong',ghim:G,vong:14},[0,.6,0]);thu('khuyu trai ra sau 30',o,{keo:'khuyuL',ghim:G,vong:12},[0,.1,-.3]);thu('chan sau toi truoc 20',o,{keo:'chanL',ghim:G,vong:10},[0,.05,.2]);
-thu('xoay nguc +40',o,{datK:{ny:o.ny+40},ghim:G,vong:10});const g=thu('go xoan',o,{keo:'go',ghim:G,vong:14});
+thu('xoay nguc +40',o,{xoan:{eo:20},ghim:G,vong:10});const g=thu('go xoan',o,{keo:'go',ghim:G,vong:14});
 N.dat(o);L.push('truoc go: '+Object.entries(doKhop(n)).filter(([k,v])=>v.vuot>1).map(([k,v])=>k+v.x.toFixed(0)).join(' '));
 const S=[lapSua(o,g.o,36,8)];N.dat(g.o);const p1=D.map(k=>N.P(k));N.dat(khungSua(C,S,36));L.push('luu roi doc lai lech mm '+Math.max(...D.map((k,j)=>p1[j].distanceTo(N.P(k))*1000)).toFixed(1));
 return{anh:{},so:{txt:L.join('\n')}};

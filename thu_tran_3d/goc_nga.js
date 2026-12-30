@@ -10,7 +10,7 @@ const eul = (a, b, c) => Q().setFromEuler(new THREE.Euler(a * RAD, b * RAD, c * 
 const SS = ['Left', 'Right'], CLIP = {}; await Promise.all(['ual_van', 'ual_day'].map(async k => { CLIP[k] = await (await fetch(`dong_that/${k}.json`)).json(); }));
 // thế đứng thủ, trùng khung đầu của mọi đòn trong goc_2d.js
 export const DUNG = { x: 0, y: .77, z: 0, hp: 6.5, np: 11, dp: 3, hy: 12, ny: 8, dw: 1, hr: 0, nr: 0, dr: 0, dq: 0, rz: .385, ry: 0, rx: -.14, rp: 0, ra: -8, rw: 0, rd: 90, rg: 20, lz: -.355, ly: 0, lx: .14, lp: 0, la: 48, lw: 0, ld: 90, lg: 20,
-  u: 102, v: 30, ux: -.26, vx: .06, goc: 72, ph: 0, b: 100.5, f: 28.7, bx: .358, fx: -.37, nam: 0, om: 0, qg: 0, nt: .25, pn: .3, nu: 0, ro: 0, lo: 0, cu: 0, nm: 0 };
+  u: 102, v: 30, ux: -.26, vx: .06, goc: 72, ph: 0, b: 100.5, f: 28.7, bx: .358, fx: -.37, nam: 0, om: 0, qg: 0, nt: .25, pn: .3, nu: 0, xr: 0, xl: 0, ro: 0, lo: 0, cu: 0, nm: 0 };
 const dungO = (z, o = {}) => ({ ...DUNG, z, rz: z + DUNG.rz, lz: z + DUNG.lz, ...o });   // thế thủ ở chỗ khác
 // nằm sấp, hông ở z
 const SAP = z => ({ x: 0, z, y: -.05, hp: 90, np: 90, dp: 78, hy: 0, ny: 0, dw: 0, hr: 0, nr: 0, dr: 0, dq: 50, rz: z - .97, ry: .05, rx: -.15, rp: 122, ra: -10, lz: z - .93, ly: .05, lx: .17, lp: 122, la: 14, rw: 0, lw: 0, u: 5, ux: -.80, v: -4, vx: .1, goc: 50, ph: 1, b: 8, bx: .82, f: -4, fx: -.25, nam: 1 });
@@ -176,6 +176,7 @@ export function khungKenh(C, t, B, lan, da) {   // C: đường cong từng kên
     r.chan[s] = { p, goi, yaw: a * RAD, chuc: pit * RAD, F, Ft: F.clone().multiply(eul(-kep(pit, 0, 55) * (1 - w) * (pit < 75 ? 1 : .4), 0, 0)), theo: w }; }
   const v = g('v', TRE.cang), ph0 = g('ph', TRE.kiem), ph = em(Math.abs(ph0)); r.tay.Right = { u: tia(g('u', TRE.bap), g('ux')), v: tia(v, g('vx')), l: V3(0, 0, 1), song: tia(v - 90, 0).lerp(ph0 < 0 ? V3(1, g('pn'), 0) : V3(-1, .15, 0), ph).normalize(), goc: g('goc', TRE.kiem), vong: true };
   r.tay.Left = { u: tia(g('b', TRE.bap), g('bx')), v: tia(g('f', TRE.cang), g('fx')), l: lan ? V3(-.8, -.4, .2).applyAxisAngle(V3(1, 0, 0), (g('np', TRE.cang) - 11) * RAD) : V3(-.8, -.4, .2).lerp(V3(0, -1, 0), g('nam')) };
+  r.tay.Right.them = C.xr ? g('xr') * RAD : 0; r.tay.Left.them = C.xl ? g('xl') * RAD : 0;   // xr xl: vặn thêm cẳng tay (độ), bàn nắn dáng dùng
   r.longR = V3(.8, -.3, .1); r.mo = da ? g('nm') : 0; if (da) { const w = em((.85 - V3(0, 1, 0).applyQuaternion(r.qn).y) / .6); r.tay.Left.l = V3(-.8, -.4, .2); const up = Math.max(g('nam'), em((cu - 100) / 70)); const H = V3(0, 1, 0).applyQuaternion(r.qn).setY(0); if (H.length() > .01) H.normalize(); for (const [l, v0] of [[r.tay.Left.l, r.tay.Left.v], [r.longR, r.tay.Right.v]]) { if (w > 0 && !cu) l.lerp(l.clone().applyQuaternion(r.qn), w); if (up > 0) { const v = v0.clone().normalize(); l.lerp(V3(0, -v.dot(H), 0).addScaledVector(H, v.y), up); } } }   /* nằm sấp: tay duỗi quá đầu thì lòng úp xuống, tay chống thẳng thì lòng quay về phía chân (không song song cẳng tay nên không lật) */   // lòng bàn tay theo thân khi người ngả, lộn
   { const w = em(g('nu')); if (w > 0) r.tay.Left.l = quay(r.tay.Left.l, V3(0, 1, 0), w); }
   if (qg) { for (const q of ['qh', 'qn', 'qd']) r[q].premultiply(Y); for (const s of SS) for (const q of ['u', 'v', 'l', 'song']) r.tay[s][q]?.applyQuaternion(Y); r.longR.applyQuaternion(Y); }
@@ -199,7 +200,7 @@ export const banFt = c => c.Ft || banF(c).multiply(eul(-Math.max(0, Math.min(.9,
 export function tronKhung(a, b, w) {
   if (w <= 0) return a; if (w >= 1) return b; const r = { ...b, hong: a.hong.clone().lerp(b.hong, w), chan: {}, tay: {}, dat: 1, nam: (a.nam || 0) + ((b.nam || 0) - (a.nam || 0)) * w }; for (const q of ['qh', 'qn', 'qd']) r[q] = a[q].clone().slerp(b[q], w);
   for (const s of SS) { const A = a.chan[s], C = b.chan[s], m = (x, y) => x + (y - x) * w; r.chan[s] = { p: A.p.clone().lerp(C.p, w), goi: A.goi.clone().normalize().lerp(C.goi.clone().normalize(), w), yaw: m(A.yaw, C.yaw), chuc: m(A.chuc, C.chuc), F: banF(A).slerp(banF(C), w), Ft: banFt(A).slerp(banFt(C), w), theo: m(A.theo || 0, C.theo || 0) };
-    const S = a.tay[s], T = b.tay[s], o = r.tay[s] = { u: quay(S.u, T.u, w), v: quay(S.v, T.v, w), l: S.l.clone().lerp(T.l, w) }; if (S.song && T.song) { o.song = quay(S.song, T.song, w); o.goc = m(S.goc, T.goc); o.vong = true; } } return r;
+    const S = a.tay[s], T = b.tay[s], o = r.tay[s] = { u: quay(S.u, T.u, w), v: quay(S.v, T.v, w), l: S.l.clone().lerp(T.l, w), them: m(S.them || 0, T.them || 0) }; if (S.song && T.song) { o.song = quay(S.song, T.song, w); o.goc = m(S.goc, T.goc); o.vong = true; } } return r;
 }
 const DAU = { ngua: B => khungClip(KEY.tr_day, 0, B) };   // thế nằm ngửa chung: khung đầu của đoạn đứng dậy
 export const NGA = {}; for (const id in KEY) { const D = KEY[id]; NGA[id] = { ten: D.ten, thuc: D.thuc, T: D.T, nam: D.nam, tu: D.tu, ra: D.ra ?? D.ve ?? D.T, phan: !D.tu && !D.chu, an: D.an, da: D.da }; } for (const id of DAM_KIEM) Object.assign(NGA[id], { kiem: 1, phan: false, vao: KEY[id].vao, cham: KEY[id].cham, kv: KEY[id].kv });

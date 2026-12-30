@@ -17,3 +17,4 @@
 - `thu_tran_3d/nan_dang.html`: kéo điểm, ghim, chặn góc, gỡ xoắn từng khung; lưu vào kho trang, tài liệu `nan/<id>` trường `sua` (JSON). `goc_nan.js` là bộ giải (`khungSua(C, sua, i)` trả kênh khung i đã sửa), `goc_day.js` là dây lưng (`doKhop`, `lamDay`, tầm khớp ở `TAM`).
 - Ảnh mẫu `thu_tran_3d/nan/mau_<id>.jpg` không commit (cắt từ clip).
 - `thu_nan.js`: tự thử bộ giải. `day.js`: đo xoắn một đòn + ảnh có dây. `day_het.js` (DOAN 0..3): quét mọi đòn.
+- Dây tay chân nối thẳng qua các khớp (theo nét người dùng vẽ), gai chỉ về cùi chỏ, đầu gối để thấy vặn; sống lưng vẫn dán trên da. Kênh `xr` `xl` = vặn thêm cẳng tay phải, trái (độ). Thanh Xoắn và bảng Xoắn chỉnh theo khớp (`XOAN` trong `goc_nan.js`); mũi tên ba trục đỏ x, xanh lá y, xanh dương z.
