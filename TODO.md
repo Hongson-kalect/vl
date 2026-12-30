@@ -1804,3 +1804,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-30: nút «Tu luyện» có thanh kéo tinh lực; «Sang tháng» luôn hỏi; bỏ tự tu lúc sang tháng; tu còn 1/3; tinh lực cố định 100 (thay công thức tăng theo nấc).
 - 2026-12-30: sửa lỗi sau khi tinh lực về 100 (vài việc tốn tới 110 không làm được): giá ghi bằng số quy về thang 100, buff tinh lực thành giảm tiêu hao nhân nhau (TH.heGiam, sàn 0,5). Còn mở: ca dot13 (luận võ, tiến hơi vượt khoảng cho phép), dot23 (chợ vượt trần).
 - [x] Xoay người chém (kd_xoay): bước tiến 1,06 → 1,65 m theo mẫu; ghi luật đo quãng tiến vào KINH-NGHIEM.md.
+- 2026-12-30: the_gioi/206 — đặc tả hai phương án tu luyện (A đang chạy, B mới đang bàn, chưa code) để người dùng đem đi nghiên cứu.
