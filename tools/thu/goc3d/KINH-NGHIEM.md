@@ -348,3 +348,4 @@ Gom từ các vòng sửa đòn chém xả chéo. Lỗi → vì sao → cách tr
 - (Quét sát đất) Tay xoắn, khuỷu lật: thường do đoán sai CHIỀU SÂU của khuỷu và bàn tay. Mẫu nhìn ngang chỉ cho hai chiều; khi ngực xoay 70 độ thì vai trái đã sang bên kia, khuỷu phải sang theo. Dùng `ep_mau/bo/dotay.py` dò chỗ đúng tầm khớp, giữ nguyên vị trí trên hình.
 - (Quét sát đất) Eo hông kéo lệch có hai nguyên nhân: dáng vượt tầm khớp (đùi gập quá 120, duỗi sau quá 30, eo vặn quá 46 độ; nay `ep1.js` chặn) và da cạp quần gắn theo xương đùi (nay `goc_khop.js` gắn về xương chậu, sửa cho mọi động tác).
 - Bài kiểm không đo được khung nào vẫn in «dat»: phải báo lỗi khi số khung bằng 0.
+- (Quét sát đất) Thấy đầu khuỷu tròn, không thấy cẳng tay: cẳng tay đang chạy vào chiều sâu (ngang trước ngực), không phải chĩa lên. Bàn tay ở gần cùng chỗ với khuỷu trên hình, sâu hơn khoảng 0,3 chân. Khi thu về, cho độ sâu giảm dần qua 4 đến 5 mốc, nếu không cẳng tay lật; đừng dùng `bo` cho đoạn khuỷu đổi mặt gập.
