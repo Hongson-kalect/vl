@@ -295,6 +295,9 @@ html.gd #u-khung #u-hoi.che-thoai .scrim{inset:0;background:var(--cu-nen) center
 html.gd #u-khung #u-hoi.che-thoai .hop{inset:0;z-index:3;background:none;border:0;box-shadow:none;border-radius:0;padding:0;display:block}
 html.gd #u-khung #u-hoi.che-thoai :is(.cd,.toi){position:absolute!important;top:auto!important;bottom:28%!important;height:66%!important;width:28%!important;border-radius:0!important;overflow:visible!important;background:none!important;border:0!important;box-shadow:none!important;pointer-events:none;z-index:1}
 html.gd #u-khung #u-hoi.che-thoai .cd{left:auto!important;right:6%!important}
+/* người ảnh liền khối cắt tới cổ chân: phóng cho cùng cỡ nhân vật ghép, phần dưới khuất sau hộp lời (từ đùi trở lên) */
+html.gd #u-khung #u-hoi.che-thoai .cd .cdp.lien{position:relative}
+html.gd #u-khung #u-hoi.che-thoai .cd .cdp.lien img{position:absolute;inset:auto 0 0;margin:auto;width:auto!important;height:auto!important;max-width:100%;max-height:100%;transform:scale(1.55);transform-origin:50% 2%}
 html.gd #u-khung #u-hoi.che-thoai .toi{left:6%!important;right:auto!important}
 html.gd #u-khung #u-hoi.che-thoai :is(.cd,.toi) .cdp{display:block;width:100%;height:100%;background:none!important}
 html.gd #u-khung #u-hoi.che-thoai :is(.cd,.toi) img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 8px 12px #0009)}

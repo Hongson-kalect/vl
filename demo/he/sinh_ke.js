@@ -110,6 +110,8 @@
   };
   const t0 = TH.npcThang; TH.npcThang = function () { const r = t0.apply(this, arguments); SK.thang(); return r; };
   TH.anThang = () => {}; if (window.SH) { SH.anNgay = () => 0; }
+  // đang đói thì khí huyết không tự hồi: trước đây mức hồi cả tháng lớn hơn phần mất vì đói, nên đói mãi khí huyết vẫn đầy
+  const hoi0 = TH.hoiNgay; TH.hoiNgay = function () { const h = S.hp; hoi0.apply(this, arguments); if (S.nhin && S.hp > h) S.hp = h; };
   // ----- người chơi tiêu khiển -----
   SK.choi = loai => {
     const lg = luong(S); if ((S.lanChoi || 0) >= 2) { log('Tháng này chơi đủ rồi.', 'b'); return false; }

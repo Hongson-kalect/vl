@@ -296,7 +296,7 @@ Cách chạy: `demo/index.html?dd=1`, vào ván, bấm một người.
 | Mở hồ sơ một người trẻ | cả người tới dưới cẳng chân, không thấy bàn chân | ✅ trình duyệt, 1 người |
 | Nhân vật chính | vẫn ghép lớp, đổi ngẫu nhiên được | ✅ |
 | Người già, người đứng đầu | giữ ảnh cũ | ◐ đếm được 29 người, chưa xem từng ảnh |
-| Khung «Tương tác», hỏi thăm | cùng ảnh, cắt tới dưới cẳng chân | ◐ khung trò chuyện ✅ (người bên kia nhỏ hơn nhân vật chính), hỏi thăm ⬜ |
+| Khung «Tương tác», hỏi thăm | khung trò chuyện: phóng cho cùng cỡ nhân vật ghép, từ đùi trở lên, phần dưới khuất sau hộp lời | ◐ khung trò chuyện ✅ (1024×768, 1280×720), hỏi thăm ⬜ |
 | `?cd=ghep` | về bộ ghép cũ | ⬜ |
 
 Tách nền (2026-12-30): tô nền xanh bằng FLUX (xanh.py) lấy mặt nạ, khe tay/nách sạch, soi 60 người trên nền đậm ✅; chân dung 60 người cùng cỡ, mặt cùng mức ✅.
