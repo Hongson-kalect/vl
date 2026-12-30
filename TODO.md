@@ -1782,3 +1782,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-30: bộ dáng vẽ thử chỉ giữ form trẻ (10 mẫu, tools/anh/figure_lib/dang_thu/tre); các độ tuổi, tạng người khác (lão, trung niên, vạm vỡ) làm sau.
 - 2026-12-30: thử ghép mặt cũ vào thân mới cả người (tools/anh/figure_lib/dang_thu/ghep/ghep.py): cắt đầu theo toạ độ mặt là đủ, không cần tách lớp See-through (≈3 s/người so với ≈4 phút/ảnh). Yêu cầu khi vẽ thân: tóc không phủ lên áo, tay không chạm mặt.
 - 2026-12-30: ghép mặt cũ: nối cổ bằng cổ trong lớp áo cũ của chính mặt đó, da tay khớp theo mặt. Còn đốm trắng nhỏ ở cổ tn05. Bản lì (bớt bóng) đang chờ chọn.
+- 2026-12-30: chọn bản lì cho hình ghép (ghep.py mặc định). Mặt vẫn dùng lớp cũ tách sẵn (tóc, mắt, mày, mũi, miệng đổi riêng được: phoi.py); chỉ thân là vẽ mới. Cổ còn mép lộ khi phóng to.
