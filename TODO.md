@@ -1768,3 +1768,6 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Soát ca dot12–33 (agent): chợ tính «thiếu hàng» từ ≥1 đơn vị; ngâm thuốc phải đủ lượng; vùng săn Đại Dực chỉ mượn điểm gốc (món quý không nhân ra bốn vùng); khai 5 hành động chợ / sách còn thiếu. Chờ chốt: TN-NODE_38-dia_bao dải 4 đang ở trung du (193 §7.4 ↔ 172); ba nơi (lương sơn hồ, địa phủ mộ, bãi chiến trường) không còn việc gì.
 - [x] Soát ca dot38–mau189, dot04 (agent): tiệm không còn bán đan căn cốt dải 3+ và vật ngộ tính (188 §3b); câu thiếu phụ liệu khi thuê rèn in đúng số; dot04 không xung đột thật. Chờ chốt: người đang đi xa vẫn bị thuê dời tức thời; sơn trại mất tư cách khi thổ phỉ đi vắng; mối 2 có thể trễ một tháng.
 - [x] Ca dot45: thổ phỉ đang bị giam không tính là có mặt (game đúng, ca cũ). Còn không đạt: dot31 (chờ chốt), dot62 (lệch mô phỏng 19–23/201, sát ngưỡng, chưa dò).
+- [x] Màn nút 3D bật mặc định; ?3d=0 về phố cũ; tự ở phố cũ khi không chạy được 3D. Chưa thử trên điện thoại.
+- [x] Chốt bốn điểm: dược liệu dải 4 về NODE_38; ẩn ba nơi chưa có việc; người đang đi xa không nhận việc; sơn trại tính theo nơi ở.
+- 2026-12-30: màn nút 3D: «Cổng sơn môn» đứng ở lối vào phía trước, không còn nằm giữa lưới nhà. Chạy đủ ca: chỉ còn dot62 (mục «khớp hầu hết») và luu3_moi (cần tham số file) không đạt.

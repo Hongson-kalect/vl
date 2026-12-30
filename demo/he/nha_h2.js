@@ -62,7 +62,7 @@
       if (/^(su)$/.test(k)) o.sort((a, b) => chonHoc(h, b).length - chonHoc(h, a).length); else if (k === 'tt' || k === 'vien') o.sort((a, b) => (b.nac || 1) - (a.nac || 1)); else o.sort((a, b) => (nghe(b) ? 1 : 0) - (nghe(a) ? 1 : 0));
       return o.sort((a, b) => kn(a) - kn(b)); });
     const gan = new Set(quanhNut(h.nut)), m = (h.mCong && h.mCong[k]) || 1;   // công chào: tăng dần khi chưa ai nhận, giảm khi chào quá giá trị
-    const o = NPCS.filter(p => song(p) && gan.has(p.node) && p.gdinh == null && !h.ds.includes(p.id) && !(window.HV && Object.values(S.hv || {}).some(c => c.id === p.id))
+    const o = NPCS.filter(p => song(p) && gan.has(p.node) && !p.di && p.gdinh == null && !h.ds.includes(p.id) && !(window.HV && Object.values(S.hv || {}).some(c => c.id === p.id))
       && (p.bac || 0) < SK.luong(p) * CF.tung * m && (k === 'vien' ? (p.nac || 1) >= 3 : k === 'su' ? chonHoc(h, p).length > 0 : (!p.k || (m >= CF.mTuSi && (p.nac || 1) <= CF.nacThue))));   // phàm nhân nhận ngay; có công pháp chỉ khi công chào ≥ mTuSi và nấc ≤ nacThue
     const kin = p => h.ds.some(i => i !== 'nc' && NPCS[i] && window.GD && GD.nguoiNha(NPCS[i], p)) ? 0 : 1;   // người nhà của chủ nhà đứng đầu
     if (k === 'tt') o.sort((a, b) => (b.nac || 1) - (a.nac || 1));

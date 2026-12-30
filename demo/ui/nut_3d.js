@@ -1,11 +1,13 @@
-/* Màn nút bằng 3D (the_gioi/204 C10). Bật: ?3d=1 (nhớ lại), tắt: ?3d=0. File này chỉ VẼ: danh sách nơi, việc, đường đi vẫn của gd_pho.js;
+/* Màn nút bằng 3D (the_gioi/204 C10). Mặc định bật (chốt 2026-12-29); ?3d=0 về phố cũ (nhớ lại), ?3d=1 bật lại.
+   Máy không có WebGL2, hoặc khung 3D không nạp được (mở bằng file://), thì tự ở lại phố cũ. File này chỉ VẼ: danh sách nơi, việc, đường đi vẫn của gd_pho.js;
    hình nằm trong khung thanh_3d.html?nut=1 (tách riêng để không đụng tên biến của game). Bấm một nơi → GDPHO.chon(id) → bảng việc như cũ. */
 (function () {
   'use strict';
   const q = /[?&]3d=([01])/.exec(location.search);
   if (q) try { localStorage.setItem('nut3d', q[1]); } catch (e) { }
-  let bat = q ? q[1] === '1' : false;
-  if (!q) try { bat = localStorage.getItem('nut3d') === '1'; } catch (e) { }
+  let bat = q ? q[1] === '1' : true;
+  if (!q) try { bat = localStorage.getItem('nut3d') !== '0'; } catch (e) { }
+  try { bat = bat && !!document.createElement('canvas').getContext('webgl2'); } catch (e) { bat = false; }
   if (!bat || !window.GDPHO) return;
   const G = document.getElementById('gdpho'), F = document.createElement('iframe');
   F.id = 'nut3d'; F.src = 'thanh_3d.html?nut=1'; F.hidden = true; G.parentNode.insertBefore(F, G);
@@ -37,7 +39,7 @@
   };
   const gui = () => { const W = F.contentWindow; if (cho && W && W.NUT3D) W.NUT3D.dat(cho); };
   window.NUT3DG = {
-    san: () => setTimeout(gui, 0),
+    san: () => { NUT3DG.ok = true; setTimeout(() => { GDPHO.ve(); gui(); }, 0); },   // khung 3D nạp xong mới thay phố
     lo() { nut.onclick(); },
     sanXay: () => setTimeout(moXay, 0),
     dong() { if (X) X.hidden = true; UI.canh.sig = ''; UI.ve(); veBang(); },

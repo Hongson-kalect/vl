@@ -91,5 +91,4 @@ Chạy tất cả: mỗi ca `node tools/test/ca.js <tên>` không tham số; ca 
 | Ca | Vì sao còn không đạt |
 |---|---|
 | `luu3_moi` | Cần tham số là file, không phải lỗi |
-| `dot31` | Chờ chốt: `TN-NODE_38-dia_bao` (dải 4) đang ở trung du; 193 §7.4 cho dời, 172 và ca kiểm đòi dải biên |
 | `dot62` (mục «khớp hầu hết») | NPC lệch 19–23/201, ngưỡng 10% (20). Trước khi sửa vùng săn Đại Dực (09ad56ae) là 15–17. Mục khớp tuyệt đối vẫn đạt; chưa xem NPC lệch do đâu |

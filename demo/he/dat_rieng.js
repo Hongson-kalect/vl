@@ -47,7 +47,7 @@
     const gan = new Set(window.NHA && NHA.tb ? NHA.tb.quanh(d.nut) : [d.nut]); gan.add(d.nut);
     const conCho = choO(d) - oXa(d), o = [];
     for (const p of NPCS) {
-      if (!song(p) || p.gdinh != null || p.chu != null || hoVe(p) || !gan.has(p.node) || (p.node !== d.nut && conCho <= 0)) continue;
+      if (!song(p) || p.di || p.gdinh != null || p.chu != null || hoVe(p) || !gan.has(p.node) || (p.node !== d.nut && conCho <= 0)) continue;
       const diem = muon(d, p, d.cong || CF.cong); if (diem != null) o.push([diem, p.id]);
     }
     d.don = o.sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, CF.hien).map(x => x[1]);
@@ -55,7 +55,7 @@
   const nhan = (d, id) => {
     const o = cho(d)[0], p = NPCS[id];
     if (!o) return ghi('dat.het_cho');
-    if (!song(p) || p.gdinh != null || p.chu != null || hoVe(p)) return;
+    if (!song(p) || p.di || p.gdinh != null || p.chu != null || hoVe(p)) return;
     if (p.node !== d.nut && choO(d) - oXa(d) <= 0) return ghi('dat.can_nha');   // bảng đơn dựng từ đầu tháng: chỗ ở có thể đã hết
     o.tho = p.id; o.cong = d.cong || CF.cong; p.gdinh = 'dat';
     if (p.node !== d.nut) p.datXa = 1;

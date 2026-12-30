@@ -111,8 +111,8 @@
       let con = CF.thu.max; for (const [l, d, h] of nut[n]) { const c = Math.min(con, Math.max(1, Math.round(d * CF.thu.moi * (h ? 2 : 1)))); O.filter(j => !da.has(j)).map(j => [bam('thu', n, l, idx(), j), j]).sort((a, b) => a[0] - b[0]).slice(0, c).forEach(([, j]) => { da.add(j); ds.push({ o: j, n, l, hoan: h }); con--; }); if (con <= 0) break; } }
     THU = { kh, Y, ds }; return ds;
   }; const OT = window.OT;
-  // sơn trại = nơi đang có từ CF.trai thổ phỉ sống trở lên (người thật trong mô phỏng; dẹp hết thì hết là trại)
-  let TR = null; TGO.trai = n => { const k = idx() + '|' + hat(); if (!TR || TR.k !== k || TR.n0 !== NPCS[0]) { TR = { k, n0: NPCS[0], c: {} }; for (const p of NPCS) if (song(p) && /^(son_tac|hai_tac)$/.test(p.tp)) TR.c[p.node] = (TR.c[p.node] || 0) + 1; } return (TR.c[n] || 0) >= CF.trai; };
+  // sơn trại = nơi từ CF.trai thổ phỉ sống trở lên lấy làm chỗ ở (đi vắng một chuyến không mất trại) (người thật trong mô phỏng; dẹp hết thì hết là trại)
+  let TR = null; TGO.trai = n => { const k = idx() + '|' + hat(); if (!TR || TR.k !== k || TR.n0 !== NPCS[0]) { TR = { k, n0: NPCS[0], c: {} }; for (const p of NPCS) if (song(p) && /^(son_tac|hai_tac)$/.test(p.tp)) { const o = p.nha || p.node; TR.c[o] = (TR.c[o] || 0) + 1; } } return (TR.c[n] || 0) >= CF.trai; };
 
   // ---------- D. gặp ----------
   // chạy f như đang đứng cạnh p ở nút của p; vẽ lại một lần sau khi đã trả ô (cùng cách với OCH.trongNut)

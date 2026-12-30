@@ -14,7 +14,7 @@
   const nhaDs = () => (S.gd && S.gd.nha) || {};
   const song = p => p && !p.chet && !p.vo && !(p.giam > S.ngay);
   const chu = h => h.ds.find(i => i !== 'nc' && song(NPCS[i]));
-  const ranh = (p, h) => song(p) && p.gdinh == null && !h.ds.includes(p.id) && !(window.HV && Object.values(S.hv || {}).some(c => c.id === p.id));
+  const ranh = (p, h) => song(p) && !p.di && p.gdinh == null && !h.ds.includes(p.id) && !(window.HV && Object.values(S.hv || {}).some(c => c.id === p.id));
   const coKhaNang = (p, h, k) => (k === 'vien' ? (p.nac || 1) >= 3 : k === 'su' ? T.chonHoc(h, p).length > 0 : true);   // làm được về mặt cơ học
   const kin = (p, h) => h.ds.some(i => i !== 'nc' && NPCS[i] && window.GD && GD.nguoiNha(NPCS[i], p));
   TB.bang = (nha, k) => ds()[nha + '|' + k];

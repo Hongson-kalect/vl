@@ -45,6 +45,7 @@
   const soViec = d => { const t = window.DT && DT.dich && DT.dich(); return t && t.nut === S.node && t.dd === d.id; };
   const viec = d => { try { return U.canh.viec(d) || []; } catch (e) { return []; } };
   const nguoiO = id => NenAPI.npcAt(id);
+  const CHUA_CO = ['dt:luong_son_ho', 'dt:dia_pha_mo', 'dt:bai_chien_truong'];
   function gom() {
     const n = NODE[S.node], thanh = n.tier === 'T1' || n.tier === 'T2', L = ddKhu().dia_diem.filter(ddLo).map(d => {
       const ng = nguoiO(d.id); return { id: d.id, ten: d.ten, d, tab: tabCua(d), h: hinh(d, thanh), ng, so: ng.length, moi: soViec(d), khoa: !ddQuyen(d).ok };
@@ -55,7 +56,8 @@
       const chu = ng[0], quen = ng.some(p => (p.hc || 0) >= QUEN);
       L.push({ id: 'ho:' + id, ten: 'Nhà ' + (quen || chu.biet_ten ? chu.ten : chu.ten.split(' ')[0]), ho: true, tab: 'dan', h: thanh ? ['dan4', 'dan2', 'dan5'][han(id) % 3] : ['dan1', 'dan2', 'dan3', 'tranh'][han(id) % 4], ng, so: ng.length, moi: false, quen });
     });
-    return L;
+    // nơi chưa có nội dung: ẩn cho tới khi có người, có việc hay là đích đang tìm (người dùng chốt 2026-12-29)
+    return L.filter(x => !(CHUA_CO.includes(x.id) && !x.so && !x.moi && !viec(x.d).some(v => String(v.k)[0] !== '@')));   // '@...' = việc chung nơi nào cũng có
   }
   function cuaTab(L, t) {
     if (t !== 'tat') return L.filter(q => q.tab === t);
@@ -136,7 +138,7 @@
     document.documentElement.classList.toggle('gdpho-bang', !!(q || ds));
     if (window.HOITHAM) HOITHAM.dat(q);
     // màn 3D (ui/nut_3d.js): vẽ mọi nơi trên một bản đồ, tab chỉ để đưa máy quay tới
-    if (window.NUT3DG) return NUT3DG.ve({ node: S.node, thanh: n.tier !== 'T4', tab, chon, dang: S.dd, ds: L.map(x => ({ id: x.id, ten: x.ten, tab: x.tab, so: x.so, moi: x.moi, khoa: x.khoa })) });
+    if (window.NUT3DG && NUT3DG.ok) return NUT3DG.ve({ node: S.node, thanh: n.tier !== 'T4', tab, chon, dang: S.dd, ds: L.map(x => ({ id: x.id, ten: x.ten, tab: x.tab, so: x.so, moi: x.moi, khoa: x.khoa })) });
     const V = E.querySelector('.nhin'), w = V.clientWidth, h = V.clientHeight;
     if (!D.length) { V.innerHTML = `<p class="trong">${tab === 'tat' ? 'Chưa có lối tắt: ghim một nơi hoặc ghé vài chỗ.' : 'Ở đây không có nơi nào thuộc mục này.'}</p>`; soTrang = 1; muiTen([]); return; }
     const ne = thap() ? { x: 175, tren: 42, duoi: 58, phai: 52 } : { x: 260, tren: 60, duoi: 90, phai: 80 };      // chỗ chân dung và dòng thời gian

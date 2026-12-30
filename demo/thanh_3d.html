@@ -893,7 +893,8 @@ function datNut(d) {
   const moi = !nutDL || nutDL.node !== d.node, ky = d.ds.map(x => x.id + (x.lo ? JSON.stringify(x.lo) : '')).join();
   if (moi || nutDL.ky !== ky) {
     dongKho(); nutDat = new Map();
-    const o = vongO(), trong_ = d.ds.filter(x => x.tab !== 'dat' && !/^cong(_\d+)?$/.test(x.id)).sort((a, b) => HANG_NUT.indexOf(a.tab) - HANG_NUT.indexOf(b.tab)), ngoai = d.ds.filter(x => x.tab === 'dat'), cong_ = d.ds.find(x => /^cong(_\d+)?$/.test(x.id));
+    const cong_ = d.ds.find(x => /^(cong(_\d+)?|son_mon)$/.test(x.id));   // cổng đứng ở lối vào phía trước, không xếp vào lưới
+    const o = vongO(), trong_ = d.ds.filter(x => x.tab !== 'dat' && x !== cong_).sort((a, b) => HANG_NUT.indexOf(a.tab) - HANG_NUT.indexOf(b.tab)), ngoai = d.ds.filter(x => x.tab === 'dat');
     let R_ = 0; trong_.forEach((x, n) => { const [i, j] = o[n]; R_ = Math.max(R_, Math.abs(i), Math.abs(j)); nutDat.set(x.id, [i * SX, j * SZ]); });
     const hx = (R_ + .6) * SX, hz = (R_ + .6) * SZ;
     let n = 0; for (const [i, j] of o) { if (n >= ngoai.length) break; if (Math.max(Math.abs(i), Math.abs(j)) <= R_ + 1) continue; nutDat.set(ngoai[n++].id, [i * SX, j * SZ]); }
@@ -901,7 +902,7 @@ function datNut(d) {
     d.ds.forEach((x, n) => {
       const p = nutDat.get(x.id); if (!p) return;
       if (x.lo) { const g = dungNhom(M => veLo(M, x.lo), p[0], p[1], false, 100 + n); g.visible = true; khoG.push(g); }
-      else if (x !== cong_) { const m = mauCua(x), g = dungNhom(M => K('mau_' + m.khoa, M, m.ve), p[0], p[1], false, 100 + n); g.visible = true; khoG.push(g); }
+      else if (x !== cong_ || !(d.thanh && R_)) { const m = mauCua(x), g = dungNhom(M => K('mau_' + m.khoa, M, m.ve), p[0], p[1], false, 100 + n); g.visible = true; khoG.push(g); }
       const e = document.createElement('div'); e.className = 'ten nut'; e.dataset.id = x.id; e.onclick = () => (x.lo ? parent.NUT3DG && parent.NUT3DG.lo() : parent.GDPHO && parent.GDPHO.chon(x.id)); document.body.appendChild(e); khoNhan.push([e, p[0], p[1]]);
     });
     if (d.thanh && R_) { const g = dungNhom(M => tuong(M, hx, hz), 0, 0, false, 7); g.visible = true; khoG.push(g); }

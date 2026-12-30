@@ -6,7 +6,7 @@ Code: `demo/thanh_3d.html`, `demo/ui/nut_3d.js`, `demo/ui/gd_pho.js` · Đặc t
 
 | Kiểu | Địa chỉ |
 |---|---|
-| Màn nút 3D trong game | `index.html?dd=1&3d=1` (tắt: `?3d=0`; trình duyệt nhớ lựa chọn) |
+| Màn nút 3D trong game | `index.html?dd=1` (mặc định bật; `?3d=0` về phố cũ, `?3d=1` bật lại; trình duyệt nhớ) |
 | Trang thử thành và màn xây | `thanh_3d.html` → «Xây đất của bạn» (tách khỏi ván chơi) |
 
 ✅ Claude đã bấm / chạy tự động · ◐ một phần · ⬜ chưa kiểm.

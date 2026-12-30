@@ -5,6 +5,6 @@
     "trung_du": { "ten": "Trung du, núi rừng", "dai": [5, 11], "nut": ["PL-DR-T3-003", "NODE_05", "NODE_42", "NODE_43", "PL-DR-T3-004", "NODE_07", "VY-14"] },
     "bien": { "ten": "Dải biên", "dai": [8, 15], "nut": ["VY-01", "VY-10", "VY-12", "VY-06", "VY-15", "NODE_38", "NODE_06"] }
   },
-  "doi_diem": { "TN-PL-DR-T4-006-vung_duoc": "NODE_06", "TN-PL-DR-T4-026-mo": "NODE_38" },
+  "doi_diem": { "TN-PL-DR-T4-006-vung_duoc": "NODE_06", "TN-PL-DR-T4-026-mo": "NODE_38", "TN-NODE_38-dia_bao": "NODE_38" },
   "bien_ngoai": ["VY-01", "VY-06", "VY-10", "VY-12"]
 }
