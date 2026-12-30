@@ -6,7 +6,7 @@ Trang có hình: `tai/cham_kho.html` (chỉ ở máy). Sửa ở `sf/cham.txt`, 
 
 | Nhóm | Đạt | Cần sửa | Làm lại | Bỏ |
 |---|---|---|---|---|
-| Kiếm | 22 | 28 | 0 | 0 |
+| Kiếm | 38 | 12 | 0 | 0 |
 | Thế, di chuyển, sinh hoạt | 35 | 7 | 1 | 2 |
 | Trúng đòn, đứng dậy | 18 | 4 | 0 | 0 |
 | Đá | 19 | 7 | 0 | 4 |
@@ -21,7 +21,7 @@ Trang có hình: `tai/cham_kho.html` (chỉ ở máy). Sửa ở `sf/cham.txt`, 
 | Kiếm Nhật | 4 | 1 | 0 | 0 |
 | Phi đao | 3 | 1 | 0 | 0 |
 | Vật, quật | 7 | 1 | 0 | 0 |
-| **Tổng** | **198** | **91** | **4** | **6** |
+| **Tổng** | **214** | **75** | **4** | **6** |
 
 ## Làm lại (4)
 
@@ -29,10 +29,9 @@ Trang có hình: `tai/cham_kho.html` (chỉ ở máy). Sửa ở `sf/cham.txt`, 
 - **Thương chỉ nhích ra một chút; mẫu duỗi chân sau, vươn cả người:** Thương: đâm giữa `th_dam` (mẫu [THUONG01](https://youtu.be/GtTChwLVVdU?t=1014)); Thương: gạt vòng rồi đâm `th_lan_na` (mẫu [THUONG08](https://youtu.be/GtTChwLVVdU?t=1038)).
 - **Ba vòng xoay mà hai kiếm dựng trên đầu, người đứng thẳng:** Song kiếm: xoay chém ba vòng `sk_xoay_ba` (mẫu [SONGKIEM05](https://youtu.be/GtTChwLVVdU?t=1282)).
 
-## Cần sửa (91)
+## Cần sửa (75)
 
-- **Thân thẳng, chân hẹp; hạ tấn sâu và vươn dài hơn:** Chém chéo xuống `kd_cheo_xuong` (mẫu [KIEM01](https://youtu.be/GtTChwLVVdU?t=803)); Bổ dọc `kd_bo` (mẫu [NHAT13](https://youtu.be/GtTChwLVVdU?t=1256)); Đâm thấp `kd_dam_thap` (mẫu [NHAT14](https://youtu.be/GtTChwLVVdU?t=1259)); Đâm cắm xuống `kd_dam_cam` (mẫu [DOAN12](https://youtu.be/GtTChwLVVdU?t=628)); Quét sát đất `kd_quet_thap` (mẫu [KIEM05](https://youtu.be/GtTChwLVVdU?t=816)); Đâm cao `kd_dam_cao` (mẫu [DOAN01](https://youtu.be/GtTChwLVVdU?t=583)); Thúc chuôi kiếm `kd_thuc_chuoi` (mẫu [QUYEN07](https://youtu.be/GtTChwLVVdU?t=41)); Lùi chém `kd_lui_chem` (mẫu [NHAT12](https://youtu.be/GtTChwLVVdU?t=1252)); Đâm từ trái `kd_dam_giua_t` (mẫu [NHAT04](https://youtu.be/5jFJoWegTv8?t=56)); Chém chéo xuống từ trái `kd_cheo_xuong_t` (mẫu [KIEM01](https://youtu.be/GtTChwLVVdU?t=803)); Quét sát đất từ trái `kd_quet_thap_t` (mẫu [NHAT15](https://youtu.be/GtTChwLVVdU?t=1264)); Đâm ba nhát `dam_ba` (mẫu [THUONG10](https://youtu.be/GtTChwLVVdU?t=1045)); Bổ kiếm khí (hai tay) `kk_nhe` (mẫu [NHAT13](https://youtu.be/GtTChwLVVdU?t=1256)); Nện đầu xuống đất `kd_nen_dau` (mẫu [DAO01](https://youtu.be/GtTChwLVVdU?t=1325)); Gạt rồi đâm trả `gat_phan` (mẫu [NHAT12](https://youtu.be/GtTChwLVVdU?t=1252)).
-- **Lấy đà nông, người không duỗi hết lúc hất:** Hất lên `kd_hat` (mẫu [KIEM07](https://youtu.be/GtTChwLVVdU?t=821)); Chém chéo lên `kd_cheo_len` (mẫu [NHAT17](https://youtu.be/GtTChwLVVdU?t=1270)); Chém lên từ trái `kd_cheo_len_t` (mẫu [DAO07](https://youtu.be/GtTChwLVVdU?t=1342)); Quét ngang cao `kd_quet_cao` (mẫu [KIEM06](https://youtu.be/GtTChwLVVdU?t=817)); Gạt kiếm `kd_gat` (mẫu [NHAT11](https://youtu.be/GtTChwLVVdU?t=1251)).
+- **Thân thẳng, chân hẹp; hạ tấn sâu và vươn dài hơn:** Đâm ba nhát `dam_ba` (mẫu [THUONG10](https://youtu.be/GtTChwLVVdU?t=1045)); Bổ kiếm khí (hai tay) `kk_nhe` (mẫu [NHAT13](https://youtu.be/GtTChwLVVdU?t=1256)); Nện đầu xuống đất `kd_nen_dau` (mẫu [DAO01](https://youtu.be/GtTChwLVVdU?t=1325)); Gạt rồi đâm trả `gat_phan` (mẫu [NHAT12](https://youtu.be/GtTChwLVVdU?t=1252)).
 - **Xoay mà thân thẳng đứng như cột; phải thấp dần và văng tay kiếm:** Xoay lướt chém `xoay_toi` (mẫu [KIEM06](https://youtu.be/GtTChwLVVdU?t=817)); Xoay chéo liên hoàn `thanh_phong` (mẫu [SONGKIEM05](https://youtu.be/GtTChwLVVdU?t=1282)); Xoay né `ne_xoay` (mẫu [THAN02](https://youtu.be/GtTChwLVVdU?t=142)); Quay hai vòng rồi hạ chém `sf_truc` (mẫu [DAO11](https://youtu.be/GtTChwLVVdU?t=1214)); Xoay vòng qua đầu, quét thấp `sf_vong_dau` (mẫu [KIEM04](https://youtu.be/GtTChwLVVdU?t=810)); Bổ rồi xoay thấp hai vòng `sf_bo_xoay_thap` (mẫu [KIEM04](https://youtu.be/GtTChwLVVdU?t=810)).
 - **Mẫu duỗi thẳng thành một đường, của mình vẫn quỳ co gối:** Lao dài đâm thấp `sf_lao_dam` (mẫu [NHAT14](https://youtu.be/GtTChwLVVdU?t=1259)); Đâm xa, co người, lao rạp `sf_dam_rap` (mẫu [KIEM08](https://youtu.be/GtTChwLVVdU?t=1292)); Chuỗi rạp ba nhát `sf_ba_rap` (mẫu [KIEM04](https://youtu.be/GtTChwLVVdU?t=810)).
 - **Đỡ quá nhẹ, chưa thấy sức nặng dồn vào người:** Đỡ `do_` (mẫu [TRUNG03](https://youtu.be/GtTChwLVVdU?t=181)); Đỡ tay không `q_do_cao` (mẫu [TRUNG01](https://youtu.be/GtTChwLVVdU?t=173)); Đỡ nặng, trượt lùi `tr_truot` (mẫu [TRUNG02](https://youtu.be/GtTChwLVVdU?t=175)).
@@ -53,8 +52,9 @@ Trang có hình: `tai/cham_kho.html` (chỉ ở máy). Sửa ở `sf/cham.txt`, 
 - **Nhảy đá thân thẳng đuột, bốn cái na ná nhau; bạn cũng đã chê nhóm này:** Xoay người bay đá `da_xoay_bay` (mẫu [DA14](https://youtu.be/GtTChwLVVdU?t=88)); Đá bay thẳng `da_bay_thang` (mẫu [DA16](https://youtu.be/GtTChwLVVdU?t=94)); Chẻ gót trên không `da_che_bay` (mẫu [DA12](https://youtu.be/GtTChwLVVdU?t=80)); Nhảy đá kéo `da_nhay_keo` (mẫu [DA18](https://youtu.be/GtTChwLVVdU?t=100)).
 - **Đã có bản hai người (cõng quật qua lưng) tốt hơn:** Quật qua vai `quat_vai` (mẫu [VAT02](https://youtu.be/GtTChwLVVdU?t=110)); Bị quật qua vai `bi_quat` (mẫu [VAT02](https://youtu.be/GtTChwLVVdU?t=110)).
 
-## Đạt (198)
+## Đạt (214)
 
+- **Dựng lại 30/12 theo khung mẫu dày: tấn sâu, bước dài, tay phải vung trọn đường:** Chém chéo xuống `kd_cheo_xuong`; Quét sát đất `kd_quet_thap`; Hất lên `kd_hat`; Chém chéo lên `kd_cheo_len`; Quét ngang cao `kd_quet_cao`; Bổ dọc `kd_bo`; Đâm thấp `kd_dam_thap`; Đâm cao `kd_dam_cao`; Đâm cắm xuống `kd_dam_cam`; Lùi chém `kd_lui_chem`; Thúc chuôi kiếm `kd_thuc_chuoi`; Gạt kiếm `kd_gat`; Chém chéo xuống từ trái `kd_cheo_xuong_t`; Quét sát đất từ trái `kd_quet_thap_t`; Chém lên từ trái `kd_cheo_len_t`; Đâm từ trái `kd_dam_giua_t`.
 - **Dáng rõ, hạ người và vươn đủ:** Đâm giữa `kd_dam_giua`; Nhảy bổ xuống `kd_nhay_bo`; Nhảy chém lên `kd_nhay_hat`; Nhảy chém lên từ trái `kd_nhay_hat_t`; Bước lên chém `kd_luot_chem`; Bổ đất `kd_bo_dat`; Đâm từ trên không `kd_dam_khong`; Phi xoay đâm `phi_xoay_dam`; Gồng lực trảm (hai tay) `kk_manh`; Nện cả cây xuống đất `kd_nen_ca`.
 - **Làm lại 30/12: lao dài, co gối quay, đáp thấp, người đổ theo kiếm:** Quét ngang lưng `kd_quet_giua`; Quét ngang từ trái `kd_quet_giua_t`; Xoay người chém `kd_xoay`; Xoay ngược chém từ trái `kd_xoay_t`.
 - **Có bay, có rạp, dáng cuối đẹp, gần mẫu nhất:** Xoay bật nhảy bổ `sf_xoay_bo`; Xoay rồi quỳ hất lên `sf_quy_hat`; Nhảy xoay nằm ngang `sf_ngang_xoay`; Cắm kiếm, lộn qua, bổ tiếp `sf_cam_lon`; Nhảy bổ hai lần liền `sf_bo_doi`; Xoay lướt qua, chém sau lưng `sf_luot_lung`; Dang kiếm đâm hai phía `sf_dang_kiem`; Nhảy xoay, đáp quỳ quét chân `sf_nhay_quy_quet`.

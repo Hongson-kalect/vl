@@ -7,6 +7,8 @@
 
 **Kiểm xương khớp (2026-12-30):** `kiem_xuong/README.md`. Khung dùng được nhưng còn hỏng: cổ chân lệch trước 3 cm, gối và khuỷu bẹp khi gập sâu, cổ tay gập quá mức ở côn/thương, hở háng khi ngồi khoanh. **Đã sửa cả nam nữ bằng `goc_khop.js` (lúc nạp), trừ cổ tay côn/thương**; làm cổ tay thì gỡ luôn khung giật ở `th_do`, `cn_chi_troi`.
 
+**16 đòn kiếm đơn dựng lại (2026-12-30):** `goc_kiem_c.js`, mốc chạm trong trận ở `CHAM` (`goc_dau.js`), video so `tai/kiem_so_mau.mp4` (không commit). Còn: 6 đòn xoay, 3 đòn rạp `sf_`, `dam_ba`, `kk_nhe`, `kd_nen_dau`; bộ đao vẫn theo bản 2D cũ.
+
 **Tay không đứng chân trái trước (2026-12-30):** mọi khung tay không được soi gương khi hiện (`r.guong`, `soiGuong` ở `goc_nv.js`), tay phải là tay lực như mẫu. 11 đòn ở `goc_dam.js` dựng lại theo khung mẫu dày; video so: `tai/dam_chuong_so_mau_2.mp4` (không commit). Nợ: đổi kiếm sang tay không trong trang xem bị đổi chân đột ngột; rút, cất kiếm chưa lật; «Song chưởng» mẫu là một tay.
 
 **Chấm kho so với Shadow Fight (2026-12-30):** `CHAM-KHO.md`: 299 động tác, đạt 171, cần sửa 99, làm lại 23, bỏ 6 (chấm dáng qua 8 khung hình, chưa chấm độ mượt). Yếu nhất: thế thủ gốc `thu`/`thu_quyen` đứng thẳng chân hẹp, nhóm đấm/chưởng, quét và xoay kiếm. Sửa điểm ở `sf/cham.txt` rồi chạy `sf/cham.py`; chụp lại kho bằng `sf/chup_kho.mjs`. Chưa sửa động tác nào.

@@ -309,3 +309,11 @@ Nguồn: bản mẫu miễn phí của BluSky Studio (itch.io, được dùng th
 - Mẫu tay không đứng chân trái trước, tay PHẢI là tay sau (tay lực). Kho mình viết ngược, nên khung tay không được SOI GƯƠNG khi đặt lên xương: `r.guong` -> `soiGuong` trong `goc_nv.js`. Trong file vẫn viết chân phải trước, tay đánh là `L*`; người xem thấy tay phải.
 - Đòn vật lật cả hai người trong `dienCap`. Vệt đá trong `goc_hieu_ung.js` cũng đổi chân. Rút, cất kiếm không lật.
 - Tấn ngựa: mở gối hai bên bằng `Rq/Ro`, `Lq/Lo` (hằng `NGUA`), không thì ra dáng quỳ.
+
+### 16 đòn kiếm đơn dựng lại (2026-12-30)
+- Tay tấn công mặc định là tay PHẢI, trừ khi mẫu thấy rõ tay trái (người dùng chốt).
+- Khung ở `goc_kiem_c.js` (kênh như `goc_nga.js`), thay bản 2D cùng tên. Đao vẫn dùng bản 2D cũ, cất dưới tên `_kd_...`.
+- Tấn rất thấp: cúi bằng ngực (`np` 58 đến 74), giữ hông `hp` dưới 20; hông cúi 40 độ thì gối trước bị đẩy xuống đất thành quỳ.
+- Kiếm trôi ra sau người: đưa cẳng tay `v` 150 đến 165, `goc` khoảng -18. Bẻ `goc` tới -50 thì cổ tay bị chặn, lưỡi chúc xuống đất.
+- `haY` hạ `y`: muốn đứng vươn hết phải ghi `y` khoảng 1,02 đến 1,03 và kéo hai chân lại gần.
+- Đòn mới cần nối được từ bên trái: `ben()` chỉ xét đòn có `NGA[id].kiem`.
