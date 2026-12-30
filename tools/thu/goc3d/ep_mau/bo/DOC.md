@@ -24,3 +24,9 @@
 - Bản nháp của trang nằm ở khoá `nan2_<id>`; khoá `nan_<id>` cũ đã xoá theo lời người dùng.
 - Nhìn góc xoay (2026-12-30): dải dẹt hai mặt dọc xương (mặt màu về phía cùi chỏ, đầu gối; mặt kia xanh dương), chọn đoạn thì khung nhỏ thành đồng hồ góc kéo được. Bản chạy trên máy lưu ở localStorage `nan2_<id>` (không có kho trang); thử thì mở `?thu=1` để không đụng bản của người dùng.
 - Không còn khung ẩn (2026-12-30): đòn ép mẫu có dáng ở mọi khung 1/60 giây, cộng chỗ sửa lên trên thì giữa hai mốc đường gốc vẫn lộ ra (khuỷu nhảy 8 cm ở 0,38 s). `khungSua` giờ xét theo nhóm (thân, từng chân, từng tay): nhóm nào đã sửa ở một trong hai mốc bên cạnh thì đoạn đó nối thẳng dáng mốc với dáng mốc, tay nối trong hệ của ngực; nhóm chưa sửa giữ nguyên gốc.
+
+## Ghi bản nắn vào đòn (2026-12-30)
+- `thu_tran_3d/nan/<id>.json` = `goc` (đòn trước khi nắn, bàn nắn dùng làm nền) + `sua` (các mốc; `v` = đoạn sau mốc chạy nhanh gấp mấy lần). `bash ghi_nan.sh <id> <ra>` dựng khung dày, ghi `goc_ep.js`, in góc nhảy giữa hai mốc và khớp vượt tầm. Sau đó sửa `CHAM` trong `goc_dau.js` theo `cham` mới, chạy `kiem.sh`, `xem.sh`. Đòn đã nắn KHÔNG chạy lại `ghi.cjs`, mất chỗ nắn.
+- Nối giữa hai mốc theo góc khớp: hướng bắp tay + phía gập khuỷu là một góc xoay so với ngực, độ gập khuỷu, góc vặn cẳng tay ĐO TRÊN XƯƠNG. Nối phần vặn thêm (xr, xl) là sai: cổ tay trái tự xoay theo lòng bàn tay có chỗ lật phía, từng giật 90 độ một khung.
+- Kênh `vl` = góc vặn cẳng tay trái ghi thẳng (độ), bỏ cách tự xoay; nhờ vậy nam nữ giống nhau. Phải kiểm cả nữ: nam đạt mà nữ giật 48 độ.
+- Nhịp: chỉ tăng tốc nhát đánh. Tăng cả đoạn hãm thì tay không cầm kiếm quay 43 độ mỗi khung; sau tay phụ dưới 30.
