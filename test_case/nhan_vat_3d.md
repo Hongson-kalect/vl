@@ -370,10 +370,13 @@ Mở `dau_2nguoi.html`, chọn vũ khí, kiểu đối thủ, tốc độ, bấm
 | Chưởng sát mép sân; địch xa quá 7 m | không ra ngoài sân; báo «Lại gần hơn» | ✅ |
 | Đổi vũ khí khi đang chưởng | chiêu và luồng biến mất, nút đổi theo | ✅ |
 | Máy đấu máy tay không 6 trận | có dùng chưởng, có đỡ và phá, không lỗi | ✅ |
-| Nút «Mưa kiếm» | tụ kiếm trên trời, trút tám loạt, thanh lớn giáng xuống đánh văng | ✅ |
-| Lao tới đánh người đang tụ kiếm | vỡ chiêu, kiếm tan, người tụ bị văng | ✅ |
-| Đỡ mưa kiếm | mất Thế, thanh lớn lọt ít máu, bị đẩy lùi | ✅ |
-| Lộn bay lùi lúc kiếm đang trút | lộn sớm chỉ mất ít máu, lộn trễ thì vẫn trúng | ✅ |
+| Nút «Cự kiếm» / phím O | một thanh kiếm lớn thẳng đứng hiện trên đầu địch rồi cắm xuống, trúng một lần 30 máu, địch văng xa, hồi 15 giây | ✅ (phím O chưa bấm thử) |
+| Lao tới đánh người đang tụ cự kiếm | vỡ chiêu, kiếm tan, không trúng | ✅ |
+| Đỡ cự kiếm | mất 60 Thế, lọt ít máu, bị đẩy lùi | ✅ |
+| Lộn né / lao ra lúc chém tay xuống | thoát; né trễ quá khoảng 0,1 giây thì vẫn trúng | ✅ |
+| Cự kiếm sát mép sân; địch đang nằm | người không ra ngoài sân; địch nằm không trúng | ✅ |
+| Cự kiếm màn dọc 375x812 | thấy trọn thanh kiếm | ✅ (giả lập) |
+| Máy đấu máy cầm kiếm 6 trận | có dùng cự kiếm, có phá, không lỗi / NaN | ✅ |
 | «Lướt chém» sát mép sân | không ra ngoài, không kẹt | ✅ |
 | «Vật» khi gần, khi cách khoảng 2 m, khi xa | quật; hút lại rồi chưởng; báo lại gần hơn | ✅ |
 | Đang nằm: vuốt, chạm, để yên | lăn đúng phía, bật dậy, tự dậy sau 2 giây | ✅ |

@@ -274,11 +274,13 @@ Nguồn: bản mẫu miễn phí của BluSky Studio (itch.io, được dùng th
 - Vệt mảnh cũ vẽ cùng dải lớn thì thành mảng xanh cụt đầu: đang ra chiêu thì tắt vệt mảnh.
 - Lỗi cũ của máy trận: trong 0,1 giây khựng hình, cú văng còn nằm trong hàng chờ, lệnh né hay đỡ của người trúng xoá mất nó. Nay `choNga` chặn mọi lệnh cho tới khi cú văng bắt đầu.
 
-## Mưa kiếm: nhiều vật bay cùng lúc (2026-12-29)
-- Mỗi thanh có bốn trạng thái: tụ, rơi, cắm, tan. Luật chỉ báo «thả loạt này xuống chỗ này, bao lâu tới đất», phần vẽ tự lo đường bay; nhờ vậy sát thương khớp lúc kiếm chạm đất.
-- Đồng hồ của đàn kiếm phải chạy theo lát của máy trận (`nap`), không theo khung hình, không thì lúc khựng hình kiếm vẫn rơi.
-- Kiếm lớn phải tự đặt hướng bản lưỡi (`makeBasis`); để `setFromUnitVectors` thì có lúc chỉ thấy cạnh mỏng.
-- Chiêu trên cao thì máy quay lùi theo độ cao của chiêu, không chỉ theo hai người.
+## Cự kiếm: một vật lớn thay cho cả đàn (2026-12-30, đàn kiếm «Mưa kiếm» bị chê xấu và rườm rà)
+- Một hình chính + ba lớp (quầng, vệt rơi, vòng báo) dễ đọc hơn 72 thanh bay. Hai mặt vát tô hẳn hai độ sáng, thêm gờ, rãnh, mép trắng thì mới hết vẻ hộp nhựa.
+- Kiếm đứng thẳng tuyệt đối: chỉ xoay quanh trục đứng cho bản lưỡi quay về máy quay (màn dọc máy quay xoay chéo, không xoay theo thì chỉ thấy cạnh).
+- Cắt hiện/tan bằng mép lăn tăn trong shader: lúc «thấy trọn» phải đẩy mép ra ngoài hẳn vật, không thì mũi và đốc bị gặm.
+- Lộn né 0,21 giây sau khi bấm mới rời đất: muốn né được sau lúc chốt chỗ thì từ chốt tới chạm phải cỡ 0,5 giây (nhấc kiếm lấy đà rồi mới rơi).
+- Đồng hồ hiệu ứng chạy theo lát của máy trận (`nap`) để lúc khựng hình kiếm cũng khựng.
+- Ghi video trong khung ẩn: `toBlob` bị bóp còn 1 khung/giây, dùng `toDataURL`.
 
 ## Chưởng: một luồng bay (2026-12-30)
 - Luồng nhìn từ cạnh hay chéo sau lưng: một miếng vuông duy nhất, trục ngang là hướng bay chiếu lên mặt máy quay, hình đầu to đuôi thuôn tính trong shader theo mét. Không cần nhiều lớp hạt.

@@ -1789,3 +1789,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-30 Trang thử trận: chiêu «Chưởng» tay không (goc_chuong.js + goc_dau.js), video tools/thu/goc3d/tai/chuong.mp4; chờ người dùng xem hình, bấm thử trên điện thoại.
 - 2026-12-30: thêm 6 thân nam đủ đầu đến chân (figure_lib/dang_thu/dot3: thư sinh, thợ rèn, thợ săn, thiếu hiệp, nông dân, công tử), ghép mặt thử đạt. Nam 9, nữ 7. Mặt nm15, nm21 (tóc mai dài quá ngực) bị cụt, tránh dùng.
 - 2026-12-30: lô nữ (dot4: kiếm khách, hái thuốc, thợ săn, tiểu thư, thôn nữ, nữ đại phu) + vẽ lại thiếu hiệp (tay không chạm kiếm). ghep.py: tỉa đuôi tóc bị cắt phẳng; áo đào nhạt bật AO_MAU_DA. Màu da: thân và mặt cùng kéo về trung vị da lớp mặt cũ theo giới.
+- [x] Trận 3D (2026-12-30): «Mưa kiếm» đổi thành «Cự kiếm», một thanh kiếm lớn cắm thẳng đứng, bỏ đàn kiếm nhỏ (`thu_tran_3d/goc_mua_kiem.js`, `goc_dau.js`); chờ người dùng xem `tools/thu/goc3d/tai/cu_kiem.mp4`; chưa commit.

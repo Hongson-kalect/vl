@@ -106,10 +106,10 @@ Người dùng xem bản đầu: «khá thường dân»; muốn bay nhảy như
 - `goc_dai_khi.js`: dải khí. Lưới 128 x 10 ô mọc theo giây, tâm nằm giữa hai người, một lớp vẽ, nhiễu từ một ảnh tự sinh. `vong` trong `CHIEU` chỉnh độ nghiêng, bán kính, bề rộng, góc cung.
 - Cảnh tối đi khi ra chiêu (`HU.toi`). Trang mở sẵn ở vũ khí Kiếm.
 
-### Tuyệt chiêu «Mưa kiếm» (2026-12-29)
-- Nút «Mưa kiếm» hoặc phím O, hồi 20 giây. Bay lên chỉ kiếm lên trời 1,15 giây, 56 thanh kiếm tụ thành vòng; chém xuống thì trút 8 loạt; cuối cùng một thanh dài 5 m giáng xuống đánh văng. Trúng hết 36 máu (số tạm, bảng `CHIEU.mua_kiem`).
-- Bị đánh trúng lúc đang tụ (`chieu.ho = 1`) thì vỡ chiêu; lúc trút thì không bị đánh trúng. Vùng rơi đuổi theo địch 4,5 m/s nên lộn bay lùi kịp thì thoát; đỡ được, tốn 40 Thế cho cả mưa và 34 cho thanh lớn.
-- `goc_dau.js`: `vaoMua, buocMua` quyết giờ rơi, chỗ rơi, sát thương. `goc_mua_kiem.js`: chỉ vẽ, cả đàn một lần vẽ (InstancedMesh 72 thanh, vệt đuôi nằm trong lưới).
+### Tuyệt chiêu «Cự kiếm» (2026-12-30, thay «Mưa kiếm»; mã vẫn là `mua_kiem`, lệnh 'mua')
+- Nút «Cự kiếm» hoặc phím O, hồi 15 giây. Giơ kiếm chỉ trời 0,62 giây, một thanh kiếm 4,3 m hiện dần trên đầu địch, kèm vòng báo trên đất; chém tay xuống là CHỐT chỗ rơi, 0,3 giây sau kiếm rời chỗ treo, rơi 0,18 giây, cắm lún 0,42 m, đứng yên 0,35 giây rồi tan từ chuôi. Trúng một lần 30 máu, 60 Thế, văng xa (số tạm, bảng `CHIEU.mua_kiem`).
+- Đỡ: mất 60 Thế, lọt 4–5 máu, bị đẩy lùi. Lộn né hay lao ra tới khoảng 0,1 giây sau lúc chém tay thì thoát; bán kính trúng 0,9 m. Đánh trúng người đang tụ thì vỡ chiêu, kiếm tan. Địch đang nằm thì không trúng.
+- `goc_dau.js`: `vaoMua, buocMua` quyết chỗ rơi, giờ rơi, sát thương. `goc_mua_kiem.js`: chỉ vẽ (thanh kiếm kèm quầng, vệt rơi, vòng báo), mỗi người một thanh; sóng, nứt, bụi ở `goc_hieu_ung.js` (`kiemCham`). Máy quay chừa chiều cao theo `HU.kiemCao`.
 - Hồi chiêu nay riêng từng chiêu: `f.hoi[mã]`. Đòn có `day`, `khung` thì đẩy nhẹ và khựng ít (dùng cho đòn trúng liên tiếp).
 
 ### Chiêu «Chưởng» tay không (2026-12-30)
