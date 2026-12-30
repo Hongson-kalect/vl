@@ -43,7 +43,7 @@
   // đấu thủ cho CHIEN.danhThuan: để hiệu chỉnh, kiểm. o: { nac, hs: nhân mọi chỉ số }
   ATG.dung = (p, o) => {
     const n = (o && o.nac) || p.nac || 1, b = ATG.bo(p, n);
-    return CHIEN.taDich({ lv: n, kho: 'vua', ten: p.ten || 'NPC', seed: 1, ky: [b.vo, ...b.cp, ...b.tp].filter(Boolean).map(k => k.id), tangTheo: b.tang, npc: p.id >= 0 ? p : null, daThu: (o && o.hs) || 1 });
+    return CHIEN.taDich({ lv: n, kho: 'vua', ten: p.ten || 'NPC', seed: 1, ky: [b.vo, ...b.cp, ...b.tp].filter(Boolean).map(k => k.id), tangTheo: b.tang, npc: p.id >= 0 ? p : null, daThu: ((o && o.hs) || 1) * (window.TUH && TUH.heNpc && p.id >= 0 ? TUH.heNpc(p) : 1) });
   };
 
   // ---------- đặc trưng của bộ chiêu và đồ (ln so với người cùng nấc không có gì) ----------
@@ -70,7 +70,7 @@
   // ---------- sức ----------
   ATG.hsThuong = p => { if (p.nang) return CF.nang; const b = p.bt || 0; for (const [m, h] of CF.thuong) if (b <= m) return h; return 1; };
   const chung = p => (window.SK ? SK.hsTran(p) : 1) * (window.DAN && DAN.hsTran ? DAN.hsTran(p) : 1) * (window.NHQ && NHQ.CF.tt ? NHQ.CF.tt[p.tt] || 1 : 1) * ATG.hsThuong(p);
-  ATG.suc = p => NV.boi(p.nac || 1) * chung(p) * ATG.hsBo(p) * (window.NGHE && p.id >= 0 ? Math.pow(NGHE.hsVk(p), CF.w.tan_cong || 1) : 1);   // vũ khí rèn chỉ nhân tấn công
+  ATG.suc = p => NV.boi(p.nac || 1) * (window.TUH && TUH.heNpc ? TUH.heNpc(p) : 1) * chung(p) * ATG.hsBo(p) * (window.NGHE && p.id >= 0 ? Math.pow(NGHE.hsVk(p), CF.w.tan_cong || 1) : 1);   // vũ khí rèn chỉ nhân tấn công
   ATG.sucNguoi = b => b * Math.exp(CF.nguoi);   // sức thang NV.boi của người không rõ mặt (lính, kẻ lạ)
   ATG.sucThu = b => b * Math.exp(CF.thu);       // sức thang NV.boi của thú, bầy thú (DSAN.quai, đã nhân bầy)
   ATG.gop = ds => (ds.length === 1 ? ds[0] : Math.pow(ds.reduce((a, s) => a + Math.pow(s, CF.vay), 0), 1 / CF.vay));

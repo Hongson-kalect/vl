@@ -64,7 +64,7 @@
     const b = LOAI[loai], d = DAI_LOAI[loai] || 1, nac = ai === S ? S.nac : ai.nac, mine = dN(nac); if (!b || !window.CS || d < mine - 1) return null;
     const t = TH.idx(), so = ai === S ? (S.ltKy || (S.ltKy = {})) : (ai.ltKy || (ai.ltKy = {})), cu = so[loai], ng = cu ? Math.max(0, cu[0] - CF.ltNha * (t - cu[1])) : 0; so[loai] = [+(ng + 1).toFixed(2), t];
     const g = +(CF.csThit * CS.F(nac) * Math.min(1.5, d / mine) / (1 + ng)).toFixed(2); if (!(g > 0)) return null;
-    if (ai === S) { if (CS.tang) CS.tang({ [b]: g }); } else if (window.NCS) { NCS.them(ai, []); ai.cs[b] = +Math.min(CS.tran(nac), (ai.cs[b] || 0) + g).toFixed(2); }
+    if (ai === S) { if (window.TUH && TUH.them) { const ds = TUH.thanhNac(S.nac).filter(x => (TUH.CF.nghieng[x] || []).includes(b)); TUH.them(g / CS.F(nac) * 100, ds.length ? ds : '*'); } } else if (window.NCS) { NCS.them(ai, []); ai.cs[b] = +Math.min(CS.tran(nac), (ai.cs[b] || 0) + g).toFixed(2); }
     dem('an_boi'); return b;
   };
   // ăn một phần (sinh_ke gọi trước khi mua đồ ăn): ưu tiên linh thực hợp dải, rồi phần sắp hỏng

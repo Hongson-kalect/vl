@@ -140,7 +140,7 @@
       if (window.NV) NV.themTc(ngheTc(c), CF.tcHong, 'chế tác');
       log(`${c.nghe === 'dan' ? 'Luyện đan' : 'Rèn'} «${c.ten}» thất bại: hỏng hết phụ liệu và ${slMon(nl, cChinh(c) / 2)} ${nl}.`, 'b');
     }
-    if (c.nghe !== 'dan') { if (window.CS && CS.CF.viec.ren) CS.luyen('ren', CS.CF.viec.ren, c.thoi_gian_gio || 2); if (window.DP && DP.hanhDong) DP.hanhDong('ren'); }
+    if (c.nghe !== 'dan') { if (window.TUH && TUH.them) TUH.them(0.5 * (c.thoi_gian_gio || 2), TUH.thanhNac(S.nac).filter(x => (TUH.CF.nghieng[x] || []).includes('STR'))); if (window.DP && DP.hanhDong) DP.hanhDong('ren'); }
     if (typeof ddTroiGio === 'function') ddTroiGio(c.thoi_gian_gio || 2);
     return ok;
   };

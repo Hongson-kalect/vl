@@ -300,6 +300,23 @@ Cách chạy: cảnh `cai_menh` ở `demo/thu.html`; tự động: `node tools/t
 
 Chưa làm: trọng số phái hợp binh khí, luyện đan từ vật quý, bộ 3, thẻ trận (đợi trận 3D), NPC tính bộ.
 
+## Phương án B: mỗi dải một bộ thanh (2026-12-30, thay luật theo nấc)
+Đặc tả `the_gioi/206` §B, chốt `the_gioi/207`. Chạy: `node tools/test/ca.js tu_hanh '?dd=1' 0` và `canh_thu`. **Mục cũ bên dưới nói về phá quan theo nấc, +10 % Đại Viên Mãn, chỉ số cộng thẳng từ việc luyện, thanh phá quan 20 % là luật đã bỏ.**
+Cảnh thử: `demo/thu.html` → «Nút Tu luyện…», «Đột phá lên Nội Tức…».
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Đầy thanh một dải, rồi bán bộ | sức đi 0 → 0,6 → 0,8 quãng tới dải sau, đột phá lấy nốt | ✅ |
+| Ở Ngoại Luyện bấm «Tu luyện» | ba thanh luyện thân khoá, bảng ghi việc luyện từng thanh | ◐ máy kiểm luật, chưa bấm ở Ngoại Luyện |
+| Ngâm thuốc, mộc nhân, chạy núi, việc nặng | mỗi việc đẩy đúng một thanh | ✅ luật; ⬜ bấm thử từng việc |
+| Đánh nhau | mọi thanh thường tiến, bán bộ đứng yên | ✅ luật |
+| Thông Mạch | thanh sau chờ thanh trước đầy | ✅ |
+| Đầy thanh, chưa học tâm pháp | báo đại viên mãn, chưa mở bán bộ | ✅ |
+| Đột phá hỏng / đạt | hỏng bị thương, giữ bán bộ; đạt sang dải, thanh mới trống, ngộ +4 | ✅ |
+| Vật quá dải, thịt yêu thú | đẩy thanh, không cộng thẳng chỉ số | ✅ vật; ⬜ thịt |
+| Bản lưu cũ | giữ sức gần đúng nấc cũ, thanh đắp đủ | ⬜ |
+| Chơi dài: mấy tháng một dải | — | ⬜ chưa đo |
+
 ## Màn đột phá (194 U5, 2026-12-28)
 
 Cách chạy: cảnh `pha_quan` ở `demo/thu.html`. Chỉ có ở giao diện mới nên bộ kiểm `ca.js` không phủ, kiểm trên trình duyệt.

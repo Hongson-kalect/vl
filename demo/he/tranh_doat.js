@@ -15,7 +15,7 @@
   const co = (p, t) => !!(p.tag_w && p.tag_w[t]) || (p.tinh || []).includes(t);
   const nut = n => (NODE[n] || {}).ten || n;
   const ke = (a, b) => a === b || !!(ADJ[a] && ADJ[a][b]);
-  const sucNpc = (p, r) => (window.NV ? NV.boi(p.nac) : p.nac) * (1 + Object.values(p.pv || {}).reduce((s, v) => s + v, 0)) * (NHQ.hsTT ? NHQ.hsTT(p) : 1) * (window.TRAN ? TRAN.hsNpc(p) : 1) * (0.6 + 0.8 * r());
+  const sucNpc = (p, r) => (window.NV ? NV.boi(p.nac) : p.nac) * (window.TUH && TUH.heNpc ? TUH.heNpc(p) : 1) * (1 + Object.values(p.pv || {}).reduce((s, v) => s + v, 0)) * (NHQ.hsTT ? NHQ.hsTT(p) : 1) * (window.TRAN ? TRAN.hsNpc(p) : 1) * (0.6 + 0.8 * r());
   const laPb = b => !!(b && b.q || window.PBN && PBN.la(b));   // b.q: vật quý (vat_quy.js), cũng chỉ nằm trong p.bau.   // pháp bảo không đeo của NPC: chỉ nằm trong p.bau, kèm màu (phap_bao_npc.js)
   // vật quý một người đang giữ, khớp danh sách tin
   const conVat = (chu, vat) => {

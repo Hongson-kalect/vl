@@ -122,7 +122,7 @@
   const thangPhu = () => {
     const o = S.phu; if (!o || S.chet) return;
     if (idx() >= o.den) { delete S.phu; delete S.giam_den; log(t('gom_phu.nc_ve', { noi: ten(o.n) }), 'g'); return; }
-    S.tam *= 1 - CF.phanPhu; if (window.CS && CS.luyen) CS.luyen('phu', { VIT: 0.8, END: 0.6, STR: 0.3 }, CF.luyenGio);
+    S.tam *= 1 - CF.phanPhu; if (window.TUH && TUH.them) TUH.them(CF.luyenPt || 4, TUH.thanhNac(S.nac).filter(x => (TUH.CF.nghieng[x] || []).some(c => c === 'VIT' || c === 'END' || c === 'STR')));   // phu nặng: đẩy các thanh luyện thân (tạm)
     log(t('gom_phu.nc_thang', { so: o.den - idx() }), 'm');
   };
   if (typeof window.di === 'function') { const d0 = window.di; window.di = di = function () { if (S.phu) { log(t('gom_phu.khong_di'), 'b'); if (typeof render === 'function') render(); return; } return d0.apply(this, arguments); }; }

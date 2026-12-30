@@ -14,7 +14,8 @@
   const re = x => (x ? new RegExp(x) : null), DS = CTU.DS = D.cach.map(c => Object.assign({}, c, { noi: re(c.noi), tru: re(c.tru), npc: re(c.npc), ten: 'tu.' + c.id + '.ten' }));
   const so = x => String(Math.round(x * 100) / 100).replace('.', ','), tim = k => DD_ACT.find(a => a.k === k), mot = CF1 => Math.max(1e-6, TH.chi(CF1) / TH.heGiam() / (TUH.CF.tam * mx('tam_luc')));
   const khopAct = (c, k) => c.act.some(a => (a.endsWith('*') ? k.startsWith(a.slice(0, -1)) : a === k));
-  CTU.dung = ai => ((ai || S).nac || 1) <= CF.nacMax;
+  // người chơi: mọi nấc đều phải làm đúng việc của thanh; NPC: cân nhắc cách tu tới nấc nacMax như cũ
+  CTU.dung = ai => !ai || ai === S || (ai.nac || 1) <= CF.nacMax;
   const on = nut => ['T1', 'T2'].includes((NODE[nut] || {}).tier);   // thành lớn: nhà ở giữa phố thì ồn
   const coCp = () => Object.values(S.kn || {}).some(x => (x.tang || 0) > 0) || Object.keys(S.kn_hoc || {}).length > 0;
   const lanTT = () => (S.ct_thang && S.ct_thang.t === TH.idx() ? S.ct_thang : (S.ct_thang = { t: TH.idx(), n: {} })).n;
@@ -30,18 +31,21 @@
       const nha = d.id === 'nha_rieng' || CTU._nha;
       return { c, hs: (c.on && nha && on(S.node) ? c.on : c.hs) * (c.phi && trongMon(d) ? CF.mon : 1) };
     }
-    return ['luyen', 'luyen_nha', 'tap', 'hoc'].includes(k) ? { c: null, hs: CF.co_ban } : null;
+    return ['luyen', 'luyen_nha', 'tap', 'hoc'].includes(k) ? { c: null, hs: S.nac <= CF.nacMax ? CF.co_ban : 1 } : null;
   };
   // người ngoài dùng tĩnh thất của một thế lực: nộp như tiền biếu thầy («hoc» đã tự thu)
   const phi = (k, d) => (k === 'luyen' && CTU.dung() && d && !CTU._nha && tl(d) && !trongMon(d) && window.DP && DP.hocPhi ? DP.hocPhi('hoc', d) : 0);
   // tiến theo một cách: phan = số phần 10 % tinh lực đã bỏ ra
   CTU.tien = (x, phan) => {
     if (!x) return {};
-    const d = TUH.tocBuoc() * x.hs * phan, ra = TUH.them(d), ds = Object.keys(ra), ten = LOI.t(x.c ? x.c.ten : 'tu.co_ban.ten');
+    const d = TUH.tocBuoc() * x.hs * phan, ra = TUH.them(d, x.c ? x.c.thanh : null), ds = Object.keys(ra), ten = LOI.t(x.c ? x.c.ten : 'tu.co_ban.ten');
     if (x.c) { if (x.c.thang) lanTT()[x.c.id] = (lanTT()[x.c.id] || 0) + 1; dem(x.c.id); } else dem('co_ban');
     log(ds.length ? LOI.t('tu.xong', { cach: ten, hs: so(x.hs), thanh: ds.map(t => '«' + t + '»').join(', '), pt: ds.map(t => so(ra[t])).join(' / ') }) : LOI.t('tu.ket'), ds.length ? 'g' : 'm');
     return ra;
   };
+
+  // các việc đẩy được thanh t ở nấc đang đứng (tab Cảnh giới, bảng Tu luyện)
+  CTU.cachCua = t => { const q = TUH.trang().quan; return q && t === q.thanh ? LOI.t('tu.co_ban.ten').toLowerCase() : [...new Set(DS.filter(c => S.nac >= c.nac[0] && S.nac <= c.nac[1] && c.thanh && (c.thanh === '*' || c.thanh.includes(t))).map(c => LOI.t(c.ten).toLowerCase()))].join(', '); };
 
   // ---------- hành động mới ----------
   const RUNG = /(bai_ngoai|hau_son|vung_ngoai|diem_thu_thap)/, chang = (a, b) => S.nac >= a && S.nac <= b;
@@ -64,7 +68,8 @@
     if (bat) { const x = CTU.xet(k, d), a = tim(k); if (x) CTU.tien({ c: x.c, hs: x.hs * (dao ? DP.CF.hsDungDao : 1) * (DP.khop(d) ? DP.CF.hsNoiChon : 1) }, mot(a.gio)); }
     return r;
   };
-  if (typeof battle === 'function') { const b0 = window.battle; window.battle = battle = function () { tran = 1; return b0.apply(this, arguments); }; }
+  // đánh nhau thật ngoài luận võ, săn (bị cướp, tranh đoạt…) cũng đẩy các thanh thường, không đẩy bán bộ; thành thạo công pháp do chien.js cộng
+  if (typeof battle === 'function') { const b0 = window.battle; window.battle = battle = function () { tran = 1; const r = b0.apply(this, arguments); if (!CTU._trong && r && !S.chet) CTU.tien({ c: DS.find(c => c.id === 'luan_vo'), hs: CF.co_ban }, 1); return r; }; }
   const duoc = () => { const g = window.KB && KB.canGiu ? KB.canGiu() : new Set(); return (DATA.nguyen_lieu['duoc_lieu|1'] || []).map(x => x.ten || x).find(t => !g.has(t) && (S.tui[t] || 0) >= slCan(t, 1, 'tu') - 1e-6) || null; };
   const boc = a => {
     const run0 = a.run, lb0 = a.label;
@@ -74,7 +79,7 @@
       if (['luyen', 'tap', 'hoc'].includes(a.k)) return run0.apply(this, arguments);
       const x = CTU.xet(a.k, d); if (!x) return run0.apply(this, arguments);
       const v = x.c.duoc ? duoc() : null, bac0 = S.bac, da0 = window.THUE && THUE.daLam(), gio = a.gio; tran = 0; if (window.CS) CS._khong = false;
-      if (v) S.bac += 1e6; let r; try { r = run0.apply(this, arguments); } finally { if (v) S.bac = bac0; }
+      if (v) S.bac += 1e6; let r; CTU._trong = (CTU._trong || 0) + 1; try { r = run0.apply(this, arguments); } finally { CTU._trong--; if (v) S.bac = bac0; }
       const lam = a.k === 'viec' ? !da0 && THUE.daLam() : /^(dau$|san_)/.test(a.k) ? tran : !(window.CS && CS._khong);
       if (!lam || S.chet) return r;
       if (v) { themVat(v, -slCan(v, 1, 'tu')); log(LOI.t('tu.dung_duoc', { vat: v }), 'm'); }
@@ -102,7 +107,7 @@
   const tot = (n, nac) => npcO(n).filter(x => nac >= x.c.nac[0] && nac <= x.c.nac[1]).sort((a, b) => b.c.hs - a.c.hs)[0];
   CTU.noiHon = () => { const nay = Math.max(CF.co_ban, ...CTU.ds().map(x => x.hs)); return Object.keys(S.sm || {}).filter(n => n !== S.node && S.sm[n] >= 2 && NODE[n]).map(n => ({ n, x: tot(n, S.nac), km: Math.hypot(NODE[n].x - NODE[S.node].x, NODE[n].y - NODE[S.node].y) })).filter(o => o.x && o.x.c.hs > nay + 1e-9).sort((a, b) => b.x.c.hs - a.x.c.hs || a.km - b.km).slice(0, 3); };
   CTU.moDau = () => LOI.t('tu.mo_dau', { tam: Math.round(TUH.CF.tam * 100), pt: so(Math.round(TUH.tocBuoc() * CF.co_ban * 10) / 10) });
-  CTU.nutThanh = (t, p) => { if (p >= 100) return ''; const chu = S.th && S.th.chu === t; return '<span style="white-space:nowrap">' + (chu ? '<b class="m">' + LOI.t('tu.dang') + '</b>' : '<button class="u-btn" data-ctchu="' + t + '">' + LOI.t('tu.chon') + '</button>') + ' <button class="u-btn son" data-th="' + t + '">' + LOI.t('tu.co_ban.ten') + '</button></span>'; };
+  CTU.nutThanh = () => '';   // mỗi việc đẩy đúng thanh của nó, không còn chọn thanh
   CTU.html = () => {
     const co = new Map(), hon = CTU.noiHon(); CTU.ds().forEach(x => { const k = x.c.id + x.a.k, c = co.get(k); if (!c || (c.off && !x.off)) co.set(k, x); }); const ds = [...co.values()];   // mỗi việc một hàng, ưu tiên chỗ còn làm được
     return '<h3>' + LOI.t('tu.o_day') + '</h3>' + (ds.length ? ds.map(x => '<div class="o3"><span style="min-width:112px">' + LOI.t(x.c.ten) + ' ×' + so(x.hs) + '</span><span class="m">' + x.d.ten + ': ' + (typeof x.a.label === 'function' ? x.a.label(x.d) : x.a.label).replace(/ · tu ×[\d,]+/, '') + '</span> ' + (x.off ? '<span class="m">' + x.off + '</span>' : '<button class="u-btn son" data-ctlam="' + x.a.k + '" data-ctd="' + x.d.id + '">' + LOI.t('tu.lam') + '</button>') + '</div>').join('') : '<p class="m">' + LOI.t('tu.khong_co') + '</p>')
@@ -150,6 +155,6 @@
   const h = window.SH && SH.HUONG.find(x => x.id === 'tu_luyen');
   if (h) { const ng0 = h.ngay; h.ngay = function () {
     if (!CTU.dung()) return ng0.apply(this, arguments);
-    const r = []; for (let i = 0; i < 2; i++) { const x = CTU.chonNg(); if (x) { S.dd = x.d.id; x.a.run(x.d); r.push(LOI.t(x.c.ten).toLowerCase()); } else { CTU.tien({ c: null, hs: CF.co_ban }, mot(3)); r.push(LOI.t('tu.co_ban.ten').toLowerCase()); } if (S.chet || S.dang) break; }
+    const r = []; for (let i = 0; i < 2; i++) { const t = TUH.trang(), bb = t.quan && t.ds.includes(t.quan.thanh) && (t.tien[t.quan.thanh] || 0) < 100; const x = bb ? null : CTU.chonNg() || (t.ds.some(n => TUH.vanDuoc(n) && (t.tien[n] || 0) < 100) ? null : CTU.ds().find(o => !o.off && !o.c.duoc) || null);   /* không có thanh vận công thì vẫn đi làm việc luyện */   /* thanh bán bộ chỉ vận công mới lên */ if (x) { S.dd = x.d.id; x.a.run(x.d); r.push(LOI.t(x.c.ten).toLowerCase()); } else { CTU.tien({ c: null, hs: CF.co_ban }, mot(3)); r.push(LOI.t('tu.co_ban.ten').toLowerCase()); } if (S.chet || S.dang) break; }
     return [...new Set(r)].join(', '); }; }
 })();

@@ -13,10 +13,11 @@
     const toiDa = Math.min(con, (can.find(x => x.t === thanh) || {}).toiDa || 0);
     if (!man) { man = document.createElement('div'); man.id = 'u-tu'; document.body.appendChild(man); tam = toiDa; }
     tam = Math.min(tam || toiDa, toiDa);
-    const ly = !toiDa ? (con < 1 ? 'Hết tinh lực tháng này.' : 'Các thanh đã tới ngưỡng: phải vượt ngưỡng ở mục Cảnh giới.') : '';
+    const ly = !toiDa ? (con < 1 ? 'Hết tinh lực tháng này.' : tr.ds.some(t => TUH.vanDuoc(t)) ? 'Các thanh vận công đã đầy hoặc tới ngưỡng: xem mục Cảnh giới.' : 'Cảnh giới này không ngồi vận công mà tiến được: ' + tr.ds.map(t => '«' + t + '» ' + (window.CTU && CTU.cachCua ? 'luyện bằng ' + CTU.cachCua(t) : '')).join('; ') + '.') : '';
     man.innerHTML = `<div class="xn-bang" role="dialog" aria-label="Tu luyện"><h4>Tu luyện</h4>
       <div class="tu-thanh">${can.map(x => `<button class="u-btn${x.t === thanh ? ' son' : ''}" data-tl="${U.esc(x.t)}"${x.toiDa ? '' : ' disabled'}>${U.esc(x.t)}<small>${so(o[x.t] || 0)} %</small></button>`).join('')}</div>
       ${ly ? `<p>${ly}</p>` : `<input type="range" min="1" max="${toiDa}" value="${tam}" aria-label="Tinh lực bỏ ra"><p class="tu-doc"></p>`}
+      ${!ly && window.CTU && CTU.cachCua ? tr.ds.filter(t => !TUH.vanDuoc(t) && (o[t] || 0) < 100).map(t => `<p class="tu-cach">«${U.esc(t)}» luyện bằng ${U.esc(CTU.cachCua(t))}.</p>`).join('') : ''}
       <div class="xn-nut"><button class="u-btn son" data-tu-ok${toiDa ? '' : ' disabled'}>Tu luyện</button><button class="u-btn" data-tu-thoi>Thôi</button></div></div>`;
     const doc = () => { const r = TUH.tuDon(thanh, tam, true), p = man.querySelector('.tu-doc'); if (p) p.innerHTML = `Bỏ <b>${tam}</b> / ${con} tinh lực · ${r.bc ? `mài bình cảnh <b>+${so(r.bc)} %</b>` : `«${U.esc(thanh)}» <b>+${so(r.tang)} %</b>`}`; };
     doc();

@@ -33,7 +33,7 @@
     if (S.cs || !S.hero) return S.cs;
     const n = S.nac || 1, k = CS.F(n) / CF.f1, moi = (S.ngay || 1) <= 1;
     const lech = XT.cua('lech_cs');
-    S.cs = {}; BASE.forEach(b => S.cs[b] = Math.round((moi ? (CF.khoiDau + (lech[b] || 0)) * k : CS.F(n)) * 100) / 100);   // ván cũ: đầy ngưỡng
+    if (moi) S.dauVan = n; S.cs = {}; BASE.forEach(b => S.cs[b] = Math.round((moi ? (CF.khoiDau + (lech[b] || 0)) * k : CS.F(n)) * 100) / 100);   // ván cũ: đầy ngưỡng
     return S.cs;
   };
   // binh khí chủ tu: người chơi chọn; mặc định loại tư chất cao nhất
@@ -107,13 +107,13 @@
     { k: 'cs_mai_hoa', ten: 'Mai hoa thung', w: { AGI: 1.0, PER: 0.4, END: 0.1 }, ok: d => re(d, TAP), can: ['AGI', 0.75] },
     { k: 'cs_chay_nui', ten: 'Chạy núi đường dài', w: { END: 1.0, AGI: 0.3, VIT: 0.2 }, ok: d => re(d, HOANG) },
     { k: 'cs_ngam', ten: 'Ngâm thuốc luyện thể', w: { VIT: 1.4, END: 0.3 }, ok: d => nha(d) || re(d, /(y_quan|y_duong|duoc)/), bac: true },
-    { k: 'cs_cuc_doan', ten: 'Luyện thân nơi cực đoan', w: { VIT: 0.9, SPR: 0.9, END: 0.4 }, ok: d => re(d, /(ham_bang|da_lang|cu_nham|kiem_trung)/), can: ['VIT', 1], rui: 0.2 },
+    { k: 'cs_cuc_doan', ten: 'Luyện thân nơi cực đoan', w: { VIT: 0.9, SPR: 0.9, END: 0.4 }, ok: d => re(d, /(ham_bang|da_lang|cu_nham|kiem_trung)/), rui: 0.2 },
     { k: 'cs_quan_tuong', ten: 'Quán tưởng cảnh vật', w: { PER: 0.8, SPR: 0.6 }, ok: d => re(d, HOANG) || re(d, /(tinh_xa|^mieu$)/) }
   ];
   CS.MOI = MOI;
   if (typeof DD_ACT !== 'undefined') MOI.forEach(a => {
     const moTa = Object.keys(a.w).map(b => TEN[b]).join(', ');
-    DD_ACT.push({ k: a.k, ok: a.ok, gio: CF.buoi, cd: true, tip: `Tăng ${moTa}${a.can ? ` · cần ${TEN[a.can[0]]} ≥ ${a.can[1] * 100}% ngưỡng` : ''}${a.rui ? ' · có thể bị thương' : ''}`,
+    DD_ACT.push({ k: a.k, ok: d => a.ok(d) && (!window.CTU || !CTU.xet || !!CTU.xet(a.k, d)), gio: CF.buoi, cd: true, tip: `Đẩy thanh tu luyện${a.can ? ` · cần ${TEN[a.can[0]]} ≥ ${a.can[1] * 100}% ngưỡng` : ''}${a.rui ? ' · có thể bị thương' : ''}`,
       label: () => `${a.ten} (${CF.buoi} giờ)${a.bac ? ` · ${ngamGia()} bạc dược liệu` : ''}`,
       run: () => {
         if (a.can && CS.dam() && S.cs[a.can[0]] < a.can[1] * CS.F(S.nac) - 0.005) { log(`Chưa đủ sức: cần ${TEN[a.can[0]]} ${so2(a.can[1] * CS.F(S.nac))}.`, 'b'); CS._khong = true; return 'hut'; }
@@ -140,7 +140,7 @@
     if (!CS.dam()) return '';
     const n = S.nac, F = CS.F(n), T = CS.tran(n), bk = CS.chinhBK(), [c, p] = BK[bk];
     const row = b => { const x = S.cs[b]; return `<div class="o3"><span>${TEN[b]}${b === c ? ' ◆' : b === p ? ' ◇' : ''}</span><span class="bar" style="display:inline-block;width:110px;height:7px;background:#0002;vertical-align:middle"><i style="display:block;height:100%;width:${Math.min(100, Math.round(100 * x / T))}%;background:${x >= F - 0.005 ? '#2f6b3a' : '#7a1f12'}"></i></span><span class="m">${so(x)} / ${so(F)}${x >= F - 0.005 ? ' · đầy' : ''} (trần ${so(T)})</span></div>`; };
-    return `<h3>Chỉ số gốc</h3><p class="m" style="margin:2px 0 6px">Ngưỡng đầy theo cảnh giới; vượt ngưỡng luyện rất chậm. Đột phá giữ nguyên điểm, sức mạnh nhân hệ số cảnh giới ×${so(CS.S(n))}.</p>${BASE.map(row).join('')}`
+    return `<h3>Chỉ số gốc</h3><p class="m" style="margin:2px 0 6px">Chỉ số đi theo các thanh tu luyện của cảnh giới, không cộng riêng. Sức mạnh nhân hệ số cảnh giới ×${so(CS.S(n))}.</p>${BASE.map(row).join('')}`
       + `<p class="m" style="margin:6px 0 2px">Binh khí chủ tu (◆ chỉ số chính, ◇ phụ):</p><p style="margin:0 0 8px">${Object.keys(BK).map(k => `<button class="u-btn${k === bk ? ' son' : ''}" onclick="CS.chon('${k}')">${NV.TEN_TC[k] || k}</button>`).join(' ')}</p><h3>Dẫn xuất</h3>`;
   };
   const h0 = NV.htmlChiSo; NV.htmlChiSo = function () { return CS.html() + h0.apply(this, arguments); };

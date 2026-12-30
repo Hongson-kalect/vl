@@ -143,6 +143,7 @@
   // ---------- G1.5 tự đột phá trong bản sao (chốt 2026-11-26: tích luỹ đầy + qua cổng chặn thì nhân vật tự thử; không dùng đan) ----------
   const tuDP = td => {
     if (window.TUH) TUH.tuQua();   // ?th=1: tự vượt ngưỡng mini game trong bản sao
+    if (window.TUH && TUH.sanSang && TUH.sanSang() && !(window.TT && TT.cur())) { const n1 = S.nac; DP.thu([]); td.dot.push({ n: S.ngay, tu: n1, den: S.nac, ok: S.nac > n1, bb: false }); return true; }   // bán bộ đầy: bản sao tự đột phá
     if (!window.DP || !DP.dk || !DP.dk() || !S.dp || !DP.du() || DP.chan().length) return false;
     const n0 = S.nac; if (n0 === td.nac0) td.tdMax = Math.max(td.tdMax, S.dp.td);
     DP.thu([]); td.dot.push({ n: S.ngay, tu: n0, den: S.nac, ok: S.nac > n0, bb: !!(S.th && S.th.banBo) }); return true;

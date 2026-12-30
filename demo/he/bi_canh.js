@@ -107,7 +107,7 @@
     }
     return null;
   };
-  const sucNpc = (p, r) => (window.NV ? NV.boi(p.nac) : p.nac) * (1 + Object.values(p.pv || {}).reduce((s, v) => s + v, 0)) * (window.TRAN ? TRAN.hsNpc(p) : 1) * (0.6 + 0.8 * r());
+  const sucNpc = (p, r) => (window.NV ? NV.boi(p.nac) : p.nac) * (window.TUH && TUH.heNpc ? TUH.heNpc(p) : 1) * (1 + Object.values(p.pv || {}).reduce((s, v) => s + v, 0)) * (window.TRAN ? TRAN.hsNpc(p) : 1) * (0.6 + 0.8 * r());
   if (window.NHQ) {
     const ds0 = NHQ.dsThem; NHQ.dsThem = p => { const o = ds0(p); const b = BC.muc(p); if (b && coSuat(b) && b.suat.length >= b.cho) o.push('den_bi_canh'); return o; };   /* NPC giữ suất / vào đoàn: doan.js theo tháng */
     if (window.CHON) { const b0 = CHON.boiNpc; CHON.boiNpc = p => { const o = b0(p); const bb = !(p.bt > 0) && BC.muc(p); if (bb && coSuat(bb) && bb.suat.length >= bb.cho) o.den_bi_canh = CF.hut; return o; }; }
