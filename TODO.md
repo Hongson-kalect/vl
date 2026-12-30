@@ -1788,3 +1788,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-30: cổ ghép để ComfyUI vẽ lại (ve_co.py, inpaint đúng vùng cổ, hạt 3; bề ngang nam 1,04, nữ 1,18). Người dùng chê cổ Claude tự vẽ bằng mã — việc vẽ giao ComfyUI.
 - [x] 2026-12-30 Trang thử trận: chiêu «Chưởng» tay không (goc_chuong.js + goc_dau.js), video tools/thu/goc3d/tai/chuong.mp4; chờ người dùng xem hình, bấm thử trên điện thoại.
 - 2026-12-30: thêm 6 thân nam đủ đầu đến chân (figure_lib/dang_thu/dot3: thư sinh, thợ rèn, thợ săn, thiếu hiệp, nông dân, công tử), ghép mặt thử đạt. Nam 9, nữ 7. Mặt nm15, nm21 (tóc mai dài quá ngực) bị cụt, tránh dùng.
+- 2026-12-30: lô nữ (dot4: kiếm khách, hái thuốc, thợ săn, tiểu thư, thôn nữ, nữ đại phu) + vẽ lại thiếu hiệp (tay không chạm kiếm). ghep.py: tỉa đuôi tóc bị cắt phẳng; áo đào nhạt bật AO_MAU_DA. Màu da: thân và mặt cùng kéo về trung vị da lớp mặt cũ theo giới.
