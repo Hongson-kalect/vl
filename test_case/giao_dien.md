@@ -299,4 +299,6 @@ Cách chạy: `demo/index.html?dd=1`, vào ván, bấm một người.
 | Khung «Tương tác», hỏi thăm | cùng ảnh, cắt tới dưới cẳng chân | ⬜ |
 | `?cd=ghep` | về bộ ghép cũ | ⬜ |
 
-Lỗi đã biết: vài người còn mảng trắng rất nhỏ cạnh tai; ảnh người già, người đứng đầu khác nét với ảnh mới.
+Tách nền (2026-12-30): tô nền xanh bằng FLUX (xanh.py) lấy mặt nạ, khe tay/nách sạch, soi 60 người trên nền đậm ✅; chân dung 60 người cùng cỡ, mặt cùng mức ✅.
+
+Lỗi đã biết: mép tay áo trắng phóng to còn hơi răng cưa; ảnh người già, người đứng đầu khác nét với ảnh mới.
