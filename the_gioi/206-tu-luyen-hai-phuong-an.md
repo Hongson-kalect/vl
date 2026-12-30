@@ -87,11 +87,19 @@ Tốc độ (tạm): dồn cả 100 tinh lực được khoảng 19 % một than
 
    Dưới 80 % ngưỡng tăng ×1,5; vượt ngưỡng thì càng gần trần càng chậm. Lặp một việc trong tháng giảm dần (×0,6 mỗi lần).
 
-### A.5 Chỗ yếu của A
+### A.5 Được gì, mất gì
 
-- Ba thanh cùng một kiểu, việc nào đẩy thanh nào cũng được nên chọn thanh gần như không có ý nghĩa.
-- Một việc vừa đẩy thanh vừa cộng chỉ số, mà đường theo thanh lại «lấy lớn hơn», nên người chơi khó thấy công cộng thẳng đi đâu.
-- Ba nấc trong một chặng giống hệt nhau.
+**Được**
+- Linh hoạt: ở đâu cũng có việc hợp chặng để đẩy đúng thanh đang cần, không kẹt vì thiếu một loại nơi hay thiếu tiền mua thuốc.
+- Ít luật phải nhớ: chọn thanh, làm việc, đầy thì lên. Hợp với người chơi phải chia tinh lực cho nhiều việc.
+- Bình cảnh theo tư chất từng thanh vẫn tạo khác biệt giữa người với người.
+- Chỉ số tăng nhờ cả tu luyện lẫn sống (làm việc, đánh nhau, rèn thân), người không theo đuổi thanh vẫn khỏe dần.
+- Đã làm xong, có bộ kiểm, NPC dùng được.
+
+**Mất**
+- Ba thanh cùng cách đẩy nên việc chọn thanh ít ý nghĩa, trừ khi gặp bình cảnh.
+- Hai đường tăng chỉ số «lấy lớn hơn» khó giải thích: người chơi khó biết phần cộng thẳng còn lại bao nhiêu.
+- Các nấc trong một chặng dùng cùng bộ thanh.
 
 ---
 
@@ -123,7 +131,7 @@ Tốc độ (tạm): dồn cả 100 tinh lực được khoảng 19 % một than
 | Chiến đấu (như A.4) | cộng thẳng, nhỏ | trần |
 | **Tôi luyện** (dải 2 trở lên) | cộng thẳng: dược cấp cao, thác nước, hiểm địa | trần theo dải, khoảng 30 % (tạm); đồ phải đúng tầm dải |
 
-**Việc cần quyết khi làm:** ba nguồn phải **cộng vào nhau** (lưu riêng phần tiến trình và phần thêm). A đang «lấy lớn hơn» nên phần cộng thẳng bị nuốt.
+**Việc cần làm nếu theo B:** ba nguồn **cộng vào nhau**, tức lưu riêng phần tiến trình và phần thêm (A đang lấy giá trị lớn hơn).
 
 ### B.4 Ba dải đầu [đề xuất]
 
@@ -161,6 +169,23 @@ Dải 1 đóng vai **hướng dẫn**: người chơi học rằng ngâm thuốc
 
 ---
 
+### B.6 Được gì, mất gì
+
+**Được**
+- Mỗi tiến trình có bản sắc: hành động, nơi chốn, chỉ số riêng; chọn luyện gì là một quyết định.
+- Chỉ số có một đường chính dễ giải thích, và trần rõ.
+- Mỗi dải có cấu trúc riêng; đột phá là mốc người chơi tự bấm.
+- Nhiều chỗ để gắn nội dung: nơi tôi luyện, dược liệu theo tầm, thầy dạy.
+
+**Mất**
+- Nhiều luật hơn: tiến trình, tầng, chặn lệch, ba nguồn chỉ số, ngưỡng.
+- Dễ kẹt: thiếu nơi hoặc thiếu tiền cho một tiến trình thì (nếu chặn lệch) các tiến trình kia cũng dừng.
+- Cần nhiều nội dung hơn: mỗi tiến trình phải có nơi và cách làm ở đủ các vùng.
+- Phải làm lại nhiều phần, NPC phải cân nhắc thêm, bản lưu cũ cần quy đổi.
+- Chưa chơi thử.
+
+---
+
 ## C. So nhanh
 
 | | A (đang chạy) | B (mới) |
@@ -170,6 +195,7 @@ Dải 1 đóng vai **hướng dẫn**: người chơi học rằng ngâm thuốc
 | Chỉ số | theo thanh **và** cộng thẳng | theo tiến trình; cộng thẳng chỉ còn chiến đấu, tôi luyện |
 | Luyện đầy rồi làm thêm | vẫn cộng tới trần | không tăng (trừ chiến đấu) |
 | Đột phá | đầy thanh phá quan là tự lên | bấm đột phá, cần tiến trình + tâm pháp + chỉ số |
+| Độ phức tạp | thấp | cao hơn |
 | Công làm lại | không | `tu_hanh.js`, `cach_tu.js`, `chi_so.js`, cách tu của NPC, bộ kiểm, bản lưu cũ |
 
 ## D. Câu hỏi nên đem đi nghiên cứu
@@ -177,6 +203,7 @@ Dải 1 đóng vai **hướng dẫn**: người chơi học rằng ngâm thuốc
 1. Tiến trình trong một dải: song song tự do, song song chặn lệch, hay tuần tự?
 2. Ngưỡng chỉ số có đáng giữ, hay đủ tiến trình là đủ?
 3. Trần tôi luyện 30 % có đủ để khác biệt mà không thành việc bắt buộc cày?
-4. Thời gian: với tốc độ hiện tại, dồn cả tinh lực đánh mộc nhân thì riêng Ngoại Luyện (9 lượt 100 %) mất khoảng 29 tháng, chưa kể bình cảnh và việc kiếm sống. Dài quá không?
+4. Thời gian: với tốc độ hiện tại, dồn cả tinh lực đánh mộc nhân thì riêng Ngoại Luyện (9 lượt 100 %) mất khoảng 29 tháng, chưa kể bình cảnh và việc kiếm sống. Con số này do tốc độ hiện tại, áp cho cả A lẫn B. Dài quá không?
 5. Năm, sáu dải có đủ khác nhau về cách chơi không, hay chỉ đổi tên thanh?
 6. NPC: cùng khung, tự cân nhắc việc nào lợi nhất; B nhiều điều kiện hơn thì NPC có bị kẹt hàng loạt không?
+7. Có cách lai nào không, ví dụ giữ cách đẩy linh hoạt của A nhưng cho mỗi thanh một hành động «đúng bài» được thêm hệ số?
