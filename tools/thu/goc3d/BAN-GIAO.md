@@ -1,6 +1,6 @@
 # Bàn giao: nhân vật 3D cho trận (2026-12-27)
 
-Đọc file này rồi `KINH-NGHIEM.md` trước khi làm. `NHAT-KY.md` là lịch sử dài, chỉ `grep`. `DOC.md` là cách dựng thân, xương, màu. Áo: `trang_phuc/THIET-KE.md`.
+**Chỉ thêm hoặc sửa một chiêu thì đọc `HUONG-DAN-CHIEU.md` là đủ.** Việc khác: đọc file này rồi `KINH-NGHIEM.md` trước khi làm. `NHAT-KY.md` là lịch sử dài, chỉ `grep`. `DOC.md` là cách dựng thân, xương, màu. Áo: `trang_phuc/THIET-KE.md`.
 
 ## Đang ở đâu
 - Có một nam, một nữ (Tripo nguyên màu, xương Blender) và **77 động tác** trên trang xem: đòn kiếm, đỡ né, trúng đòn, ngã, dậy, đi, chạy, 20 đòn quyền cước, 10 đòn chỏ gối chưởng; thêm các chuỗi nối đòn.
