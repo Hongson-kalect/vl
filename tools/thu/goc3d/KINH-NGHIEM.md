@@ -295,3 +295,5 @@ Nguồn: bản mẫu miễn phí của BluSky Studio (itch.io, được dùng th
 - Đứng chờ trong trận lấy khung cuối của `do_` (đỡ), không phải động tác `thu`; đổi thế thủ phải xem cả trong trận.
 - Quét: co người về chân sau, rồi bước dài hơn một lần chiều dài chân, vai đổ 45 độ theo kiếm, giữ thấp rồi mới rút chân sau. Xoay: thụp, co một gối quay gọn trên chân trụ, người vươn thẳng lúc quay, đáp rộng và thấp lúc chém.
 - Nhát vung bị khựng ở giữa: chia mốc lưỡi kiếm đều khoảng 50 độ mỗi 0,035 giây.
+- So với mẫu phải đo cả quãng tiến, và quay video so sánh bằng máy quay đứng yên. Máy quay bám theo người làm đòn tiến 1 m trông như xoay tại chỗ.
+- Quãng tiến là một phần của lực: đòn xoay, lao phải có bước thật trong động tác (`kd_xoay` 1,65 m). Trận chỉ bù phần còn thiếu cho vừa tầm (`nhipDon`, `CF.voi`); giao hết cho trận thì chân trụ trượt.

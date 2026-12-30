@@ -1803,3 +1803,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Hạ thế thủ kiếm và tay không theo mẫu, làm lại 4 đòn quét, xoay kiếm (đao theo cùng); đo lại 299 động tác. Còn: đấm, chưởng, kiếm «cần sửa», cổ tay côn/thương.
 - [x] 2026-12-30: nút «Tu luyện» có thanh kéo tinh lực; «Sang tháng» luôn hỏi; bỏ tự tu lúc sang tháng; tu còn 1/3; tinh lực cố định 100 (thay công thức tăng theo nấc).
 - 2026-12-30: sửa lỗi sau khi tinh lực về 100 (vài việc tốn tới 110 không làm được): giá ghi bằng số quy về thang 100, buff tinh lực thành giảm tiêu hao nhân nhau (TH.heGiam, sàn 0,5). Còn mở: ca dot13 (luận võ, tiến hơi vượt khoảng cho phép), dot23 (chợ vượt trần).
+- [x] Xoay người chém (kd_xoay): bước tiến 1,06 → 1,65 m theo mẫu; ghi luật đo quãng tiến vào KINH-NGHIEM.md.
