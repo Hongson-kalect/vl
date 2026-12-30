@@ -22,3 +22,4 @@
 - Khoá và xoắn (2026-12-30, người dùng chốt): khớp ghim nằm phía trước điểm đang kéo thì từ nó trở về trước đứng yên hẳn (`khoaTruoc`, `chonKhoa`: chỉ cho đổi các đoạn nằm giữa). «Xoắn» là lăn MỘT đoạn xương quanh trục của nó (`N.xoan`, danh sách `DOAN`): hai đầu đoạn đứng yên, phần ngoài quay theo; bàn tay, bàn chân đang ghim thì khuỷu, gối đi vòng. Kênh `rk` `lk` = xoay gối quanh trục háng - cổ chân (độ).
 - Chỗ đặt bàn chân trong đòn gốc có khi xa quá tầm với, kéo sẽ bị nuốt: `chanThat` đưa về chỗ đứng thật trước khi giải.
 - Bản nháp của trang nằm ở khoá `nan2_<id>`; khoá `nan_<id>` cũ đã xoá theo lời người dùng.
+- Nhìn góc xoay (2026-12-30): dải dẹt hai mặt dọc xương (mặt màu về phía cùi chỏ, đầu gối; mặt kia xanh dương), chọn đoạn thì khung nhỏ thành đồng hồ góc kéo được. Bản chạy trên máy lưu ở localStorage `nan2_<id>` (không có kho trang); thử thì mở `?thu=1` để không đụng bản của người dùng.
