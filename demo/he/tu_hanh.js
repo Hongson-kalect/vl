@@ -165,9 +165,11 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
   // đầy một thanh: mở đặc tính, giữ mãi
   function moDacTinh() {
     const o = tien(), da = S.dacTinh || (S.dacTinh = {});
-    thanhCua(S.nac).forEach(t => { if ((o[t] || 0) >= 100 && !da[t]) { da[t] = 1; const k = (CF.nghieng[t] || [])[0]; if (k) log('«' + t + '» viên mãn: ' + CS.TEN[k].toLowerCase() + ' vượt người thường (+' + Math.round(CF.dacTinh * 100) + ' %).', 'a'); } });
+    thanhCua(S.nac).forEach(t => { if ((o[t] || 0) >= 100 && !da[t]) { da[t] = 1; const k = (CF.nghieng[t] || [])[0]; if (k) log('«' + t + '» viên mãn: ' + TUH.tenDacTinh(t) + ' vượt người thường (+' + Math.round(CF.dacTinh * 100) + ' %).', 'a'); } });
   }
   const CHI_SO_DT = { STR: 'tan_cong', VIT: 'phong_ngu', END: 'khi_huyet', AGI: 'toc_do', PER: 'hoi_tam', SPR: 'noi_cong' };
+  const TEN_DT = { tan_cong: 'tấn công', phong_ngu: 'phòng ngự', khi_huyet: 'khí huyết', toc_do: 'thân pháp', hoi_tam: 'hội tâm', noi_cong: 'nội lực' };
+  TUH.tenDacTinh = t => TEN_DT[CHI_SO_DT[(CF.nghieng[t] || [])[0]]];
   TUH.hsDacTinh = k => Object.keys(S.dacTinh || {}).reduce((h, t) => h * (CHI_SO_DT[(CF.nghieng[t] || [])[0]] === k ? 1 + CF.dacTinh : 1), 1);
   // chỉ số chiến đấu gốc của người chơi: nội suy giữa nấc đầu dải và nấc đầu dải sau
   let dangKhop = false;
@@ -493,7 +495,7 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     if (banBo()) h = '<p><b>Bán bộ ' + ten(bacCua(S.nac).sau) + '</b></p>' + h;
     const viCho = !FULL && window.CHD ? CHD.vi(S.node, dai(S.nac)) : ''; if (viCho && S.nac >= 2) h += '<p class="m">' + viCho + '</p>';
     h += '<p class="m">Sức trong cảnh giới này: ' + Math.round(TUH.q() * 100) + ' % đường tới cảnh giới sau (thanh 60 %, bán bộ 20 %, đột phá 20 %).</p>';
-    const dt = Object.keys(S.dacTinh || {}); if (dt.length) h += '<p class="m">Đặc tính đã mở: ' + dt.map(t => '«' + t + '» ' + CS.TEN[CF.nghieng[t][0]].toLowerCase() + ' +' + Math.round(CF.dacTinh * 100) + ' %').join(' · ') + '</p>';
+    const dt = Object.keys(S.dacTinh || {}); if (dt.length) h += '<p class="m">Đặc tính đã mở: ' + dt.map(t => '«' + t + '» ' + TUH.tenDacTinh(t) + ' +' + Math.round(CF.dacTinh * 100) + ' %').join(' · ') + '</p>';
     dsThanh().forEach(t => {
       const p = Math.min(100, o[t] || 0), bc = TUH.binhCanh(t), dan = S.nac >= 2 ? TUH.dan(t) : null, ketNay = p > bc - 0.5 && p < nguong();
       h += '<div class="o3"><span>' + t + '</span><span class="bar" style="display:inline-block;width:120px;height:7px;background:#0002;vertical-align:middle"><i style="display:block;height:100%;width:' + p + '%;background:#7a1f12"></i></span><span class="m">' + p + ' %' + (p >= nguong() && p < 100 ? ' 🔒' : '')
