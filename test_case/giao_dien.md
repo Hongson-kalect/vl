@@ -276,3 +276,12 @@ Mở: ở nhà mình có vườn, bấm «Làm vườn» (thay hộp nút cũ, C
 | Thôi mối, lấy vào túi, mở thêm ô, sang tháng thu hoạch | Như mã vườn cũ | ⬜ |
 
 Chưa làm: trọ, xưởng, nhà ở, công trình NPC (bước 2–4); dải chuyển công trình ở đáy hiện từ bước 2.
+
+## Hình ghép nhân vật (2026-12-30)
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Nhiều người đứng cạnh nhau (ảnh cả người) | cắt cùng một mức, người cùng cỡ | ✅ trình duyệt, 120 người đều 822×1098 |
+| Áo tn06, tn14, tn25 | không ai mặc | ✅ trình duyệt |
+
+Chưa làm: dáng đứng còn đơn điệu, mặt nam ghép gần như một khuôn, ảnh người già khác nét.

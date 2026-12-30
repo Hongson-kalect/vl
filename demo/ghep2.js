@@ -18,6 +18,8 @@
   const HOI = /hòa thượng|tăng|sa di|hành giả|phương trượng|trụ trì|ni cô|ni sư|sư thái|sư cô|thủ tọa|hoạt phật/i;
   const NI = 'tn28';                                       // mũ ni trùm kín: ni cô đội, sư nam để đầu trọc
   const HERO = { nam: 'nm05', nu: 'tn12' };
+  // áo hỏng (soát 2026-12-30): thiếu nửa thân dưới, hai mẫu còn là áo thun hiện đại. Lọc ở đây để t315 xuất lại cũng không quay về
+  const HONG = ['tn06', 'tn14', 'tn25']; ['nam', 'nu'].forEach(g => { CD[g].ao = CD[g].ao.filter(k => !HONG.includes(k)); });
   function chon(p) {
     const r = NpcCD.mkRng(NpcCD.strHash(p.id) ^ Math.imul((p.coDinh ? 1 : window.NPC_SEED || 1) + (p.cdSeed || 0) * 7919, 2246822519));
     if (!p.gioi) NpcCD.gan(p);
@@ -74,9 +76,9 @@
   const LE = 147;   // lề thêm hai bên cho vai áo (t315)
   const KHUNG = { bust: [LE + 88, 40, 352, 470, 210], full: [LE, 0, 528, H, 396], than: [0, 0, W, H, 480] };      // x, y, rộng, cao, bề rộng xuất
   // cả người (đầu tới gối): phần dưới lấy từ ảnh gốc (chan_dung2/<giới>/duoi, t318), lớp ghép từ ngực đè lên
-  const Y_DUOI = 660;
+  const Y_DUOI = 660, CAO_TOAN = 1098;   // mọi ảnh cả người cao bằng nhau (mức của ảnh ngắn nhất): khung co ảnh cho vừa nên cao thấp lệch là người to nhỏ lệch
   async function toan(s, goc) {
-    const d = await tai(`${s.g}/duoi/${s.nguyen || s.ao}`), c = mk(W, d ? Y_DUOI + d.height : H), g = c.getContext('2d');
+    const d = await tai(`${s.g}/duoi/${s.nguyen || s.ao}`), c = mk(W, d ? CAO_TOAN : H), g = c.getContext('2d');
     if (d) g.drawImage(d, 0, Y_DUOI);
     g.drawImage(goc, 0, 0);
     return c;
