@@ -1,5 +1,19 @@
 # Bàn giao: nhân vật 3D cho trận (2026-12-27)
 
+## BẮT ĐẦU TỪ ĐÂY (cuối ngày 2026-12-30)
+**Đã duyệt 2 đòn bám mẫu Shadow Fight:** `kd_quet_thap` (người dùng tự nắn), `kd_cheo_xuong` (gỡ xoắn; người dùng: «cơ bản thì đòn đó đã ổn từ trước, duyệt»). Không động lại hai đòn này nếu người dùng không yêu cầu. Các đòn khác vẫn là bản cũ, bản tạm.
+
+**Bước kế:** đòn bám mẫu thứ ba, **hất lên trời (KIEM07)**, rồi **xoay chém (KIEM06)**. Dòng mẫu có link đúng giây: `grep "KIEM07" DANH-SACH-HOC-SF.md`.
+1. Xem mẫu khung dày (tay phải đánh, trừ khi mẫu rõ tay trái), dựng hình nộm (`ep_mau/nom/que.py`), rồi ép vào nhân vật (`ep_mau/bo/DOC.md`, đầu file).
+2. Gỡ xoắn cả đòn bằng `go_xoan.js`, thêm id vào `thu_tran_3d/nan/ds.json`, ghi bằng `ghi_nan.sh`, cập nhật `CHAM` ở `goc_dau.js`.
+3. `kiem.sh`, `xem.sh` cả nam nữ; soi dây đỏ, góc giữa các mốc không lớn bất thường (nhất là tay không cầm kiếm), nhát chém nhanh hơn mẫu.
+4. Gửi video so trước / mẫu, người dùng nắn hoặc duyệt, rồi viết thẻ (`the_don.json`).
+
+**Người dùng dặn:** không gọi agent soát; đòn lẻ không di chuyển nhiều; chưa đưa vào game; không sửa `demo/xem/`; hỏi trước khi tiêu điểm Tripo hoặc tải file.
+
+**Chưa kiểm:** ba trang trên mạng sau lần cập nhật cuối (bàn nắn, thử hai người đánh, xem động tác) và điện thoại thật.
+**Còn nợ:** đùi phải gập quá giới hạn ở `kd_cheo_xuong` 0,25 s (nam 129, nữ 135 / 122) và `kd_quet_thap` (126), đã duyệt nên không gấp; đòn tay không, đao, côn chưa vào danh sách bàn nắn; khoảng 14 đòn kiếm cũ lệch mẫu và 222 động tác cũ còn khớp vượt hơn 10° (`ep_mau/bo/xoan_moi_don.txt`).
+
 **Chỉ thêm hoặc sửa một chiêu thì đọc `HUONG-DAN-CHIEU.md` là đủ.** Việc khác: đọc file này rồi `KINH-NGHIEM.md` trước khi làm. `NHAT-KY.md` là lịch sử dài, chỉ `grep`. `DOC.md` là cách dựng thân, xương, màu. Áo: `trang_phuc/THIET-KE.md`.
 
 
@@ -24,7 +38,7 @@
 ## Xem và nhận ghi chú
 - **Bàn nắn dáng** (2026-12-30): `thu_tran_3d/nan_dang.html`, trang https://claude.ai/artifact/RGGcM8PFEuwhNGQYiTbGjG (slug c47d1aa2-9ab3-437c-affd-2c609044867f). Người dùng bấm Lưu thì chỗ sửa nằm ở kho trang, tài liệu `nan/kd_quet_thap`; đọc về rồi áp bằng `khungSua` (goc_nan.js) và ghi vào goc_ep.js. Bước ghi về game chưa viết.
 - **Quét sát đất đã ghi bản người dùng nắn** (2026-12-30): nguồn `thu_tran_3d/nan/kd_quet_thap.json`, ghi bằng `ep_mau/bo/ghi_nan.sh` (cách làm ở `ep_mau/bo/DOC.md`). Còn: háng phải gập 126/122 độ lúc thấp nhất.
-- **Chém xả chéo đã gỡ xoắn** (2026-12-30): nguồn `thu_tran_3d/nan/kd_cheo_xuong.json`, chờ người dùng nắn / duyệt trong bàn nắn. Bàn nắn nay có khớp háng, danh sách 30 đòn kiếm, chọn đoạn + Làm mượt. Còn: gập đùi phải 129°/122 (nữ 135) ở 0,25 s; đòn tay không, đao, côn chưa vào danh sách.
+- **Chém xả chéo đã gỡ xoắn** (2026-12-30): nguồn `thu_tran_3d/nan/kd_cheo_xuong.json`, **người dùng đã duyệt**. Bàn nắn nay có khớp háng, danh sách 30 đòn kiếm, chọn đoạn + Làm mượt. Còn: gập đùi phải 129°/122 (nữ 135) ở 0,25 s; đòn tay không, đao, côn chưa vào danh sách.
 - Nợ xoắn đo bằng dây lưng: `ep_mau/bo/xoan_moi_don.txt`, 300 động tác nam, 78 sạch (mã khớp, góc lớn nhất, số khung ở 30 khung/giây).
 - Trên máy: preview `tran3d`, `http://localhost:8813/xem_dong_tac.html`.
 - Từ xa (riêng tư): https://claude.ai/artifact/1KtvLAAPVcP8iBmAsSA6xT, slug `02a36266-d1b0-439f-a5cc-5e847b3d8fbc`. Cập nhật bằng `publish_files`: `index.html` = `xem_dong_tac.html`, các file khác giữ nguyên đường dẫn; lấy `base_version` bằng `get_artifact` ngay trước đó.
