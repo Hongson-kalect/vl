@@ -1827,3 +1827,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-30: bàn nắn dáng theo mốc: dải ảnh mốc, sửa một mốc thì đoạn giữa hai mốc bên cạnh chạy theo, sửa cho mốc này / các mốc sau / cả đòn, thêm bớt mốc.
 - 2026-12-30: bàn nắn dáng: khớp khoá chặn hẳn phần phía trước, xoắn từng đoạn xương (chạm xương rồi vuốt ngang hoặc kéo thanh), xoá bản chỉnh cũ của người dùng.
 - 2026-12-30: bàn nắn dáng: đồng hồ góc kéo được + dải hai màu cho dễ thấy xương vặn; nút Lưu chạy được trên bản máy.
+- 2026-12-30: bàn nắn dáng: bỏ khung ẩn, phần đã sửa nối thẳng giữa hai mốc; độ giật khuỷu trái bản người dùng nắn 22,8 còn 10,9.

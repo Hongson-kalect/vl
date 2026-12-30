@@ -23,3 +23,4 @@
 - Chỗ đặt bàn chân trong đòn gốc có khi xa quá tầm với, kéo sẽ bị nuốt: `chanThat` đưa về chỗ đứng thật trước khi giải.
 - Bản nháp của trang nằm ở khoá `nan2_<id>`; khoá `nan_<id>` cũ đã xoá theo lời người dùng.
 - Nhìn góc xoay (2026-12-30): dải dẹt hai mặt dọc xương (mặt màu về phía cùi chỏ, đầu gối; mặt kia xanh dương), chọn đoạn thì khung nhỏ thành đồng hồ góc kéo được. Bản chạy trên máy lưu ở localStorage `nan2_<id>` (không có kho trang); thử thì mở `?thu=1` để không đụng bản của người dùng.
+- Không còn khung ẩn (2026-12-30): đòn ép mẫu có dáng ở mọi khung 1/60 giây, cộng chỗ sửa lên trên thì giữa hai mốc đường gốc vẫn lộ ra (khuỷu nhảy 8 cm ở 0,38 s). `khungSua` giờ xét theo nhóm (thân, từng chân, từng tay): nhóm nào đã sửa ở một trong hai mốc bên cạnh thì đoạn đó nối thẳng dáng mốc với dáng mốc, tay nối trong hệ của ngực; nhóm chưa sửa giữ nguyên gốc.
