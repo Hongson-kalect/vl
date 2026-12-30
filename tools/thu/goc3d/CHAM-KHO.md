@@ -10,7 +10,7 @@ Trang có hình: `tai/cham_kho.html` (chỉ ở máy). Sửa ở `sf/cham.txt`, 
 | Thế, di chuyển, sinh hoạt | 35 | 7 | 1 | 2 |
 | Trúng đòn, đứng dậy | 18 | 4 | 0 | 0 |
 | Đá | 19 | 7 | 0 | 4 |
-| Quyền, chưởng | 5 | 6 | 11 | 0 |
+| Quyền, chưởng | 16 | 6 | 0 | 0 |
 | Đao | 27 | 15 | 0 | 0 |
 | Thương | 11 | 8 | 2 | 0 |
 | Côn | 11 | 7 | 0 | 0 |
@@ -21,12 +21,11 @@ Trang có hình: `tai/cham_kho.html` (chỉ ở máy). Sửa ở `sf/cham.txt`, 
 | Kiếm Nhật | 4 | 1 | 0 | 0 |
 | Phi đao | 3 | 1 | 0 | 0 |
 | Vật, quật | 7 | 1 | 0 | 0 |
-| **Tổng** | **187** | **91** | **15** | **6** |
+| **Tổng** | **198** | **91** | **4** | **6** |
 
-## Làm lại (15)
+## Làm lại (4)
 
 - **Né mà người gần như không dời:** Né lùi `ne` (mẫu [THAN03](https://youtu.be/GtTChwLVVdU?t=146)).
-- **Đứng tại chỗ đưa tay: hông không hạ, chân không đạp, vai không xoay:** Đấm nhẹ tay trước `q_dam_truoc` (mẫu [QUYEN01](https://youtu.be/GtTChwLVVdU?t=29)); Đấm thẳng tay sau `q_dam_sau` (mẫu [QUYEN01](https://youtu.be/GtTChwLVVdU?t=29)); Đấm bụng `q_dam_bung` (mẫu [QUYEN04](https://youtu.be/GtTChwLVVdU?t=35)); Móc tay trước `q_moc_truoc` (mẫu [QUYEN02](https://youtu.be/GtTChwLVVdU?t=31)); Móc tay sau `q_moc_sau` (mẫu [QUYEN02](https://youtu.be/GtTChwLVVdU?t=31)); Móc hất lên `q_moc_len` (mẫu [QUYEN06](https://youtu.be/GtTChwLVVdU?t=40)); Chỏ ngang `q_cho_ngang` (mẫu [QUYEN17](https://youtu.be/GtTChwLVVdU?t=568)); Chỏ hất lên `q_cho_len` (mẫu [QUYEN07](https://youtu.be/GtTChwLVVdU?t=41)); Xoay người đấm lưng tay `q_xoay_lung` (mẫu [QUYEN05](https://youtu.be/GtTChwLVVdU?t=38)); Đơn chưởng `q_chuong` (mẫu [QUYEN03](https://youtu.be/GtTChwLVVdU?t=34)); Song chưởng `q_song_chuong` (mẫu [CHUONG01](https://youtu.be/GtTChwLVVdU?t=283)).
 - **Thương chỉ nhích ra một chút; mẫu duỗi chân sau, vươn cả người:** Thương: đâm giữa `th_dam` (mẫu [THUONG01](https://youtu.be/GtTChwLVVdU?t=1014)); Thương: gạt vòng rồi đâm `th_lan_na` (mẫu [THUONG08](https://youtu.be/GtTChwLVVdU?t=1038)).
 - **Ba vòng xoay mà hai kiếm dựng trên đầu, người đứng thẳng:** Song kiếm: xoay chém ba vòng `sk_xoay_ba` (mẫu [SONGKIEM05](https://youtu.be/GtTChwLVVdU?t=1282)).
 
@@ -54,7 +53,7 @@ Trang có hình: `tai/cham_kho.html` (chỉ ở máy). Sửa ở `sf/cham.txt`, 
 - **Nhảy đá thân thẳng đuột, bốn cái na ná nhau; bạn cũng đã chê nhóm này:** Xoay người bay đá `da_xoay_bay` (mẫu [DA14](https://youtu.be/GtTChwLVVdU?t=88)); Đá bay thẳng `da_bay_thang` (mẫu [DA16](https://youtu.be/GtTChwLVVdU?t=94)); Chẻ gót trên không `da_che_bay` (mẫu [DA12](https://youtu.be/GtTChwLVVdU?t=80)); Nhảy đá kéo `da_nhay_keo` (mẫu [DA18](https://youtu.be/GtTChwLVVdU?t=100)).
 - **Đã có bản hai người (cõng quật qua lưng) tốt hơn:** Quật qua vai `quat_vai` (mẫu [VAT02](https://youtu.be/GtTChwLVVdU?t=110)); Bị quật qua vai `bi_quat` (mẫu [VAT02](https://youtu.be/GtTChwLVVdU?t=110)).
 
-## Đạt (187)
+## Đạt (198)
 
 - **Dáng rõ, hạ người và vươn đủ:** Đâm giữa `kd_dam_giua`; Nhảy bổ xuống `kd_nhay_bo`; Nhảy chém lên `kd_nhay_hat`; Nhảy chém lên từ trái `kd_nhay_hat_t`; Bước lên chém `kd_luot_chem`; Bổ đất `kd_bo_dat`; Đâm từ trên không `kd_dam_khong`; Phi xoay đâm `phi_xoay_dam`; Gồng lực trảm (hai tay) `kk_manh`; Nện cả cây xuống đất `kd_nen_ca`.
 - **Làm lại 30/12: lao dài, co gối quay, đáp thấp, người đổ theo kiếm:** Quét ngang lưng `kd_quet_giua`; Quét ngang từ trái `kd_quet_giua_t`; Xoay người chém `kd_xoay`; Xoay ngược chém từ trái `kd_xoay_t`.
@@ -63,6 +62,7 @@ Trang có hình: `tai/cham_kho.html` (chỉ ở máy). Sửa ở `sf/cham.txt`, 
 - **Đã hạ theo thế thủ mới 30/12:** Đi `di_kiem`; Chạy `chay_kiem`; Tiến thủ thế `tien_kiem`; Lùi thủ thế `lui_kiem`; Đi lùi `lui_nhanh`; Chạy lùi `chay_lui`; Bước sang trái `sang_trai`; Bước sang phải `sang_phai`.
 - **Làm lại 30/12: hông thấp, chân rộng như mẫu:** Thủ thế, thở (kiếm) `thu`; Thủ thế, thở (tay không) `thu_quyen`.
 - **Ngã, bay, gục, đứng dậy rõ và có sức nặng:** Choáng `tr_choang`; Gục ngã `tr_guc`; Văng ngã `tr_van`; Ngã ngửa `tr_ngua`; Ngã sấp `tr_sap`; Bay ngửa bật dậy `tr_lon`; Bật dậy `tr_bat`; Chống tay dậy `tr_chong`; Đứng dậy `tr_day`; Lăn tới đứng dậy `tr_lan_toi`; Lăn lui đứng dậy `tr_lan_lui`; Hất tung rồi rơi `tr_khong`; Trúng đòn từ sau `tr_sau`; Trúng đòn vào bụng `tr_bung`; Trúng đòn vào đầu `tr_dau`; Trúng đòn vào chân `tr_chan`; Bị phá thủ `tr_pha`; Đứng khi máu thấp `tr_yeu`.
+- **Làm lại 30/12: hạ hông, chân sau đạp duỗi, vai xoay theo tay:** Đấm nhẹ tay trước `q_dam_truoc`; Đấm thẳng tay sau `q_dam_sau`; Đấm bụng `q_dam_bung`; Móc tay trước `q_moc_truoc`; Móc tay sau `q_moc_sau`; Móc hất lên `q_moc_len`; Chỏ ngang `q_cho_ngang`; Chỏ hất lên `q_cho_len`; Xoay người đấm lưng tay `q_xoay_lung`; Đơn chưởng `q_chuong`; Song chưởng `q_song_chuong`.
 - **Có nén người rồi bung:** Gối bay `q_goi_bay`; Nhảy đấm bổ `q_nhay_dam`; Đấm đất `q_dam_dat`; Kết ấn `ket_an`; Vận khí `van_khi`.
 - **Đá thẳng chân, trụ vững, thân ngả đối lại:** Đạp đẩy `q_dap`; Đá ngang `q_da_ngang`; Đá vòng thân `q_da_vong_than`; Đá vòng cao `q_da_vong`; Đá kép `q_da_kep`; Xoay lưng đạp `q_xoay_dap`; Cúi người đá móc `q_da_no`; Quét chân `da_quet`; Quét chân hai vòng `da_quet_hai`; Đá bay hai nhịp `da_bay_hai`; Lộn ngược đá `da_lon_nguoc`; Chống tay đá hậu `da_chong`; Bay đạp hai chân `da_hai_chan`; Xoay đá rồi trượt sàn `da_truot`; Nhảy quay lưng đá `da_nhay_lung`; Chống tay lộn đá `da_lon_chong`; Lộn bổ gót `da_lon_bo`; Móc chân hất lên, đá cao `da_moc_hat`; Giẫm rồi đạp `da_giam_dap`.
 - **Động tác sinh hoạt, đủ dùng:** Đi hùng hổ `di_hung`; Rút kiếm `rut_kiem`; Cất kiếm `cat_kiem`; Ôm quyền chào `chao`; Quỳ một gối thở dốc `quy_tho`; Uống đan dược `uong_dan`; Ngồi vận công `toa_cong`; Thắng, thu kiếm vào vỏ `thang_thu`; Quỳ dâng kiếm xin hàng `dau_hang`; Quay lưng bỏ chạy `bo_chay`; Quay người đổi hướng `quay_nguoi`; Đứng nghỉ, thở (kiếm) `tho`; Đứng nghỉ, thở (tay không) `tho_quyen`.

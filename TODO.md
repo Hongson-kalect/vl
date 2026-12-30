@@ -1805,3 +1805,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-30: sửa lỗi sau khi tinh lực về 100 (vài việc tốn tới 110 không làm được): giá ghi bằng số quy về thang 100, buff tinh lực thành giảm tiêu hao nhân nhau (TH.heGiam, sàn 0,5). Còn mở: ca dot13 (luận võ, tiến hơi vượt khoảng cho phép), dot23 (chợ vượt trần).
 - [x] Xoay người chém (kd_xoay): bước tiến 1,06 → 1,65 m theo mẫu; ghi luật đo quãng tiến vào KINH-NGHIEM.md.
 - 2026-12-30: the_gioi/206 — đặc tả hai phương án tu luyện (A đang chạy, B mới đang bàn, chưa code) để người dùng đem đi nghiên cứu.
+- [x] Làm lại 11 đòn đấm, chỏ, chưởng theo mẫu (thu_tran_3d/goc_dam.js), có video so mẫu. Còn: kiếm «cần sửa», cổ tay côn/thương, động tác mới theo DANH-SACH-HOC-SF.md.

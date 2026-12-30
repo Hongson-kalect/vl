@@ -3,7 +3,7 @@
 **Chỉ thêm hoặc sửa một chiêu thì đọc `HUONG-DAN-CHIEU.md` là đủ.** Việc khác: đọc file này rồi `KINH-NGHIEM.md` trước khi làm. `NHAT-KY.md` là lịch sử dài, chỉ `grep`. `DOC.md` là cách dựng thân, xương, màu. Áo: `trang_phuc/THIET-KE.md`.
 
 
-**Thế thủ và kiếm (2026-12-30):** đã hạ thế thủ kiếm và tay không (đao, đi, lùi theo cùng; côn, thương giữ cũ), làm lại `kd_quet_giua`, `kd_quet_giua_t`, `kd_xoay`, `kd_xoay_t` bằng `laoQuet`, `thanXoay`, `vongXoay` trong `goc_trai.js`. Cách làm: KINH-NGHIEM.md mục cuối. Kế theo CHAM-KHO.md: đấm và chưởng, rồi nhóm kiếm «cần sửa».
+**Thế thủ và kiếm (2026-12-30):** đã hạ thế thủ kiếm và tay không (đao, đi, lùi theo cùng; côn, thương giữ cũ), làm lại `kd_quet_giua`, `kd_quet_giua_t`, `kd_xoay`, `kd_xoay_t` bằng `laoQuet`, `thanXoay`, `vongXoay` trong `goc_trai.js`. Cách làm: KINH-NGHIEM.md mục cuối. **Đấm, chưởng:** 11 đòn làm lại trong `goc_dam.js`. Kế: nhóm kiếm «cần sửa», rồi động tác mới trong DANH-SACH-HOC-SF.md.
 
 **Kiểm xương khớp (2026-12-30):** `kiem_xuong/README.md`. Khung dùng được nhưng còn hỏng: cổ chân lệch trước 3 cm, gối và khuỷu bẹp khi gập sâu, cổ tay gập quá mức ở côn/thương, hở háng khi ngồi khoanh. **Đã sửa cả nam nữ bằng `goc_khop.js` (lúc nạp), trừ cổ tay côn/thương**; làm cổ tay thì gỡ luôn khung giật ở `th_do`, `cn_chi_troi`.
 

@@ -297,3 +297,9 @@ Nguồn: bản mẫu miễn phí của BluSky Studio (itch.io, được dùng th
 - Nhát vung bị khựng ở giữa: chia mốc lưỡi kiếm đều khoảng 50 độ mỗi 0,035 giây.
 - So với mẫu phải đo cả quãng tiến, và quay video so sánh bằng máy quay đứng yên. Máy quay bám theo người làm đòn tiến 1 m trông như xoay tại chỗ.
 - Quãng tiến là một phần của lực: đòn xoay, lao phải có bước thật trong động tác (`kd_xoay` 1,65 m). Trận chỉ bù phần còn thiếu cho vừa tầm (`nhipDon`, `CF.voi`); giao hết cho trận thì chân trụ trượt.
+
+## Đấm, chỏ, chưởng dựng theo mẫu (2026-12-30)
+- 6 đòn đấm lấy từ người thật trông nhẹ vì hông không hạ, chân không đạp; thay bằng khung đặt tay trong `goc_dam.js` (ghi đè bản cũ cùng tên).
+- Công thức: lấy đà hông thấp 0,6 và lùi, chân trước nhấc bước, chạm lúc chân vừa đặt; hông tới 0,45, chân sau duỗi, gót nhấc 45 đến 50 độ, ngực cúi 30 đến 48 độ và xoay 110 đến 130 độ từ lúc lấy đà tới lúc chạm.
+- Bàn chân bước phải tới đúng chỗ trước khi chạm đất 25 ms và nhấc đủ cao, không thì quệt đất.
+- `moi: 1` = độ cao hông viết thẳng theo thế thủ mới, không qua `haY`.

@@ -5,6 +5,7 @@
    tay R / L: Ru, Rv [ngang, cao] bắp, cẳng (ngang: 0 trước, + ra phía ngoài của tay đó; cao: + lên, quá 90 = lật ra sau); Rl hướng lòng bàn tay; Rn nắm 0..1; Rc 0..1 dựng cổ tay thành chưởng, Rb hướng ngón khi đó */
 import * as THREE from 'three';
 import { docCong as doc, haY } from './goc_nga.js';
+import { DAM } from './goc_dam.js';
 const V3 = (...a) => new THREE.Vector3(...a), Q = () => new THREE.Quaternion(), RAD = Math.PI / 180, kep = (x, a, b) => Math.min(b, Math.max(a, x)), em = x => (x = kep(x, 0, 1), x * x * (3 - 2 * x)), SS = ['Left', 'Right'];
 const eul = (a, b, c) => Q().setFromEuler(new THREE.Euler(a * RAD, b * RAD, c * RAD, 'YXZ')), tia = (a, n) => { const m = Math.sqrt(Math.max(0, 1 - n * n)); return V3(n, -Math.sin(a * RAD) * m, Math.cos(a * RAD) * m); }, huong = (ng, cao, sg) => V3(sg * Math.sin(ng * RAD) * Math.cos(cao * RAD), Math.sin(cao * RAD), Math.cos(ng * RAD) * Math.cos(cao * RAD));
 // thế thủ tay không, trùng thuQuyen()
@@ -20,16 +21,6 @@ const hai2 = (ny, l, r, kl = [.7, -.7, 0], kr = [-kl[0], kl[1], kl[2]]) => ({ ..
 const KIEM = { ...THU, y: .77, hp: 6.2, hy: 8.1, hr: -.3, np: 10.6, ny: 5.9, nr: .2, dp: 3, dw: .9, dr: 0, Rt: [-.162, .544], Ra: -8, Lt: [.259, -.248], La: 48, Ru: [128.1, -70.7], Rv: [-4, -29.9], Rl: [0, 0, 1], Lu: [116.9, -66.2], Lv: [-24.3, -26.4], Ll: [-.8, -.4, .2], Ln: .3 };
 const nguocLai = (k, T, g) => k.map(([t, o]) => [(T - t) * g, o]).reverse();
 export const CAN = {
-  q_cho_ngang: { ten: 'Chỏ ngang', vao: .14, cham: .235, ra: .40, k: [[0, THU],
-    [.14, { y: .85, z: -.05, hy: 60, ny: 72, np: 4, Lu: [104, -4], Lv: [-34, 12], Ru: [22, -40], Rv: [-20, 40], Lp: 6, Rt: [-.068, .547], Ry: 0 }],
-    [.18, { hy: 34, Lu: [86, 0], Lv: [-56, 8], Ry: .05 }], [.21, { Rt: [-.068, .62] }],
-    [.235, { y: .85, z: .20, hy: -2, ny: -26, np: 9, nr: 4, La: 8, Lp: 36, Lu: [4, 4], Lv: [-136, 4], Ll: [0, -1, 0], Ru: [44, -52], Rv: [-10, 42], Ry: 0 }],
-    [.31, { z: .22, hy: -18, ny: -62, Lu: [-48, -4], Lv: [-178, -4], La: -4, Lp: 42 }], [.42, { Lu: [20, -58], Lv: [-84, 14], ny: -14 }], [.72, thu(.14)]] },
-  q_cho_len: { ten: 'Chỏ hất lên', vao: .15, cham: .235, ra: .38, k: [[0, THU],
-    [.15, { y: .78, z: -.02, hy: 32, ny: 20, np: 20, dp: 10, Ru: [38, -92], Rv: [0, 40], Lu: [40, -44], Lv: [-12, 48], Rt: [-.068, .547], Ry: 0 }],
-    [.18, { Ry: .04 }], [.21, { Rt: [-.068, .58], Ru: [30, -50], Rv: [-10, 100] }],
-    [.235, { y: .92, z: .24, hy: 52, ny: 44, np: 4, dp: 8, Ru: [12, 4], Rv: [-20, 146], Rl: [1, 0, 0], Ry: 0, Lp: 38, La: 40 }],
-    [.28, { y: .95, z: .26, ny: 46, np: 0, Ru: [12, 20], Rv: [-20, 152] }], [.38, { Ru: [24, -34], Rv: [-24, 74], ny: 44 }], [.70, thu(.10)]] },
   q_cho_xuong: { ten: 'Chỏ bổ xuống', vao: .20, cham: .30, ra: .44, k: [[0, THU],   // cẳng tay trái luôn nằm trong một mặt phẳng đứng (Lu, Lv cùng hướng ngang): quét ngang là khuỷu bị xoay vòng, người dùng chê
     [.20, { y: .99, z: .05, hy: 52, ny: 60, np: -14, dp: 10, Lu: [18, 72], Lv: [-10, 164], Rp: 8, Lp: 26, Rt: [-.068, .52], Ry: .05 }],
     [.25, { Ry: .085 }], [.26, { Lu: [10, 34], Lv: [-10, 142] }], [.268, { Rt: [-.068, .70] }],
@@ -47,17 +38,6 @@ export const CAN = {
     [.58, { Rw: 0, Rt: [-.068, 1.60], Rp: 0, Ry: .10, Ru: [36, -60], Rv: [-22, 20], Lu: [46, -60], Lv: [-14, 26] }],
     [.64, { y: .84, z: 1.10, hp: 6, np: 20, Ry: 0, Lw: .4, Lt: [.224, .92], Ly: .06, Lp: 30 }],
     [.70, { y: .75, z: 1.12, np: 24, Lw: 0, Ly: 0 }], [.94, thu(1.12)]] },
-  q_chuong: { ten: 'Đơn chưởng', vao: .19, cham: .275, ra: .46, k: [[0, THU],
-    [.19, { y: .80, z: -.06, hy: 58, ny: 72, np: 4, Lu: [140, -44], Lv: [4, 6], Ll: [0, 1, .1], Ln: .1, Rt: [-.068, .547], Ry: 0, Lc: .2 }],
-    [.215, { Ry: .05, Lu: [124, -52] }], [.236, { Lu: [80, -78], Lv: [0, 10] }], [.255, { Rt: [-.068, .66], Lu: [14, -42] }],
-    [.275, { y: .80, z: .20, hy: 4, ny: -22, np: 10, Lu: [2, -2], Lv: [-2, 4], Lc: 1, Ll: [0, 0, 1], Ln: 0, Ry: 0, La: 26, Lp: 26, Ru: [50, -70], Rv: [-20, 10] }],
-    [.39, { y: .79, z: .22, ny: -28 }], [.82, thu(.18)]] },
-  q_song_chuong: { ten: 'Song chưởng', vao: .22, cham: .315, ra: .50, k: [[0, THU],
-    [.12, { Lu: [80, -84], Ru: [80, -84], Lv: [-4, 22], Rv: [-4, 22] }],
-    [.22, { y: .72, z: -.07, hy: 20, ny: 12, np: 10, Lu: [166, -54], Lv: [2, 14], Ru: [166, -54], Rv: [2, 14], Ll: [0, 0, 1], Rl: [0, 0, 1], Ln: .1, Rn: .1, Lc: .9, Rc: .9, Rt: [-.068, .547], Ry: 0 }],
-    [.25, { Ry: .05 }], [.268, { Lu: [84, -80], Ru: [84, -80], Lv: [-2, 10], Rv: [-2, 10] }], [.29, { Rt: [-.068, .72], Lu: [14, -44], Ru: [14, -44] }],
-    [.315, { y: .82, z: .25, hy: 10, ny: 4, np: 12, Lu: [6, -4], Lv: [-6, 4], Ru: [6, -4], Rv: [-6, 4], Lc: 1, Rc: 1, Ln: 0, Rn: 0, Ry: 0, La: 30, Lp: 28 }],
-    [.44, { y: .80, z: .27, np: 15 }], [.90, thu(.24)]] },
   q_nhay_dam: { ten: 'Nhảy đấm bổ', vao: .20, cham: .53, ra: .68, k: [[0, THU],
     [.20, { y: .66, z: .05, hp: 14, np: 36, dp: 8, Lu: [120, -60], Lv: [40, -40], Ru: [40, -80], Rv: [0, 0], Lp: 40, Ry: 0, Rt: [-.068, .547] }],
     [.31, { y: 1.0, z: .28, np: 4, Rp: 45, Lp: 60, Ru: [14, -34], Rv: [-14, 30], Lu: [116, -24], Lv: [6, 70], Rw: 0 }],
@@ -89,13 +69,6 @@ export const CAN = {
     [1.95, { Rn: 1, Ln: 1, Ru: [100, -60], Rv: [-14, -4], Lu: [100, -60], Lv: [-14, -4] }], [2.10, { y: .755, z: -.02, np: -1, dp: 10, Ru: [150, -44], Rv: [8, 6], Lu: [150, -44], Lv: [8, 6], Rl: [.1, 1, -.1], Ll: [-.1, 1, -.1], Rn: 1, Ln: 1 }], [2.22, { y: .775, np: -5, dp: 5 }], [2.34, { y: .762, np: -3 }],
     [2.50, { x: 0, y: .772, z: -.02, hy: 6, ny: 4, np: -4, dp: 7, Ru: [152, -42], Rv: [8, 8], Lu: [152, -42], Lv: [8, 8], Rl: [.1, 1, -.1], Ll: [-.1, 1, -.1], Rt: [-.34, .14], Ra: -26, Lt: [.224, -.254], La: 32, Ry: 0, Rn: 1, Ln: 1 }], [2.70, { Rt: [-.22, .30], Ry: .05, y: .86, Ru: [90, -62], Rv: [-10, 14], Lu: [90, -62], Lv: [-10, 14] }], [2.95, THU]] },
   // bước chân trái vượt lên, xoay lưng theo chiều kim đồng hồ, lưng nắm đấm phải quật tới
-  q_xoay_lung: { ten: 'Xoay người đấm lưng tay', vao: .13, cham: .47, ra: .66, xoay: 1, k: [[0, THU], [.13, { y: .82, z: .03, hy: 66, ny: 80, np: 10, Lp: 34, Ru: [12, -36], Rv: [-44, 36], Lu: [48, -62], Lv: [-8, 18], Ry: 0, Rp: 0, Rt: [-.068, .547], Ra: 24, Lt: [.224, -.254], Ly: 0, dw: 4 }],
-    [.20, { Lt: [.27, .42], Ly: .07, Lp: 16, La: 0 }], [.25, { Lt: [.235, .87], Ly: .035, Lp: 0 }], [.28, { ...xo(-105, { hy: 43.8, ny: 36, Ru: [2, -20], Rv: [-112, 26], Rl: [.6, 0, -.8], Lu: [44, -62], Lv: [-10, 14], Ll: [-.975, .035, -.218] }), y: .84, z: .42, np: 10, dw: -36, Lt: [.224, .951], Ly: 0, Lp: 0, La: -48, Ra: -34, Rp: 22, Ry: 0 }],
-    [.31, { Rt: [-.068, .547], Rp: 48, Ra: -80, Ry: 0 }], [.36, { ...xo(-208, { hy: 43.8, ny: 30, Ru: [-14, -10], Rv: [-140, 6], Rl: [.6, 0, -.8], Lu: [40, -50], Lv: [-16, 36], Ll: [-.975, .035, -.218] }), y: .88, z: .74, np: 9, dw: -268, La: -165, Lp: 26, Lt: [.224, .951], Rt: [.52, .70], Ry: .10, Rp: 34, Ra: -160 }],
-    [.42, { ...xo(-284, { Ru: [-16, 2], Rv: [-90, 4] }), dw: -345, Rt: [.42, 1.36], Ry: .09, Rp: 10, Ra: -262 }],
-    [.47, { ...xo(-338, { hy: 43.8, ny: 50, Ru: [26, 2], Rv: [18, 3], Rl: [.5, -.2, -.85], Lu: [84, -44], Lv: [6, 26], Ll: [-.975, .035, -.218] }), y: .82, z: 1.10, np: 7, dw: -356, La: -290, Lp: 34, Rt: [-.068, 1.622], Ry: 0, Rp: 0, Ra: -329 }],
-    [.55, { ...xo(-352, { hy: 43.8, ny: 30, Ru: [38, -4], Rv: [30, 0], Lu: [84, -46], Lv: [6, 24] }), y: .81, z: 1.13, np: 8, dw: -357 }], [.64, { ...xo(-353, { Ru: [38, -8], Rv: [26, 0] }) }], [.70, { Lt: [.224, .951], La: -300, Lp: 14, Rt: [-.068, 1.622], Ry: 0, Rp: 0, Ra: -329 }],
-    [.96, { ...THU, ...xo(-360, { hy: 43.8, ny: 42.7, Ru: THU.Ru, Rv: THU.Rv, Rl: THU.Rl, Lu: THU.Lu, Lv: THU.Lv, Ll: THU.Ll }), z: 1.14, dw: -357, Rt: [-.068, 1.622], Ra: -329, Lt: [.224, .951], La: -309 }]] },
   // quật qua vai: hai tay túm, chân phải chen vào, chân trái vòng ra sau, lưng áp địch, hạ hông rồi gập người kéo qua vai phải; quay tiếp về thế thủ
   quat_vai: { ten: 'Quật qua vai', vao: .12, cham: .60, ra: 1.22, xoay: 1, k: [[0, THU], [.12, { y: .86, z: .06, hy: 30, ny: 16, np: 12, Lu: [10, -14], Lv: [2, 8], Ru: [12, -10], Rv: [-4, 10], Ll: [0, -.5, .85], Rl: [0, -.5, .85], Ln: 0, Rn: 0, Lp: 18, Rt: [-.068, .547], Ry: 0, Lt: [.224, -.254], Ly: 0, La: 51, Ra: 31, dw: 3 }],
     [.18, { Ln: 1, Rn: 1, y: .80, z: .05 }], [.23, { Rt: [.03, .53], Ry: .04, Ra: 86, Rp: 6 }], [.25, { ...xo(52, { Rl: [0, -.5, .85], Ll: [0, -.5, .85] }), hy: 56, ny: 60, np: 4, dw: 40, Lu: [58, -26], Lv: [-6, 12], Ru: [16, -20], Rv: [-20, 24] }], [.28, { Rt: [.10, .42], Ry: 0, Ra: 128, Rp: 10, Lt: [.224, -.254], Ly: 0, Lp: 30, La: 60 }], [.31, { ...xo(118, { Rl: [0, -.5, .85], Ll: [0, -.5, .85] }) }], [.35, { Lt: [-.12, .02], Ly: .07, La: 124 }],
@@ -160,9 +133,10 @@ export const CAN = {
   CAN.rut_kiem = { ten: 'Rút kiếm', vao: .14, cham: .5, ra: .90, k: R, vo: { nam: .32, mui: .515, dai: [.14, .30] } };
   CAN.cat_kiem = { ten: 'Cất kiếm', vao: .12, cham: .7, ra: 1.12, nguoc: G, k: nguocLai(R, .98, G), vo: CAN.rut_kiem.vo };
 }
+Object.assign(CAN, DAM(THU, thu, xo));   // đấm, chỏ, chưởng: goc_dam.js
 const TRE = { nguc: 0, dau: .01, bap: -.008, cang: -.020 }, TACH = new Set(['Rt', 'Lt', 'Ru', 'Rv', 'Rl', 'Rb', 'Lu', 'Lv', 'Ll', 'Lb']), DC = {};
 const DUNG_THANG = ['tho_quyen', 'chao', 'van_khi', 'uong_dan'];   // lúc không đánh thì đứng thẳng, không hạ theo thế thủ
-for (const id in CAN) { const C = DC[id] = {}, D = CAN[id]; for (const [t, o] of D.k) for (const q in o) if (TACH.has(q)) o[q].forEach((v, i) => (C[q + i] ||= []).push([t, v])); else (C[q] ||= []).push([t, o[q]]); if (!DUNG_THANG.includes(id)) haY(C, D.k[0][1] === KIEM ? KIEM.y : THU.y, .925, ['Rw', 'Lw']); D.T = D.k.at(-1)[0]; }
+for (const id in CAN) { const C = DC[id] = {}, D = CAN[id]; for (const [t, o] of D.k) for (const q in o) if (TACH.has(q)) o[q].forEach((v, i) => (C[q + i] ||= []).push([t, v])); else (C[q] ||= []).push([t, o[q]]); if (!DUNG_THANG.includes(id) && !CAN[id].moi) haY(C, D.k[0][1] === KIEM ? KIEM.y : THU.y, .925, ['Rw', 'Lw']); D.T = D.k.at(-1)[0]; }
 // Tay gần thẳng thì hướng khuỷu không xác định, lòng bàn tay song song cẳng tay cũng vậy: tính thẳng từng khung sẽ LẬT 180 độ trong một khung.
 // Nướng sẵn hai hướng đó theo khung mang dọc đường tay (không tự xoắn), rồi làm mượt có trọng số: chỗ nào rõ hướng thì theo, chỗ mơ hồ thì nối êm.
 const BUOC = 1 / 240, SIG = .022, NUONG = {}, ngang_ = (x, e) => x.clone().addScaledVector(e, -x.dot(e));
