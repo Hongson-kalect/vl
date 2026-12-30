@@ -129,3 +129,6 @@ Người dùng xem bản đầu: «khá thường dân»; muốn bay nhảy như
 - Nút «Chưởng» (chỉ khi tay không) hoặc phím I, hồi 8 giây. Dồn khí ở hông 0,42 giây, đẩy hai chưởng (động tác sẵn `q_chuong_hai`, bảng `CHIEU.chuong.nhip` ép giờ), luồng bay 20 m/s, xa 7 m. Trúng 22 máu, đánh văng; đỡ thì mất 32 Thế, bị đẩy lùi, lọt ít máu (số tạm).
 - Né, nhảy sớm (khoảng 0,25 giây đầu khi đứng gần) hoặc địch đang nằm thì luồng lọt. Bị đánh trúng trong lúc ra chiêu thì vỡ; luồng đã rời tay vẫn bay (`Tran.dan`).
 - `goc_dau.js`: `buocChuong, bayChuong`. `goc_chuong.js`: chỉ vẽ (khối khí trong tay, luồng đầu to đuôi thuôn). Video `tai/chuong.mp4`, `chuong.gif`.
+
+## Chém xả chéo qua hình nộm khớp cầu (2026-12-30)
+`kd_cheo_xuong` dựng lại theo mẫu `one_handed_sword_slash` qua hình nộm có giới hạn góc (`tools/thu/goc3d/ep_mau/nom/DOC.md`). Kiếm cách trục chân tối thiểu 18 cm. Còn khác mẫu: kiếm trôi sau nhát chém thấp hơn mẫu khoảng 0,1 s. 15 đòn kiếm kia vẫn cần làm lại theo cách này, chờ người dùng xem đòn này.

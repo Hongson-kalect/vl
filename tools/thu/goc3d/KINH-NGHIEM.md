@@ -320,3 +320,5 @@ Nguồn: bản mẫu miễn phí của BluSky Studio (itch.io, được dùng th
 - **Lô này bị chê «không liên quan mẫu».** Chỉ so khung chạm nên tưởng đạt. Phải xếp mẫu và bản dựng cạnh nhau ở ít nhất 8 mốc (cả lấy đà lẫn đà cuối), so hướng kiếm, hướng ngực, độ cao hông từng mốc rồi mới ghi đạt. Không gán mẫu «gần giống» cho đòn không có mẫu.
 - **Mẫu là gốc, tên đặt sau.** Clip ghi tên thật ở góc phải: KIEM01 `one_handed_sword_slash`, KIEM05 `one_handed_sword_low_slash`, KIEM07 `one_handed_sword_upper_slash`, KIEM06 `one_handed_sword_spinning_slash`, DAO07 `two_hand_upper_slash`, NHAT11 `katana_slash`, NHAT12 `katana_double_slash`, NHAT13 `katana_heavy_slash`, NHAT14 `katana_super_slash` (không phải đâm), NHAT17 `katana_upper_slash`, DOAN01 `daggers_slash` (không phải đâm), DOAN12 `knives_heavy_slash`. Kiếm một tay thì học nhóm `one_handed_sword_*`, đừng lấy katana hai tay hay dao găm.
 - **Ép dáng bằng máy** thay cho nhìn rồi đoán góc: `ep_mau/DOC.md`. Chém xả chéo là đòn đầu tiên làm theo cách này.
+
+- (2026-12-30) Đọc mẫu ra hình nộm khớp cầu trước, trùng rồi mới áp vào nhân vật; đo trên bản phát lại vì máy phát tự cộng độ trễ. Xem `ep_mau/nom/DOC.md`.

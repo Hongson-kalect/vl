@@ -160,11 +160,12 @@ const DC = {}; for (const id in KEY) if (KEY[id].k) { DC[id] = KEY[id].thuc ? la
 function doc(K, t) { const n = K.length; if (t <= K[0][0]) return K[0][1]; if (t >= K[n - 1][0]) return K[n - 1][1]; let i = 1; while (t > K[i][0]) i++; const h = K[i][0] - K[i - 1][0], u = (t - K[i - 1][0]) / h, d = j => (K[j + 1][1] - K[j][1]) / (K[j + 1][0] - K[j][0]), m = j => { if (j < 1 || j > n - 2) return 0; const a = d(j - 1), b = d(j); return a * b <= 0 ? 0 : Math.sign(a) * Math.min(Math.abs(a + b) / 2, 3 * Math.abs(a), 3 * Math.abs(b)); };
   return (2 * u ** 3 - 3 * u * u + 1) * K[i - 1][1] + (u ** 3 - 2 * u * u + u) * h * m(i - 1) + (3 * u * u - 2 * u ** 3) * K[i][1] + (u ** 3 - u * u) * h * m(i); }
 export const docCong = doc;
-const TRE = { nguc: .008, dau: -.022, bap: -.014, cang: -.032, kiem: -.045 };   // thân bị đánh đi trước, đầu, tay, kiếm văng theo sau
+const TRE0 = { nguc: 0, dau: 0, bap: 0, cang: 0, kiem: 0 }, TRE1 = { nguc: .008, dau: -.022, bap: -.014, cang: -.032, kiem: -.045 };   // thân bị đánh đi trước, đầu, tay, kiếm văng theo sau
 const LAN = new Set(['lon_toi', 'lon_ngang', 'bi_quat']);   // lộn nhào: lòng bàn tay trái xoay theo thân
 const xoayBan = (p, a) => eul(p, a, 0);
 const khungKey = (id, t, B) => khungKenh(KEY[id].k2 && t >= KEY[id].doi ? DC[id + '_2'] : DC[id], t, B, LAN.has(id), KEY[id].da);
 export function khungKenh(C, t, B, lan, da) {   // C: đường cong từng kênh (lapKenh); lan: đang lộn nhào
+  const TRE = C.kt ? TRE0 : TRE1;   // kt: khung bám mẫu đã có sẵn độ trễ, không cộng thêm
   const g = (q, d = 0) => doc(C[q], t + d), y = g('y'), r = { chan: {}, tay: {}, na: { Right: .85, Left: g('nt') }, vay: 0, bat: 0, dat: 1, nam: g('nam') }, qg = g('qg'), Y = Q().setFromAxisAngle(V3(0, 1, 0), qg * RAD);
   const cu = g('cu'); r.hong = V3(g('x'), y, g('z') * B); r.qh = eul(g('hp'), g('hy'), g('hr')); r.qn = eul(g('np', TRE.nguc), g('ny', TRE.nguc), g('nr', TRE.nguc)); r.qd = eul(g('dp', TRE.dau), g('dw', TRE.dau), g('dr', TRE.dau)).multiply(eul(0, g('dq'), 0)); if (cu) for (const q of ['qh', 'qn', 'qd']) r[q].multiply(eul(0, cu, 0));
   for (const [s, c, sg] of [['Right', 'r', -1], ['Left', 'l', 1]]) { const w = em(g(c + 'w')), pit0 = g(c + 'p'), a0 = g(c + 'a'), nh = C.thang ? em((pit0 - 18) / 40) * (1 - w) : 0, pit = C.thang && pit0 > 48 ? 48 + 12 * (1 - Math.exp((48 - pit0) / 12)) : pit0, a = a0 - (a0 - qg) * .7 * nh, p = V3(g(c + 'x'), Math.max(g(c + 'y'), Math.sin(kep(pit, 0, 90) * RAD) * .15), g(c + 'z') * B); if (nh) { p.x += .16 * (Math.sin(a0 * RAD) - Math.sin(a * RAD)); p.z += .16 * (Math.cos(a0 * RAD) - Math.cos(a * RAD)); }   // thang: nhấc gót thì bàn chân xoay trên ức cho mũi chỉ tới, không dựng quá thẳng đứng
@@ -200,7 +201,7 @@ export function tronKhung(a, b, w) {
     const S = a.tay[s], T = b.tay[s], o = r.tay[s] = { u: quay(S.u, T.u, w), v: quay(S.v, T.v, w), l: S.l.clone().lerp(T.l, w) }; if (S.song && T.song) { o.song = quay(S.song, T.song, w); o.goc = m(S.goc, T.goc); o.vong = true; } } return r;
 }
 const DAU = { ngua: B => khungClip(KEY.tr_day, 0, B) };   // thế nằm ngửa chung: khung đầu của đoạn đứng dậy
-export const NGA = {}; for (const id in KEY) { const D = KEY[id]; NGA[id] = { ten: D.ten, T: D.T, nam: D.nam, tu: D.tu, ra: D.ra ?? D.ve ?? D.T, phan: !D.tu && !D.chu, an: D.an, da: D.da }; } for (const id of DAM_KIEM) Object.assign(NGA[id], { kiem: 1, phan: false, vao: KEY[id].vao, cham: KEY[id].cham, kv: KEY[id].kv });
+export const NGA = {}; for (const id in KEY) { const D = KEY[id]; NGA[id] = { ten: D.ten, thuc: D.thuc, T: D.T, nam: D.nam, tu: D.tu, ra: D.ra ?? D.ve ?? D.T, phan: !D.tu && !D.chu, an: D.an, da: D.da }; } for (const id of DAM_KIEM) Object.assign(NGA[id], { kiem: 1, phan: false, vao: KEY[id].vao, cham: KEY[id].cham, kv: KEY[id].kv });
 // Đứng dậy do người điều khiển chọn: vuốt lùi, vuốt tới, bấm hành động; để yên DOI_DAY giây thì tự đứng dậy. Nằm sấp tạm dùng một kiểu chống tay
 export const DAY = { ngua: { lui: 'tr_lan_lui', toi: 'tr_lan_toi', bam: 'tr_bat', tu: 'tr_day' }, sap: { lui: 'tr_chong', toi: 'tr_chong', bam: 'tr_chong', tu: 'tr_chong' } }, DOI_DAY = 2;   // tạm 2 giây
 export const NGA_RA = { ngua: 'tr_ngua', sap: 'tr_sap' };   // nằm rồi mà bấm đòn khác: tự đứng dậy trước; bấm kiểu dậy lúc đang đứng: tự ngã trước
