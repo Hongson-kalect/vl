@@ -1,0 +1,53 @@
+# Thẻ đòn
+
+Sinh bởi `ep_mau/bo/the_don.py`. Chữ sửa ở `the_don.json`; số do máy đo trên bản phát lại (giây, mét), không sửa tay.
+
+## Chém xả chéo (`kd_cheo_xuong`)
+
+Giơ kiếm qua vai phải, bước dài, chém chéo từ trên phải xuống dưới trái, kiếm trôi ra ngang hông trái.
+
+- Mẫu: KIEM01, one_handed_sword_slash, giây 803,1–804,0
+- Vũ khí: kiếm (đã dựng); đao dùng được nhưng phải lấy đà dài hơn và hãm chậm hơn; đoản kiếm được, tầm ngắn lại
+- Tag: kiếm một tay, mở đầu, chém xuống, tầm giữa, từ phải sang trái, bước dài
+- Quãng bắt đầu 0–0,2, đánh 0,2–0,48, quãng kết thúc 0,48–1,2
+- Lấy đà: tay cao bên phải, mũi lên sau. Dừng: tay ngang bụng bên trái, mũi sau
+- Tầm 1,92 m, người dời tới 0,2 m
+
+## Quét sát đất (`kd_quet_thap`)
+
+Vắt kiếm qua vai trái, sải chân hạ người rất thấp, quét ống chân từ trái sang phải rồi kiếm văng ra sau lưng bên phải.
+
+- Mẫu: KIEM05, one_handed_sword_low_slash, giây 816,1–817,2
+- Vũ khí: kiếm (đã dựng); đao hợp vì sẵn đà văng rộng, phải nặng hơn; không hợp thương, côn vì cầm hai tay
+- Tag: kiếm một tay, đánh thấp, quét chân, từ trái sang phải, bước dài, hạ người
+- Quãng bắt đầu 0–0,22, đánh 0,22–0,53, quãng kết thúc 0,53–1,3
+- Lấy đà: tay cao bên trái, mũi lên sau. Dừng: tay ngang bụng bên phải, mũi sau
+- Tầm 2,17 m, người dời tới 0,5 m
+
+## Chỗ nối
+
+Khớp thẳng = trong quãng kết thúc của đòn trước có dáng gần trùng một dáng trong quãng bắt đầu của đòn sau (kiếm lệch dưới 35 độ, tay dưới 0,22 m, ngực dưới 35 độ, hông dưới 0,14 m). Không khớp thì đi từ đầu quãng kết thúc, qua một dáng trung gian.
+
+| Đòn trước | Đòn sau | Cách nối | Rời ở | Vào ở |
+|---|---|---|---|---|
+| Chém xả chéo | Chém xả chéo | khớp thẳng | 1 | 0,07 |
+| Chém xả chéo | Quét sát đất | khớp thẳng | 0,78 | 0,15 |
+| Quét sát đất | Chém xả chéo | khớp thẳng | 1,17 | 0,05 |
+| Quét sát đất | Quét sát đất | khớp thẳng | 1,15 | 0,03 |
+
+## Thứ tự làm đòn kiếm
+
+Đòn giống đòn đã xong thì làm trước, để dùng lại bảng số.
+
+1. KIEM01 chém xả chéo: xong
+2. KIEM05 quét sát đất: xong
+3. KIEM07 hất lên trời: cùng thế thủ, bắt đầu từ sau hông phải, nối thẳng sau quét sát đất
+4. KIEM06 xoay một vòng chém ngang: cùng nhóm kiếm một tay, thêm phần xoay chân
+5. KIEM02 chém xuống rồi quét ngang hai nhát: nhát đầu dùng lại chém xả chéo
+6. KIEM03 xoay người bổ rạp sát đất: phần hạ người dùng lại quét sát đất
+7. KIEM14 bổ chéo rồi kéo kiếm về hông
+8. KIEM04 bốn nhịp liền: tách thành các đòn lẻ, phần lớn đã có từ các mục trên
+9. KIEM08, KIEM12, KIEM09 nhóm lao, đâm
+10. KIEM13, KIEM16 nhóm bay nhảy
+11. KIEM10, KIEM15, KIEM11 dáng vào trận, chiêu lớn
+12. KIEM17, KIEM18 cần hai người, làm sau cùng

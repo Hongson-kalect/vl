@@ -343,3 +343,4 @@ Gom từ các vòng sửa đòn chém xả chéo. Lỗi → vì sao → cách tr
 - Đo thấy êm mà mắt thấy giật → chỉ đo vị trí khớp → đo cả góc quay từng xương mỗi khung (`kt6.sh`), nam và nữ; quá 35 độ mỗi khung thì xem lại.
 - Người dùng nói giật mà sửa nhầm chỗ → đoán đoạn → dò cả đòn, hai tay, rồi mới sửa.
 - Sửa chỗ này hỏng chỗ kia → giữ bản trước, so các số đo cũ và mới rồi mới ghi đè.
+- (Quét sát đất) Bản cũ quét ngược chiều mẫu vì không đọc phía nào của thân che tay. Tay bị ống chân, lưng che nghĩa là đang ở phía xa người xem.

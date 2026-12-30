@@ -132,3 +132,6 @@ Người dùng xem bản đầu: «khá thường dân»; muốn bay nhảy như
 
 ## Chém xả chéo qua hình nộm khớp cầu (2026-12-30)
 `kd_cheo_xuong` dựng lại theo mẫu `one_handed_sword_slash` qua hình nộm có giới hạn góc (`tools/thu/goc3d/ep_mau/nom/DOC.md`). Kiếm cách trục chân tối thiểu 18 cm. Tay kiếm ép riêng bằng `ep_tay_kiem.js` (giới hạn xoắn); đo giật bằng `kt6.sh`. 15 đòn kiếm kia vẫn cần làm lại theo cách này, chờ người dùng xem đòn này.
+
+## Quy trình đòn theo mẫu (2026-12-30, người dùng chốt)
+Dựng theo mẫu trước, đặt tên và ghi thẻ sau (`THE-DON.md`, Claude viết sẵn, người dùng sửa). Mỗi đòn có quãng bắt đầu, quãng kết thúc; khớp dáng thì nối thẳng, không khớp thì qua dáng trung gian. Làm trước các đòn giống đòn đã xong. Công cụ: `ep_mau/bo/DOC.md`. Xong: chém xả chéo, quét sát đất. Kế: KIEM07 hất lên trời. Chỗ nối máy tìm được chưa gắn vào `dienDon` (vẫn dùng mốc vao/ra).

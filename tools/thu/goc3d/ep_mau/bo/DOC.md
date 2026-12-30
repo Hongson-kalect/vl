@@ -1,0 +1,13 @@
+# Bộ ép đòn dùng chung (2026-12-30), thay các script rời trong `../nom/`
+Đọc trước: «Sổ lỗi khi dựng theo mẫu» cuối `../../KINH-NGHIEM.md`. Mỗi đòn chỉ cần một bảng số `mau/<id>.json`.
+1. Trên tab YouTube gọi `LUOI(ts, cột, [x,y,w,h])` có thêm lưới 100 px (gốc x .2, y .12, 1044,25 px mỗi bề ngang khung hình). Đọc 15 đến 20 mốc: ngực, hông, cổ, tay, khuỷu, mũi kiếm, chân. `x` dương là phía người xem (bên trái nhân vật); chân sau trượt thì ghi `chan_sau` để mọi thứ tính theo chân sau.
+2. `python nom1.py <id> <ra>` rồi `python ve_que.py <id> <ra>`: xem que trùng mẫu chưa.
+3. `bash ep.sh <id> <ra>`: ép thân, rồi hai tay song song (khoảng một phút). Sai số dưới 20 độ là ổn; chỗ quay nhanh lệch tạm được.
+4. `node ghi.cjs <id> <ra>`: ghi vào `thu_tran_3d/goc_ep.js` (đè đòn cũ cùng tên). `"bo"` trong bảng số: khung bỏ, nối thẳng, dùng khi có một khung giật lẻ.
+5. `bash kiem.sh <id> <ra>`: đo bản phát lại nam và nữ; `python bang.py <ra> nam 2` ghép ảnh xem.
+6. `node chay.mjs <ra> nam the.js id1,id2`: đo thẻ và chỗ nối; chữ ở `the_don.json`; `python the_don.py <ra>` ra `THE-DON.md`.
+7. `DOAN=0..3 node chay.mjs <ra> nam chuoi.js a,b,c`: chạy chuỗi qua máy nối của game (chụp từng đoạn 40 khung, chụp hết một lần thì treo). `python vid.py` ra video.
+## Bài học quét sát đất
+- Tay phụ hay kẹt: cho nghiệm trực tiếp từ hướng xương làm điểm bắt đầu, góc không giới hạn vòng, phạt quay nhanh theo đường thẳng thay vì bình phương.
+- Chân trước đưa xa quá (hông tới cổ chân gần bằng chiều dài chân) thì gối lật; kéo chân lại 10 đến 25 px.
+- Mũi kiếm trên 60 m/s là quá nhanh: giãn các mốc quanh đó 0,01 đến 0,03 giây.
