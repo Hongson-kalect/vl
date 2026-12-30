@@ -62,3 +62,8 @@ Cần người dùng quyết hoặc để ý:
 - Thế giới 2 làng × 24 tháng (`do_nhieu_lang.js`): không lỗi JS, tất định, lưu nạp đúng, khoảng 1 giây một tháng.
 - Đổi bản lưu cũ thử tay: nấc 3, 4 (bán bộ), 9, 19 giữ đúng nấc, sức gần bằng.
 - Chưa làm: người bấm thử; đo nhịp chơi dài.
+
+## 4. Thêm sau khi người dùng duyệt (2026-12-30)
+
+- Giữ +3 %, **NPC hưởng cùng luật**: mọi thanh của các dải đã qua + thanh đang đầy ở dải này; suy ra từ nấc và tiến độ, không lưu. Trong trận cộng đúng chỉ số; khi so sức bằng một con số thì dùng đúng trọng số `ATG.CF.w`.
+- Ca kiểm `dot50`, nhóm đấu thú: dung sai 12 → 14 điểm (chưa có đặc tính đã lệch 11).

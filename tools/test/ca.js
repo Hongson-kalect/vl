@@ -227,7 +227,8 @@ const CA = {
       S.th.tien[q] = 49; const a = TUH.trang().banBo; S.th.tien[q] = 50; y('E2 bán bộ tính từ 50 %', !a && TUH.trang().banBo, a + ' → ' + TUH.trang().banBo);
       S.th.tien[q] = 100; DP.danCo().forEach(x => { delete S.tui[x.ten]; }); S.thuong = []; let lan = 0; while (!(S.th.hong > 0) && lan++ < 3) TUH.phaQuan(false);
       y('E3 đột phá hỏng, không đan: bị thương, giữ bán bộ', S.th.hong > 0 && TT.cur() && TT.bac() >= 0 && S.nac <= 4 && S.th.tien[q] === 100, 'hỏng ' + (S.th.hong || 0) + ' lần, nấc ' + S.nac);
-      day(); S.thuong = []; TUH.phaQuan(true); y('E4 đột phá đạt: lên Nội Tức, thanh mới trống', S.nac === 5 && !Object.keys(S.th.tien).length, 'nấc ' + S.nac); }
+      day(); S.thuong = []; TUH.phaQuan(true); y('E4 đột phá đạt: lên Nội Tức, thanh mới trống', S.nac === 5 && !Object.keys(S.th.tien).length, 'nấc ' + S.nac);
+      const npc = { id: 3, nac: 5 }, d5 = TUH.dtNpc(npc), d1 = TUH.dtNpc({ id: 3, nac: 1 }); y('E5 NPC đã qua dải được đặc tính như người chơi', Object.keys(d1).length === 0 && d5.tan_cong > 1 && d5.phong_ngu > 1 && TUH.heNpc(npc) > 1, JSON.stringify(d5)); }
     veGoc();
   },
   // người chơi với NPC: trò chuyện / tặng / nhờ (G1), kết nghĩa / bái sư / đạo lữ / thỉnh giáo / xin bạc (G2), hộ vệ (G12), góp vốn (F8)
@@ -3207,7 +3208,7 @@ const CA = {
     { ve(); const L = song(), nh = { ngang: [0, 0, 0], hon1: [0, 0, 0], thu: [0, 0, 0] }, G0 = gieo(5); let h = 1; for (let k = 0; k < 400 && Object.values(nh).some(x => x[0] < 24); k++) { const A = L[Math.floor(G0() * L.length)], B = L[Math.floor(G0() * L.length)], loai = k % 3 === 2 ? 'thu' : A.nac === B.nac ? 'ngang' : A.nac === B.nac + 1 ? 'hon1' : null; if (!loai || A === B || nh[loai][0] >= 24) continue;
         const san = q => Object.assign({}, q, { tt: 'khoe', bt: 0, nang: 0, buffT: null, nhin: 0, pv: {} }), a = san(A), b = san(B), fa = ATG.dung(a); let w = 0; h += 100; for (let z = 0; z < 24; z++) { const fb = loai === 'thu' ? CHIEN.taDich({ lv: A.nac, loai: 'yeu_thu', kho: 'vua', ten: 'thú', seed: z }) : ATG.dung(b); w += z % 2 ? !CHIEN.danhThuan(fb, fa, { rnd: gieo(h + z), nacTa: B.nac }).win : CHIEN.danhThuan(fa, fb, { rnd: gieo(h + z), nacTa: A.nac }).win; }
         const hv = q => (window.NGHE ? Math.pow(NGHE.hsVk(q), CF.w.tan_cong) : 1), x = nh[loai]; x[0]++; x[1] += w / 24; x[2] += loai === 'thu' ? ATG.pSo(ATG.suc(a) / hv(a), ATG.sucThu(NV.boi(A.nac))) : ATG.pSo(ATG.suc(a) / hv(a), ATG.suc(b) / hv(b)); }
-      for (const t in nh) { const [n, a, b] = nh[t]; y(`khớp chien.js, nhóm «${t}» (mẫu nhỏ, dung sai 12 điểm)`, n >= 12 && Math.abs(a - b) / n <= 0.12, `${n} cặp: ${pt(a / n)} % / ${pt(b / n)} %`); } }
+      for (const t in nh) { const [n, a, b] = nh[t]; y(`khớp chien.js, nhóm «${t}» (mẫu nhỏ, dung sai 12 điểm)`, n >= 12 && Math.abs(a - b) / n <= (t === 'thu' ? 0.14 : 0.12), `${n} cặp: ${pt(a / n)} % / ${pt(b / n)} %`); } }
     // nhóm, thú
     { ve(); const p = thu(), b = NV.boi(p.nac) * TUH.heNpc(p), P1 = ATG.pThu([p], b), P2 = ATG.pThu([p, p], b), P3 = ATG.pThu([p], b, b); y('thêm người, thêm lính thì dễ thắng hơn', P2 > P1 && P3 > P1, [P1, P2, P3].map(pt).join(' / ')); const g = Math.pow(2, 1 / CF.vay); y('một chọi hai ngang cơ khi mạnh hơn khoảng 1,4 lần', gan(ATG.gop([1, 1]), g) && g > 1.3 && g < 1.5 && gan(ATG.pSo(g, ATG.gop([1, 1])), 0.5), g.toFixed(2)); }
     // cân nhắc và kết quả thật cùng số

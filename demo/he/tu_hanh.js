@@ -676,7 +676,13 @@ Object.assign(NV.TEN_TC, { can_bi: 'Bì nhục', can_gan: 'Gân cốt', can_huye
     th.nac = p.nac;
   }
   // NPC mạnh theo đúng tiến trình như người chơi (nhân thêm trên sức của con số nấc)
-  TUH.heNpc = p => {
+  // NPC hưởng đặc tính như người chơi: mọi thanh của các dải đã qua (đã đột phá tức là từng đầy) + thanh đang đầy ở dải này; suy ra, không lưu
+  const thanhNpc = p => { const d = bacCua(p.nac), ds = []; for (let n = 1; n < d.a; n = bacCua(n).b + 1) ds.push(...thanhCua(n)); const th = p.thn; if (th && th.dai === d.a) ds.push(...thanhCua(p.nac).filter(t => (th.tien[t] || 0) >= 100)); return ds; };
+  TUH.dtNpc = p => { const h = {}; if (!p || p === S || !(p.id >= 0) || !(p.nac >= 1)) return h; thanhNpc(p).forEach(t => { const k = CHI_SO_DT[(CF.nghieng[t] || [])[0]]; if (k) h[k] = (h[k] || 1) * (1 + CF.dacTinh); }); return h; };
+  // khi so sức bằng một con số: mỗi chỉ số nặng nhẹ đúng như trong công thức so sức (ATG.CF.w)
+  TUH.heDt = p => { const w = (window.ATG && ATG.CF.w) || {}; return Object.entries(TUH.dtNpc(p)).reduce((a, [k, v]) => a * Math.pow(v, w[k] == null ? 0.5 : w[k]), 1); };
+  TUH.heNpc = p => TUH.heTienDo(p) * TUH.heDt(p);
+  TUH.heTienDo = p => {
     if (!p || p === S || !p.thn || p.thn.nac !== p.nac || p.thn.dai === undefined) return 1;
     const d = bacCua(p.nac), th = p.thn, ds = thanhCua(p.nac), q = quanCua(p.nac), b0 = NV.boi(d.a);
     const qn = (q ? CF.phanThanh : 1) * ds.reduce((a, t) => a + (th.tien[t] || 0), 0) / ds.length / 100 + (q ? CF.phanBanBo * (th.tien[q.thanh] || 0) / 100 : 0);

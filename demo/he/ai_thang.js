@@ -43,7 +43,7 @@
   // đấu thủ cho CHIEN.danhThuan: để hiệu chỉnh, kiểm. o: { nac, hs: nhân mọi chỉ số }
   ATG.dung = (p, o) => {
     const n = (o && o.nac) || p.nac || 1, b = ATG.bo(p, n);
-    return CHIEN.taDich({ lv: n, kho: 'vua', ten: p.ten || 'NPC', seed: 1, ky: [b.vo, ...b.cp, ...b.tp].filter(Boolean).map(k => k.id), tangTheo: b.tang, npc: p.id >= 0 ? p : null, daThu: ((o && o.hs) || 1) * (window.TUH && TUH.heNpc && p.id >= 0 ? TUH.heNpc(p) : 1) });
+    return CHIEN.taDich({ lv: n, kho: 'vua', ten: p.ten || 'NPC', seed: 1, ky: [b.vo, ...b.cp, ...b.tp].filter(Boolean).map(k => k.id), tangTheo: b.tang, npc: p.id >= 0 ? p : null, daThu: ((o && o.hs) || 1) * (window.TUH && TUH.heTienDo && p.id >= 0 ? TUH.heTienDo(p) : 1) });
   };
 
   // ---------- đặc trưng của bộ chiêu và đồ (ln so với người cùng nấc không có gì) ----------
