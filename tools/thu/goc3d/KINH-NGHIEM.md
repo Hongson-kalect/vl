@@ -322,3 +322,24 @@ Nguồn: bản mẫu miễn phí của BluSky Studio (itch.io, được dùng th
 - **Ép dáng bằng máy** thay cho nhìn rồi đoán góc: `ep_mau/DOC.md`. Chém xả chéo là đòn đầu tiên làm theo cách này.
 
 - (2026-12-30) Đọc mẫu ra hình nộm khớp cầu trước, trùng rồi mới áp vào nhân vật; đo trên bản phát lại vì máy phát tự cộng độ trễ. Xem `ep_mau/nom/DOC.md`.
+
+## Sổ lỗi khi dựng theo mẫu: đọc TRƯỚC khi làm đòn mới (2026-12-30)
+Gom từ các vòng sửa đòn chém xả chéo. Lỗi → vì sao → cách tránh.
+
+**Đọc mẫu**
+- Dựng xong không giống mẫu chút nào → lấy tên đòn có sẵn rồi tìm clip gần giống để gán → xem mẫu trước, dựng theo mẫu, đặt tên sau cùng.
+- Tự báo đạt mà người dùng thấy sai → chỉ so một khung chạm, ảnh nhỏ → so ít nhất 8 mốc, từ lấy đà tới hết đà cuối.
+- Nhầm tay đánh → mẫu lật hướng → tay đánh là tay phải, trừ khi mẫu thấy rõ tay trái.
+- Người lùn, chân quá thấp → đo sai vị trí hông và tỉ lệ người mẫu → kiểm hông, gối, bàn chân chồng lên ảnh trước khi đọc tay.
+- Ngực và tay không cầm kiếm sai phía → ảnh phẳng không cho biết trước hay sau → ghi rõ ngực quay về đâu, tay phụ trước hay sau hông, ở từng mốc.
+
+**Hình nộm và ép dáng**
+- Tay gập kiểu người thật không làm được → không chặn góc khớp → chặn đủ: gập khuỷu, bẻ cổ tay VÀ xoắn cẳng tay (-95 đến 115 độ).
+- Kiếm chém vào chân mình → máy phát tự cộng độ trễ và bước né → bật `thuc`, `kt`; đo kiếm cách chân trên bản phát lại, giữ trên 0,17 m.
+- Khớp bật trong một khung → bài toán có hai đáp án, máy nhảy từ đáp án này sang đáp án kia → phạt xương quay hơn 22 độ mỗi khung; khuỷu gập ít nhất 30 độ, trừ lúc chạm.
+- Giật lúc thu về → ép từng khung cả đoạn thu → tay phụ và thân chỉ đặt mốc đầu, mốc cuối; cho đoạn thu dài hơn mẫu một chút.
+
+**Kiểm trước khi gửi**
+- Đo thấy êm mà mắt thấy giật → chỉ đo vị trí khớp → đo cả góc quay từng xương mỗi khung (`kt6.sh`), nam và nữ; quá 35 độ mỗi khung thì xem lại.
+- Người dùng nói giật mà sửa nhầm chỗ → đoán đoạn → dò cả đòn, hai tay, rồi mới sửa.
+- Sửa chỗ này hỏng chỗ kia → giữ bản trước, so các số đo cũ và mới rồi mới ghi đè.

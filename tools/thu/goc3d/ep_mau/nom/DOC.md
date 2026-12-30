@@ -1,4 +1,5 @@
 # Hình nộm khớp cầu: bước trung gian giữa mẫu và nhân vật (2026-12-30, người dùng đề nghị)
+Đọc trước: «Sổ lỗi khi dựng theo mẫu» cuối `../../KINH-NGHIEM.md`.
 1. `que.py`: bảng K, mỗi khung mẫu ghi hướng ngực, hướng hông, cổ, hai tay, khuỷu, mũi kiếm, bàn chân. Chạy ra que chồng lên ảnh mẫu, sửa tới khi trùng.
 2. `nom.py`: nối mượt 60 khung/giây, chặn góc từng khớp (bảng GH), ra `nom.json`; in khoảng cách kiếm tới chân. Tỉ lệ xương lấy từ nhân vật thật.
 3. `venom.js`: vẽ hình nộm 3D, bi đỏ = khớp chạm giới hạn, tấm đỏ = mặt trước ngực và hông.
