@@ -285,3 +285,18 @@ Chưa làm: trọ, xưởng, nhà ở, công trình NPC (bước 2–4); dải c
 | Áo tn06, tn14, tn25 | không ai mặc | ✅ trình duyệt |
 
 Chưa làm: dáng đứng còn đơn điệu, mặt nam ghép gần như một khuôn, ảnh người già khác nét.
+
+## Người trẻ dùng ảnh liền khối (2026-12-30)
+
+Cách chạy: `demo/index.html?dd=1`, vào ván, bấm một người.
+
+| Làm gì | Mong đợi | Đã kiểm |
+|---|---|---|
+| Xem dải người, danh sách | ảnh từ ngực trở lên, thấy rõ mặt | ✅ trình duyệt, 3 người |
+| Mở hồ sơ một người trẻ | cả người tới dưới cẳng chân, không thấy bàn chân | ✅ trình duyệt, 1 người |
+| Nhân vật chính | vẫn ghép lớp, đổi ngẫu nhiên được | ✅ |
+| Người già, người đứng đầu | giữ ảnh cũ | ◐ đếm được 29 người, chưa xem từng ảnh |
+| Khung «Tương tác», hỏi thăm | cùng ảnh, cắt tới dưới cẳng chân | ⬜ |
+| `?cd=ghep` | về bộ ghép cũ | ⬜ |
+
+Lỗi đã biết: vài người còn mảng trắng rất nhỏ cạnh tai; ảnh người già, người đứng đầu khác nét với ảnh mới.

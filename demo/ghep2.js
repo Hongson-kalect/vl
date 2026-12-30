@@ -30,6 +30,13 @@
     const can = (la ? 'binh_dan vo_nhan thu_cong' : hoi ? 'tang_nhan' : TP[role] || 'binh_dan').split(' ');
     // người già, người đứng đầu: ảnh nguyên (chốt 2026-12-05), không ghép lớp
     const gia = p.tuoi === 'lao', dau = !la && /^(bang_chu|quan_van|tuong_quan)$/.test(role);
+    // người trẻ: một ảnh liền khối, không ghép lớp (chốt 2026-12-30, chan_dung2/lien); ?cd=ghep để xem lại bộ ghép
+    const LI = !la && p.id !== 'hero' && !gia && !dau && !/[?&]cd=ghep/.test(location.search) && window.LIEN && window.LIEN[g];
+    if (LI) {
+      const hopLI = t => Object.keys(LI).filter(k => LI[k].tp.some(x => t.includes(x)));
+      let ds = hopLI(can); if (!ds.length) ds = hopLI(['binh_dan']);
+      if (ds.length) return { g, lien: mot(ds), ct: [] };
+    }
     if (gia || dau) {
       const NG = L.nguyen || {}, hop = k => (!hoi && NG[k].vai.includes(role)) || NG[k].tp.some(t => can.includes(t)), tuoi = k => gia ? NG[k].tuoi === 'lao' : NG[k].tuoi !== 'tre';
       let ds = Object.keys(NG).filter(k => tuoi(k) && hop(k));
@@ -83,8 +90,20 @@
     g.drawImage(goc, 0, 0);
     return c;
   }
+  // ảnh liền khối: khung 822×1098 cả người; cắt chân dung theo vị trí đầu ghi trong d.js
+  const BO_CHAN = 0.085;   // phần dưới bỏ đi (bàn chân), theo tỉ lệ người
+  async function veLien(s, kieu) {
+    const im = await tai(`lien/${s.g}/${s.lien}`), [cx, my, fw] = window.LIEN[s.g][s.lien].dau;
+    const tren = Math.max(0, my - fw * 1.3), chan = CAO_TOAN - 8 - (CAO_TOAN - 8 - tren) * BO_CHAN, cao = chan - tren;
+    const khung = (w0, x, y, w, h) => { const c = mk(w0, Math.round(w0 * h / w)), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; if (im) g.drawImage(im, x, y, w, h, 0, 0, c.width, c.height); return c; };
+    if (kieu === 'bust' || !KHUNG[kieu] && kieu !== 'toan') return khung(KHUNG.bust[4], cx - fw * 1.3, tren, fw * 2.6, fw * 2.6 * KHUNG.bust[3] / KHUNG.bust[2]);   // danh sách: từ ngực
+    // giao tiếp, menu nhân vật: từ đầu tới trên cổ chân
+    const [w0, ty] = kieu === 'toan' ? [W, W / CAO_TOAN] : [KHUNG[kieu][4], KHUNG[kieu][2] / KHUNG[kieu][3]];
+    const w = cao * ty; return khung(w0, cx - w / 2, tren, w, cao);
+  }
   async function ve(p, kieu) {
-    const s = chon(p), goc = await ghep(s);
+    const s = chon(p); if (s.lien) return veLien(s, kieu);
+    const goc = await ghep(s);
     if (kieu === 'toan') return toan(s, goc);
     const [x, y, w, h, ra] = KHUNG[kieu] || KHUNG.bust;
     const c = mk(ra, Math.round(ra * h / w)), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(goc, x, y, w, h, 0, 0, c.width, c.height); return c;
