@@ -111,3 +111,8 @@ Người dùng xem bản đầu: «khá thường dân»; muốn bay nhảy như
 - Bị đánh trúng lúc đang tụ (`chieu.ho = 1`) thì vỡ chiêu; lúc trút thì không bị đánh trúng. Vùng rơi đuổi theo địch 4,5 m/s nên lộn bay lùi kịp thì thoát; đỡ được, tốn 40 Thế cho cả mưa và 34 cho thanh lớn.
 - `goc_dau.js`: `vaoMua, buocMua` quyết giờ rơi, chỗ rơi, sát thương. `goc_mua_kiem.js`: chỉ vẽ, cả đàn một lần vẽ (InstancedMesh 72 thanh, vệt đuôi nằm trong lưới).
 - Hồi chiêu nay riêng từng chiêu: `f.hoi[mã]`. Đòn có `day`, `khung` thì đẩy nhẹ và khựng ít (dùng cho đòn trúng liên tiếp).
+
+### Chiêu «Chưởng» tay không (2026-12-30)
+- Nút «Chưởng» (chỉ khi tay không) hoặc phím I, hồi 8 giây. Dồn khí ở hông 0,42 giây, đẩy hai chưởng (động tác sẵn `q_chuong_hai`, bảng `CHIEU.chuong.nhip` ép giờ), luồng bay 20 m/s, xa 7 m. Trúng 22 máu, đánh văng; đỡ thì mất 32 Thế, bị đẩy lùi, lọt ít máu (số tạm).
+- Né, nhảy sớm (khoảng 0,25 giây đầu khi đứng gần) hoặc địch đang nằm thì luồng lọt. Bị đánh trúng trong lúc ra chiêu thì vỡ; luồng đã rời tay vẫn bay (`Tran.dan`).
+- `goc_dau.js`: `buocChuong, bayChuong`. `goc_chuong.js`: chỉ vẽ (khối khí trong tay, luồng đầu to đuôi thuôn). Video `tai/chuong.mp4`, `chuong.gif`.

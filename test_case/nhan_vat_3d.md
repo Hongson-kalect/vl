@@ -363,6 +363,13 @@ Mở `dau_2nguoi.html`, chọn vũ khí, kiểu đối thủ, tốc độ, bấm
 | Nút «Lướt chém» (kiếm) | lướt xuyên qua địch ba nhát, dải khí lớn cuộn quanh, cảnh tối đi | ✅ |
 | «Lướt chém» vào người đang đỡ | nhát đầu bị chặn, mình bật lùi, không mất máu | ✅ |
 | Chiêu khi đang hồi | nút tô tối dần, bấm không ra chiêu, có báo còn mấy giây | ✅ |
+| Nút «Chưởng» / phím I (tay không) | dồn khí, đẩy chưởng, trúng 22 máu, địch văng xa; nút tối dần 8 giây | ✅ |
+| Đỡ chưởng | mất Thế, bị đẩy lùi, lọt ít máu | ✅ |
+| Né hoặc nhảy sớm khỏi đường chưởng | không mất máu | ✅ (nhảy trễ vẫn trúng) |
+| Đánh trúng người đang dồn khí | vỡ chiêu, không bắn ra | ✅ |
+| Chưởng sát mép sân; địch xa quá 7 m | không ra ngoài sân; báo «Lại gần hơn» | ✅ |
+| Đổi vũ khí khi đang chưởng | chiêu và luồng biến mất, nút đổi theo | ✅ |
+| Máy đấu máy tay không 6 trận | có dùng chưởng, có đỡ và phá, không lỗi | ✅ |
 | Nút «Mưa kiếm» | tụ kiếm trên trời, trút tám loạt, thanh lớn giáng xuống đánh văng | ✅ |
 | Lao tới đánh người đang tụ kiếm | vỡ chiêu, kiếm tan, người tụ bị văng | ✅ |
 | Đỡ mưa kiếm | mất Thế, thanh lớn lọt ít máu, bị đẩy lùi | ✅ |

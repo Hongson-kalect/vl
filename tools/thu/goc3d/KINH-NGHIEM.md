@@ -279,3 +279,8 @@ Nguồn: bản mẫu miễn phí của BluSky Studio (itch.io, được dùng th
 - Đồng hồ của đàn kiếm phải chạy theo lát của máy trận (`nap`), không theo khung hình, không thì lúc khựng hình kiếm vẫn rơi.
 - Kiếm lớn phải tự đặt hướng bản lưỡi (`makeBasis`); để `setFromUnitVectors` thì có lúc chỉ thấy cạnh mỏng.
 - Chiêu trên cao thì máy quay lùi theo độ cao của chiêu, không chỉ theo hai người.
+
+## Chưởng: một luồng bay (2026-12-30)
+- Luồng nhìn từ cạnh hay chéo sau lưng: một miếng vuông duy nhất, trục ngang là hướng bay chiếu lên mặt máy quay, hình đầu to đuôi thuôn tính trong shader theo mét. Không cần nhiều lớp hạt.
+- Hiệu ứng trúng có sẵn (`HU.trung`) đã đủ vòng và tia; thêm vòng riêng cho chiêu là rối ngay, chỉ thêm một chớp trắng.
+- Tay ôm khí ở hông bên kia thân bị che khi nhìn cạnh: khối khí vẽ đè (`depthTest: false`).
