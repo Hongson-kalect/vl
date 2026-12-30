@@ -24,6 +24,12 @@ def noi(t):  # Hermite, doc = trung binh dieu hoa (khong vot qua moc)
         if j==0 or j==len(T)-1:return np.zeros(BD.shape[1])
         return (d[j-1]*h[j]+d[j]*h[j-1])/(h[j]+h[j-1])
     u=min(1,max(0,(t-T[i])/h[i]));return (2*u**3-3*u*u+1)*BD[i]+(u**3-2*u*u+u)*h[i]*m(i)+(3*u*u-2*u**3)*BD[i+1]+(u**3-u*u)*h[i]*m(i+1)
+XOAY={1:(-78,75),-1:(-50,72)}  # tay kiem, tay phu;  # xoay bap tay: 0 cang tay ra truoc khi tay buong, + vao trong, - ra ngoai
+def xoay_bap(U,V):  # U, V trong khung nguc (x = ben ngoai canh tay do, y len, z truoc)
+    a=v(0,-1,0);c=a@U
+    if c<-.999:return 0.
+    k=np.cross(a,U);rot=lambda p:p*c+np.cross(k,p)+k*(k@p)/(1+c)
+    f=V-U*(V@U);return dg(math.atan2(f@rot(v(-1,0,0)),f@rot(v(0,0,1))))
 def khung(t):
     G=np.arange(-3,4)*.007;W=np.exp(-(G/.010)**2);p=sum(w*noi(min(TH[-1],max(0,t+g))) for g,w in zip(G,W))/W.sum()
     ng,hg,ngh,y,z=p[:5];b={};hg=min(hg,55);ng=hg+clip(ng-hg,'eo_xoay');b['eo_xoay']=ng-hg
@@ -36,7 +42,15 @@ def khung(t):
     J={'hong':P,'co':N,'nguc':C,'vp':C+Rz*D['vai'],'vt':C-Rz*D['vai']}
     cx=clip(-ng*1.0,'co_xoay');b['co_xoay']=cx;J['dau']=N+n1(h+v(0,.7,.15))*.2;q=rd(ng+cx);J['mat']=v(math.sin(q),0,math.cos(q))
     def tay(S,gp,gk,sg):
-        a=J[S];d=n1(gp-a)*min(np.linalg.norm(gp-a),(D['bap']+D['cang']+D['nam'])*.985);e,g=ik(a,a+d,gk,D['bap'],D['cang']+D['nam'])
+        a=J[S];d=n1(gp-a)*min(np.linalg.norm(gp-a),(D['bap']+D['cang']+D['nam'])*.985);e,g=ik(a,a+d,gk,D['bap'],D['cang']+D['nam']);kt=lambda p:v((p@Rz)*sg,p@h,p@Fz);x0=xoay_bap(kt(n1(e-a)),kt(n1(g-e)))
+        xa_,xb_=XOAY[sg]
+        if not xa_<=x0<=xb_:
+            u_=n1(g-a);m_=a+u_*((e-a)@u_);p0=e-m_;p1=np.cross(u_,p0);tot=None
+            for w in range(-180,181,3):
+                e1=m_+p0*math.cos(rd(w))+p1*math.sin(rd(w));x1=xoay_bap(kt(n1(e1-a)),kt(n1(g-e1)));lo=max(0,xa_-x1,x1-xb_)*4+abs(w)
+                if tot is None or lo<tot[0]:tot=(lo,e1,x1)
+            e,x0=tot[1:]
+        b[S+'_xoay']=x0
         U=n1(e-a);ra=(U@Rz)*sg;tr=U@Fz;le=U@h
         # vai: dua ra sau / qua nguc / nang
         gs=dg(math.asin(max(-1,min(1,-tr))));gs2=clip(gs,'vai_ra_sau');gq=dg(math.asin(max(-1,min(1,-ra))));gq2=clip(gq,'vai_qua_nguc');nang=dg(math.acos(max(-1,min(1,-le))));

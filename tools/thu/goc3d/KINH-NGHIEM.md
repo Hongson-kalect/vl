@@ -344,3 +344,7 @@ Gom từ các vòng sửa đòn chém xả chéo. Lỗi → vì sao → cách tr
 - Người dùng nói giật mà sửa nhầm chỗ → đoán đoạn → dò cả đòn, hai tay, rồi mới sửa.
 - Sửa chỗ này hỏng chỗ kia → giữ bản trước, so các số đo cũ và mới rồi mới ghi đè.
 - (Quét sát đất) Bản cũ quét ngược chiều mẫu vì không đọc phía nào của thân che tay. Tay bị ống chân, lưng che nghĩa là đang ở phía xa người xem.
+- **CỔNG BẮT BUỘC trước khi gửi một đòn (2026-12-30).** Lần này đã ghi sổ «xoắn cẳng tay» mà vẫn gửi bản xoắn: máy báo sát giới hạn vẫn cho qua, và chỉ xem ảnh nhỏ. Từ nay: (1) `ep_mau/bo/kiem.sh` cả nam lẫn nữ, các dòng XOAN, HANG phải «dat», chỗ nào vượt thì phải nói rõ; (2) `ep_mau/bo/xem.sh` rồi MỞ XEM ảnh phóng to tay phải, tay trái, hông; (3) xem cả ảnh góc trận: hết xoắn mà dáng xấu (khuỷu giơ cạnh mặt) vẫn là hỏng.
+- (Quét sát đất) Tay xoắn, khuỷu lật: thường do đoán sai CHIỀU SÂU của khuỷu và bàn tay. Mẫu nhìn ngang chỉ cho hai chiều; khi ngực xoay 70 độ thì vai trái đã sang bên kia, khuỷu phải sang theo. Dùng `ep_mau/bo/dotay.py` dò chỗ đúng tầm khớp, giữ nguyên vị trí trên hình.
+- (Quét sát đất) Eo hông kéo lệch có hai nguyên nhân: dáng vượt tầm khớp (đùi gập quá 120, duỗi sau quá 30, eo vặn quá 46 độ; nay `ep1.js` chặn) và da cạp quần gắn theo xương đùi (nay `goc_khop.js` gắn về xương chậu, sửa cho mọi động tác).
+- Bài kiểm không đo được khung nào vẫn in «dat»: phải báo lỗi khi số khung bằng 0.

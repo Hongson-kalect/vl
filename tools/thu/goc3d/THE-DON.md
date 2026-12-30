@@ -20,9 +20,9 @@ Vắt kiếm qua vai trái, sải chân hạ người rất thấp, quét ống 
 - Mẫu: KIEM05, one_handed_sword_low_slash, giây 816,1–817,2
 - Vũ khí: kiếm (đã dựng); đao hợp vì sẵn đà văng rộng, phải nặng hơn; không hợp thương, côn vì cầm hai tay
 - Tag: kiếm một tay, đánh thấp, quét chân, từ trái sang phải, bước dài, hạ người
-- Quãng bắt đầu 0–0,22, đánh 0,22–0,53, quãng kết thúc 0,53–1,3
-- Lấy đà: tay cao bên trái, mũi lên sau. Dừng: tay ngang bụng bên phải, mũi sau
-- Tầm 2,17 m, người dời tới 0,5 m
+- Quãng bắt đầu 0–0,2, đánh 0,2–0,53, quãng kết thúc 0,53–1,3
+- Lấy đà: tay ngang bụng bên trái, mũi lên sau. Dừng: tay ngang bụng giữa, mũi sau phải
+- Tầm 2,11 m, người dời tới 0,49 m
 
 ## Chỗ nối
 
@@ -32,8 +32,8 @@ Khớp thẳng = trong quãng kết thúc của đòn trước có dáng gần t
 |---|---|---|---|---|
 | Chém xả chéo | Chém xả chéo | khớp thẳng | 1 | 0,07 |
 | Chém xả chéo | Quét sát đất | khớp thẳng | 0,78 | 0,15 |
-| Quét sát đất | Chém xả chéo | khớp thẳng | 1,17 | 0,05 |
-| Quét sát đất | Quét sát đất | khớp thẳng | 1,15 | 0,03 |
+| Quét sát đất | Chém xả chéo | khớp thẳng | 1,15 | 0,07 |
+| Quét sát đất | Quét sát đất | khớp thẳng | 1,13 | 0,03 |
 
 ## Thứ tự làm đòn kiếm
 

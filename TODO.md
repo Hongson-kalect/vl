@@ -1819,3 +1819,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [2026-12-30] Làm lại trang bắt đầu: màn tên game + màn tạo nhân vật (demo/start.js, ui/start.css; bỏ cuon_start.js và các lớp CSS cũ của màn này). NPC được đặc tính đầy thanh +3 %.
 - 2026-12-30: quét sát đất 3D dựng lại theo mẫu (1 bảng số, bộ ép dùng chung ep_mau/bo/); thẻ đòn THE-DON.md có tag, quãng bắt đầu/kết thúc, chỗ nối máy tính.
 - [2026-12-30] Nhân vật chính dùng ảnh liền khối mới (ghep2.js); ô chân dung góc dưới cắt từ ngực.
+- 2026-12-30: quét sát đất hết xoắn hai tay, eo hông về tầm khớp thật; da cạp quần gắn theo xương chậu (goc_khop.js, mọi động tác); thêm cổng kiểm xoắn, háng, eo. Nợ: chém xả chéo bắp tay kiếm vượt tầm tới 136 độ (0,5–0,78 s), eo vặn 63 độ.

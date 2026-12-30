@@ -1,0 +1,4 @@
+// Phong to tay: moi khung mot o, may quay di theo khuyu, nhin tu phia ngoai canh tay. TAYS = Right | Left (theo DOAN 0/1)
+const m2=await import('./goc_2d.js'),T=THREE_,SS=DOAN_?'Left':'Right';await BANG([[ID,0,.01,-1.1,AI]],2);const N=Math.round((M_.T2??M_.T??1.2)*60),ds=[];for(let i=4;i<=N&&ds.length<40;i+=2)ds.push([ID,i/60,i,AI]);
+await CHUP(ds,8,300,300,(cam,n)=>{const w=b=>new T.Vector3().setFromMatrixPosition(n.B[b].matrixWorld),k=w(SS+'ForeArm'),c=w(SS+'Arm').add(w(SS+'Hand')).add(k).multiplyScalar(1/3),v=w('RightArm').sub(w('LeftArm')).setY(0).normalize().multiplyScalar(SS==='Right'?1:-1),q=k.clone().sub(w('Neck')).setY(0).normalize().multiplyScalar(.7).add(v).normalize();cam.position.copy(c).addScaledVector(q,5).add(new T.Vector3(0,.8,0));cam.lookAt(c);cam.fov=9.5;cam.updateProjectionMatrix()});
+return{anh:{['gan_'+SS]:document.querySelector('canvas').toDataURL('image/jpeg',.9)},so:{txt:SS+' '+ds.length}};

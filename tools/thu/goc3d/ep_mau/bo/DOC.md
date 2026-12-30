@@ -11,3 +11,5 @@
 - Tay phụ hay kẹt: cho nghiệm trực tiếp từ hướng xương làm điểm bắt đầu, góc không giới hạn vòng, phạt quay nhanh theo đường thẳng thay vì bình phương.
 - Chân trước đưa xa quá (hông tới cổ chân gần bằng chiều dài chân) thì gối lật; kéo chân lại 10 đến 25 px.
 - Mũi kiếm trên 60 m/s là quá nhanh: giãn các mốc quanh đó 0,01 đến 0,03 giây.
+## Cổng trước khi gửi
+`kiem.sh <id> <ra>` rồi `xem.sh <id> <ra>`, mở xem ảnh phóng to. Chi tiết: mục «CỔNG BẮT BUỘC» trong KINH-NGHIEM.md. Chỉ sửa tay thì chạy `GIUTHAN=1 bash ep.sh` (bỏ bước thân). `dotay.py <ra> <khung>...` dò vị trí tay phụ.
