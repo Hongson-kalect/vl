@@ -113,25 +113,51 @@ Tốc độ (tạm): dồn cả 100 tinh lực được khoảng 19 % một than
 - **[người dùng]** Hành động làm tăng **tiến trình**, chỉ số tăng theo tiến trình. Tiến trình đầy thì làm thêm hành động đó không tăng chỉ số nữa.
 - **[người dùng]** **Chiến đấu** vẫn giúp tăng một phần chỉ số như cũ.
 - **[người dùng]** Tinh lực cố định 100. Buff tinh lực đổi thành giảm tiêu hao, các nguồn nhân với nhau. (Đã làm trong game, sàn ×0,5 tạm.)
+- **[người dùng]** Về sức mạnh chỉ **dải** là quan trọng. Công pháp yêu cầu thuần theo **chỉ số** và **điều kiện nêu rõ** nếu có (ví dụ «đã đả thông Nhâm Đốc»), không theo nấc.
+- **[người dùng]** Ví dụ dải sau mạnh gấp đôi dải trước (1,0 → 2,0): các thanh chia nhau 0,6; luyện bán bộ 0,2; đột phá 0,2.
+- **[người dùng]** Các thanh phải tách riêng, phân biệt rạch ròi để hệ cảnh giới không sát và nhàm.
 
-### B.2 Luật chung [đề xuất]
+### B.2 Sức mạnh trong một dải
 
-1. Mỗi dải có vài tiến trình, mỗi tiến trình **3 tầng** (tạm).
-2. **Song song, chặn lệch:** tiến trình nào cũng luyện được, nhưng không vượt tiến trình thấp nhất quá một tầng. *(Chưa chốt song song hay tuần tự.)*
-3. **Nấc vẫn giữ,** tính từ tổng số tầng: đủ một lượt mọi tiến trình thì lên một nấc. Nhờ vậy chiến đấu, NPC, giá cả không phải viết lại.
-4. **Chỉ số theo tiến trình:** mỗi tầng có sẵn một lượng chỉ số, lên bao nhiêu % nhận bấy nhiêu phần, cộng dồn.
-5. **Bình cảnh nằm ở tiến trình** (từng tầng), do tư chất và công pháp. Chỉ số không có bình cảnh riêng.
-6. Đang bị chặn lệch hoặc đã đầy thì hành động tương ứng làm mờ, không phí tiền thuốc.
+Lấy sức đầu dải là 1,0, đầu dải sau là 2,0.
 
-### B.3 Ba nguồn chỉ số
+| Đoạn | Làm gì | Được thêm | Sức lúc xong |
+|---|---|---|---|
+| 1. Các tiến trình | luyện từng thanh, thứ tự tùy ý | 0,6 chia đều (ba thanh thì mỗi thanh 0,2) | 1,6 |
+| 2. **Đại viên mãn** | đủ mọi thanh + đủ chỉ số yêu cầu | mở đoạn 3 | 1,6 |
+| 3. Luyện bán bộ | học tâm pháp dải sau, luyện một thanh riêng; quá nửa thì được gọi là **bán bộ** | tăng dần tới 0,2 | 1,8 |
+| 4. Đột phá | luyện thành thì bấm đột phá | 0,2 | 2,0 |
+
+- Thanh tăng 1 % thì sức tăng 1 % phần của thanh đó. Không nhảy bậc trong dải.
+- Kìm lại chưa đột phá thì giữ 1,8.
+- Đột phá chỉ bấm được khi thanh bán bộ đầy.
+
+**Nấc** không còn là bậc sức mạnh. NPC, yêu thú và các chỗ đang đọc số nấc nhận một con số suy ra từ tiến độ; chỉ dùng nội bộ hoặc làm tên gọi (sơ, trung, hậu kỳ). Cải mệnh trong game đã cho theo đại cảnh giới nên khớp sẵn.
+
+**Công pháp** yêu cầu chỉ số và điều kiện nêu rõ (đã đả thông Nhâm Đốc, đã bán bộ Thông Mạch…). [đề xuất] Môn nào không được để người dải dưới học thì ghi thẳng điều kiện dải, vì chỉ xét chỉ số thì người tôi luyện nhiều có thể với tới.
+
+### B.3 Thanh phải khác nhau [đề xuất]
+
+| | Luyện bì | Luyện cốt | Luyện lực |
+|---|---|---|---|
+| Làm gì | ngâm thuốc: tốn tiền | mộc nhân: tốn công, cần chỗ tập | việc nặng: kiếm được tiền |
+| Chỉ số chính | thể chất | sức mạnh | bền bỉ |
+| Đặc tính mở dần | khó chảy máu | đòn nặng hơn | lâu đuối sức |
+| Gỡ kẹt | dược liệu tốt | thầy chỉnh tư thế | nghỉ, ăn đủ chất |
+
+- Đặc tính mở ở mốc 33 %, 66 %, 100 % của thanh: một dải ba thanh có 9 lần «lên được gì đó».
+- Không cần chặn lệch: dồn một thanh thì có đặc tính sớm, muốn đại viên mãn vẫn phải làm đủ.
+- **Đã có trong game:** bình cảnh riêng từng thanh, gỡ bằng mài hoặc vật theo hành; mini game ở 50 %. **Chưa có:** đặc tính theo mốc, cách gỡ kẹt khác nhau về kiểu.
+
+### B.3b Chỉ số ngoài tiến trình
 
 | Nguồn | Cách cộng | Giới hạn |
 |---|---|---|
-| Tiến trình | theo % tiến trình | đúng lượng của dải |
+| Tiến trình, bán bộ, đột phá | theo bảng B.2 | đúng lượng của dải |
 | Chiến đấu (như A.4) | cộng thẳng, nhỏ | trần |
 | **Tôi luyện** (dải 2 trở lên) | cộng thẳng: dược cấp cao, thác nước, hiểm địa | trần theo dải, khoảng 30 % (tạm); đồ phải đúng tầm dải |
 
-**Việc cần làm nếu theo B:** ba nguồn **cộng vào nhau**, tức lưu riêng phần tiến trình và phần thêm (A đang lấy giá trị lớn hơn).
+Hai nguồn sau nằm **ngoài** thang 1,0 → 2,0 và cộng thêm vào, tức lưu riêng khỏi phần tiến trình (A đang lấy giá trị lớn hơn).
 
 ### B.4 Ba dải đầu [đề xuất]
 
@@ -143,7 +169,7 @@ Tốc độ (tạm): dồn cả 100 tinh lực được khoảng 19 % một than
 | Luyện cốt | đánh mộc nhân | võ quán, sân nhà | sức mạnh |
 | Luyện lực | việc nặng | chỗ thuê, ruộng, mỏ | bền bỉ, sức mạnh |
 
-Luận võ, săn tính tiến độ cho cả ba, mỗi thứ một ít. Đủ 9 tầng + chỉ số → **viên mãn** → học tâm pháp đầu tiên → **bán bộ** → đột phá «Cảm khí».
+Luận võ, săn tính tiến độ cho cả ba, mỗi thứ một ít. Đủ ba thanh + chỉ số → **đại viên mãn** → học tâm pháp đầu tiên, luyện thanh «Cảm khí» (bán bộ) → đầy thì đột phá.
 
 **Dải Nội Tức**
 
@@ -153,33 +179,32 @@ Luận võ, săn tính tiến độ cho cả ba, mỗi thứ một ít. Đủ 9 
 | Thức hải | tham ngộ, nghe giảng | chỗ giữ công pháp, tinh thần |
 | Dẫn khí | luyện võ kĩ có vận khí | công, hiệu quả chiêu |
 
-Tâm pháp lên tầng 2 → đột phá «Thông mạch đầu».
+Đại viên mãn → tâm pháp lên tầng 2, luyện thanh «Thông mạch đầu» → đột phá.
 
 **Dải Thông Mạch** (đề xuất **tuần tự**)
 
 Mỗi mạch một chặng, thông xong mới sang mạch kế, Nhâm Đốc sau cùng: (1) tích nội khí bằng nút «Tu luyện»; (2) chuẩn bị đan, thuốc dẫn mạch; (3) **xung mạch**, có thể thành hoặc bị thương. Thông mạch tăng cả thân thể ở mức nền; muốn hơn thì tôi luyện.
 
-### B.5 Điều kiện đột phá và ngưỡng chỉ số [đề xuất]
+### B.5 «Đủ chỉ số yêu cầu» [đề xuất]
 
-Đủ tiến trình + tâm pháp + **ngưỡng chỉ số của dải** (xét một lần lúc đột phá). Ngưỡng đặt **cao hơn** mức tiến trình cho một chút, để phải bù bằng chiến đấu, tôi luyện, đan hoặc kỳ ngộ; đặt bằng đúng mức thì điều kiện thành thừa. Trang bị không tính.
+Đại viên mãn đòi đủ thanh **và** đủ chỉ số. Ba thanh đầy luôn cho đúng 0,6, nên nếu ngưỡng bằng mức đó thì điều kiện thành thừa. Đề xuất đặt ngưỡng **cao hơn một chút**, bù bằng chiến đấu, tôi luyện, đan, kỳ ngộ. Trang bị không tính.
 
-**Dải Ngoại Luyện chưa có tôi luyện**, nên phần bù ở dải này chỉ còn chiến đấu, đan, kỳ ngộ. Cần cân: ngưỡng dải 1 thấp, hoặc cho dải 1 một nguồn bù.
+**Dải Ngoại Luyện chưa có tôi luyện**, nên chỉ bù được bằng chiến đấu, đan, kỳ ngộ: cần đặt ngưỡng dải 1 thấp, hoặc cho nó một nguồn bù.
 
-Dải 1 đóng vai **hướng dẫn**: người chơi học rằng ngâm thuốc, mộc nhân, việc nặng làm thân khỏe lên. Dải sau, game chỉ báo «Nhục thân chưa đủ» và gợi ý nơi tôi luyện, không đặt thành thanh tu luyện nữa. Ngoại lệ: Hóa Kình vẫn có «Rèn gân», «Rèn da».
-
----
+Dải 1 đóng vai **hướng dẫn**. Dải sau, game chỉ báo «Nhục thân chưa đủ» và gợi ý nơi tôi luyện, không đặt thành thanh tu luyện. Ngoại lệ: Hóa Kình vẫn có «Rèn gân», «Rèn da».
 
 ### B.6 Được gì, mất gì
 
 **Được**
+- Sức mạnh dễ giải thích: mỗi % tiến trình là một phần sức; không còn cảnh luyện nhiều mà vẫn đứng nấc thấp.
 - Mỗi tiến trình có bản sắc: hành động, nơi chốn, chỉ số riêng; chọn luyện gì là một quyết định.
-- Chỉ số có một đường chính dễ giải thích, và trần rõ.
 - Mỗi dải có cấu trúc riêng; đột phá là mốc người chơi tự bấm.
 - Nhiều chỗ để gắn nội dung: nơi tôi luyện, dược liệu theo tầm, thầy dạy.
 
 **Mất**
-- Nhiều luật hơn: tiến trình, tầng, chặn lệch, ba nguồn chỉ số, ngưỡng.
-- Dễ kẹt: thiếu nơi hoặc thiếu tiền cho một tiến trình thì (nếu chặn lệch) các tiến trình kia cũng dừng.
+- Nhiều luật hơn: tiến trình, đặc tính, bán bộ, ba nguồn chỉ số, ngưỡng.
+- Ít bậc lớn (5 dải có tiến trình), một dải kéo dài nhiều chục tháng.
+- Đại viên mãn đòi đủ mọi thanh: thiếu nơi hoặc thiếu tiền cho một thanh thì không đi tiếp được.
 - Cần nhiều nội dung hơn: mỗi tiến trình phải có nơi và cách làm ở đủ các vùng.
 - Phải làm lại nhiều phần, NPC phải cân nhắc thêm, bản lưu cũ cần quy đổi.
 - Chưa chơi thử.
@@ -190,20 +215,22 @@ Dải 1 đóng vai **hướng dẫn**: người chơi học rằng ngâm thuốc
 
 | | A (đang chạy) | B (mới) |
 |---|---|---|
-| Đơn vị tu | thanh theo nấc | tiến trình theo dải, 3 tầng |
+| Đơn vị tu | thanh theo nấc | tiến trình theo dải |
+| Bậc sức mạnh | 19 nấc | dải; trong dải tăng liên tục |
+| Công pháp đòi | nấc | chỉ số + điều kiện nêu rõ |
 | Hành động | việc nào cũng đẩy thanh đang chọn | mỗi tiến trình một kiểu |
 | Chỉ số | theo thanh **và** cộng thẳng | theo tiến trình; cộng thẳng chỉ còn chiến đấu, tôi luyện |
 | Luyện đầy rồi làm thêm | vẫn cộng tới trần | không tăng (trừ chiến đấu) |
-| Đột phá | đầy thanh phá quan là tự lên | bấm đột phá, cần tiến trình + tâm pháp + chỉ số |
+| Đột phá | đầy thanh phá quan là tự lên | đại viên mãn → bán bộ → bấm đột phá |
 | Độ phức tạp | thấp | cao hơn |
 | Công làm lại | không | `tu_hanh.js`, `cach_tu.js`, `chi_so.js`, cách tu của NPC, bộ kiểm, bản lưu cũ |
 
 ## D. Câu hỏi nên đem đi nghiên cứu
 
-1. Tiến trình trong một dải: song song tự do, song song chặn lệch, hay tuần tự?
+1. Tiến trình trong một dải: song song tự do (đang đề xuất) hay tuần tự (mạch có thể tuần tự)?
 2. Ngưỡng chỉ số có đáng giữ, hay đủ tiến trình là đủ?
 3. Trần tôi luyện 30 % có đủ để khác biệt mà không thành việc bắt buộc cày?
-4. Thời gian: với tốc độ hiện tại, dồn cả tinh lực đánh mộc nhân thì riêng Ngoại Luyện (9 lượt 100 %) mất khoảng 29 tháng, chưa kể bình cảnh và việc kiếm sống. Con số này do tốc độ hiện tại, áp cho cả A lẫn B. Dài quá không?
+4. Thời gian: với tốc độ hiện tại, dồn cả tinh lực đánh mộc nhân thì riêng Ngoại Luyện (tính theo lượng ba nấc hiện nay, 9 thanh 100 %) mất khoảng 29 tháng, chưa kể bình cảnh và việc kiếm sống. Con số này do tốc độ hiện tại, áp cho cả A lẫn B. Dài quá không?
 5. Năm, sáu dải có đủ khác nhau về cách chơi không, hay chỉ đổi tên thanh?
 6. NPC: cùng khung, tự cân nhắc việc nào lợi nhất; B nhiều điều kiện hơn thì NPC có bị kẹt hàng loạt không?
 7. Có cách lai nào không, ví dụ giữ cách đẩy linh hoạt của A nhưng cho mỗi thanh một hành động «đúng bài» được thêm hệ số?
