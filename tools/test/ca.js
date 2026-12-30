@@ -2265,18 +2265,11 @@ const CA = {
     vao('tho_ren', 1, lang, false); y('bộ kiểm không ghi mn: không gieo (số các ca cũ giữ nguyên)', !S.mng && !S.vayT && S.khi_van === 55 && !MNG.sap().length && MNG.cungLang() === '');
     { const v = TG.van(); MNG.sap(); MNG.cungLang(); MNG.moDau(XT.DS.tho_ren); y('bản lưu cũ (không có S.mng): qua 6 tháng không bị ép gì', TG.van() === v); ch(6, () => { S.bac = 300; }); y('… không nợ, không phu, không sự kiện bắt phu', !S.mng && !S.vayT && !S.phu && !((S.sktg || {}).lich || []).some(e => e.mau === 'BD-06')); }
 
-    // --- thợ rèn: nợ lò ---
-    vao('tho_ren'); { const m = S.mng.m1;
-      y('thợ rèn: có món nợ lò, sáu tháng nữa tới hạn', m && m.loai === 'no_lo' && S.vayT.t === -8 && S.vayT.no === TTR.hanMuc(S), S.vayT && S.vayT.no);
-      y('lời mở đầu đủ bốn câu, đúng thứ tự, có số nợ', VAN.moDau.length === 4 && VAN.moDau[2].includes(String(S.vayT.no)) && S.log.filter(l => VAN.moDau.includes(l.t)).map(l => l.t).join() === VAN.moDau.join(), VAN.moDau.join(' / '));
+    // --- thợ rèn: không nợ, không mối 1 (bỏ nợ lò 2026-12-30) ---
+    vao('tho_ren'); { y('thợ rèn: không có món nợ, không mối 1', !S.vayT && !S.mng.m1, S.vayT && S.vayT.no);
+      y('lời mở đầu ba câu, đúng thứ tự, không nhắc nợ', VAN.moDau.length === 3 && !/nợ/.test(VAN.moDau.join(' ')) && S.log.filter(l => VAN.moDau.includes(l.t)).map(l => l.t).join() === VAN.moDau.join(), VAN.moDau.join(' / '));
       y('khí vận 70–90, hồi về mức ấy', S.khi_van >= 70 && S.khi_van <= 90 && S.kv0 === S.khi_van, S.khi_van);
-      y('«Sắp có chuyện» nói về món nợ ngay từ đầu (có giấy nợ)', MNG.sap().length === 1 && MNG.sap()[0].includes(T('nguon.giay')), MNG.sap().join());
-      y('Tin tức chưa mở khi chưa có tin mối 1', !MNG.coTin()); ch(1); y('tháng 2: có tin tiền trang soát sổ, mở Tin tức', co('no_lo.tin') && MNG.coTin());
-      ch(3); y('tháng 5: người tiền trang ghé lò (dấu hiệu trước một tháng)', TH.idx() === 4 && co('no_lo.dau') && S.vayT);
-      const g = TG.chup(); S.bac = 40; ch(1); y('tháng 6: không trả thì bị siết, mang tiếng gian tham, bị truy nã', TH.idx() === 5 && !S.vayT && S.mng.m1.ket === 'siet' && (S.tx || {}).gian_tham > 0 && Object.values(S.qh).some(q => q.th >= 40), S.mng.m1.ket + ', bạc ' + S.bac);
-      TG.khoiPhuc(g); sach(); S.bac = 5000; y('trả đủ thì xong', TTR.tra(S)); ch(1); y('… không ai siết, dòng «Sắp có chuyện» về nợ biến mất', S.mng.m1.ket === 'tra' && !(S.tx || {}).gian_tham && !MNG.sap().some(s => s.includes(T('nguon.giay'))), S.mng.m1.ket);
-      TG.khoiPhuc(g); sach(); S.bac = 60; S.mp_ngay = null; S.tam = G("mx('tam_luc')"); const n0 = JSON.stringify([S.vayT, S.mng.m1]), r = MP.chay('tu_luyen', { im: true }), chu = r.ds.flatMap(d => d.dong || []).map(d => d.t).join('\n');
-      y('mô phỏng ở tháng 5 thấy trước vụ siết nợ', !r.err && /Tiền trang siết|Nợ tiền trang quá hạn/.test(chu) && S.mng.nghe.m1.tu === 'mp' && MNG.sap()[0].includes(T('nguon.mp')), MNG.sap()[0]); y('… ván thật chưa bị gì', JSON.stringify([S.vayT, S.mng.m1]) === n0);
+      ch(6, () => { S.bac = 300; }); y('… qua tháng 6 không ai siết nợ, không bị truy nã', !S.vayT && !(S.tx || {}).gian_tham);
     }
 
     // --- dược đồng: thuế nặng tới sớm (thầy trọng thương không đạt mức đo của 183 §3.4) ---

@@ -1772,3 +1772,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] Chốt bốn điểm: dược liệu dải 4 về NODE_38; ẩn ba nơi chưa có việc; người đang đi xa không nhận việc; sơn trại tính theo nơi ở.
 - 2026-12-30: màn nút 3D: «Cổng sơn môn» đứng ở lối vào phía trước, không còn nằm giữa lưới nhà. Chạy đủ ca: chỉ còn dot62 (mục «khớp hầu hết») và luu3_moi (cần tham số file) không đạt.
 - 2026-12-30: chơi thử đầu ván (thợ rèn), ghi lỗi và chỗ bất hợp lý ở the_gioi/205-choi-thu-dau-van.md; chưa sửa gì.
+- 2026-12-30: bỏ nợ lò của thợ rèn (không còn mối 1; mối thuế nặng tháng 7–9 giữ ở Đại Dực). dot67, dot61, canh_thu đạt. Vay tiền trang ở chợ vẫn còn.

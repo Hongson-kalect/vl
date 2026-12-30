@@ -1,8 +1,7 @@
 /* MNG — mối nguy đầu ván theo xuất thân (the_gioi/183 §3.4, đợt X5–X8, bước 6.7). Nạp sau so_tay.js, trước van_moi.js. Tắt: ?mn=0. Mọi số TẠM (CF).
    Gieo MỘT lần lúc vào ván mới (VAN.vao gọi MNG.gieo). Không có S.mng (bản lưu cũ, bộ kiểm không ghi VAN.ep.mn, ?mn=0) thì cả tệp đứng yên.
    S.mng = { n: làng đầu, m1: { loai, ap: tháng ập tới, xong, ket, … }, m2: { ap, n, … }, nghe: { m1 | m2: { tu: nguồn, t: tháng nghe } } }. Tháng đếm từ 0: 5 = lúc sang tháng 6.
-   Mối 1, riêng của xuất thân (xuat_than.json «nguy»):
-     no_lo   thợ rèn: khoản vay tiền trang ghi như đã vay 8 tháng, luật tien_trang.js siết lúc sang tháng 6.
+   Mối 1, riêng của xuất thân (xuat_than.json «nguy»; thợ rèn «khong»: bỏ nợ lò 2026-12-30, chỉ còn mối 2):
      thue    dược đồng: thuế nặng (mối 2 của các xuất thân khác) tới sớm, tháng 6. Thiết kế đầu là «thầy chủ y quán trọng thương», nhưng đo 20 hạt chỉ 1 hạt thầy chết khi không ai can thiệp (người tốt bụng quanh đó chữa không lấy tiền), dưới mức 80 % của 183 §3.4 nên theo đường lui ghi ở đó.
      gom_phu con nhà tội đày: sự kiện BD-06 trong khung su_kien_tg.js; dân tội tịch cùng làng cũng bị gom, tự cân nhắc qua CN. Chỉ có ở bản Đại Dực (cần chinh_sach.js).
    Mối 2, thuế nặng ở làng đầu: đặt thuế cao và người đứng đầu tham lúc tạo ván, rồi dùng đúng mẫu BD-04 «dân bỏ đi»; tệp này giữ cho đồng hồ của làng không đầy sớm, tới tháng đã gieo thì gieo sự kiện (vẫn cần thuế còn nặng và có nơi kề đỡ khổ hơn).
@@ -13,7 +12,6 @@
   if (typeof S === 'undefined' || typeof NPCS === 'undefined' || !window.TH || !window.LOI || /[?&]mn=0(&|$)/.test(location.search)) return;
   const CF = {
     ap: 5, tin: [1, 3], dauHieu: 1,                  // mối 1 ập tới lúc sang tháng 6; tin ở tháng 2 (§3.5) và nhắc lại ở tháng 4 (§3.4); dấu hiệu trước một tháng
-    noT: -8,                                          // khoản vay như có từ 8 tháng trước (người dùng chốt 2026-12-23)
     thue: 95, ap2: [6, 7, 8], tin2: 2,                // thuế làng đầu; mối 2 ập tới lúc sang tháng 7–9 theo hạt; tin trước hai tháng
     phuThang: 3, chuoc: 2, matPhu: 0.5, tron: 1.1, luatTron: 0.3, phanPhu: 0.8, luyenGio: 8,   // đi phu mấy tháng; giá chuộc (× mức sống tháng); một tháng phu mất ngần này mức sống; nguy khi trốn; phần tinh lực mỗi tháng việc phu lấy mất; giờ luyện thân từ việc nặng
     truyTh: 55,                                       // thù của quan phủ khi người chơi bị truy nã (cổng giữ người từ 40)
@@ -25,7 +23,7 @@
   const PHU = 'BD-06', coKhung = () => !!(window.SKT && SKT.NGOAI && SKT.D.mau[PHU] && window.CSN && window.TP && TP.batToi && window.LAO && window.STL);
 
   // ---------- người chơi biết gì ----------
-  // nguồn: giay (giấy nợ), lang (tin trong làng), dau (dấu hiệu), mp (mô phỏng). Mô phỏng thấy tận nơi nên thay nguồn cũ
+  // nguồn: lang (tin trong làng), dau (dấu hiệu), mp (mô phỏng). Mô phỏng thấy tận nơi nên thay nguồn cũ
   const nghe = (m, tu) => { const o = S.mng.nghe; if (!o[m] || tu === 'mp' && o[m].tu !== 'mp') o[m] = { tu, t: idx() }; };
   // chuyện của chính người chơi: ghi nhật ký cả trong mô phỏng (báo cáo lấy từ đó), kèm một mục trong Sổ thiên cơ
   const bao = (m, k, b, lop) => { const s = t(k, b); log(s, lop || 'a'); if (typeof themTin === 'function') themTin({ t: s, nguon: 'nghe_ngong', ro: true, node: S.mng.n, khoa: 'nguy:' + m }); };
@@ -36,7 +34,6 @@
   MNG.coTin = () => bat() && (S.tin || []).some(x => x.khoa && String(x.khoa).startsWith('nguy:'));
 
   // ---------- gieo ----------
-  const gieoNo = m => { if (!window.TTR) return false; S.vayT = { no: TTR.hanMuc(S), t: CF.noT }; m.no = S.vayT.no; nghe('m1', 'giay'); return true; };
   const gieoPhu = (m, n) => {
     if (!coKhung()) return false; const e = SKT.gieo(PHU, 'phu:' + n, n, 1, { ap: m.ap, dinh: {} });
     delete S.sktg.nam[1][PHU];   // chuyện gieo sẵn không chiếm suất sự kiện trong năm của thế giới
@@ -53,7 +50,7 @@
     const loai = XT.cua('nguy'); S.mng = { n, nghe: {}, m3: 0 };
     const kv = XT.cua('khi_van'); S.kv0 = Array.isArray(kv) ? kv[0] + Math.floor(rb('kv') * (kv[1] - kv[0] + 1)) : kv; S.khi_van = S.kv0;
     if (loai === 'thue') { const m = gieoThue(n, CF.ap); if (m) S.mng.m1 = m; return; }
-    const m = { loai, ap: CF.ap }, F = { no_lo: gieoNo, gom_phu: gieoPhu }[loai]; if (F && F(m, n)) S.mng.m1 = m;
+    const m = { loai, ap: CF.ap }, F = { gom_phu: gieoPhu }[loai]; if (F && F(m, n)) S.mng.m1 = m;
     const m2 = gieoThue(n); if (m2) S.mng.m2 = m2;
   };
   const tenDau = n => { const p = window.CSN && CSN.co(n) ? CSN.dau(n) : null; return p ? p.ten : t('thue.vo_chu'); };
@@ -132,7 +129,7 @@
 
   // ---------- theo dõi mỗi tháng ----------
   const truoc = () => {   // chạy trước mọi hệ của tháng mới
-    const s = S.mng, i = idx(); if (s.m1 && s.m1.loai === 'no_lo') s.m1.con = S.vayT && S.vayT.t === CF.noT ? 1 : 0;   // trước khi tiền trang tính lãi: còn nợ hay đã trả
+    const s = S.mng, i = idx();
     if (S.phu && i < S.phu.den && window.SK && SK.gia) S.bac += SK.gia(S, 0);
     for (const m of [s.m1, s.m2]) if (m && m.loai === 'thue' && !m.xong && window.SKT) {   // chưa tới tháng thì đồng hồ «dân bỏ đi» của làng không đầy; tới tháng thì gieo, không chiếm suất trong năm của thế giới
       const g = S.sktg && S.sktg.dh, k = 'nut:' + m.n, ng = SKT.D.mau['BD-04'].nguong; if (!g) return;
@@ -150,10 +147,7 @@
   };
   const sauM1 = (m, i) => {
     if (m.loai === 'thue') return sauThue(m, i, 'm1'); if (m.xong) return; const tin = CF.tin.includes(i), dau = i === m.ap - CF.dauHieu;
-    if (m.loai === 'no_lo') {
-      if (!S.vayT || S.vayT.t !== CF.noT) { m.xong = 1; if (m.con) { m.ket = 'siet'; toi('m1'); dem('siet'); } else { m.ket = 'tra'; dem('tra'); } return; }
-      const b = { no: Math.ceil(S.vayT.no), thang: tenThang(m.ap) }; if (tin) bao('m1', 'no_lo.tin', b); if (dau) bao('m1', 'no_lo.dau', b, 'b');
-    } else if (m.loai === 'gom_phu') {
+    if (m.loai === 'gom_phu') {
       const b = { noi: ten(S.mng.n), thang: tenThang(m.ap), bac: giaChuoc(S) }; if (tin) { nghe('m1', 'lang'); bao('m1', 'gom_phu.tin', b); } if (dau) { nghe('m1', 'dau'); bao('m1', 'gom_phu.dau', b, 'b'); }
     }
   };

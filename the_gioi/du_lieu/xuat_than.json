@@ -8,7 +8,7 @@
   "xuat_than": {
     "tho_ren": {
       "ten_khoa": "xt.tho_ren.ten", "mo_khoa": "xt.tho_ren.mo", "mo_dau_khoa": "xt.tho_ren.mo_dau", "vai": "Thợ rèn", "ok": true,
-      "noi": { "loai": "T4", "can": [] }, "bac": 60, "tui": { "Thuốc cầm máu": 1 }, "khi_van": [70, 90], "nguy": "no_lo",
+      "noi": { "loai": "T4", "can": [] }, "bac": 60, "tui": { "Thuốc cầm máu": 1 }, "khi_van": [70, 90], "nguy": "khong",
       "ngo": [22, 26], "ngo_th": 47, "lech_cs": { "STR": 2, "END": 1, "PER": -1 },
       "tu_chat": { "ren_duc": 40, "hoa": 30, "tho": 25, "quyen": 25, "dao": 20 },
       "tinh_cach": { "chinh": ["can_cu", "trong_nghia"], "phu": ["tinh_mat"] }, "than_phan": "thu_cong",

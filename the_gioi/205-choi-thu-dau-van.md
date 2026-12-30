@@ -56,6 +56,8 @@ Tra thêm sau khi người dùng hỏi:
 
 Đánh trận, đột phá, xây nhà 3D, lập đội, bảng nhiệm vụ, chơi dài quá một năm, điện thoại.
 
+**2026-12-30:** người dùng bỏ nợ lò, nên B5, B9 và phần nợ ở mục 4 không còn áp dụng cho thợ rèn.
+
 ## 6. Bước kế đề xuất
 
 1. Sửa lỗi L1–L3, L5, L6 (việc nhỏ, không cần chốt).
