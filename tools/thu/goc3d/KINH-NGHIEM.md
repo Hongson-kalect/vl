@@ -317,3 +317,4 @@ Nguồn: bản mẫu miễn phí của BluSky Studio (itch.io, được dùng th
 - Kiếm trôi ra sau người: đưa cẳng tay `v` 150 đến 165, `goc` khoảng -18. Bẻ `goc` tới -50 thì cổ tay bị chặn, lưỡi chúc xuống đất.
 - `haY` hạ `y`: muốn đứng vươn hết phải ghi `y` khoảng 1,02 đến 1,03 và kéo hai chân lại gần.
 - Đòn mới cần nối được từ bên trái: `ben()` chỉ xét đòn có `NGA[id].kiem`.
+- **Lô này bị chê «không liên quan mẫu».** Chỉ so khung chạm nên tưởng đạt. Phải xếp mẫu và bản dựng cạnh nhau ở ít nhất 8 mốc (cả lấy đà lẫn đà cuối), so hướng kiếm, hướng ngực, độ cao hông từng mốc rồi mới ghi đạt. Không gán mẫu «gần giống» cho đòn không có mẫu.

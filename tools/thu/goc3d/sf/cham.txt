@@ -1,5 +1,5 @@
 # muc | ly do | ma:mau ...   (mau = mã trong dong_tac.txt để so)
-dat | Dựng lại 30/12 theo khung mẫu dày: tấn sâu, bước dài, tay phải vung trọn đường | kd_cheo_xuong kd_quet_thap kd_hat kd_cheo_len kd_quet_cao kd_bo kd_dam_thap kd_dam_cao kd_dam_cam kd_lui_chem kd_thuc_chuoi kd_gat kd_cheo_xuong_t kd_quet_thap_t kd_cheo_len_t kd_dam_giua_t
+sua | Làm lại 30/12 vẫn lệch mẫu (người dùng chê): kiếm lấy đà sai hướng, chém xong kiếm biến mất sát người thay vì văng ra sau, thân không vặn | kd_cheo_xuong:KIEM01 kd_quet_thap:KIEM05 kd_hat:KIEM07 kd_cheo_len:DAO07 kd_quet_cao:NHAT11 kd_bo:NHAT13 kd_dam_thap:NHAT14 kd_dam_cao:DOAN01 kd_dam_cam:DOAN12 kd_lui_chem:NHAT12 kd_cheo_xuong_t:KIEM01 kd_quet_thap_t:NHAT15 kd_cheo_len_t:NHAT17 kd_dam_giua_t:DOAN01 kd_thuc_chuoi:QUYEN07 kd_gat:NHAT11
 dat | Dáng rõ, hạ người và vươn đủ | kd_dam_giua kd_nhay_bo kd_nhay_hat kd_nhay_hat_t kd_luot_chem kd_bo_dat kd_dam_khong phi_xoay_dam kk_manh kd_nen_ca
 sua | Thân thẳng, chân hẹp; hạ tấn sâu và vươn dài hơn | dam_ba:THUONG10 kk_nhe:NHAT13 kd_nen_dau:DAO01 gat_phan:NHAT12
 dat | Làm lại 30/12: lao dài, co gối quay, đáp thấp, người đổ theo kiếm | kd_quet_giua kd_quet_giua_t kd_xoay kd_xoay_t
