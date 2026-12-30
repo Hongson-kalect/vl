@@ -6,7 +6,7 @@
 **Tình trạng:** ✅ đang chạy · ◐ chạy một phần, phần thiếu ghi ngay trong dòng · ⬜ mới có trên giấy
 **NPC:** «chung» = NPC và người chơi cùng luật · «riêng» = NPC có luật riêng, hoặc chỉ NPC làm · «không» = chỉ người chơi · «—» = không áp dụng
 ✅ nghĩa là cơ chế có trong game và đang chạy, **không** có nghĩa là đã cân bằng số hay bạn đã chơi thử. Mức kiểm từng việc xem ở test case; dòng không có link test case là lấy theo mã và ghi chú đầu file, chưa kiểm riêng khi lập file này.
-**ĐD** = chỉ chạy ở bản thử Đại Dực (`index.html?dd=1`). Các số cân bằng gần như đều là số tạm.
+**ĐD** = chỉ chạy ở bản Đại Dực, là bản mặc định từ 2026-12-30 (bản 7 nước: `index.html?dd=0`). Các số cân bằng gần như đều là số tạm.
 
 ## Mục lục
 1. [Khung ván chơi](#1-khung-ván-chơi)

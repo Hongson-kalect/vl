@@ -1,9 +1,9 @@
-/* DD — bản thử "Đại Dực riêng" (the_gioi/106). Bật bằng ?dd=1; không bật thì file này không đổi gì.
+/* DD — bản thử "Đại Dực riêng" (the_gioi/106). Mặc định bật (chốt 2026-12-30: bản có bản đồ ô là bản chính); ?dd=0 về bản 7 nước, khi đó file này không đổi gì.
    Biến đổi dữ liệu NGAY LÚC NẠP (không chép data.js): gộp nút dân cư, thêm vùng thú, tính lại đường, gộp sự kiện, bỏ cấp Phàm Phu.
    Nạp: sau data_he.js, TRƯỚC demo.js; DD.sauTN() sau data_tai_nguyen_game.js; DD.sauVung() sau xem/data_vung.js. */
 (function () {
   'use strict';
-  const DD = window.DD = { on: /[?&]dd=1(&|$)/.test(location.search), sauTN() {}, sauVung() {} };
+  const DD = window.DD = { on: !/[?&]dd=0(&|$)/.test(location.search), sauTN() {}, sauVung() {} };
   if (!DD.on) return;
   // ---------- cấu hình (số NPC: tạm) ----------
   const CF = DD.CF = {

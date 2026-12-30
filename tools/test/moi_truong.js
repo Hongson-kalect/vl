@@ -26,6 +26,8 @@ function nap(opt) {
   const ls = {}; g.localStorage = { getItem: k => (k in ls ? ls[k] : null), setItem: (k, v) => { ls[k] = String(v); }, removeItem: k => { delete ls[k]; }, clear() { for (const k in ls) delete ls[k]; }, key: i => Object.keys(ls)[i], get length() { return Object.keys(ls).length; } };
   g.sessionStorage = g.localStorage;
   g.window = g; g.self = g; g.top = g; g.parent = g;
+  // bộ kiểm: không ghi dd thì là bản 7 nước như trước khi Đại Dực thành mặc định (2026-12-30)
+  { const q = opt.search || ''; opt = Object.assign({}, opt, { search: /[?&]dd=/.test(q) ? q : q ? q + '&dd=0' : '?dd=0' }); }
   g.location = { search: opt.search || '', hash: opt.hash || '', href: 'http://local/demo/index.html' + (opt.search || ''), pathname: '/demo/index.html', reload() {}, replace() {} };
   g.history = { replaceState() {}, pushState() {} };
   Object.defineProperty(g, 'navigator', { configurable: true, value: { userAgent: 'node', language: 'vi', clipboard: { writeText: () => Promise.resolve() } } });

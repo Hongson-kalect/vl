@@ -8,6 +8,8 @@ Trả lời người dùng bằng tiếng Việt. Ghi `TODO.md` ngay khi xong m�
 - Preview (`.claude/launch.json`): `demo` 8810 (demo chính, đang làm), `anh_web` 8765 (web chỉnh chân dung), `ban_do` 8801 (bản đồ nháp), `game` 8800 (bản cũ, chỉ tham khảo). Cổng 8810 hay bị phiên khác chiếm → thêm tạm cấu hình 8812 rồi `git checkout .claude/launch.json` khi xong.
 - Python in tiếng Việt: đặt `PYTHONIOENCODING=utf-8`
 
+- Địa chỉ mặc định là bản Đại Dực (có bản đồ ô); bản 7 nước thêm `?dd=0` (bộ kiểm `ca.js` không ghi `dd` thì vẫn là 7 nước)
+
 ## Việc đang làm: áp thiết kế vào `demo/`
 - Kế hoạch: `KE-HOACH-AP-THIET-KE.md` — các bước G0–G10, chốt Q1–Q8 (§2–3), bảng tiến độ §5 (chỉ `grep "^| G"`). Bàn giao phiên + "Bước kế": `KE-HOACH-HOM-NAY-*.md` mới nhất (đọc trước, không cần lịch sử).
 - **Sau G9 (từ 2026-11-27):** lộ trình + việc để sau / bỏ ngỏ theo thứ tự: `LO-TRINH-SAU-G9.md` — đọc trước (mục "Đang ở" cuối file); xong bước nào cập nhật mục đó.

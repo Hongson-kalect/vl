@@ -1776,3 +1776,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-30: bỏ «Rèn đồ sắt»; rèn ra một món thật; lò riêng chỉ rèn / bán / luyện; hành động hụt không tốn tinh lực, lượt; sửa lỗi ngăn kéo, nhãn tiếp tục / giá trị nhà / mức phóng, nút thuê đất khi đứng ngoài cổng.
 - 2026-12-30: gắn trò nhỏ vào chế tác (rèn M1, đan M3), khó theo tư chất so với yêu cầu; số tạm, chờ chơi thử.
 - 2026-12-30: bộ 105 ca sau khi thêm lò riêng: còn dot23 («sơn môn, thế gia không vắng đi» 69/201 = 34 %, ngưỡng 35 %; bản trước 78/201 — do làng người chơi thêm một nơi, dãy số ngẫu nhiên lệch; chưa hạ ngưỡng), dot33, dot62 (có từ trước), luu3_moi (cần tham số).
+- 2026-12-30: địa chỉ mặc định là bản Đại Dực (bản đồ ô); bản 7 nước ở ?dd=0; bộ kiểm không ghi dd vẫn chạy 7 nước.

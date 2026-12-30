@@ -12,7 +12,7 @@
   DOL.mot = async (i, thang) => {
     const t0 = Date.now(), fr = document.createElement('iframe'), kq = { i };
     fr.style.cssText = 'position:fixed;left:-9999px;width:1200px;height:800px';
-    fr.src = location.pathname.replace(/[^/]*$/, '') + 'index.html?dol=' + i + '&t=' + t0;
+    fr.src = location.pathname.replace(/[^/]*$/, '') + 'index.html?dd=0&dol=' + i + '&t=' + t0;
     document.body.appendChild(fr);
     try {
       await new Promise((ok, no) => { fr.onload = ok; setTimeout(() => no(new Error('iframe không nạp')), 60000); });
@@ -38,7 +38,7 @@
   // đo số liệu: chạy `thang` tháng ngầm ở làng i (một iframe sạch) rồi trả giá trị của biểu thức `bt` (JS, chạy trong iframe). Ví dụ DOL.do(12, 24, "JSON.stringify(S.xh.dem)").
   DOL.do = async (i, thang, bt) => {
     const fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;left:-9999px;width:1200px;height:800px';
-    fr.src = location.pathname.replace(/[^/]*$/, '') + 'index.html?dol=' + i + '&t=' + Date.now(); document.body.appendChild(fr);
+    fr.src = location.pathname.replace(/[^/]*$/, '') + 'index.html?dd=0&dol=' + i + '&t=' + Date.now(); document.body.appendChild(fr);
     try {
       await new Promise((ok, no) => { fr.onload = ok; setTimeout(() => no(new Error('iframe không nạp')), 60000); });
       const W = fr.contentWindow, E = x => { try { return W.eval(x); } catch (e) { return String(e); } };

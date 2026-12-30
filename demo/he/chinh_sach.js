@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   const D = window.DATA_HE && DATA_HE.chinh_sach;
-  if (!D || !/[?&]dd=1(&|$)/.test(location.search) || /[?&]cs=0(&|$)/.test(location.search) || !window.TLQY || !window.STL || !window.DS || !window.CO || !window.LOI || !window.CN) return;
+  if (!D || /[?&]dd=0(&|$)/.test(location.search) || /[?&]cs=0(&|$)/.test(location.search) || !window.TLQY || !window.STL || !window.DS || !window.CO || !window.LOI || !window.CN) return;
   const CF = { ky: 3, nep: 0.6, buoc: 10, buocLon: 25, nguong: 0.03, pheToc: 0.15, batMan: 35, quen: 0.5,
     gia: 0.12, tuan: 0.3, anThue: 8, anTri: 10, anVo: 4, anCua: 3, ptThue: 6, ptCua: 4, xao: 0.15, cuaTh: 0.3, cuaNho: 3,
     phatVo: [3, 1.5], thVo: 3, bat: 0.6, nguyTrom: 0.4, nguyDanh: 0.3 };
