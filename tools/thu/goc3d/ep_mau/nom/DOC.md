@@ -11,3 +11,5 @@ Các script chạy trong thư mục nháp bằng `chay.mjs`; đường dẫn e2,
 - Chỗ tay đổi hướng gần trục thì ép dày từng khung, đừng để nội suy mốc thưa.
 - Đoạn thu về thế thủ: tay không cầm kiếm và thân KHÔNG ép từng khung (khuỷu nhảy nghiệm khi tay vòng từ sau hông ra trước, thành cú giật). Chỉ đặt mốc đầu, mốc cuối cho nội suy một mạch. Xem gia tốc từng khớp, cả tay phụ, trước khi gửi.
 - Đo giật phải gồm GÓC QUAY từng xương mỗi khung (`xoan.js`), không chỉ vị trí khớp: khuỷu trái bật 31° ở 0,43 s mà đo vị trí bỏ sót. Phóng to từng khung cả hai tay suốt đòn, không chỉ đoạn nghi.
+- Góc xoắn cẳng tay (`nv.do.van`) tính trong ±180°: vượt qua là cẳng tay quay ngược gần nguyên vòng trong một khung. Khi ép tay kiếm (`ep_tay_kiem.js`) phải phạt góc xoắn ngoài [-95, 115], phạt xương quay hơn 22° mỗi khung, giữ khuỷu gập ít nhất 30° (tay duỗi thẳng thì hướng gập bị đảo). Lưỡi kiếm vẫn lệch mẫu chỉ vài độ.
+- Đoạn thu kiếm cần chậm hơn mẫu (0,62 lần) để tay kịp vòng về; đòn dài 1,20 s.

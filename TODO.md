@@ -1814,3 +1814,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-30: chém xả chéo 3D dựng lại qua hình nộm khớp cầu có giới hạn góc; tắt độ trễ tự thêm cho đòn bám mẫu (goc_nga.js `kt`, goc_2d.js `thuc`); chờ người dùng xem.
 - 2026-12-30: chém xả chéo 3D: bỏ cú giật tay trái lúc thu về thế thủ, đoạn thu dài thêm 0,1 s.
 - 2026-12-30: chém xả chéo 3D: sửa khuỷu trái bật ở 0,43 s và bàn tay trái lún hông lúc thu; thêm bài đo góc quay xương xoan.js.
+- 2026-12-30: chém xả chéo 3D: hết xoắn cẳng tay kiếm (góc xoắn vượt ±180°), thêm giới hạn xoắn vào bước ép tay kiếm.

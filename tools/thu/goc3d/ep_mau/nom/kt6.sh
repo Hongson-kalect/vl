@@ -1,0 +1,3 @@
+BO= node ghi6.cjs; cp /d/Code/Game/thu_tran_3d/goc_*.js mo5/
+for a in "t5 nam xoan.js" "t5n nu xoan.js" "x5 nam chan_t.js" "x5n nu chan_t.js" "v5 nam van.js" "v5n nu van.js" "g1 nam dogk.js" "q5 nam quay.js" "q5n nu quay.js"; do echo $a; done | xargs -P4 -L1 sh -c 'GOC=$PWD/mo5 timeout 60 node kx2.mjs $0 $1 $2 > lg_$0_$2.txt'
+for f in t5 t5n; do echo "== $f bap/cang phai"; tail -n +3 lg_${f}_xoan.js.txt | awk '{d=$6-p;if(d<0)d=-d;if($5>26||$6>26||d>14)printf "%s:%s/%s ",$1,$5,$6;p=$6}'; echo; done; for f in x5 x5n; do grep -E "^(tayPhai|khuyuPhai|mui|kiem)" lg_${f}_chan_t.js.txt; done; for f in v5 v5n; do tail -1 lg_${f}_van.js.txt | tr ' ' '\n' | sed -n '15,58p' | cut -d/ -f1 | cut -d: -f2 | tr '\n' ' '; echo; done

@@ -31,10 +31,10 @@ const khop=(o,ghi)=>{let e=0;const iq=QN.clone().invert(),hg=w('Hips'),ng=w('Nec
   e+=((vuot(o.goc,...GH.coTay)/57.3)**2)*.5;if(ghi){ghi.xuyen=+sau.toFixed(2);ghi.lung=Math.round(o.ny-o.hy);ghi.co=Math.round(o.ny-o.dw)}
   return e};
 const m2=await import('./goc_2d.js'),id='kd_cheo_xuong',N=Math.floor(m2.dai2(id,AI)*60),R={},E=[];const qq=b=>new T.Quaternion().setFromRotationMatrix(new T.Matrix4().extractRotation(n.B[b].matrixWorld));
-for(let i=0;i<=68;i++){const r=m2.khung2(id,n,i/60);r.guong=false;n.giai(r);n.g.updateMatrixWorld(true);const ng=qq('Neck').invert();for(const b of ['LeftShoulder','LeftArm','LeftForeArm','LeftHand','RightArm','RightForeArm','RightHand'])(R[b]=R[b]||[]).push(qq(b));const a=w('LeftArm'),e=w('LeftForeArm'),c=w('LeftHand');E.push(gocD(e.clone().sub(a),c.clone().sub(e)))}
+for(let i=0;i<=74;i++){const r=m2.khung2(id,n,i/60);r.guong=false;n.giai(r);n.g.updateMatrixWorld(true);const ng=qq('Neck').invert();for(const b of ['LeftShoulder','LeftArm','LeftForeArm','LeftHand','RightArm','RightForeArm','RightHand'])(R[b]=R[b]||[]).push(qq(b));const a=w('LeftArm'),e=w('LeftForeArm'),c=w('LeftHand');E.push(gocD(e.clone().sub(a),c.clone().sub(e)))}
 const g=(a,b)=>a.angleTo(b)*57.3,out=[];const cot=['LeftArm','LeftForeArm','LeftHand','RightArm','RightForeArm'];
 function gocD(a,b){return a.angleTo(b)*57.3}
-for(let i=1;i<=68;i++)out.push((i/60).toFixed(2)+' '+cot.map(b=>g(R[b][i-1],R[b][i]).toFixed(0)).join(' ')+' gap'+E[i].toFixed(0));
+for(let i=1;i<=74;i++)out.push((i/60).toFixed(2)+' '+cot.map(b=>g(R[b][i-1],R[b][i]).toFixed(0)).join(' ')+' gap'+E[i].toFixed(0));
 const ds=[];for(let i=20;i<68;i++)ds.push([id,i/60,i,AI]);const anh={};
 await CHUP(ds,12,230,230,(cam)=>{cam.position.set(6,1.25,-.6);cam.lookAt(-.05,1.0,.05);cam.fov=8;cam.updateProjectionMatrix()});anh.kh=document.querySelector('canvas').toDataURL('image/jpeg',.9);
 return{anh,so:{txt:cot.join(' ')+'\n'+out.join('\n')}}

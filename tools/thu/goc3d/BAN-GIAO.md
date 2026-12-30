@@ -131,4 +131,4 @@ Người dùng xem bản đầu: «khá thường dân»; muốn bay nhảy như
 - `goc_dau.js`: `buocChuong, bayChuong`. `goc_chuong.js`: chỉ vẽ (khối khí trong tay, luồng đầu to đuôi thuôn). Video `tai/chuong.mp4`, `chuong.gif`.
 
 ## Chém xả chéo qua hình nộm khớp cầu (2026-12-30)
-`kd_cheo_xuong` dựng lại theo mẫu `one_handed_sword_slash` qua hình nộm có giới hạn góc (`tools/thu/goc3d/ep_mau/nom/DOC.md`). Kiếm cách trục chân tối thiểu 18 cm. Còn khác mẫu: kiếm trôi sau nhát chém thấp hơn mẫu khoảng 0,1 s. 15 đòn kiếm kia vẫn cần làm lại theo cách này, chờ người dùng xem đòn này.
+`kd_cheo_xuong` dựng lại theo mẫu `one_handed_sword_slash` qua hình nộm có giới hạn góc (`tools/thu/goc3d/ep_mau/nom/DOC.md`). Kiếm cách trục chân tối thiểu 18 cm. Tay kiếm ép riêng bằng `ep_tay_kiem.js` (giới hạn xoắn); đo giật bằng `kt6.sh`. 15 đòn kiếm kia vẫn cần làm lại theo cách này, chờ người dùng xem đòn này.
