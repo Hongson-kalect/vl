@@ -111,7 +111,7 @@ Tốc độ (tạm): dồn cả 100 tinh lực được khoảng 19 % một than
 - **[người dùng]** Mỗi tiến trình có **kiểu hành động tu riêng**.
 - **[người dùng]** Ví dụ Ngoại Luyện: luyện bì, luyện cốt và một thứ nữa; đủ ba + chỉ số = **viên mãn** → học tâm pháp, học xong + đủ chỉ số = **bán bộ** → đủ điều kiện thì **bấm đột phá** sang dải sau. *(Sau đó người dùng chốt: thanh đầy là đại viên mãn, không xét chỉ số riêng.)*
 - **[người dùng]** Hành động làm tăng **tiến trình**, chỉ số tăng theo tiến trình. Tiến trình đầy thì làm thêm hành động đó không tăng chỉ số nữa.
-- **[người dùng]** **Chiến đấu và tôi luyện đẩy thanh tu luyện**, không cộng chỉ số riêng. Người đánh nhiều hơn người chỉ ngồi tu là ở **công pháp và mức thành thạo**, không ở cảnh giới.
+- **[người dùng]** **Đánh nhau tăng cả hai: thanh tu luyện và mức thành thạo công pháp.** Tôi luyện cũng đẩy thanh. Không việc nào cộng chỉ số riêng. Người đánh nhiều hơn người chỉ ngồi tu là ở **công pháp và mức thành thạo**, không ở cảnh giới.
 - **[người dùng]** Tinh lực cố định 100. Buff tinh lực đổi thành giảm tiêu hao, các nguồn nhân với nhau. (Đã làm trong game, sàn ×0,5 tạm.)
 - **[người dùng]** Về sức mạnh chỉ **dải** là quan trọng. Công pháp yêu cầu thuần theo **chỉ số** và **điều kiện nêu rõ** nếu có (ví dụ «đã đả thông Nhâm Đốc»), không theo nấc.
 - **[người dùng]** Ví dụ dải sau mạnh gấp đôi dải trước (1,0 → 2,0): các thanh chia nhau 0,6; luyện bán bộ 0,2; đột phá 0,2.
