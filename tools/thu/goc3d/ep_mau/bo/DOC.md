@@ -44,3 +44,4 @@
 4. Tay phụ quay quá 40 độ một khung: bỏ bớt mốc ở đoạn đó rồi `lamMuot` nhóm `L` giữa hai mốc sạch (kd_hat: mốc 12, 21, 28; 78 còn 23 độ).
 5. Đặt nhịp `v` từng đoạn, `ghi_nan.sh`, `CHAM` ở `goc_dau.js`, `kiem.sh`, `xem.sh`, bài kiểm trận.
 6. Ảnh mẫu `nan/mau_<id>.jpg` + `.json` (`ty` = 1 / px một chiều dài chân, `x0`, `y0` là mép trái và mép trên tính bằng chiều dài chân).
+7. Người vặn quá 55 độ hông hoặc 100 độ ngực: đặt `hgmax`, `bi` trong bảng số (xem `mau/kd_hat.py`); cột `dau`, `la`, `ra` từng mốc = hướng mặt, mũi chân trái, mũi chân phải (độ).

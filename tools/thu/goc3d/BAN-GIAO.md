@@ -1,7 +1,7 @@
 # Bàn giao: nhân vật 3D cho trận (2026-12-27)
 
 ## BẮT ĐẦU TỪ ĐÂY (2026-12-31)
-**Đã duyệt 2 đòn bám mẫu Shadow Fight:** `kd_quet_thap` (người dùng tự nắn), `kd_cheo_xuong`. Không động lại nếu người dùng không yêu cầu. **Chờ duyệt:** `kd_hat` hất lên trời (KIEM07), dài 0,87 s, video so mẫu `tai/hat_so_mau.mp4` (không commit). Các đòn khác vẫn là bản tạm.
+**Đã duyệt 2 đòn bám mẫu Shadow Fight:** `kd_quet_thap` (người dùng tự nắn), `kd_cheo_xuong`. Không động lại nếu người dùng không yêu cầu. **Chờ duyệt:** `kd_hat` hất lên trời (KIEM07), dài 1,05 s, bản 2 (bản 1 đọc sai hướng vặn thân: người dùng chỉ ra tay phải vắt qua người sang trái), video so mẫu `tai/hat_so_mau_2.mp4` (không commit). **Nợ:** da sườn dưới nách phải răng cưa khi tay kéo chéo qua ngực (trọng số da, `goc_vai.js`), sửa thì phải xem lại mọi động tác. Các đòn khác vẫn là bản tạm.
 
 **Bước kế:** người dùng duyệt hoặc nắn `kd_hat`; rồi **xoay chém (KIEM06)**. Dòng mẫu có link đúng giây: `grep "KIEM06" DANH-SACH-HOC-SF.md`. Cách làm: `ep_mau/bo/DOC.md`, mục «Đủ một đòn, từ mẫu tới bàn nắn».
 

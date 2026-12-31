@@ -1832,3 +1832,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-30: bàn nắn dáng: kéo/chỉnh góc khớp háng, danh sách 30 đòn kiếm, chọn đoạn + Làm mượt thay «Sửa cho»; chém xả chéo đã gỡ xoắn, nhịp mới (dài 1,02 s).
 - 2026-12-30: người dùng duyệt chém xả chéo; bàn giao ở đầu `tools/thu/goc3d/BAN-GIAO.md`, bước kế: hất lên trời (KIEM07).
 - 2026-12-31: bàn nắn dáng: kéo cả xương hoặc một đầu, hiện góc khớp, giây của đoạn, thanh tiến độ, tự mượt hai bên, sàn và ánh sáng; dựng đòn thứ 3 hất từ đất lên trời (KIEM07), chờ duyệt.
+- 2026-12-31: hất từ đất lên trời bản 2: sửa hướng vặn thân (vặn tiếp sang trái, tay phải vắt qua người chém xuống bên trái), dài 1,05 s; chờ duyệt. Còn da sườn dưới nách phải răng cưa.

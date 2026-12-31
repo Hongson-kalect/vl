@@ -16,7 +16,7 @@ HERE=os.path.dirname(os.path.abspath(__file__));ID,RA=sys.argv[1:3];M=json.load(
 def phang(k):
     bx=M.get('bx',k['chan_sau'][0]);Z=lambda X:(X-bx)/178-.355;Y=lambda u:(380-u)/178;q=lambda p:[p[2],Y(p[1]),Z(p[0])]
     m=np.array(q(k['mui']))-np.array(q(k['tay']));m=m/np.linalg.norm(m);y,z=Y(k['hong'][1]),Z(k['hong'][0])
-    return [k['nguc'],k['xhong'],k.get('ngh',0),y,z,Y(k['co'][1])-y,Z(k['co'][0])-z]+q(k['tay'])+q(k['khuyu'])+list(m)+q(k['tay2'])+q(k['khuyu2'])+[Z(k['chan_truoc'][0]),k['chan_truoc'][1],Z(k['chan_sau'][0]) if 'bx' in M else -.355,k['chan_sau'][1]]
+    return [k['nguc'],k['xhong'],k.get('ngh',0),y,z,Y(k['co'][1])-y,Z(k['co'][0])-z]+q(k['tay'])+q(k['khuyu'])+list(m)+q(k['tay2'])+q(k['khuyu2'])+[Z(k['chan_truoc'][0]),k['chan_truoc'][1],Z(k['chan_sau'][0]) if 'bx' in M else -.355,k['chan_sau'][1],k.get('dau',0),k.get('la',M.get('la',70)),k.get('ra',M.get('ra_chan',0))]
 K=M['k'];TH=[0.]+[k['t'] for k in K]+[M['T']];BD=np.array([phang(K[0])]+[phang(k) for k in K]+[phang(K[-1])])
 def noi(t):  # Hermite, doc = trung binh dieu hoa (khong vot qua moc)
     T=np.array(TH);i=min(len(T)-2,max(0,np.searchsorted(T,t,'right')-1));h=np.diff(T);d=np.diff(BD,axis=0)/h[:,None]
@@ -32,7 +32,7 @@ def xoay_bap(U,V):  # U, V trong khung nguc (x = ben ngoai canh tay do, y len, z
     f=V-U*(V@U);return dg(math.atan2(f@rot(v(-1,0,0)),f@rot(v(0,0,1))))
 def khung(t):
     G=np.arange(-3,4)*.007;W=np.exp(-(G/.010)**2);p=sum(w*noi(min(TH[-1],max(0,t+g))) for g,w in zip(G,W))/W.sum()
-    ng,hg,ngh,y,z=p[:5];b={};hg=min(hg,55);ng=hg+clip(ng-hg,'eo_xoay');b['eo_xoay']=ng-hg
+    ng,hg,ngh,y,z=p[:5];b={};hg=min(hg,M.get('hgmax',55));ng=hg+clip(ng-hg,'eo_xoay');b['eo_xoay']=ng-hg
     P=v(0,y,z);a=rd(ng);F=v(math.sin(a),0,math.cos(a));R=v(-math.cos(a),0,math.sin(a))
     # nga nguoi: giu do nga thay tren hinh, phan huong ve nguoi xem suy ra tu huong nguc
     dy,dz=p[5],p[6];cz=math.atan2(dz,dy);h=v(0,math.cos(cz),math.sin(cz));sau=max(0,1-(math.hypot(dy,dz)/D['lung'])**2);h=n1(h+v(min(.32,math.sqrt(sau))*F[0],0,0))
@@ -40,7 +40,7 @@ def khung(t):
     h=n1(F*math.sin(rd(cui))+R*math.sin(rd(ngr))+v(0,1,0)*math.sqrt(max(.1,1-math.sin(rd(cui))**2-math.sin(rd(ngr))**2)))
     N=P+h*D['lung'];Fz=n1(F-h*(F@h));Rz=np.cross(Fz,h)*1.;Rz=Rz if Rz@R>0 else -Rz;Rz=n1(Rz-h*ngh);C=N-h*D['vdc']
     J={'hong':P,'co':N,'nguc':C,'vp':C+Rz*D['vai'],'vt':C-Rz*D['vai']}
-    cx=clip(-ng*1.0,'co_xoay');b['co_xoay']=cx;J['dau']=N+n1(h+v(0,.7,.15))*.2;q=rd(ng+cx);J['mat']=v(math.sin(q),0,math.cos(q))
+    cx=clip(p[26]-ng,'co_xoay');b['co_xoay']=cx;J['dau']=N+n1(h+v(0,.7,.15))*.2;q=rd(ng+cx);J['mat']=v(math.sin(q),0,math.cos(q))
     def tay(S,gp,gk,sg):
         a=J[S];d=n1(gp-a)*min(np.linalg.norm(gp-a),(D['bap']+D['cang']+D['nam'])*.985);e,g=ik(a,a+d,gk,D['bap'],D['cang']+D['nam']);kt=lambda p:v((p@Rz)*sg,p@h,p@Fz);x0=xoay_bap(kt(n1(e-a)),kt(n1(g-e)))
         xa_,xb_=XOAY[sg]
@@ -67,7 +67,7 @@ def khung(t):
     ap,at=v(-.15,.10+p[23],p[22]),v(.12,.10+p[25],p[24]);J['gp'],J['ap']=ik(J['hp'],ap,J['hp']+v(-.12,0,1),D['dui'],D['ong']);J['gt'],J['at']=ik(J['ht'],at,J['ht']+v(.75,0,.65),D['dui'],D['ong'])
     for S,H_,G_,A_ in(('p','hp','gp','ap'),('t','ht','gt','at')):
         U=n1(J[G_]-J[H_]);V=n1(J[A_]-J[G_]);b['goi_'+S]=dg(math.acos(max(-1,min(1,U@V))));b['hang_gap_'+S]=dg(math.atan2(U@fh,-U[1]));b['hang_dang_'+S]=dg(math.asin(max(-1,min(1,(U@n1(r))*(1 if S=='p' else -1)))))
-    return J,b,dict(ng=ng,hg=hg)
+    return J,b,dict(ng=ng,hg=hg,dau=p[26],la=p[27],ra=p[28])
 def kc(p,q,a,b):
     m=9
     for i in range(41):

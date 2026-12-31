@@ -26,14 +26,14 @@ Vắt kiếm qua vai trái, sải chân hạ người rất thấp, quét ống 
 
 ## Hất từ đất lên trời (`kd_hat`)
 
-Khom người kéo kiếm thấp ra sau hông phải, đạp chân sau, đứng bật dậy hất kiếm từ sát đất qua đầu rồi văng ra sau lưng.
+Khom người kéo kiếm thấp ra sau hông phải, bật dậy hất kiếm từ sát đất qua đầu, vặn thân sang trái theo đà, kiếm vắt qua người rồi chém xuống bên trái.
 
 - Mẫu: KIEM07, one_handed_sword_upper_slash, giây 821,2–822,3
 - Vũ khí: kiếm (đã dựng); đao hợp, cần lấy đà dài hơn; đoản kiếm được, tầm ngắn lại; không hợp thương, côn vì cầm hai tay
-- Tag: kiếm một tay, hất lên, đánh bay lên, từ dưới lên, tầm giữa, vươn người
-- Quãng bắt đầu 0–0,28, đánh 0,28–0,52, quãng kết thúc 0,52–0,87
-- Lấy đà: tay thấp bên phải, mũi xuống phải. Dừng: tay ngang bụng bên phải, mũi xuống sau phải
-- Tầm 2,21 m, người dời tới 0,62 m
+- Tag: kiếm một tay, hất lên, đánh bay lên, từ dưới lên, từ phải sang trái, tầm giữa, vươn người
+- Quãng bắt đầu 0–0,28, đánh 0,28–0,5, quãng kết thúc 0,5–1,05
+- Lấy đà: tay thấp bên phải, mũi xuống phải. Dừng: tay ngang bụng bên trái, mũi sau
+- Tầm 2,23 m, người dời tới 0,62 m
 
 ## Chỗ nối
 
@@ -47,9 +47,9 @@ Khớp thẳng = trong quãng kết thúc của đòn trước có dáng gần t
 | Quét sát đất | Chém xả chéo | khớp thẳng | 0,97 | 0,05 |
 | Quét sát đất | Quét sát đất | qua dáng trung gian | 0,95 | 0,02 |
 | Quét sát đất | Hất từ đất lên trời | khớp thẳng | 0,43 | 0,27 |
-| Hất từ đất lên trời | Chém xả chéo | khớp thẳng | 0,77 | 0,07 |
-| Hất từ đất lên trời | Quét sát đất | khớp thẳng | 0,77 | 0,03 |
-| Hất từ đất lên trời | Hất từ đất lên trời | khớp thẳng | 0,57 | 0,27 |
+| Hất từ đất lên trời | Chém xả chéo | khớp thẳng | 0,95 | 0,05 |
+| Hất từ đất lên trời | Quét sát đất | khớp thẳng | 0,95 | 0,08 |
+| Hất từ đất lên trời | Hất từ đất lên trời | qua dáng trung gian | 0,95 | 0 |
 
 ## Thứ tự làm đòn kiếm
 

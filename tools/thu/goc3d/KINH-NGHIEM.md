@@ -354,3 +354,5 @@ Gom từ các vòng sửa đòn chém xả chéo. Lỗi → vì sao → cách tr
 - Mũi chân sau xoay ra 70 độ thì đùi vặn 74 độ. Xoạc chân thì mũi chân sau xoay khoảng 45 độ là vừa.
 - (Hất lên trời, 2026-12-31) Tay chỉ thẳng lên trời thì số xoắn vai lật dấu (83 sang -102) dù xương không vặn: hướng gốc của phép đo đối diện hướng tay. Gặp số nhảy lớn ở đúng khung đó thì xem tốc độ quay mỗi khung và ảnh phóng to trước khi sửa.
 - (Hất lên trời) Tay phụ từ trước mặt vung qua đầu ra sau: ép từng khung hay kẹt, giật 78 độ một khung. Giữ mốc đầu, giữa, cuối rồi cho nối mượt theo góc khớp thì hết.
+- (Hất lên trời, bản 2) **Đọc sai hướng vặn thân.** Hình bóng nhìn ngang không cho biết người vặn tiếp hay vặn ngược. Kiểm ba thứ trước khi ép: (a) chiều quay của ngực qua các khung có liền nhau không, đang quay nhanh một chiều thì không tự đảo; (b) mặt và mũi chân quay về đâu; (c) tay nào che thân. Phải phóng to trọn người, không cắt mất nửa kia.
+- (Hất lên trời) `lamMuot` cho tay đang vòng qua đầu sẽ đi đường ngắn nhất, thành gạt ngang ngực. Làm mượt xong phải so độ cao mũi kiếm với bản gốc.
