@@ -16,3 +16,7 @@ Lỗi cũ: `ep1.js` dịch que sang bảng kênh rồi dò gần đúng, nhân v
 3. Trong `ep_mau/bo`: `KM=<ra>/km.json DOAN=2 TEN=_sq2 node chay.mjs <ra> nam so_que.js <id>` (đo và ảnh chồng que; `DOAN=0` = bản đang có). Video: `vid_que.py`, chụp từng 16 khung (`video:[a,b]` trong nom.json), quá 40 khung một lượt thì trình duyệt ẩn treo.
 Kết quả kd_bo_rap (nam): tay lệch que giữa 1 độ (cũ 8 đến 18), đùi 7 đến 11 (cũ 26 đến 30); vượt tầm nhiều nhất 8 độ; xương quay nhiều nhất 52 độ/khung.
 Còn: hướng kiếm sai lúc xoay người (khung 10 đến 18) vì que đòi cổ tay bẻ tới 147 độ, phải sửa ở que; chưa thử nữ; chưa ghi vào kho động tác, bàn nắn chưa sửa được loại này.
+## Sửa độ xoắn tay: bỏ Kimodo, tính theo giải phẫu (2026-12-31, thay cách trên)
+Người dùng chê độ xoắn và tay sau. Nguyên nhân: (1) lấy góc Kimodo rồi bẻ lại theo hướng que làm mặt phẳng gập khuỷu lệch khỏi trục bản lề; (2) dáng que sai khuỷu tay trái ở khung giữa mốc (khung 5 gập 133 độ, khung 15 khuỷu cao hơn vai). Ép Kimodo theo hướng nắm kiếm còn quay loạn hơn (101 đến 177 độ/khung).
+Cách đang dùng: `tayKhop` trong `goc_que.js`: giữ vị trí bàn tay của que, tìm hướng khuỷu + cách nắm cả đòn bằng quy hoạch động; khuỷu là bản lề, xoay vai -80..40, sấp ngửa 75, cổ tay chặn 60 (số tạm). Chạy `DOAN=3 TEN=_sq3 node chay.mjs <ra> nam so_que.js <id>`, không cần km.json.
+Kết quả kd_bo_rap nam: vượt tầm nhiều nhất 12 độ, kiếm lệch giữa 6. Còn: tay phải quay nhanh ở khung 13 đến 20 (nhất 69 độ/khung) vì que đưa kiếm từ sau lưng lên đầu trong 0,1 giây; chưa thử nữ; chưa ghi vào kho động tác.

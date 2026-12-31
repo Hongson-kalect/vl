@@ -383,3 +383,4 @@ Gom từ các vòng sửa đòn chém xả chéo. Lỗi → vì sao → cách tr
 - (Bổ rạp) Đặt trọng số vào một khung nằm giữa đoạn «nối thẳng» sẽ cắt đôi đoạn đó.
 - (Bàn nắn, 2026-12-31) Kéo mũi kiếm phải bẻ cổ tay trước: giải với bàn tay đứng yên (goc, xr, br), đích đưa về mặt cầu quanh cổ tay; chỉ khi cổ tay kịch tầm mới cho cánh tay theo. Để máy tự chia thì nó chọn cánh tay vì cánh tay «mềm» hơn. Kiểm bằng `ep_mau/bo/thu_co_tay.js`.
 - (2026-12-31) Que đúng mà nhân vật xấu: lỗi ở bước dò kênh, không phải ở que. Luôn đo lệch hướng xương giữa que và nhân vật (`ep_mau/bo/so_que.js`) và chồng que lên ảnh trước khi gửi; giữa quá 10 độ là ghép hỏng.
+- (2026-12-31) Độ xoắn tay phải tính từ giải phẫu: mặt phẳng gập khuỷu quyết định xoắn bắp tay, cẳng tay chỉ sấp ngửa trong tầm. Đừng lấy góc của bộ xương khác rồi bẻ theo hướng que. Kiểm cả khuỷu của QUE ở khung giữa mốc, không chỉ ở mốc.

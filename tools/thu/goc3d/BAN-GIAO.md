@@ -167,3 +167,4 @@ Dựng theo mẫu trước, đặt tên và ghi thẻ sau (`THE-DON.md`, Claude 
 - 2026-12-31: bàn nắn kéo mũi kiếm hoặc thân kiếm thì cổ tay bẻ trước, cánh tay chỉ theo khi cổ tay kịch tầm (hàm `giai` trong `goc_nan.js`); muốn dời cả tay thì kéo điểm bàn tay. Còn yếu: kéo quá khoảng 60 cm ở vài dáng, lúc cánh tay bắt đầu theo có thể nhảy một bước.
 - 2026-12-31: thử Kimodo (AI dựng chuyển động từ dáng ghim) trên kd_bo_rap, xem `kimodo/DOC.md`. Hợp để phác nhanh đòn mới từ 4 đến 10 dáng, chưa hơn bản dựng tay; chờ người dùng quyết có dùng cho KIEM14 không.
 - 2026-12-31: cách ghép que vào nhân vật kiểu mới (`goc_que.js` + Kimodo cho độ xoắn), mới thử trên kd_bo_rap nam, chờ người dùng duyệt; xem cuối `kimodo/DOC.md`.
+- 2026-12-31: ghép que vào nhân vật dùng `tayKhop` (giải phẫu, bỏ Kimodo cho tay), đã gửi video lần 2 của kd_bo_rap, chờ duyệt; xem cuối `kimodo/DOC.md`.

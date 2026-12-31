@@ -1845,3 +1845,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-31 Bàn nắn: kéo kiếm thì cổ tay bẻ trước, cánh tay đứng yên tới khi cổ tay hết tầm.
 - [x] 2026-12-31 Thử Kimodo trên đòn xoay người bổ rạp (tools/thu/goc3d/kimodo/DOC.md): phác được từ dáng ghim, chân còn trượt; chưa dùng vào bộ đòn.
 - [x] 2026-12-31 Thử ghép dáng que thẳng vào nhân vật 3D, độ xoắn tay lấy từ Kimodo (kd_bo_rap nam); chưa đưa vào kho động tác.
+- [x] 2026-12-31 Sửa độ xoắn tay và tay sau khi ghép que vào nhân vật: tính theo khớp bản lề, bỏ góc Kimodo (thử kd_bo_rap nam).
