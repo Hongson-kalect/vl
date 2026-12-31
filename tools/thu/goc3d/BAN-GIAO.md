@@ -1,9 +1,11 @@
 # Bàn giao: nhân vật 3D cho trận (2026-12-27)
 
 ## BẮT ĐẦU TỪ ĐÂY (2026-12-31)
-**Đã duyệt 2 đòn bám mẫu Shadow Fight:** `kd_quet_thap` (người dùng tự nắn), `kd_cheo_xuong`. Không động lại nếu người dùng không yêu cầu. **Chờ duyệt:** `kd_hat` hất lên trời (KIEM07), dài 1,05 s, bản 2 (bản 1 đọc sai hướng vặn thân: người dùng chỉ ra tay phải vắt qua người sang trái), video so mẫu `tai/hat_so_mau_2.mp4` (không commit). **Nợ:** da sườn dưới nách phải răng cưa khi tay kéo chéo qua ngực (trọng số da, `goc_vai.js`), sửa thì phải xem lại mọi động tác. Các đòn khác vẫn là bản tạm.
+**Đã duyệt 2 đòn bám mẫu Shadow Fight:** `kd_quet_thap` (người dùng tự nắn), `kd_cheo_xuong`. Không động lại nếu người dùng không yêu cầu. **Người dùng đã nắn xong `kd_hat`** (KIEM07, 1,20 s, khung 0-85, mười mốc; nam nữ không khớp nào vượt tầm): coi như duyệt. Còn một bản nháp họ thêm mốc khung 25 sau đó, `nan/luu/cu/kd_hat_them_khung25.json` (không commit), hỏi rồi mới dùng. **Nợ:** da sườn dưới nách phải răng cưa khi tay kéo chéo qua ngực (trọng số da, `goc_vai.js`), sửa thì phải xem lại mọi động tác. Các đòn khác vẫn là bản tạm.
 
-**Bước kế:** người dùng duyệt hoặc nắn `kd_hat`; rồi **xoay chém (KIEM06)**. Dòng mẫu có link đúng giây: `grep "KIEM06" DANH-SACH-HOC-SF.md`. Cách làm: `ep_mau/bo/DOC.md`, mục «Đủ một đòn, từ mẫu tới bàn nắn».
+**Bước kế: xoay chém KIEM06.** Dáng que tám dáng + mô tả ở `ep_mau/bo/que_kiem06.py` (ảnh `tai/kiem06/dang_que.png`), **chờ người dùng duyệt** rồi mới lập bảng `mau/` và ép. Cần chốt: mẫu đi tới khoảng 2,5 m (đề nghị rút còn khoảng 1,2 m); kết thúc ở thế thủ đảo (chân trái trước, lưng về người xem), khác thế thủ đang dùng. Từ đòn này trở đi luôn gửi dáng que trước khi dựng, tô rõ dáng ngay trước và ngay sau nhát chém.
+
+**Lưu bản nắn:** bấm Lưu mới ghi vào `thu_tran_3d/nan/luu/<đòn>.json` (máy chủ `may_chu.py`, đường `/luu_nan`; bản trước giữ ở `luu/cu/`; không commit). Sửa chưa lưu chỉ là nháp trong trình duyệt đó; KHÔNG tự ghi đè (người dùng dặn). Trang trên mạng lưu ở kho của trang, tách với file này. Lấy bản người dùng nắn: đọc file đó, chép `sua` vào `nan/<đòn>.json`, chạy `ghi_nan.sh`. **Sửa cả đoạn:** chọn đoạn, bật nút, sửa một dáng; «Dựng lại» nối thẳng giữa các dáng chính, «Giữ đường cũ» cộng chỗ sửa mạnh dần; «Giữ dáng này» ghim dáng giữa (cờ `n`, vạch xanh); thanh Ngực, Hông hiện khi không chọn điểm nào.
 
 **Bàn nắn (2026-12-31):** chọn xương rồi kéo thân xương (dời cả xương) hoặc kéo một đầu mà không mất chọn; hiện góc với xương liền trước; ô giây của đoạn (đổi thì co giãn theo tỉ lệ); thanh tiến độ trên dải ảnh; «Tự mượt hai bên» (mốc tự mượt có `t:1`, vòng đỏ rỗng; mốc nắn tay không bị đụng); nền tối hơn, sàn rõ, camera không xuống dưới sàn. Thẻ đòn chưa hiện trong bàn nắn.
 

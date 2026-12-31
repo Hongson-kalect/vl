@@ -356,3 +356,5 @@ Gom từ các vòng sửa đòn chém xả chéo. Lỗi → vì sao → cách tr
 - (Hất lên trời) Tay phụ từ trước mặt vung qua đầu ra sau: ép từng khung hay kẹt, giật 78 độ một khung. Giữ mốc đầu, giữa, cuối rồi cho nối mượt theo góc khớp thì hết.
 - (Hất lên trời, bản 2) **Đọc sai hướng vặn thân.** Hình bóng nhìn ngang không cho biết người vặn tiếp hay vặn ngược. Kiểm ba thứ trước khi ép: (a) chiều quay của ngực qua các khung có liền nhau không, đang quay nhanh một chiều thì không tự đảo; (b) mặt và mũi chân quay về đâu; (c) tay nào che thân. Phải phóng to trọn người, không cắt mất nửa kia.
 - (Hất lên trời) `lamMuot` cho tay đang vòng qua đầu sẽ đi đường ngắn nhất, thành gạt ngang ngực. Làm mượt xong phải so độ cao mũi kiếm với bản gốc.
+- (Bàn nắn) Chỗ sửa của người dùng: trình duyệt nào biết trình duyệt đó, nên phải có file chung; nhưng chỉ ghi khi họ bấm Lưu và giữ bản trước. Đừng đổi `goc` của đòn khi họ đang nắn, bản nắn tính theo `goc`.
+- (Xoay chém) Trước khi dựng gửi dáng que cạnh ảnh mẫu, có hàng nhìn từ trên với mũi tên hướng ngực: hướng vặn thân sai lộ ra ngay.
