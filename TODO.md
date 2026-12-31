@@ -1843,3 +1843,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-31: bàn nắn có trọng số theo mốc (`w`, nhãn Tụ lực / Ra đòn), chỉ bật cho đòn có `trong: 1` trong `nan/<id>.json` hoặc `?trong=1`; dáng que KIEM03 xoay người bổ rạp đã vẽ, chờ người dùng duyệt.
 - [x] 2026-12-31 Dựng đòn KIEM03 «Xoay người bổ rạp sát đất» (`kd_bo_rap`): 1,68 s, tiến 1,81 m như mẫu, nhịp bằng trọng số theo mốc, có thẻ và ảnh mẫu trong bàn nắn; nam, nữ đạt cổng kiểm. Sửa phép đo gập háng nhảy cóc. Chờ người dùng duyệt.
 - [x] 2026-12-31 Bàn nắn: kéo kiếm thì cổ tay bẻ trước, cánh tay đứng yên tới khi cổ tay hết tầm.
+- [x] 2026-12-31 Thử Kimodo trên đòn xoay người bổ rạp (tools/thu/goc3d/kimodo/DOC.md): phác được từ dáng ghim, chân còn trượt; chưa dùng vào bộ đòn.
