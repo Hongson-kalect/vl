@@ -24,7 +24,7 @@ export function lyDoKet(K, { keo = null, xoan = null, ghim = new Set() }) {
   const them = (k, t) => { const e = K[k], hi = e.x > e.hi - 1.5, lo = e.x < e.lo + 1.5; if (k !== xoan && (hi || lo)) D.push(/^(khuyu|goi)/.test(k) && lo ? `${t[0]} ${b} đã duỗi hết` : `${t[0]}${/^(eo|co)$/.test(k) ? '' : ' ' + b} ${t[1]} kịch tầm ${Math.round(e.x)}°`); };
   if (tay || chan) for (const k of tay ? ['vai', 'cang', 'khuyu'] : ['hang', 'goi', 'cochan', 'dui', 'dang']) them(k + S, TEN_KHOP[k]); if (!chan && !khoa) them('eo', ['Eo', 'vặn']); if (/^(dau|co)$/.test(keo || xoan)) them('co', ['Cổ', 'vặn']);
   const G = khoa ? [khoa] : xoan ? [...ghim].filter(g => g.at(-1) === S && (tay ? /^(tay|khuyu)/ : /^(chan|goi)/).test(g)) : [...ghim].filter(g => g !== keo && /^(chan|tay|mui)/.test(g)); if (G.length) D.push('đang ghim ' + G.map(g => DIEM[g][0].toLowerCase()).join(', '));
-  return 'Chặn: ' + (D.length ? D.slice(0, 3).join('; ') : keo === 'longR' ? 'tay đang nắm kiếm chỉ nghiêng được ít' : 'hết tầm với'); }
+  return 'Chặn: ' + (D.length ? D.slice(0, 3).join('; ') : /^khuyu/.test(xoan) ? 'thẳng hơn 11° thì bắp tay tự lật' : keo === 'longR' ? 'tay đang nắm kiếm chỉ nghiêng được ít' : 'hết tầm với'); }
 export const khoaTruoc = (k, ghim) => { for (let p = TRUOC(k); p; p = TRUOC(p)) if (ghim.has(p)) return p; return null; };
 const TIA = { R1: ['u', 'ux'], R2: ['v', 'vx'], L1: ['b', 'bx'], L2: ['f', 'fx'] };
 const tia = (a, n) => { n = kep(n, -.999, .999); const m = Math.sqrt(1 - n * n); return V3(n, -Math.sin(a * RAD) * m, Math.cos(a * RAD) * m); };
@@ -139,7 +139,7 @@ export function lamNan(n, B = 1) {
     if (/^[gn](hong|eo)$/.test(k)) { const b = { ghong: 'hp', nhong: 'hr', geo: 'np', neo: 'nr' }[k]; o = giuBan(lap(o0, [b], [(v - K0[k].x) * RAD]), K0); if (b === 'nr') o.dr += o.nr - o0.nr; return xong(); }
     if (ghim.has('tay' + S) || !/^khuyu/.test(k) && ghim.has('khuyu' + S)) return xong();   // đầu ngoài đang ghim: không bẻ được
     const u = tia(o[TIA[S + '1'][0]], o[TIA[S + '1'][1]]), w = tia(o[TIA[S + '2'][0]], o[TIA[S + '2'][1]]);
-    if (/^khuyu/.test(k)) { const h = V3().crossVectors(u, w); if (h.length() < 1e-3) h.crossVectors(u, V3(0, 0, 1).applyQuaternion(qNguc(o))); veKenh(o, S + '2', u.clone().applyAxisAngle(h.normalize(), v * RAD)); return giuBan(o, K0, [S]), xong(); }
+    if (/^khuyu/.test(k)) { const h = V3().crossVectors(u, w); if (h.length() < 1e-3) h.crossVectors(u, V3(0, 0, 1).applyQuaternion(qNguc(o))); veKenh(o, S + '2', u.clone().applyAxisAngle(h.normalize(), Math.max(v, 11) * RAD)); return giuBan(o, K0, [S]), xong(); }   // dưới 11 độ bộ dựng tự chọn hướng khuỷu, bắp tay lật
     const N_ = qNguc(o), sg = S === 'R' ? -1 : 1, d = u.clone().applyQuaternion(N_.clone().invert()), g = K0['gvai' + S].x * RAD, q = Q(); if (/^gvai/.test(k)) q.setFromAxisAngle(V3(1, 0, 0), -(v * RAD - g)); else { const m = Math.cos(v * RAD); q.setFromUnitVectors(d, V3(sg * Math.sin(v * RAD), -Math.cos(g) * m, Math.sin(g) * m)); }
     q.premultiply(N_).multiply(N_.clone().invert()); veKenh(o, S + '1', u.applyQuaternion(q)); veKenh(o, S + '2', w.applyQuaternion(q)); giuBan(o, K0, [S]); return xong(); }
   /* Bàn chân xoay quanh cẳng chân nên đĩa của nó vuông góc với cẳng chân.
