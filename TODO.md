@@ -1836,3 +1836,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-31: bàn nắn: sửa cả đoạn từ một dáng, thanh xoay ngực và hông, lưu chung mọi trình duyệt (bấm Lưu mới ghi, giữ bản cũ); ghi bản người dùng nắn vào đòn hất (1,20 s); dáng que xoay chém KIEM06 chờ duyệt.
 - 2026-12-31: Đòn bám mẫu thứ tư `kd_xoay_chem` (KIEM06 xoay người chém ngang, 1,70 s): dựng xong theo dáng que đã duyệt, chờ người dùng xem; bàn nắn: góc nhìn bám theo người; bộ ép nhận đòn quay trọn vòng.
 - 2026-12-31: `kd_xoay_chem` người dùng duyệt; dáng que KIEM02 (bổ xuống rồi quét ngang hai nhát, mười dáng) chờ duyệt.
+- 2026-12-31: dựng `kd_bo_quet` (KIEM02, bổ xuống rồi quét ngang hai nhát) + ba nhát lẻ tự sinh từ chỗ cắt; đo khớp nam nữ đạt, 144 động tác không lỗi; chờ người dùng duyệt.

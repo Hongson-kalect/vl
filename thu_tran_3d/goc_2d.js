@@ -204,7 +204,7 @@ const LO_2 = ['thu_quyen', 'tho_quyen', 'van_khi', 'q_xoay_lung', 'q_chuong_mot'
 for (const id in DAO) CUA[id] = [...(CUA_CU[DAO[id].goc] || CUA[DAO[id].goc])]; CUA.dao_cuon = CUA.dao_keo = [0, 1, 'Right']; for (const D of [RIENG, CANDAI, NGAN]) for (const id in D) CUA[id] = [D[id].vao, D[id].ra, 'Right'];
 // ngắt trên không: đòn nhảy RỜI được trong khoảng [từ, tới] giây 2D (đã đánh xong, còn ở cao); đòn VÀO được trên không thì cắt đoạn đầu, bắt đầu từ [giây 2D vào, giây 2D chân chạm đất]
 const KHONG_RA = { kd_nhay_hat: [.50, .70], kd_nhay_hat_t: [.50, .70], kn_nhay: [.30, .56] }, KHONG_VAO = { kd_nhay_bo: [.44, .60], kd_cheo_xuong: [.25, .43], kd_quet_giua: [.18, .38], kd_dam_giua: [.15, .34], kd_bo: [.24, .40], kd_dam_khong: [.42, .63] };
-for (const id in DAO) for (const K of [KHONG_RA, KHONG_VAO]) if (K[DAO[id].goc]) K[id] = K[DAO[id].goc]; for (const id of DAM_KIEM) if (NGA[id].kv) KHONG_VAO[id] = NGA[id].kv;
+for (const id in DAO) for (const K of [KHONG_RA, KHONG_VAO]) if (K[DAO[id].goc]) K[id] = K[DAO[id].goc]; for (const id of DAM_KIEM) if (NGA[id]?.kv) KHONG_VAO[id] = NGA[id].kv;
 // vũ khí của từng động tác; null = động tác chung, giữ vũ khí đang cầm
 export const vuKhi = id => NGAN[id]?.tk ? null : (CANDAI[id] || NGAN[id])?.vk ? (CANDAI[id] || NGAN[id]).vk : DAO[id] || RIENG[id] || id === 'dao_cuon' || id === 'dao_keo' ? 'dao' : (NGA[id] && !NGA[id].an && !NGA[id].kiem && id !== 'dau_hang') || DI[id] || id === 'bo_chay' || (QUYEN[id] && !/kiem/.test(id)) ? null : 'kiem';
 export const NOI = {

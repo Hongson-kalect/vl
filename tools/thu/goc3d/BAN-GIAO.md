@@ -5,7 +5,11 @@
 
 **Đã duyệt thêm: `kd_xoay_chem`** (KIEM06, xoay người chém ngang, 1,70 s, chạm ở 0,54 s). Người dùng duyệt tám dáng que, dáng 5 và 7 tay kiếm duỗi thẳng. Hông vươn tới xa nhất 1,67 m rồi đổi chân về, kết thúc cách chỗ cũ khoảng 1,1 m (mẫu hơn 2,3 m). Dừng ở thế thủ đảo khoảng 0,9–1,3 s, sau đó 0,4 s đổi chân về thế thủ thường; nối combo thì rời ở thế đảo. Chưa gắn vào chuỗi bấm của trang đánh.
 
-**Bước kế: KIEM02 bổ xuống rồi quét ngang hai nhát** (804,4–806,4). Dáng que mười dáng ở `ep_mau/bo/que_kiem02.py` (ảnh `tai/kiem02/dang_que.png`), **chờ người dùng duyệt**. Suốt đòn ngực quay về người xem; cả hai nhát quét vung từ vai TRÁI ra trước rồi dừng thẳng về địch, không quét qua bên phải. Đề nghị: dựng một mạch, đặt chỗ cắt ở dáng 4 và 7 để dùng lẻ từng nhát. Đọc mẫu: hàm `X9` dán vào tab YouTube, 8 ô một tấm, viewport 1500×900.
+**Vừa dựng, chờ duyệt: `kd_bo_quet`** (KIEM02, bổ xuống rồi quét ngang hai nhát, 1,95 s, chạm lần lượt ở `chams`). Mười dáng que đã duyệt, kiếm tay phải. Tiến khoảng 0,6 m (mẫu khoảng 0,9 m). Bảng số `mau/kd_bo_quet.py`; ép lại: nhịp in bằng `python mau/kd_bo_quet.py nhip`, đoạn nối `[[38,47,["R"]],[131,156,["L"]]]`.
+**Chỗ cắt (`cat`, `chams`):** đòn nào có `cat` thì `goc_nga.js` (khối `CAT`) tự sinh `<đòn>_1`, `_2`, `_3` để dùng lẻ, có đoạn vào thế và thu về riêng; ghép liền nhau thì máy nối rời ở chỗ cắt, không về thế thủ. Nắn đòn gốc thì nhát lẻ đổi theo. Đã khai trong `DAM_KIEM` (đòn mới phải thêm vào đây, không thì bị coi là động tác trúng đòn). Chưa gắn vào chuỗi bấm của trang đánh.
+**Góc nhìn trong trận:** địch bên phải màn hình thì các đòn này thấy lưng nhân vật (mẫu quay ngực ra vì cầm tay trái); địch bên trái thì thấy ngực.
+
+**Bước kế:** KIEM03 xoay người bổ rạp sát đất (xem `thu_tu` trong `the_don.json`), gửi dáng que trước.
 
 **Lưu bản nắn:** bấm Lưu mới ghi vào `thu_tran_3d/nan/luu/<đòn>.json` (máy chủ `may_chu.py`, đường `/luu_nan`; bản trước giữ ở `luu/cu/`; không commit). Sửa chưa lưu chỉ là nháp trong trình duyệt đó; KHÔNG tự ghi đè (người dùng dặn). Trang trên mạng lưu ở kho của trang, tách với file này. Lấy bản người dùng nắn: đọc file đó, chép `sua` vào `nan/<đòn>.json`, chạy `ghi_nan.sh`. **Sửa cả đoạn:** chọn đoạn, bật nút, sửa một dáng; «Dựng lại» nối thẳng giữa các dáng chính, «Giữ đường cũ» cộng chỗ sửa mạnh dần; «Giữ dáng này» ghim dáng giữa (cờ `n`, vạch xanh); thanh Ngực, Hông hiện khi không chọn điểm nào.
 

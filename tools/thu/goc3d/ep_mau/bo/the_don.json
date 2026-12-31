@@ -58,6 +58,27 @@
     "lao tới",
     "kết thúc thế đảo"
    ]
+  },
+  "kd_bo_quet": {
+   "ten": "Bổ xuống rồi quét ngang hai nhát",
+   "mau": "KIEM02, one_handed_sword, giây 804,4–806,4 (quãng đi rút từ khoảng 0,9 m còn khoảng 0,6 m)",
+   "mo_ta": "Bước dài bổ kiếm từ trên xuống, kiếm lướt qua trước bụng sang hông trái, đưa lên ngang mặt rồi quét từ trái ra trước tay duỗi thẳng, cuộn cổ tay và quét thêm một nhát nữa thấp hơn.",
+   "nhat_le": {
+    "kd_bo_quet_1": "bổ xuống, kết thúc kiếm ở hông trái",
+    "kd_bo_quet_2": "quét ngang, bắt đầu kiếm ở hông trái, kết thúc kiếm cuộn trước ngực",
+    "kd_bo_quet_3": "quét ngang thấp, bắt đầu kiếm cuộn trước ngực, kết thúc thế thủ"
+   },
+   "vu_khi": "kiếm (đã dựng); đoản kiếm được, tầm ngắn lại; đao chỉ hợp nhát đầu, hai nhát quét cuộn cổ tay quá nhanh so với độ nặng của đao; không hợp thương, côn",
+   "tag": [
+    "kiếm một tay",
+    "ba nhát",
+    "chém xuống",
+    "chém ngang",
+    "từ trái sang phải",
+    "tầm xa",
+    "bước dài",
+    "cắt lẻ được"
+   ]
   }
  },
  "thu_tu": [
@@ -65,7 +86,7 @@
   "KIEM05 quét sát đất: xong",
   "KIEM07 hất lên trời: xong",
   "KIEM06 xoay một vòng chém ngang chém ngang: xong",
-  "KIEM02 chém xuống rồi quét ngang hai nhát: nhát đầu dùng lại chém xả chéo",
+  "KIEM02 bổ xuống rồi quét ngang hai nhát: đã dựng, cắt được thành ba nhát lẻ",
   "KIEM03 xoay người bổ rạp sát đất: phần hạ người dùng lại quét sát đất",
   "KIEM14 bổ chéo rồi kéo kiếm về hông",
   "KIEM04 bốn nhịp liền: tách thành các đòn lẻ, phần lớn đã có từ các mục trên",

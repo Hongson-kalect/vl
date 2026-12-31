@@ -363,3 +363,6 @@ Gom từ các vòng sửa đòn chém xả chéo. Lỗi → vì sao → cách tr
 - (Xoay chém) Tay đang duỗi thẳng rồi co lại: bộ ép chọn nhầm chiều gập khuỷu. Hai dáng hai đầu đẹp thì cho đi thẳng theo khớp (`go_ghi.cjs` tham số `noi`, nhóm `R`).
 - (Xoay chém) Đo khoảng cách tay trái tới lưỡi kiếm ở CẢ nữ: nam 9 cm mà nữ chỉ 3 cm.
 - (Xoay chém) `duiR` báo 140 độ khi chân dạng ngang là phép đo lật (đùi thật quay dưới 15 độ một khung); phải xem ảnh hông rồi mới kết luận, đừng ép góc bàn chân theo số này.
+- (Bổ quét) Dựng lần đầu đã khớp cả mười dáng vì dáng que được duyệt trước và bảng số ghi đủ dáng giữa hai mốc ở đoạn kiếm đổi hướng nhanh (mỗi 0,03 giây một dòng). Khuỷu phải ghi gợi ý riêng khi tay kiếm lên ngang mặt.
+- (Bổ quét) Đoạn nối `noi` phải bắt đầu đúng ở một mốc có sẵn. Bắt đầu lệch một khung thì hai mốc sát nhau, một mốc không có phần gỡ xoắn, bắp tay vọt quá tầm.
+- (Bổ quét) Ảnh mẫu cho bàn nắn: tỉ lệ px phải tính lại theo độ rộng lưới (dài chân = 77,1 × .4/cw × ô/217).
