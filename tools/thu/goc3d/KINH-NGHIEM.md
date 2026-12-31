@@ -387,3 +387,5 @@ Gom từ các vòng sửa đòn chém xả chéo. Lỗi → vì sao → cách tr
 - (2026-12-31) Giới hạn góc không bắt được khung hỏng nằm giữa mốc (khuỷu 133 độ vẫn trong tầm 140). Phải soát thêm độ đổi mỗi khung và cú vọt ra rồi quay lại: `ep_mau/bo/soat_delta.py`, chạy trên que trước khi ghép.
 - (2026-12-31) Tay nối bằng góc khớp giữa các mốc, chân nối bằng vị trí bàn chân. Nối vị trí bàn tay thì khuỷu vọt khi tay lướt sát vai.
 - (2026-12-31) Gối chùng là do hông đặt thấp ở mốc: chân đạp phải duỗi (gập khoảng 25), chạm đất gập 35 đến 45 rồi mới nhún. Số đo đổi mượt không bắt được lỗi này, phải xem góc gối ở lúc đạp và lúc chạm.
+- (2026-12-31) Đòn hai tay: đừng nối riêng tay trái, cho nó bám chuôi theo tay phải từng khung. Hai tay để sau hông thì cẳng tay trái chui qua bụng; đưa tay ra trước bụng.
+- (2026-12-31) Danh sách học SF mô tả KIEM14 sai một nhát; xem mẫu dày rồi mới ghi bảng mốc.

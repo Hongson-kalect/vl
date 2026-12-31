@@ -1848,3 +1848,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-31 Sửa độ xoắn tay và tay sau khi ghép que vào nhân vật: tính theo khớp bản lề, bỏ góc Kimodo (thử kd_bo_rap nam).
 - [x] 2026-12-31 Hạ tay sau lúc bổ rạp; thêm phép soát delta góc, delta xoắn giữa các khung (soat_delta.py).
 - [x] 2026-12-31 Bổ rạp: nối tay bằng góc khớp có giới hạn, sửa gối chùng lúc đạp và tiếp đất (bản nam, chưa vào kho).
+- [x] 2026-12-31 Dựng KIEM14 bổ chéo rồi quét ngang ngược về, hai tay cầm kiếm (bản nam, chưa vào kho); công cụ quay video kèm mẫu, đếm token.

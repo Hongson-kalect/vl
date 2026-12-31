@@ -50,7 +50,7 @@ Chỉ nhìn vào Shadow Fight, chưa đối chiếu với kho đang có. 359 dò
 | KIEM11 | [548,7–551,1](https://youtu.be/GtTChwLVVdU?t=548) | song kiếm ẩn sĩ | Xoay người ngồi xếp bằng, bay lên, hai kiếm lơ lửng quanh thân | Tụ lực | thủ thế → trên không |
 | KIEM12 | [554,2–556,5](https://youtu.be/GtTChwLVVdU?t=554) | song kiếm ẩn sĩ | Lao tới, xoay dang tay, sụp gối đâm hai mũi cùng lúc rồi giữ dáng | Kết | phía sau → vươn trước |
 | KIEM13 | [46,8–49,2](https://youtu.be/5jFJoWegTv8?t=46) | kiếm | Chém, bật nhảy, giơ cao bổ xuống, ngả người đạp theo | Trên không | thủ thế → sát đất |
-| KIEM14 | [49,5–50,4](https://youtu.be/5jFJoWegTv8?t=49) | kiếm hai tay | Bổ chéo xuống, kéo kiếm về hông, xoay mũi ra trước | Nối | trên cao → vươn trước |
+| KIEM14 | [49,5–50,4](https://youtu.be/5jFJoWegTv8?t=49) | kiếm hai tay | Vòng kiếm bên trái, bổ chéo xuống hông trái, quét ngang ngực từ trái về phải, kết giấu kiếm bên phải | Nối | trên cao → vươn trước |
 | KIEM15 | [50,9–54,1](https://youtu.be/5jFJoWegTv8?t=50) | kiếm dài | Cắm vũ khí xuống đất, chống lên trên chuôi, đạp vũ khí bay vòng, rơi xuống bắt lại | Kết | thủ thế → phía sau |
 | KIEM16 | [18,4–20,2](https://youtu.be/5jFJoWegTv8?t=18) | song kiếm | Bay vọt lên xoay tròn, chém xuống, chìm vào mặt đất mất dạng | Kết | thủ thế → sát đất |
 | KIEM17 | [95,7–98,0](https://youtu.be/5jFJoWegTv8?t=95) | kiếm và móc | Lao tới móc địch, chui qua người, quăng địch lên trời rồi bật theo | Hất | thủ thế → trên không |

@@ -1,14 +1,11 @@
-# Ve hinh nom: hang tren nhin ngang (o luoi 100 px nhu clip mau), hang duoi nhin tu tren. python ve_que.py <id> <ra>
-import json,sys,os;from PIL import Image,ImageDraw
-ID,RA=sys.argv[1:3];H=os.path.dirname(os.path.abspath(__file__));M=json.load(open(f'{H}/mau/{ID}.json',encoding='utf-8'));N=json.load(open(RA+'/nom.json'))['k']
-G=[('hong','co','#333'),('co','dau','#333'),('vp','vt','#333'),('hp','ht','#333'),('vt','kt','#2f7fd0'),('kt','tt','#2f7fd0'),('ht','gt','#2f7fd0'),('gt','at','#2f7fd0'),('hp','gp','#c22'),('gp','ap','#c22'),('vp','kp','#c22'),('kp','tp','#c22'),('tp','mui','#e08a00')]
-W,HH=290,410;C=7;n=len(M['k']);o=Image.new('RGB',(W*C,HH*((n+C-1)//C)),'white');d=ImageDraw.Draw(o)
-for i,k in enumerate(M['k']):
-    X0,Y0=i%C*W,i//C*HH;j=N[min(len(N)-1,round(k['t']*60))]['J'];bx=163;f=.45
-    for g in range(0,700,100):
-        d.line((X0+10+g*f,Y0,X0+10+g*f,Y0+180),fill='#f0b0b0')
-        if g<=400:d.line((X0,Y0+g*f,X0+W,Y0+g*f),fill='#f0b0b0')
-    for a,e,m in G:
-        p=lambda q:(X0+10+((j[q][2]+.355)*178+bx)*f,Y0+(380-j[q][1]*178)*f);t=lambda q:(X0+90+j[q][2]*75,Y0+290+j[q][0]*75);d.line(p(a)+p(e),fill=m,width=3);d.line(t(a)+t(e),fill=m,width=3)
-    q=p('dau');d.ellipse((q[0]-7,q[1]-7,q[0]+7,q[1]+7),outline='#333',width=2);d.text((X0+4,Y0+2),f"{k['t']:.3f} (clip {M['t0']+k['t']:.2f})",fill='red');d.rectangle((X0,Y0,X0+W,Y0+HH),outline='#ccc')
-o.save(RA+'/que.png')
+# python ve_que.py <nom.json> <ra.jpg> <khung,khung..> [phai]: vẽ que hai góc (ngang, chéo trước)
+import sys,json,numpy as np;from PIL import Image,ImageDraw
+K=json.load(open(sys.argv[1]))['k'];F=[int(x) for x in sys.argv[3].split(',')];sg=1 if 'phai' in sys.argv else -1;C=230;X=[('hong','co','#222'),('vt','vp','#222'),('ht','hp','#222'),('vt','kt','#2563b0'),('kt','ct','#2563b0'),('ht','gt','#2563b0'),('gt','at','#2563b0'),('hp','gp','#c0392b'),('gp','ap','#c0392b'),('vp','kp','#c0392b'),('kp','cp','#c0392b'),('tp','mui','#888')]
+n=min(8,len(F));o=Image.new('RGB',(n*C,(len(F)+n-1)//n*C*2),'#efe6d2');d=ImageDraw.Draw(o)
+for j,i in enumerate(F):
+    J=K[i]['J'];z=J['hong'][2]
+    for w in(0,1):
+        a,b=j%n*C,(j//n*2+w)*C;q=lambda p:(a+C/2+(sg*(p[2]-z) if w==0 else p[0]*.967-(p[2]-z)*.254)*92,b+C-12-p[1]*92)
+        for s,e,c in X:d.line([q(J[s]),q(J[e])],fill=c,width=5)
+        t=q(J['dau']);d.ellipse((t[0]-11,t[1]-13,t[0]+11,t[1]+11),fill='#222');d.text((a+4,b+3),str(i),fill='#000')
+o.save(sys.argv[2],quality=88)

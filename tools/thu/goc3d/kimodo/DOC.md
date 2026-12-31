@@ -28,3 +28,7 @@ Hạ tay sau: `doiTrai` trong nom.json `{tu:[38,50],ve:[72,84],den:[.1,-.32,-.33
 nom.json cần thêm `moc` (khung các mốc = t*60), `giu`, `doiTrai`.
 Gối: ghi `GOI` (mốc: chân trụ, góc gập muốn có) trong `mau/<id>.py` rồi chạy `python nang_hong.py <id> <ra>`, máy tính độ nâng hông `NANG`.
 kd_bo_rap nam: soát delta 21 -> 5 chỗ báo, xương đổi nhanh nhất 75 -> 28 độ/khung; gối đạp 27, tiếp đất 36 đến 42. Kiếm lệch que tới 83 độ ở khung 15 vì đường vòng qua lưng do máy tự chọn. Chưa thử nữ, chưa vào kho.
+## Quy trình dựng đòn mới (2026-12-31, đã chạy trọn với KIEM14 = kd_bo_quet_vai)
+Trong `ep_mau/bo`: (1) chụp mẫu dày 0,045 giây, lưu `tai/<đòn>/mau0.png, mau1.png` + `mau.json`; (2) ghi `mau/<id>.py` (bảng mốc; `nom`: muon, phai, giu, traiTheo; `nhip`) rồi chạy; (3) `python chuan_nom.py <id> <ra>`; (4) `python soat_delta.py <ra>/nom.json` và `python ve_que.py`; (5) `DOAN=4 TEN=_sq4 node chay.mjs <ra> nam so_que.js <id>`; (6) `bash quay.sh <id> <ra>`; (7) `python vid_mau.py <id> <ra> <thư mục mẫu> <mp4>`. Khoảng 3 phút máy một lượt. Lệnh cần GOC và đường dẫn <ra> tuyệt đối.
+Tay trái cầm chuôi: `traiTheo` {vao, ra, lui}: máy đo khoảng hụt trên nhân vật rồi bù (còn dưới 0,5 cm). Kiểm bằng mắt cẳng tay trái có chui qua bụng không, chưa có phép đo.
+Đếm token: `python dem_token.py <transcript.jsonl> [giờ UTC]`.

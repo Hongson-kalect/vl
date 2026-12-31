@@ -44,13 +44,14 @@ export function muotTay(tho, nguc, sg = 1.3) {
 /* Tay theo giải phẫu (không cần Kimodo). Giữ vị trí bàn tay của que (tính từ vai), tìm lại HƯỚNG KHUỶU và CÁCH NẮM cho cả đòn bằng quy hoạch động:
    khuỷu là bản lề nên mặt phẳng gập quyết định độ xoắn bắp tay (xoay trong/ngoài có tầm), cẳng tay chỉ sấp ngửa trong tầm, cổ tay bẻ có tầm, góc đổi chậm nhất.
    K: khung que, nguc: góc xoay ngực từng khung, kiem: hướng lưỡi ở dáng nghỉ. Trả { tho, bao } */
-export function tayKhop(K, nguc, R0, P0, kiem, { sap = 75, be = 55, muotTrai = 2.5, muotPhai = 1.1, doiTrai = null, dt = null } = {}) {
+export function tayKhop(K, nguc, R0, P0, kiem, { sap = 75, be = 55, muotTrai = 2.5, muotPhai = 1.1, doiTrai = null, dt = null, traiTai = null } = {}) {
   const N = K.length, tho = K.map(() => ({})), bao = {}, v3 = (x, y, z) => new THREE.Vector3(x, y, z), khung = (a, b) => { const x = a.clone().normalize(), z = b.clone().addScaledVector(x, -b.dot(x)).normalize(); return Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, z.clone().cross(x), z)); };
   const nn = nguc.map(q => q.clone().invert()), qua = (x, g, r) => (Math.max(0, x - g) / r) ** 2;
-  for (const [s, c] of [['Right', 'p'], ['Left', 't']]) {
+  for (const [s, c] of traiTai ? [['Left', 't']] : [['Right', 'p'], ['Left', 't']]) {   // traiTai: cổ tay trái so với vai trái (thế giới, đơn vị nhân vật): bám chuôi kiếm
     const ph = s === 'Right', ng = ph ? -1 : 1, d0 = (a, b) => P0[s + b].clone().sub(P0[s + a]).normalize(), u0 = d0('Arm', 'ForeArm'), v0 = d0('ForeArm', 'Hand'), t0 = d0('Hand', 'HandMiddle1'), h0 = u0.clone().cross(v0).normalize(), kU = khung(u0, h0).invert(), kV = khung(v0, h0).invert();
-    const l1 = hg2(K[0].J['v' + c], K[0].J['k' + c]), l2 = hg2(K[0].J['k' + c], K[0].J['c' + c]);
+    const l1 = traiTai ? P0[s + 'Arm'].distanceTo(P0[s + 'ForeArm']) : hg2(K[0].J['v' + c], K[0].J['k' + c]), l2 = traiTai ? P0[s + 'ForeArm'].distanceTo(P0[s + 'Hand']) : hg2(K[0].J['k' + c], K[0].J['c' + c]);
     let w = K.map((k, i) => v3(...k.J['c' + c]).sub(v3(...k.J['v' + c])).applyQuaternion(nn[i]));   // cổ tay so với vai, trong khung ngực
+    if (traiTai) w = traiTai.map((x, i) => x.clone().applyQuaternion(nn[i]));
     // doiTrai: { tu: [bắt đầu, xong], ve: [bắt đầu, xong], den: [x, y, z] }: đưa cổ tay trái tới chỗ den so với vai (hướng thế giới) trong đoạn đó
     if (!ph && doiTrai) { const m = (i, [a, b]) => { const t = Math.max(0, Math.min(1, ((dt ? dt[i] : i) - a) / (b - a))); return t * t * (3 - 2 * t); }; w = w.map((x, i) => x.clone().lerp(v3(...doiTrai.den).applyQuaternion(nn[i]), m(i, doiTrai.tu) * (1 - m(i, doiTrai.ve)))); }
     if (!dt) { const sg = ph ? muotPhai : muotTrai; w = w.map((_, i) => { const t = v3(0, 0, 0); let m = 0; for (let j = Math.max(0, i - 7); j <= Math.min(N - 1, i + 7); j++) { const g = Math.exp(-((i - j) ** 2) / (2 * sg ** 2)); t.addScaledVector(w[j], g); m += g; } return t.multiplyScalar(1 / m); }); }
@@ -101,4 +102,15 @@ export function tayMoc(K, moc, nguc, R0, P0, kiem, opt = {}) {
     const B = bao[s] = { xoay: [], sap: [], be: [], gap: [], cao: [], diem: [Math.round(d_), Math.round(d)] }; F.forEach((x, i) => { const n = nguc[i]; for (const [b, q] of [['Arm', x.qU], ['ForeArm', x.qV], ['Hand', x.qH]]) tho[i][s + b] = n.clone().multiply(q).multiply(R0[s + b]); B.xoay[i] = Math.round(x.xoay); B.sap[i] = Math.round(x.sp); B.be[i] = Math.round(x.be); B.gap[i] = Math.round(x.gap); B.cao[i] = Math.round(x.cao); });
   }
   return { tho, bao, bo };
+}
+
+/* Tay trái bám chuôi kiếm: từ góc tay phải đã nối (tho) tính chỗ chuôi, rồi giải tay trái theo khớp từng khung.
+   vaiP, vaiT: vị trí hai vai nhân vật từng khung; nam0: từ cổ tay phải tới lòng bàn tay ở dáng nghỉ. theo: { vao: [a, b], ra: [c, d], lui } khung bắt đầu / xong. */
+export function traiBamChuoi(tho, K, nguc, R0, P0, kiem, nam0, vaiP, vaiT, theo, namT, bu = null) {   // bu: khoảng hụt đo được trên nhân vật, cộng vào chỗ chuôi
+  const d = (a, b) => P0['Right' + b].clone().sub(P0['Right' + a]), ve = (i, b, x) => x.clone().applyQuaternion(tho[i]['Right' + b].clone().multiply(R0['Right' + b].clone().invert())), ln = nam0.length();
+  const chuoi = K.map((_, i) => vaiP[i].clone().add(ve(i, 'Arm', d('Arm', 'ForeArm'))).add(ve(i, 'ForeArm', d('ForeArm', 'Hand'))).add(ve(i, 'Hand', nam0)).addScaledVector(ve(i, 'Hand', kiem).normalize(), -theo.lui).sub(vaiT[i]).add(bu?.[i] || new THREE.Vector3()));
+  const tam = P0.LeftArm.distanceTo(P0.LeftForeArm) + P0.LeftForeArm.distanceTo(P0.LeftHand), giaiT = w => tayKhop(K, nguc, R0, P0, kiem, { traiTai: w, muotTrai: .8 }), m = (i, [a, b]) => { const t = Math.max(0, Math.min(1, (i - a) / (b - a))); return t * t * (3 - 2 * t); };
+  let g = giaiT(chuoi.map(x => x.clone().addScaledVector(x.clone().normalize(), -ln))); for (let lan = 0; lan < 3; lan++) g = giaiT(chuoi.map((x, i) => x.clone().sub(namT.clone().applyQuaternion(g.tho[i].LeftHand.clone().multiply(R0.LeftHand.clone().invert())))));   // lòng bàn tay (không phải cổ tay) nằm đúng chuôi
+  const hut = K.map((_, i) => Math.max(0, chuoi[i].length() - ln - tam)); K.forEach((_, i) => { const w = m(i, theo.vao) * (1 - m(i, theo.ra)); for (const b of ['LeftArm', 'LeftForeArm', 'LeftHand']) { const n = nguc[i].clone().invert(); tho[i][b] = nguc[i].clone().multiply(n.clone().multiply(tho[i][b]).slerp(n.multiply(g.tho[i][b]), w)); } });
+  return { bao: g.bao.Left, hut };
 }
