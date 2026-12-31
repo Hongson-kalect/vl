@@ -1,0 +1,7 @@
+// Kéo mũi kiếm ở nhiều dáng, nhiều hướng: bàn tay phải đứng yên tới khi cổ tay hết tầm; đo sai mũi, bàn tay dời, có giật giữa hai bước chuột không
+const {gocDon,lapKenh}=await import('./goc_nga.js'),{gocKhung,lamNan}=await import('./goc_nan.js'),T=THREE_,ra=[];await BANG([['kd_bo_rap',0,.01,-1.1,AI]],2);const n=NVX(AI),N=lamNan(n);let tg=0,sl=0;
+for(const [id,ks] of [['kd_bo_rap',[10,35,55]],['kd_quet_thap',[8,30]],['kd_hat',[25]]]){const G=gocDon(id),C=lapKenh(G.k);for(const i of ks)for(const [ten,sau] of [['ngang',new T.Vector3(1,0,0)],['truoc',new T.Vector3(0,0,1)]])for(const g of [0,90,180,270]){
+const o0=gocKhung(C,i);N.dat(o0);const p0=N.P('mui'),h0=N.P('tayR'),X=new T.Vector3().crossVectors(new T.Vector3(0,1,0),sau),d=X.multiplyScalar(Math.cos(g/57.3)).add(new T.Vector3(0,Math.sin(g/57.3),0));let x=null,cu=h0.clone(),cum=p0.clone(),giat=0,giatM=0,r,m=[];
+for(let b=1;b<=12;b++){const t0=performance.now();r=N.giai(o0,{keo:'mui',dich:p0.clone().addScaledVector(d,b*.08),sau,vong:3,x0:x});tg+=performance.now()-t0;sl++;x=r.x;const h=N.P('tayR'),q=N.P('mui');giat=Math.max(giat,h.distanceTo(cu));giatM=Math.max(giatM,q.distanceTo(cum));cu=h;cum=q;if(b%4===0)m.push(`${(b*8)}cm: tay ${(h.distanceTo(h0)*100).toFixed(0)} sai ${(q.distanceTo(r.dich)*100).toFixed(0)}${r.tiep?' THEO':''} co ${['cangR','gbanR','nbanR'].map(k=>r.K[k].x.toFixed(0)).join('/')}`)}
+ra.push(`${id}@${i} ${ten} ${g} | ${m.join(' | ')} | giat tay ${(giat*100).toFixed(0)} mui ${(giatM*100).toFixed(0)}`)}}
+return{anh:{},so:{txt:ra.join('\n')+'\nms/lan '+(tg/sl).toFixed(1)}};

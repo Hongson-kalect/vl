@@ -381,3 +381,4 @@ Gom từ các vòng sửa đòn chém xả chéo. Lỗi → vì sao → cách tr
 - (Bổ rạp) Hông không hạ được, báo góc háng 140°: phép đo gập háng nhảy cóc khi đùi cao hơn hông. Đã sửa cho đo liền mạch ở `goc_day.js`, `ep1.js`, `gochong.js`. Trước khi đổi dáng, tính xem góc đó có thật không.
 - (Bổ rạp) `PHAN=tk` chỉ ép tay kiếm, `PHAN=tp` là tay trái. Sửa tay trái mà chạy `tk` thì số ra y hệt lần trước: thấy trùng số là chưa chạy đúng phần.
 - (Bổ rạp) Đặt trọng số vào một khung nằm giữa đoạn «nối thẳng» sẽ cắt đôi đoạn đó.
+- (Bàn nắn, 2026-12-31) Kéo mũi kiếm phải bẻ cổ tay trước: giải với bàn tay đứng yên (goc, xr, br), đích đưa về mặt cầu quanh cổ tay; chỉ khi cổ tay kịch tầm mới cho cánh tay theo. Để máy tự chia thì nó chọn cánh tay vì cánh tay «mềm» hơn. Kiểm bằng `ep_mau/bo/thu_co_tay.js`.
