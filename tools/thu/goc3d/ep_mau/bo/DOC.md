@@ -48,3 +48,5 @@
 8. **Đòn quay trọn vòng, đòn có bước tới** (mẫu `mau/kd_xoay_chem.py`): bảng ghi thẳng `p` bằng đơn vị dài chân; `vong` = phần cộng thêm ở cuối đòn (`ra`, `la`, `qg` −360; `z`, `rz`, `lz` quãng tới). Nhát quay quá 22 độ một khung thì giãn thời gian đoạn đó khi ép, trả nhịp bằng `v`.
 9. Cả chuỗi một lệnh: `bash dung.sh <id> <ra> '[[26,60,1.75]]' '[[63,79,["R"]]]'` (nhịp; đoạn nối thẳng theo khớp). `GIUEP=1` chỉ ghi lại, `GIUTHAN=1` chỉ ép lại hai tay.
 10. Xem nhanh hai góc (vài giây): `TEN=_luoi node chay.mjs <ra> nam luoi.js <id>; python luoi.py <ra>`. Khung cho video: `vid_chup.js` bốn phần song song.
+11. Đòn nhiều nhát: `cat` (giây cắt) và `chams` (giây chạm từng nhát) trong EP; `goc_nga.js` tự sinh `<id>_1, _2, _3` dùng lẻ.
+12. Ghi bản người dùng nắn: chép `sua` từ `nan/luu/<id>.json` vào `nan/<id>.json`, rồi `bash ghi_nan.sh <id> <ra>`. Có điểm nhịp «Ra đòn» thì giây chạm lấy theo điểm đó (số điểm phải bằng số nhát thì `chams` mới đổi).

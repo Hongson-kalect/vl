@@ -159,3 +159,6 @@ Người dùng xem bản đầu: «khá thường dân»; muốn bay nhảy như
 
 ## Quy trình đòn theo mẫu (2026-12-30, người dùng chốt)
 Dựng theo mẫu trước, đặt tên và ghi thẻ sau (`THE-DON.md`, Claude viết sẵn, người dùng sửa). Mỗi đòn có quãng bắt đầu, quãng kết thúc; khớp dáng thì nối thẳng, không khớp thì qua dáng trung gian. Làm trước các đòn giống đòn đã xong. Công cụ: `ep_mau/bo/DOC.md`. Xong: chém xả chéo, quét sát đất. Kế: KIEM07 hất lên trời. Chỗ nối máy tìm được chưa gắn vào `dienDon` (vẫn dùng mốc vao/ra).
+## Bàn nắn dáng, cập nhật 2026-12-31
+- Đã có: xương bàn tay, bàn chân, kiếm, giữa lưng, đỉnh đầu; bẻ góc và đĩa bốn màu; dòng «Chặn: …»; đường nhịp (Tụ lực, Ra đòn, điểm tự do); Ctrl kéo riêng; xoay quá tầm sang khớp trước; camera tự do.
+- `kd_bo_quet` (KIEM02) đã là bản người dùng nắn, 16 mốc, 2,25 s; người dùng bảo ổn. Bước kế: KIEM03 (xoay người bổ rạp sát đất), gửi dáng que trước.

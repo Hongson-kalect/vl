@@ -369,3 +369,9 @@ Gom từ các vòng sửa đòn chém xả chéo. Lỗi → vì sao → cách tr
 - (Bàn nắn, 2026-12-31) Kẹt dù còn tầm, bốn cớ: (1) thân quay `qg` thì kênh tay ghi theo thân, tính trục xoắn theo thế giới phải đổi hệ bằng `veThan`; (2) `vongDat` giữ mũi kiếm khỏi mặt đất nuốt phần xoắn cẳng tay, `giuBan` đổi `goc` ít nhất để thoát; (3) khuỷu dưới khoảng 10 độ thì IK tự chọn hướng khuỷu, `gapNhe` gập tối thiểu 11 độ; (4) khớp khác kịch tầm hoặc đang ghim, `lyDoKet` báo ra màn hình. Kiểm: quét `N.xoan` tới hai đầu tầm ở mọi mốc, gồm đòn có `qg` khác 0, không chỉ thử ở thế thủ.
 - (Bàn nắn, 2026-12-31) Ba cách xoay mỗi đoạn khai ở `KIEU` (goc_nan.js), đặt bằng `N.be`, đo bằng `N.khop(o)`. Góc đọc từ kênh thì phải đo thêm hướng xương thật có quay đủ không. Kênh mới: `br`, `bl` gập cổ tay về lòng bàn tay, `tl` nghiêng cổ tay trái. Kiếm nắm trong tay nên xoay quanh lưỡi là gập cổ tay, còn xoắn cẳng tay làm kiếm vung.
 - (Bàn nắn) Chiều quay của đĩa bốn màu so với dấu của góc khác nhau theo từng đoạn (`chieuXoan`): thêm đoạn mới thì thử kéo thật xem núm có chạy theo chuột không.
+## Bàn nắn: nhịp, camera, xoay nối tiếp (2026-12-31)
+- Nhịp để riêng khỏi dáng: `sua[0].p = [{i, v, l, r, loai}]`, `heSoNhip` nhân parabol lên tốc độ sẵn có của từng đoạn. Đừng chỉnh dáng để sửa nhịp.
+- `nap` phải chép sâu mảng mốc. Dùng chung đối tượng với bản đã lưu thì đổi nhịp mà nút Lưu không sáng.
+- Đĩa xoay che điểm: giữ Ctrl thì bắt điểm trước, bắt đĩa sau.
+- Xoay nối tiếp: dò chiều bằng cách thử vài độ rồi so hướng đĩa, giữ chiều đó suốt lần kéo. Không nối tiếp gối và bàn chân khi chân ghim, vì IK chân giật tới 30 cm.
+- `dui` nhảy trên 100° trong một khung ở bản nữ mà số khung vẫn mượt là phép đo lật; xem ảnh trước khi sửa.
