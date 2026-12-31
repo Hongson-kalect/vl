@@ -162,3 +162,5 @@ Dựng theo mẫu trước, đặt tên và ghi thẻ sau (`THE-DON.md`, Claude 
 ## Bàn nắn dáng, cập nhật 2026-12-31
 - Đã có: xương bàn tay, bàn chân, kiếm, giữa lưng, đỉnh đầu; bẻ góc và đĩa bốn màu; dòng «Chặn: …»; đường nhịp (Tụ lực, Ra đòn, điểm tự do); Ctrl kéo riêng; xoay quá tầm sang khớp trước; camera tự do.
 - `kd_bo_quet` (KIEM02) đã là bản người dùng nắn, 16 mốc, 2,25 s; người dùng bảo ổn. Bước kế: KIEM03 (xoay người bổ rạp sát đất), gửi dáng que trước.
+- **Trọng số theo mốc (thử nghiệm, người dùng chốt 2026-12-31):** thử trên KIEM03 trước, ổn mới áp cho đòn cũ. Bật bằng `trong: 1` trong `nan/<id>.json`. `sangTrong` đổi nhịp cũ: bốn đòn lệch tối đa 8 đến 20 ms, `kd_bo_quet` lệch 148 ms ở cuối (nhanh chậm đổi gấp giữa các mốc sát nhau), lúc áp phải thêm mốc hoặc chỉnh tay.
+- KIEM03: dáng que ở `ep_mau/bo/que_kiem03.py`, ảnh `tai/kiem03/dang_que.jpg`, chờ duyệt. Quay trái trọn vòng, bật nhẹ, tiến khoảng 1 m.
