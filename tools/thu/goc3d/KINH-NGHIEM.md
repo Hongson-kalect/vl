@@ -393,3 +393,4 @@ Gom từ các vòng sửa đòn chém xả chéo. Lỗi → vì sao → cách tr
 - (2026-12-31) Sấp ngửa cẳng tay chia đều cho xương cẳng và cổ tay; dồn hết vào xương cẳng thì da khuỷu bị thắt.
 - (2026-12-31) Tay trái ở đúng chỗ chuôi chưa phải là nắm chuôi: phải đo cả trục nắm (bản trước lệch khoảng 100 độ).
 - (2026-12-31) Dáng que tự kẹp cổ tay làm đổi hướng kiếm so với mẫu; hướng gốc nằm ở `mg` trong nom.json.
+- **Đọc nhầm vòng xoay thành hai nhát (KIEM08, 2026-12-31).** Thấy kiếm chĩa ra sau thì tưởng là một nhát chém ra sau rồi quay về. Thật ra người xoay trọn 360 độ để dồn lực. Cách tránh: đọc lần lượt lưng, mặt sau, ngực, mặt trước; xem chân nào làm trụ, chân nào quét; xem tay nào không cầm gì để biết người mẫu chém tay nào.

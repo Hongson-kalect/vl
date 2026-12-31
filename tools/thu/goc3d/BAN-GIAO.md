@@ -173,3 +173,4 @@ Dựng theo mẫu trước, đặt tên và ghi thẻ sau (`THE-DON.md`, Claude 
 - 2026-12-31: KIEM14 `kd_bo_quet_vai` dựng xong bản nam, video `tai/kiem14/bo_quet_vai.mp4`, chờ duyệt; chưa vào kho. `kd_bo_rap` người dùng tự tinh chỉnh sau (bàn nắn CHƯA mở được bản nối góc khớp).
 - 2026-12-31: thử mink ghép tay KIEM14, video so `tai/kiem14/so_mink.mp4`, chờ người dùng chọn cách ghép. Cách chạy ở `kimodo/DOC.md`.
 - 2026-12-31: người dùng chọn mink cho các đòn sau. KIEM08 phần đầu `kd_giau_dam` dựng xong bản nam, video `tai/kiem08/giau_dam.mp4`, chờ duyệt; chưa vào kho. KIEM14 chưa ghép lại sau khi thêm tránh chạm bắp tay.
+- 2026-12-31: KIEM08 phần đầu đã duyệt. Phần sau `kd_xoay_chem_rap` có bảng mốc và bản nháp, giao Sonnet hoàn thiện theo `BAN-GIAO-KIEM08B.md`; quy trình chung gọn ở `QUY-TRINH-DON.md`, chạy bằng `ep_mau/bo/lam.sh`.

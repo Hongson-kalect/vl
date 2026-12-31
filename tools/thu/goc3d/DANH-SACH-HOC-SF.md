@@ -44,7 +44,7 @@ Chỉ nhìn vào Shadow Fight, chưa đối chiếu với kho đang có. 359 dò
 | KIEM05 | [816,1–817,0](https://youtu.be/GtTChwLVVdU?t=816) | kiếm một tay | Hạ tấn rất thấp, quét sát đất, kiếm vòng ra sau lưng | Thấp | trên cao → phía sau |
 | KIEM06 | [817,8–818,8](https://youtu.be/GtTChwLVVdU?t=817) | kiếm một tay | Quay trọn một vòng tại chỗ, kiếm quét ngang theo người | Xoay | phía sau → phía sau |
 | KIEM07 | [821,2–822,3](https://youtu.be/GtTChwLVVdU?t=821) | kiếm một tay | Hạ kiếm ra sau, hất từ mặt đất lên quá đầu, thân duỗi hết | Hất | phía sau → trên cao |
-| KIEM08 | [1292,5–1294,7](https://youtu.be/GtTChwLVVdU?t=1292) | kiếm ngắn ninja | Khép chân xoắn thân giấu kiếm bên hông trái, lật mũi, lao đâm thẳng (đã dựng `kd_giau_dam`), rồi xoay lưng, chém, lao rạp vượt qua địch | Kết | phía sau → phía sau |
+| KIEM08 | [1292,5–1294,7](https://youtu.be/GtTChwLVVdU?t=1292) | kiếm ngắn ninja | Khép chân xoắn thân giấu kiếm bên hông trái, lật mũi, lao đâm thẳng (đã dựng `kd_giau_dam`), rồi xoay trọn vòng hạ tấn dồn lực, lao lên chém một nhát, kéo kiếm rạp người | Kết | phía sau → phía sau |
 | KIEM09 | [1351,0–1352,7](https://youtu.be/GtTChwLVVdU?t=1351) | song câu | Vung cao hai lần, đâm rạp dài, xoay người thu về, dang tay | Nối | trên cao → trên cao |
 | KIEM10 | [486,1–487,4](https://youtu.be/GtTChwLVVdU?t=486) | đại đao dài | Xoay múa rồi hạ tấn rộng, lưỡi chĩa xuống: dáng vào trận đẹp | Vào thế | thủ thế → sát đất |
 | KIEM11 | [548,7–551,1](https://youtu.be/GtTChwLVVdU?t=548) | song kiếm ẩn sĩ | Xoay người ngồi xếp bằng, bay lên, hai kiếm lơ lửng quanh thân | Tụ lực | thủ thế → trên không |
