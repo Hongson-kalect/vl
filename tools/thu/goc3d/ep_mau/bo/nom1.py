@@ -14,9 +14,9 @@ clip=lambda x,k:max(GH[k][0],min(GH[k][1],x));dg=math.degrees;rd=math.radians
 GH['eo_xoay']=(-55,62)
 HERE=os.path.dirname(os.path.abspath(__file__));ID,RA=sys.argv[1:3];M=json.load(open(f'{HERE}/mau/{ID}.json',encoding='utf-8'))
 def phang(k):
-    bx=k['chan_sau'][0];Z=lambda X:(X-bx)/178-.355;Y=lambda u:(380-u)/178;q=lambda p:[p[2],Y(p[1]),Z(p[0])]
+    bx=M.get('bx',k['chan_sau'][0]);Z=lambda X:(X-bx)/178-.355;Y=lambda u:(380-u)/178;q=lambda p:[p[2],Y(p[1]),Z(p[0])]
     m=np.array(q(k['mui']))-np.array(q(k['tay']));m=m/np.linalg.norm(m);y,z=Y(k['hong'][1]),Z(k['hong'][0])
-    return [k['nguc'],k['xhong'],k.get('ngh',0),y,z,Y(k['co'][1])-y,Z(k['co'][0])-z]+q(k['tay'])+q(k['khuyu'])+list(m)+q(k['tay2'])+q(k['khuyu2'])+[Z(k['chan_truoc'][0]),k['chan_truoc'][1],-.355,k['chan_sau'][1]]
+    return [k['nguc'],k['xhong'],k.get('ngh',0),y,z,Y(k['co'][1])-y,Z(k['co'][0])-z]+q(k['tay'])+q(k['khuyu'])+list(m)+q(k['tay2'])+q(k['khuyu2'])+[Z(k['chan_truoc'][0]),k['chan_truoc'][1],Z(k['chan_sau'][0]) if 'bx' in M else -.355,k['chan_sau'][1]]
 K=M['k'];TH=[0.]+[k['t'] for k in K]+[M['T']];BD=np.array([phang(K[0])]+[phang(k) for k in K]+[phang(K[-1])])
 def noi(t):  # Hermite, doc = trung binh dieu hoa (khong vot qua moc)
     T=np.array(TH);i=min(len(T)-2,max(0,np.searchsorted(T,t,'right')-1));h=np.diff(T);d=np.diff(BD,axis=0)/h[:,None]

@@ -27,12 +27,26 @@
     "bước dài",
     "hạ người"
    ]
+  },
+  "kd_hat": {
+   "ten": "Hất từ đất lên trời",
+   "mau": "KIEM07, one_handed_sword_upper_slash, giây 821,2–822,3",
+   "mo_ta": "Khom người kéo kiếm thấp ra sau hông phải, đạp chân sau, đứng bật dậy hất kiếm từ sát đất qua đầu rồi văng ra sau lưng.",
+   "vu_khi": "kiếm (đã dựng); đao hợp, cần lấy đà dài hơn; đoản kiếm được, tầm ngắn lại; không hợp thương, côn vì cầm hai tay",
+   "tag": [
+    "kiếm một tay",
+    "hất lên",
+    "đánh bay lên",
+    "từ dưới lên",
+    "tầm giữa",
+    "vươn người"
+   ]
   }
  },
  "thu_tu": [
   "KIEM01 chém xả chéo: xong",
   "KIEM05 quét sát đất: xong",
-  "KIEM07 hất lên trời: cùng thế thủ, bắt đầu từ sau hông phải, nối thẳng sau quét sát đất",
+  "KIEM07 hất lên trời: xong",
   "KIEM06 xoay một vòng chém ngang: cùng nhóm kiếm một tay, thêm phần xoay chân",
   "KIEM02 chém xuống rồi quét ngang hai nhát: nhát đầu dùng lại chém xả chéo",
   "KIEM03 xoay người bổ rạp sát đất: phần hạ người dùng lại quét sát đất",

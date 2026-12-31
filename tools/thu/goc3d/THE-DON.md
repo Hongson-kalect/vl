@@ -24,6 +24,17 @@ Vắt kiếm qua vai trái, sải chân hạ người rất thấp, quét ống 
 - Lấy đà: tay cao bên trái, mũi lên sau. Dừng: tay ngang bụng bên phải, mũi phải
 - Tầm 2,11 m, người dời tới 0,49 m
 
+## Hất từ đất lên trời (`kd_hat`)
+
+Khom người kéo kiếm thấp ra sau hông phải, đạp chân sau, đứng bật dậy hất kiếm từ sát đất qua đầu rồi văng ra sau lưng.
+
+- Mẫu: KIEM07, one_handed_sword_upper_slash, giây 821,2–822,3
+- Vũ khí: kiếm (đã dựng); đao hợp, cần lấy đà dài hơn; đoản kiếm được, tầm ngắn lại; không hợp thương, côn vì cầm hai tay
+- Tag: kiếm một tay, hất lên, đánh bay lên, từ dưới lên, tầm giữa, vươn người
+- Quãng bắt đầu 0–0,28, đánh 0,28–0,52, quãng kết thúc 0,52–0,87
+- Lấy đà: tay thấp bên phải, mũi xuống phải. Dừng: tay ngang bụng bên phải, mũi xuống sau phải
+- Tầm 2,21 m, người dời tới 0,62 m
+
 ## Chỗ nối
 
 Khớp thẳng = trong quãng kết thúc của đòn trước có dáng gần trùng một dáng trong quãng bắt đầu của đòn sau (kiếm lệch dưới 35 độ, tay dưới 0,22 m, ngực dưới 35 độ, hông dưới 0,14 m). Không khớp thì đi từ đầu quãng kết thúc, qua một dáng trung gian.
@@ -32,8 +43,13 @@ Khớp thẳng = trong quãng kết thúc của đòn trước có dáng gần t
 |---|---|---|---|---|
 | Chém xả chéo | Chém xả chéo | khớp thẳng | 0,85 | 0,07 |
 | Chém xả chéo | Quét sát đất | khớp thẳng | 0,68 | 0,15 |
+| Chém xả chéo | Hất từ đất lên trời | khớp thẳng | 0,85 | 0,08 |
 | Quét sát đất | Chém xả chéo | khớp thẳng | 0,97 | 0,05 |
 | Quét sát đất | Quét sát đất | qua dáng trung gian | 0,95 | 0,02 |
+| Quét sát đất | Hất từ đất lên trời | khớp thẳng | 0,43 | 0,27 |
+| Hất từ đất lên trời | Chém xả chéo | khớp thẳng | 0,77 | 0,07 |
+| Hất từ đất lên trời | Quét sát đất | khớp thẳng | 0,77 | 0,03 |
+| Hất từ đất lên trời | Hất từ đất lên trời | khớp thẳng | 0,57 | 0,27 |
 
 ## Thứ tự làm đòn kiếm
 
@@ -41,7 +57,7 @@ Khớp thẳng = trong quãng kết thúc của đòn trước có dáng gần t
 
 1. KIEM01 chém xả chéo: xong
 2. KIEM05 quét sát đất: xong
-3. KIEM07 hất lên trời: cùng thế thủ, bắt đầu từ sau hông phải, nối thẳng sau quét sát đất
+3. KIEM07 hất lên trời: xong
 4. KIEM06 xoay một vòng chém ngang: cùng nhóm kiếm một tay, thêm phần xoay chân
 5. KIEM02 chém xuống rồi quét ngang hai nhát: nhát đầu dùng lại chém xả chéo
 6. KIEM03 xoay người bổ rạp sát đất: phần hạ người dùng lại quét sát đất

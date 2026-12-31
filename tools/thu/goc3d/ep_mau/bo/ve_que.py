@@ -4,7 +4,7 @@ ID,RA=sys.argv[1:3];H=os.path.dirname(os.path.abspath(__file__));M=json.load(ope
 G=[('hong','co','#333'),('co','dau','#333'),('vp','vt','#333'),('hp','ht','#333'),('vt','kt','#2f7fd0'),('kt','tt','#2f7fd0'),('ht','gt','#2f7fd0'),('gt','at','#2f7fd0'),('hp','gp','#c22'),('gp','ap','#c22'),('vp','kp','#c22'),('kp','tp','#c22'),('tp','mui','#e08a00')]
 W,HH=290,410;C=7;n=len(M['k']);o=Image.new('RGB',(W*C,HH*((n+C-1)//C)),'white');d=ImageDraw.Draw(o)
 for i,k in enumerate(M['k']):
-    X0,Y0=i%C*W,i//C*HH;j=N[min(len(N)-1,round(k['t']*60))]['J'];bx=k['chan_sau'][0];f=.45
+    X0,Y0=i%C*W,i//C*HH;j=N[min(len(N)-1,round(k['t']*60))]['J'];bx=M.get('bx',k['chan_sau'][0]);f=.45
     for g in range(0,700,100):
         d.line((X0+10+g*f,Y0,X0+10+g*f,Y0+180),fill='#f0b0b0')
         if g<=400:d.line((X0,Y0+g*f,X0+W,Y0+g*f),fill='#f0b0b0')

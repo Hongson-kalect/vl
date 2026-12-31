@@ -37,3 +37,10 @@
 - **Chọn đoạn + Làm mượt** thay cho «Sửa cho»: kéo chuột qua dải ảnh, Shift + bấm, hoặc «Chọn đoạn» rồi chạm hai khung. `lamMuot(C,sua,a,b,nhóm,N)`: hai đầu giữ nguyên, mốc giữa đi nửa đường về đường cong nối các mốc bên cạnh; chỉ làm phần đang chọn (chọn khớp tay trái thì chỉ tay trái). Đoạn đã làm ghi `m` ở mốc đầu đoạn. Nhịp cũng áp cho cả đoạn chọn.
 - **Gỡ xoắn cả đòn**: `chay.mjs <ra> nam go_xoan.js <id>`: đưa từng mốc về trong tầm khớp rồi CỘNG phần gỡ vào đường gốc, nên giữ đường kiếm (chém xả chéo: mũi kiếm dời tối đa 7 cm). `ghi_nan.cjs` nay thêm được đòn chưa có trong `goc_ep.js`.
 - Bài học: ngực quay ~120° trong nhát chém thì nối thẳng tay không cầm kiếm theo góc so với ngực làm tay văng nhanh hơn (58°/khung); để theo đường gốc rồi làm mượt nhẹ + giảm nhịp thì còn ~40°.
+## Đủ một đòn, từ mẫu tới bàn nắn (mẫu: `kd_hat`, 2026-12-31)
+1. Đọc mẫu 1/30 giây một khung, ghi bảng (`mau/kd_hat.py` sinh `kd_hat.json`). Mẫu đi tới nhiều thì thêm cột dời để chân trước đứng yên; chân sau bước thì đặt `bx` (px chân sau lúc đầu): cả hai chân được dời theo mẫu, thiếu `bx` thì chân sau đứng im như trước.
+2. `nom1.py`, `ve_que.py`, `ep.sh`, `ghi.cjs`.
+3. `TEN=_go node chay.mjs <ra> nam go_xoan.js <id>` rồi `node go_ghi.cjs <id> <ra>`: gỡ xoắn bằng bộ giải của bàn nắn, ghi `nan/<id>.json` và `ds.json`.
+4. Tay phụ quay quá 40 độ một khung: bỏ bớt mốc ở đoạn đó rồi `lamMuot` nhóm `L` giữa hai mốc sạch (kd_hat: mốc 12, 21, 28; 78 còn 23 độ).
+5. Đặt nhịp `v` từng đoạn, `ghi_nan.sh`, `CHAM` ở `goc_dau.js`, `kiem.sh`, `xem.sh`, bài kiểm trận.
+6. Ảnh mẫu `nan/mau_<id>.jpg` + `.json` (`ty` = 1 / px một chiều dài chân, `x0`, `y0` là mép trái và mép trên tính bằng chiều dài chân).

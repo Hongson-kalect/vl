@@ -1,13 +1,11 @@
 # Bàn giao: nhân vật 3D cho trận (2026-12-27)
 
-## BẮT ĐẦU TỪ ĐÂY (cuối ngày 2026-12-30)
-**Đã duyệt 2 đòn bám mẫu Shadow Fight:** `kd_quet_thap` (người dùng tự nắn), `kd_cheo_xuong` (gỡ xoắn; người dùng: «cơ bản thì đòn đó đã ổn từ trước, duyệt»). Không động lại hai đòn này nếu người dùng không yêu cầu. Các đòn khác vẫn là bản cũ, bản tạm.
+## BẮT ĐẦU TỪ ĐÂY (2026-12-31)
+**Đã duyệt 2 đòn bám mẫu Shadow Fight:** `kd_quet_thap` (người dùng tự nắn), `kd_cheo_xuong`. Không động lại nếu người dùng không yêu cầu. **Chờ duyệt:** `kd_hat` hất lên trời (KIEM07), dài 0,87 s, video so mẫu `tai/hat_so_mau.mp4` (không commit). Các đòn khác vẫn là bản tạm.
 
-**Bước kế:** đòn bám mẫu thứ ba, **hất lên trời (KIEM07)**, rồi **xoay chém (KIEM06)**. Dòng mẫu có link đúng giây: `grep "KIEM07" DANH-SACH-HOC-SF.md`.
-1. Xem mẫu khung dày (tay phải đánh, trừ khi mẫu rõ tay trái), dựng hình nộm (`ep_mau/nom/que.py`), rồi ép vào nhân vật (`ep_mau/bo/DOC.md`, đầu file).
-2. Gỡ xoắn cả đòn bằng `go_xoan.js`, thêm id vào `thu_tran_3d/nan/ds.json`, ghi bằng `ghi_nan.sh`, cập nhật `CHAM` ở `goc_dau.js`.
-3. `kiem.sh`, `xem.sh` cả nam nữ; soi dây đỏ, góc giữa các mốc không lớn bất thường (nhất là tay không cầm kiếm), nhát chém nhanh hơn mẫu.
-4. Gửi video so trước / mẫu, người dùng nắn hoặc duyệt, rồi viết thẻ (`the_don.json`).
+**Bước kế:** người dùng duyệt hoặc nắn `kd_hat`; rồi **xoay chém (KIEM06)**. Dòng mẫu có link đúng giây: `grep "KIEM06" DANH-SACH-HOC-SF.md`. Cách làm: `ep_mau/bo/DOC.md`, mục «Đủ một đòn, từ mẫu tới bàn nắn».
+
+**Bàn nắn (2026-12-31):** chọn xương rồi kéo thân xương (dời cả xương) hoặc kéo một đầu mà không mất chọn; hiện góc với xương liền trước; ô giây của đoạn (đổi thì co giãn theo tỉ lệ); thanh tiến độ trên dải ảnh; «Tự mượt hai bên» (mốc tự mượt có `t:1`, vòng đỏ rỗng; mốc nắn tay không bị đụng); nền tối hơn, sàn rõ, camera không xuống dưới sàn. Thẻ đòn chưa hiện trong bàn nắn.
 
 **Người dùng dặn:** không gọi agent soát; đòn lẻ không di chuyển nhiều; chưa đưa vào game; không sửa `demo/xem/`; hỏi trước khi tiêu điểm Tripo hoặc tải file.
 

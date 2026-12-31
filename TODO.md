@@ -1831,3 +1831,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-30: quét sát đất 3D: ghi bản người dùng nắn tay vào đòn, nhát quét nhanh hơn, dài 1,3 còn 1,08 giây; bàn nắn nối mượt theo góc khớp, thêm nút nhịp từng đoạn.
 - 2026-12-30: bàn nắn dáng: kéo/chỉnh góc khớp háng, danh sách 30 đòn kiếm, chọn đoạn + Làm mượt thay «Sửa cho»; chém xả chéo đã gỡ xoắn, nhịp mới (dài 1,02 s).
 - 2026-12-30: người dùng duyệt chém xả chéo; bàn giao ở đầu `tools/thu/goc3d/BAN-GIAO.md`, bước kế: hất lên trời (KIEM07).
+- 2026-12-31: bàn nắn dáng: kéo cả xương hoặc một đầu, hiện góc khớp, giây của đoạn, thanh tiến độ, tự mượt hai bên, sàn và ánh sáng; dựng đòn thứ 3 hất từ đất lên trời (KIEM07), chờ duyệt.
