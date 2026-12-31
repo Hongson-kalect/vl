@@ -1,6 +1,6 @@
 // node ghi.cjs <id> <ra>: gop than + hai tay thanh khung day, ghi vao thu_tran_3d/goc_ep.js (moi don mot muc, khong sua tay)
 const fs=require('fs'),[,,ID,RA]=process.argv,F=process.env.TEP||'D:/Code/Game/thu_tran_3d/goc_ep.js',M=JSON.parse(fs.readFileSync(__dirname+'/mau/'+ID+'.json','utf8'));
-const doc=f=>JSON.parse(fs.readFileSync(RA+'/'+f+'.json','utf8')).out,A=doc('than'),B=doc('tk'),C=doc('tp'),TK=['u','v','ux','vx','goc','ph','pn'],TP=['b','f','bx','fx'],TH=['y','z','hp','np','dp','nr','ny','hy','dw','rz','ry',...(M.bx?['lz','ly']:[]),...(M.vong?['rx','lx','qg']:[]),'lp','la','ra','nt'];
+const doc=f=>JSON.parse(fs.readFileSync(RA+'/'+f+'.json','utf8')).out,A=doc('than'),B=doc('tk'),C=doc('tp'),TK=['u','v','ux','vx','goc','ph','pn'],TP=['b','f','bx','fx'],TH=['y','z','hp','np','dp','nr','ny','hy',...(M.hr?['hr']:[]),'dw','rz','ry',...(M.bx?['lz','ly']:[]),...(M.vong?['rx','lx','qg']:[]),'lp','la','ra','nt'];
 const ba=new Set(['rx','lx','y','z','rz','ry','lz','ly','nt','ux','vx','bx','fx','ph','pn']),r=(c,v)=>+v.toFixed(ba.has(c)?3:1),k=A.map((x,i)=>{const o={};for(const c of TH)o[c]=r(c,x.o[c]);for(const c of TK)o[c]=r(c,B[i].o[c]);for(const c of TP)o[c]=r(c,C[i].o[c]);return o});
 // bo moc ma noi thang hai ben da dung (sai so nho) cho tep gon
 const EPS={rx:.003,lx:.003,y:.002,z:.002,rz:.003,ry:.003,lz:.003,ly:.003,nt:.02,ux:.006,vx:.006,bx:.006,fx:.006,ph:.015,pn:.03},L=k.map((o,i)=>[+((i+1)/60).toFixed(4),{}]);

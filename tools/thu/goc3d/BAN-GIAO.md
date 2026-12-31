@@ -9,7 +9,7 @@
 **Chỗ cắt (`cat`, `chams`):** đòn nào có `cat` thì `goc_nga.js` (khối `CAT`) tự sinh `<đòn>_1`, `_2`, `_3` để dùng lẻ, có đoạn vào thế và thu về riêng; ghép liền nhau thì máy nối rời ở chỗ cắt, không về thế thủ. Nắn đòn gốc thì nhát lẻ đổi theo. Đã khai trong `DAM_KIEM` (đòn mới phải thêm vào đây, không thì bị coi là động tác trúng đòn). Chưa gắn vào chuỗi bấm của trang đánh.
 **Góc nhìn trong trận:** địch bên phải màn hình thì các đòn này thấy lưng nhân vật (mẫu quay ngực ra vì cầm tay trái); địch bên trái thì thấy ngực.
 
-**Bước kế:** KIEM03 xoay người bổ rạp sát đất (xem `thu_tu` trong `the_don.json`), gửi dáng que trước.
+**Bước kế:** chờ duyệt KIEM03 `kd_bo_rap`, rồi đòn kế trong `thu_tu` của `the_don.json`, gửi dáng que trước.
 
 **Lưu bản nắn:** bấm Lưu mới ghi vào `thu_tran_3d/nan/luu/<đòn>.json` (máy chủ `may_chu.py`, đường `/luu_nan`; bản trước giữ ở `luu/cu/`; không commit). Sửa chưa lưu chỉ là nháp trong trình duyệt đó; KHÔNG tự ghi đè (người dùng dặn). Trang trên mạng lưu ở kho của trang, tách với file này. Lấy bản người dùng nắn: đọc file đó, chép `sua` vào `nan/<đòn>.json`, chạy `ghi_nan.sh`. **Sửa cả đoạn:** chọn đoạn, bật nút, sửa một dáng; «Dựng lại» nối thẳng giữa các dáng chính, «Giữ đường cũ» cộng chỗ sửa mạnh dần; «Giữ dáng này» ghim dáng giữa (cờ `n`, vạch xanh); thanh Ngực, Hông hiện khi không chọn điểm nào.
 
@@ -163,4 +163,4 @@ Dựng theo mẫu trước, đặt tên và ghi thẻ sau (`THE-DON.md`, Claude 
 - Đã có: xương bàn tay, bàn chân, kiếm, giữa lưng, đỉnh đầu; bẻ góc và đĩa bốn màu; dòng «Chặn: …»; đường nhịp (Tụ lực, Ra đòn, điểm tự do); Ctrl kéo riêng; xoay quá tầm sang khớp trước; camera tự do.
 - `kd_bo_quet` (KIEM02) đã là bản người dùng nắn, 16 mốc, 2,25 s; người dùng bảo ổn. Bước kế: KIEM03 (xoay người bổ rạp sát đất), gửi dáng que trước.
 - **Trọng số theo mốc (thử nghiệm, người dùng chốt 2026-12-31):** thử trên KIEM03 trước, ổn mới áp cho đòn cũ. Bật bằng `trong: 1` trong `nan/<id>.json`. `sangTrong` đổi nhịp cũ: bốn đòn lệch tối đa 8 đến 20 ms, `kd_bo_quet` lệch 148 ms ở cuối (nhanh chậm đổi gấp giữa các mốc sát nhau), lúc áp phải thêm mốc hoặc chỉnh tay.
-- KIEM03: dáng que ở `ep_mau/bo/que_kiem03.py`, ảnh `tai/kiem03/dang_que.jpg`, chờ duyệt. Quay trái trọn vòng, bật nhẹ, tiến khoảng 1 m.
+- **KIEM03 `kd_bo_rap` đã dựng, chờ duyệt** (1,68 s, chạm 0,79 s, tiến 1,81 m bằng mẫu, tầm 3,57 m). Bảng số `mau/kd_bo_rap.py`: `TAM_` = tay kiếm được với xa bao nhiêu theo thời gian (co lúc tụ, duỗi lúc chạm). Nhịp đặt bằng `dat_w.cjs` (tụ lực ,55 ở khung 35, ra đòn 2,4 ở khung 50, ghìm ,5 ở khung 60). Khác mẫu có chủ ý: tay trái giữ co ngang ngực, không giơ lên tai, không văng thẳng ra sau (người dùng dặn giữ vai trái). Video so mẫu: `vid_canh.js` + `vid_canh.py`.

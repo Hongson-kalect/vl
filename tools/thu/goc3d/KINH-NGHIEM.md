@@ -375,3 +375,9 @@ Gom từ các vòng sửa đòn chém xả chéo. Lỗi → vì sao → cách tr
 - Đĩa xoay che điểm: giữ Ctrl thì bắt điểm trước, bắt đĩa sau.
 - Xoay nối tiếp: dò chiều bằng cách thử vài độ rồi so hướng đĩa, giữ chiều đó suốt lần kéo. Không nối tiếp gối và bàn chân khi chân ghim, vì IK chân giật tới 30 cm.
 - `dui` nhảy trên 100° trong một khung ở bản nữ mà số khung vẫn mượt là phép đo lật; xem ảnh trước khi sửa.
+- (Bổ rạp, 2026-12-31) Tay kiếm giơ lên đầu mà duỗi thẳng (khuỷu gập dưới 15°) thì hướng khuỷu không xác định, bắp tay lật tới 177° một khung. Tụ lực phải co khuỷu 80 đến 110°, bung ra mới duỗi. Giới hạn tầm với theo thời gian (`TAM_` trong bảng số), đừng vá bằng nối thẳng.
+- (Bổ rạp) Tay buông thẳng xuống lúc xoay người cũng lật như vậy; giữ khuỷu co ít nhất 30°.
+- (Bổ rạp) `hgmax` mặc định 55 chặn đòn quay trọn vòng: hông kẹt ở 100° trong khi ngực, mặt đi tiếp 360°, nhân vật quay lưng về địch. Đòn quay phải đặt `hgmax` lớn hơn góc cuối.
+- (Bổ rạp) Hông không hạ được, báo góc háng 140°: phép đo gập háng nhảy cóc khi đùi cao hơn hông. Đã sửa cho đo liền mạch ở `goc_day.js`, `ep1.js`, `gochong.js`. Trước khi đổi dáng, tính xem góc đó có thật không.
+- (Bổ rạp) `PHAN=tk` chỉ ép tay kiếm, `PHAN=tp` là tay trái. Sửa tay trái mà chạy `tk` thì số ra y hệt lần trước: thấy trùng số là chưa chạy đúng phần.
+- (Bổ rạp) Đặt trọng số vào một khung nằm giữa đoạn «nối thẳng» sẽ cắt đôi đoạn đó.

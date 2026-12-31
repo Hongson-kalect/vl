@@ -18,7 +18,7 @@ export function doKhop(n) {
     t('vai', van(iN, U.clone().applyQuaternion(iN), V3(0, 0, 1).applyQuaternion(qa), -sg), 'Arm', 1, [A, E, truoc0(nguc, U.clone().applyQuaternion(iN)).negate(), vuong(V3(0, 0, -1).applyQuaternion(qa), U)]);
     const tr = n.P0[s + 'Hand'].clone().sub(n.P0[s + 'ForeArm']).normalize(); { const x = quanh(qa, qh, tr), c = vuong(V3(0, 0, -1).applyQuaternion(qh), F); t('cang', -sg * x, 'ForeArm', 1, [E, H, c.clone().applyAxisAngle(F, -x / DO), c]); } t('khuyu', U.angleTo(F) * DO, 'ForeArm');
     const h = P(s + 'UpLeg'), g = P(s + 'Leg'), c = P(s + 'Foot'), D = g.clone().sub(h).normalize(), C = c.clone().sub(g).normalize(), d = D.clone().applyQuaternion(iH), qd = W(s + 'UpLeg');
-    t('hang', van(iH, d, V3(0, 0, 1).applyQuaternion(qd), sg), 'UpLeg', 1, [h, g, truoc0(hong, d), vuong(V3(0, 0, 1).applyQuaternion(qd), D)]); t('goi', D.angleTo(C) * DO, 'Leg'); t('dui', Math.atan2(d.z, Math.hypot(d.x, d.y) * (d.y > 0 ? -1 : 1)) * DO, 'UpLeg'); t('dang', Math.asin(kep(d.x * sg, -1, 1)) * DO, 'UpLeg');
+    t('hang', van(iH, d, V3(0, 0, 1).applyQuaternion(qd), sg), 'UpLeg', 1, [h, g, truoc0(hong, d), vuong(V3(0, 0, 1).applyQuaternion(qd), D)]); t('goi', D.angleTo(C) * DO, 'Leg'); t('dui', Math.atan2(d.z, d.y > 0 ? Math.abs(d.x) - d.y : Math.hypot(d.x, d.y)) * DO, 'UpLeg'); t('dang', Math.asin(kep(d.x * sg, -1, 1)) * DO, 'UpLeg');
     { const x = quanh(W(s + 'Leg'), W(s + 'Foot'), V3(0, 1, 0)), f = vuong(V3(0, 0, 1).applyQuaternion(W(s + 'Foot')), C); t('cochan', sg * x, 'Foot', 1, [g, c, f.clone().applyAxisAngle(C, x / DO), f]); } }
   return R;
 }

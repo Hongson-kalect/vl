@@ -128,4 +128,4 @@ export const kiemKeyC = ({ DUNG, dungO }) => {
     [.255, { y: .60, z: .20, ny: 26, np: 26, u: 70, v: 8, ux: -.02, vx: -.02, goc: 5 }], [.32, { y: .53, z: .50, ny: 30, hy: 24, np: 38, hp: 20, dw: -10, u: 8, v: 2, ux: -.10, vx: 0, goc: 3, lp: 50, la: 32, ...SAU }], [.38, { y: .52, z: .52, ny: 34, np: 40, u: 2, v: 0 }], [.52, { np: 39 }]], buoc(.13, .30, 1.0, .08), ve(1.0, .56, .86)) };
   return R;
 };
-export const DAM_KIEM = ['kd_cheo_xuong', 'kd_quet_thap', 'kd_hat', 'kd_cheo_len', 'kd_quet_cao', 'kd_bo', 'kd_dam_thap', 'kd_dam_cao', 'kd_dam_cam', 'kd_lui_chem', 'kd_thuc_chuoi', 'kd_gat', 'kd_cheo_xuong_t', 'kd_quet_thap_t', 'kd_cheo_len_t', 'kd_dam_giua_t', 'kd_xoay_chem', 'kd_bo_quet', 'kd_bo_quet_1', 'kd_bo_quet_2', 'kd_bo_quet_3'];
+export const DAM_KIEM = ['kd_cheo_xuong', 'kd_quet_thap', 'kd_hat', 'kd_cheo_len', 'kd_quet_cao', 'kd_bo', 'kd_dam_thap', 'kd_dam_cao', 'kd_dam_cam', 'kd_lui_chem', 'kd_thuc_chuoi', 'kd_gat', 'kd_cheo_xuong_t', 'kd_quet_thap_t', 'kd_cheo_len_t', 'kd_dam_giua_t', 'kd_xoay_chem', 'kd_bo_quet', 'kd_bo_quet_1', 'kd_bo_quet_2', 'kd_bo_quet_3', 'kd_bo_rap'];

@@ -79,6 +79,23 @@
     "bước dài",
     "cắt lẻ được"
    ]
+  },
+  "kd_bo_rap": {
+   "ten": "Xoay người bổ rạp sát đất",
+   "mau": "KIEM03, one_handed_sword, giây 806,7–808,0",
+   "mo_ta": "Hạ kiếm, xoay trọn một vòng về bên trái vừa bật tới, co khuỷu vắt kiếm sau đầu, rồi bổ thẳng xuống sát đất trong thế chân trước chân sau rất thấp, ghìm lại mới đứng lên.",
+   "vu_khi": "kiếm (đã dựng); đao rất hợp vì là đòn dồn sức nặng, tụ lâu và ghìm lâu hơn; đoản kiếm yếu, không nên; thương, côn hợp ý bổ rạp nhưng phải dựng lại vì cầm hai tay",
+   "tag": [
+    "kiếm một tay",
+    "xoay người",
+    "bật nhẹ",
+    "chém xuống",
+    "đòn nặng",
+    "tầm xa",
+    "lao tới",
+    "hạ người",
+    "kết thúc chuỗi"
+   ]
   }
  },
  "thu_tu": [
@@ -87,7 +104,7 @@
   "KIEM07 hất lên trời: xong",
   "KIEM06 xoay một vòng chém ngang chém ngang: xong",
   "KIEM02 bổ xuống rồi quét ngang hai nhát: đã dựng, cắt được thành ba nhát lẻ",
-  "KIEM03 xoay người bổ rạp sát đất: phần hạ người dùng lại quét sát đất",
+  "KIEM03 xoay người bổ rạp sát đất: đã dựng, chờ duyệt",
   "KIEM14 bổ chéo rồi kéo kiếm về hông",
   "KIEM04 bốn nhịp liền: tách thành các đòn lẻ, phần lớn đã có từ các mục trên",
   "KIEM08, KIEM12, KIEM09 nhóm lao, đâm",

@@ -50,3 +50,6 @@
 10. Xem nhanh hai góc (vài giây): `TEN=_luoi node chay.mjs <ra> nam luoi.js <id>; python luoi.py <ra>`. Khung cho video: `vid_chup.js` bốn phần song song.
 11. Đòn nhiều nhát: `cat` (giây cắt) và `chams` (giây chạm từng nhát) trong EP; `goc_nga.js` tự sinh `<id>_1, _2, _3` dùng lẻ.
 12. Ghi bản người dùng nắn: chép `sua` từ `nan/luu/<id>.json` vào `nan/<id>.json`, rồi `bash ghi_nan.sh <id> <ra>`. Có điểm nhịp «Ra đòn» thì giây chạm lấy theo điểm đó (số điểm phải bằng số nhát thì `chams` mới đổi).
+## 13. Trọng số khi dựng, video canh theo khung
+- `node dat_w.cjs <id> '{"0":1,"35":0.55,"50":2.4}' '{"35":"tu","50":"danh"}'` sau `go_ghi.cjs`, trước `ghi_nan.sh`.
+- `TEN=_v$d DOAN=$d node chay.mjs <ra> nam vid_chup.js <id>` (d = 0..3), `TEN=_vc node chay.mjs <ra> nam vid_canh.js <id>`, rồi `LAT=1 python vid_canh.py <id> <ra> <mp4>`: mẫu, nhìn ngang, nhìn trước, canh đúng khung. Cần `nan/mau_<id>.jpg` trước (`mau/anh_<id>.py`).
