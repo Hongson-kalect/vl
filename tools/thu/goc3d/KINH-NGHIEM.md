@@ -389,3 +389,7 @@ Gom từ các vòng sửa đòn chém xả chéo. Lỗi → vì sao → cách tr
 - (2026-12-31) Gối chùng là do hông đặt thấp ở mốc: chân đạp phải duỗi (gập khoảng 25), chạm đất gập 35 đến 45 rồi mới nhún. Số đo đổi mượt không bắt được lỗi này, phải xem góc gối ở lúc đạp và lúc chạm.
 - (2026-12-31) Đòn hai tay: đừng nối riêng tay trái, cho nó bám chuôi theo tay phải từng khung. Hai tay để sau hông thì cẳng tay trái chui qua bụng; đưa tay ra trước bụng.
 - (2026-12-31) Danh sách học SF mô tả KIEM14 sai một nhát; xem mẫu dày rồi mới ghi bảng mốc.
+- (2026-12-31) Kiếm phải giữ nguyên góc trong lòng bàn tay khi ghép theo góc khớp: bộ cũ tự nghiêng kiếm (`xoayKiem`) làm lưỡi lệch tới 26 độ mà thước đo góc không thấy, vì thước chỉ tính trên lý thuyết. Đo trên nhân vật thật.
+- (2026-12-31) Sấp ngửa cẳng tay chia đều cho xương cẳng và cổ tay; dồn hết vào xương cẳng thì da khuỷu bị thắt.
+- (2026-12-31) Tay trái ở đúng chỗ chuôi chưa phải là nắm chuôi: phải đo cả trục nắm (bản trước lệch khoảng 100 độ).
+- (2026-12-31) Dáng que tự kẹp cổ tay làm đổi hướng kiếm so với mẫu; hướng gốc nằm ở `mg` trong nom.json.

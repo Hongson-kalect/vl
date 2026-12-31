@@ -62,7 +62,7 @@ def khung(t):
         if k!=k0:p_=n1(V-U*(V@U));V=n1(U*math.cos(rd(k))+p_*math.sin(rd(k)))
         b[S+'_ra_sau']=gs2;b[S+'_qua_nguc']=gq2;b[S+'_nang']=nang;b[S+'_khuyu']=k;return e,e+V*D['cang'],e+V*(D['cang']+D['nam']),V
     J['kp'],J['cp'],J['tp'],V=tay('vp',p[7:10],p[10:13],1);J['kt'],J['ct'],J['tt'],_=tay('vt',p[16:19],p[19:22],-1)
-    m=n1(p[13:16]);g0=dg(math.acos(max(-1,min(1,m@V))));g=clip(g0,'co_tay')
+    m=n1(p[13:16]);J['mg']=J['tp']+m;g0=dg(math.acos(max(-1,min(1,m@V))));g=clip(g0,'co_tay')
     if g!=g0:q=n1(m-V*(m@V));m=n1(V*math.cos(rd(g))+q*math.sin(rd(g)))
     b['co_tay']=g;b['_ctho']=g0;J['mui']=J['tp']+m*D['kiem']
     bh=rd(hg);r=v(-math.cos(bh),0,math.sin(bh))*D['hang'];fh=v(math.sin(bh),0,math.cos(bh));J['hp'],J['ht']=P+r,P-r

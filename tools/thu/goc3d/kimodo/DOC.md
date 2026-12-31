@@ -32,3 +32,8 @@ kd_bo_rap nam: soát delta 21 -> 5 chỗ báo, xương đổi nhanh nhất 75 ->
 Trong `ep_mau/bo`: (1) chụp mẫu dày 0,045 giây, lưu `tai/<đòn>/mau0.png, mau1.png` + `mau.json`; (2) ghi `mau/<id>.py` (bảng mốc; `nom`: muon, phai, giu, traiTheo; `nhip`) rồi chạy; (3) `python chuan_nom.py <id> <ra>`; (4) `python soat_delta.py <ra>/nom.json` và `python ve_que.py`; (5) `DOAN=4 TEN=_sq4 node chay.mjs <ra> nam so_que.js <id>`; (6) `bash quay.sh <id> <ra>`; (7) `python vid_mau.py <id> <ra> <thư mục mẫu> <mp4>`. Khoảng 3 phút máy một lượt. Lệnh cần GOC và đường dẫn <ra> tuyệt đối.
 Tay trái cầm chuôi: `traiTheo` {vao, ra, lui}: máy đo khoảng hụt trên nhân vật rồi bù (còn dưới 0,5 cm). Kiểm bằng mắt cẳng tay trái có chui qua bụng không, chưa có phép đo.
 Đếm token: `python dem_token.py <transcript.jsonl> [giờ UTC]`.
+## Ghép tay bằng mink (thử 2026-12-31 trên KIEM14)
+Cài ở `D:/AI/mink/env` (mink 1.5.0, mujoco 4.2.0, daqp; 9,6 MB). Sau bước chuan_nom.py: `bash ghep_mink.sh <id> <ra>` rồi `DOAN=5 bash quay.sh <id> <ra>/mink`, `python vid_mau.py <id> <ra> <mẫu> <mp4> <ra>/mink`. Khoảng 3 phút máy. `LAI=1`: dùng lại dáng đã chọn.
+Cách làm (`mink_tay.py`): thử nhiều dáng khởi đầu mỗi 3 khung, quy hoạch động chọn chuỗi liền cho cả đòn, rồi mink giải từng khung (xuôi và ngược, lấy giữa) với giới hạn góc, giới hạn tốc độ, tránh va đầu, ngực, bụng, đùi; cuối cùng làm mượt góc khớp và đưa tay trái về chuôi. Chỉ giải hai tay và kiếm, thân và chân vẫn như cũ. mink dùng một mình KHÔNG đủ: từng khung rẽ nhầm nhánh, đi xuôi và ngược ra hai dáng khác hẳn.
+`mink_tay.py do <xuat.json> <nom.json> <tên>`: đo tầm góc, lệch kiếm, trục nắm tay trái, giật, lún thân; dùng được cho mọi cách ghép DOAN>3.
+Chưa có: tránh kiếm chạm bắp tay trái, khối va chạm cho nữ (đang đo theo nam).
