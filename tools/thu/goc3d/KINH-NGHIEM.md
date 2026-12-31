@@ -358,3 +358,8 @@ Gom từ các vòng sửa đòn chém xả chéo. Lỗi → vì sao → cách tr
 - (Hất lên trời) `lamMuot` cho tay đang vòng qua đầu sẽ đi đường ngắn nhất, thành gạt ngang ngực. Làm mượt xong phải so độ cao mũi kiếm với bản gốc.
 - (Bàn nắn) Chỗ sửa của người dùng: trình duyệt nào biết trình duyệt đó, nên phải có file chung; nhưng chỉ ghi khi họ bấm Lưu và giữ bản trước. Đừng đổi `goc` của đòn khi họ đang nắn, bản nắn tính theo `goc`.
 - (Xoay chém) Trước khi dựng gửi dáng que cạnh ảnh mẫu, có hàng nhìn từ trên với mũi tên hướng ngực: hướng vặn thân sai lộ ra ngay.
+- (Xoay chém) **Góc quay cả người để ở `qg`; `ny`, `hy`, `dw` là góc so với `qg`.** Đưa góc tuyệt đối vào `dw` thì đầu ngoái ngang suốt nửa sau, vòng quay bị tính hai lần ở khung cuối. `la`, `ra` vẫn là góc tuyệt đối.
+- (Xoay chém) Tay phụ trong lúc xoay phải ghi theo hệ của NGỰC, không theo thế giới: ghi theo thế giới thì tay đi sát cổ, cẳng quay 70 độ một khung. Khuỷu nâng dần, không nhảy từ thấp lên cao giữa hai mốc.
+- (Xoay chém) Tay đang duỗi thẳng rồi co lại: bộ ép chọn nhầm chiều gập khuỷu. Hai dáng hai đầu đẹp thì cho đi thẳng theo khớp (`go_ghi.cjs` tham số `noi`, nhóm `R`).
+- (Xoay chém) Đo khoảng cách tay trái tới lưỡi kiếm ở CẢ nữ: nam 9 cm mà nữ chỉ 3 cm.
+- (Xoay chém) `duiR` báo 140 độ khi chân dạng ngang là phép đo lật (đùi thật quay dưới 15 độ một khung); phải xem ảnh hông rồi mới kết luận, đừng ép góc bàn chân theo số này.

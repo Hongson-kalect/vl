@@ -1,0 +1,3 @@
+# bash dung.sh <id> <ra> [nhip] [noi] : ca chuoi bang so -> hinh nom -> ep -> go xoan -> nan -> kho dong tac; in cho con vuot. GIUEP=1: giu ket qua ep cu, chi ghi lai
+cd "$(dirname "$0")"; export GOC=${GOC:-D:/Code/Game/thu_tran_3d} PYTHONIOENCODING=utf-8; python mau/$1.py; [ -n "$GIUEP" ] || bash ep.sh $1 $2 > $2/ep.txt 2>&1; node ghi.cjs $1 $2 | cut -c1-60
+TEN=_go timeout 60 node chay.mjs $2 nam go_xoan.js $1 > $2/go.txt 2>&1; tail -1 $2/go.txt | cut -c1-300; node go_ghi.cjs $1 $2 "$3" "$4"; bash ghi_nan.sh $1 $2 > $2/gn.txt 2>&1; grep -A6 VUOT $2/gn.txt | cut -c1-160; tail -1 $2/gn.txt | cut -c1-170

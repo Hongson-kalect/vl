@@ -3,7 +3,9 @@
 ## BẮT ĐẦU TỪ ĐÂY (2026-12-31)
 **Đã duyệt 2 đòn bám mẫu Shadow Fight:** `kd_quet_thap` (người dùng tự nắn), `kd_cheo_xuong`. Không động lại nếu người dùng không yêu cầu. **Người dùng đã nắn xong `kd_hat`** (KIEM07, 1,20 s, khung 0-85, mười mốc; nam nữ không khớp nào vượt tầm): coi như duyệt. Còn một bản nháp họ thêm mốc khung 25 sau đó, `nan/luu/cu/kd_hat_them_khung25.json` (không commit), hỏi rồi mới dùng. **Nợ:** da sườn dưới nách phải răng cưa khi tay kéo chéo qua ngực (trọng số da, `goc_vai.js`), sửa thì phải xem lại mọi động tác. Các đòn khác vẫn là bản tạm.
 
-**Bước kế: xoay chém KIEM06.** Dáng que tám dáng + mô tả ở `ep_mau/bo/que_kiem06.py` (ảnh `tai/kiem06/dang_que.png`), **chờ người dùng duyệt** rồi mới lập bảng `mau/` và ép. Cần chốt: mẫu đi tới khoảng 2,5 m (đề nghị rút còn khoảng 1,2 m); kết thúc ở thế thủ đảo (chân trái trước, lưng về người xem), khác thế thủ đang dùng. Từ đòn này trở đi luôn gửi dáng que trước khi dựng, tô rõ dáng ngay trước và ngay sau nhát chém.
+**Vừa dựng, chờ duyệt: `kd_xoay_chem`** (KIEM06, xoay người chém ngang, 1,70 s, chạm ở 0,54 s). Người dùng duyệt tám dáng que, dáng 5 và 7 tay kiếm duỗi thẳng. Hông vươn tới xa nhất 1,67 m rồi đổi chân về, kết thúc cách chỗ cũ khoảng 1,1 m (mẫu hơn 2,3 m). Dừng ở thế thủ đảo khoảng 0,9–1,3 s, sau đó 0,4 s đổi chân về thế thủ thường; nối combo thì rời ở thế đảo. Chưa gắn vào chuỗi bấm của trang đánh.
+
+**Bước kế:** KIEM02 chém xuống rồi quét ngang hai nhát (xem `thu_tu` trong `the_don.json`), vẫn gửi dáng que trước.
 
 **Lưu bản nắn:** bấm Lưu mới ghi vào `thu_tran_3d/nan/luu/<đòn>.json` (máy chủ `may_chu.py`, đường `/luu_nan`; bản trước giữ ở `luu/cu/`; không commit). Sửa chưa lưu chỉ là nháp trong trình duyệt đó; KHÔNG tự ghi đè (người dùng dặn). Trang trên mạng lưu ở kho của trang, tách với file này. Lấy bản người dùng nắn: đọc file đó, chép `sua` vào `nan/<đòn>.json`, chạy `ghi_nan.sh`. **Sửa cả đoạn:** chọn đoạn, bật nút, sửa một dáng; «Dựng lại» nối thẳng giữa các dáng chính, «Giữ đường cũ» cộng chỗ sửa mạnh dần; «Giữ dáng này» ghim dáng giữa (cờ `n`, vạch xanh); thanh Ngực, Hông hiện khi không chọn điểm nào.
 

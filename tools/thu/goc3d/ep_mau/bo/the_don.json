@@ -42,13 +42,29 @@
     "tầm giữa",
     "vươn người"
    ]
+  },
+  "kd_xoay_chem": {
+   "ten": "Xoay người chém ngang",
+   "mau": "KIEM06, one_handed_sword, giây 817,7–818,9 (quãng đi rút từ khoảng 2,5 m còn khoảng 1,1 m)",
+   "mo_ta": "Bước tới xoay trọn một vòng về bên phải, hạ thấp người trên chân phải, kiếm giấu sau lưng rồi quét ngang tay duỗi thẳng ở tầm ngực, theo đà văng kiếm ra sau, bước chân trái lên dừng ở thế thủ đảo.",
+   "vu_khi": "kiếm (đã dựng); đao hợp, xoay chậm và nặng hơn; đoản kiếm được, tầm ngắn lại; thương, côn hợp ý xoay quét nhưng phải dựng lại tay cầm",
+   "tag": [
+    "kiếm một tay",
+    "chém ngang",
+    "xoay người",
+    "quét rộng",
+    "từ trái sang phải",
+    "tầm xa",
+    "lao tới",
+    "kết thúc thế đảo"
+   ]
   }
  },
  "thu_tu": [
   "KIEM01 chém xả chéo: xong",
   "KIEM05 quét sát đất: xong",
   "KIEM07 hất lên trời: xong",
-  "KIEM06 xoay một vòng chém ngang: cùng nhóm kiếm một tay, thêm phần xoay chân",
+  "KIEM06 xoay một vòng chém ngang chém ngang: xong",
   "KIEM02 chém xuống rồi quét ngang hai nhát: nhát đầu dùng lại chém xả chéo",
   "KIEM03 xoay người bổ rạp sát đất: phần hạ người dùng lại quét sát đất",
   "KIEM14 bổ chéo rồi kéo kiếm về hông",

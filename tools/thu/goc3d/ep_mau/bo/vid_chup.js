@@ -1,0 +1,4 @@
+// Chụp MỌI khung ở hai góc cho video so mẫu: 4 phần chạy song song, DOAN=0..3 TEN=_v$DOAN node chay.mjs <ra> nam vid_chup.js <id> -> <ra>/nam_va0.. (ngang, phải lật gương), nam_vb0.. (trước); 20 ô mỗi tấm, 4 cột, 720x420
+const {gocDon}=await import('./goc_nga.js'),G=gocDon(ID),N=Math.round(G.T*60),anh={},s=AI==='nu'?.95:1,z=(.42+(M_.vong?.z||0)/2)*s;await BANG([[ID,0,.01,-1.1,AI]],2);
+for(const [t,dx,dz] of [['a',20,0],['b',6,19]])for(let p=0;p*20<=N;p++){if((t==='a'?0:2)+p%2!==DOAN_)continue;const L=[];for(let i=p*20;i<=Math.min(N,p*20+19);i++)L.push([ID,i/60,i,AI]);await CHUP(L,4,720,420,cam=>{cam.position.set(dx*s,1.12*s,z+dz*s);cam.lookAt(0,1.0*s,z);cam.fov=2*Math.atan(1.12/20)*57.3;cam.updateProjectionMatrix()});anh['v'+t+p]=document.querySelector('canvas').toDataURL('image/jpeg',.9)}
+return{anh,so:{N}};

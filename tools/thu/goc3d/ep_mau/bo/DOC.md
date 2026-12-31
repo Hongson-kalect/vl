@@ -45,3 +45,6 @@
 5. Đặt nhịp `v` từng đoạn, `ghi_nan.sh`, `CHAM` ở `goc_dau.js`, `kiem.sh`, `xem.sh`, bài kiểm trận.
 6. Ảnh mẫu `nan/mau_<id>.jpg` + `.json` (`ty` = 1 / px một chiều dài chân, `x0`, `y0` là mép trái và mép trên tính bằng chiều dài chân).
 7. Người vặn quá 55 độ hông hoặc 100 độ ngực: đặt `hgmax`, `bi` trong bảng số (xem `mau/kd_hat.py`); cột `dau`, `la`, `ra` từng mốc = hướng mặt, mũi chân trái, mũi chân phải (độ).
+8. **Đòn quay trọn vòng, đòn có bước tới** (mẫu `mau/kd_xoay_chem.py`): bảng ghi thẳng `p` bằng đơn vị dài chân; `vong` = phần cộng thêm ở cuối đòn (`ra`, `la`, `qg` −360; `z`, `rz`, `lz` quãng tới). Nhát quay quá 22 độ một khung thì giãn thời gian đoạn đó khi ép, trả nhịp bằng `v`.
+9. Cả chuỗi một lệnh: `bash dung.sh <id> <ra> '[[26,60,1.75]]' '[[63,79,["R"]]]'` (nhịp; đoạn nối thẳng theo khớp). `GIUEP=1` chỉ ghi lại, `GIUTHAN=1` chỉ ép lại hai tay.
+10. Xem nhanh hai góc (vài giây): `TEN=_luoi node chay.mjs <ra> nam luoi.js <id>; python luoi.py <ra>`. Khung cho video: `vid_chup.js` bốn phần song song.

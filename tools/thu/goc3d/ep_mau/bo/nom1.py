@@ -3,9 +3,10 @@
 import json,math,sys,os,numpy as np
 v=lambda *a:np.array(a,float);n1=lambda a:a/max(1e-9,np.linalg.norm(a))
 def ik(a,h,e,l1,l2):  # a goc, h dich, e goi y khuyu
-    d=h-a;L=np.linalg.norm(d);m=(l1+l2)*.985
+    d=h-a;L=np.linalg.norm(d);m=(l1+l2)*DUOI
     if L>m:h=a+d/L*m;L=m
     u=n1(h-a);k=(l1*l1-l2*l2+L*L)/(2*L);r=math.sqrt(max(0,l1*l1-k*k));p=e-a;p=p-u*(p@u);return a+u*k+n1(p)*r,h
+DUOI=.985
 D=dict(dui=.47,ong=.53,hang=.121,lung=.697,vai=.248,vdc=.115,bap=.313,cang=.313,nam=.08,kiem=1.06)
 # goc toi da (do) o tung khop
 GH=dict(eo_xoay=(-50,62),eo_cui=(-20,42),eo_nghieng=(-22,22),co_xoay=(-72,72),vai_ra_sau=(-90,55),vai_qua_nguc=(-180,42),vai_nang=(0,165),khuyu=(4,142),co_tay=(0,100),hang_gap=(-25,115),hang_dang=(-25,60),goi=(3,140))
@@ -14,10 +15,11 @@ clip=lambda x,k:max(GH[k][0],min(GH[k][1],x));dg=math.degrees;rd=math.radians
 GH['eo_xoay']=(-55,62)
 HERE=os.path.dirname(os.path.abspath(__file__));ID,RA=sys.argv[1:3];M=json.load(open(f'{HERE}/mau/{ID}.json',encoding='utf-8'))
 def phang(k):
+    if 'p' in k:return k['p']  # bang ghi thang bang don vi dai chan (mau/kd_xoay_chem.py), co them hoanh do hai ban chan
     bx=M.get('bx',k['chan_sau'][0]);Z=lambda X:(X-bx)/178-.355;Y=lambda u:(380-u)/178;q=lambda p:[p[2],Y(p[1]),Z(p[0])]
     m=np.array(q(k['mui']))-np.array(q(k['tay']));m=m/np.linalg.norm(m);y,z=Y(k['hong'][1]),Z(k['hong'][0])
     return [k['nguc'],k['xhong'],k.get('ngh',0),y,z,Y(k['co'][1])-y,Z(k['co'][0])-z]+q(k['tay'])+q(k['khuyu'])+list(m)+q(k['tay2'])+q(k['khuyu2'])+[Z(k['chan_truoc'][0]),k['chan_truoc'][1],Z(k['chan_sau'][0]) if 'bx' in M else -.355,k['chan_sau'][1],k.get('dau',0),k.get('la',M.get('la',70)),k.get('ra',M.get('ra_chan',0))]
-K=M['k'];TH=[0.]+[k['t'] for k in K]+[M['T']];BD=np.array([phang(K[0])]+[phang(k) for k in K]+[phang(K[-1])])
+DUOI=M.get('duoi',DUOI);K=M['k'];TH=[0.]+[k['t'] for k in K]+[M['T']];BD=np.array([phang(K[0])]+[phang(k) for k in K]+[phang(K[-1])])
 def noi(t):  # Hermite, doc = trung binh dieu hoa (khong vot qua moc)
     T=np.array(TH);i=min(len(T)-2,max(0,np.searchsorted(T,t,'right')-1));h=np.diff(T);d=np.diff(BD,axis=0)/h[:,None]
     def m(j):
@@ -42,7 +44,7 @@ def khung(t):
     J={'hong':P,'co':N,'nguc':C,'vp':C+Rz*D['vai'],'vt':C-Rz*D['vai']}
     cx=clip(p[26]-ng,'co_xoay');b['co_xoay']=cx;J['dau']=N+n1(h+v(0,.7,.15))*.2;q=rd(ng+cx);J['mat']=v(math.sin(q),0,math.cos(q))
     def tay(S,gp,gk,sg):
-        a=J[S];d=n1(gp-a)*min(np.linalg.norm(gp-a),(D['bap']+D['cang']+D['nam'])*.985);e,g=ik(a,a+d,gk,D['bap'],D['cang']+D['nam']);kt=lambda p:v((p@Rz)*sg,p@h,p@Fz);x0=xoay_bap(kt(n1(e-a)),kt(n1(g-e)))
+        a=J[S];d=n1(gp-a)*min(np.linalg.norm(gp-a),(D['bap']+D['cang']+D['nam'])*DUOI);e,g=ik(a,a+d,gk,D['bap'],D['cang']+D['nam']);kt=lambda p:v((p@Rz)*sg,p@h,p@Fz);x0=xoay_bap(kt(n1(e-a)),kt(n1(g-e)))
         xa_,xb_=XOAY[sg]
         if not xa_<=x0<=xb_:
             u_=n1(g-a);m_=a+u_*((e-a)@u_);p0=e-m_;p1=np.cross(u_,p0);tot=None
@@ -64,7 +66,7 @@ def khung(t):
     if g!=g0:q=n1(m-V*(m@V));m=n1(V*math.cos(rd(g))+q*math.sin(rd(g)))
     b['co_tay']=g;b['_ctho']=g0;J['mui']=J['tp']+m*D['kiem']
     bh=rd(hg);r=v(-math.cos(bh),0,math.sin(bh))*D['hang'];fh=v(math.sin(bh),0,math.cos(bh));J['hp'],J['ht']=P+r,P-r
-    ap,at=v(-.15,.10+p[23],p[22]),v(.12,.10+p[25],p[24]);J['gp'],J['ap']=ik(J['hp'],ap,J['hp']+v(-.12,0,1),D['dui'],D['ong']);J['gt'],J['at']=ik(J['ht'],at,J['ht']+v(.75,0,.65),D['dui'],D['ong'])
+    ap,at=v(p[29] if len(p)>29 else -.15,.10+p[23],p[22]),v(p[30] if len(p)>29 else .12,.10+p[25],p[24]);gp_,gt_=(J['hp']+fh+v(0,.3,0),J['ht']+fh+v(0,.3,0)) if len(p)>29 else (J['hp']+v(-.12,0,1),J['ht']+v(.75,0,.65));J['gp'],J['ap']=ik(J['hp'],ap,gp_,D['dui'],D['ong']);J['gt'],J['at']=ik(J['ht'],at,gt_,D['dui'],D['ong'])
     for S,H_,G_,A_ in(('p','hp','gp','ap'),('t','ht','gt','at')):
         U=n1(J[G_]-J[H_]);V=n1(J[A_]-J[G_]);b['goi_'+S]=dg(math.acos(max(-1,min(1,U@V))));b['hang_gap_'+S]=dg(math.atan2(U@fh,-U[1]));b['hang_dang_'+S]=dg(math.asin(max(-1,min(1,(U@n1(r))*(1 if S=='p' else -1)))))
     return J,b,dict(ng=ng,hg=hg,dau=p[26],la=p[27],ra=p[28])
