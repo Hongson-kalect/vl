@@ -385,3 +385,5 @@ Gom từ các vòng sửa đòn chém xả chéo. Lỗi → vì sao → cách tr
 - (2026-12-31) Que đúng mà nhân vật xấu: lỗi ở bước dò kênh, không phải ở que. Luôn đo lệch hướng xương giữa que và nhân vật (`ep_mau/bo/so_que.js`) và chồng que lên ảnh trước khi gửi; giữa quá 10 độ là ghép hỏng.
 - (2026-12-31) Độ xoắn tay phải tính từ giải phẫu: mặt phẳng gập khuỷu quyết định xoắn bắp tay, cẳng tay chỉ sấp ngửa trong tầm. Đừng lấy góc của bộ xương khác rồi bẻ theo hướng que. Kiểm cả khuỷu của QUE ở khung giữa mốc, không chỉ ở mốc.
 - (2026-12-31) Giới hạn góc không bắt được khung hỏng nằm giữa mốc (khuỷu 133 độ vẫn trong tầm 140). Phải soát thêm độ đổi mỗi khung và cú vọt ra rồi quay lại: `ep_mau/bo/soat_delta.py`, chạy trên que trước khi ghép.
+- (2026-12-31) Tay nối bằng góc khớp giữa các mốc, chân nối bằng vị trí bàn chân. Nối vị trí bàn tay thì khuỷu vọt khi tay lướt sát vai.
+- (2026-12-31) Gối chùng là do hông đặt thấp ở mốc: chân đạp phải duỗi (gập khoảng 25), chạm đất gập 35 đến 45 rồi mới nhún. Số đo đổi mượt không bắt được lỗi này, phải xem góc gối ở lúc đạp và lúc chạm.

@@ -23,3 +23,8 @@ Kết quả kd_bo_rap nam: vượt tầm nhiều nhất 12 độ, kiếm lệch 
 ## Soát delta góc (2026-12-31)
 `python ep_mau/bo/soat_delta.py <ra>/nom.json [<ra>/nam_sq3.json]`: ba phép TẦM (vượt giới hạn), NHANH (đổi quá nhiều một khung), GAI (vọt ra rồi quay lại trong 8 khung). Ngưỡng tạm. Chạy trên QUE trước khi ghép, rồi trên bản đã ghép. kd_bo_rap: que 108 chỗ báo, bản ghép 21, còn lại ở tay phải khung 11 đến 20 và 45 đến 47.
 Hạ tay sau: `doiTrai` trong nom.json `{tu:[38,50],ve:[72,84],den:[.1,-.32,-.33]}` (cổ tay trái so với vai, hướng thế giới).
+## Nối tay bằng góc khớp, sửa gối (2026-12-31, cách đang dùng)
+`tayMoc` trong `goc_que.js` (chạy `DOAN=4 TEN=_sq4`): chọn dáng tay hợp khớp ở từng MỐC, rồi nối góc vai, gập khuỷu, sấp ngửa, cổ tay; khung nào cũng kẹp trong tầm; mốc nào ép tay vọt thì tự bỏ (kd_bo_rap: phải 13, 17, 42; trái 7, 10; muốn giữ thì ghi khung vào `giu`). Chân vẫn nối vị trí bàn chân.
+nom.json cần thêm `moc` (khung các mốc = t*60), `giu`, `doiTrai`.
+Gối: ghi `GOI` (mốc: chân trụ, góc gập muốn có) trong `mau/<id>.py` rồi chạy `python nang_hong.py <id> <ra>`, máy tính độ nâng hông `NANG`.
+kd_bo_rap nam: soát delta 21 -> 5 chỗ báo, xương đổi nhanh nhất 75 -> 28 độ/khung; gối đạp 27, tiếp đất 36 đến 42. Kiếm lệch que tới 83 độ ở khung 15 vì đường vòng qua lưng do máy tự chọn. Chưa thử nữ, chưa vào kho.

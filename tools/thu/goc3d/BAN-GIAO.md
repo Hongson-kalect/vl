@@ -169,3 +169,4 @@ Dựng theo mẫu trước, đặt tên và ghi thẻ sau (`THE-DON.md`, Claude 
 - 2026-12-31: cách ghép que vào nhân vật kiểu mới (`goc_que.js` + Kimodo cho độ xoắn), mới thử trên kd_bo_rap nam, chờ người dùng duyệt; xem cuối `kimodo/DOC.md`.
 - 2026-12-31: ghép que vào nhân vật dùng `tayKhop` (giải phẫu, bỏ Kimodo cho tay), đã gửi video lần 2 của kd_bo_rap, chờ duyệt; xem cuối `kimodo/DOC.md`.
 - 2026-12-31: kd_bo_rap đã hạ tay sau lúc bổ (video lần 3, chờ duyệt); thêm `ep_mau/bo/soat_delta.py`, bắt buộc chạy trên que trước khi ghép.
+- 2026-12-31: kd_bo_rap nối tay bằng góc khớp (`tayMoc`) và sửa gối (`nang_hong.py`), video lần 4 chờ duyệt. Bảng mốc đã đổi, kho động tác CHƯA cập nhật.

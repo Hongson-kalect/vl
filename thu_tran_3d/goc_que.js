@@ -44,7 +44,7 @@ export function muotTay(tho, nguc, sg = 1.3) {
 /* Tay theo giải phẫu (không cần Kimodo). Giữ vị trí bàn tay của que (tính từ vai), tìm lại HƯỚNG KHUỶU và CÁCH NẮM cho cả đòn bằng quy hoạch động:
    khuỷu là bản lề nên mặt phẳng gập quyết định độ xoắn bắp tay (xoay trong/ngoài có tầm), cẳng tay chỉ sấp ngửa trong tầm, cổ tay bẻ có tầm, góc đổi chậm nhất.
    K: khung que, nguc: góc xoay ngực từng khung, kiem: hướng lưỡi ở dáng nghỉ. Trả { tho, bao } */
-export function tayKhop(K, nguc, R0, P0, kiem, { sap = 75, be = 55, muotTrai = 2.5, muotPhai = 1.1, doiTrai = null } = {}) {
+export function tayKhop(K, nguc, R0, P0, kiem, { sap = 75, be = 55, muotTrai = 2.5, muotPhai = 1.1, doiTrai = null, dt = null } = {}) {
   const N = K.length, tho = K.map(() => ({})), bao = {}, v3 = (x, y, z) => new THREE.Vector3(x, y, z), khung = (a, b) => { const x = a.clone().normalize(), z = b.clone().addScaledVector(x, -b.dot(x)).normalize(); return Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, z.clone().cross(x), z)); };
   const nn = nguc.map(q => q.clone().invert()), qua = (x, g, r) => (Math.max(0, x - g) / r) ** 2;
   for (const [s, c] of [['Right', 'p'], ['Left', 't']]) {
@@ -52,8 +52,8 @@ export function tayKhop(K, nguc, R0, P0, kiem, { sap = 75, be = 55, muotTrai = 2
     const l1 = hg2(K[0].J['v' + c], K[0].J['k' + c]), l2 = hg2(K[0].J['k' + c], K[0].J['c' + c]);
     let w = K.map((k, i) => v3(...k.J['c' + c]).sub(v3(...k.J['v' + c])).applyQuaternion(nn[i]));   // cổ tay so với vai, trong khung ngực
     // doiTrai: { tu: [bắt đầu, xong], ve: [bắt đầu, xong], den: [x, y, z] }: đưa cổ tay trái tới chỗ den so với vai (hướng thế giới) trong đoạn đó
-    if (!ph && doiTrai) { const m = (i, [a, b]) => { const t = Math.max(0, Math.min(1, (i - a) / (b - a))); return t * t * (3 - 2 * t); }; w = w.map((x, i) => x.clone().lerp(v3(...doiTrai.den).applyQuaternion(nn[i]), m(i, doiTrai.tu) * (1 - m(i, doiTrai.ve)))); }
-    { const sg = ph ? muotPhai : muotTrai; w = w.map((_, i) => { const t = v3(0, 0, 0); let m = 0; for (let j = Math.max(0, i - 7); j <= Math.min(N - 1, i + 7); j++) { const g = Math.exp(-((i - j) ** 2) / (2 * sg ** 2)); t.addScaledVector(w[j], g); m += g; } return t.multiplyScalar(1 / m); }); }
+    if (!ph && doiTrai) { const m = (i, [a, b]) => { const t = Math.max(0, Math.min(1, ((dt ? dt[i] : i) - a) / (b - a))); return t * t * (3 - 2 * t); }; w = w.map((x, i) => x.clone().lerp(v3(...doiTrai.den).applyQuaternion(nn[i]), m(i, doiTrai.tu) * (1 - m(i, doiTrai.ve)))); }
+    if (!dt) { const sg = ph ? muotPhai : muotTrai; w = w.map((_, i) => { const t = v3(0, 0, 0); let m = 0; for (let j = Math.max(0, i - 7); j <= Math.min(N - 1, i + 7); j++) { const g = Math.exp(-((i - j) ** 2) / (2 * sg ** 2)); t.addScaledVector(w[j], g); m += g; } return t.multiplyScalar(1 / m); }); }
     const A = 36, M = ph ? 36 : 1, GIU = 260, O = K.map((k, i) => {
       const D = Math.max(Math.abs(l1 - l2) + .02, Math.min(w[i].length(), (l1 + l2) * .999)), d = w[i].clone().normalize(), x = (l1 * l1 + D * D - l2 * l2) / (2 * l1 * D), y = Math.sqrt(Math.max(0, 1 - x * x)), uq = hg(k.J['v' + c], k.J['k' + c]).applyQuaternion(nn[i]);
       const e1 = v3(0, 0, -1).addScaledVector(d, d.z).normalize(), e2 = d.clone().cross(e1), W = d.clone().multiplyScalar(D), m = ph ? hg(k.J.tp, k.J.mui).applyQuaternion(nn[i]) : null, q0 = ph ? Q().setFromUnitVectors(kiem, m) : null, L = [];
@@ -69,13 +69,36 @@ export function tayKhop(K, nguc, R0, P0, kiem, { sap = 75, be = 55, muotTrai = 2
       return L.sort((p, q) => p.c - q.c).slice(0, GIU);
     });
     const kc = (p, q) => 8 * (1 - Math.min(1, Math.abs(p.dot(q)))) / RAD / RAD; let F = O[0].map(x => x.c); const lui = [];
-    for (let i = 1; i < N; i++) { const G = [], L = []; for (const x of O[i]) { let t = 1e9, k = 0; O[i - 1].forEach((y, j) => { const z = F[j] + kc(x.qU, y.qU) / 200 + kc(x.qH, y.qH) / 500 + ((x.sp - y.sp) / 14) ** 2; if (z < t) { t = z; k = j; } }); G.push(t + x.c); L.push(k); } F = G; lui.push(L); }
-    let j = F.indexOf(Math.min(...F)); const B = bao[s] = { xoay: [], sap: [], be: [], gap: [], cao: [] };
+    for (let i = 1; i < N; i++) { const dd = dt ? dt[i] - dt[i - 1] : 1, G = [], L = []; for (const x of O[i]) { let t = 1e9, k = 0; O[i - 1].forEach((y, j) => { const z = F[j] + (kc(x.qU, y.qU) / 200 + kc(x.qH, y.qH) / 500 + ((x.sp - y.sp) / 14) ** 2) / dd; if (z < t) { t = z; k = j; } }); G.push(t + x.c); L.push(k); } F = G; lui.push(L); }
+    let j = F.indexOf(Math.min(...F)); const B = bao[s] = { xoay: [], sap: [], be: [], gap: [], cao: [], khop: [] };
     for (let i = N - 1; i >= 0; i--) { const x = O[i][j], n = nguc[i], r = Q().setFromAxisAngle(v0, x.sp * RAD); if (x.bb > 60) { const t = t0.clone().applyQuaternion(x.qH), v = v0.clone().applyQuaternion(x.qV); x.qH = Q().slerp(Q().setFromUnitVectors(t, v), 1 - 60 / x.bb).multiply(x.qH); x.bb = 60; } /* cổ tay kịch tầm thì lưỡi kiếm chịu lệch */ tho[i][s + 'Arm'] = n.clone().multiply(x.qU).multiply(R0[s + 'Arm']); tho[i][s + 'ForeArm'] = n.clone().multiply(x.qV).multiply(r).multiply(R0[s + 'ForeArm']); tho[i][s + 'Hand'] = n.clone().multiply(x.qH).multiply(R0[s + 'Hand']);
-      B.xoay[i] = Math.round(x.xoay); B.sap[i] = Math.round(x.sp); B.be[i] = Math.round(x.bb); B.gap[i] = Math.round(x.gap); B.cao[i] = Math.round(x.cao); if (i) j = lui[i - 1][j]; }
+      B.xoay[i] = Math.round(x.xoay); B.sap[i] = Math.round(x.sp); B.be[i] = Math.round(x.bb); B.gap[i] = Math.round(x.gap); B.cao[i] = Math.round(x.cao); B.khop[i] = { qU: x.qU.clone(), gap: x.gap, sp: x.sp, qC: x.qV.clone().multiply(r).invert().multiply(x.qH) }; if (i) j = lui[i - 1][j]; }
   }
   return { tho, bao };
 }
 const hg2 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 /* dùng góc tay tính sẵn: kho[i] = { RightArm: q, ... } */
 export function datTay(r, kho) { r.xuong = (B, DAT) => { for (const s of ['Right', 'Left']) for (const b of ['Arm', 'ForeArm', 'Hand']) DAT(B[s + b], kho[s + b]); }; return r; }
+
+/* Nối tay bằng GÓC KHỚP giữa các mốc (không nối vị trí bàn tay): vai (góc xoay so với ngực), gập khuỷu, sấp ngửa, cổ tay; đường cong không vọt quá mốc, khung nào cũng kẹp trong tầm.
+   moc: số khung của các mốc. bo: mốc bỏ cho từng tay, null = tự bỏ mốc ép tay vọt. Trả { tho, bao, bo } */
+export function tayMoc(K, moc, nguc, R0, P0, kiem, opt = {}) {
+  const N = K.length, sap = 85, be = 60, g1 = tayKhop(moc.map(i => K[i]), moc.map(i => nguc[i]), R0, P0, kiem, { ...opt, dt: moc }), tho = K.map(() => ({})), bao = {}, bo = {}, v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const cong = (T, Y) => { const n = T.length, d = Y.slice(1).map((y, i) => (y - Y[i]) / (T[i + 1] - T[i])), m = Y.map((_, i) => i === 0 || i === n - 1 || d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i])); return t => { let i = 0; while (i < n - 2 && t > T[i + 1]) i++; const h = T[i + 1] - T[i], u = Math.max(0, Math.min(1, (t - T[i]) / h)); return Y[i] * (1 + 2 * u) * (1 - u) ** 2 + h * m[i] * u * (1 - u) ** 2 + Y[i + 1] * u * u * (3 - 2 * u) + h * m[i + 1] * u * u * (u - 1); }; };
+  const congQ = (T, Y) => { const A = Y.map(q => q.toArray()); for (let i = 1; i < A.length; i++) if (A[i].reduce((s, x, k) => s + x * A[i - 1][k], 0) < 0) A[i] = A[i].map(x => -x); const f = [0, 1, 2, 3].map(k => cong(T, A.map(a => a[k]))); return t => new THREE.Quaternion(...f.map(g => g(t))).normalize(); };
+  for (const s of ['Right', 'Left']) {
+    const ng = s === 'Right' ? -1 : 1, d0 = (a, b) => P0[s + b].clone().sub(P0[s + a]).normalize(), u0 = d0('Arm', 'ForeArm'), v0 = d0('ForeArm', 'Hand'), t0 = d0('Hand', 'HandMiddle1'), h0 = u0.clone().cross(v0).normalize(), gap0 = u0.angleTo(v0) / RAD, X = g1.bao[s].khop;
+    const dung = giu => { const T = giu.map(i => moc[i]), L = giu.map(i => X[i]), fU = congQ(T, L.map(x => x.qU)), fC = congQ(T, L.map(x => x.qC)), fg = cong(T, L.map(x => x.gap)), fs = cong(T, L.map(x => x.sp));
+      return K.map((_, i) => { const qU = fU(i), gap = Math.max(4, Math.min(140, fg(i))), sp = Math.max(-sap, Math.min(sap, fs(i))); let u = u0.clone().applyQuaternion(qU), h = h0.clone().applyQuaternion(qU);
+        const ch = v3(-1, 0, 0).applyQuaternion(Q().setFromUnitVectors(v3(0, -1, 0), u)), xo = () => Math.atan2(ch.clone().cross(h).dot(u), ch.dot(h)) / RAD * -ng; let xoay = xo(); const du = (xoay - Math.max(-80, Math.min(45, xoay))) * Math.max(0, Math.min(1, (.6 - u.y) / .4)); if (Math.abs(du) > .1) { qU.premultiply(Q().setFromAxisAngle(u, du * ng * RAD)); xoay -= du; }
+        const qV = qU.clone().multiply(Q().setFromAxisAngle(h0, (gap - gap0) * RAD)).multiply(Q().setFromAxisAngle(v0, sp * RAD)), qC = fC(i), t = t0.clone().applyQuaternion(qC), b = t.angleTo(v0) / RAD; if (b > be) qC.premultiply(Q().slerp(Q().setFromUnitVectors(t, v0), 1 - be / b));
+        return { qU, qV, qH: qV.clone().multiply(qC), gap, sp, xoay, be: Math.min(b, be), cao: Math.asin(Math.max(-1, Math.min(1, u.y))) / RAD }; }); };
+    // điểm xấu: xương đổi nhanh quá 22 độ một khung, và đổi chiều gắt
+    const goc = (a, b) => 2 * Math.acos(Math.min(1, Math.abs(a.dot(b)))) / RAD, xau = F => { let t = 0; for (let i = 1; i < N; i++) for (const k of ['qU', 'qV', 'qH']) { const a = goc(F[i][k], F[i - 1][k]); t += Math.max(0, a - 22) ** 2 / 40; if (i > 1) { const q = F[i][k].clone().multiply(F[i - 1][k].clone().invert()), p = F[i - 1][k].clone().multiply(F[i - 2][k].clone().invert()); t += Math.max(0, goc(q, p) - 9) ** 2 / 40; } } return t; };
+    let giu = moc.map((_, i) => i), F = dung(giu), d = xau(F); bo[s] = []; const d_ = d;
+    if (opt.bo) { giu = giu.filter(i => !opt.bo[s].includes(moc[i])); F = dung(giu); bo[s] = opt.bo[s]; }
+    else for (let lan = 0; lan < 6; lan++) { let t = null; for (const i of giu.slice(1, -1)) { if (opt.giu?.includes(moc[i])) continue; const g = giu.filter(j => j !== i), f = dung(g), e = xau(f) + (goc(f[moc[i]].qU, X[i].qU) / 25) ** 2 + (goc(f[moc[i]].qH, X[i].qU.clone().multiply(X[i].qU.clone().invert()).multiply(F[moc[i]].qH)) / 40) ** 2; if (!t || e < t.e) t = { e, i, g, f }; } if (!t || t.e > d - 2) break; giu = t.g; F = t.f; d = xau(F); bo[s].push(moc[t.i]); }
+    const B = bao[s] = { xoay: [], sap: [], be: [], gap: [], cao: [], diem: [Math.round(d_), Math.round(d)] }; F.forEach((x, i) => { const n = nguc[i]; for (const [b, q] of [['Arm', x.qU], ['ForeArm', x.qV], ['Hand', x.qH]]) tho[i][s + b] = n.clone().multiply(q).multiply(R0[s + b]); B.xoay[i] = Math.round(x.xoay); B.sap[i] = Math.round(x.sp); B.be[i] = Math.round(x.be); B.gap[i] = Math.round(x.gap); B.cao[i] = Math.round(x.cao); });
+  }
+  return { tho, bao, bo };
+}
