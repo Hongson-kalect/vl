@@ -1837,3 +1837,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - 2026-12-31: Đòn bám mẫu thứ tư `kd_xoay_chem` (KIEM06 xoay người chém ngang, 1,70 s): dựng xong theo dáng que đã duyệt, chờ người dùng xem; bàn nắn: góc nhìn bám theo người; bộ ép nhận đòn quay trọn vòng.
 - 2026-12-31: `kd_xoay_chem` người dùng duyệt; dáng que KIEM02 (bổ xuống rồi quét ngang hai nhát, mười dáng) chờ duyệt.
 - 2026-12-31: dựng `kd_bo_quet` (KIEM02, bổ xuống rồi quét ngang hai nhát) + ba nhát lẻ tự sinh từ chỗ cắt; đo khớp nam nữ đạt, 144 động tác không lỗi; chờ người dùng duyệt.
+- 2026-12-31: bàn nắn hết kẹt oan khi xoắn tay (thân đang quay, kiếm sát đất, tay gần thẳng) và báo «Chặn: …» khi kẹt thật; quét 168 lượt xoắn tay ở đòn bổ quét không còn kẹt.
