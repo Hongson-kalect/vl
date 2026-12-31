@@ -9,3 +9,10 @@ Cài ở `D:/AI/kimodo` (1,2 GB: `ma/` mã, `mau/` mô hình Kimodo-SOMA-RP-v1.2
 - Ghim 4 dáng: 16 bản không bản nào xoay người (chỉ xoay khoảng 10 độ); muốn xoay phải ghim dáng quay lưng (7 dáng: 14/16 bản xoay đủ vòng).
 - Ghim 10 dáng: gần bản hiện tại (lệch trung bình 9 cm) nhưng chân trượt 86 cm so với 23 cm, tức không hơn bản đã làm.
 - Không biết có kiếm; kiếm trong video lấy góc từ bản hiện tại. Chưa ép lên nhân vật, mới xem dạng que.
+## Ghép que vào nhân vật kiểu mới (2026-12-31)
+Lỗi cũ: `ep1.js` dịch que sang bảng kênh rồi dò gần đúng, nhân vật lệch que 15 đến 30 độ (có khung 155). Cách mới (`thu_tran_3d/goc_que.js`): hướng xương lấy thẳng từ que; độ xoắn hai tay lấy từ Kimodo; gối, bàn chân tự xoay nhẹ quanh trục cho hết xoắn.
+1. `python ep_mau/bo/nom1.py <id> <ra>` ra `nom.json`.
+2. `D:/AI/A/ComfyUI/venv/Scripts/python.exe D:/AI/kimodo/tu_que.py <ra>/nom.json <ra>/km.json` (que -> Kimodo -> góc xoay xương).
+3. Trong `ep_mau/bo`: `KM=<ra>/km.json DOAN=2 TEN=_sq2 node chay.mjs <ra> nam so_que.js <id>` (đo và ảnh chồng que; `DOAN=0` = bản đang có). Video: `vid_que.py`, chụp từng 16 khung (`video:[a,b]` trong nom.json), quá 40 khung một lượt thì trình duyệt ẩn treo.
+Kết quả kd_bo_rap (nam): tay lệch que giữa 1 độ (cũ 8 đến 18), đùi 7 đến 11 (cũ 26 đến 30); vượt tầm nhiều nhất 8 độ; xương quay nhiều nhất 52 độ/khung.
+Còn: hướng kiếm sai lúc xoay người (khung 10 đến 18) vì que đòi cổ tay bẻ tới 147 độ, phải sửa ở que; chưa thử nữ; chưa ghi vào kho động tác, bàn nắn chưa sửa được loại này.

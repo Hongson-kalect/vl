@@ -130,6 +130,7 @@ export async function napNV({ ai = 'nam', ao = null, toc = null, x = 0, than: te
         if (T.bd) { banDat(s, T.bd, T.bcai); ngon(s, r.na[s]); return; }
         ban(s, van, -sg * (T.gap || 0), sg * ((r.vay?.[s] || 0) * RAD + (T.ngh || 0))); ngon(s, r.na[s]); };
       for (const s of SS) { tayDat(s); if (r.dat) for (let i = 0; i < 3; i++) { const y = thapNhat(n => n.startsWith(s + 'Hand')); if (y > -.003) break; nangTay[s] += .001 - y; tayDat(s); } }
+      r.xuong?.(B, DAT, R0, P0);   // ghép thẳng từ que + Kimodo (goc_que.js): ghi đè góc xoay hai tay, có độ xoắn
       if (nv.kiem?.visible && !r.tk) namKiem('Right'); if (nv.kiem?.visible && !r.tk && VK[r.vk]?.doi) { namKiem('Left'); r.hai = 0; }
       // vũ khí cán (thương, côn, chùy): r.can = { w, P: chỗ tay phải, G: chỗ tay trái, tr: đốc tới tay trái (m), wl: tay trái có bám không }, P G tính từ hông, đơn vị chiều dài chân, hướng thế giới. Cán đi qua hai tay nên hai tay gần nhau là cán trượt qua tay phải
       let canTrai = 0; if (r.can?.w > .001 && nv.kiem) { const C = r.can, w = C.w, c = CO.Right, L = CO.Left, k = nv.kiem, W_ = VK[r.vk]?.can ? VK[r.vk] : VK.thuong, H = dat(r.hong).add(V3(0, nen_, 0)), P = C.P.clone().multiplyScalar(daiChan).add(H), G = C.G.clone().multiplyScalar(daiChan).add(H), O = () => { g.updateMatrixWorld(true); k.updateWorldMatrix(true, false); return k.localToWorld(V3()); }, O0 = O(), K0 = k.localToWorld(V3(0, 1, 0)).sub(O0).normalize();

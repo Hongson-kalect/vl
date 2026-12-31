@@ -1,0 +1,37 @@
+# Que (nom.json) -> Kimodo -> góc xoay xương có độ xoắn. python tu_que.py <nom.json> <ra.json> [khung ghim cách nhau]
+import sys,json;sys.argv,A_=[sys.argv[0]],sys.argv
+from dung import *
+from kimodo.skeleton import SOMASkeleton77
+M=json.load(open(A_[1],encoding='utf-8'));K=M['k'];cach=int(A_[3]) if len(A_)>3 else 0;s=.854
+def diem(k):
+    J={a:np.array(b,float) for a,b in k['J'].items()};v=n1(J['cp']-J['kp']);m=n1(J['mui']-J['tp']);lg=n1(v-m*(v@m)*.6);vt=n1(J['ct']-J['kt']);o=dict(hong=J['hong'],lung=(J['hong']+J['co'])/2,co=J['co'],dau=J['dau'])
+    for S,c in(('R','p'),('L','t')):
+        o['vai'+S],o['khuyu'+S],o['tay'+S]=J['v'+c],J['k'+c],J['c'+c];o['ha'+S],o['goi'+S],o['chan'+S]=J['h'+c],J['g'+c],J['a'+c]
+        y=np.radians(k['ra' if S=='R' else 'la']);h=max(0,J['a'+c][1]-.1);p=np.arcsin(min(.95,h/.16+.35));o['ngan'+S]=J['a'+c]+np.array([np.sin(y)*np.cos(p),-np.sin(p),np.cos(y)*np.cos(p)])*.15
+    o['longR']=J['cp']+lg*.1;o['longL']=J['ct']+vt*.1;return o,lg,m
+A=[];
+for k in K:
+    o,lg,m_=diem(k);a=soma(o,s);a[I['RightHandThumbEnd']]=a[I['RightHand']]+lg*.10+m_*.07;A.append(a)
+A=np.stack(A);A[:,:,1]+=.02-A[:,[I['LeftToeBase'],I['RightToeBase']],1].min();goc=A[0,0]*[1,0,1];A-=goc
+BO.remove(I['RightHandThumbEnd'])
+vt=np.linalg.norm(np.diff(A[:,[I['RightHand'],I['LeftHand'],0,I['LeftFoot'],I['RightFoot']]],axis=0),axis=2).max(1)*60;vt=np.convolve(np.pad(vt,3,'edge'),np.ones(7)/7,'valid');g=np.maximum(1,vt/2.2);G=np.concatenate([[0],np.cumsum(g)])/2;N=int(round(G[-1]))+1
+n77=[n for n,_ in SOMASkeleton77().bone_order_names_with_parents];ix=[n77.index(n) for n in TEN];co=[j for j in range(30) if j not in BO];tot=None
+moc=sorted({min(len(K)-1,round(k['t']*60)) for k in json.load(open(f"D:/Code/Game/tools/thu/goc3d/ep_mau/bo/mau/{M['M']['id']}.json",encoding='utf-8'))['k']}|{0,len(K)-1})
+# bo moc sat nhau (duoi 3 khung dung)
+ds=[moc[0]]
+for a in moc[1:]:
+    if G[a]-G[ds[-1]]>=3:ds.append(a)
+ds[-1]=len(K)-1
+print('khung dung',N,'moc',ds)
+f=torch.tensor([int(round(G[a])) for a in ds],device='cuda');P=torch.tensor(A[ds],dtype=torch.float32,device='cuda');c=Ghim(sk,f,P,torch.eye(3,device='cuda').expand(len(ds),30,3,3).clone())
+torch.manual_seed(1);o=m(['']*8,[N]*8,num_denoising_steps=100,constraint_lst=[c],cfg_weight=[0.,3.],return_numpy=True,progress_bar=lambda x,*a,**k:x)
+X=o['posed_joints'];R=o['global_rot_mats']
+if X.shape[2]!=30:X=X[:,:,ix];R=R[:,:,ix]
+from scipy.spatial.transform import Rotation as Ro,Slerp
+def nen(b):
+    x=np.stack([np.stack([np.interp(G,np.arange(N),X[b][:,j,c]) for c in range(3)],1) for j in range(30)],1);q=np.stack([Slerp(np.arange(N),Ro.from_matrix(R[b][:,j]))(np.clip(G,0,N-1)).as_quat() for j in range(30)],1);return x,q
+L=[]
+for b in range(8):
+    x,q=nen(b);e=np.linalg.norm(x-A,axis=2)[:,co]*100;j=max(np.degrees((Ro.from_quat(q[1:,I[k]])*Ro.from_quat(q[:-1,I[k]]).inv()).magnitude()).max() for k in('RightForeArm','RightArm','LeftForeArm','LeftArm'));L.append((e.mean()+j*.1,b,round(e.mean(),1),round(e[ds].mean(),1),round(j)))
+L.sort();print('ban, lech ca don cm, o moc, tay quay nhanh nhat do/khung',[l[1:] for l in L]);x,q=nen(L[0][1])
+json.dump(dict(ten=TEN,q=np.round(q,5).tolist(),x=np.round((x+goc)/s,4).tolist(),nghi=RP.tolist()),open(A_[2],'w'))
