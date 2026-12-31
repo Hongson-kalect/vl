@@ -1850,3 +1850,4 @@ Giai đoạn một của 19 đã duyệt. t148 -> giai_doan_1.json + 20-giai-doa
 - [x] 2026-12-31 Bổ rạp: nối tay bằng góc khớp có giới hạn, sửa gối chùng lúc đạp và tiếp đất (bản nam, chưa vào kho).
 - [x] 2026-12-31 Dựng KIEM14 bổ chéo rồi quét ngang ngược về, hai tay cầm kiếm (bản nam, chưa vào kho); công cụ quay video kèm mẫu, đếm token.
 - [x] 2026-12-31 Thử mink (bộ giải khớp có giới hạn và tránh va chạm) ghép lại hai tay KIEM14, có video so với bản trước; chờ chọn.
+- [x] 2026-12-31 Dựng KIEM08 giấu kiếm bên hông rồi lao đâm thẳng, ghép tay bằng mink (bản nam, chưa vào kho).

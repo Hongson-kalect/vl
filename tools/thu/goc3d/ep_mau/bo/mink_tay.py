@@ -62,6 +62,8 @@ def do(tho, ten, thatK=False):   # thatK: lấy hướng lưỡi đo trên nhân
         r, l = o['Right'], o['Left']; G['kiem'].append(np.degrees(np.arccos(np.clip(r[3] @ dc['m'], -1, 1))))
         if W2[i] > .99: G['chuoi'].append(100 * np.linalg.norm(r[2] - r[3] * LUI - l[2])); G['truc'].append(np.degrees(np.arccos(np.clip(r[3] @ l[3], -1, 1))))
         C = canh(i)
+        z = (.053 - doan(r[2] + r[3] * .12, r[2] + r[3] * DK, dc['Left']['vai'], l[0])) * 100
+        if z > 1: cham.setdefault('kiếm vào bắp tay trái', []).append((round(z, 1), i))
         for tn, a, b, rr, bo in (('cẳng tay phải', r[0], r[1], .038, ()), ('cẳng tay trái', l[0], l[1], .038, ()), ('kiếm', r[2] + r[3] * .12, r[2] + r[3] * DK, .008, ())):
             for cn, cr in CAN:
                 z = (rr + cr - doan(a, b, *C[cn])) * 100
@@ -88,7 +90,7 @@ def tay(s):
     f = nv(x['cai'] - A([0, 1, 0]) * x['cai'][1]); n = np.cross(f, A([0, -1, 0])); q = Ro.from_matrix(khung(x['kiem'], x['t'])).as_quat()[[3, 0, 1, 2]]
     ki = f'<geom name="kiem" type="capsule" size=".008" fromto="{v(x["nam"] + x["kiem"] * .12)} {v(x["nam"] + x["kiem"] * DK)}"/>' if s == 'Right' else ''
     return f'''<body name="{s}vai" mocap="false" pos="0 0 0"><joint name="{s}tx" type="slide" axis="1 0 0"/><joint name="{s}ty" type="slide" axis="0 1 0"/><joint name="{s}tz" type="slide" axis="0 0 1"/><geom size=".01" contype="0" conaffinity="0"/>
-<body name="{s}Arm">{J}<geom type="capsule" size=".045" fromto="0 -.05 0 0 {-x['l1'] + .03} 0"/>
+<body name="{s}Arm">{J}<geom name="{s}bap" type="capsule" size=".045" fromto="0 -.05 0 0 {-x['l1'] + .03} 0"/>
 <body name="{s}ForeArm" pos="0 {-x['l1']} 0"><joint name="{s}khuyu" axis="-1 0 0" range="{r(*GH['khuyu'])}"/><joint name="{s}sap" axis="0 1 0" range="{r(*GH['sap'])}"/><geom name="{s}cang" type="capsule" size=".038" fromto="0 -.03 0 0 {-x['l2']} 0"/>
 <body name="{s}Hand" pos="0 {-x['l2']} 0"><joint name="{s}be" axis="{v(f)}" range="{r(*GH['be'])}"/><joint name="{s}lech" axis="{v(n)}" range="{r(*GH['lech'])}"/><geom size=".03" contype="0" conaffinity="0"/>{ki}<site name="{s}nam" pos="{v(x['nam'])}" quat="{v(q)}"/>{f'<site name="chuoi" pos="{v(x["nam"] - x["kiem"] * LUI)}" quat="{v(q)}"/>' if s == 'Right' else ''}</body></body></body></body>'''.replace(' mocap="false"', '')
 C0 = canh(0); vc = ''
@@ -97,7 +99,7 @@ for t, r_ in CAN:
 XML = f'<mujoco><compiler angle="degree"/><option gravity="0 0 0"/><worldbody>{vc}{tay("Right")}{tay("Left")}</worldbody></mujoco>'
 m = mujoco.MjModel.from_xml_string(XML); cf = mink.Configuration(m); jn = [m.joint(i).name for i in range(m.njnt)]; qa = {n: m.jnt_qposadr[i] for i, n in enumerate(jn)}
 CON = 12; vmax = {n: [np.radians(float(__import__("os").environ.get("VM", 30)) if n[-3:] in ('gap', 'ang', 'oay', 'uyu') else 38) * CON * 60 / CON] for n in jn if n[-2:] not in ('tx', 'ty', 'tz')}   # tối đa 25 độ/khung (vai, khuỷu), 32 (cẳng, cổ tay)
-CAP = [(['Rightcang'], [c for c, _ in CAN]), (['Leftcang'], [c for c, _ in CAN]), (['kiem'], ['dau', 'bung_t', 'bung_p', 'hong_t', 'hong_p', 'dui_t', 'dui_p', 'Leftcang'])]
+CAP = [(['Rightcang'], [c for c, _ in CAN]), (['Leftcang'], [c for c, _ in CAN]), (['kiem'], ['dau', 'bung_t', 'bung_p', 'hong_t', 'hong_p', 'dui_t', 'dui_p', 'nguc_t', 'nguc_p', 'Leftcang', 'Leftbap'])]
 lim = [mink.ConfigurationLimit(m), mink.CollisionAvoidanceLimit(m, CAP, gain=.5, minimum_distance_from_collisions=.004, collision_detection_distance=.12, bound_relaxation=-.002)]; vl = mink.VelocityLimit(m, vmax)
 FT = lambda f, ty, p, o=0.: mink.FrameTask(f, ty, position_cost=p, orientation_cost=o, lm_damping=1e-4)
 tc = {s: FT(s + 'Hand', 'body', 1.) for s in S}; tk = {s: FT(s + 'ForeArm', 'body', 1.) for s in S}; al = mink.AxisAlignTask('Rightnam', 'site', axis=(1, 0, 0), cost=1.); rel = mink.RelativeFrameTask('Leftnam', 'site', 'chuoi', 'site', position_cost=8., orientation_cost=[0., .35, .35], lm_damping=1e-4)
@@ -123,7 +125,7 @@ def buoc(t, tdo, dt, co_than=True):   # t: khung lẻ
     except mink.NoSolutionFound: hong.append(round(t, 1)); V = mink.solve_ik(cf, T, dt, 'daqp', damping=1e-3, limits=lim[:1])
     cf.integrate_inplace(V, dt)
 khoa = mink.DofFreezingTask(m, dof_indices=[m.joint(n).dofadr[0] for n in jn if n[-2:] in ('tx', 'ty', 'tz')]); hong = []
-KH_ = [n for n in jn if n[-2:] not in ('tx', 'ty', 'tz')]; IQ = [qa[n] for n in KH_]; import os; NAMT = float(os.environ.get('NT', .06)); rng = np.random.default_rng(1); import time
+KH_ = [n for n in jn if n[-2:] not in ('tx', 'ty', 'tz')]; IQ = [qa[n] for n in KH_]; import os; NAMT = float(os.environ.get('NT') or (NOM.get('traiTheo') or {}).get('chat', .06)); rng = np.random.default_rng(1); import time
 def cham():
     e = 0; ft = np.zeros(6)
     for a, b in CAP:

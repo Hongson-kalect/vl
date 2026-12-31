@@ -5,8 +5,8 @@ ID,R,T,F=sys.argv[1:5];M=json.load(open(f'mau/{ID}.json',encoding='utf-8'));D=js
 S=[]
 for f,(a,b) in MJ['tam'].items():
     im=Image.open(f'{T}/{f}').convert('RGB');w,h=MJ['o']
-    for i in range(12):x,y=i%4*w,i//4*h;S.append((a+i*b,im.crop((round(x),round(y),round(x+w)-2,round(y+h)-1))))
-I={(v,p):Image.open(f'{R}/p{p}/nam_{v}4.jpg').convert('RGB') for v in 'ab' for p in range((len(K)+15)//16)};R2=sys.argv[5] if len(sys.argv)>5 else None;COT=3 if R2 else 2
+    for i in range(12):x,y=i%4*w,i//4*h;S.append((a+i*b,im.crop((round(x),round(y),round(x+w)-MJ.get('mep',2),round(y+h)-1))))
+I={(v,p):Image.open(f'{R}/p{p}/nam_{v}{5 if R.rstrip(chr(47)).endswith("mink") else 4}.jpg').convert('RGB') for v in 'ab' for p in range((len(K)+15)//16)};R2=sys.argv[5] if len(sys.argv)>5 else None;COT=3 if R2 else 2
 if R2:I.update({(v+'2',p):Image.open(f'{R2}/p{p}/nam_{v}5.jpg').convert('RGB') for v in 'ab' for p in range((len(K)+15)//16)})
 o=lambda v,i:I[v,i//16].crop((i%8*420,i%16//8*420+14,i%8*420+420,i%16//8*420+420)).resize((C,H))
 X=[('hong','co','#222'),('vt','vp','#222'),('ht','hp','#222'),('vt','kt','#2563b0'),('kt','ct','#2563b0'),('ht','gt','#2563b0'),('gt','at','#2563b0'),('hp','gp','#c0392b'),('gp','ap','#c0392b'),('vp','kp','#c0392b'),('kp','cp','#c0392b'),('tp','mui','#888')]

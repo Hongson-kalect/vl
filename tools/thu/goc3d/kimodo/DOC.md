@@ -37,3 +37,4 @@ Cài ở `D:/AI/mink/env` (mink 1.5.0, mujoco 4.2.0, daqp; 9,6 MB). Sau bước 
 Cách làm (`mink_tay.py`): thử nhiều dáng khởi đầu mỗi 3 khung, quy hoạch động chọn chuỗi liền cho cả đòn, rồi mink giải từng khung (xuôi và ngược, lấy giữa) với giới hạn góc, giới hạn tốc độ, tránh va đầu, ngực, bụng, đùi; cuối cùng làm mượt góc khớp và đưa tay trái về chuôi. Chỉ giải hai tay và kiếm, thân và chân vẫn như cũ. mink dùng một mình KHÔNG đủ: từng khung rẽ nhầm nhánh, đi xuôi và ngược ra hai dáng khác hẳn.
 `mink_tay.py do <xuat.json> <nom.json> <tên>`: đo tầm góc, lệch kiếm, trục nắm tay trái, giật, lún thân; dùng được cho mọi cách ghép DOAN>3.
 Chưa có: tránh kiếm chạm bắp tay trái, khối va chạm cho nữ (đang đo theo nam).
+Đã có tránh kiếm chạm bắp tay trái và ngực (2026-12-31). `traiTheo.chat`: tay trái nắm đúng trục chuôi chặt tới đâu (mặc định .06; .15 cho đòn đâm). Video riêng bản mink: truyền `<ra>/mink` làm thư mục ra của vid_mau.py.
