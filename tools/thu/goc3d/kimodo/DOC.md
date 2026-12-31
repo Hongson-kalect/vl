@@ -20,3 +20,6 @@ Còn: hướng kiếm sai lúc xoay người (khung 10 đến 18) vì que đòi 
 Người dùng chê độ xoắn và tay sau. Nguyên nhân: (1) lấy góc Kimodo rồi bẻ lại theo hướng que làm mặt phẳng gập khuỷu lệch khỏi trục bản lề; (2) dáng que sai khuỷu tay trái ở khung giữa mốc (khung 5 gập 133 độ, khung 15 khuỷu cao hơn vai). Ép Kimodo theo hướng nắm kiếm còn quay loạn hơn (101 đến 177 độ/khung).
 Cách đang dùng: `tayKhop` trong `goc_que.js`: giữ vị trí bàn tay của que, tìm hướng khuỷu + cách nắm cả đòn bằng quy hoạch động; khuỷu là bản lề, xoay vai -80..40, sấp ngửa 75, cổ tay chặn 60 (số tạm). Chạy `DOAN=3 TEN=_sq3 node chay.mjs <ra> nam so_que.js <id>`, không cần km.json.
 Kết quả kd_bo_rap nam: vượt tầm nhiều nhất 12 độ, kiếm lệch giữa 6. Còn: tay phải quay nhanh ở khung 13 đến 20 (nhất 69 độ/khung) vì que đưa kiếm từ sau lưng lên đầu trong 0,1 giây; chưa thử nữ; chưa ghi vào kho động tác.
+## Soát delta góc (2026-12-31)
+`python ep_mau/bo/soat_delta.py <ra>/nom.json [<ra>/nam_sq3.json]`: ba phép TẦM (vượt giới hạn), NHANH (đổi quá nhiều một khung), GAI (vọt ra rồi quay lại trong 8 khung). Ngưỡng tạm. Chạy trên QUE trước khi ghép, rồi trên bản đã ghép. kd_bo_rap: que 108 chỗ báo, bản ghép 21, còn lại ở tay phải khung 11 đến 20 và 45 đến 47.
+Hạ tay sau: `doiTrai` trong nom.json `{tu:[38,50],ve:[72,84],den:[.1,-.32,-.33]}` (cổ tay trái so với vai, hướng thế giới).

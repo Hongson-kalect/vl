@@ -168,3 +168,4 @@ Dựng theo mẫu trước, đặt tên và ghi thẻ sau (`THE-DON.md`, Claude 
 - 2026-12-31: thử Kimodo (AI dựng chuyển động từ dáng ghim) trên kd_bo_rap, xem `kimodo/DOC.md`. Hợp để phác nhanh đòn mới từ 4 đến 10 dáng, chưa hơn bản dựng tay; chờ người dùng quyết có dùng cho KIEM14 không.
 - 2026-12-31: cách ghép que vào nhân vật kiểu mới (`goc_que.js` + Kimodo cho độ xoắn), mới thử trên kd_bo_rap nam, chờ người dùng duyệt; xem cuối `kimodo/DOC.md`.
 - 2026-12-31: ghép que vào nhân vật dùng `tayKhop` (giải phẫu, bỏ Kimodo cho tay), đã gửi video lần 2 của kd_bo_rap, chờ duyệt; xem cuối `kimodo/DOC.md`.
+- 2026-12-31: kd_bo_rap đã hạ tay sau lúc bổ (video lần 3, chờ duyệt); thêm `ep_mau/bo/soat_delta.py`, bắt buộc chạy trên que trước khi ghép.

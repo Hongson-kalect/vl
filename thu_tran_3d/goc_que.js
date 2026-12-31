@@ -44,14 +44,16 @@ export function muotTay(tho, nguc, sg = 1.3) {
 /* Tay theo giải phẫu (không cần Kimodo). Giữ vị trí bàn tay của que (tính từ vai), tìm lại HƯỚNG KHUỶU và CÁCH NẮM cho cả đòn bằng quy hoạch động:
    khuỷu là bản lề nên mặt phẳng gập quyết định độ xoắn bắp tay (xoay trong/ngoài có tầm), cẳng tay chỉ sấp ngửa trong tầm, cổ tay bẻ có tầm, góc đổi chậm nhất.
    K: khung que, nguc: góc xoay ngực từng khung, kiem: hướng lưỡi ở dáng nghỉ. Trả { tho, bao } */
-export function tayKhop(K, nguc, R0, P0, kiem, { sap = 75, be = 55, muotTrai = 2.5 } = {}) {
+export function tayKhop(K, nguc, R0, P0, kiem, { sap = 75, be = 55, muotTrai = 2.5, muotPhai = 1.1, doiTrai = null } = {}) {
   const N = K.length, tho = K.map(() => ({})), bao = {}, v3 = (x, y, z) => new THREE.Vector3(x, y, z), khung = (a, b) => { const x = a.clone().normalize(), z = b.clone().addScaledVector(x, -b.dot(x)).normalize(); return Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, z.clone().cross(x), z)); };
   const nn = nguc.map(q => q.clone().invert()), qua = (x, g, r) => (Math.max(0, x - g) / r) ** 2;
   for (const [s, c] of [['Right', 'p'], ['Left', 't']]) {
     const ph = s === 'Right', ng = ph ? -1 : 1, d0 = (a, b) => P0[s + b].clone().sub(P0[s + a]).normalize(), u0 = d0('Arm', 'ForeArm'), v0 = d0('ForeArm', 'Hand'), t0 = d0('Hand', 'HandMiddle1'), h0 = u0.clone().cross(v0).normalize(), kU = khung(u0, h0).invert(), kV = khung(v0, h0).invert();
     const l1 = hg2(K[0].J['v' + c], K[0].J['k' + c]), l2 = hg2(K[0].J['k' + c], K[0].J['c' + c]);
     let w = K.map((k, i) => v3(...k.J['c' + c]).sub(v3(...k.J['v' + c])).applyQuaternion(nn[i]));   // cổ tay so với vai, trong khung ngực
-    if (!ph) w = w.map((_, i) => { const t = v3(0, 0, 0); let m = 0; for (let j = Math.max(0, i - 7); j <= Math.min(N - 1, i + 7); j++) { const g = Math.exp(-((i - j) ** 2) / (2 * muotTrai ** 2)); t.addScaledVector(w[j], g); m += g; } return t.multiplyScalar(1 / m); });
+    // doiTrai: { tu: [bắt đầu, xong], ve: [bắt đầu, xong], den: [x, y, z] }: đưa cổ tay trái tới chỗ den so với vai (hướng thế giới) trong đoạn đó
+    if (!ph && doiTrai) { const m = (i, [a, b]) => { const t = Math.max(0, Math.min(1, (i - a) / (b - a))); return t * t * (3 - 2 * t); }; w = w.map((x, i) => x.clone().lerp(v3(...doiTrai.den).applyQuaternion(nn[i]), m(i, doiTrai.tu) * (1 - m(i, doiTrai.ve)))); }
+    { const sg = ph ? muotPhai : muotTrai; w = w.map((_, i) => { const t = v3(0, 0, 0); let m = 0; for (let j = Math.max(0, i - 7); j <= Math.min(N - 1, i + 7); j++) { const g = Math.exp(-((i - j) ** 2) / (2 * sg ** 2)); t.addScaledVector(w[j], g); m += g; } return t.multiplyScalar(1 / m); }); }
     const A = 36, M = ph ? 36 : 1, GIU = 260, O = K.map((k, i) => {
       const D = Math.max(Math.abs(l1 - l2) + .02, Math.min(w[i].length(), (l1 + l2) * .999)), d = w[i].clone().normalize(), x = (l1 * l1 + D * D - l2 * l2) / (2 * l1 * D), y = Math.sqrt(Math.max(0, 1 - x * x)), uq = hg(k.J['v' + c], k.J['k' + c]).applyQuaternion(nn[i]);
       const e1 = v3(0, 0, -1).addScaledVector(d, d.z).normalize(), e2 = d.clone().cross(e1), W = d.clone().multiplyScalar(D), m = ph ? hg(k.J.tp, k.J.mui).applyQuaternion(nn[i]) : null, q0 = ph ? Q().setFromUnitVectors(kiem, m) : null, L = [];
@@ -59,8 +61,8 @@ export function tayKhop(K, nguc, R0, P0, kiem, { sap = 75, be = 55, muotTrai = 2
         const g = a * 2 * Math.PI / A, cuc = e1.clone().multiplyScalar(Math.cos(g)).addScaledVector(e2, Math.sin(g)), u = d.clone().multiplyScalar(x).addScaledVector(cuc, y).normalize(), v = W.clone().addScaledVector(u, -l1).normalize(), h = cuc.clone().cross(d).normalize();   // h cùng chiều u x v
         const chuan = v3(-1, 0, 0).applyQuaternion(Q().setFromUnitVectors(v3(0, -1, 0), u)), xoay = Math.atan2(chuan.clone().cross(h).dot(u), chuan.dot(h)) / RAD * -ng;   // + là xoay ngoài
         const cao = Math.max(0, u.y), gap = u.angleTo(v) / RAD; let cc = (u.angleTo(uq) / RAD / (ph ? 28 : 45)) ** 2 + (1 - cao) * ((xoay / 80) ** 2 + qua(xoay, 40, 8) + qua(-xoay, 80, 8)) + qua(-u.x * ng, .1, .12) + qua(gap, 140, 5);
-        if (!ph) cc += qua(u.y, .1, .15); if (cc > 400) continue;
-        const qU = khung(u, h).multiply(kU), qV = khung(v, h).multiply(kV), them = (qH, sp, bb, z) => L.push({ qU, qV, qH, sp, bb, xoay, gap, c: cc + z });
+        if (!ph) cc += qua(u.y, .1, .15) + qua(u.clone().applyQuaternion(nguc[i]).y, -.35, .3); if (cc > 400) continue;
+        const qU = khung(u, h).multiply(kU), qV = khung(v, h).multiply(kV), them = (qH, sp, bb, z) => L.push({ qU, qV, qH, sp, bb, xoay, gap, cao: Math.asin(Math.max(-1, Math.min(1, u.y))) / RAD, c: cc + z });
         if (!ph) { them(qV, 0, 0, 0); continue; }
         for (let j = 0; j < M; j++) { const H = Q().setFromAxisAngle(m, j * 2 * Math.PI / M).multiply(q0), r = qV.clone().invert().multiply(H); let sp = 2 * Math.atan2(r.x * v0.x + r.y * v0.y + r.z * v0.z, r.w) / RAD; sp = ((sp + 540) % 360) - 180; const bb = t0.clone().applyQuaternion(H).angleTo(v) / RAD; them(H, sp, bb, (sp / 70) ** 2 + (bb / 45) ** 2 + qua(Math.abs(sp), sap, 6) + qua(bb, be, 6)); }
       }
@@ -68,9 +70,9 @@ export function tayKhop(K, nguc, R0, P0, kiem, { sap = 75, be = 55, muotTrai = 2
     });
     const kc = (p, q) => 8 * (1 - Math.min(1, Math.abs(p.dot(q)))) / RAD / RAD; let F = O[0].map(x => x.c); const lui = [];
     for (let i = 1; i < N; i++) { const G = [], L = []; for (const x of O[i]) { let t = 1e9, k = 0; O[i - 1].forEach((y, j) => { const z = F[j] + kc(x.qU, y.qU) / 200 + kc(x.qH, y.qH) / 500 + ((x.sp - y.sp) / 14) ** 2; if (z < t) { t = z; k = j; } }); G.push(t + x.c); L.push(k); } F = G; lui.push(L); }
-    let j = F.indexOf(Math.min(...F)); const B = bao[s] = { xoay: [], sap: [], be: [], gap: [] };
+    let j = F.indexOf(Math.min(...F)); const B = bao[s] = { xoay: [], sap: [], be: [], gap: [], cao: [] };
     for (let i = N - 1; i >= 0; i--) { const x = O[i][j], n = nguc[i], r = Q().setFromAxisAngle(v0, x.sp * RAD); if (x.bb > 60) { const t = t0.clone().applyQuaternion(x.qH), v = v0.clone().applyQuaternion(x.qV); x.qH = Q().slerp(Q().setFromUnitVectors(t, v), 1 - 60 / x.bb).multiply(x.qH); x.bb = 60; } /* cổ tay kịch tầm thì lưỡi kiếm chịu lệch */ tho[i][s + 'Arm'] = n.clone().multiply(x.qU).multiply(R0[s + 'Arm']); tho[i][s + 'ForeArm'] = n.clone().multiply(x.qV).multiply(r).multiply(R0[s + 'ForeArm']); tho[i][s + 'Hand'] = n.clone().multiply(x.qH).multiply(R0[s + 'Hand']);
-      B.xoay[i] = Math.round(x.xoay); B.sap[i] = Math.round(x.sp); B.be[i] = Math.round(x.bb); B.gap[i] = Math.round(x.gap); if (i) j = lui[i - 1][j]; }
+      B.xoay[i] = Math.round(x.xoay); B.sap[i] = Math.round(x.sp); B.be[i] = Math.round(x.bb); B.gap[i] = Math.round(x.gap); B.cao[i] = Math.round(x.cao); if (i) j = lui[i - 1][j]; }
   }
   return { tho, bao };
 }
